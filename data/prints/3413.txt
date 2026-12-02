@@ -1,0 +1,832 @@
+                                                                      Druk nr 3413
+                                                               Warszawa, 6 listopada 2026 r.
+          SEJM
+RZECZYPOSPOLITEJ POLSKIEJ
+        X kadencja
+
+
+                                                             Pan
+                                                             Włodzimierz Czarzasty
+                                                             Marszałek Sejmu
+                                                             Rzeczypospolitej Polskiej
+
+
+
+
+         Na podstawie art. 118 ust. 1 Konstytucji Rzeczypospolitej Polskiej i na podstawie
+ art. 32 ust. 2 regulaminu Sejmu niżej podpisani posłowie wnoszą projekt ustawy:
+
+
+  - zmieniającej ustawę o zmianie ustawy
+   o ochronie zabytków i opiece nad zabytkami.
+      Do reprezentowania wnioskodawców w pracach nad projektem ustawy
+ upoważniamy pana posła Michała Pyrzyka.
+
+
+ (-) Adam Dziedzic; (-) Piotr Górnikiewicz; (-) Henryk Kiepura; (-) Mirosław Adam
+ Orliński;     (-) Krzysztof      Paszyk;      (-) Michał    Pyrzyk;    (-) Bartosz
+ Romowicz;       (-) Wiesław     Różyński;      (-) Jarosław  Rzepa;   (-) Tadeusz
+ Samborski; (-) Henryk Smolarz; (-) Zbigniew Sosnowski; (-) Magdalena
+ Sroka;     (-) Paweł      Śliz;     (-) Stanisław      Tomczyszyn;   (-) Zbigniew
+ Ziejewski; (-) Jolanta Zięba-Gzik; (-) Bożena Żelazowska.
+
+
+
+
+               Tłoczono z polecenia Marszałka Sejmu Rzeczypospolitej Polskiej
+                                                                                     Projekt
+
+
+                                            USTAWA
+                                     z dnia .............. 2026r.
+     zmieniająca ustawę o zmianie ustawy o ochronie zabytków i opiece nad zabytkami
+
+
+                                              Art. 1.
+W ustawie z dnia 13 lipca 2023 r. o zmianie ustawy o ochronie zabytków i opiece nad zabytkami
+(Dz. U. z 2023 r. poz. 1904, z 2024 r. poz. 647 oraz z 2025 r. poz. 537) wprowadza się
+następujące zmiany
+1) w art. 1:
+a)      w pkt 1 w art. 33a:
+–       ust. 1–3 otrzymują brzmienie:
+„1. Kto w wyniku poszukiwań, o których mowa w art. 36b ust. 1, pozyskał przedmiot, co do
+którego istnieje przypuszczenie, że jest on zabytkiem archeologicznym albo innym zabytkiem
+ruchomym, jest obowiązany zabezpieczyć ten przedmiot i oznakować miejsce jego znalezienia
+oraz niezwłocznie zawiadomić o tym właściwego wojewódzkiego konserwatora zabytków,
+wskazując współrzędne miejsca znalezienia przedmiotu z wykorzystaniem systemu nawigacji
+satelitarnej (GPS), przy użyciu aplikacji, o której mowa w art. 36b ust. 2.
+2. W przypadku pozyskania na obszarze nie większym niż 100 m2 co najmniej trzech
+przedmiotów, co do których istnieje przypuszczenie, że są one zabytkami archeologicznymi,
+prowadzący poszukiwania, o których mowa w art. 36b ust. 1, obowiązany jest niezwłocznie
+zawiadomić o tym właściwego wojewódzkiego konserwatora zabytków, przy użyciu aplikacji,
+o której mowa w art. 36b ust. 2, i wstrzymać poszukiwania do czasu przeprowadzenia
+czynności, o których mowa w ust. 3. W zawiadomieniu prowadzący poszukiwania wskazuje
+współrzędne miejsca pozyskania przedmiotów z wykorzystaniem systemu nawigacji
+satelitarnej (GPS).
+3. Wojewódzki konserwator zabytków niezwłocznie po otrzymaniu zawiadomienia, o którym
+mowa w ust. 1 lub 2, jest obowiązany dokonać oględzin znalezionego lub pozyskanego
+przedmiotu i miejsca jego pozyskania. Wojewódzki konserwator zabytków jest obowiązany w
+razie potrzeby zorganizować badania archeologiczne.”,
+–       uchyla się ust. 5;
+b)      w pkt 2 art. 34 otrzymuje brzmienie:
+„Art. 34. 1. Osobom, które odkryły w trakcie prowadzenia robót budowlanych lub ziemnych
+albo przypadkowo znalazły zabytek archeologiczny, przysługuje nagroda w formie nagrody
+pieniężnej lub dyplomu, jeżeli dopełniły obowiązków określonych odpowiednio w art. 32 ust.
+1 lub art. 33 ust. 1. Nagroda nie przysługuje osobie, która ukończyła studia pierwszego lub
+drugiego stopnia albo jednolite studia magisterskie, w zakresie archeologii lub biorącej udział
+w badaniach archeologicznych.
+2. Nagrodę pieniężną przyznaje się, gdy zabytek archeologiczny posiada znaczną wartość
+historyczną, artystyczną lub naukową, w wysokości do trzydziestokrotności kwoty
+przeciętnego miesięcznego wynagrodzenia w gospodarce narodowej w poprzednim roku
+kalendarzowym, ogłaszanej przez Prezesa Głównego Urzędu Statystycznego w Dzienniku
+Urzędowym Rzeczypospolitej Polskiej „Monitor Polski” na podstawie art. 20 pkt 1 lit. a ustawy
+z dnia 17 grudnia 1998 r. o emeryturach i rentach z Funduszu Ubezpieczeń Społecznych (Dz.
+U. z 2025 r. poz. 1749, z 2026r. poz. 220 i 425.).
+3. Wysokość nagrody pieniężnej nie może być niższa niż jedna dziesiąta wartości materialnej
+zabytku archeologicznego.
+4. Jeżeli zabytek archeologiczny został odkryty lub przypadkowo znaleziony przez kilka osób,
+nagrodę pieniężną dzieli się na części w określonym przez te osoby stosunku, a w razie braku
+porozumienia pomiędzy tymi osobami – na części równe.
+5. Nagrody za odkrycie lub przypadkowe znalezienie zabytku archeologicznego przyznaje, w
+drodze decyzji, minister właściwy do spraw kultury i ochrony dziedzictwa narodowego, na
+wniosek osoby, która odkryła lub znalazła zabytek, składany za pośrednictwem wojewódzkiego
+konserwatora zabytków.
+6. Nagrody za odkrycie lub przypadkowe znalezienie zabytku archeologicznego finansowane
+są ze środków przewidzianych w części budżetu państwa, której dysponentem jest minister
+właściwy do spraw kultury i ochrony dziedzictwa narodowego.
+7. Osobie, która pozyskała w wyniku poszukiwań, o których mowa w art. 36b ust. 1, zabytek
+archeologiczny posiadający szczególną wartość historyczną, artystyczną lub naukową,
+przysługuje dyplom, jeżeli spełniła obowiązki określone w art. 33a ust. 1 i 2. Osobie, o której
+mowa w zdaniu pierwszym, nie przysługuje nagroda pieniężna.
+8. Dyplom, o którym mowa w ust. 7, przyznaje, w drodze decyzji, wojewódzki konserwator
+zabytków właściwy ze względu na miejsce pozyskania zabytku archeologicznego, z urzędu lub
+na wniosek osoby, która pozyskała zabytek archeologiczny.
+9. Tryb przyznawania nagród i zawartość wniosków o ich przyznanie określi, w drodze
+rozporządzenia, minister właściwy do spraw kultury i ochrony dziedzictwa narodowego.
+c)     w pkt 4:
+       –       lit. a otrzymuje brzmienie:
+„a) w ust. 1 w pkt 11 średnik zastępuje się kropką i uchyla się pkt 12,”,
+–      w lit. b w ust. 1b po wyrazach „lub technicznego” dodaje się wyrazy „lub sprzętu do
+nurkowania”;
+d)     w pkt 5:
+–      art. 36b otrzymuje brzmienie:
+„Art. 36b. 1. Poszukiwania ukrytych lub porzuconych zabytków ruchomych przy użyciu
+urządzeń elektronicznych lub technicznych może prowadzić osoba pełnoletnia pod warunkiem
+posiadania zgody właściciela nieruchomości i posiadacza nieruchomości, po dokonaniu
+zgłoszenia poszukiwań wojewódzkiemu konserwatorowi zabytków właściwemu ze względu na
+miejsce poszukiwań oraz po potwierdzeniu przyjęcia zgłoszenia przez tego konserwatora.
+2. Zgłoszenia poszukiwań, o których mowa w ust. 1, dokonuje się przed rozpoczęciem
+poszukiwań za pomocą aplikacji mobilnej udostępnionej przez ministra właściwego do spraw
+kultury i ochrony dziedzictwa narodowego, po uwierzytelnieniu na zasadach określonych w art.
+20a ust. 1 ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów
+realizujących zadania publiczne (Dz.U. z 2025 r. poz. 1703, z 2026r. poz. 160, 1301).
+3. Zgłoszenie poszukiwań, o których mowa w ust. 1, zawiera:
+1)     oznaczenie zgłaszającego: imię i nazwisko, numer PESEL albo numer paszportu lub
+innego dokumentu potwierdzającego tożsamość w przypadku osoby nieposiadającej numeru
+PESEL, adres do korespondencji oraz adres poczty elektronicznej
+2)     termin zakończenia poszukiwań, nie dłuższy niż 30 dni, liczony od dnia, w którym
+upływa termin na zgłoszenie sprzeciwu przez wojewódzkiego konserwatora zabytków;
+3)     zakres terenowy poprzez wskazanie numeru działki ewidencyjnej w ewidencji gruntów
+i budynków, na której poszukiwania będą prowadzone, a jeżeli działka ma powierzchnię
+większą niż 1 ha i poszukiwania nie będą prowadzone na całym jej obszarze – określenie części
+działki, na której poszukania będą prowadzone;
+4)     oświadczenie zgłaszającego o posiadaniu pisemnej zgody właściciela nieruchomości i
+posiadacza nieruchomości na prowadzenie poszukiwań wraz z załączoną kopią tej zgody w
+wersji elektronicznej. Do zgody, o której mowa w zadaniu poprzednim zgłaszający dołącza
+zgodę właściciela nieruchomości i posiadacza nieruchomości na przetwarzanie jego danych
+osobowych w związku ze zgłoszeniem poszukiwań oraz oświadczenie zgłaszającego o
+wypełnieniu przez niego w stosunku do właściciela nieruchomości lub posiadacza
+nieruchomości, obowiązku informacyjnego, o którym mowa w art. 14 Rozporządzenia
+Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony
+osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego
+przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (ogólne rozporządzenie o
+ochronie danych) (Dz. Urz. UE. L 2016 Nr 119, str. 1);
+5)     oświadczenie zgłaszającego o prawdziwości danych i informacji zawartych w
+zgłoszeniu poszukiwań, o których mowa w ust. 1.
+4. Oświadczenia, o których mowa w ust. 3 pkt 4 i 5, składane są pod rygorem odpowiedzialności
+karnej za złożenie fałszywego oświadczenia. Składający oświadczenie jest obowiązany do
+zawarcia w nim klauzuli o następującej treści: „Jestem świadomy odpowiedzialności karnej za
+złożenie   fałszywego   oświadczenia.”.   Klauzula   ta   zastępuje   pouczenie   organu   o
+odpowiedzialności karnej za złożenie fałszywego oświadczenia.
+5. W odniesieniu do tego samego zakresu terenowego zgłoszenie poszukiwań, o których mowa
+w ust. 1, może być dokonane przez dowolną liczbę zgłaszających.
+6. Potwierdzenia przyjęcia zgłoszenia poszukiwań dokonuje za pomocą aplikacji właściwy ze
+względu na miejsce poszukiwań wojewódzki konserwator zabytków w terminie 21 dni
+roboczych od dnia przesłania zgłoszenia. Zgłaszający może rozpocząć poszukiwania, jeżeli
+wojewódzki konserwator zabytków nie wniósł sprzeciwu w tym terminie lub potwierdził
+przyjęcie zgłoszenia przed upływem tego terminu.
+7. Wojewódzki konserwator zabytków wnosi przy użyciu aplikacji sprzeciw wobec zgłoszenia
+poszukiwań, jeżeli zakres terenowy poszukiwań dotyczy obszarów określonych w art. 36c ust.
+1 lub wykracza poza obszar objęty zgodą właściciela i posiadacza nieruchomości lub
+prowadzenie poszukiwań objętych zgłoszeniem spowoduje zagrożenie uszczerbku lub
+zniszczenia zabytku.
+8. W przypadku otrzymania sprzeciwu zgłaszający, w terminie nie dłuższym niż 7 dni od dnia
+sprzeciwu, informuje wojewódzkiego konserwatora zabytków przy użyciu aplikacji o
+rezygnacji ze zgłoszenia albo żądaniu wydania decyzji w sprawie sprzeciwu. Nieprzekazanie
+informacji o rezygnacji ze zgłoszenia albo żądania wydania decyzji w sprawie sprzeciwu w
+terminie określonym w zdaniu pierwszym, jest równoznaczne z rezygnacją ze zgłoszenia
+poszukiwań.
+9. Wojewódzki konserwator zabytków wydaje decyzję w sprawie sprzeciwu w terminie 14 dni
+od dnia złożenia żądania.”,
+–      w art. 36c ust. 1 otrzymuje brzmienie:
+„1. Zabrania się poszukiwań, o których mowa w art. 36b ust. 1, na obszarach:
+1)      zabytków wpisanych do rejestru i ich otoczenia wpisanego do rejestru lub ujętych w
+ewidencji zabytków i w odległości mniejszej niż 100 metrów od nich;
+2)      zabytków uznanych za pomnik historii;
+3)      parków kulturowych;
+4)      ochrony dziedzictwa kulturowego objętych ochroną na podstawie Konwencji w sprawie
+ochrony światowego dziedzictwa kulturalnego i naturalnego, przyjętej w Paryżu dnia 16
+listopada 1972 r., i ich stref buforowych;
+5)      cmentarzy i grobów wojennych;
+6)      Pomników Zagłady i ich stref ochronnych;
+7)      objętych wnioskiem o wydanie pozwolenia, o którym mowa w art. 36 ust. 1 pkt 5, lub
+tym pozwoleniem.”,
+–       art. 36d otrzymuje brzmienie;
+„Art. 36d. 1 Minister właściwy do spraw kultury i ochrony dziedzictwa narodowego prowadzi
+w systemie teleinformatycznym rejestr zgłoszonych poszukiwań, o których mowa w art. 36b
+ust. 1, oraz znalezionych zabytków, o których mowa w art. 33a ust. 5, na podstawie danych
+pozyskanych z aplikacji mobilnej, o której 36b ust. 2, zwany dalej „rejestrem poszukiwań”.
+2. W rejestrze poszukiwań gromadzi się następujące dane i informacje:
+1)      imię i nazwisko, numer PESEL, adres do korespondencji oraz adres poczty
+elektronicznej osoby zgłaszającej poszukiwania, o których mowa w art. 36b ust. 1;
+2)      termin oraz zakres terenowy zgłoszonych poszukiwań, o których mowa w art. 36b ust.
+1;
+3)      informację o złożonym oświadczeniu zgłaszającego poszukiwania, o których mowa w
+art. 36b ust. 1, o posiadaniu zgody właściciela nieruchomości i posiadacza nieruchomości na
+prowadzenie poszukiwań oraz elektroniczną kopię tej zgody;
+4)      informacje o potwierdzeniu przyjęcia zgłoszenia, o którym mowa w art. 36b ust. 6,
+sprzeciwie, o którym mowa w art. 36b ust. 7, oraz żądaniu wydania decyzji, o którym mowa w
+art. 36b ust. 8;
+5)      informacje o pozyskanych przedmiotach, o których mowa w art. 33a ust. 1 i 2.
+3. Administratorem danych, w tym danych osobowych, gromadzonych w rejestrze poszukiwań
+jest minister właściwy do spraw kultury i ochrony dziedzictwa narodowego.
+4. Minister właściwy do spraw kultury i ochrony dziedzictwa narodowego wykonuje
+obowiązki, o których mowa w art. 15 rozporządzenia Parlamentu Europejskiego i Rady (UE)
+2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z
+przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz
+uchylenia dyrektywy 95/46/WE (ogólne rozporządzenie o ochronie danych) (Dz. Urz. UE L
+119 z 04.05.2016, str. 1, z późn. zm.).
+5. Utrzymanie rejestru poszukiwań zapewnia minister właściwy do spraw kultury i ochrony
+dziedzictwa narodowego, w tym:
+1)     zapewnia ochronę przed nieuprawnionym dostępem do rejestru poszukiwań;
+2)     zapewnia integralność danych w rejestrze poszukiwań;
+3)     zapewnia dostępność systemu teleinformatycznego, w którym rejestr poszukiwań jest
+prowadzony, dla podmiotów przetwarzających dane w tym rejestrze;
+4)     przeciwdziała uszkodzeniom systemu teleinformatycznego, w którym rejestr
+poszukiwań jest prowadzony;
+5)     określa zasady bezpieczeństwa przetwarzanych danych, w tym danych osobowych;
+6)     określa zasady zgłaszania naruszenia ochrony danych osobowych;
+7)     zapewnia rozliczalność działań dokonywanych na danych zawartych w rejestrze
+poszukiwań;
+8)     zapewnia poprawność danych przetwarzanych w rejestrze poszukiwań.
+6. Minister właściwy do spraw kultury i ochrony dziedzictwa narodowego udostępnia
+zgromadzone w rejestrze dane wojewódzkim konserwatorom zabytków, którzy przetwarzają
+dane, w tym dane osobowe, zawarte w rejestrze poszukiwań w zakresie niezbędnym do
+weryfikacji realizacji czynności, o których mowa w art. 33a i art. 36b.
+7. Minister właściwy do spraw kultury i ochrony dziedzictwa narodowego określi, w drodze
+rozporządzenia, szczegółowe warunki techniczne działania aplikacji mobilnej, o której mowa
+w art. 36b ust. 2, uwzględniając konieczność zapewnienia sprawności działania aplikacji
+mobilnej.”;
+e)     w pkt 10 art. 109d i art. 109e otrzymują brzmienie;
+„Art. 109d. Kto na polskich obszarach morskich bez pozwolenia albo wbrew warunkom
+pozwolenia poszukuje ukrytych lub porzuconych zabytków ruchomych przy użyciu urządzenia
+elektronicznego lub technicznego lub sprzętu do nurkowania. podlega grzywnie, karze
+ograniczenia wolności albo pozbawienia wolności do lat 2.
+Art. 109e. 1. Kto prowadzi poszukiwania ukrytych lub porzuconych zabytków ruchomych przy
+użyciu urządzenia elektronicznego lub technicznego bez dopełnienia obowiązku dokonania
+zgłoszenia poszukiwań, podlega grzywnie, karze ograniczenia wolności albo pozbawienia
+wolności do lat 2.
+2. Kto prowadzi poszukiwania ukrytych lub porzuconych zabytków ruchomych przy użyciu
+urządzenia elektronicznego lub technicznego na obszarach określonych w art. 36c ust. 1,
+podlega grzywnie, karze ograniczenia wolności albo pozbawienia wolności do lat 3.
+3. Nie popełnia przestępstwa określonego w ust. 2, kto prowadzi poszukiwania zgodnie z
+zakresem terenowym określonym w potwierdzonym zgłoszeniu tych poszukiwań.”;
+2)     art. 3 otrzymuje brzmienie:
+„Art. 3. Ustawa wchodzi w życie z dniem 1 stycznia 2028 r.”.
+
+
+                                           Art. 2.
+1. W latach 2028–2039 maksymalny limit wydatków przeznaczonych na wykonywanie zadań
+wynikających z niniejszej ustawy wynosi 153 958 574 zł, z tego:
+1)   w 2028 r. – 21 414 748 zł;
+2)   w 2029 r. – 14 193 223 zł;
+3)   w 2030 r. – 14 317 829 zł
+4)   w 2031 r. – 14 446 068 zł;
+5)   w 2032 r. – 14 578 047 zł;
+6)   w 2033 r. – 14 713 875 zł;
+7)   w 2034 r. – 14 853 665 zł;
+8)   w 2035 r. – 14 997 534 zł;
+9)   w 2036 r. – 15 145 599 zł;
+10) w 2037 r. – 15 297 986 zł.
+2. Minister właściwy ds. kultury i ochrony dziedzictwa narodowego nadzoruje wykorzystanie
+limitu wydatków, o których mowa w ust. 1, i dokonuje oceny wykorzystania tego limitu według
+stanu na dzień 20 listopada danego roku.
+3. W przypadku zagrożenia lub przekroczenia przyjętego na dany rok budżetowy
+maksymalnego limitu wydatków określonego w ust. 1 oraz w przypadku, gdy w okresie od
+początku roku kalendarzowego do dnia oceny, o której mowa w ust. 2, część limitu rocznego
+przypadającego proporcjonalnie na ten okres zostanie przekroczona co najmniej o 10%, stosuje
+się mechanizm korygujący polegający na zmniejszeniu wydatków budżetu państwa będących
+skutkiem finansowym niniejszej ustawy.
+4. Organem właściwym do wdrożenia mechanizmu korygującego, o którym mowa w ust. 3, jest
+minister właściwy ds. kultury i ochrony dziedzictwa narodowego.
+
+
+                                           Art. 3.
+Ustawa wchodzi w życie z dniem 1 stycznia 2027 r.
+                                       Uzasadnienie
+
+
+Projekt zmienia rozwiązania merytoryczne ustawy z dnia 13 lipca 2023 r. o zmianie ustawy
+o ochronie zabytków i opiece nad zabytkami (Dz. U. z 2023 r. poz. 1904, z 2024 r. poz. 647
+oraz z 2025 r. poz. 537; dalej: nowelizacja) przyjętej z inicjatywy poselskiej. Nowelizacja ta
+zliberalizowała przepisy regulujące prowadzenie poszukiwań ukrytych lub porzuconych
+zabytków przy użyciu urządzeń elektronicznych lub technicznych. W praktyce wprowadzane
+przepisy dotyczyć będą osób fizycznych posługujących się detektorami metali, poszukujących
+amatorsko znajdujących się pod ziemią (lub pod wodą) metalowych zabytków, w tym zabytków
+archeologicznych, takich jak monety i ozdoby z metali szlachetnych czy broń z różnych epok
+historycznych, w szczególności z czasów II wojny światowej.
+Obecnie obowiązujące przepisy dopuszczają prowadzenie takich poszukiwań jedynie
+na podstawie pozwolenia wydawanego przez wojewódzkiego konserwatora zabytków (dalej
+„WKZ”). Nowelizacja z 13 lipca 2023 r. diametralnie uprościła możliwość prowadzenia
+poszukiwań zabytków takimi metodami. Do rozpoczęcia poszukiwań wymagane będzie
+jedynie oświadczenie o posiadaniu zgody właściciela i posiadacza nieruchomości oraz ich
+zgłoszenie za pomocą aplikacji mobilnej poprzez wprowadzenie danych personalnych
+poszukującego, terminu i zakresu terenowego poszukiwań. Prawidłowe wpisanie wymaganych
+informacji za pomocą aplikacji upoważniać będzie do natychmiastowego rozpoczęcia
+poszukiwań.
+Przepisy nie przewidują żadnej procedury, której skutkiem byłoby zakazanie poszukiwań
+przed ich rozpoczęciem. Oznacza to, że Państwo pozbawiono jakichkolwiek środków
+prawnych pozwalających zapobiec negatywnym skutkom poszukiwań prowadzonych na
+podstawie zgłoszenia, co stanowi oczywiste naruszenie art. 5 Konstytucji RP. Taki stan
+powodować będzie realne zagrożenie dla dziedzictwa kulturowego. Nadto, należy podkreślić,
+że przyjęte w nowelizacji rozwiązania mają także inne istotne wady, o charakterze
+merytorycznym i legislacyjnym, których efektem będą zwiększone wydatki budżetu państwa,
+jak też wątpliwości interpretacyjne związane z ich stosowaniem w praktyce.
+Liberalizacja tych przepisów to precedensowa sytuacja w polskim porządku prawnym,
+wyróżniająca grupę społeczną osób prowadzących amatorskie poszukiwania zabytków
+kosztem naukowców i specjalistów zajmujących się jego profesjonalnym dokumentowaniem i
+zachowaniem dla ogółu społeczeństwa. Z tego powodu sprawa od początku wywołuje duże
+emocje i powoduje narastający konflikt społeczny, zwłaszcza z uwagi na braki i nieprecyzyjne
+zapisy ustawy, która jeszcze przed jej uchwaleniem spotkała się z licznymi głosami sprzeciwu,
+kierowanymi do wszystkich organów Państwa. Już tylko ta kwestia przesądza o konieczności
+podjęcia ustawy wypełniającej zidentyfikowane luki.
+Ponadto, z uwagi na tryb, w którym procedowane było uchwalenie nowelizacji, autorzy nie
+określili sposobu finansowania niezbędnych do jej wdrożenia zasobów, w tym w szczególności
+nie oszacowano kosztów stworzenia aplikacji do obsługi zgłoszeń poszukiwań, kosztów
+prowadzenia postępowań i wypłaty nagród za pozyskane w toku poszukiwań zabytki, a także
+nie przewidziano doposażenia organów państwa o niezbędne wyposażenie i etaty do obsługi
+nowych zadań czy środków na konserwację i przechowywanie pozyskanych zabytków.
+Wydatki te – jak wynika z analiz resortu kultury – konsumowałyby większość środków
+zarezerwowanych w budżecie państwa na ochronę dziedzictwa kulturowego. W perspektywie
+10-letniej należałoby na ten cel zabezpieczyć łącznie nawet 72 mld zł (ok. 6,8 mld zł rocznie)
+– na potrzeby obsługi aplikacji, zatrudnienia specjalistów do obsługi składanych przy jej użyciu
+zawiadomień, zapewnienia środków do weryfikacji dokonywanych zgłoszeń jak również
+pokrycia kosztów przechowywania i konserwacji zabytków pozyskiwanych w wyniku
+poszukiwań, które w świetle prawa stanowią własność Skarbu Państwa. Tymczasem cały
+budżet w części 24. Kultura i ochrona dziedzictwa narodowego na 2027 r. planowany jest na
+poziomie 8,6 mld zł1. Resort finansów nie dostrzega możliwości zwiększenia środków w tym
+zakresie, ponieważ w projekcie nowelizacji nie wskazano, iż ustawa ma generować dodatkowe
+skutki finansowe, w związku z czym ewentualne zmiany w tym zakresie powinny zostać
+sfinansowane           w     ramach         dotychczasowych               środków          budżetowych   poszczególnych
+dysponentów w roku wejścia w życie oraz w latach kolejnych.
+Nowelizacja z 13 lipca 2023 r. od początku procedowania poselskiego projektu ustawy budziła
+kontrowersje i sprzeciw środowisk odpowiedzialnych za ochronę zabytków. W stanowisku
+z dnia 28 czerwca 2023 r. Rada Ochrony Dziedzictwa Archeologicznego wnioskowała
+do Ministra Kultury i Dziedzictwa Narodowego oraz do Generalnego Konserwatora Zabytków
+„o podjęcie zdecydowanych i jednoznacznych działań na rzecz odrzucenia w całości
+przedłożonego 5 czerwca poselskiego projektu nowelizacji ustawy z dnia 13 lipca 2003 r.
+o ochronie zabytków i opiece nad zabytkami”. W trakcie rozpatrywania projektu przez Komisję
+Kultury i Środków Przekazu negatywne opinie wyrażali o nim przedstawiciele środowiska
+naukowego2. Przed uchwaleniem ustawy do Ministerstwa Kultury i Dziedzictwa Narodowego
+trafiły głosy sprzeciwu ze strony: Rady Naukowej Instytutu Archeologii i Etnologii PAN,
+
+
+1
+ Druk sejmowy nr 3150 - Rządowy projekt ustawy budżetowej na rok 2027.
+2
+ Zapis przebiegu posiedzenia Komisji Kultury i Środków Przekazu z dnia 11 lipca 2023 r.:
+https://www.sejm.gov.pl/Sejm9.nsf/biuletyn.xsp?skrnr=KSP-155
+Komitetu Nauk Pra- i Protohistorycznych PAN, Stowarzyszenia Naukowego Archeologów
+Polskich, Zarządu Głównego Stowarzyszenia Konserwatorów Zabytków, Konferencji
+Dziekanów i Dyrektorów Wydziałów Archeologii i Instytutów Akademickiej w Polsce,
+Instytutu Archeologii Uniwersytetu Marii Curie-Skłodowskiej w Lublinie, Narodowego
+Instytutu Muzealnictwa i Ochrony Zbiorów, Europejskiego Stowarzyszenia Archeologów
+(EAA), środowiska muzealników polskich oraz osób indywidualnych – wykładowców i
+specjalistów w dziedzinie archeologii i kryminologii. Mimo tych zastrzeżeń, Sejm przyjął
+ustawę bez większych zmian merytorycznych.
+W grudniu 2023 r. i styczniu 2024 r. do resortu kultury wpłynęły wnioski o uchylenie ustawy
+złożone przez Komitet Nauk Pra- i Protohistorycznych PAN, Konferencję Dziekanów
+i Dyrektorów Wydziałów Archeologii i Instytutów Akademickiej w Polsce oraz Stowarzyszenie
+Naukowe Archeologów Polskich. W dniu 20 marca 2024 r. w okresie vacatio legis nowelizacji
+złożony został do Sejmu poselski projekt ustawy o uchyleniu ustawy z dnia 13 lipca 2023 r.
+o zmianie ustawy o ochronie zabytków i opiece nad zabytkami (druk nr 257). W wyniku jego
+rozpatrzenia Sejm przyjął ustawę z dnia 12 kwietnia 2024 r. zmieniającą ustawę o zmianie
+ustawy o ochronie zabytków i opiece nad zabytkami (Dz. U. poz. 647), w której przesunięto
+dzień wejścia w życie nowelizacji z 1 maja 2024 r. na 1 maja 2025 r. Vacatio legis zostało
+ponownie przesunięte z inicjatywy Zespołu do spraw Programowania Prac Rządu ustawą z dnia
+4 kwietnia 2025 r. – na dzień 1 stycznia 2027 r.
+W maju 2026 r. Konferencja Dziekanów i Dyrektorów Wydziałów Archeologii i Instytutów
+Archeologii Akademickiej w Polsce oraz przedstawiciele środowiska naukowego opublikowali
+list otwarty sygnalizujący problemy związane z planowanym wejściem w życie z początkiem
+nowego roku zapisów nowelizacji z 13 lipca 2023 r. Poparcie dla prezentowanych w nim tez
+wyraził również Zarząd Główny Stowarzyszenia Konserwatorów Zabytków.
+Przesunięcie wejścia w życie nie rozwiązało żadnego z problemów dotyczących ustawy
+z 13 lipca 2023 r. W związku z tym należy podjąć działania legislacyjne, które zapobiegną
+negatywnym skutkom wejścia w życie nowelizacji w brzmieniu pierwotnym.
+Celami projektu jest:
+   •   wprowadzenie zmian gwarantujących warunki prawne, organizacyjne i finansowe
+       umożliwiające trwałe zachowanie zabytków.
+   •   obniżenie skutków finansowych dla budżetu,
+   •   doprecyzowanie przepisów,
+   •   zapewnienie właściwego okresu dostosowawczego na wdrożenie nowelizacji.
+Wnioskodawca przyjął, że dla realizacji powyższych celów niezbędna jest zmiana ustawy
+nowelizującej w okresie vacatio legis. Z tego względu dalsza część uzasadnienia omawia
+różnicę pomiędzy stanem prawnym określonym przepisami zmieniającymi a zmianami
+wprowadzanymi niniejszym projektem.
+W dodawanym nowelą art. 33a projekt wprowadza następujące zmiany:
+•   Proponuje się modyfikację ust. 1 i 2 w celu sprecyzowania, że zgłoszenia znalezisk należy
+    dokonać przy użyciu aplikacji mobilnej.
+•   Proponuje się modyfikację ust. 3 polegającą na wprowadzeniu obowiązku niezwłocznego
+    dokonania oględzin przez WKZ przedmiotu zgłoszonego przez poszukiwacza, zamiast
+    terminu 6-dniowego przyjętego w nowelizacji z 13 lipca 2023 r. Takie rozwiązanie
+    w praktyce oznaczało będzie natychmiastowe działanie organu. Z drugiej strony,
+    w przypadku zwiększonej liczby zgłoszeń lub konieczności podjęcia działań w innych
+    pilniejszych sprawach, pozwoli dostosować działania WKZ do potrzeb ochrony zabytków
+    zależnie od rangi znalezisk.
+•   Uchylony zostanie ust. 5 przewidujący, że po ustaleniu przez wojewódzkiego konserwatora
+    zabytków, że znaleziony lub pozyskany przedmiot jest zabytkiem, wojewódzki konserwator
+    zabytków niezwłocznie zamieszcza informacje o znalezionym zabytku w rejestrze
+    poszukiwań. Przepis ten dubluje treść art. 36d, dotyczącego rejestru poszukiwań.
+Projekt nadaje nowe brzmienie art. 34. Zgodnie z nowelizacją z 13 lipca 2023 r. przewiduje on,
+że osobom, które odkryły w trakcie prowadzenia robót budowlanych lub ziemnych,
+przypadkowo znalazły lub pozyskały w wyniku poszukiwań urządzeniami elektronicznymi
+lub technicznymi zabytek archeologiczny, przysługuje nagroda pieniężna albo dyplom,
+pod warunkiem, że dopełniły obowiązków związanych z zabezpieczeniem zabytku
+i zgłoszeniem WKZ. Wysokość nagrody pieniężnej nie może przekraczać 25-krotności kwoty
+przeciętnego miesięcznego wynagrodzenia w gospodarce narodowej w poprzednim roku
+kalendarzowym, ogłaszanej przez Prezesa Głównego Urzędu Statystycznego w Dzienniku
+Urzędowym Rzeczypospolitej Polskiej „Monitor Polski”, a w wyjątkowych przypadkach – 30-
+krotności. Przepisy art. 34 nie określają, kto przyznaje nagrody i dyplomy, w jakim trybie są
+one przyznawane.
+W tym zakresie projekt przewiduje:
+•   Ograniczenie możliwości przyznawania nagród pieniężnych wyłącznie do osób,
+    które odkryły w trakcie prowadzenia robót budowlanych lub ziemnych lub przypadkowo
+    znalazły zabytek archeologiczny, czyli zgodnie z obecnie obowiązującym stanem prawnym,
+     z tym że nagrody nie będą przysługiwały osobie, która ukończyła studia pierwszego
+     lub drugiego stopnia albo jednolite studia magisterskie w zakresie archeologii lub biorącej
+     udział w badaniach archeologicznych. W ocenie wnioskodawcy projektu nie jest
+     uzasadnione rozszerzenie przyznawania nagród pieniężnych na osoby poszukujące
+     zabytków przy użyciu urządzeń elektronicznych i technicznych. Działają one świadomie w
+     celu odnalezienia zabytku. Podejmują poszukiwania intencjonalnie, a więc zupełnie inaczej
+     niż ma to miejsce w przypadku przypadkowego znalezienia zabytku. Rozwiązania przyjęte
+     w nowelizacji z 13 lipca 2023 r. będą także bardzo kosztowne z punktu widzenia skutków
+     budżetowych. Opracowane w 2024 r. szacunki dla sytuacji, w której nagrody przyznawane
+     byłyby również za pozyskanie zabytku archeologicznego w wyniku intencjonalnych
+     poszukiwań oparto na danych z powiatu poznańskiego3, gdzie w 2022 r. w wyniku
+     poszukiwań prowadzonych na podstawie 6 pozwoleń konserwatorskich pozyskano 63
+     niewątpliwe zabytki archeologiczne. W kraju jest wydawanych ok. 1 000 pozwoleń na
+     poszukiwania zabytków rocznie4, co daje 10 500 zabytków w skali roku. Autorzy
+     nowelizacji w jej uzasadnieniu wskazywali, że obecnie na podstawie wydawanych
+     pozwoleń legalne poszukiwania prowadzi 1% osób prowadzących je w ogóle. Ponieważ na
+     podstawie jednego pozwolenia poszukiwania prowadzi średnio 5 osób, przy 1 000
+     pozwoleń poszukiwania prowadzi rocznie ok. 5 000 osób. Jeśli 5 000 osób uznać za 1%
+     osób prowadzących poszukiwania, które odpowiadają za znalezienie 10 500 zabytków
+     archeologicznych, to możemy spodziewać się zgłoszenia ok. 1 mln sztuk zabytków
+     archeologicznych w skali roku, zakładając optymistycznie za autorami nowelizacji, że
+     liberalizacja procedur zachęci do legalnych poszukiwań 100% osób prowadzących je
+     regularnie. Ponieważ średnia wysokość nagrody pieniężnej przyznawanej w latach 2019-
+     2023 wyniosła ok. 6 500 zł5, należałoby zapewnić na ten cel ok. 6,5 mld zł. Należy mieć na
+     względzie, że część znalezisk może być dużo cenniejsza – np. skarb może zawierać do kilku
+     tysięcy monet i ich fragmentów i być wart szacunkowo nawet ok. 1,5 mln zł 6 (zakładając
+     nagrodę w wysokości 10% dawałoby to 130 tys. zł tylko za jeden skarb, a tych odkrywa się
+     rocznie kilka w toku intencjonalnych poszukiwań). Zakładając nawet, że pozyskanie
+     wszystkich tych zabytków zostałoby nagrodzone wyłącznie dyplomem, to sam koszt
+
+
+
+3
+  „Łącznie z 6 pozwoleń jest 683 pozycji inwentarzowych (pod jedną pozycją inwentarza niekiedy jest kilka przedmiotów), w tym 63 zabytki
+archeologiczne, 25 zabytków innych niż archeologiczne, 10 przedmiotów wymagających dalszej konsultacji” (pismo z 30 czerwca 2022 r.,
+znak: KZ.410.00084.2022.IV).
+4
+  Dane MKiDN.
+5
+  Dane MKiDN
+6
+  Najwyższa wycena znaleziska skarbu z wczesnego średniowiecza zarejestrowana przez MKiDN w ramach spraw o przyznanie nagród za
+przypadkowe znalezienie zabytku archeologicznego.
+     wysyłki dyplomu szacowano wówczas na 10,3 mln zł7. Trzeba także podkreślić, że przyjęty
+     pierwotnie w nowelizacji system nagradzania może prowadzić do przedstawiania przez
+     poszukiwaczy do oceny związanej z procedurą przyznawania nagrody zabytków
+     znalezionych w ramach nielegalnych poszukiwań lub pozyskanych pod reżimem
+     poprzednich przepisów. Dodatkowo może to stanowić zachętę dla przemycania zabytków
+     w celu uzyskania łatwej korzyści finansowej.
+•    W zakresie procedur związanych z przyznawaniem nagród za odkrycie lub przypadkowe
+     znalezienie zabytku archeologicznego projekt przewiduje, że będą one przyznawane w
+     drodze decyzji administracyjnych, wydawanych przez ministra właściwego do spraw
+     kultury i ochrony dziedzictwa narodowego, co jest zgodne z przyjętą obecnie praktyką
+     nieodzwierciedloną bezpośrednio w treści przepisów. Nagrody będą przyznawane na
+     podstawie wniosków znalazców składanych do ministra za pośrednictwem WKZ.
+•    Natomiast w celu uhonorowania osób amatorsko prowadzących poszukiwania przy użyciu
+     urządzeń elektronicznych lub technicznych, za pozyskanie zabytków archeologicznych
+     o szczególnej wartości naukowej, artystycznej lub historycznej, przewiduje się możliwość
+     przyznania dyplomu przez WKZ. W tym przypadku przyznanie dyplomu będzie
+     następowało z inicjatywy własnej WKZ lub na wniosek znalazcy, w drodze decyzji
+     administracyjnej.
+W art. 1 pkt 4 nowelizacji wprowadzającej zmiany do art. 36 ustawy projekt rezygnuje
+z wprowadzenia nowej kategorii pozwolenia WKZ – na wydobycie wielkogabarytowego
+zabytku ruchomego, wymagającego użycia maszyn budowlanych. Brak jest dostatecznych
+przesłanek wskazujących na konieczność wydawania w tym zakresie odrębnego pozwolenia.
+W obecnym stanie prawnym może to być elementem pozwolenia i rozstrzygane odpowiednio
+do konkretnych sytuacji. W dodawanym w art. 36 ust. 1b rozszerza się zakres poszukiwań
+ukrytych lub porzuconych zabytków ruchomych na polskich obszarach morskich także
+na poszukiwania przy użyciu sprzętu do nurkowania. Specyfika poszukiwań podwodnych
+nie zawsze wymaga używania urządzeń elektronicznych lub technicznych. Czasami wystarczy
+użycie wyłącznie sprzętu do nurkowania. Z tego względu należy rozszerzyć zakres stosowania
+ust. 1b.
+Zasadnicze         zmiany        projektu       dotyczą       procedury         zgłaszania        poszukiwań          ukrytych
+lub porzuconych           zabytków ruchomych przy                       użyciu      urządzeń elektronicznych                  lub
+technicznych. Nowelizacja z 13 lipca 2023 r. znosi procedurę wydawania pozwoleń na
+
+7
+ Koszt wysyłki listu poleconego w formacie M za zwrotnym potwierdzeniem odbioru zgodnie z cennikiem Poczty Polskiej wynosi na dzień
+30.01.2024 r. 10,30 zł.
+poszukiwania amatorskie (hobbystyczne). W to miejsce ma wejść obowiązek dokonania
+zgłoszenia poszukiwań za pomocą aplikacji mobilnej. Ustawa nie przewiduje, że zgłoszenie
+poszukiwań będzie mogło zostać rozpatrzone negatywnie ze skutkiem zablokowania
+rozpoczęcia poszukiwań. Przepis art. 36b ust. 6 stanowi tylko, że z chwilą otrzymania
+potwierdzenia zgłoszenia poszukiwań jest ono skuteczne i można rozpocząć poszukiwania. Z
+tej konstrukcji wynika, że organy ochrony zabytków nie mają żadnej formalnej możliwości
+zareagowania w sytuacji, kiedy zgłoszenie nie odpowiada stanowi faktycznemu lub w sposób
+oczywisty zagraża zabytkom. Zgłoszenie będzie więc realizowane „automatycznie” w czasie
+rzeczywistym. Wystarczy wpisać dane w urządzeniu, na którym zainstalowana jest aplikacja i
+rozpocząć poszukiwania. Co prawda, ustawa określa enumeratywnie katalog obszarów
+objętych zakazem prowadzania poszukiwań, ale WKZ nie będzie miał możliwości
+natychmiastowej reakcji, jeżeli zgłoszenie obejmować będzie takie tereny lub właśnie
+obejmowane jedną z wymienionych kategorii, a jeszcze niewprowadzone do systemu
+elektronicznego. Prowadzić to może do nieodwracalnych szkód w dziedzictwie narodowym w
+zakresie ochrony zabytków. W wyniku rozmów prowadzonych z resortem cyfryzacji
+ostatecznie odrzucono początkowo zakładaną możliwość wykorzystania do obsługi zgłoszeń
+poszukiwań modułu w istniejącej aplikacji rządowej mObywatel.
+Dlatego też projekt przewiduje w nowym brzmieniu dodawanego art. 36b następujące zmiany:
+•   Poszukiwania będą mogły się rozpocząć po potwierdzeniu przyjęcia zgłoszenia przez WKZ
+    za pomocą aplikacji w terminie 21 dni roboczych od dnia zgłoszenia. Zgłaszający będzie
+    mógł rozpocząć poszukiwania, jeżeli WKZ nie wniesie sprzeciwu w tym terminie lub
+    potwierdzi przyjęcie zgłoszenia przed upływem tego terminu. Sprzeciw WKZ może
+    dotyczyć sytuacji, w których zakres terenowy poszukiwań dotyczy obszarów, na których
+    poszukiwania są zakazane (art. 36c ust. 1) lub wykracza poza obszar objęty zgodą
+    właściciela i posiadacza. WKZ będzie obowiązany zgłosić sprzeciw także wtedy,
+    gdy prowadzenie poszukiwań objętych zgłoszeniem spowoduje zagrożenie uszczerbku
+    lub zniszczenia zabytku. W przypadku otrzymania sprzeciwu zgłaszający informował
+    będzie WKZ za pomocą aplikacji o rezygnacji ze zgłoszenia albo będzie mógł zażądać
+    wydania decyzji w sprawie sprzeciwu. W przypadku żądania wydania decyzji, WKZ wyda
+    ją w terminie 14 dni od dnia złożenia żądania.
+•   Wprowadzona zostanie maksymalna długość okresu, w jakim poszukiwania mogą być
+    prowadzone. Będzie to 30 dni liczonych od dnia upływu terminu na wniesienie sprzeciwu
+    przez WKZ.
+•   Doprecyzowane zostaną podawane w zgłoszeniu informacje dotyczące zakresu terenowego
+    poszukiwań – niezbędne będzie podanie numeru działki w ewidencji gruntów i budynków.
+•   Wprowadzony zostanie obowiązek dołączenia do zgłoszenia poszukiwań elektronicznej
+    kopii pisemnej zgody na prowadzenie poszukiwań na ww. terenie, udzielonej przez
+    właściciela i posiadacza nieruchomości. Powyższe ma na celu wyeliminowanie sytuacji
+    konfliktogennych, w których naruszana mogłaby być własność nieruchomości, co było
+    jednym z elementów podnoszonych w głosach sprzeciwu, przekazanych do resortu kultury
+    po przyjęciu nowelizacji z 13 lipca 2023 r.
+•   Ograniczona zostanie liczba oświadczeń, jakie składane są w trakcie zgłoszenia
+    poszukiwań. Brak jest uzasadnienia dla składania przez zgłaszającego oświadczenia, że jest
+    pełnoletni (to będzie wynikało z innych danych przekazywanych w zgłoszeniu) oraz
+    oświadczenia o zobowiązaniu się do zgłaszania znalezionego przedmiotu (naruszenie tego
+    obowiązku jest przedmiotem sankcji w dodawanym art. 116a, a poza tym kara za składanie
+    fałszywych oświadczeń może dotyczyć tylko oświadczeń w sprawach co do faktów
+    przeszłych lub teraźniejszych, a nie przyszłych).
+Projekt precyzuje katalog obszarów, na których zabronione jest prowadzenie poszukiwań,
+określonych w art. 36c ust. 1:
+    •   Uwzględniając wniosek zgłoszony przez Radę Ochrony Dziedzictwa Archeologicznego
+        w trakcie przygotowywania projektu proponuje się, aby poszukiwań nie można było
+        prowadzić w odległości mniejszej niż 100 metrów od zabytków wpisanych do rejestru
+        zabytków i ich otoczenia wpisanego do tego rejestru lub ujętych w ewidencji zabytków.
+        Przyjęta w nowelizacji z 13 lipca 2023 r. strefa 10-metrowa zdaniem środowiska
+        naukowego jest rażąco nieadekwatna ze względu na potrzeby trwałego zachowania
+        zabytków i zapobiegania zagrożeniom mogącym spowodować uszczerbek dla ich
+        wartości. Prowadzenie poszukiwań w tak bliskim sąsiedztwie zabytków prowadzić
+        będzie do licznych, bezpośrednich zagrożeń dla zabytków, w tym w szczególności
+        istniejących stanowisk archeologicznych, wynikających chociażby z niedokładności
+        popularnych narzędzi lokalizacyjnych.
+    •   Dodatkowo proponuje się wykreślenie z tego katalogu obszarów, którym przyznano
+        Znak Dziedzictwa Europejskiego, o którym mowa w decyzji Parlamentu Europejskiego
+        i Rady nr 1194/2011/UE z dnia 16 listopada 2011 r. ustanawiającej działanie Unii
+        Europejskiej na rzecz Znaku Dziedzictwa Europejskiego, jako powielającego inne
+        krajowe formy ochrony prawnej zabytków.
+    •   Doprecyzowano także przepis odnoszący się do zakazu poszukiwań związanych z
+        miejscami pochówku, rezygnując z nieprecyzyjnych w obecnym stanie prawnym pojęć
+        „dawny cmentarz”, „mogiła” i „miejsce kaźni”, które nie posiadają swoich definicji.
+Zmiany wprowadzone projektem do dodawanego nowelizacją art. 36d mają co do zasady
+charakter legislacyjny i są konsekwencją wprowadzenia wyżej opisanych zmian
+merytorycznych. Zmianą merytoryczną wprowadzoną w tym artykule jest rezygnacja z
+dotychczasowego ust. 7 zobowiązującego ministra właściwego do spraw kultury i ochrony
+dziedzictwa narodowego do udostępniania i upowszechniania informacji przestrzennej o
+obszarach, na których zabronione jest prowadzenie poszukiwań. W obecnym stanie i w dłuższej
+perspektywie czasowej takie zobowiązanie jest niemożliwe do realizacji. Kwestię tę będzie
+weryfikował wojewódzki konserwator zabytków, przyjmując zgłoszenie poszukiwań lub
+wnosząc od niego sprzeciw.
+Projekt przewiduje zmianę dodawanych nowelizacją przepisów karnych – art. 109d i art. 109e.
+Proponuje się podwyższenie do 3 lat pozbawienia wolności odpowiedzialności karnej
+w przypadku prowadzenia poszukiwań ukrytych lub porzuconych zabytków ruchomych
+przy użyciu urządzenia elektronicznego lub technicznego na obszarach objętych zakazem
+poszukiwań. Jednocześnie ze względu na to, że w procedurze potwierdzenia zgłoszenia WKZ
+weryfikuje zakres terenowy poszukiwań, konieczne jest wyłączenie odpowiedzialności karnej,
+jeżeli poszukiwania prowadzone są zgodnie z zakresem potwierdzonego zgłoszenia. Nadto,
+zmienia się kolejność przepisów karnych, uwzględniając kolejność przepisów materialnych
+w ustawie, będących podstawą określenia czynów karalnych.
+Wejście w życie nowelizacji z 13 lipca 2023 r. wymaga podjęcia szeregu dodatkowych działań
+związanych z przygotowaniem organów ochrony zabytków do wykonywania nowych zadań.
+Dotyczy to w szczególności:
+•   przygotowania do obsługi aplikacji;
+•   prowadzenia procedur przyznawania nagród i dyplomów;
+•   zapewnienia właściwego zaplecza organizacyjnego, w tym stworzenia sieci magazynów
+    przeznaczonych do przechowywania zabytków archeologicznych pozyskanych w czasie
+    poszukiwań.
+Nowe obowiązki dla służb konserwatorskich wymagać będą znaczącego wzmocnienia
+kadrowego, o co najmniej jednego pracownika w każdym oddziale (49), a także dwóch osób w
+resorcie kultury, co łącznie daje minimum 51 nowych etatów. Do ich zadań należeć będzie:
+•   bieżąca obsługa aplikacji;
+•   badanie poprawności zgłoszeń poszukiwań w terminie 21 dni roboczych od dnia
+    przekazania zgłoszenia;
+•   prowadzenie postepowań związanych ze zgłaszaniem sprzeciwów i wydawania decyzji
+    administracyjnych w tych sprawach;
+•   niezwłoczne dokonywanie oględzin pozyskanych przedmiotów oraz miejsca ich
+    pozyskania w celu oceny, czy stanowią one zabytek, art. 33a ust. 3;
+•   organizowanie badań archeologicznych w miejscu pozyskania zabytków, jeśli okażą się one
+    niezbędne, art. 33a ust. 3;
+•   prowadzenie przez resort kultury i wojewódzkich konserwatorów zabytków postępowań
+    w sprawie przyznania nagród i dyplomów odkrycie, znalezienie lub pozyskanie zabytku,
+    art. 34;
+•   poszukiwanie     instytucji,   które   zapewnią     trwałe   przechowanie,   inwentaryzację
+    i konserwację oraz udostępnianie w celach naukowych zabytków pozyskanych w wyniku
+    poszukiwań, art 35 ust. 3 w zw. z art. 35 ust. 4.
+Powyższe argumenty przemawiają za tym, aby wejście w życie nowelizacji z 13 lipca 2023 r.
+zostało odsunięte w czasie do 1 stycznia 2028 r. Takie wydłużenie vacatio legis zapewni
+właściwe przygotowanie do wdrożenia nowych regulacji. Ze względu na to, że projekt jest
+tak zwaną „nowelizacją nowelizacji”, zgodnie z § 91 ust. 3 „Zasad techniki prawodawczej”
+musi on wejść w życie z dniem wejścia w życie nowelizacji z 13 lipca 2023 r., tj. z dniem 1
+stycznia 2027 r.
+Niezależnie od powyższego podkreślić należy, że według wyżej przedstawionych szacunków
+wejście w życie nowelizacji z 13 lipca 2023 r. w obecnym jej brzmieniu może skutkować
+wydatkami budżetowymi zakładanymi pierwotnie w wysokości ponad 6,5 mld zł rocznie tylko
+z tytułu nagród pieniężnych. Przyjęcie proponowanej „nowelizacji nowelizacji” ograniczy
+te skutki do średnio 15 mln zł rocznie.
+Ze względu na charakter proponowanych zmian nie ma możliwości podjęcia alternatywnych
+rozwiązań w stosunku do uchwalenia proponowanej ustawy.
+Projekt ustawy jest zgodny z prawem Unii Europejskiej.
+Projekt ustawy nie wymaga przedstawiania organom i instytucjom Unii Europejskiej w celu
+uzyskania opinii, dokonania powiadomienia, konsultacji albo uzgodnienia. W szczególności,
+zgodnie z art. 2 ust. 1 decyzji Rady 98/415/WE z dnia 29 czerwca 1998 r. w sprawie konsultacji
+Europejskiego Banku Centralnego udzielanych władzom krajowym w sprawie projektów
+przepisów prawnych (Dz. Urz. WE L 189 z 03.07.1998, str. 42; Dz. Urz. UE Polskie wydanie
+specjalne rozdz. 1, t. 1, str. 446) projekt ustawy nie wymaga zasięgnięcia opinii Europejskiego
+Banku Centralnego, ponieważ nie wpływa na stabilność instytucji finansowych i rynków.
+Projekt ustawy nie dotyczy majątkowych praw i obowiązków przedsiębiorców oraz nie wpływa
+na działalność mikroprzedsiębiorców, małych i średnich przedsiębiorców.
+Projektowana ustawa nie podlega notyfikacji zgodnie z trybem przewidzianym w przepisach
+rozporządzenia Rady Ministrów z dnia 23 grudnia 2002 r. w sprawie sposobu funkcjonowania
+krajowego systemu notyfikacji norm i aktów prawnych (Dz. U. poz. 2039 oraz 2004 r. poz.
+597).
+Projekt będzie miał dodatni wpływ na sektor finansów publicznych. Zmiana w okresie vacatio
+legis nowelizacji ustawy z dnia 13 lipca 2023 r. spowoduje uniknięcie kosztów związanych z
+obowiązkiem wypłat nagród pieniężnych dla osób, które pozyskały zabytek w ramach
+poszukiwania przy użyciu urządzeń elektronicznych lub technicznych, co szacowane było na
+kwotę 6,5 mld zł rocznie, do sumy ok. 15 mln zł rocznie na pokrycie całości kosztów wejścia
+w życie nowelizowanej ustawy.
+Przewiduje się pokrycie kosztów ze środków budżetu Państwa w części 24 – Kultura i ochrona
+dziedzictwa narodowego (resort kultury i budżet wojewodów w zakresie finansowania
+wojewódzkich urzędów ochrony zabytków), a także ze środków jednostek samorządowych w
+zakresie finansowania muzeów przechowujących pozyskane zabytki, dla których są
+organizatorami.
+W latach 2028–2039 maksymalny limit wydatków przeznaczonych na wykonywanie zadań
+wynikających z niniejszej ustawy wynosi 153 958 574 zł, z tego:
+1)   w 2028 r. – 21 414 748 zł;
+2)   w 2029 r. – 14 193 223 zł;
+3)   w 2030 r. – 14 317 829 zł
+4)   w 2031 r. – 14 446 068 zł;
+5)   w 2032 r. – 14 578 047 zł;
+6)   w 2033 r. – 14 713 875 zł;
+7)   w 2034 r. – 14 853 665 zł;
+8)   w 2035 r. – 14 997 534 zł;
+9)   w 2036 r. – 15 145 599 zł;
+10) w 2037 r. – 15 297 986 zł.
+                      DEKLAROWANE SKUTKI REGULACJI (DSR)
+                               projektu ustawy
+
+Informacja o projekcie
+   a) Tytuł projektu:
+ ustawa zmieniająca ustawę o zmianie ustawy o ochronie zabytków i opiece nad zabytkami
+
+
+   b) Przedstawiciel wnioskodawcy:
+
+     Poseł Michał Pyrzyk
+
+
+
+I. Część wstępna
+[1] Zwięzły opis zidentyfikowanego problemu i proponowanych rozwiązań.
+ Ustawa z dnia 13 lipca 2023 r. o zmianie ustawy o ochronie zabytków i opiece nad zabytkami (Dz. U.
+ poz. 1904, z 2024 r. poz. 647 oraz z 2025 r. poz. 537), która wchodzi w życie 1 stycznia 2027 r.:
+  • przyjęła zbyt liberalne zasady prowadzenia amatorskich poszukiwań ukrytych lub porzuconych
+       zabytków ruchomych przy użyciu urządzeń elektronicznych lub technicznych, co powoduje
+       zagrożenie dla prawidłowego wykonywania zadań państwa w zakresie ochrony dziedzictwa,
+  • rozszerzyła istotnie zakres nagród pieniężnych przyznawanych w związku z odkryciem,
+       znalezieniem lub pozyskaniem zabytków archeologicznych, co skutkować będzie znacznym
+       zwiększeniem wydatków budżetowych,
+  • nie zawiera przepisów, które ze względu na charakter regulowania praw i obowiązków obywateli
+       powinny być wprowadzone na poziomie ustawowym, czyniąc ją tym samym niewykonalną,
+  • nie zawiera przepisów gwarantujących organom ochrony zabytków prawidłowe wykonywanie
+       swoich zadań, wynikające m.in. z art. 5 Konstytucji RP.
+ Wejście w życie ustawy z dnia 13 lipca 2023 r. o zmianie ustawy o ochronie zabytków i opiece nad
+ zabytkami z dniem 1 stycznia 2027 r. nie zapewnia odpowiedniego okresu na prawidłowe wdrożenie
+ nowych regulacji.
+ Konieczna jest nowelizacja ustawy z dnia 13 lipca 2023 r. o zmianie ustawy o ochronie zabytków i
+ opiece nad zabytkami przez wprowadzenie zmian gwarantujących zachowanie warunków prawnych,
+ organizacyjnych i finansowych umożliwiających trwałe zachowanie zabytków przez:
+  1) dodanie przepisów niezbędnych dla umożliwienia wojewódzkim konserwatorom zabytków
+       wydania sprzeciwu wobec zgłoszenia poszukiwań ukrytych lub porzuconych zabytków
+       ruchomych przy użyciu urządzeń elektronicznych lub technicznych w drodze sprzeciwu, a także
+       doprecyzowujących obowiązki poszukiwaczy związanych ze zgłaszaniem poszukiwań i strefy
+       zakazu poszukiwań,
+  2) ograniczenie kręgu osób uprawnionych do nagród pieniężnych za odkrycie, znalezienie lub
+       pozyskanie zabytku archeologicznego,
+  3) dodanie i doprecyzowanie istniejących przepisów dotyczących postępowań w sprawie
+       przyznawania nagród pieniężnych i dyplomów,\
+  4) zapewnienie właściwego okresu dostosowawczego na wdrożenie nowelizacji przez wydłużenie
+       okresu vacatio legis ustawy z dnia 13 lipca 2023 r. o zmianie ustawy o ochronie zabytków i
+       opiece nad zabytkami do dnia 1 stycznia 2028 r.
+ Niezależnie od sygnalizowanych wielokrotnie zagrożeń wynikających z wdrożenia ustawy z 13 lipca
+ 2023 r. w niezmienionym kształcie, resort kultury zobowiązany był podjąć intensywne prace nad
+ wymaganą ww. przepisami aplikacją do zgłaszania poszukiwań, które nadal nie zostało opracowane.
+ Wydaje się jednak, że budowa tak innowacyjnego narzędzia na potrzeby tylko jednej grupy
+ społecznej może wywoływać uzasadnione obawy o sposób dysponowania środkami publicznymi.
+ Pilna interwencja legislacyjna pozwoli nie tylko uniknąć katastrofy budżetowej i eskalacji silnego
+ konfliktu społecznego ze środowiskami naukowymi krytykującymi merytoryczne założenia ustawy z
+ 13 lipca 2023 r., ale także zapewnić sprawniejszą realizację zadań publicznych: planowana aplikacja
+ mobilna mogłaby zostać poszerzona tak, aby służyć nie tylko amatorskim poszukiwaczom, lecz
+ również właścicielom zabytków, którzy zgodnie z ustawą z dnia 9 października 2025 r. (Dz.U. z 2025
+ r. poz. 1673), zamiast uzyskiwania pozwoleń na działania przy obiektach zabytkowych mogą
+ dokonywać wyłącznie ich zgłoszeń. To drastycznie podniesie efektywność wydatkowania publicznych
+ środków. Szerzej dostępna aplikacja stanie się wówczas innowacyjnym rozwiązaniem w zakresie
+ cyfryzacji procesów administracyjnych w zakresie ochrony dziedzictwa na skalę krajową.
+
+[2] Czy były rozważane rozwiązania alternatywne?
+   ➢ Tak
+   ➢ Nie
+ Ze względu na charakter proponowanych zmian nie ma możliwości podjęcia alternatywnych
+ rozwiązań w stosunku do uchwalenia proponowanej ustawy.
+
+
+II. Wymogi określone w art. 34 ust. 2 pkt 3–5 regulaminu Sejmu
+[3] Jakie są przewidywane skutki prawne projektowanych rozwiązań?
+ Przepisy ustawy z 13 lipca 2023 r. nie przewidują żadnej procedury, której skutkiem byłoby zakazanie
+ poszukiwań przed ich rozpoczęciem. Oznacza to, że Państwo pozbawiono jakichkolwiek środków
+ prawnych pozwalających zapobiec negatywnym skutkom poszukiwań prowadzonych na podstawie
+ zgłoszenia, co stanowi oczywiste naruszenie art. 5 Konstytucji RP. Taki stan powodować będzie
+ realne zagrożenie dla dziedzictwa kulturowego. W Europie większość krajów wymaga jakiejś formy
+ uzyskania zezwolenia lub obligatoryjnej rejestracji poszukiwaczy. W UE są też kraje (np. Austria,
+ Grecja), w których korzystanie z wykrywaczy metali jest - poza nielicznymi wyjątkami - dozwolone
+ tylko dla profesjonalnych badaczy. Nadto, należy podkreślić, że przyjęte w ww. ustawie rozwiązania
+ mają także inne istotne wady, o charakterze merytorycznym i legislacyjnym, których efektem będą
+ zwiększone wydatki budżetu państwa (nawet 6,5 mld zł na same nagrody finansowe za pozyskanie
+ zabytków archeologicznych o szczególnej wartości), jak też wątpliwości interpretacyjne związane z
+ ich stosowaniem w praktyce. Dlatego celem przedstawionego projektu zmiany tej ustawy jest:
+  • wprowadzenie zmian gwarantujących warunki prawne, organizacyjne i finansowe umożliwiające
+     trwałe zachowanie zabytków,
+  • obniżenie skutków finansowych dla budżetu z ponad 6,5 mld zł do poziomu ok.5 mln zł rocznie,
+  • doprecyzowanie przepisów,
+  • zapewnienie właściwego okresu dostosowawczego na wdrożenie nowelizacji.
+ Zaproponowane rozwiązania pozwolą organom Państwa wypełniać zobowiązanie wynikające z art.
+ 5 Konstytucji RP. Konieczność prawidłowego wdrożenia rozwiązań, głównie w zakresie
+ organizacyjnym i technicznym, przemawia za tym, aby wejście w życie nowelizacji z 13 lipca 2023 r.
+ zostało odsunięte w czasie do 1 stycznia 2028 r. Takie wydłużenie vacatio legis zapewni właściwe
+ przygotowanie do wdrożenia nowych regulacji. Ze względu na to, że projekt jest tak zwaną
+ „nowelizacją nowelizacji”, zgodnie z § 91 ust. 3 „Zasad techniki prawodawczej” musi on wejść w życie
+ z dniem wejścia w życie nowelizacji z 13 lipca 2023 r., tj. z dniem 1 stycznia 2027 r.
+ Projektowana ustawa nie podlega notyfikacji zgodnie z trybem przewidzianym w przepisach
+ rozporządzenia Rady Ministrów z dnia 23 grudnia 2002 r. w sprawie sposobu funkcjonowania
+ krajowego systemu notyfikacji norm i aktów prawnych (Dz. U. poz. 2039 oraz 2004 r. poz. 597).
+
+
+[4] Jakie są przewidywane skutki społeczne projektowanych rozwiązań?
+ Skutki społeczne będą dotyczyły wyłącznie osób amatorsko poszukujących ukrytych lub porzuconych
+ zabytków ruchomych przy użyciu urządzeń elektronicznych lub technicznych. Zgodnie z informacjami
+ udostępnianymi przez Polski Związek Eksploratorów, do Związku należy ok. 3000 osób. Zakładając,
+ że wszystkich osób prowadzących poszukiwania, niezrzeszonych, jest 10 razy więcej, liczbę
+ poszukiwaczy przyjęto na poziomie ok. 30 tys. osób. Osoby te będą zgodnie z założeniami ustawy z
+ 13 lipca 2023 r. zobowiązane do zgłaszania prowadzenia poszukiwań ukrytych lub porzuconych
+ zabytków ruchomych przy użyciu urządzeń elektronicznych lub technicznych przy użyciu aplikacji
+ oraz przestrzegania przepisów obowiązujących w tym zakresie. Zgodnie z deklaracjami wyrażanymi
+ przez przedstawicieli tego środowiska podczas Forum Ochrony Dziedzictwa w Kancelarii Prezydenta
+ RP (15 lipca 2026 r.), osoby te prowadzą poszukiwania hobbystycznie, nie oczekując wynagrodzenia,
+ a wyłącznie uznania ich zasług, stąd ustawa w celu ograniczenia skutków finansowych dla Państwa
+ przewiduje rezygnację z finansowego nagradzania poszukiwaczy za pozyskane zabytki
+ archeologiczne, które zgodnie z obowiązującym prawem stanowią własność Skarbu Państwa,
+ proponując przyznawanie dyplomów w uznaniu prawidłowych postaw w przypadku pozyskania
+ zabytków o szczególnej wartości dla nauki i historii.
+
+
+[5] Jakie są przewidywane skutki gospodarcze projektowanych rozwiązań?
+Nie przewiduje się skutków gospodarczych projektowanych rozwiązań. Projektowane zmiany nie będą
+miały wpływu na konkurencyjność gospodarki i przedsiębiorczość, w tym na mikroprzedsiębiorców,
+małych i średnich przedsiębiorców (MŚP).
+
+
+[6] Jakie są przewidywane skutki finansowe projektowanych rozwiązań,
+w szczególności wpływ na sektor finansów publicznych, w tym na budżet państwa
+i budżety jednostek samorządu terytorialnego?
+ Projekt de facto będzie miał dodatni wpływ na sektor finansów publicznych. Zmiana w okresie vacatio
+ legis nowelizacji ustawy z dnia 13 lipca 2023 r. spowoduje uniknięcie kosztów związanych z
+ obowiązkiem wypłat nagród pieniężnych dla osób, które pozyskały zabytek w ramach poszukiwania
+ przy użyciu urządzeń elektronicznych lub technicznych, co szacowane było na kwotę 6,5 mld zł
+ rocznie, do sumy ok. 15 mln zł rocznie na pokrycie całości kosztów wejścia w życie nowelizowanej
+ ustawy.
+
+
+[7] Wykaz źródeł finansowania, jeśli projekt ustawy pociąga za sobą obciążenie
+budżetu państwa lub budżetów jednostek samorządu terytorialnego.
+ Przewiduje się pokrycie kosztów ze środków budżetu Państwa w części 24 – Kultura i ochrona
+ dziedzictwa narodowego (resort kultury i budżet wojewodów w zakresie finansowania wojewódzkich
+ urzędów ochrony zabytków), a także ze środków jednostek samorządowych w zakresie finansowania
+ muzeów przechowujących pozyskane zabytki, dla których są organizatorami.
+
+
+[8] Czy projekt ustawy podlega procedurze notyfikacyjnej?
+   ➢ Nie
+   Tak, ponieważ:
+   ➢ określa plan przyznania lub zmiany pomocy państwa (art. 108 ust. 3 Traktatu
+     o funkcjonowaniu Unii Europejskiej);
+   ➢ zawiera przepisy techniczne (dyrektywa (UE) 1535/2015);
+   ➢ dotyczy dziedziny podlegającej kompetencji Europejskiego Banku Centralnego
+     (art. 127 ust. 4 tiret drugie TfUE);
+   ➢ ma zastosowanie do usług świadczonych przez usługodawców (dyrektywa
+     2006/123/WE);
+   ➢ dotyczy innych niż wymienione wyżej dziedzin objętych procedurą
+     notyfikacyjną.
+III. Wymogi określone w art. 34 ust. 2a i 2b regulaminu Sejmu
+[9] Czy projekt ustawy zawiera przepisy określające zasady podejmowania,
+wykonywania lub zakończenia działalności gospodarczej (art. 34 ust. 2a regulaminu
+Sejmu)?
+   ➢ Nie
+   ➢ Tak
+
+
+[10] Czy wdrożenie projektowanych przepisów spowoduje obciążenia administracyjne
+mikroprzedsiębiorców, małych i średnich przedsiębiorców (art. 34 ust. 2a regulaminu
+Sejmu)?
+   ➢ Nie
+   ➢ Tak
+
+
+[11] Czy projekt ustawy zawiera przepisy regulacyjne lub określa wymogi dotyczące
+świadczenia usług transgranicznych w rozumieniu ustawy z dnia 22 grudnia 2015 r.
+o zasadach uznawania kwalifikacji zawodowych nabytych w państwach członkowskich
+Unii Europejskiej (art. 34 ust. 2b regulaminu Sejmu)?
+   ➢ Nie
+   ➢ Tak
+

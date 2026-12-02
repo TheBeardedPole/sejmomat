@@ -1,0 +1,1203 @@
+                                                                      Druk nr 3412
+                                                                Warszawa, 1 września 2026 r.
+          SEJM
+RZECZYPOSPOLITEJ POLSKIEJ
+        X kadencja
+                                                             Pan
+                                                             Włodzimierz Czarzasty
+                                                             Marszałek Sejmu
+                                                             Rzeczypospolitej Polskiej
+
+
+         Na podstawie art. 118 ust. 1 Konstytucji Rzeczypospolitej Polskiej i na podstawie
+ art. 32 ust. 2 regulaminu Sejmu niżej podpisani posłowie wnoszą projekt ustawy:
+
+  - o Komisji do spraw zbadania funkcjonowania,
+   organizacji, zarządzania podmiotów i platform
+   świadczących usługi w zakresie kryptoaktywów
+   oraz działań i zaniechań organów i instytucji
+   publicznych wobec tych podmiotów i platform.
+      Do reprezentowania wnioskodawców w pracach nad projektem ustawy
+ upoważniamy panią poseł Małgorzatę Wassermann.
+
+
+ (-) Andrzej Adamczyk;          (-) Waldemar Andzel;       (-) Dorota Arciszewska-
+ Mielewczyk; (-) Iwona Ewa Arent; (-) Marek Ast; (-) Piotr Babinetz; (-) Barbara
+ Bartuś; (-) Mariusz Błaszczak; (-) Rafał Bochenek; (-) Joanna Borowiak; (-) Kamil
+ Bortniczuk; (-) Lidia Burzyńska; (-) Kazimierz Bogusław Choma; (-) Tadeusz
+ Chrzan; (-) Witold Wojciech Czarnecki; (-) Lidia Czechak; (-) Katarzyna
+ Czochara; (-) Zbigniew Dolata; (-) Jan Michał Dziedziczak; (-) Magdalena Filipek-
+ Sobczak;     (-) Kazimierz      Gołojuch;    (-) Mariusz    Gosek;    (-) Agnieszka
+ Górska; (-) Marcin Grabowski; (-) Kazimierz Gwiazdowski; (-) Czesław
+ Hoc; (-) Paweł Hreniak; (-) Michał Jach; (-) Piotr Kaleta; (-) Andrzej
+ Kosztowniak; (-) Henryk Kowalczyk; (-) Michał Kowalski; (-) Bartosz Józef
+ Kownacki; (-) Piotr Król; (-) Marek Kuchciński; (-) Zbigniew Krzysztof
+ Kuźmiuk; (-) Ewa Leniart; (-) Joanna Lichocka; (-) Marek Matuszewski; (-) Anna
+ Milczanowska; (-) Jan Mosiński; (-) Michał Moskal; (-) Bogumiła Olbryś; (-) Jacek
+ Osuch; (-) Szymon Pogoda; (-) Urszula Rusecka; (-) Paweł Sałek; (-) Józefa
+ Szczurek-Żelazko;      (-) Stanisław    Szwed;     (-) Jacek   Świat;     (-) Robert
+ Telus;      (-) Marcin       Warchoł;      (-) Jan     Warzecha;      (-) Małgorzata
+ Wassermann; (-) Teresa Wilk; (-) Grzegorz Woźniak.
+
+
+               Tłoczono z polecenia Marszałka Sejmu Rzeczypospolitej Polskiej
+                                                                                   Projekt
+
+                                    USTAWA
+                                    z dnia …
+      o Komisji do spraw zbadania funkcjonowania, organizacji, zarządzania
+podmiotów i platform świadczących usługi w zakresie kryptoaktywów oraz działań i
+   zaniechań organów i instytucji publicznych wobec tych podmiotów i platform
+
+
+    Art. 1. Ustawa określa:
+ 1) zadania i kompetencje Komisji do spraw zbadania funkcjonowania, organizacji,
+     zarządzania podmiotów i platform świadczących usługi w zakresie kryptoaktywów
+     oraz działań i zaniechań organów i instytucji publicznych wobec tych podmiotów i
+     platform, zwanej dalej "Komisją";
+ 2) szczególny tryb postępowania w przedmiocie zbadania funkcjonowania, organizacji,
+     zarządzania oraz zgodności z prawem działalności podmiotów i platform
+     świadczących usługi w zakresie kryptoaktywów, a także działań i zaniechań organów
+     i instytucji publicznych wobec tych podmiotów i platform, w szczególności w zakresie
+     nadzoru, kontroli, rejestracji, udzielania licencji, przeciwdziałaniu nadużyciom oraz
+     ochroną interesów klientów tych podmiotów i platform;
+ 3) sposób prowadzenia przez Komisję działalności informacyjnej i prewencyjnej
+     dotyczących zbadania funkcjonowania, organizacji, zarządzania oraz zgodności z
+     prawem działalności podmiotów i platform świadczących usługi w zakresie
+     kryptoaktywów, a także działań i zaniechań organów i instytucji publicznych wobec
+     tych podmiotów i platform, w szczególności w zakresie nadzoru, kontroli, rejestracji,
+     udzielania licencji, przeciwdziałaniu nadużyciom oraz ochroną interesów klientów
+     tych podmiotów i platform.
+
+    Art. 2. Ilekroć w ustawie jest mowa o:
+    1) kryptoaktywie – rozumie się przez to kryptoaktywo w rozumieniu art. 3 ust. 1 pkt
+        5 rozporządzenia Parlamentu Europejskiego i Rady (UE) 2023/1114 z dnia 31 maja
+        2023 r. w sprawie rynków kryptoaktywów oraz zmiany rozporządzeń (UE) nr
+        1093/2010 i (UE) nr 1095/2010 oraz dyrektyw 2013/36/UE i (UE) 2019/1937 (Dz.
+        Urz. UE L 150 z 09.06.2023, str. 40, z późn. zm.), zwanego dalej „rozporządzeniem
+        2023/1114”;
+       2) usłudze w zakresie kryptoaktywów – rozumie się przez to, usługę w zakresie
+          kryptoaktywów w rozumieniu art. 3 ust. 1 pkt 16 rozporządzenia 2023/1114, a także
+          emisję, ofertę publiczną;
+       3) platformie świadczącącej usługi w zakresie kryptoaktywów – rozumie się przez to
+          system teleinformatyczny, giełdę, serwis internetowy lub aplikację, za
+          pośrednictwem których są świadczone usługi w zakresie kryptoaktywów, w
+          szczególności usługi polegające na przechowywaniu kryptoaktywów lub środków
+          pieniężnych, wymianie kryptoaktywów na środki pieniężne lub inne kryptoaktywa,
+          wykonywaniu      zleceń     związanych   z   kryptoaktywami,     przyjmowaniu      i
+          przekazywaniu zleceń, doradztwie lub zarządzaniu portfelem kryptoaktywów;
+       4) organie i instytucji publicznej – rozumie się przez to organ administracji rządowej,
+          inny organ lub podmiot wykonujący zadania z zakresu administracji publicznej sąd,
+          prokuraturę, organy nadzoru finansowego oraz organy powołane do ścigania
+          przestępstw;
+       5) kliencie – rozumie się przez to klienta w rozumieniu art. 3 ust. 1 pkt 39
+          rozporządzenia 2023/1114.
+
+       Art. 3. 1. Komisja jest organem stojącym na straży interesu publicznego w zakresie
+funkcjonowania, organizacji, zarządzania podmiotów i platform świadczących usługi w
+zakresie zbadania kryptoaktywów oraz działań i zaniechań organów i instytucji publicznych
+wobec tych podmiotów i platform.
+       2. Komisja bada w szczególności, czy działania organów i instytucji publicznych były
+zgodne z zasadą ochrony interesu publicznego oraz obowiązkiem zapewnienia bezpieczeństwa
+klientów i uczestników rynku.
+       3. Obsługę merytoryczną, prawną, organizacyjno-techniczną oraz kancelaryjno-
+biurową Komisji zapewnia Kancelaria Sejmu.
+       4. Wydatki związane z działalnością Komisji są pokrywane z budżetu państwa z części,
+której dysponentem jest Szef Kancelarii Sejmu.
+
+       Art. 4. 1. Komisja prowadzi czynności sprawdzające mające na celu zbadanie
+funkcjonowania, organizacji, zarządzania oraz zgodności z prawem działalności podmiotów i
+platform świadczących usługi w zakresie kryptoaktywów, a także działań i zaniechań organów
+i instytucji publicznych wobec tych podmiotów i platform, w szczególności w zakresie
+nadzoru, kontroli, rejestracji, udzielania licencji, przeciwdziałaniu nadużyciom oraz ochroną
+interesów klientów tych podmiotów i platform, w tym:
+       1) prawidłowości funkcjonowania podmiotów i platform świadczących usługi w
+           zakresie kryptoaktywów, w szczególności w zakresie przestrzeganie przepisów
+           rozporządzenia 2023/1114 oraz innych przepisów prawa Unii Europejskiej i prawa
+           krajowego mających zastosowanie do rynku kryptoaktywów;
+       2) bezpieczeństwa środków pieniężnych i kryptoaktywów powierzonych przez
+           klientów oraz danych klientów;
+       3) zasad prowadzenia przez podmioty świadczące usługi w zakresie kryptoaktywów
+           rachunków klientów i ewidencji ich aktywów;
+       4) zasad wykonywania zleceń, wpłat, wypłat środków, transferów, rozliczania
+           transakcji oraz innych operacji dotyczących kryptoaktywów;
+       5) prawidłowości funkcjonowania i stosowania przez podmioty świadczące usługi w
+           zakresie kryptoaktywów oraz podmioty prowadzące platformy świadczące usługi w
+           zakresie kryptoaktywów systemu kontroli wewnętrznej, procedur wewnętrznych
+           oraz innych dokumentów określających prawa i obowiązki klientów;
+       6) prawidłowości stosowania przez podmioty świadczące usługi w zakresie
+           kryptoaktywów oraz podmioty prowadzące platformy świadczące usługi w zakresie
+           kryptoaktywów procedur w zakresie bezpieczeństwa, cyberbezpieczeństwa oraz
+           przeciwdziałania cyberprzestępczości;
+       7) prawidłowości wykonywania przez właściwe organy i instytucje publiczne
+           czynności związanych nadzorem, kontrolą i monitorowaniem działalności
+           podmiotów i platform świadczących usługi w zakresie kryptoaktywów;
+       8) prawidłowości podejmowania przez organy i instytucje publiczne czynności w
+           związku z informacjami o możliwych naruszeniach prawa, nadużyciach lub innych
+           nieprawidłowościach dotyczących rynku kryptoaktywów;
+       9) współpracy organów i instytucji publicznych z właściwymi organami innych
+           państw oraz organami i instytucjami Unii Europejskiej;
+       10) procedur dotyczących identyfikacji i weryfikacji klientów;
+       11) procedur dotyczących przeciwdziałania praniu pieniędzy i finansowaniu
+           terroryzmu oraz przeciwdziałania oszustwom i innym nadużyciom;
+       12) przestrzegania praw i interesów klientów podmiotów i platform świadczących
+           usługi w zakresie kryptoaktywów, w tym mechanizmów ochrony klientów przed
+           utratą środków lub kryptoaktywów;
+        13) sposobu informowania klientów o ryzyku związanym z kryptoaktywami;
+        14) prawidłowości działań marketingowych i informacyjnych, w szczególności
+            kompletności i przejrzystości przekazywania klientom tych informacji;
+        15) sposobu reagowania podmiotów świadczących usługi w zakresie kryptoaktywów
+            oraz organów i instytucji publicznych na utratę płynności, problemy techniczne lub
+            inne zdarzenia nadzwyczajne;
+        16) sposobu zabezpieczania środków klientów w przypadku zaprzestania świadczenia
+            usług w zakresie kryptoaktywów.
+        2. W celu realizacji zadań, o których mowa w ust. 1 Komisja może zwrócić się do
+właściwych organów państw członkowskich Unii Europejskiej i państw trzecich o:
+        1) przekazanie informacji, dokumentów, danych i materiałów dotyczących podmiotów
+i platform świadczących usługi w zakresie kryptoaktywów, w zakresie niezbędnym do
+realizacji tych zadań,
+        2) przeprowadzenie określonych czynności przez właściwy organ państwa
+członkowskiego Unii Europejskiej lub państwa trzeciego, w zakresie dopuszczalnym przez
+prawo tego państwa.
+
+
+     Art. 5. 1. Komisja podejmuje działania mające na celu zapewnienie niezwłocznej reakcji
+organów władzy publicznej oraz innych organizacji i podmiotów w związku z ujawnieniem
+nieprawidłowości, uchybień lub zaniechań przy wykonywaniu zadań, o których mowa w art.
+4.
+     2. W zakresie, o którym mowa w ust. 1, Komisja:
+        1) zawiadamia właściwe organy, organizacje i podmioty o stwierdzonych
+            nieprawidłowościach, uchybieniach, zaniechaniach lub podejrzeniu popełnienia
+            przestępstwa w celu wszczęcia postępowania, w tym karnego lub dyscyplinarnego;
+        2) monitoruje działania podejmowane przez właściwe organy, organizacje i podmioty
+            na podstawie zawiadomień Komisji.
+        3. W celu realizacji zadania, o którym mowa w ust. 2 pkt 2 Komisja może zwracać się
+do organów, organizacji, instytucji lub podmiotów, o których mowa w ust. 1, o przedstawienie
+informacji o podjętych przez nie działaniach. Organy, organizacje i podmioty, o których mowa
+w ust. 1, powiadamiają niezwłocznie Komisję o podjętych działaniach, środkach lub zajętym
+stanowisku albo sposobie zakończenia postępowania.
+       Art. 6. 1. Komisja prowadzi działalność informacyjną i prewencyjną.
+   2. W zakresie, o którym mowa w ust. 1, Komisja:
+       1) przygotowuje i przedstawia raporty ze swojej działalności zawierające wyniki
+przeprowadzonych czynności sprawdzających przez Komisję;
+       2) przedstawia właściwym organom i podmiotom wnioski i rekomendacje w zakresie
+zapewnienia prawidłowego funkcjonowania, organizacji, zarządzania podmiotów i platform
+świadczących usługi w zakresie kryptoaktywów oraz usprawnienia działań organów i instytucji
+publicznych wobec tych podmiotów i platform, a także podejmuje działania umożliwiające
+pociągnięcie do odpowiedzialności osób odpowiedzianych za funkcjonowanie, organizację,
+zarządzanie podmiotami i platformami świadczącymi usługi w zakresie kryptoaktywów oraz
+organów i instytucji publicznych odpowiedzialnych za uchybienia lub zaniechania w zakresie
+nadzoru, kontroli, rejestracji, udzielania licencji, przeciwdziałaniu nadużyciom oraz ochroną
+interesów klientów tych podmiotów i platform;
+       3) wnosi do rozpatrzenia przez Radę Ministrów przygotowane przez Komisję projekty
+dokumentów oraz rekomendacje, mające na celu usprawnienie działań organów władzy
+publicznej, a także organów i instytucji publicznych, o których mowa w art. 2 pkt 4 w zakresie
+zapewnienia przez nie prawidłowego nadzoru, kontroli, przeciwdziałania nadużyciom oraz
+ochrony interesów klientów podmiotów i platform świadczących usługi w zakresie
+kryptoaktywów;
+       4) opiniuje projekty aktów normatywnych dotyczące zakresu działania Komisji.
+
+       Art. 7. 1. Komisja przetwarza wszelkie informacje niezbędne do realizacji jej
+ustawowych zadań, w tym dane osobowe, o których mowa w art. 9 ust. 1 i art. 10
+rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w
+sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie
+swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (ogólne
+rozporządzenie o ochronie danych) (Dz. Urz. UE L 119 z 04.05.2016, str. 1, z późn. zm.).
+       2. Komisja w celu realizacji zadań wynikających z ustawy może przetwarzać dane o
+osobie uzyskane na podstawie art. 15, art. 17, art. 18 lub art. 19 bez wiedzy i zgody osoby,
+której te dane dotyczą.
+
+
+       Art. 8. 1. Komisja w zakresie swojej działalności jest organem niezależnym od innych
+organów władzy państwowej.
+       2. W skład Komisji wchodzi 15 członków powoływanych i odwoływanych przez Sejm,
+spośród osób zgłoszonych w trybie, o którym mowa w ust. 6-7, w tym:
+       1) trzy osoby posiadające wyższe wykształcenie prawnicze;
+       2) trzy osoby posiadające wiedzę i co najmniej 5-letnie doświadczenie w zakresie
+cyberbezpieczeństwa, informatyki lub bezpieczeństwa teleinformatycznego;
+       3) trzy osoby posiadające wiedzę i co najmniej 5-letnie doświadczenie w zakresie
+przeciwdziałania praniu pieniędzy oraz finansowaniu terroryzmu;
+       4) trzy osoby posiadające wiedzę i co najmniej 5-letnie doświadczenie w zakresie rynku
+finansowego, kryptoaktywów;
+       5) trzy osoby posiadające wiedzę i co najmniej 5-letnie doświadczenie w zakresie
+ochrony praw konsumentów lub ochrony klientów rynku finansowego;
+       3. W skład Komisji może zostać powołana osoba, która:
+       1) ma obywatelstwo polskie i korzysta z pełni praw publicznych;
+       2) posiada pełną zdolność do czynności prawnych;
+       3) nie była prawomocnie skazana za umyślne przestępstwo lub umyślne przestępstwo
+skarbowe;
+       4) cieszy się nieposzlakowaną opinią;
+       5) nie była lub nie jest zatrudniona na podstawie umowy o pracę, lub nie świadczyła
+lub nie świadczy pracy na podstawie umowy cywilnoprawnej lub innej umowy na rzecz
+podmiotów lub platform świadczących usługi w zakresie kryptoaktywów, w szczególności nie
+była lub nie jest osobą uprawnioną do kierowania tymi podmiotami lub platformami i ich
+reprezentowania na zewnątrz, nie była lub nie jest członkiem zarządu, rady nadzorczej w tych
+podmiotach lub platformach;
+       6) nie była lub nie jest zatrudniona na podstawie umowy o pracę, lub nie świadczyła
+lub nie świadczy pracy na podstawie umowy cywilnoprawnej lub innej umowy w organie lub
+instytucji publicznej, których działalność podlega badaniu Komisji;
+       7) wyraziła zgodę na kandydowanie;
+       7) nie posiada interesu w działalności podmiotu lub platformy świadczących usługi w
+zakresie kryptoaktywów, objętego postępowaniem Komisji;
+       8) w okresie od dnia 22 lipca 1944 r. do dnia 31 lipca 1990 r. nie pracowała i nie służyła
+w organach bezpieczeństwa państwa w rozumieniu art. 2 ustawy z dnia 18 października 2006
+r. o ujawnianiu informacji o dokumentach organów bezpieczeństwa państwa z lat 1944-1990
+oraz treści tych dokumentów (Dz. U. z 2021 r. poz. 1633 oraz z 2024 r. poz. 273) oraz nie
+współpracowała z tymi organami.
+       4. Członkiem Komisji nie może być poseł, senator, poseł do Parlamentu Europejskiego
+lub osoba zajmująca inne niż członek Komisji kierownicze stanowiska państwowe w
+rozumieniu przepisów ustawy z dnia 31 lipca 1981 r. o wynagrodzeniu osób zajmujących
+kierownicze stanowiska państwowe (Dz. U. z 2023 r. poz. 624), a także radny, wójt (burmistrz,
+prezydent miasta), zastępca wójta (burmistrza, prezydenta miasta), sekretarz gminy, skarbnik
+gminy, członek zarządu powiatu, sekretarz powiatu, skarbnik powiatu, członek zarządu
+województwa, skarbnik województwa oraz sekretarz województwa.
+       5. Członkiem Komisji nie może być także osoba, która pełni funkcje społecznego
+współpracownika albo jest zatrudniona w biurze poselskim, senatorskim, poselsko-
+senatorskim lub w biurze posła do Parlamentu Europejskiego, jest członkiem partii politycznej
+lub osobą, która wchodzi w skład organu partii politycznej reprezentującego partię polityczną
+na zewnątrz oraz uprawnionego do zaciągania zobowiązań lub jest zatrudniona przez partię
+polityczną na podstawie umowy o pracę lub świadczy pracę na podstawie umowy
+cywilnoprawnej.
+       6. Kandydatów na członków Komisji mogą zgłaszać, organizacje zrzeszające
+prawników, organizacje zrzeszające         specjalistów   w zakresie   cyberbezpieczeństwa,
+informatyki lub bezpieczeństwa teleinformatycznego, organizacje zajmujące się ochroną praw
+konsumentów lub ochroną klientów rynku finansowego, organizacje zrzeszające podmioty
+rynku finansowego. Właściwy podmiot zgłasza kandydatów na członka Komisji i informację
+o nich przekazuje Marszałkowi Sejmu wraz z dokumentami potwierdzającymi spełnienie
+wymagań, o których mowa w ust. 3-5. W przypadku gdy dokumentem, o którym mowa w
+zdaniu drugim jest oświadczenie kandydata, zawiera się w nim klauzulę o następującej treści:
+„Jestem świadomy odpowiedzialności karnej za złożenie fałszywego oświadczenia.” Klauzula,
+o której mowa w zdaniu trzecim zastępuje pouczenie organu o odpowiedzialności karnej za
+złożenie fałszywego oświadczenia.
+       7. Każdy podmiot, o którym mowa w ust. 6, może zgłosić nie więcej niż sześciu
+kandydatów na członka Komisji.
+       8. Zgłoszenia kandydatów dokonane zgodnie z ust. 6 i 7 Marszałek Sejmu niezwłocznie
+przekazuje posłom i podaje do publicznej wiadomości.
+       9. Marszałek Sejmu zwraca się do klubów poselskich i parlamentarnych o wskazanie,
+w terminie siedmiu dni, kandydatów na członków Komisji spośród kandydatów, zgłoszonych
+przez podmioty, o których mowa w ust. 6.
+       10. Prawo wskazania Marszałkowi Sejmu kandydatów na członków Komisji w liczbie
+nie większej niż 15 przysługuje każdemu klubowi poselskiemu lub parlamentarnemu.
+       Art. 9. 1. Wygaśnięcie członkostwa w Komisji następuje w przypadku:
+       1) śmierci;
+       2) złożenia rezygnacji;
+       3) skazania prawomocnym wyrokiem sądu za umyślne przestępstwo lub umyślne
+przestępstwo skarbowe;
+       4) odwołania.
+       2. W przypadku wygaśnięcia członkostwa w Komisji Sejm dokonuje wyboru
+uzupełniającego.
+       3. Do wyboru uzupełniającego, o którym mowa w ust. 2, przepis art. 8 stosuje się
+odpowiednio.
+
+       Art. 10. 1. Członkowie Komisji wybierają spośród siebie przewodniczącego Komisji.
+Uchwałę w tej sprawie Komisja podejmuje większością głosów, w głosowaniu jawnym, w
+obecności co najmniej 8 członków Komisji.
+       2. Przewodniczący Komisji kieruje jej pracami, reprezentuje ją na zewnątrz oraz
+wykonuje inne czynności przewidziane w ustawie oraz regulaminie działania Komisji.
+       3. Komisja może, na wniosek przewodniczącego Komisji, powołać ze swojego grona
+do dwóch zastępców przewodniczącego Komisji.
+       4. Przewodniczący Komisji może upoważnić członka Komisji do wykonywania
+niektórych czynności przewodniczącego Komisji.
+       5. Przewodniczący Komisji lub jego zastępca może udzielić pełnomocnictwa
+adwokatowi lub radcy prawnemu do reprezentowania Komisji przed sądami powszechnymi,
+sądami administracyjnymi, sądami wojskowymi, Sądem Najwyższym, Trybunałem
+Konstytucyjnym, Trybunałem Stanu oraz zagranicznymi organami sądowymi.
+
+       Art. 11. 1. Przewodniczącemu Komisji przysługuje ryczałtowa miesięczna dieta
+ustalana przez Marszałka Sejmu w wysokości nie większej niż dwukrotność minimalnego
+wynagrodzenia za pracę ustalonego na podstawie ustawy z dnia 10 października 2002 r. o
+minimalnym wynagrodzeniu za pracę (Dz. U. z 2020 r. poz. 2207 oraz z 2023 r. poz. 1667).
+       2. Do członków Komisji nie stosuje się przepisów art. 3b, art. 5 i art. 5b ustawy z dnia
+31 lipca 1981 r. o wynagrodzeniu osób zajmujących kierownicze stanowiska państwowe (Dz.
+U. z 2023 r. poz. 624).
+       3. Przewodniczący Komisji może upoważniać pracownika Kancelarii Sejmu
+zajmującego się obsługą Komisji do załatwiania określonych spraw w jego imieniu, w
+szczególności do wydawania zaświadczeń oraz poświadczania odpisów dokumentów za
+zgodność z oryginałem na potrzeby prowadzonych przez Komisję czynności.
+       4. Członkom Komisji za każdy dzień udziału w pracach Komisji przysługują diety oraz
+zwrot kosztów przejazdów i noclegów związanych z uczestnictwem w tych pracach, na
+zasadach określonych w przepisach wydanych na podstawie art. 775 § 2 ustawy z dnia 26
+czerwca 1974 r. - Kodeks pracy (Dz. U. z 2025 r. poz. 277). Wysokość diety określa Marszałek
+Sejmu Rzeczypospolitej Polskiej.
+       5. Komisja określa, w drodze uchwały, regulamin swojego działania. Przepisy art. 14
+ust. 1-3 stosuje się odpowiednio.
+
+       Art. 12. Członkowie Komisji nie mogą być pociągnięci do odpowiedzialności za swoją
+działalność wchodzącą w zakres sprawowania funkcji w Komisji.
+
+       Art. 13. 1. Komisja wydaje postanowienia i uchwały.
+       2. Przewodniczący Komisji może wydawać zarządzenia.
+
+       Art. 14. 1. Komisja wydaje postanowienia i uchwały większością głosów, w
+głosowaniu jawnym, w obecności co najmniej 8 członków Komisji, w tym przewodniczącego
+Komisji.
+       2. W przypadku równej liczby głosów rozstrzyga głos przewodniczącego Komisji.
+       3. Postanowienia i uchwały podpisuje przewodniczący Komisji.
+       4. Postanowienia i uchwały Komisji są ostateczne.
+
+       Art. 15. 1. Komisja może zwracać się do podmiotów i platform świadczących usługi
+w zakresie kryptoaktywów, organów i instytucji publicznych oraz innych podmiotów
+o przekazanie materiałów, dokumentów, danych, w szczególności dotyczących transakcji i
+informacji niezbędnych do realizacji jej zadań.
+       2. Komisja może przeprowadzać wizytacje w siedzibach lub miejscach świadczenia
+usług w zakresie kryptoaktywów przez podmioty objęte zakresem działania komisji,
+siedzibach pomiotów prowadzących platformy świadczące usługi w zakresie kryptoaktywów
+oraz innych jednostkach objętych czynnościami sprawdzającymi.
+       3. Podmioty i platformy świadczące usługi w zakresie kryptoaktywów, organy i
+instytucje publiczne, oraz podmioty o których mowa w ust. 1 na wniosek przewodniczącego
+Komisji, w terminie i w zakresie wskazanych we wniosku, zapewniają przewodniczącemu
+Komisji oraz wyznaczonym przez niego członkom Komisji dostęp do wszelkich materiałów,
+dokumentów, danych i informacji, niezbędnych do wykonywania zadań Komisji.
+       4. W przypadku akt postępowania przygotowawczego i sądowego, na wniosek
+przewodniczącego Komisji, właściwy prokurator lub prezes właściwego sądu przekazuje
+niezbędne dokumenty z akt sprawy albo ich kopie, a także przesyła akta albo ich kopie w
+całości lub określonej części, chyba że sprzeciwia się temu dobro prowadzonego postępowania.
+W przypadku sprawy w toku lub postępowania niezakończonego prawomocnym orzeczeniem
+prokurator lub prezes sądu może przekazać zamiast dokumentów lub akt ich kopie.
+       5. W przypadku odmowy przekazania ze względu na dobro postępowania, prokurator
+przekazuje dokumenty z akt postępowania przygotowawczego albo ich kopie, o które
+wnioskowano, niezwłocznie po umorzeniu postępowania przygotowawczego albo skierowaniu
+do sądu aktu oskarżenia, wniosku o wydanie wyroku skazującego, wniosku o warunkowe
+umorzenie postępowania albo wniosku o umorzenie postępowania przygotowawczego i
+orzeczenie środka zabezpieczającego, a prezes sądu niezwłocznie po prawomocnym
+zakończeniu postępowania.
+       6. W przypadku dokumentów innych niż dokumenty określone w ust. 3 we wniosku
+przewodniczącego Komisji wskazuje się sposób i termin zapoznania się z materiałem lub
+dokumentem albo zakres wymaganej pomocy i termin jej realizacji.
+       7. Członkom Komisji przysługuje prawo wstępu do pomieszczeń, w których znajdują
+się dokumenty i materiały, o których mowa w ust. 1, oraz wglądu w działalność podmiotów i
+platform świadczących usługi w zakresie kryptoaktywów, organów i instytucji publicznych,
+podmiotów, o których mowa w ust. 1, a także podległych im jednostek organizacyjnych.
+
+       Art. 16. 1. Przewodniczący Komisji może wystąpić do prokuratora z wnioskiem o
+przeszukanie pomieszczeń lub innych miejsc lub zajęcie rzeczy w celu zabezpieczenia dowodu
+w sprawie.
+       2. Prokurator może wydać postanowienie o przeszukaniu pomieszczeń lub innych
+miejsc lub zajęciu rzeczy w celu zabezpieczenia dowodu w sprawie, jeżeli jest to niezbędne do
+zabezpieczenia prawidłowego przeprowadzenia czynności sprawdzających. Przepisy art. 217,
+art. 219-234 i art. 236 § 1 ustawy z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego
+(Dz. U. z 2024 r. poz. 37) stosuje się odpowiednio.
+       3. Prokurator przekazuje Komisji zajęte rzeczy. Postanowienie o zwrocie rzeczy
+prokurator wydaje po zasięgnięciu opinii Komisji.
+       Art. 17 1. W związku z przeprowadzanymi czynnościami sprawdzającymi, o których
+mowa w art. 19 ust. 1, przewodniczący Komisji może wystąpić do Komendanta Głównego
+Policji o uzyskanie danych, o których mowa w art. 20c ust. 1 ustawy z dnia 6 kwietnia 1990 r.
+o Policji (Dz. U. z 2025 r. poz. 636), jeżeli jest to niezbędne do przeprowadzenia czynności
+sprawdzających w zakresie zbadania funkcjonowania, organizacji, zarządzania podmiotów i
+platform świadczących usługi w zakresie kryptoaktywów oraz działań i zaniechań organów i
+instytucji publicznych wobec tych podmiotów i platform.
+       2. Komendant Główny Policji uzyskuje dane, o których mowa w art. 20c ust. 1 ustawy
+z dnia 6 kwietnia 1990 r. o Policji, i przekazuje przewodniczącemu Komisji dane niezwłocznie
+po ich uzyskaniu.
+       3. Przepis art. 20ca ustawy z dnia 6 kwietnia 1990 r. o Policji stosuje się odpowiednio
+do danych udostępnionych Komisji.
+
+       Art. 18. 1. W związku z przeprowadzanymi czynnościami sprawdzającymi, o których
+mowa w art. 19 ust. 1, przewodniczący Komisji może wystąpić do Szefa Agencji
+Bezpieczeństwa Wewnętrznego o uzyskanie danych, o których mowa w art. 28 ust. 1 ustawy z
+dnia 24 maja 2002 r. o Agencji Bezpieczeństwa Wewnętrznego oraz Agencji Wywiadu (Dz.
+U. z 2025 r. poz. 902), jeżeli jest to niezbędne do przeprowadzenia czynności sprawdzających
+w zakresie zbadania funkcjonowania, organizacji, zarządzania podmiotów i platform
+świadczących usługi w zakresie kryptoaktywów oraz działań i zaniechań organów i instytucji
+publicznych wobec tych podmiotów i platform.
+       2. Szef Agencji Bezpieczeństwa Wewnętrznego uzyskuje dane, o których mowa w ust.
+1, zgodnie z art. 28 ust. 1 ustawy z dnia 24 maja 2002 r. o Agencji Bezpieczeństwa
+Wewnętrznego oraz Agencji Wywiadu i przekazuje przewodniczącemu Komisji dane,
+niezwłocznie po ich uzyskaniu.
+       3. Przepis art. 28a ust. 1 ustawy z dnia 24 maja 2002 r. o Agencji Bezpieczeństwa
+Wewnętrznego oraz Agencji Wywiadu stosuje się odpowiednio do danych udostępnionych
+Komisji.
+
+       Art. 19. 1. Komisja przeprowadza czynności sprawdzające.
+       2. W związku z wykonaniem czynności, o których mowa w ust. 1 Komisja jest
+uprawniona do:
+       1) pozyskiwania materiałów, dokumentów, danych i informacji niezbędnych do
+realizacji zadań, o których mowa w art. 4, podmiotów i platform świadczących usługi w
+zakresie kryptoaktywów, organów i instytucji publicznych oraz innych podmiotów;
+       2) przeprowadzania analiz i audytów;
+       3) przesłuchiwania w charakterze świadków w szczególności:
+       a) klientów;
+       b) pracowników lub byłych pracowników, osób, które świadczą lub świadczyły prace
+na rzecz podmiotów lub platform świadczących usługi w zakresie kryptoaktywów, osób, które
+kierują lub kierowały tymi podmiotami lub platformami i reprezentują lub reprezentowały je
+na zewnątrz, osób, które pełnią lub pełniły funkcję członkiem zarządu, rady nadzorczej w tych
+podmiotach lub platformach;
+       c) pracowników lub byłych pracowników, osób, które świadczą lub świadczyły prace,
+w zakresie związanym z działalnością Komisji w organie lub instytucji publicznej, których
+działalność podlega badaniu Komisji;
+       d) osób posiadających informacje istotne dla prowadzonego postępowania;
+       4) przesłuchiwania biegłych i ekspertów;
+       5) zlecania ekspertyz zewnętrznych;
+       6) kierowania wniosków do właściwych organów i podmiotów.
+       3. Komisja przeprowadza czynności sprawdzające w celu zbadania funkcjonowania,
+organizacji, zarządzania podmiotów i platform świadczących usługi w zakresie
+kryptoaktywów oraz działań i zaniechań organów i instytucji publicznych wobec tych
+podmiotów i platform. Komisja może powierzyć przeprowadzenie czynności sprawdzających
+wyznaczonemu     członkowi     Komisji   albo     wyznaczonym    członkom    Komisji,   albo
+upoważnionemu pracownikowi Kancelarii Sejmu zajmującemu się obsługą Komisji, pod
+nadzorem wyznaczonego członka albo wyznaczonych członków Komisji.
+       4. Komisja przeprowadza czynności sprawdzające z urzędu lub na wniosek innych
+osób, podmiotów lub organów.
+
+       Art. 20. Działalność Komisji jest jawna z wyjątkiem informacji:
+   1) objętych ochroną danych osobowych;
+   2) których ujawnienie mogłoby naruszyć prawa osób trzecich;
+   3) tajemnicą zawodową, bankową, skarbową lub inną tajemnicą prawnie chronioną.
+       Art. 21. 1. Przewodniczący Komisji może zezwolić przedstawicielom środków
+masowego przekazu na dokonywanie za pomocą aparatury utrwaleń obrazu i dźwięku z
+przebiegu czynności sprawdzających oraz na transmisję audiowizualną za pośrednictwem sieci
+Internet.
+       2. Komisja może określić warunki udziału w czynnościach sprawdzających
+przedstawicieli środków masowego przekazu.
+       3. Jeżeli ze względów techniczno-organizacyjnych obecność przedstawicieli środków
+masowego przekazu utrudnia przeprowadzenie czynności sprawdzających, Komisja ogranicza
+liczbę przedstawicieli środków masowego przekazu na sali, w której odbywa się
+przeprowadzenie czynności sprawdzających i wskazuje uprawnionych do dokonywania za
+pomocą aparatury utrwaleń obrazu i dźwięku z przebiegu tych czynności oraz transmisji
+audiowizualnej za pośrednictwem sieci Internet według kolejności zgłoszeń lub na podstawie
+losowania.
+       4. Przewodniczący Komisji zarządza opuszczenie sali, w której odbywa się
+przeprowadzenie czynności sprawdzających, przez przedstawicieli środków masowego
+przekazu, którzy zakłócają przeprowadzanie tych czynności.
+       5. W razie gdyby obecność przedstawicieli środków masowego przekazu mogła
+oddziaływać krępująco na zeznania świadka, przewodniczący Komisji może zarządzić
+opuszczenie sali, w której odbywa się przeprowadzenie czynności sprawdzających, przez
+przedstawicieli środków masowego przekazu na czas przesłuchania świadka.
+
+       Art. 22. Dowodami w postępowaniu mogą być w szczególności dokumenty, zeznania
+świadków, opinie biegłych i ekspertów, materiały, dane finansowe, księgowe, dokumentacja
+informatyczna i informacje zebrane w wyniku czynności sprawdzających.
+
+       Art. 23. 1. Osoba wezwana przez Komisję w charakterze świadka, biegłego lub
+eksperta ma obowiązek, niezależnie od swojego miejsca zamieszkania, stawić się na wezwanie
+i złożyć zeznania.
+       2. Przed rozpoczęciem przesłuchania świadka należy pouczyć o odpowiedzialności
+karnej na podstawie art. 233 § 1 ustawy z dnia 6 czerwca 1997 r. - Kodeks karny (Dz. U. z
+2025 r., poz. 383).
+       3. Świadek, biegły lub ekspert, który mimo prawidłowego wezwania nie stawił się w
+celu przeprowadzenia czynności sprawdzających przez Komisje bez uzasadnionej przyczyny,
+bez zezwolenia kierującego tymi czynnościami opuścił je przed jej zakończeniem lub
+bezzasadnie odmówił złożenia zeznania albo wydania opinii, może być ukarany grzywną do
+20 000 zł, a w razie ponownego niezastosowania się do wezwania - grzywną do 50 000 zł.
+Grzywna nakłada jest w drodze postanowienia.
+
+       Art. 24. 1. Komisja może na wniosek ukaranego, o którym mowa w art. 23 ust. 3,
+złożony w terminie 7 dni od dnia otrzymania zawiadomienia o ukaraniu, uznać za
+usprawiedliwioną nieobecność, odmowę złożenia zeznania albo wydania opinii i zwolnić go
+od grzywny. Przepisów art. 88 § 1 i 2 ustawy z dnia 14 czerwca 1960 r. - Kodeks postępowania
+administracyjnego (Dz. U. z 2025 r. poz. 1691) nie stosuje się.
+       2. Należności pieniężne z tytułu grzywny są dochodzone na podstawie tytułu
+wykonawczego wystawionego przez Komisję. Należności te stanowią dochód budżetu
+państwa.
+
+       Art. 25. 1. W przypadkach określonych w art. 23 ust. 3, w razie ponownego
+niezastosowania się do wezwania, Komisja może wystąpić do właściwego prokuratora
+okręgowego z wnioskiem o zarządzenie zatrzymania i przymusowego doprowadzenia osoby
+wezwanej. Wniosek Komisji zawiera uzasadnienie.
+       2. Na zarządzenie prokuratora osobie zatrzymanej przysługuje zażalenie do sądu
+rejonowego właściwego dla miejsca zatrzymania. W zażaleniu zatrzymany może się domagać
+zbadania zasadności, legalności oraz prawidłowości jego zatrzymania.
+
+       Art. 26. Do zabezpieczenia i egzekucji należności, o których mowa w art. 23 ust. 3,
+stosuje się przepisy ustawy z dnia 17 czerwca 1966 r. o postępowaniu egzekucyjnym w
+administracji (Dz. U. z 2026 r. poz. 268).
+
+       Art. 27. Nie wolno przesłuchiwać jako świadków:
+       1) obrońcy albo adwokata lub radcy prawnego działającego na podstawie art. 245 § 1
+ustawy z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego, co do faktów, o których
+dowiedział się udzielając porady prawnej lub prowadząc sprawę;
+       2) mediatora, co do faktów, o których dowiedział się od oskarżonego lub
+pokrzywdzonego prowadząc postępowanie mediacyjne w postępowaniu karnym, z
+wyłączeniem informacji o przestępstwach, o których mowa w art. 240 § 1 ustawy z dnia 6
+czerwca 1997 r. - Kodeks karny.
+       Art. 28. 1. Osoby obowiązane do zachowania w tajemnicy informacji niejawnych o
+klauzuli tajności "tajne" lub "ściśle tajne" mogą być przesłuchane co do okoliczności, na które
+rozciąga się ten obowiązek, tylko po zwolnieniu ich od obowiązku zachowania tajemnicy przez
+właściwy organ.
+       2. Komisja może wystąpić do właściwego organu o zwolnienie osoby wezwanej przez
+Komisję od obowiązku zachowania tajemnicy.
+       3. Zwolnienia wolno odmówić tylko wtedy, gdy złożenie zeznania wyrządzić mogłoby
+poważną szkodę państwu.
+       4. Organ, o którym mowa w ust. 1, wydaje decyzję w przedmiocie zwolnienia z
+tajemnicy niezwłocznie, nie później jednak niż w terminie 7 dni roboczych od dnia doręczenia
+wystąpienia Komisji. Brak decyzji uznaje się za zwolnienie od obowiązku zachowania
+tajemnicy.
+
+       Art. 29. Osoby obowiązane do zachowania tajemnicy prawnie chronionej innej niż
+informacje niejawne o klauzuli tajności "tajne" lub "ściśle tajne" mogą odmówić zeznań co do
+okoliczności, na które rozciąga się ten obowiązek, chyba że Komisja zwolni je od obowiązku
+zachowania tajemnicy, z uwzględnieniem art. 30.
+
+       Art. 30. 1. Osoby obowiązane do zachowania tajemnicy notarialnej, adwokackiej,
+radcy prawnego, bankowej, skarbowej lub dziennikarskiej mogą być przesłuchane co do
+faktów objętych tą tajemnicą tylko wtedy, gdy jest to niezbędne do ochrony ważnych interesów
+Rzeczypospolitej Polskiej.
+       2. W celu uzyskania zgody na przesłuchanie osób co do faktów, o których mowa w ust.
+1, Komisja składa pisemny wniosek do Sądu Okręgowego w Warszawie.
+       3. Sąd rozpatruje wniosek, o którym mowa w ust. 2, w terminie 7 dni od dnia wpłynięcia
+tego wniosku.
+       4. Komisji i osobie wezwanej służy zażalenie na postanowienie sądu w przedmiocie
+zezwolenia na przesłuchanie, na zasadach określonych w ustawie z dnia 6 czerwca 1997 r. -
+Kodeks postępowania karnego.
+       5. Wniesienie zażalenia wstrzymuje wykonanie postanowienia sądu.
+
+       Art. 31. 1. Jeżeli w toku czynności sprawdzających Komisja stwierdzi istnienie
+okoliczności uprawdopodobniającej naruszenie prawa lub popełnienie przestępstwa albo że
+działanie określonych osób, utrudniło ich ujawnienie, kieruje zawiadomienie do właściwego
+organu.
+       2. W zawiadomieniu Komisja może żądać przeprowadzenia kontroli, a także wszczęcia
+postępowania w przedmiocie odpowiedzialności dyscyplinarnej, służbowej, materialnej lub
+innej przewidzianej w przepisach dotyczących stosunku pracy.
+       3. Organ, o którym mowa w ust. 1, w terminie 30 dni od dnia otrzymania
+zawiadomienia powiadamia Komisję o podjętych środkach lub zajętym stanowisku albo
+sposobie zakończenia kontroli lub postępowania. Art. 5 ust. 3 stosuje się odpowiednio.
+
+       Art. 32. Przewodniczący Komisji po zakończeniu przeprowadzenia czynności
+sprawdzających wyznacza zainteresowanym osobom termin do wypowiedzenia się co do
+zebranych dowodów i materiałów oraz zgłoszonych żądań.
+
+       Art. 33. 1. Komisja sporządza co 6 miesięcy od dnia pierwszego posiedzenia Komisji
+raporty ze swojej działalności.
+       2. Raporty zawierają:
+             1) ustalenia faktyczne, w tym opis stwierdzonych nieprawidłowości i uchybień;
+             2) ocenę funkcjonowania, organizacji, zarządzania podmiotów i          platform
+                świadczących usługi w zakresie kryptoaktywów oraz działań i zaniechań
+                organów i instytucji publicznych wobec tych podmiotów i platform;
+             3) informację o wydanych postanowieniach i uchwałach;
+             4) informację o podjętych przez Komisję działaniach informacyjnych i
+                prewencyjnych;
+             5) wnioski i rekomendacje dla organów władzy publicznej oraz organizacji i
+                podmiotów w zakresie zapewnienia przez nich prawidłowego nadzoru, kontroli,
+                przeciwdziałania nadużyciom oraz ochrony interesów klientów podmiotów i
+                platform świadczących usługi w zakresie kryptoaktywów;
+             6) wskazanie skutków stwierdzonych nieprawidłowości;
+             7) propozycje działań naprawczych, zmian organizacyjnych, systemowych.
+       3 Raporty po przyjęciu przez Komisję, są prezentowane w Sejmie przez
+przewodniczącego Komisji.
+       4. Raporty z działalności Komisji są jawne i udostępniane na stronie podmiotowej
+Kancelarii Sejmu.
+
+       Art. 34. 1. Stenogram sporządzony na podstawie zapisu dźwiękowego, czynności
+sprawdzających, po podpisaniu przez przewodniczącego Komisji, stanowi protokół tej
+czynności.
+       2. O rejestracji przebiegu czynności sprawdzających, przewodniczący Komisji
+informuje osobę wezwaną oraz osoby biorące udział w danej czynności. Przewodniczący
+Komisji poucza obecnych, że udzielenie zgody na rejestrację zapisu dźwiękowego lub dźwięku
+oraz obrazu przez osobę wezwaną oraz osoby biorące udział w danej czynności nie jest
+wymagane.
+       3. Zapis dźwiękowy przeprowadzonych czynności sprawdzających stanowi załącznik
+do protokołu.
+       4. Osoba wezwana ma prawo zapoznać się ze stenogramem sporządzonym na
+podstawie zapisu dźwiękowego oraz wnieść zastrzeżenie w przypadku stwierdzenia przez nią
+rozbieżności między zapisem dźwiękowym a stenogramem.
+       5. Protokół podpisuje przewodniczący Komisji. Podpisy osoby wezwanej oraz osób
+biorących udział w danej czynności nie są wymagane.
+
+       Art. 35. 1. W sprawach nieuregulowanych niniejszą ustawą stosuje się odpowiednio
+przepisy ustawy z dnia 14 czerwca 1960 r. - Kodeks postępowania administracyjnego, z
+wyłączeniem art. 8 § 2, art. 13, art. 25, art. 31, art. 96a-96n, art. 108, art. 114-122h, art. 127-
+144 i art. 156 § 2 tej ustawy.
+       2. Przepisów ustawy, o której mowa w ust. 1, nie stosuje się do czynności
+sprawdzających, o których mowa w art. 19 ust. 1.
+       3. Do spraw określonych w art. 21 oraz art. 33 ust. 4 nie stosuje się przepisów ustawy
+z dnia 10 maja 2018 r. o ochronie danych osobowych (Dz. U. z 2019 r. poz. 1781).
+       4. Nie stwierdza się nieważności postanowienia lub uchwały Komisji, jeżeli od dnia
+doręczenia lub ogłoszenia tego postanowienia lub uchwały upłynęło 10 lat, a także gdy
+postanowienie lub uchwała wywołała nieodwracalne skutki prawne.
+       5. Nie obciąża się Komisji jako wierzyciela kosztami egzekucyjnymi ani opłatą
+komorniczą, o których mowa w art. 64-66 ustawy z dnia 17 czerwca 1966 r. o postępowaniu
+egzekucyjnym w administracji.
+
+       Art. 36. Komisja może wnosić pod obrady Rady Ministrów projekty dokumentów, na
+zasadach i w trybie określonych w regulaminie pracy Rady Ministrów.
+
+       Art. 37. Tworzy się Komisję.
+
+       Art. 38. 1. Organizacje zrzeszające prawników, organizacje zrzeszające specjalistów w
+zakresie cyberbezpieczeństwa, informatyki lub bezpieczeństwa teleinformatycznego,
+organizacje zajmujące się ochroną praw konsumentów lub ochroną klientów rynku
+finansowego, organizacje zrzeszające podmioty rynku finansowego zgłaszają kandydatów na
+członków Komisji w terminie 7 dni od dnia wejścia w życie niniejszej ustawy.
+       2. Kluby poselskie lub parlamentarne wskazują Marszałkowi Sejmu kandydatów na
+członków Komisji, spośród kandydatów, zgłoszonych przez podmioty, o których mowa w ust.
+1, w terminie 7 dni od dnia upływu terminu na dokonanie zgłoszenia, o którym mowa w ust.
+1.
+       3. Głosowanie nad kandydatami na członków Komisji odbywa się na pierwszym
+posiedzeniu Sejmu po upływie terminu, o którym mowa w ust. 1.
+
+       Art. 39. W przypadku nieprzedstawienia kandydatów na członków Komisji zgodnie z
+art. 38 ust. 2 kluby poselskie lub parlamentarne przedstawiają kandydatów na członków
+Komisji Marszałkowi Sejmu w terminie wskazanym w postanowieniu Marszałka Sejmu.
+Przepis art. 38 ust. 3 stosuje się odpowiednio.
+
+       Art. 40. Członkowie Komisji wybierają spośród siebie przewodniczącego Komisji w
+terminie 7 dni od dnia powołania członka na ostatni wakat w Komisji, zgodnie z art. 39.
+
+       Art. 41. Komisja określa regulamin, o którym mowa w art. 11 ust. 5, w terminie 14 dni
+od dnia wyboru przewodniczącego Komisji.
+
+       Art. 42. Ustawa wchodzi w życie z dniem następującym po dniu ogłoszenia.
+                                 U ZASAD NI E N I E
+
+
+
+       Afera Zondacrypto wywołała niepokój i oburzenie społeczne. Sprawa zniknięcia
+należących do Polaków setek milionów złotych z giełdy Zondacrypto przerodziła się w jeden
+z największych skandali finansowo-politycznych minionych lat.
+
+       W ostatnich miesiącach wielu Polaków jest głęboko zaniepokojonych sytuacją
+Zondacrypto i alarmujących informacji pojawiających się wokół tego podmiotu. Afera, która
+niewątpliwie ma wymiar polityczny, dotyka przede wszystkim tych obywateli, którzy ciężko
+pracują i inwestują swoje oszczędności. Wierzą, że na rynku pojawiają się podmioty, które
+przestrzegają zasad prawa, a te, które postępują wbrew literze prawa są eliminowane przez
+instytucje państwa. Tak się jednak nie stało w przypadku Zondacrypto. Państwo zarządzane
+przez obecną większość parlamentarną okazało się bezradne. Klub Parlamentarny Prawo
+i Sprawiedliwość 11 maja 2026 r. złożył do Laski Marszałkowskiej projekt ustawy o zmianie
+ustawy o przeciwdziałaniu nieuczciwym praktykom rynkowym, zakazujący działalności w
+zakresie kryptoaktywów w Polsce. Projekt nie otrzymał do tej pory oficjalnego numeru druku
+sejmowego.
+
+       Pierwsze doniesienia klientów o problemach z giełdą Zondacrypto pojawiły się w
+grudniu 2025 r. Klienci giełdy zaczęli masowo zgłaszać problemy z wpłatami i wypłatami.
+Zondacrypto tłumaczyła się wówczas problemami technicznymi. Przemysław Kral apelował
+do klientów o zachowanie spokoju po czym zniknął bez śladu. W sierpniu 2026 r. ujawniono,
+że   pełnomocnikiem     Przemysława     Krala   został   Poseł   Koalicji   Obywatelskiej,
+wiceprzewodniczący Klubu Parlamentarnego KO adwokat Roman Giertych, co w sposób
+dobitny pokazało upolitycznienie omawianego tematu. W sprawie pojawia się szereg
+niewiadomych. Największą z nich jest zaginięcie Sylwestra Suszka, twórcy i byłego
+właściciela giełdy, który zaginął w tajemniczych okolicznościach w 2022 r. Według doniesień
+medialnych prokuratura podjęła decyzję o połączeniu śledztwa dotyczącego Zondacrypto
+z postępowaniem dotyczącym zaginięcia Sylwestra Suszka.
+
+       Około 30 tysięcy poszkodowanych, straty na poziomie 350 milionów złotych.
+To ludzkie dramaty, które wymagają wyjaśnień. Interesem państwa jest odpowiedź na mnożące
+się pytania dotyczące afery Zondacrypto. Istotny jest również kontekst polityczny. Sprawa
+musi zostać dokładnie zbadana. Tego wymaga zarówno interes państwa, jak i obywateli.
+       Donald Tusk wiedział o poważnych podejrzeniach już w grudniu 2025 r. Z dokumentów
+sejmowych wynika, że 5 grudnia 2025 r. na niejawnym posiedzeniu Sejmu premier mówił o
+„rosyjskim śladzie” dotyczącym Zondacrypto. „Gazeta Wyborcza”, wskazuje, że premier
+korzystał z tajnej notatki ABW dotyczącej domniemanych związków giełdy z rosyjską
+przestępczością. Mimo tej wiedzy śledztwo dotyczące oszustwa i prania pieniędzy wszczęto
+dopiero 17 kwietnia 2026 r. Prokuratura Regionalna w Katowicach oficjalnie podała tę datę.
+Śledztwo dotyczy m.in. podejrzenia wprowadzenia klientów w błąd i prania pieniędzy.
+Powstaje więc zasadnicze pytanie o ponad cztery miesiące pomiędzy niejawnym posiedzeniem
+Sejmu a wszczęciem tego postępowania. Trzeba wyjaśnić, dlaczego wcześniej nie ostrzeżono
+klientów. Skoro premier i ABW dysponowali informacjami uznawanymi za istotne dla
+bezpieczeństwa państwa, a później tysiące ludzi znalazły się w sytuacji wymagającej
+zgłaszania się jako pokrzywdzeni, naturalne jest pytanie, jakie działania ochronne podjęto
+wobec obywateli. Ministerstwo Finansów/Generalny Inspektor Informacji Finansowej dopiero
+po wybuchu sprawy publikowało instrukcje dla osób, które utraciły dostęp do środków.
+Wyjaśni należy także związki firmy Zondacrypto z administracją publiczną – w szczególności
+wątpliwości budzi fakt przeprowadzania szkoleń przez pracowników giełdy w Policji,
+Prokuraturze i Krajowej Administracji Skarbowej.
+
+       Afera Zondacrypto pokazuje, że istnieje konieczność powołania Komisji do spraw
+zbadania funkcjonowania, organizacji, zarządzania podmiotów i platform świadczących usługi
+w zakresie kryptoaktywów oraz działań i zaniechań organów i instytucji publicznych wobec
+tych podmiotów i platform. Nie można pozwolić na kolejne zaniedbania, triumfy cwaniactwa
+i nieuczciwości. Konieczna jest weryfikacja, dokładne sprawdzenie i zbadanie rynku
+kryptowalut w Polsce oraz działań i zaniechań instytucji państwa.
+
+       Zaangażowanie polityków Koalicji Obywatelskiej, zwłaszcza Romana Giertycha, nie
+daje gwarancji rzetelnego wyjaśnienia tej sprawy w inny sposób niż poprzez powołanie
+niezależnej i eksperckiej Komisji do spraw zbadania funkcjonowania, organizacji, zarządzania
+podmiotów i platform świadczących usługi w zakresie kryptoaktywów oraz działań i zaniechań
+organów i instytucji publicznych wobec tych podmiotów i platform.
+
+       Roman Giertych został pełnomocnikiem Przemysława Krala, do niedawna głównego
+podejrzanego w tej sprawie. Zgodnie z wypowiedziami reprezentujących go adwokatów Kral
+postanowił współpracować z podporządkowaną skrajnie upolitycznionemu Ministrowi
+Sprawiedliwości Prokuraturą, który zajmuje się przede wszystkim walką z opozycją. Już dziś
+opinia publiczna obserwuje działania koncentrujące się nie na wyjaśnianiu ujawnionych
+nieprawidłowości, lecz głównie na uderzaniu w polityków przeciwnej opcji politycznej i
+ochronie opcji rządzącej. Daje to uzasadnione obawy, że zasadniczym celem postępowań może
+stać się ograniczenie politycznych skutków afery, a nie wszechstronne wyjaśnienie wszystkich
+okoliczności.
+
+       Również powołanie parlamentarnej komisji śledczej nie stanowiłoby skutecznego
+rozwiązania. Instytucja ta utraciła w ostatnich latach społeczne zaufanie i przestała być
+postrzegana jako narzędzie bezstronnego dochodzenia do prawdy. Co więcej, w realiach
+obecnej większości parlamentarnej oznaczałoby to sytuację, w której politycy Koalicji
+Obywatelskiej i ich koalicjanci w praktyce staliby się sędziami we własnej sprawie,
+rozstrzygając o odpowiedzialności środowiska politycznego, z którym także są związani.
+
+       Dlatego jedynym rozwiązaniem dającym szansę na odzyskanie zaufania obywateli jest
+powołanie niezależnej Komisji do spraw zbadania funkcjonowania, organizacji, zarządzania
+podmiotów i platform świadczących usługi w zakresie kryptoaktywów oraz działań i zaniechań
+organów i instytucji publicznych wobec tych podmiotów i platform. Komisja, złożona z
+ekspertów posiadających doświadczenie w zakresie rynku finansowego, kryptoaktywów,
+cyberbezpieczeństwa, a także w zakresie przeciwdziałania praniu pieniędzy oraz finansowaniu
+terroryzmu i ochrony praw konsumentów powinna działać poza bieżącym sporem politycznym
+i przeprowadzić kompleksową analizę dążącą do wyjaśnienia tej kontrowersyjnej sprawy.
+Tylko taki organ może ustalić pełny zakres odpowiedzialności osób pełniących funkcje
+publiczne, ocenić mechanizmy nadzoru oraz przedstawić opinii publicznej wiarygodny raport
+oparty na dowodach, a nie na interesach politycznych. Celem Komisji do spraw zbadania
+funkcjonowania, organizacji, zarządzania podmiotów i platform świadczących usługi w
+zakresie kryptoaktywów oraz działań i zaniechań organów i instytucji publicznych wobec tych
+podmiotów i platform jest zapewnienie, aby żadna osoba ani żadna instytucja nie mogła być
+jednocześnie przedmiotem postępowania i arbitrem we własnej sprawie. To jedyna droga do
+rzeczywistego wyjaśnienia okoliczności afery oraz odbudowy zaufania obywateli do państwa.
+
+       Zgodnie z założeniem projekt ustawy określać będzie:
+          1) zadania i kompetencje Komisji do spraw zbadania funkcjonowania, organizacji,
+                zarządzania podmiotów i platform świadczących usługi w zakresie
+                kryptoaktywów oraz działań i zaniechań organów i instytucji publicznych
+                wobec tych podmiotów i platform, zwanej dalej "Komisją";
+         2) szczególny tryb postępowania w przedmiocie zbadania funkcjonowania,
+              organizacji, zarządzania oraz zgodności z prawem działalności podmiotów i
+              platform świadczących usługi w zakresie kryptoaktywów, a także działań i
+              zaniechań organów i instytucji publicznych wobec tych podmiotów i platform,
+              w szczególności w zakresie nadzoru, kontroli, rejestracji, udzielania licencji,
+              przeciwdziałaniu nadużyciom oraz ochroną interesów klientów tych podmiotów
+              i platform;
+
+         3) sposób prowadzenia przez Komisję działalności informacyjnej i prewencyjnej
+              dotyczących zbadania funkcjonowania, organizacji, zarządzania oraz zgodności
+              z prawem działalności podmiotów i platform świadczących usługi w zakresie
+              kryptoaktywów, a także działań i zaniechań organów i instytucji publicznych
+              wobec tych podmiotów i platform, w szczególności w zakresie nadzoru,
+              kontroli, rejestracji, udzielania licencji, przeciwdziałaniu nadużyciom oraz
+              ochroną interesów klientów tych podmiotów i platform.
+
+       Komisja w zakresie swojej działalności będzie organem niezależnym od innych
+organów władzy państwowej. Na szczególną uwagę zasługuje skład komisji, który ma
+gwarantować doskonałe kompetencje oraz bezstronność polityczną. W składzie komisji
+powinno się znaleźć zgodnie z zapisami projektu ustawy 15 członków powoływanych i
+odwoływanych przez Sejm, w tym:
+
+       1) trzy osoby posiadające wyższe wykształcenie prawnicze;
+       2) trzy osoby posiadające wiedzę i co najmniej 5-letnie doświadczenie w zakresie
+cyberbezpieczeństwa, informatyki lub bezpieczeństwa teleinformatycznego;
+       3) trzy osoby posiadające wiedzę i co najmniej 5-letnie doświadczenie w zakresie
+przeciwdziałania praniu pieniędzy oraz finansowaniu terroryzmu;
+       4) trzy osoby posiadające wiedzę i co najmniej 5-letnie doświadczenie w zakresie rynku
+finansowego, kryptoaktywów;
+       5) trzy osoby posiadające wiedzę i co najmniej 5-letnie doświadczenie w zakresie
+ochrony praw konsumentów lub ochrony klientów rynku finansowego;
+
+       W przedkładanym Marszałkowi Sejmu projekcie ustawy szeroko zostały rozpisane
+kompetencje Komisji. Będzie ona mogła prowadzić czynności sprawdzające mające na celu
+zbadanie funkcjonowania, organizacji, zarządzania oraz zgodności z prawem działalności
+podmiotów i platform świadczących usługi w zakresie kryptoaktywów, a także działań i
+zaniechań organów i instytucji publicznych wobec tych podmiotów i platform, w szczególności
+w zakresie nadzoru, kontroli, rejestracji, udzielania licencji, przeciwdziałaniu nadużyciom oraz
+ochroną interesów klientów tych podmiotów i platform w tym:
+
+       1) prawidłowości funkcjonowania podmiotów i platform świadczących usługi w
+           zakresie kryptoaktywów, w szczególności w zakresie przestrzeganie przepisów
+           rozporządzenia 2023/1114 oraz innych przepisów prawa Unii Europejskiej i prawa
+           krajowego mających zastosowanie do rynku kryptoaktywów;
+       2) bezpieczeństwa środków pieniężnych i kryptoaktywów powierzonych przez
+           klientów oraz danych klientów;
+       3) zasad prowadzenia przez podmioty świadczące usługi w zakresie kryptoaktywów
+           rachunków klientów i ewidencji ich aktywów;
+       4) zasad wykonywania zleceń, wpłat, wypłat środków, transferów, rozliczania
+           transakcji oraz innych operacji dotyczących kryptoaktywów;
+       5) prawidłowości funkcjonowania i stosowania przez podmioty świadczące usługi w
+           zakresie kryptoaktywów oraz podmioty prowadzące platformy świadczące usługi
+           w zakresie kryptoaktywów systemu kontroli wewnętrznej, procedur wewnętrznych
+           oraz innych dokumentów określających prawa i obowiązki klientów;
+       6) prawidłowości stosowania przez podmioty świadczące usługi w zakresie
+           kryptoaktywów oraz podmioty prowadzące platformy świadczące usługi w zakresie
+           kryptoaktywów procedur w zakresie bezpieczeństwa, cyberbezpieczeństwa oraz
+           przeciwdziałania cyberprzestępczości;
+       7) prawidłowości wykonywania przez właściwe organy i instytucje publiczne
+           czynności związanych nadzorem, kontrolą i monitorowaniem działalności
+           podmiotów i platform świadczących usługi w zakresie kryptoaktywów;
+       8) prawidłowości podejmowania przez organy i instytucje publiczne czynności w
+           związku z informacjami o możliwych naruszeniach prawa, nadużyciach lub innych
+           nieprawidłowościach dotyczących rynku kryptoaktywów;
+       9) współpracy organów i instytucji publicznych z właściwymi organami innych
+           państw oraz organami i instytucjami Unii Europejskiej;
+       10) procedur dotyczących identyfikacji i weryfikacji klientów;
+       11) procedur dotyczących przeciwdziałania praniu pieniędzy i finansowaniu
+           terroryzmu oraz przeciwdziałania oszustwom i innym nadużyciom;
+       12) przestrzegania praw i interesów klientów podmiotów i platform świadczących
+           usługi w zakresie kryptoaktywów, w tym mechanizmów ochrony klientów przed
+           utratą środków lub kryptoaktywów;
+       13) sposobu informowania klientów o ryzyku związanym z kryptoaktywami;
+       14) prawidłowości działań marketingowych i informacyjnych, w szczególności
+           kompletności i przejrzystości przekazywania klientom tych informacji;
+       15) sposobu reagowania podmiotów świadczących usługi w zakresie kryptoaktywów
+           oraz organów i instytucji publicznych na utratę płynności, problemy techniczne lub
+           inne zdarzenia nadzwyczajne;
+       16) sposobu zabezpieczania środków klientów w przypadku zaprzestania świadczenia
+           usług w zakresie kryptoaktywów.
+       Komisja będzie miała również prawo podejmować działania mające na celu
+zapewnienie niezwłocznej reakcji organów władzy publicznej oraz innych organizacji i
+podmiotów w związku z ujawnieniem nieprawidłowości lub uchybień przy wykonywaniu
+zadań to jest:
+
+       1) będzie mogła zawiadamiać właściwe organy, organizacje i podmioty o
+           stwierdzonych nieprawidłowościach, uchybieniach, zaniechaniach lub podejrzeniu
+           popełnienia przestępstwa w celu wszczęcia postępowania, w tym karnego lub
+           dyscyplinarnego;
+       2) będzie mogła monitorować działania podejmowane przez właściwe organy,
+           organizacje i podmioty na podstawie zawiadomień Komisji.
+
+       Komisja będzie mogła prowadzić też działalność informacyjną i prewencyjną poprzez:
+
+       1) przygotowywanie i przedstawianie raportów ze swojej działalności zawierających
+wyniki przeprowadzonych czynności sprawdzających przez Komisję;
+
+       2) przedstawianie właściwym organom i podmiotom wniosków i rekomendacji w
+zakresie zapewnienia prawidłowego funkcjonowania, organizacji, zarządzania podmiotów i
+platform świadczących usługi w zakresie kryptoaktywów oraz usprawnienia działań organów
+i instytucji publicznych wobec tych podmiotów i platform, a także podejmowanie działań
+umożliwiających    pociągnięcie    do     odpowiedzialności   osób    odpowiedzianych     za
+funkcjonowanie, organizację, zarządzanie podmiotami i platformami świadczącymi usługi w
+zakresie kryptoaktywów oraz organów i instytucji publicznych odpowiedzialnych za
+uchybienia lub zaniechania w zakresie nadzoru, kontroli, rejestracji, udzielania licencji,
+przeciwdziałaniu nadużyciom oraz ochroną interesów klientów tych podmiotów i platform;
+       3) wnoszenia do rozpatrzenia przez Radę Ministrów przygotowanych przez Komisję
+projektów dokumentów oraz rekomendacji, mających na celu usprawnienie działań organów
+władzy publicznej, a także organów i instytucji publicznych, w zakresie zapewnienia przez nie
+prawidłowego nadzoru, kontroli, przeciwdziałania nadużyciom oraz ochrony interesów
+klientów podmiotów i platform świadczących usługi w zakresie kryptoaktywów;
+       4) opiniowanie projektów aktów normatywnych dotycząyche zakresu działania
+Komisji.
+
+       Komisja będzie zobowiązana do przedstawiania co 6 miesięcy raportu ze swojej
+działalności zawierającego:
+
+   1) ustalenia faktyczne, w tym opis stwierdzonych nieprawidłowości i uchybień;
+   2) ocenę funkcjonowania, organizacji, zarządzania podmiotów i platform świadczących
+       usługi w zakresie kryptoaktywów oraz działań i zaniechań organów i instytucji
+       publicznych wobec tych podmiotów i platform;
+   3) informację o wydanych postanowieniach i uchwałach;
+   4) informację o podjętych przez Komisję działaniach informacyjnych i prewencyjnych;
+   5) wnioski i rekomendacje dla organów władzy publicznej oraz organizacji i podmiotów
+       w zakresie zapewnienia przez nich prawidłowego nadzoru, kontroli, przeciwdziałaniu
+       nadużyciom oraz ochroną interesów klientów podmiotów i platform świadczących
+       usługi w zakresie kryptoaktywów;
+   6) wskazanie skutków stwierdzonych nieprawidłowości;
+   7) propozycje działań naprawczych, zmian organizacyjnych, systemowych
+
+       Powołanie Komisji do spraw zbadania funkcjonowania, organizacji, zarządzania
+podmiotów i     platform świadczących usługi w zakresie kryptoaktywów oraz działań i
+zaniechań organów i instytucji publicznych wobec tych podmiotów i platform to krok do
+uzdrowienia sytuacji i wyjaśnienia afery Zondacrypto. W tej sytuacji nie można uznać, że
+standardowe mechanizmy kontrolne zapewnią społeczeństwu pełne wyjaśnienie sprawy.
+
+       Jako wnioskodawcy projektu oczekujemy, że prace Komisji, jej ustalenia wynikające z
+przeprowadzonych czynnościach sprawdzających, przyczynią się do rzetelnego wyjaśnienia
+sprawy.
+
+       Projekt ustawy nie jest objęty prawem Unii Europejskiej.
+                     DEKLAROWANE SKUTKI REGULACJI (DSR)
+                              projektu ustawy
+
+
+
+Informacja o projekcie
+   a) Tytuł projektu:
+
+
+ Projekt ustawy o Komisji do spraw zbadania funkcjonowania, organizacji, zarządzania
+ podmiotów i platform świadczących usługi w zakresie kryptoaktywów oraz działań i
+ zaniechań organów i instytucji publicznych wobec tych podmiotów i platform.
+
+
+   b) Przedstawiciel wnioskodawcy:
+
+
+ Małgorzata Wassermann
+
+
+
+
+I. Część wstępna
+[1] Zwięzły opis zidentyfikowanego problemu i proponowanych rozwiązań.
+
+
+ Afera Zondacrypto wywołała niepokój i oburzenie społeczne. Sprawa zniknięcia należących
+ do Polaków setek milionów złotych z giełdy Zondacrypto przerodziła się w jeden z
+ największych skandali finansowo-politycznych minionych lat.
+
+ Projekt ustawy będzie określać:
+ 1) zadania i kompetencje Komisji do spraw zbadania funkcjonowania, organizacji,
+ zarządzania podmiotów i platform świadczących usługi w zakresie kryptoaktywów oraz
+ działań i zaniechań organów i instytucji publicznych wobec tych podmiotów i platform,
+ zwanej dalej "Komisją";
+ 2) szczególny tryb postępowania w przedmiocie zbadania funkcjonowania, organizacji,
+ zarządzania oraz zgodności z prawem działalności podmiotów i platform świadczących
+ usługi w zakresie kryptoaktywów, a także działań i zaniechań organów i instytucji
+ publicznych wobec tych podmiotów i platform, w szczególności w zakresie nadzoru,
+ kontroli, rejestracji, udzielania licencji, przeciwdziałaniu nadużyciom oraz ochroną
+ interesów klientów tych podmiotów i platform;
+ 3) sposób prowadzenia przez Komisję działalności informacyjnej i prewencyjnej
+ dotyczących zbadania funkcjonowania, organizacji, zarządzania oraz zgodności z prawem
+ działalności podmiotów i platform świadczących usługi w zakresie kryptoaktywów, a także
+ działań i zaniechań organów i instytucji publicznych wobec tych podmiotów i platform, w
+ szczególności w zakresie nadzoru, kontroli, rejestracji, udzielania licencji, przeciwdziałaniu
+ nadużyciom oraz ochroną interesów klientów tych podmiotów i platform.
+
+ W wyniku braku podjęcia działań przez ww. Komisję istnieje ryzyko tzw. zamiatania sprawy
+ pod dywan.
+                                             -2-
+
+
+Komisja w zakresie swojej działalności będzie organem niezależnym od innych organów
+władzy państwowej. Na szczególną uwagę zasługuje skład komisji, który ma gwarantować
+doskonałe kompetencje oraz bezstronność polityczną. W składzie komisji powinno się
+znaleźć zgodnie z zapisami projektu ustawy 15 członków powoływanych i odwoływanych
+przez Sejm, w tym:
+1) trzy osoby posiadające wyższe wykształcenie prawnicze;
+2) trzy osoby posiadające wiedzę i co najmniej 5-letnie doświadczenie w zakresie
+cyberbezpieczeństwa, informatyki lub bezpieczeństwa teleinformatycznego;
+3) trzy osoby posiadające wiedzę i co najmniej 5-letnie doświadczenie w zakresie
+przeciwdziałania praniu pieniędzy oraz finansowaniu terroryzmu;
+4) trzy osoby posiadające wiedzę i co najmniej 5-letnie doświadczenie w zakresie rynku
+finansowego, kryptoaktywów;
+5) trzy osoby posiadające wiedzę i co najmniej 5-letnie doświadczenie w zakresie ochrony
+praw konsumentów lub ochrony klientów rynku finansowego;
+
+Komisja będzie mogła prowadzić czynności sprawdzające mające na celu zbadanie
+funkcjonowania, organizacji, zarządzania oraz zgodności z prawem działalności podmiotów
+i platform świadczących usługi w zakresie kryptoaktywów, a także działań i zaniechań
+organów i instytucji publicznych wobec tych podmiotów i platform, w szczególności w
+zakresie nadzoru, kontroli, rejestracji, udzielania licencji, przeciwdziałaniu nadużyciom oraz
+ochroną interesów klientów tych podmiotów i platform w tym:
+1) prawidłowości funkcjonowania podmiotów i platform świadczących usługi w zakresie
+kryptoaktywów, w szczególności w zakresie przestrzeganie przepisów rozporządzenia
+2023/1114 oraz innych przepisów prawa Unii Europejskiej i prawa krajowego mających
+zastosowanie do rynku kryptoaktywów;
+2) bezpieczeństwa środków pieniężnych i kryptoaktywów powierzonych przez klientów oraz
+danych klientów;
+3) zasad prowadzenia przez podmioty świadczące usługi w zakresie kryptoaktywów
+rachunków klientów i ewidencji ich aktywów;
+4) zasad wykonywania zleceń, wpłat, wypłat środków, transferów, rozliczania transakcji oraz
+innych operacji dotyczących kryptoaktywów;
+5) prawidłowości funkcjonowania i stosowania przez podmioty świadczące usługi w zakresie
+kryptoaktywów oraz podmioty prowadzące platformy świadczące usługi w zakresie
+kryptoaktywów systemu kontroli wewnętrznej, procedur wewnętrznych oraz innych
+dokumentów określających prawa i obowiązki klientów;
+6) prawidłowości stosowania przez podmioty świadczące usługi w zakresie kryptoaktywów
+oraz podmioty prowadzące platformy świadczące usługi w zakresie kryptoaktywów procedur
+w      zakresie    bezpieczeństwa,         cyberbezpieczeństwa        oraz     przeciwdziałania
+cyberprzestępczości;
+7) prawidłowości wykonywania przez właściwe organy i instytucje publiczne czynności
+związanych nadzorem, kontrolą i monitorowaniem działalności podmiotów i platform
+świadczących usługi w zakresie kryptoaktywów;
+8) prawidłowości podejmowania przez organy i instytucje publiczne czynności w związku z
+informacjami o możliwych naruszeniach prawa, nadużyciach lub innych
+nieprawidłowościach dotyczących rynku kryptoaktywów;
+9) współpracy organów i instytucji publicznych z właściwymi organami innych państw oraz
+organami i instytucjami Unii Europejskiej;
+10) procedur dotyczących identyfikacji i weryfikacji klientów;
+11) procedur dotyczących przeciwdziałania praniu pieniędzy i finansowaniu terroryzmu oraz
+przeciwdziałania oszustwom i innym nadużyciom;
+                                           -3-
+
+12) przestrzegania praw i interesów klientów podmiotów i platform świadczących usługi w
+zakresie kryptoaktywów, w tym mechanizmów ochrony klientów przed utratą środków lub
+kryptoaktywów;
+13) sposobu informowania klientów o ryzyku związanym z kryptoaktywami;
+14) prawidłowości działań marketingowych i informacyjnych, w szczególności
+kompletności i przejrzystości przekazywania klientom tych informacji;
+15) sposobu reagowania podmiotów świadczących usługi w zakresie kryptoaktywów oraz
+organów i instytucji publicznych na utratę płynności, problemy techniczne lub inne zdarzenia
+nadzwyczajne;
+16) sposobu zabezpieczania środków klientów w przypadku zaprzestania świadczenia usług
+w zakresie kryptoaktywów.
+
+Komisja będzie miała również prawo podejmować działania mające na celu zapewnienie
+niezwłocznej reakcji organów władzy publicznej oraz innych organizacji i podmiotów w
+związku z ujawnieniem nieprawidłowości lub uchybień przy wykonywaniu zadań to jest:
+1) będzie mgła zawiadamiać właściwe organy, organizacje i podmioty o stwierdzonych
+nieprawidłowościach, uchybieniach, zaniechaniach lub podejrzeniu popełnienia
+przestępstwa w celu wszczęcia postępowania, w tym karnego lub dyscyplinarnego;
+2) będzie mogła monitorować działania podejmowane przez właściwe organy, organizacje i
+podmioty na podstawie zawiadomień Komisji.
+
+W związku z wykonaniem czynności, sprawdzających Komisja będzie uprawniona do:
+pozyskiwania materiałów, dokumentów, danych i informacji niezbędnych do realizacji
+zadań, o których mowa w art. 4, podmiotów i platform świadczących usługi w zakresie
+kryptoaktywów, organów i instytucji publicznych oraz innych podmiotów;
+2) przeprowadzania analiz i audytów;
+3) przesłuchiwania w charakterze świadków w szczególności:
+a) klientów;
+b) pracowników lub byłych pracowników, osób, które świadczą lub świadczyły prace na
+rzecz podmiotów lub platform świadczących usługi w zakresie kryptoaktywów, osób, które
+kierują lub kierowały tymi podmiotami lub platformami i reprezentują lub reprezentowały je
+na zewnątrz, osób, które pełnią lub pełniły funkcję członkiem zarządu, rady nadzorczej w
+tych podmiotach lub platformach;
+c) pracowników lub byłych pracowników, osób, które świadczą lub świadczyły prace, w
+zakresie związanym z działalnością Komisji w organie lub instytucji publicznej, których
+działalność podlega badaniu Komisji;
+d) osób posiadających informacje istotne dla prowadzonego postępowania;
+4) przesłuchiwania biegłych i ekspertów;
+5) zlecania ekspertyz zewnętrznych;
+6) kierowania wniosków do właściwych organów i podmiotów.
+
+Komisja będzie zobowiązana do przedstawiania co 6 miesięcy raportu ze swojej działalności
+zawierającego:
+1) ustalenia faktyczne, w tym opis stwierdzonych nieprawidłowości i uchybień;
+2) ocenę funkcjonowania, organizacji, zarządzania podmiotów i platform świadczących
+usługi w zakresie kryptoaktywów oraz działań i zaniechań organów i instytucji publicznych
+wobec tych podmiotów i platform;
+3) informację o wydanych postanowieniach i uchwałach;
+4) informację o podjętych przez Komisję działaniach informacyjnych i prewencyjnych;
+5) wnioski i rekomendacje dla organów władzy publicznej oraz organizacji i podmiotów w
+zakresie zapewnienia przez nich prawidłowego nadzoru, kontroli, przeciwdziałaniu
+                                           -4-
+
+ nadużyciom oraz ochroną interesów klientów podmiotów i platform świadczących usługi w
+ zakresie kryptoaktywów;
+ 6) wskazanie skutków stwierdzonych nieprawidłowości;
+ 7) propozycje działań naprawczych, zmian organizacyjnych, systemowych
+
+
+[2] Czy były rozważane rozwiązania alternatywne?
+   ➢ Nie
+ Powołanie sejmowej komisji śledczej ma pewne ograniczenia jak np. fakt wyboru członków
+ przez sejmową większość (w tym przypadku zamieszaną niekorzystnie w sprawę) czy też
+ ograniczenie wyboru członków do grona posłów. W realiach obecnej większości
+ parlamentarnej oznaczałoby to sytuację, w której politycy Koalicji Obywatelskiej i ich
+ koalicjanci w praktyce staliby się sędziami we własnej sprawie, rozstrzygając o
+ odpowiedzialności środowiska politycznego, z którym także są związani. Instytucja ta
+ utraciła w ostatnich latach społeczne zaufanie i przestała być postrzegana jako narzędzie
+ bezstronnego dochodzenia do prawdy.
+
+ Powołanie Komisji do spraw zbadania funkcjonowania, organizacji, zarządzania podmiotów
+ i platform świadczących usługi w zakresie kryptoaktywów oraz działań i zaniechań organów
+ i instytucji publicznych wobec tych podmiotów i platform to jedyna droga do rzeczywistego
+ wyjaśnienia okoliczności afery oraz odbudowy zaufania obywateli do państwa. Komisja,
+ złożona z ekspertów posiadających doświadczenie w zakresie rynku finansowego,
+ kryptoaktywów, cyberbezpieczeństwa, a także w zakresie przeciwdziałania praniu pieniędzy
+ oraz finansowaniu terroryzmu i ochrony praw konsumentów powinna działać poza bieżącym
+ sporem politycznym i przeprowadzić kompleksową analizę dążącą do wyjaśnienia tej
+ kontrowersyjnej sprawy. Tylko taki organ może ustalić pełny zakres odpowiedzialności osób
+ pełniących funkcje publiczne, ocenić mechanizmy nadzoru oraz przedstawić opinii
+ publicznej wiarygodny raport oparty na dowodach, a nie na interesach politycznych.
+
+
+II. Wymogi określone w art. 34 ust. 2 pkt 3–5 regulaminu Sejmu
+[3] Jakie są przewidywane skutki prawne projektowanych rozwiązań?
+ Projekt ustawy pozostaje spójny z dotychczasowymi regulacjami, w tym Konstytucją RP
+ oraz konstytucyjnym standardem ochrony wolności i praw.
+
+ Wejście ustawy w życie spowoduje przyznanie Komisji szczególnych uprawnień kontrolno-
+ sprawdzających, obejmujących w szczególności możliwość pozyskiwania materiałów,
+ dokumentów, danych i informacji od podmiotów i platform świadczących usługi w zakresie
+ kryptoaktywów, organów i instytucji publicznych oraz innych podmiotów, przeprowadzania
+ analiz i audytów, przesłuchiwania w charakterze świadków, biegłych i ekspertów, zlecania
+ ekspertyz zewnętrznych oraz kierowania wniosków do właściwych organów i podmiotów.
+
+ Przedmiot projektowanej regulacji nie jest objęty prawem Unii Europejskiej.
+
+ Z uwagi na doniosłość sprawy, której projekt dotyczy termin wejścia w życie przewidziany
+ jest na dzień następujący po dniu ogłoszenia.
+                                           -5-
+
+[4] Jakie są przewidywane skutki społeczne projektowanych rozwiązań?
+ Projektowana ustawa będzie oddziaływać przede wszystkim na klientów podmiotów i
+ platform świadczących usługi w zakresie kryptoaktywów, uczestników rynku finansowego,
+ przedsiębiorców prowadzących działalność w tym obszarze, a także na społeczeństwo
+ poprzez zwiększenie przejrzystości funkcjonowania rynku kryptoaktywów oraz
+ wzmocnienie społecznego zaufania do organów i instytucji publicznych.
+
+ Utworzenie niezależnego organu prowadzącego czynności sprawdzające dotyczące zarówno
+ działalności podmiotów i platform świadczących usługi w zakresie kryptoaktywów, jak i
+ działań lub zaniechań organów i instytucji publicznych, powinno przyczynić się do
+ szybszego identyfikowania nieprawidłowości, nadużyć oraz przypadków niewłaściwego
+ wykonywania obowiązków nadzorczych.
+
+ Projektowane rozwiązania mogą przyczynić się do zwiększenia świadomości konsumentów
+ w zakresie ryzyka związanego z kryptoaktywami. Działalność informacyjna i prewencyjna
+ Komisji, w tym publikowanie raportów oraz formułowanie rekomendacji, może mieć
+ charakter edukacyjny i wspierać podejmowanie przez klientów bardziej świadomych decyzji
+ dotyczących korzystania z usług w zakresie kryptoaktywów.
+
+
+[5] Jakie są przewidywane skutki gospodarcze projektowanych rozwiązań?
+
+Projekt ustawy nie wywołuje bezpośrednich skutków gospodarczych. W prognozie
+długofalowej może jednak wpłynąć na skuteczność walki z rozwojem szarej strefy i
+przestępczości gospodarczej. Może przyczynić się także do zapewnienia stabilności finansowej
+Polaków chcących inwestować w podmioty, które przestrzegają zasad prawa, a także pomóc w
+niwelowaniu ryzyk systemowych, podatkowych oraz ryzyka regulacyjnego dla gospodarki
+państwa.
+
+W średnim i długim okresie oczekiwanym skutkiem gospodarczym jest jednak zwiększenie
+bezpieczeństwa, przejrzystości i wiarygodności rynku kryptoaktywów, ograniczenie skali
+nadużyć oraz wzmocnienie ochrony klientów.
+
+Powołanie Komisji do spraw zbadania funkcjonowania, organizacji, zarządzania podmiotów i
+platform świadczących usługi w zakresie kryptoaktywów oraz działań i zaniechań organów i
+instytucji publicznych wobec tych podmiotów i platform daje szansę na odzyskanie zaufania
+obywateli do państwa oraz umożliwia zwiększenie przejrzystości funkcjonowania rynku
+kryptoaktywów.
+
+Projekt nie ma wpływu na mikroprzedsiębiorców, małych i średnich przedsiębiorców (MŚP).
+Projektowana ustawa nie dotyczy majątkowych praw i obowiązków przedsiębiorców. Projekt
+ustawy nie dotyczy praw i obowiązków przedsiębiorców wobec organów administracji
+publicznej. Projekt ustawy nie zawiera przepisów określających zasady podejmowania,
+wykonywania lub zakończenia działalności gospodarczej.
+                                           -6-
+
+[6] Jakie są przewidywane skutki finansowe projektowanych rozwiązań,
+w szczególności wpływ na sektor finansów publicznych, w tym na budżet państwa
+i budżety jednostek samorządu terytorialnego?
+
+
+ Skutki finansowe wnoszonego projektu ustawy są związane z kosztami obsługi tworzonej
+ Komisji. Są to: wynagrodzenie przewodniczącego komisji, koszt diet, noclegów i przejazdów
+ służbowych oraz ewentualny koszt obsługi Komisji przez pracownika komisji Kancelarii
+ Sejmu. Dla porównania średni roczny koszt 15 osobowej rady gminy wynosi od 250 000 zł
+ do 550 000 zł. Koszt działalność Komisji można więc przyjąć per analogiam.
+
+ Zgodnie z art. 3 ust. 3 i 4 projektu ustawy obsługę merytoryczną, prawną, organizacyjno-
+ techniczną oraz kancelaryjno-biurową Komisji zapewnia Kancelaria Sejmu
+ Rzeczypospolitej Polskiej, zaś wydatki związane z działalnością Komisji są pokrywane z
+ budżetu państwa z części, której dysponentem jest Szef Kancelarii Sejmu Rzeczypospolitej
+ Polskiej.
+
+ Projekt ustawy długofalowo wpłynie na skuteczność walki z rozwojem szarej strefy i
+ przestępczości gospodarczej. Może przyczynić się także do zapewnienia stabilności
+ finansowej Polaków chcących inwestować w podmioty, które przestrzegają zasad prawa, a
+ także pomóc w niwelowaniu ryzyk systemowych, podatkowych oraz ryzyka regulacyjnego
+ dla gospodarki państwa, co potencjalnie może wpłynąć na oszczędności budżetowe w tym
+ zakresie.
+
+ Projekt nie powoduje kosztów finansowych dla budżetów jednostek samorządu
+ terytorialnego.
+
+
+
+[7] Wykaz źródeł finansowania, jeśli projekt ustawy pociąga za sobą obciążenie
+budżetu państwa lub budżetów jednostek samorządu terytorialnego.
+
+
+ Jeśli projekt pociąga za sobą obciążenie budżetu państwa jednak w ocenie wnioskodawców
+ jego realizacja jest możliwa z puli środków przeznaczonych obecnie na działalność
+ Kancelarii Sejmu.
+
+ Projekt nie powoduje kosztów finansowych dla budżetów jednostek samorządu
+ terytorialnego.
+
+
+
+[8] Czy projekt ustawy podlega procedurze notyfikacyjnej?
+   ➢ Nie
+III. Wymogi określone w art. 34 ust. 2a i 2b regulaminu Sejmu
+                                       -7-
+
+[9] Czy projekt ustawy zawiera przepisy określające zasady podejmowania,
+wykonywania lub zakończenia działalności gospodarczej (art. 34 ust. 2a regulaminu
+Sejmu)?
+   ➢ Nie
+
+
+[10] Czy wdrożenie projektowanych przepisów spowoduje obciążenia administracyjne
+mikroprzedsiębiorców, małych i średnich przedsiębiorców (art. 34 ust. 2a regulaminu
+Sejmu)?
+   ➢ Nie
+
+
+[11] Czy projekt ustawy zawiera przepisy regulacyjne lub określa wymogi dotyczące
+świadczenia usług transgranicznych w rozumieniu ustawy z dnia 22 grudnia 2015 r.
+o zasadach uznawania kwalifikacji zawodowych nabytych w państwach członkowskich
+Unii Europejskiej (art. 34 ust. 2b regulaminu Sejmu)?
+   ➢ Nie
+
