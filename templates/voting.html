@@ -22,7 +22,11 @@
     <div class="stat"><b class="v-Y">{{ v.yes }}</b>{{ _("za") }}</div>
     <div class="stat"><b class="v-N">{{ v.no }}</b>{{ _("przeciw") }}</div>
     <div class="stat"><b class="v-A">{{ v.abstain }}</b>{{ _("wstrzymało się") }}</div>
-    <div class="stat"><b class="v-X">{{ v.notParticipating }}</b>{{ _("nie głosowało") }}</div>
+    {# who did not vote, split (sejmomat/absences.py): away, left the hall partway through the block, in the hall without voting #}
+    {% set n_hall = (in_hall or []) | length %}{% set n_left = (left_hall or []) | length %}
+    <div class="stat">{% set n_away = v.notParticipating - n_hall - n_left %}<b class="v-X">{{ n_away }}</b>{{ n_away | plural(_("nieobecny"), _("nieobecnych"), _("nieobecnych")) }}</div>
+    {% if n_left %}<div class="stat"><b class="v-X">{{ n_left }}</b>{{ n_left | plural(_("opuścił salę"), _("opuściło salę"), _("opuściło salę")) }}</div>{% endif %}
+    {% if n_hall %}<div class="stat"><b class="v-X">{{ n_hall }}</b>{{ _("na sali, bez głosu") }}</div>{% endif %}
   </div>
   <p class="note">{{ _("Wymagana") }}: {{ _(MAJORITY_LABEL.get(v.majorityType, v.majorityType)) }}{% if v.majorityType != "SIMPLE_MAJORITY" %} ({{ v.majorityVotes }} {{ _("głosów") }}){% endif %}.</p>
   {% if v.motion %}<p class="callout">{{ _(v.motion[1]) }}</p>{% endif %}
@@ -70,14 +74,15 @@
 <div class="table-scroll">
 <table class="clubs-table" data-ballots="{{ site_root }}dane/glosy/{{ v.sitting }}.json" data-mps="{{ site_root }}dane/poslowie.json"
   data-vote="{{ v.votingNumber }}" data-root="{{ root }}"
-  data-labels='{{ {"Y": _(VOTE_LABEL["Y"]), "N": _(VOTE_LABEL["N"]), "A": _(VOTE_LABEL["A"]), "X": _(VOTE_LABEL["X"]), "rebel": _("wyłamanie z linii klubu"), "absent": _("nieobecni"), "hall": _("na sali, bez głosu"), "hallTip": _("Głosował(a) tuż przed tym głosowaniem i tuż po nim, w tym nie oddał(a) głosu.")} | tojson }}'>
+  data-labels='{{ {"Y": _(VOTE_LABEL["Y"]), "N": _(VOTE_LABEL["N"]), "A": _(VOTE_LABEL["A"]), "X": _(VOTE_LABEL["X"]), "rebel": _("wyłamanie z linii klubu"), "absent": _("nieobecni"), "hall": _("na sali, bez głosu"), "left": _("opuścili salę"), "leftTip": _("Głosował(a) wcześniej w tym bloku głosowań, a od tego miejsca do jego końca już nie."), "hallTip": _("Głosował(a) tuż przed tym głosowaniem i tuż po nim, w tym nie oddał(a) głosu.")} | tojson }}'>
   <thead><tr><th>{{ _("Klub / koło") }}</th><th class="num">{{ _("za") }}</th><th class="num">{{ _("przeciw") }}</th><th class="num">{{ _("wstrz.") }}</th><th class="num">{{ _("nie gł.") }}</th><th>{{ _("linia klubu") }}</th><th></th></tr></thead>
   <tbody>
   {% set rows = [] %}
   {% for club, c in v.clubs.items() %}{% set _x = rows.append((c.Y + c.N + c.A + c.X, club, c)) %}{% endfor %}
   {% for total, club, c in rows | sort(reverse=true) %}
     <tr class="club-row" data-club="{{ club }}" data-rebels="{{ c.rebels | map(attribute='0') | join(',') }}"
-      data-hall="{{ (v.ballots[club].X if v.ballots and club in v.ballots else []) | select('in', in_hall or []) | join(',') }}">
+      data-hall="{{ (v.ballots[club].X if v.ballots and club in v.ballots else []) | select('in', in_hall or []) | join(',') }}"
+      data-left="{{ (v.ballots[club].X if v.ballots and club in v.ballots else []) | select('in', left_hall or []) | join(',') }}">
       <td><button type="button" class="club-toggle" aria-expanded="false" aria-controls="names-{{ loop.index }}" title="{{ clubs.get(club, club) if club != "niez." else _("posłowie niezrzeszeni") }}">{{ _("niezrzeszeni") if club == "niez." else club }}</button></td>
       <td class="num v-Y">{{ c.Y }}</td><td class="num v-N">{{ c.N }}</td><td class="num v-A">{{ c.A }}</td><td class="num v-X">{{ c.X }}</td>
       <td>{% if c.line %}{{ _(LINE_LABEL[c.line]) }} <span class="muted">({{ c.share | pct }})</span>{% elif club in ("niez.",) %}<span class="muted">—</span>{% else %}<span class="muted">{{ _("podzielony") }}</span>{% endif %}</td>

@@ -276,17 +276,32 @@ def bill_posts(ctx, votes):
         kind_of = lambda v: v["motion"] and v["motion"][0]
         final = [v for v in vs if kind_of(v) == "final"]
         first = [v for v in vs if kind_of(v) == "reject_bill" and v["passed"]]
+        senate_reject = [v for v in vs if kind_of(v) == "reject_senate"]
+        veto = [v for v in vs if kind_of(v) == "veto"]
         amend = [v for v in vs if v["amendments"]]
         senate = bool(amend) and all(v["senate"] for v in amend)
-        decide = final[-1] if final else first[-1] if first else None
+        decide = (final or first or senate_reject or veto or [None])[-1]
         if not decide and not senate:
             continue   # amendments voted, the vote on the whole still to come
-        result = ("passed" if decide["passed"] else "rejected") if decide in final else "rejected_first" if decide else "senate"
+        # what was decided, and what "za" meant in the deciding vote (BILL_YES): in a motion to reject,
+        # for rejection; on the Senate's motion to reject a law, for rejecting that motion (the law stays);
+        # on a veto, for overriding it
+        if decide in final:
+            result = "passed" if decide["passed"] else "rejected"
+        elif decide in first:
+            result = "rejected_first"
+        elif decide in senate_reject:
+            result = "senate_kept" if decide["passed"] else "senate_dropped"
+        elif decide in veto:
+            result = "veto_overridden" if decide["passed"] else "veto_upheld"
+        else:
+            result = "senate"
         adopted = [v for v in amend if v["outcome_class"] == "adopted"]
         item = {
             "key": f"{vs[0]['sitting']}-{(decide or amend[-1])['votingNumber']}", "sitting": vs[0]["sitting"],
             "day": vs[0]["date"][:10], "votingNumber": (decide or amend[-1])["votingNumber"],
             "lastVote": max(v["date"] for v in vs), "title": title, "short": short_title(title), "result": result,
+            "yesWord": BILL_YES.get(result, "za"),
             "yes": decide and decide["yes"], "no": decide and decide["no"], "abstain": decide and decide["abstain"],
             "amendmentVotes": len(amend), "amendmentVotesAdopted": len(adopted),
             "adopted": [{"what": (v.get("topic") or "poprawka").strip().rstrip("."),
@@ -304,7 +319,13 @@ def bill_posts(ctx, votes):
 
 
 BILL_HEAD = {"passed": "✅ #Sejm uchwalił ustawę", "rejected": "❌ #Sejm odrzucił projekt ustawy",
-             "rejected_first": "❌ #Sejm odrzucił w pierwszym czytaniu projekt", "senate": "📨 #Sejm o poprawkach Senatu"}
+             "rejected_first": "❌ #Sejm odrzucił w pierwszym czytaniu projekt", "senate": "📨 #Sejm o poprawkach Senatu",
+             "senate_kept": "✅ #Sejm odrzucił wniosek Senatu o odrzucenie ustawy", "senate_dropped": "❌ Ustawa upada: #Sejm przyjął wniosek Senatu o jej odrzuceniu",
+             "veto_overridden": "✅ #Sejm odrzucił weto Prezydenta", "veto_upheld": "❌ Weto Prezydenta utrzymane"}
+# what "za" meant where it did not mean for the law (social.bill_posts): said in the post, on its cards
+BILL_YES = {"rejected_first": "za odrzuceniem", "senate_kept": "za odrzuceniem wniosku Senatu",
+            "senate_dropped": "za odrzuceniem wniosku Senatu", "veto_overridden": "za odrzuceniem weta",
+            "veto_upheld": "za odrzuceniem weta"}
 
 
 def bill_caption(b):
@@ -312,11 +333,13 @@ def bill_caption(b):
     head = f"{BILL_HEAD[b['result']]}: "
     lines = []
     if b["yes"] is not None:
-        lines.append(f"🗳️ {b['yes']} za, {b['no']} przeciw, {b['abstain']} wstrz.")
+        lines.append(f"🗳️ {b['yes']} {b.get('yesWord', 'za')}, {b['no']} przeciw, {b['abstain']} wstrz.")
     if b["amendmentVotes"]:
         noun = "Poprawki Senatu" if b["result"] == "senate" else "Poprawki"
         lines.append(f"✏️ {noun}: przyjęte {b['amendmentVotesAdopted']} z {b['amendmentVotes']}")
-    sides = " · ".join(f"{label}: {', '.join(b['lines'][k])}" for k, label in LINE_LABELS[:3] if b["lines"].get(k))
+    yes_label = b.get("yesWord", "za")[:1].upper() + b.get("yesWord", "za")[1:]
+    sides = " · ".join(f"{yes_label if k == 'Y' else label}: {', '.join(b['lines'][k])}"
+                       for k, label in LINE_LABELS[:3] if b["lines"].get(k))
     body = "\n".join(lines)
     # the law's name whole if it can be; the clubs' line only if it then fits (the image shows them)
     room = LIMIT - weight(head) - (weight("\n" + body) if body else 0)
@@ -329,17 +352,20 @@ def bill_caption(b):
 def bill_alts(b):
     """The images' descriptions: the result card, and the clubs' card when there is one."""
     what = {"passed": "Ustawa uchwalona", "rejected": "Projekt ustawy odrzucony",
-            "rejected_first": "Projekt ustawy odrzucony w pierwszym czytaniu", "senate": "Poprawki Senatu"}[b["result"]]
+            "rejected_first": "Projekt ustawy odrzucony w pierwszym czytaniu", "senate": "Poprawki Senatu",
+            "senate_kept": "Wniosek Senatu o odrzucenie ustawy odrzucony, ustawa zostaje",
+            "senate_dropped": "Ustawa odrzucona na wniosek Senatu", "veto_overridden": "Weto Prezydenta odrzucone",
+            "veto_upheld": "Weto Prezydenta utrzymane"}[b["result"]]
     one = [f"{what}: {b['short']} ({b['sitting']}. posiedzenie Sejmu, głosowanie nr {b['votingNumber']})"]
     if b["yes"] is not None:
-        one.append(f"{b['yes']} za, {b['no']} przeciw, {b['abstain']} wstrzymujących się")
+        one.append(f"{b['yes']} {b.get('yesWord', 'za')}, {b['no']} przeciw, {b['abstain']} wstrzymujących się")
     if b["amendmentVotes"]:
         one.append(f"Przyjęte poprawki: {b['amendmentVotesAdopted']} z {b['amendmentVotes']}"
                    + "".join(f"; {a['what']}" + (f" ({a['by']})" if a["by"] else "") for a in b["adopted"][:BILL_AMEND_ROWS]))
     alts = [". ".join(one) + ". sejmomat.pl"]
     if b["clubs"]:
         alts.append("Jak głosowały kluby: " + "; ".join(
-            f"{c['club']}: {c['Y']} za, {c['N']} przeciw, {c['A']} wstrz." for c in b["clubs"]) + ". sejmomat.pl")
+            f"{c['club']}: {c['Y']} {b.get('yesWord', 'za')}, {c['N']} przeciw, {c['A']} wstrz." for c in b["clubs"]) + ". sejmomat.pl")
     return [a if len(a) <= ALT_LIMIT else a[:ALT_LIMIT - 1].rsplit(" ", 1)[0] + "…" for a in alts]
 
 

@@ -6,7 +6,9 @@ after this vote, each within NEAR of it on the same day, was in the hall and did
 out the card, or did not press); any other was away. Both sides are needed: one who voted at
 12:10 and then left is not "in the hall" for a vote at 12:15. The two are counted apart, for
 every vote (classify, presence) and for the votes they turned (decided): "absent" (away) and
-"hall" (in the hall, not voting).
+"hall" (in the hall, not voting). A third: "left" (opuścił salę), an MP who voted earlier in a voting
+block (votes no more than BLOCK_GAP apart) and then missed all of its remaining votes, at least
+LEFT_AFTER of them; counted with the absent wherever a vote is worked out again.
 
 Each MP who did not vote is then added as voting with their club in that vote: in the club's
 proportions of for, against and abstaining among those who voted (a club voting as one gives all
@@ -38,6 +40,8 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 
 NEAR = timedelta(minutes=10)
+BLOCK_GAP = timedelta(minutes=30)   # votes further apart than this are separate voting blocks
+LEFT_AFTER = 5                      # missing at least this many of a block's last votes after voting in it: left the hall
 RULES = ("SIMPLE_MAJORITY", "ABSOLUTE_MAJORITY", "STATUTORY_MAJORITY")
 
 
@@ -97,7 +101,7 @@ def swaps(v):
 
 def classify(votes, cannot=None):
     """Every MP who did not vote, in every vote: {(sitting, votingNumber): {mp: "absent" | "hall" |
-    "cannot"}} ("cannot": on data/cannot_vote.json from that day)."""
+    "left" | "cannot"}} ("cannot": on data/cannot_vote.json from that day)."""
     cannot = cannot or {}
     by_day = defaultdict(list)
     for v in votes:
@@ -105,7 +109,27 @@ def classify(votes, cannot=None):
             by_day[v["date"][:10]].append(v)
     out = {}
     for day_votes in by_day.values():
+        day_votes = sorted(day_votes, key=lambda v: (v["date"], v["votingNumber"]))
         when = {id(v): datetime.fromisoformat(v["date"]) for v in day_votes}
+        # the voting blocks, and in each, the MPs who voted and then left: {id(vote): {mp}}
+        blocks, left = [], defaultdict(set)
+        for v in day_votes:
+            if blocks and when[id(v)] - when[id(blocks[-1][-1])] <= BLOCK_GAP:
+                blocks[-1].append(v)
+            else:
+                blocks.append([v])
+        for block in blocks:
+            last = {}
+            for i, v in enumerate(block):
+                for ids in v["ballots"].values():
+                    for k in "YNA":
+                        for mp in ids.get(k, []):
+                            last[mp] = i
+            for mp, i in last.items():
+                after = [v for v in block[i + 1:] if any(mp in ids.get("X", []) for ids in v["ballots"].values())]
+                if len(after) >= LEFT_AFTER and len(after) == len(block) - i - 1:
+                    for v in after:
+                        left[id(v)].add(mp)
         voted_at = defaultdict(list)
         for v in day_votes:
             for ids in v["ballots"].values():
@@ -123,7 +147,7 @@ def classify(votes, cannot=None):
                     times = voted_at[mp]
                     before = any(t - NEAR <= s < t for s in times)
                     after = any(t < s <= t + NEAR for s in times)
-                    got[mp] = "hall" if before and after else "absent"
+                    got[mp] = "hall" if before and after else "left" if mp in left[id(v)] else "absent"
     return out
 
 
@@ -160,6 +184,8 @@ def decided(votes, classes=None):
         for club, ids in v["ballots"].items():
             for mp in ids.get("X", []):
                 where = got.get(mp, "absent")
+                if where == "left":      # left the hall: an absence like any other here
+                    where = "absent"
                 if where != "cannot":
                     groups[where][club].append(mp)
         # the losing side's absent alone: those whose club voted against the result
@@ -229,7 +255,7 @@ def close(votes, classes, limit=3, short=2):
             cast = {k: len(ids.get(k, [])) for k in "YNA"}
             if club in NO_CLUB or not sum(cast.values()) or not _against(max("YNA", key=lambda k: cast[k]), actual, kind):
                 continue
-            losing += sum(1 for mp in ids.get("X", []) if got.get(mp) == "absent")
+            losing += sum(1 for mp in ids.get("X", []) if got.get(mp) in ("absent", "left"))
         k = swaps(v)
         if k <= limit or need <= losing + short:
             out.append({"vote": v, "swaps": k, "absentNeeded": need, "losersAbsent": losing})

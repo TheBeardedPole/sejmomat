@@ -526,19 +526,23 @@ def build_context():
             sim_votes[key] = {"s": v["sitting"], "n": v["votingNumber"], "date": v["date"][:16], "title": v.get("agenda") or v["title"],
                               "topic": (v.get("topic") or "").strip().rstrip("."), "rule": v["majorityType"], "need": v["majorityVotes"],
                               "outcome": v.get("outcome"), "hall": sorted(mp for mp, k in got.items() if k == "hall"),
+                              "left": sorted(mp for mp, k in got.items() if k == "left"),
                               "cannot": sorted(mp for mp, k in got.items() if k == "cannot")}
     mp_presence, club_presence = absences.presence(all_votes, absence_classes)
     mp_decided, club_decided = absences.tally(absence_found)
     for r in mp_rows:
         p, dcd = mp_presence.get(r["mp"]["id"], {}), mp_decided.get(r["mp"]["id"], {})
-        r["absent"], r["in_hall"] = p.get("absent", 0), p.get("hall", 0)
+        # absences include leaving the hall partway through a block ("left", counted on its own too)
+        r["absent"], r["in_hall"], r["left"] = p.get("absent", 0) + p.get("left", 0), p.get("hall", 0), p.get("left", 0)
         r["decided_absent"], r["decided_hall"] = dcd.get("absent", 0), dcd.get("hall", 0)
     for c in club_rows:
         dcd = club_decided.get(c["id"], {})
         c["decided_absent"], c["decided_hall"] = dcd.get("absent", 0), dcd.get("hall", 0)
     return {
         "absences": {"classes": absence_classes, "found": absence_found, "close": absence_close,
-                     "sim": sorted(sim_votes.values(), key=lambda x: (x["date"], x["n"]), reverse=True)},
+                     "sim": sorted(sim_votes.values(), key=lambda x: (x["date"], x["n"]), reverse=True),
+                     # clubs as the simulator names them ("Rozwój Plus", not "RozwojPlus")
+                     "clubNames": {c: social.club_short(c) for v in all_votes for c in (v.get("ballots") or {})}},
         "mps": mps, "clubs": clubs, "sittings": sittings, "by_id": by_id,
         "mp_rows": mp_rows, "mp_by_id": {r["mp"]["id"]: r for r in mp_rows}, "top_words": top_words, "gov_roles": gov_roles, "gov_people": gov_people,
         "club_rows": club_rows, "club_slug": club_slug, "professions": profession_table(mp_rows),
@@ -1130,7 +1134,8 @@ def _pages(ctx):
             # MPs in the hall who did not vote (sejmomat/absences.py): the page lists them apart from the absent
             got = ctx["absences"]["classes"].get((v["sitting"], v["votingNumber"]), {})
             yield "voting.html", f"glosowanie/{s}-{v['votingNumber']}.html", {
-                "v": v, "in_hall": {mp for mp, kind in got.items() if kind == "hall"}}
+                "v": v, "in_hall": {mp for mp, kind in got.items() if kind == "hall"},
+                "left_hall": {mp for mp, kind in got.items() if kind == "left"}}
     for b in ctx["bills"]:
         yield "bill.html", f"ustawa/{b['root']}.html", {"b": b}
     for r in ctx["mp_rows"]:

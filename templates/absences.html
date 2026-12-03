@@ -19,16 +19,27 @@
   .abs-table details summary { cursor: pointer; }
   .abs-table details ul { margin: .3em 0 0; padding-left: 1.1em; columns: 2 12em; }
   .edge { display: inline-block; font-size: .78em; font-weight: 700; padding: .05em .45em; border-radius: .6em;
-          background: var(--surface-2, #f1efe9); color: var(--muted, #6b6b70); border: 1px solid var(--line, #e4e2dd); }
+          background: var(--accent-bg); color: var(--accent); border: 1px solid var(--line); }
   #sim { margin: 1em 0 1.5em; }
-  #sim select { max-width: 100%; }
-  .sim-result { font-size: 1.15em; margin: .6em 0; padding: .6em .8em; border-radius: .5em; border: 1px solid var(--line, #e4e2dd); }
-  .sim-result.turned { border-color: var(--a, #1d5fc4); box-shadow: 0 0 0 1px var(--a, #1d5fc4) inset; }
-  .sim-moves { display: flex; flex-wrap: wrap; gap: .4em; margin: .5em 0 .8em; }
-  .sim-mps { display: flex; flex-wrap: wrap; gap: .3em; padding: .3em 0; }
-  .sim-mp { font-size: .85em; padding: .15em .5em; border-radius: .9em; border: 1px solid var(--line, #e4e2dd); background: none; cursor: pointer; }
-  .sim-mp.v-Y { color: #1f7a4d; } .sim-mp.v-N { color: #b3261e; } .sim-mp.v-A { color: #9a6b00; } .sim-mp.v-X { color: var(--muted, #6b6b70); }
-  .sim-mp.moved { font-weight: 700; border-color: currentColor; }
+  .sim-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-weight: 600; }
+  .sim-pick select { flex: 1 1 22em; min-height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px;
+                     background: var(--surface); color: var(--text); font: inherit; font-weight: 400; max-width: 100%; }
+  .sim-pick select:focus { outline: none; border-color: var(--accent); }
+  .sim-result { font-size: 1.15em; margin: .8em 0; padding: .7em .9em; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+  .sim-result.turned { border-color: var(--accent); background: var(--accent-bg); }
+  .sim-moves { display: flex; flex-wrap: wrap; gap: 8px; margin: .6em 0 1em; }
+  .sim-moves .btn2 { min-height: 40px; }
+  .sim-moves .sim-reset { color: var(--muted); }
+  .sim-clubs .bar { min-width: 140px; }
+  .sim-clubs td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sim-clubs .delta { font-size: .8em; font-weight: 700; color: var(--accent); margin-left: .25em; }
+  .sim-clubs tr.changed td:first-child { box-shadow: 3px 0 0 var(--accent) inset; }
+  .sim-mps { display: flex; flex-wrap: wrap; gap: 6px; padding: .4em 0; }
+  .sim-mp { font: inherit; font-size: .85em; padding: .2em .65em; border-radius: 999px; border: 1px solid var(--line);
+            background: var(--surface); cursor: pointer; }
+  .sim-mp:hover { border-color: currentColor; }
+  .sim-mp.v-Y { color: var(--y); } .sim-mp.v-N { color: var(--n); } .sim-mp.v-A { color: var(--a); } .sim-mp.v-X { color: var(--x); }
+  .sim-mp.moved { font-weight: 700; border-color: currentColor; box-shadow: 0 0 0 1px currentColor inset; }
   .sim-mp.was-hall::after { content: " ●"; font-size: .7em; }
   .sim-mp:disabled { opacity: .45; cursor: not-allowed; text-decoration: line-through; }
 </style>
@@ -37,7 +48,7 @@
 <p>{{ _("W tej kadencji") }} {{ away | length }} {{ away | length | plural(_("głosowanie skończyłoby się"), _("głosowania skończyłyby się"), _("głosowań skończyłoby się")) }}
   {{ _("inaczej, gdyby zagłosowali wszyscy nieobecni posłowie, a") }} {{ losers | length }} {{ _("gdyby przyszli tylko nieobecni ze strony, która przegrała.") }}</p>
 {% call how(_("Jak liczymy?")) %}
-<p>{{ _("Dane Sejmu nie mówią, dlaczego poseł nie głosował: każdy taki głos jest zapisany jako nieobecność. Rozpoznajemy to po sąsiednich głosowaniach: kto głosował zarówno w ciągu 10 minut przed danym głosowaniem, jak i w ciągu 10 minut po nim, był na sali i w tym głosowaniu nie oddał głosu (zwykle wyjmując kartę). Pozostali byli nieobecni. Prowadzący obrady zwykle nie głosuje, ale w danych nie wyróżnia się na tle innych posłów.") }}</p>
+<p>{{ _("Dane Sejmu nie mówią, dlaczego poseł nie głosował: każdy taki głos jest zapisany jako nieobecność. Rozpoznajemy to po sąsiednich głosowaniach: kto głosował zarówno w ciągu 10 minut przed danym głosowaniem, jak i w ciągu 10 minut po nim, był na sali i w tym głosowaniu nie oddał głosu (zwykle wyjmując kartę). Kto głosował wcześniej w tym samym bloku głosowań, a potem nie oddał już żadnego głosu do jego końca (co najmniej 5 głosowań), opuścił salę; liczymy go razem z nieobecnymi. Pozostali byli nieobecni. Prowadzący obrady zwykle nie głosuje, ale w danych nie wyróżnia się na tle innych posłów.") }}</p>
 <p>{{ _("Każdego niegłosującego posła dodajemy tak, jak w tym głosowaniu głosował jego klub: w proporcjach głosów za, przeciw i wstrzymujących się. Posłowie niezrzeszeni nie mają klubu: głosowanie uznajemy za rozstrzygnięte przez nieobecnych tylko wtedy, gdy wynik zmienia się niezależnie od tego, jak by zagłosowali. Wynik liczymy według większości wymaganej w tym głosowaniu (zwykłej, bezwzględnej lub ustawowej); te same reguły dają wynik Sejmu we wszystkich głosowaniach kadencji.") }}</p>
 <p>{{ _("Pomijamy posłów, którzy nie mogli głosować: od dnia po ich ostatnim głosowaniu Wojciecha Króla (areszt), Zbigniewa Ziobrę i Marcina Romanowskiego. Ich nieobecności nie liczą się też w statystykach posłów.") }}</p>
 <p>{{ _("„Przegrali przez własne nieobecności” dodaje tylko nieobecnych z klubów, które głosowały przeciw wynikowi: nieobecni zwycięzców też mogli przyjść, więc to porażka na własne życzenie. Wynik oznaczony „na granicy” zmienia się o mniej niż jeden głos, bo podzielony klub dodajemy w ułamkach.") }}</p>
@@ -53,15 +64,15 @@
 
 <h2 id="symulator">{{ _("Sprawdź sam") }}</h2>
 <p class="muted">{{ _("Wybierz głosowanie, dodaj nieobecnych albo zmień głos dowolnego posła (kliknięcie zmienia: za, przeciw, wstrzymał się, nie głosował). Kropka oznacza posła, który był na sali i nie głosował.") }}</p>
-<div id="sim" data-site="{{ site_root }}" data-root="{{ root }}"
+<div id="sim" data-site="{{ site_root }}" data-root="{{ root }}" data-clubs='{{ absences.clubNames | tojson }}'
   data-labels='{{ {"passed": _("przyjęto"), "failed": _("odrzucono"), "really": _("naprawdę:"), "turned": _("wynik odwrotny niż naprawdę"),
      "short": _("do zmiany wyniku brakuje głosów"), "changed": _("zmienione głosy"), "moveAbsent": _("Nieobecni głosują jak ich kluby"),
      "moveLosers": _("Tylko nieobecni przegranej strony"), "moveHall": _("Obecni na sali głosują jak kluby"), "reset": _("Przywróć"),
      "club": _("Klub / koło"), "Y": _("za"), "N": _("przeciw"), "A": _("wstrz."), "X": _("nie gł."), "indep": _("niezrzeszeni"),
      "loading": _("Wczytuję głosy…"), "failedLoad": _("Nie udało się wczytać głosów."),
-     "why": {"absent": _("nieobecny"), "hall": _("na sali, bez głosu"), "cannot": _("nie mógł głosować")},
+     "why": {"absent": _("nieobecny"), "hall": _("na sali, bez głosu"), "left": _("opuścił salę"), "cannot": _("nie mógł głosować")},
      "rules": {"SIMPLE_MAJORITY": _("większość zwykła"), "ABSOLUTE_MAJORITY": _("większość bezwzględna"), "STATUTORY_MAJORITY": _("większość ustawowa")}} | tojson }}'>
-  <label>{{ _("Głosowanie") }} <select id="sim-vote"></select></label>
+  <label class="sim-pick">{{ _("Głosowanie") }} <select id="sim-vote"></select></label>
   <div id="sim-out"><p class="muted">{{ _("Wczytuję głosy…") }}</p></div>
 </div>
 <script type="application/json" id="sim-data">{{ absences.sim | tojson }}</script>

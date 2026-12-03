@@ -52,16 +52,21 @@ if (clubsTable) {
     const [byVote, names] = await load();
     const groups = byVote[vote]?.[tr.dataset.club] ?? {};
     const rebels = new Set(tr.dataset.rebels.split(",").filter(Boolean).map(Number));
-    // those who did not vote, split: away, and in the hall without voting (data-hall, from the build;
-    // a page built before it has none, and lists them together as before)
-    const hall = new Set((tr.dataset.hall || "").split(",").filter(Boolean).map(Number));
+    // those who did not vote, split: away ("nieobecni") and in the hall without voting, the first also
+    // when a club has none in the hall (data-hall, from the build; a page built before it has no such
+    // attribute and lists them together as before)
+    const split = "hall" in tr.dataset && labels.absent;
+    const set = (k) => new Set((tr.dataset[k] || "").split(",").filter(Boolean).map(Number));
+    const hall = set("hall"), left = set("left");   // left: voted earlier in the block, then no more
     const lists = [];
     for (const code of ["Y", "N", "A", "X"]) {
       const ids = groups[code];
       if (!ids?.length) continue;
-      if (code === "X" && hall.size && labels.hall) {
-        const away = ids.filter((id) => !hall.has(id)), there = ids.filter((id) => hall.has(id));
+      if (code === "X" && split) {
+        const away = ids.filter((id) => !hall.has(id) && !left.has(id)), there = ids.filter((id) => hall.has(id));
+        const gone = ids.filter((id) => left.has(id));
         if (away.length) lists.push([code, labels.absent, away, {}]);
+        if (gone.length && labels.left) lists.push([code, labels.left, gone, { className: "left-hall", title: labels.leftTip }]);
         if (there.length) lists.push([code, labels.hall, there, { className: "in-hall", title: labels.hallTip }]);
       } else lists.push([code, labels[code], ids, {}]);
     }

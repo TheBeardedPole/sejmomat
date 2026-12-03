@@ -10,6 +10,7 @@
   const VOTES = JSON.parse(document.getElementById("sim-data").textContent);
   const L = JSON.parse(box.dataset.labels);
   const base = box.dataset.site, root = box.dataset.root;
+  const CLUB = JSON.parse(box.dataset.clubs || "{}");
   const CYCLE = { Y: "N", N: "A", A: "X", X: "Y" };
   const el = (tag, props = {}, ...kids) => {
     const e = Object.assign(document.createElement(tag), props);
@@ -47,7 +48,7 @@
     const best = Object.entries(t).sort((x, y) => y[1] - x[1])[0];
     return best && best[1] ? best[0] : null;
   };
-  const why = (mp) => vote.cannot.includes(mp) ? "cannot" : vote.hall.includes(mp) ? "hall" : "absent";
+  const why = (mp) => vote.cannot.includes(mp) ? "cannot" : vote.hall.includes(mp) ? "hall" : (vote.left || []).includes(mp) ? "left" : "absent";
 
   const move = (which) => {
     const t0 = tally(was), won = passed(t0.Y, t0.N, t0.A);
@@ -56,8 +57,9 @@
       const line = clubLine(clubOf.get(mp));
       if (!line) continue;
       const against = won ? line === "N" || (line === "A" && vote.rule === "ABSOLUTE_MAJORITY") : line === "Y";
-      if (which === "absent" && why(mp) === "absent") now.set(mp, line);
-      if (which === "losers" && why(mp) === "absent" && against) now.set(mp, line);
+      const away = why(mp) === "absent" || why(mp) === "left";   // left the hall: absent like the rest
+      if (which === "absent" && away) now.set(mp, line);
+      if (which === "losers" && away && against) now.set(mp, line);
       if (which === "hall" && why(mp) === "hall") now.set(mp, line);
     }
     draw();
@@ -80,17 +82,19 @@
         el("br"),
         el("span", { textContent: ok !== ok0 ? `${L.turned} (${L.changed}: ${changed})` : `${L.short}: ${short(t)}${changed ? ` · ${L.changed}: ${changed}` : ""}` })),
       el("div", { className: "sim-moves" },
-        el("button", { type: "button", textContent: L.moveAbsent, onclick: () => move("absent") }),
-        el("button", { type: "button", textContent: L.moveLosers, onclick: () => move("losers") }),
-        el("button", { type: "button", textContent: L.moveHall, onclick: () => move("hall") }),
-        el("button", { type: "button", textContent: L.reset, onclick: () => { now = new Map(was); draw(); } })),
-      el("div", { className: "table-scroll" }, el("table", { className: "sim-clubs" },
-        el("thead", {}, el("tr", {}, ...[L.club, L.Y, L.N, L.A, L.X].map((h, i) => el("th", { className: i ? "num" : "", textContent: h })))),
+        el("button", { type: "button", className: "btn2", textContent: L.moveAbsent, onclick: () => move("absent") }),
+        el("button", { type: "button", className: "btn2", textContent: L.moveLosers, onclick: () => move("losers") }),
+        el("button", { type: "button", className: "btn2", textContent: L.moveHall, onclick: () => move("hall") }),
+        el("button", { type: "button", className: "btn2 sim-reset", textContent: L.reset, onclick: () => { now = new Map(was); draw(); } })),
+      el("div", { className: "table-scroll" }, el("table", { className: "clubs-table sim-clubs" },
+        el("thead", {}, el("tr", {}, el("th", { textContent: L.club }), el("th"),
+          ...[L.Y, L.N, L.A, L.X].map((h) => el("th", { className: "num", textContent: h })))),
         el("tbody", {}, ...clubs.flatMap((club) => {
           const mine = [...now].filter(([mp]) => clubOf.get(mp) === club);
-          const ct = { Y: 0, N: 0, A: 0, X: 0 };
-          for (const [, c] of mine) ct[c] += 1;
-          const list = el("td", { colSpan: 5 }, el("div", { className: "sim-mps" }, ...mine
+          const ct = { Y: 0, N: 0, A: 0, X: 0 }, c0 = { Y: 0, N: 0, A: 0, X: 0 };
+          for (const [mp, c] of mine) { ct[c] += 1; c0[was.get(mp)] += 1; }
+          const total = mine.length || 1, moved = mine.some(([mp, c]) => c !== was.get(mp));
+          const list = el("td", { colSpan: 6 }, el("div", { className: "sim-mps" }, ...mine
             .sort(([a], [b]) => (names[a] || "").split(" ").at(-1).localeCompare((names[b] || "").split(" ").at(-1)))
             .map(([mp, c]) => {
               const w = was.get(mp) === "X" ? why(mp) : null;
@@ -101,13 +105,20 @@
                 onclick: () => { now.set(mp, CYCLE[now.get(mp)]); draw(); },
               });
             })));
-          const row = el("tr", {}, list);
+          const row = el("tr", { className: "names-row" }, list);
           row.hidden = !open.has(club);
-          const head = el("tr", {},
-            el("td", {}, el("button", { type: "button", className: "club-toggle", textContent: club === "niez." ? L.indep : club,
+          const name = club === "niez." ? L.indep : (CLUB[club] || club);
+          const head = el("tr", { className: moved ? "changed" : "" },
+            el("td", {}, el("button", { type: "button", className: "club-toggle", textContent: name,
               ariaExpanded: String(open.has(club)),
               onclick: () => { open.has(club) ? open.delete(club) : open.add(club); draw(); } })),
-            ...["Y", "N", "A", "X"].map((k) => el("td", { className: `num v-${k}`, textContent: ct[k] })));
+            el("td", {}, el("div", { className: "bar" }, ...["Y", "N", "A", "X"].map((k) =>
+              el("span", { className: k, style: `width:${(ct[k] / total) * 100}%` })))),
+            ...["Y", "N", "A", "X"].map((k) => {
+              const d = ct[k] - c0[k];
+              return el("td", { className: `num v-${k}` }, String(ct[k]),
+                d ? el("span", { className: "delta", textContent: `${d > 0 ? "+" : "−"}${Math.abs(d)}` }) : null);
+            }));
           return [head, row];
         })))));
   };

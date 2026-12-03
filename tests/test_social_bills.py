@@ -52,6 +52,26 @@ class BillPosts(unittest.TestCase):
         self.assertIn("🗳️ 170 za, 130 przeciw, 5 wstrz.", b["caption"])
 
 
+class Reversed(unittest.TestCase):
+    def test_first_reading_rejection_says_za_odrzuceniem(self):
+        (b,) = social.bill_posts(CTX, [vote(1, 0, motion=["reject_bill", "", ("", "")])])
+        self.assertEqual((b["result"], b["yesWord"]), ("rejected_first", "za odrzuceniem"))
+        self.assertIn("🗳️ 170 za odrzuceniem, 130 przeciw, 5 wstrz.", b["caption"])
+        self.assertIn("Za odrzuceniem: KO, Lewica", b["caption"])
+        self.assertIn("170 za odrzuceniem", b["alts"][0])
+
+    def test_veto_and_senate_motion(self):
+        (b,) = social.bill_posts(CTX, [vote(1, 0, motion=["veto", "", ("", "")], passed=False)])
+        self.assertEqual((b["result"], b["yesWord"]), ("veto_upheld", "za odrzuceniem weta"))
+        self.assertTrue(b["caption"].startswith("❌ Weto Prezydenta utrzymane"))
+        (c,) = social.bill_posts(CTX, [vote(1, 0, motion=["reject_senate", "", ("", "")])])
+        self.assertEqual(c["result"], "senate_kept")
+
+    def test_vote_on_the_whole_keeps_plain_za(self):
+        (b,) = social.bill_posts(CTX, [vote(1, 0, motion=["final", "", ("", "")])])
+        self.assertEqual(b["yesWord"], "za")
+
+
 class Due(unittest.TestCase):
     def test_waits_for_the_run_to_end_and_posts_once(self):
         (b,) = social.bill_posts(CTX, [vote(1, 0, motion=["final", "", ("", "")])])

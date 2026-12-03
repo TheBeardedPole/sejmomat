@@ -245,7 +245,7 @@ def _mp(r, full):
         "questions": len(r.get("questions") or []),
         # votes not cast: away, or in the hall without voting; and such votes their not voting decided
         # (sejmomat/absences.py)
-        "absent": r.get("absent", 0), "inHall": r.get("in_hall", 0),
+        "absent": r.get("absent", 0), "inHall": r.get("in_hall", 0), "left": r.get("left", 0),
         "decidingAbsences": r.get("decided_absent", 0), "decidingInHall": r.get("decided_hall", 0),
     }
     if full:

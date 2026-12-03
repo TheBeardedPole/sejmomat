@@ -257,7 +257,9 @@ def write_cards(summaries, site):
 # ------------------------------------------------------------- one law decided (social.bill_posts)
 
 BILL_KICKER = {"passed": ("USTAWA UCHWALONA", YES), "rejected": ("PROJEKT ODRZUCONY", NO),
-               "rejected_first": ("ODRZUCONY W PIERWSZYM CZYTANIU", NO), "senate": ("POPRAWKI SENATU", MUTED)}
+               "rejected_first": ("ODRZUCONY W PIERWSZYM CZYTANIU", NO), "senate": ("POPRAWKI SENATU", MUTED),
+               "senate_kept": ("USTAWA ZOSTAJE MIMO WNIOSKU SENATU", YES), "senate_dropped": ("USTAWA ODRZUCONA NA WNIOSEK SENATU", NO),
+               "veto_overridden": ("WETO ODRZUCONE", YES), "veto_upheld": ("WETO UTRZYMANE", NO)}
 
 
 def _counts(d, x, y, parts, size=28):
@@ -282,9 +284,10 @@ def bill_result(b):
     if b["yes"] is not None:
         d.rounded_rectangle((PAD, y, W - PAD, y + 196), 18, fill=SURFACE, outline=LINE, width=2)
         d.text((x, y + 28), word, font=font("bold", 40), fill=color)
-        parts = [(b["yes"], YES, "za"), (b["no"], NO, "przeciw"), (b["abstain"], ABSTAIN, "wstrz.")]
+        yes = b.get("yesWord", "za")
+        parts = [(b["yes"], YES, yes), (b["no"], NO, "przeciw"), (b["abstain"], ABSTAIN, "wstrz.")]
         result_bar(img, x, y + 92, width, [(n, c) for n, c, _ in parts])
-        _counts(d, x, y + 134, parts)
+        _counts(d, x, y + 134, parts, size=28 if yes == "za" else 24)
         y += 196 + GAP
     else:
         d.text((PAD, y), word, font=font("bold", 40), fill=color)
@@ -319,7 +322,7 @@ def bill_clubs(b):
     d = ImageDraw.Draw(img)
     word, color = BILL_KICKER[b["result"]]
     y = header(d, "JAK GŁOSOWAŁY KLUBY", b["short"][:1].upper() + b["short"][1:],
-               f"{word.capitalize()}: {b['yes']} za, {b['no']} przeciw, {b['abstain']} wstrz.")
+               f"{word.capitalize()}: {b['yes']} {b.get('yesWord', 'za')}, {b['no']} przeciw, {b['abstain']} wstrz.")
     x, width = PAD + 28, W - 2 * PAD - 56
     name_w, num_w, row = 250, 250, 54
     h = 28 + len(b["clubs"]) * row + 10
@@ -335,7 +338,7 @@ def bill_clubs(b):
             d.text((nx, ty + 4), text, font=font("bold", 28), fill=col, anchor="ra")
             nx -= 80
         ty += row
-    d.text((x + width, y + h + 10), "za · przeciw · wstrz.", font=font("regular", 22), fill=MUTED, anchor="ra")
+    d.text((x + width, y + h + 10), f"{b.get('yesWord', 'za')} · przeciw · wstrz.", font=font("regular", 22), fill=MUTED, anchor="ra")
     return footer(img, y + h + 46)
 
 
