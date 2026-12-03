@@ -167,6 +167,19 @@ def ease_in(x):
     return x * x * x
 
 
+def ease_out(x):
+    return 1 - (1 - x) ** 3
+
+
+# a club's id as the lineup shows it (the board writes the API's ids: "Konfederacja_KP", "niez.")
+CLUB_SHOW = {"Konfederacja_KP": "Konf. KP", "Polska2050": "Polska 2050", "Polska2050-TD": "Polska 2050",
+             "RozwojPlus": "Rozwój Plus", "niez.": "niezrzeszony"}
+
+
+def club_short(club):
+    return CLUB_SHOW.get(club, club)
+
+
 def clamp(x):
     return max(0.0, min(1.0, x))
 
@@ -187,6 +200,8 @@ class Overlay:
             self.logo = im.resize((round(im.width * 30 / im.height), 30), Image.LANCZOS)
         self.label = label
         self._base = (None, None)
+        self._bar_top = H - 160
+        self._lineups = {}
         self._panels = {}
         self._cards = {}
         self._photos = {}
@@ -279,6 +294,7 @@ class Overlay:
             heads = [""]
         height = top + 30 * len(heads) + 2 + 24 * len(lines) + 12
         x0, y0 = 20, H - height - 18
+        self._bar_top = y0   # the lineup (lineup()) stands on the bar
         box = Image.new("RGBA", (width, height), (0, 0, 0, 0))
         b = ImageDraw.Draw(box)
         colour = club_colour(chip) if chip else ACCENT
@@ -329,6 +345,67 @@ class Overlay:
             im.alpha_composite(self.logo, (W - self.logo.width - 24, 22))
         self._base = (key, im)
         return im
+
+    # ---- who speaks next, from the agenda board in the hall (tools/live_board.py), standing on the bar
+    LINEUP_ROW = 28
+    LINEUP_STRIP = 30
+
+    def _lineup_full(self, heads, rows, more):
+        """The lineup unfolded, drawn once per content: the strip ("KOLEJNI MÓWCY"), one row per
+        name with their club's dot and name, "i jeszcze N" under them, top down in the order they speak.
+        Folded, only its top shows (the strip and the next speaker); unfolding reveals the rows below."""
+        key = (heads, tuple(rows), more)
+        if key in self._lineups:
+            return self._lineups[key]
+        if len(self._lineups) > 20:
+            self._lineups.clear()
+        f_kick, f_name, f_club, f_more = self.font(14, True), self.font(18, True), self.font(15), self.font(15)
+        pad = 18
+        want = max([f_kick.getlength(h.upper()) + 60 for h in heads] +
+                   [24 + f_name.getlength(n) + 10 + f_club.getlength(club_short(c) if c else "") for n, c in rows] +
+                   [f_more.getlength(more or "")])
+        width = round(min(BOX_MAX - 120, max(300, want + 2 * pad)))
+        n = len(rows) + (1 if more else 0)
+        height = self.LINEUP_STRIP + n * self.LINEUP_ROW + 10
+        im = Image.new("RGBA", (width, height), (0, 0, 0, 0))   # the rows alone: lineup() draws the box
+        d = ImageDraw.Draw(im)
+        y = self.LINEUP_STRIP + 4
+        for i, (name, club) in enumerate(rows):
+            cy = y + self.LINEUP_ROW // 2
+            colour = club_colour(club) if club else (125, 135, 148)
+            d.ellipse((pad, cy - 6, pad + 12, cy + 6), fill=colour + (255,))
+            fill = "white" if i == 0 else (215, 222, 235)
+            name = self.fit(name, f_name, width - 2 * pad - 24 - (f_club.getlength(club_short(club)) + 10 if club else 0))
+            d.text((pad + 22, cy), name, font=f_name, fill=fill, anchor="lm")
+            if club:
+                d.text((pad + 22 + f_name.getlength(name) + 10, cy + 1), club_short(club), font=f_club, fill=(150, 162, 182), anchor="lm")
+            y += self.LINEUP_ROW
+        if more:
+            d.text((pad + 22, y + self.LINEUP_ROW // 2), more, font=f_more, fill=LIGHT_BLUE, anchor="lm")
+        self._lineups[key] = (im, width, height)
+        return self._lineups[key]
+
+    def lineup(self, im, heads, rows, more, unfold):
+        """Laid on `im` above the bar: folded (unfold 0) the strip and the next speaker, unfolded
+        (1) every name in `rows` and "i jeszcze N"; in between the box grows upwards. heads: the
+        strip's words folded and unfolded ("Następny mówca", "Kolejni mówcy")."""
+        full, width, height = self._lineup_full(heads, rows, more)
+        folded = self.LINEUP_STRIP + self.LINEUP_ROW + 10
+        e = ease_out(clamp(unfold))
+        h = round(folded + (height - folded) * e)
+        box = Image.new("RGBA", (width, h), (0, 0, 0, 0))
+        b = ImageDraw.Draw(box)
+        b.rounded_rectangle((0, 0, width - 1, h - 1), 14, fill=(12, 20, 36, 230))
+        # the rows' top part: the next speaker always, those after them as the box grows (upwards: it stands on the bar)
+        box.alpha_composite(full.crop((0, self.LINEUP_STRIP, width, h - 6)), (0, self.LINEUP_STRIP))
+        kick = (heads[1] if e >= 0.5 else heads[0]).upper()
+        f_kick = self.font(14, True)
+        sw = round(f_kick.getlength(kick)) + 56
+        b.polygon([(0, 0), (sw, 0), (sw - 20, self.LINEUP_STRIP), (0, self.LINEUP_STRIP)], fill=ACCENT + (255,))
+        b.rounded_rectangle((0, 0, 36, self.LINEUP_STRIP), 14, fill=ACCENT + (255,))
+        b.rectangle((0, 15, 36, self.LINEUP_STRIP), fill=ACCENT + (255,))
+        b.text((18, self.LINEUP_STRIP // 2), kick, font=f_kick, fill="white", anchor="lm")
+        im.alpha_composite(box, (20, self._bar_top - h - 8))
 
     # ---- the panel with what an amendment changes, on a dark background
     def panel(self, head, rows):
@@ -1378,7 +1455,8 @@ class Overlay:
             base.putalpha(base.getchannel("A").point(lambda v, k=clamp((length - t) / 0.6): round(v * k)))
         return base, x0, y0
 
-    def frame(self, item, topic, vote, panel=None, card=None, chip=None, note=None, clock=None, chair=None, mini=None, role=None):
+    def frame(self, item, topic, vote, panel=None, card=None, chip=None, note=None, clock=None, chair=None, mini=None, role=None,
+              lineup=None):
         """One frame: the bar, then the amendment panel or the card. Returns RGBA bytes.
         Most frames are the same as the one before (nothing moves): those are not redrawn."""
         which = None if card is None else next((k for k, c in self._stills.items() if c[1] is card), False)
@@ -1386,7 +1464,8 @@ class Overlay:
         # a line too long for the bar scrolls: MARQUEE_SPEED pixels a second, so these frames all differ
         offset = int(time.monotonic() * MARQUEE_SPEED) if self._marquee else None
         key = ((item, topic, vote, chip, note, clock, chair, role), panel and (panel[0], tuple(panel[1])), which,
-               mini and (id(mini[0]), mini[1], mini[2]), offset) if which is not False else None
+               mini and (id(mini[0]), mini[1], mini[2]), offset,
+               lineup and (lineup[0], tuple(lineup[1]), lineup[2], round(lineup[3], 2))) if which is not False else None
         if key is not None and self._last[0] == key:
             return self._last[1]
         im = base.copy()
@@ -1394,6 +1473,8 @@ class Overlay:
             o = offset % period
             im.alpha_composite(strip.crop((o, 0, o + width, strip.height)), (x, y))
         self.clock_pill(im, clock)
+        if lineup:   # (heads, rows, more, unfold): who speaks next, standing on the bar
+            self.lineup(im, *lineup)
         if panel:
             p = self.panel(*panel)
             im.alpha_composite(p, (W - p.width - 24, 70))

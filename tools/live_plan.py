@@ -135,4 +135,6 @@ def label(slot, short=lambda t: t):
     if not pts:
         return text
     head = f"Punkt {pts[0]}" if len(pts) == 1 else f"Punkty {pts[0]}–{pts[-1]}"
+    if not text:   # an item known only by its number (the board in the hall named one the plan lacks)
+        return head
     return f"{head} (cd.)" if text.lower().startswith("cd. pkt") else f"{head} · {text}"

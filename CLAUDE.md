@@ -326,6 +326,23 @@ Live on sejmomat.pl:
   second ffmpeg `LOOKAHEAD` (25 s) ahead of the picture and backdated by `CAPTION_LAG` (8 s,
   measured with `tools/caption_lag.py`: median 12 s over 73 speeches). Reading the caption
   inside the picture's ffmpeg did not find speakers; `--no-lookahead` reads level with it.
+- **Agenda board in the stream** (branch `live-board`, 3 December 2026; `tools/live_board.py`, tests
+  `tests/test_live_board.py`): Camera 4 of the broadcast (ENC32 in `otherVideoLinks`, every sitting since
+  at least June 2026; `SEJMOMAT_BOARD_ENC`, `off` for none) shows the hall's board, black on white: the item
+  ("Pkt 13. porz. dzien."), who has the floor (bold), the next up to five, "(pozostało N)" (counting the
+  speaker), the speaking clock (red, negative, over time); also one speaker with their role ("sprawozdawca
+  Komisji poseł"), question time (asker, answering minister), an item's card with its prints, the sitting's
+  title card in breaks. A third ffmpeg reads its 384p picture (read as well as 720p), keyframes only, a frame
+  every 5 s, as far ahead as the captions; Tesseract only when the text part changed (the clock excluded).
+  Bold is told by ink share (bold ~0.39, regular ~0.24; `BOLD` 0.31). Names matched to MPs (surname, first
+  name, club); names not matched are not shown. Checked on 103 frames of 3 December (every 5 min): every
+  item, speaker and queue right. Uses: (1) `where()` takes the board's item over the plan's guess (a new item
+  once read twice and on the timetable), so the bar, bill and AI cards and `!punkt` follow it; "wg planu"
+  dropped, the bar's info turn says "Punkt wg tablicy w sali obrad"; (2) the lineup on the bar: "Następny
+  mówca" (or "Następne pytanie" in a round of questions) with the next name, unfolding upwards into "Kolejni
+  mówcy" (four, then "i jeszcze N osób") for 12 s when the next one changes and every 90 s; (3) the log notes
+  each item and speaker change ("tablica: punkt 19", "tablica: przemawia …; następny: …"), the timed truth
+  `tools/plan_bench.py` lacked, roles included.
 - **Breaks in the stream:** the caption reader also saves a 64x36 thumbnail; held on the
   wide shot of the hall (`tools/break/*.png`, mean difference ≤ 18) for 60 s, with no vote
   for 2 min and no speaker named for 3 min, it is a break (from the stream's first picture,

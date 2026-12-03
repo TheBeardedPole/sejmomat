@@ -124,6 +124,7 @@ class Words(unittest.TestCase):
         self.assertEqual(lp.label(SLOTS[0]), "Głosowania")
         self.assertEqual(lp.label({**SLOTS[1], "points": [12, 13]}), "Punkty 12–13 · Pierwsze czytanie projektu ustawy o podatku")
         self.assertEqual(lp.label({**SLOTS[1], "text": "cd. pkt 1"}), "Punkt 1 (cd.)")
+        self.assertEqual(lp.label({**SLOTS[1], "text": ""}), "Punkt 1")
 
 
 if __name__ == "__main__":

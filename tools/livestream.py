@@ -60,6 +60,7 @@ from live_speaker import BAND, PRESIDIUM, Recogniser, load_mps, read  # noqa: E4
 import live_chat  # noqa: E402
 import live_plan  # noqa: E402
 import live_ai  # noqa: E402
+import live_board  # noqa: E402
 from sejmomat.facts import spread  # noqa: E402
 from sejmomat.social import club_short, short_title, shorten  # noqa: E402
 
@@ -515,6 +516,15 @@ SPEAKER_BAR = 600                                       # how long the bar names
 CAPTION_LAG = 8                                         # the broadcast names a speaker this long after they begin, or later (10th percentile of 73 speeches, October 2026: median 12 s; tools/caption_lag.py)
 LOOKAHEAD = 25                                          # the captions are read this far ahead of the picture, so a speaker's card can start when they do
 SNAP_EVERY = 1                                          # a snapshot of the caption band every this many seconds (a name may be up for little more than a second)
+# the agenda board in the hall (Camera 4 of the broadcast, tools/live_board.py): the item under way, who
+# has the floor and who comes next; its encoder in the video's address (ENC01 the programme), "off": none
+BOARD_ENC = os.environ.get("SEJMOMAT_BOARD_ENC", "").strip() or "ENC32"
+BOARD_FRESH = 30                                        # a board read this many seconds before the picture or less still counts
+LINEUP_EVERY = 90                                       # under a speaker, the lineup (who comes next) unfolds once in this many seconds…
+LINEUP_FOR = 12                                         # …for this long, and as long again when the next one changes (a new speaker)
+LINEUP_PHASE = 45                                       # its turn kept apart from the plan's word in the bar (PLAN_INFO_*)
+LINEUP_ANIM = 0.5                                       # seconds to unfold or fold
+LINEUP_ROWS = 4
 FACT_SECONDS = 12                                       # a fact card is on screen this long…
 FACT_EVERY = 60                                         # …once in this many seconds, so a long day does not run through them
 CLUB_AFTER = 40                                         # a speech this far in: the cards are the speaker's club's Top 5s
@@ -739,6 +749,21 @@ def snapshot_command(ahead, snapshot):
             "-filter_complex", graph,
             "-map", "[band]", "-f", "image2", "-start_number", "0", "-y", str(snapshot),
             "-map", "[thumb]", "-f", "image2", "-start_number", "0", "-y", thumbs]
+
+
+def board_command(src, pattern):
+    """A third ffmpeg, for the agenda board (tools/live_board.py): its smallest picture, keyframes
+    alone, one frame saved every BOARD_EVERY seconds as numbered files. No audio, no scaling: the
+    cheapest reading there is (the server encodes the stream on all its cores)."""
+    proxy = ["-http_proxy", VIDEO_PROXY] if VIDEO_PROXY else []
+    return ["nice", "-n", "10", "ffmpeg", "-hide_banner", "-loglevel", "error", "-re", *proxy, *FROM_START, "-skip_frame", "nokey",
+            "-i", src, "-an", "-vf", f"fps=1/{live_board.BOARD_EVERY}", "-f", "image2", "-start_number", "0", "-y", str(pattern)]
+
+
+def people(n):
+    """"1 osoba", "3 osoby", "5 osób"."""
+    word = "osoba" if n == 1 else "osoby" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "osób"
+    return f"{n} {word}"
 
 
 # x264's speed for a stream (SEJMOMAT_PRESET): superfast takes a third less of the CPU than
@@ -1280,7 +1305,8 @@ def main():
         is_bill = re.search(r"ustaw", x["text"], re.I)
         return {"kind": "promo", "title": "Teraz w debacie",
                 "headline": "Przeczytaj ustawę, o której debatują" if is_bill else "Przeczytaj, nad czym debatują",
-                "text": f"{plan_label(x, druk=False)} (wg harmonogramu obrad)", "url": f"sejmomat.pl/{x['prints'][0]}"}
+                "text": f"{plan_label(x, druk=False)} ({'wg tablicy w sali obrad' if x.get('board') else 'wg harmonogramu obrad'})",
+                "url": f"sejmomat.pl/{x['prints'][0]}"}
 
     # Sejmowa liga, the fantasy game (server/fantasy.php): its leaders, looked at every LEAGUE_EVERY
     # seconds, for a card now and then and a break's screen with the leading squad
@@ -1492,6 +1518,159 @@ def main():
     if not args.at:
         threading.Thread(target=refresh_plan, daemon=True).start()
 
+    # The agenda board in the hall (tools/live_board.py): read from its own ffmpeg, as far ahead of
+    # the picture as the captions, so what it says is known when the picture gets there. It names the
+    # item under way (the plan's guess, corrected: where()) and who speaks next (the lineup on the bar).
+    board = {"log": [], "point": None, "cand": None, "speaker": None, "items": {}, "slots": {}, "state": None}
+    board_lead = lead if recogniser else (LOOKAHEAD if not (args.fast or args.no_lookahead) and (args.at or args.delay >= LOOKAHEAD + 30) else 0)
+    board_src = None
+    if BOARD_ENC != "off" and shutil.which("tesseract") and not (args.fast or args.transcript):
+        try:
+            board_src = source(re.sub(r"/ENC\d+/", f"/{BOARD_ENC}/", base), start + timedelta(seconds=board_lead), end, 384)
+            print(f"tablica: {BOARD_ENC}, czytana {board_lead} s przed obrazem", flush=True)
+        except Exception as e:
+            print(f"tablica: bez niej ({e})", file=sys.stderr, flush=True)
+    board_matcher = live_board.Matcher(mp_list_all)
+    lineup_state = {"head": None, "since": -1e9}
+
+    def follow_board(seen, st):
+        """A reading of the board at the picture's moment `seen`: kept for board_at(); a new item only
+        once read twice running and on today's timetable (an OCR slip, "Pkt 153." for 13, must not move
+        the plan); a change of item or speaker written to the log (for tools/plan_bench.py)."""
+        st = dict(st)
+        p = st["point"]
+        with lock:
+            valid = {x for sl in timetable["slots"] for x in sl["points"]}
+        if p is not None and (p not in valid if valid else p > 99):
+            st["point"] = p = None
+        if p is not None and p != board["point"]:
+            if board["cand"] == p:
+                board["point"], board["cand"] = p, None
+                print(f"{seen:%H:%M:%S} tablica: punkt {p}", flush=True)
+            else:
+                board["cand"] = p
+                st["point"] = board["point"]
+        elif p is not None:
+            board["cand"] = None
+        if st["kind"] in ("item", "point") and st["point"] and st["text"]:
+            board["items"][st["point"]] = (st["text"], st["prints"])
+        who = st["speaker"] and st["speaker"]["name"]
+        if st["kind"] in ("list", "single", "questions") and who != board["speaker"]:
+            board["speaker"], board["since"] = who, seen
+            nxt = st["queue"][0]["name"] if st["queue"] else None
+            role = f", {st['role']}" if st["role"] else ""
+            print(f"{seen:%H:%M:%S} tablica: {'przemawia ' + who + role if who else 'nikt nie przemawia'}"
+                  f"{'; następny: ' + nxt if nxt else ''}", flush=True)
+        st["since"] = board.get("since") if who and who == board["speaker"] else None
+        with lock:
+            board["log"].append((seen, st))
+            if len(board["log"]) > 400:
+                del board["log"][:200]
+
+    def watch_board():
+        """The board's frames as ffmpeg writes them (file n: BOARD_EVERY * n seconds in), read by
+        Tesseract only when the picture has changed (a few times a minute)."""
+        done, prev = -1, work / "board-prev.png"
+        while True:
+            time.sleep(1)
+            numbers = sorted(int(f.stem[6:]) for f in work.glob("board-*.png") if f.stem[6:].isdigit())
+            for i in [x for x in numbers[:-1] if x > done]:   # the newest may still be being written
+                done = i
+                path = work / f"board-{i}.png"
+                seen = start + timedelta(seconds=board_lead + live_board.BOARD_EVERY * i)
+                try:
+                    if board["state"] is None or live_board.changed(prev if prev.exists() else None, path):
+                        board["state"] = live_board.parse(live_board.ocr(path), board_matcher)
+                        path.replace(prev)
+                    else:
+                        path.unlink(missing_ok=True)
+                    follow_board(seen, board["state"])
+                except Exception as e:   # the board is a help: never the stream's end
+                    print(f"tablica: {e}", file=sys.stderr, flush=True)
+                    path.unlink(missing_ok=True)
+    if board_src:
+        threading.Thread(target=watch_board, daemon=True).start()
+
+    def board_at(clock):
+        """What the board said at the picture's `clock` (its last reading up to then), or None:
+        no reading, or the last one too old (BOARD_FRESH)."""
+        if not board_src:
+            return None
+        with lock:
+            for seen, st in reversed(board["log"]):
+                if seen <= clock:
+                    return st if (clock - seen).total_seconds() <= BOARD_FRESH else None
+        return None
+
+    def board_slot(st, plan_slot, naive, late):
+        """The timetable's slot for the item the board names (the plan's own when it agrees; of several
+        for that item, the nearest to the plan's time), marked "board"; an item the timetable has no
+        slot for, made up from what the board said of it (its words and prints, if it showed them)."""
+        p = st["point"]
+        with lock:
+            found = [sl for sl in timetable["slots"] if p in sl["points"] and not sl["vote"]]
+        if plan_slot in found:
+            pick = plan_slot
+        elif found:
+            pick = min(found, key=lambda sl: abs(sl["start"] - (naive - late)))
+        else:
+            text, prints = board["items"].get(p, ("", []))
+            key = ("made", p, text)
+            if key not in board["slots"]:
+                board["slots"][key] = {"points": [p], "text": text, "vote": False, "prints": prints,
+                                       "start": naive, "end": naive, "board": True}
+            return board["slots"][key]
+        if id(pick) not in board["slots"]:
+            board["slots"][id(pick)] = {**pick, "board": True}
+        return board["slots"][id(pick)]
+
+    mp_of = {m["id"]: m for m in mp_list_all}
+
+    def board_speaker(clock):
+        """Who the board says has the floor at `clock`, as the bar shows a speaker: (card, since) or
+        None. A backup for the caption reader, which names a speaker only when the camera gives their
+        caption (10-15 s in, not at all for some): an MP gets the bar as from a caption (no card: those
+        start from the caption), anyone else their name and role as the board gives them. Not in
+        question time: the asker and the minister take turns and the board does not say whose it is."""
+        st = board_at(clock)
+        if not st or st["kind"] not in ("list", "single") or not st["speaker"] or not st.get("since"):
+            return None
+        b = st["speaker"]
+        if b["mp"] in mp_of:
+            card = speaker_card(mp_of[b["mp"]])
+        else:
+            card = {"custom": True, "name": b["name"], "club": None, "board_role": st.get("role")}
+        return card, st["since"], b["mp"] or b["name"]
+
+    def lineup_now(clock):
+        """The lineup for the bar at `clock`: (heads, rows, "i jeszcze N" or None, how far unfolded),
+        or None when the board shows no list. Folded it names the next speaker; it unfolds into the
+        next LINEUP_ROWS for LINEUP_FOR seconds when the next one changes (someone new has the floor)
+        and once in every LINEUP_EVERY."""
+        st = board_at(clock)
+        if not st or st["kind"] != "list" or not st["queue"]:
+            return None
+        q, ts = st["queue"], clock.timestamp()
+        head = q[0]["name"]
+        if lineup_state["head"] != head:
+            # the first list after a start is not news: no unfolding for it
+            lineup_state.update(head=head, since=ts if lineup_state["head"] is not None else -1e9)
+        rows = [(x["name"], x["club"]) for x in q[:LINEUP_ROWS]]
+        more = None
+        if st["left"] is not None:
+            rest = st["left"] - (1 if st["speaker"] else 0) - len(rows)
+            more = f"i jeszcze {people(rest)}" if rest > 0 else None
+
+        def window(s0):   # 0 → 1 → 0 over a turn of LINEUP_FOR seconds starting at s0
+            t = ts - s0
+            return max(0.0, min(1.0, min(t, LINEUP_FOR - t) / LINEUP_ANIM)) if 0 <= t < LINEUP_FOR else 0.0
+        unfold = 0.0
+        if len(rows) > 1 or more:
+            unfold = max(window(lineup_state["since"]), window(ts - (ts - LINEUP_PHASE) % LINEUP_EVERY))
+        questions = (st["label"] or "").lower().startswith("pytanie")
+        heads = ("Następne pytanie", "Kolejne pytania") if questions else ("Następny mówca", "Kolejni mówcy")
+        return heads, rows, more, round(unfold * 12) / 12
+
     def where(clock):
         """(how late the sitting runs, the slot it is in by the plan) at the picture's `clock`;
         a change of the delay written to the log."""
@@ -1512,12 +1691,19 @@ def main():
             timetable["said"] = said
             print(f"{clock:%H:%M} harmonogram: {said}", flush=True)
         timetable["late"] = shown_late
-        return late, why, live_plan.current(slots, naive, late)
+        slot = live_plan.current(slots, naive, late)
+        # the board in the hall says which item is under way: it, rather than the plan's guess
+        st = board_at(clock)
+        if st and st.get("point"):
+            slot = board_slot(st, slot, naive, late)
+        return late, why, slot
 
     def plan_line(slot, over, clock):
         """The bar's line under a speaker: the item on by the plan, and now and then (PLAN_INFO_FOR
         seconds in every PLAN_INFO_EVERY) where that comes from and how late the sitting runs."""
         if clock.timestamp() % PLAN_INFO_EVERY < PLAN_INFO_FOR:
+            if slot.get("board"):   # the item from the board in the hall; the delay is still the plan's
+                return "Punkt wg tablicy w sali obrad" + (f" · harmonogram: {over}" if over else "")
             return "Wg harmonogramu obrad" + (f" · {over}" if over else " · zgodnie z planem")
         return plan_label(slot)
 
@@ -1930,11 +2116,23 @@ def main():
         if shown and not recent:
             # a debate or a break: the vote below is an earlier one
             vote = f"Ostatnie głosowanie ({shown[-1]['date'][11:16]}): {vote.replace('Głosowanie ', '')}"
-        sp = speaker["card"]
+        sp, sp_at = speaker["card"], speaker["at"]
         speaking = bool(sp) and 0 <= (clock - speaker["at"]).total_seconds() < SPEAKER_BAR and not (speaker["until"] and clock > speaker["until"])
+        # the board in the hall as a backup: its speaker when the caption has named nobody, or when
+        # someone else took the floor after the one the caption named (a caption missed, or still to
+        # come); once the caption names them, the caption's (with the card) is shown again
+        got = board_speaker(clock)
+        if got:
+            b_card, b_since, b_who = got
+            caption_who = speaker["mp"] or (sp or {}).get("name")
+            if not speaking or (b_who != caption_who and b_since > speaker["at"] + timedelta(seconds=5)):
+                sp, sp_at, speaking = b_card, b_since, True
+                if board.get("shown") != (b_who, b_since):
+                    board["shown"] = (b_who, b_since)
+                    print(f"{clock:%H:%M:%S} pasek: mówca z tablicy, {b_card['name']}", flush=True)
         # in a block of votes, someone named after the latest one has the floor (a formal motion,
         # a question before the vote): they are shown, until the next vote
-        floor = bool(recent) and speaking and speaker["at"] > warsaw(shown[-1]["date"])
+        floor = bool(recent) and speaking and sp_at > warsaw(shown[-1]["date"])
         if not recent or floor:
             # no votes going on, or a speaker between them: the bar names who is speaking, and
             # the item the sitting is at by the plan (nothing in the data says which it is)
@@ -1945,13 +2143,15 @@ def main():
             if speaking and sp.get("custom"):
                 # named by hand from the chat ("!mowca minister X"): as written, no club, no figures
                 item, chip, note = (sp["name"], sp.get("club"), None) if sp.get("gov") else (f"Na mównicy · {sp['name']}", None, None)
-                topic = f"na mównicy od {speaker['at']:%H:%M}"
+                topic = f"na mównicy od {sp_at:%H:%M}"
+                if sp.get("board_role"):   # from the board: what they are ("Sekretarz Stanu w Ministerstwie …")
+                    topic = f"{sp['board_role']} · {topic}"
                 if now_slot:
                     vote = plan_line(now_slot, over, clock)
             elif speaking:
                 item, chip, note = sp["name"], sp["club"], sp.get("now")
                 # the constituency, since when, how many speeches (the figures are on the card)
-                topic = (f"{sp['district'] + ' · ' if sp.get('district') else ''}na mównicy od {speaker['at']:%H:%M} · "
+                topic = (f"{sp['district'] + ' · ' if sp.get('district') else ''}na mównicy od {sp_at:%H:%M} · "
                          f"{sp['value']} wystąpień w kadencji")
                 if now_slot:
                     # the item, now and then the plan's word and the delay (plan_line)
@@ -1959,7 +2159,10 @@ def main():
             elif now_slot:
                 lab = plan_label(now_slot)
                 head, _, rest = lab.partition(" · ")
-                item = f"{head} wg planu · {rest}" if rest else f"Wg planu · {head}"
+                if now_slot.get("board"):   # the board's word: no "wg planu"
+                    item = lab
+                else:
+                    item = f"{head} wg planu · {rest}" if rest else f"Wg planu · {head}"
                 topic = (f"Harmonogram: {over}" if over else "Mówca pojawi się tu, gdy transmisja go przedstawi")
             else:
                 item, topic = title, (f"Harmonogram: {over}" if over else "Mówca pojawi się tu, gdy transmisja go przedstawi")
@@ -2005,7 +2208,10 @@ def main():
                         card = overlay.card(c, into, length)
                         showing["until"] = begun + length
         role = sp.get("role") if speaking and sp and (sp.get("gov") or not sp.get("custom")) else None
-        return overlay.frame(item, topic, vote, panel, card, chip, note, clock=f"{clock:%H:%M}", chair=chair_now["text"], mini=mini, role=role)
+        # who speaks next (the board in the hall), on the bar: between votes, with nothing else beside it
+        lineup = lineup_now(clock) if (not recent or floor) and not panel and not mini else None
+        return overlay.frame(item, topic, vote, panel, card, chip, note, clock=f"{clock:%H:%M}", chair=chair_now["text"], mini=mini, role=role,
+                             lineup=lineup)
 
     if args.fast and args.out in ("preview", "rtmp"):
         sys.exit("--fast is for a file.")
@@ -2045,6 +2251,7 @@ def main():
             cmd, preview = ffmpeg_command(src, args.out, snapshot if recogniser and not ahead else None, args.fast, None)
             proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE if preview else None)
     reader = subprocess.Popen(snapshot_command(ahead, snapshot), stdin=subprocess.DEVNULL) if ahead else None
+    board_reader = subprocess.Popen(board_command(board_src, work / "board-%d.png"), stdin=subprocess.DEVNULL) if board_src else None
     # on air: the site hears of it every LIVE_EVERY seconds (a live sitting always; a replay with --announce)
     stopped = threading.Event()
     on_air = args.out == "rtmp" and bool(LIVE_KEY) and (not args.at or args.announce)
@@ -2347,10 +2554,10 @@ def main():
             proc.wait(timeout=30 if not recogniser else 1)
         except subprocess.TimeoutExpired:
             pass
-        for p in (viewer, proc, reader):
+        for p in (viewer, proc, reader, board_reader):
             if p and p.poll() is None:
                 p.terminate()
-        for p in (viewer, proc, reader):
+        for p in (viewer, proc, reader, board_reader):
             if p:
                 try:
                     p.wait(timeout=10)
