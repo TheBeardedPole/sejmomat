@@ -1,7 +1,7 @@
 name: Podsumowanie dnia w mediach społecznościowych
 
-# Posts the summary of a voting day (python -m sejmomat.social post) on the
-# services whose credentials are set as repository secrets:
+# Posts each law decided and the summary of a voting day (python -m sejmomat.social post)
+# on the services whose credentials are set as repository secrets:
 #   X:       X_CLIENT_ID, X_CLIENT_SECRET (OAuth 2.0), X_REFRESH_TOKEN (the first one), X_TOKEN_KEY
 #            (encrypts each new refresh token into data/x_token.enc, committed with data/social.json)
 #   Bluesky: BLUESKY_HANDLE, BLUESKY_APP_PASSWORD
@@ -10,6 +10,11 @@ name: Podsumowanie dnia w mediach społecznościowych
 on:
   schedule:
     - cron: "30 7 * * *"   # the morning after a voting day: 9:30 in summer, 8:30 in winter
+  # after each data update and publication: each law decided goes out once its votes are in
+  # (social.bill_posts, 30 min after its last vote), the day's summary once the day has settled
+  workflow_run:
+    workflows: ["Aktualizacja danych i publikacja"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       publish:
@@ -26,9 +31,11 @@ concurrency:
 
 jobs:
   post:
-    if: github.event_name == 'workflow_dispatch' || vars.SOCIAL_AUTOPOST == 'true'
+    if: >-
+      (github.event_name == 'workflow_dispatch' || vars.SOCIAL_AUTOPOST == 'true') &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30   # a busy day: ~30 posts, POST_GAP (20 s) apart
     steps:
       # the script reads the published api/v1/summaries.json, so it needs
       # only its own code and the record of what was already posted
