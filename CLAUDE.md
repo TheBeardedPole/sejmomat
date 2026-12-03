@@ -101,7 +101,8 @@ Live on sejmomat.pl:
   prints, bills and the MPs who present them. Scheduled updates now also
   run in the 7 days before a sitting, when the agenda comes out and changes
   (`sejmomat/sitting_days.py`, LEAD_DAYS). On sitting days updates also run
-  hourly, 8:00–1:59 Warsaw time (cron "17 * * * *", `sitting_days hourly`).
+  hourly, 8:00–1:59 Warsaw time (cron "17 * * * *", `sitting_days hourly`). GitHub does not keep to it:
+  on 2-3 December 2026 the scheduled runs came hours apart (none between 05:25 and 17:00 UTC on a sitting day).
 - **Live stream** (`static/live.js`, `_cards.live_box`, on the home page and
   the upcoming sitting page): on the sitting's days the browser asks
   `videos/today` for the plenary stream ("posiedzenie") and plays it muted
@@ -326,7 +327,7 @@ Live on sejmomat.pl:
   second ffmpeg `LOOKAHEAD` (25 s) ahead of the picture and backdated by `CAPTION_LAG` (8 s,
   measured with `tools/caption_lag.py`: median 12 s over 73 speeches). Reading the caption
   inside the picture's ffmpeg did not find speakers; `--no-lookahead` reads level with it.
-- **Agenda board in the stream** (branch `live-board`, 3 December 2026; `tools/live_board.py`, tests
+- **Agenda board in the stream** (on `main` and the VPS since 3 December 2026; `tools/live_board.py`, tests
   `tests/test_live_board.py`): Camera 4 of the broadcast (ENC32 in `otherVideoLinks`, every sitting since
   at least June 2026; `SEJMOMAT_BOARD_ENC`, `off` for none) shows the hall's board, black on white: the item
   ("Pkt 13. porz. dzien."), who has the floor (bold), the next up to five, "(pozostało N)" (counting the
@@ -472,8 +473,16 @@ Waiting on the owner:
   by the workflow, so runs must not go two ways at once (one branch, `concurrency: social`). The console's
   tokens lack `media.write`: a new login comes from a one-off PKCE script (Authorize on X, callback
   `http://127.0.0.1:8799/callback` registered on the app), which sets the three secrets; then delete
-  `data/x_token.enc` so the new `X_REFRESH_TOKEN` is used. A manual run without "publish" checks the login. A manual run
-  without "publish" only shows what would be posted.
+  `data/x_token.enc` so the new `X_REFRESH_TOKEN` is used. A manual run without "publish" checks the login
+  (about $0.01) and only shows what would be posted.
+  **A post per law decided** (3 December 2026; `social.bill_posts`, `card.bill_result` / `bill_clubs`, tests
+  `tests/test_social_bills.py`): each law passed or rejected in the vote on the whole, rejected at first reading,
+  or (no such vote) a run on the Senate's amendments; resolutions left out (mostly unanimous commemorations).
+  Caption: result, the vote, "Poprawki: przyjęte N z M", the clubs' lines if they fit; two images in one post (the
+  result with the adopted amendments and whose; each club's votes as a bar), drawn by the build for the days still
+  young enough to post (`dane/podsumowania/glosowania/`, in `summaries.json` under each day's "bills"). Posted
+  30 min after the law's last vote, 20 s apart, before the day's summary; recorded as "bill:<sitting>-<vote>".
+  The workflow also runs after each data update (`workflow_run`). 19 November 2026 would have been 29 law posts.
 - Scheduled data updates are paused until the date in the repository
   variable `PAUSE_SCHEDULED_UNTIL`.
 - **Analytics** (GA4 `G-134T088FZ4`, repository variable `GA_MEASUREMENT_ID`, on since 18 October 2026):

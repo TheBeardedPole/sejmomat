@@ -1,4 +1,4 @@
-"""Social media posts from the voting data: a summary of each voting day.
+"""Social media posts from the voting data: a summary of each voting day, and a post per law decided.
 
     python -m sejmomat.social              # print the latest day's posts (reads data/)
     python -m sejmomat.social 2026-10-08   # a given day
@@ -56,6 +56,13 @@ CONTESTED_SHARE = 0.2
 PROPOSER_ROWS = 7
 # how clubs lined up in a vote: key in "lines", label
 LINE_LABELS = (("Y", "Za"), ("N", "Przeciw"), ("A", "Wstrzymali się"), ("split", "Podzieleni"))
+# A post per law decided (bill_posts): its images within the site, how long after its last vote it goes
+# out (a run of amendments and the vote on the whole come minutes apart), the adopted amendments listed
+# on its card, and the pause between posts in one run (a dozen at once looks like spam to the services).
+BILL_DIR = "dane/podsumowania/glosowania"
+BILL_SETTLED_AFTER = timedelta(minutes=30)
+BILL_AMEND_ROWS = 6
+POST_GAP = 20
 
 
 def club_short(club):
@@ -168,6 +175,7 @@ def summarize(ctx, day, votes):
             for club, c in sorted(proposers.items(), key=lambda kv: (
                 kv[0] == "(nieustalony)", -kv[1]["adopted"], -kv[1]["voted"], kv[0]))],
     }
+    out["bills"] = bill_posts(ctx, votes)
     out["posts"] = thread(out)
     # no link in any post (links cut a post's reach); the image names sejmomat.pl in its footer
     out["single"] = summary_post(out)
@@ -248,6 +256,91 @@ def thread(s):
     if any(r["proposer"] != "(nieustalony)" for r in s["amendmentProposers"]):
         posts.append(proposers_post(s["amendmentProposers"]))
     return posts
+
+
+def bill_posts(ctx, votes):
+    """A post for each law the day decided, in voting order: passed or rejected in the vote on the
+    whole, rejected at first reading, or (no such vote) a run on the Senate's amendments. Each with
+    its result, the amendments voted on and adopted (and whose), how the clubs voted, the caption and
+    the images' descriptions. Resolutions are left out: most are commemorations passed unanimously."""
+    groups = defaultdict(list)
+    for v in votes:
+        if v.get("bill") or v.get("agenda"):
+            groups[v.get("bill") or v["agenda"]].append(v)
+    out = []
+    for vs in groups.values():
+        bill = ctx["bill_by_root"].get(vs[0].get("bill")) if vs[0].get("bill") else None
+        title = (bill or {}).get("title") or vs[0]["agenda"]
+        if not LAW_RE.search(title or ""):
+            continue
+        kind_of = lambda v: v["motion"] and v["motion"][0]
+        final = [v for v in vs if kind_of(v) == "final"]
+        first = [v for v in vs if kind_of(v) == "reject_bill" and v["passed"]]
+        amend = [v for v in vs if v["amendments"]]
+        senate = bool(amend) and all(v["senate"] for v in amend)
+        decide = final[-1] if final else first[-1] if first else None
+        if not decide and not senate:
+            continue   # amendments voted, the vote on the whole still to come
+        result = ("passed" if decide["passed"] else "rejected") if decide in final else "rejected_first" if decide else "senate"
+        adopted = [v for v in amend if v["outcome_class"] == "adopted"]
+        item = {
+            "key": f"{vs[0]['sitting']}-{(decide or amend[-1])['votingNumber']}", "sitting": vs[0]["sitting"],
+            "day": vs[0]["date"][:10], "votingNumber": (decide or amend[-1])["votingNumber"],
+            "lastVote": max(v["date"] for v in vs), "title": title, "short": short_title(title), "result": result,
+            "yes": decide and decide["yes"], "no": decide and decide["no"], "abstain": decide and decide["abstain"],
+            "amendmentVotes": len(amend), "amendmentVotesAdopted": len(adopted),
+            "adopted": [{"what": (v.get("topic") or "poprawka").strip().rstrip("."),
+                         "by": club_short(v["proposer"]["label"]) if v.get("proposer") else None} for v in adopted],
+            "clubs": [] if not decide else [
+                {"club": club_short(c), "Y": x["Y"], "N": x["N"], "A": x["A"], "line": x["line"] or "split"}
+                for c, x in sorted(decide["clubs"].items(), key=lambda kv: -(kv[1]["Y"] + kv[1]["N"] + kv[1]["A"]))
+                if c not in NO_CLUB and x["Y"] + x["N"] + x["A"] >= MIN_CLUB_VOTERS],
+            "lines": {} if not decide else {k or "split": c for k, c in club_lines(decide).items() if c},
+        }
+        item["caption"] = bill_caption(item)
+        item["alts"] = bill_alts(item)
+        out.append(item)
+    return out
+
+
+BILL_HEAD = {"passed": "✅ #Sejm uchwalił ustawę", "rejected": "❌ #Sejm odrzucił projekt ustawy",
+             "rejected_first": "❌ #Sejm odrzucił w pierwszym czytaniu projekt", "senate": "📨 #Sejm o poprawkach Senatu"}
+
+
+def bill_caption(b):
+    """The post: what was decided, the vote, the amendments, and (if it fits) how the clubs lined up."""
+    head = f"{BILL_HEAD[b['result']]}: "
+    lines = []
+    if b["yes"] is not None:
+        lines.append(f"🗳️ {b['yes']} za, {b['no']} przeciw, {b['abstain']} wstrz.")
+    if b["amendmentVotes"]:
+        noun = "Poprawki Senatu" if b["result"] == "senate" else "Poprawki"
+        lines.append(f"✏️ {noun}: przyjęte {b['amendmentVotesAdopted']} z {b['amendmentVotes']}")
+    sides = " · ".join(f"{label}: {', '.join(b['lines'][k])}" for k, label in LINE_LABELS[:3] if b["lines"].get(k))
+    body = "\n".join(lines)
+    # the law's name whole if it can be; the clubs' line only if it then fits (the image shows them)
+    room = LIMIT - weight(head) - (weight("\n" + body) if body else 0)
+    text = head + shorten(b["short"], max(40, room)) + ("\n" + body if body else "")
+    if sides and weight(text + "\n" + sides) <= LIMIT:
+        text += "\n" + sides
+    return text if weight(text) <= LIMIT else shorten(text, LIMIT)
+
+
+def bill_alts(b):
+    """The images' descriptions: the result card, and the clubs' card when there is one."""
+    what = {"passed": "Ustawa uchwalona", "rejected": "Projekt ustawy odrzucony",
+            "rejected_first": "Projekt ustawy odrzucony w pierwszym czytaniu", "senate": "Poprawki Senatu"}[b["result"]]
+    one = [f"{what}: {b['short']} ({b['sitting']}. posiedzenie Sejmu, głosowanie nr {b['votingNumber']})"]
+    if b["yes"] is not None:
+        one.append(f"{b['yes']} za, {b['no']} przeciw, {b['abstain']} wstrzymujących się")
+    if b["amendmentVotes"]:
+        one.append(f"Przyjęte poprawki: {b['amendmentVotesAdopted']} z {b['amendmentVotes']}"
+                   + "".join(f"; {a['what']}" + (f" ({a['by']})" if a["by"] else "") for a in b["adopted"][:BILL_AMEND_ROWS]))
+    alts = [". ".join(one) + ". sejmomat.pl"]
+    if b["clubs"]:
+        alts.append("Jak głosowały kluby: " + "; ".join(
+            f"{c['club']}: {c['Y']} za, {c['N']} przeciw, {c['A']} wstrz." for c in b["clubs"]) + ". sejmomat.pl")
+    return [a if len(a) <= ALT_LIMIT else a[:ALT_LIMIT - 1].rsplit(" ", 1)[0] + "…" for a in alts]
 
 
 def summaries(ctx, limit=RECENT_DAYS):
@@ -349,14 +442,26 @@ def post_x(text, image, alt, size, env):
     base = _x_base(env)
     call = lambda path, body: _request(f"{base}{path}", body, {"Authorization": f"Bearer {x_access(env)}"})
     body = {"text": text}
-    if image:
-        media = call("/2/media/upload", {"media": base64.b64encode(image).decode(), "media_category": "tweet_image"})["data"]["id"]
+    ids = []
+    for png, description, _ in _shots(image, alt, size):
+        media = call("/2/media/upload", {"media": base64.b64encode(png).decode(), "media_category": "tweet_image"})["data"]["id"]
         try:
-            call("/2/media/metadata", {"id": media, "metadata": {"alt_text": {"text": alt}}})
+            call("/2/media/metadata", {"id": media, "metadata": {"alt_text": {"text": description}}})
         except Exception as e:  # a missing description is no reason to hold the post back
             print(f"x: image description not set: {e}", file=sys.stderr)
-        body["media"] = {"media_ids": [media]}
+        ids.append(media)
+    if ids:
+        body["media"] = {"media_ids": ids}
     return call("/2/tweets", body)["data"]["id"]
+
+
+def _shots(image, alt, size):
+    """[(png, alt, size)]: a post's images, from one (bytes) or several (lists), at most 4 (both services' limit)."""
+    if not image:
+        return []
+    if isinstance(image, bytes):
+        return [(image, alt, size)]
+    return [(png, a, sz) for png, a, sz in zip(image, alt, size or [None] * len(image)) if png][:4]
 
 
 BLUESKY_KEYS = ("BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD")
@@ -384,12 +489,15 @@ def post_bluesky(text, image, alt, size, env):
     record = {"$type": "app.bsky.feed.post", "text": text, "langs": ["pl"],
               "createdAt": datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
               "facets": bluesky_facets(text)}
-    if image:
-        blob = _request(f"{host}/xrpc/com.atproto.repo.uploadBlob", image, {**auth, "Content-Type": "image/png"})["blob"]
-        shot = {"alt": alt, "image": blob}
-        if size:
-            shot["aspectRatio"] = {"width": size[0], "height": size[1]}
-        record["embed"] = {"$type": "app.bsky.embed.images", "images": [shot]}
+    shots = []
+    for png, description, sz in _shots(image, alt, size):
+        blob = _request(f"{host}/xrpc/com.atproto.repo.uploadBlob", png, {**auth, "Content-Type": "image/png"})["blob"]
+        shot = {"alt": description, "image": blob}
+        if sz:
+            shot["aspectRatio"] = {"width": sz[0], "height": sz[1]}
+        shots.append(shot)
+    if shots:
+        record["embed"] = {"$type": "app.bsky.embed.images", "images": shots}
     return _request(f"{host}/xrpc/com.atproto.repo.createRecord",
                     {"repo": session["did"], "collection": "app.bsky.feed.post", "record": record}, auth)["uri"]
 
@@ -410,6 +518,32 @@ def due(items, posted, now):
     oldest = (now.date() - timedelta(days=POST_MAX_AGE)).isoformat()
     return sorted((s for s in items if s["day"] >= oldest and s["day"] not in posted and settled(s, now)),
                   key=lambda s: s["day"])
+
+
+def due_bills(items, posted, now):
+    """Laws to post now, in voting order: their day recent, their last vote BILL_SETTLED_AFTER old
+    (the run of amendments over), not posted yet (kept as "bill:<key>")."""
+    oldest = (now.date() - timedelta(days=POST_MAX_AGE)).isoformat()
+    out = []
+    for s in sorted(items, key=lambda s: s["day"]):
+        for b in s.get("bills", []):
+            last = datetime.fromisoformat(b["lastVote"]).replace(tzinfo=WARSAW)
+            if b["day"] >= oldest and f"bill:{b['key']}" not in posted and now - last >= BILL_SETTLED_AFTER:
+                out.append(b)
+    return out
+
+
+def _images(b):
+    """A law's images as PNG bytes (None for one that could not be fetched)."""
+    out = []
+    for url in b.get("images") or []:
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                out.append(r.read())
+        except (urllib.error.URLError, ValueError) as e:
+            print(f"{b['key']}: no image ({url}: {e})", file=sys.stderr)
+            out.append(None)
+    return out
 
 
 def _image(s):
@@ -449,10 +583,34 @@ def publish(items, env=os.environ, dry_run=False, now=None, state_path=STATE):
                 v = env.get(k) or ""
                 print(f"x: {k}: {len(v)} characters" + (", has spaces or line breaks" if any(c.isspace() for c in v) else ""), file=sys.stderr)
             print(f"x: kept token file: {'yes' if X_TOKEN_FILE.exists() else 'no'}", file=sys.stderr)
+    first = True
+
+    def record(name, key, made):
+        state.setdefault(name, {})[key] = made
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
     for name, fn in active.items():
+        # each law decided, before the day's summary; POST_GAP seconds apart
+        for b in due_bills(items, state.get(name, {}), now):
+            if dry_run:
+                print(f"--- {name}: would post law {b['key']}\n{b['caption']}\n[images: {', '.join(b.get('images') or ['none'])}]")
+                continue
+            if not first:
+                time.sleep(POST_GAP)
+            first = False
+            pngs = _images(b)
+            try:
+                made = fn(b["caption"], pngs, b["alts"], b.get("imageSizes"), env)
+            except Exception as e:
+                ok = False
+                print(f"{name}: law {b['key']} failed: {e}", file=sys.stderr)
+                continue
+            record(name, f"bill:{b['key']}", made)
+            print(f"{name}: posted law {b['key']} ({made})")
         todo = due(items, state.get(name, {}), now)
         if not todo:
-            print(f"{name}: nothing due")
+            print(f"{name}: no day summary due")
         for s in todo:
             if dry_run:
                 print(f"--- {name}: would post {s['day']}\n{s['caption']}\n[image: {s.get('image') or 'none'}]\n[alt: {s['alt']}]")
@@ -460,15 +618,16 @@ def publish(items, env=os.environ, dry_run=False, now=None, state_path=STATE):
             if s["day"] not in images:
                 images[s["day"]] = _image(s)
             image = images[s["day"]]
+            if not first:
+                time.sleep(POST_GAP)
+            first = False
             try:  # without the image, the one-post text summary says the same
                 made = fn(s["caption"] if image else s["single"], image, s["alt"], s.get("imageSize"), env)
             except Exception as e:
                 ok = False
                 print(f"{name}: {s['day']} failed: {e}", file=sys.stderr)
                 continue
-            state.setdefault(name, {})[s["day"]] = made
-            state_path.parent.mkdir(parents=True, exist_ok=True)
-            state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+            record(name, s["day"], made)
             print(f"{name}: posted {s['day']} ({made})")
     return ok
 

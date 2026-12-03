@@ -8,6 +8,7 @@ fonts in FONTS. MP cards are drawn in the reader's browser instead
 (static/card.js), in the same layout.
 """
 from collections import Counter
+from datetime import date, timedelta
 from functools import cache
 from pathlib import Path
 
@@ -15,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from .i18n import ORDINALS, date_fmt
 from .config import SITE_URL, TERM
-from .social import CARD_DIR, LINE_LABELS, PROPOSER_ROWS, club_short, short_title
+from .social import BILL_AMEND_ROWS, BILL_DIR, CARD_DIR, POST_MAX_AGE, LINE_LABELS, PROPOSER_ROWS, club_short, short_title
 
 # Tried in order; the first one installed is used.
 FONTS = {
@@ -251,6 +252,109 @@ def write_cards(summaries, site):
         img = render(s)
         img.save(site / CARD_DIR / f"{s['day']}.png", optimize=True)
         s["image"], s["imageSize"] = f"{SITE_URL}{CARD_DIR}/{s['day']}.png", list(img.size)
+
+
+# ------------------------------------------------------------- one law decided (social.bill_posts)
+
+BILL_KICKER = {"passed": ("USTAWA UCHWALONA", YES), "rejected": ("PROJEKT ODRZUCONY", NO),
+               "rejected_first": ("ODRZUCONY W PIERWSZYM CZYTANIU", NO), "senate": ("POPRAWKI SENATU", MUTED)}
+
+
+def _counts(d, x, y, parts, size=28):
+    """"273 za · 151 przeciw · 18 wstrz." in the colours of the bar."""
+    for i, (n, color, word) in enumerate(parts):
+        text = f"{n} {word}"
+        d.text((x, y), text, font=font("bold", size), fill=color)
+        x += font("bold", size).getlength(text)
+        if i < len(parts) - 1:
+            d.text((x, y), "  ·  ", font=font("regular", size), fill=MUTED)
+            x += font("regular", size).getlength("  ·  ")
+
+
+def bill_result(b):
+    """The first image: what was decided, the vote as a bar, and the amendments adopted (whose)."""
+    img = Image.new("RGB", (W, 3000), BG)
+    d = ImageDraw.Draw(img)
+    inner, (word, color) = W - 2 * PAD, BILL_KICKER[b["result"]]
+    y = header(d, f"GŁOSOWANIE W SEJMIE · {date_fmt('pl')(b['day']).upper()}", b["short"][:1].upper() + b["short"][1:],
+               f"{b['sitting']}. posiedzenie Sejmu · głosowanie nr {b['votingNumber']}")
+    x, width = PAD + 28, inner - 56
+    if b["yes"] is not None:
+        d.rounded_rectangle((PAD, y, W - PAD, y + 196), 18, fill=SURFACE, outline=LINE, width=2)
+        d.text((x, y + 28), word, font=font("bold", 40), fill=color)
+        parts = [(b["yes"], YES, "za"), (b["no"], NO, "przeciw"), (b["abstain"], ABSTAIN, "wstrz.")]
+        result_bar(img, x, y + 92, width, [(n, c) for n, c, _ in parts])
+        _counts(d, x, y + 134, parts)
+        y += 196 + GAP
+    else:
+        d.text((PAD, y), word, font=font("bold", 40), fill=color)
+        y += 64
+    if b["amendmentVotes"]:
+        rows = b["adopted"][:BILL_AMEND_ROWS]
+        more = len(b["adopted"]) - len(rows)
+        h = 28 + 44 + 60 + len(rows) * 42 + (42 if more else 0) + 18
+        d.rounded_rectangle((PAD, y, W - PAD, y + h), 18, fill=SURFACE, outline=LINE, width=2)
+        ty = y + 28
+        d.text((x, ty), "POPRAWKI SENATU" if b["result"] == "senate" else "POPRAWKI", font=font("bold", 22), fill=MUTED)
+        ty += 44
+        n, k = b["amendmentVotes"], b["amendmentVotesAdopted"]
+        d.text((x, ty), f"przyjęte {k} z {n}", font=font("bold", 40), fill=TEXT)
+        bar_x = x + round(font("bold", 40).getlength(f"przyjęte {k} z {n}")) + 32
+        result_bar(img, bar_x, ty + 16, x + width - bar_x, [(k, YES), (n - k, LINE)], height=18)
+        ty += 60
+        for a in rows:
+            d.text((x, ty), a["what"][:1].upper() + a["what"][1:], font=font("regular", 28), fill=TEXT)
+            if a["by"]:
+                d.text((x + width, ty), a["by"], font=font("bold", 26), fill=MUTED, anchor="ra")
+            ty += 42
+        if more:
+            d.text((x, ty), f"… i {more} więcej", font=font("regular", 26), fill=MUTED)
+        y += h + GAP
+    return footer(img, y)
+
+
+def bill_clubs(b):
+    """The second image: each club's votes as a bar (for, against, abstained), largest club first."""
+    img = Image.new("RGB", (W, 3000), BG)
+    d = ImageDraw.Draw(img)
+    word, color = BILL_KICKER[b["result"]]
+    y = header(d, "JAK GŁOSOWAŁY KLUBY", b["short"][:1].upper() + b["short"][1:],
+               f"{word.capitalize()}: {b['yes']} za, {b['no']} przeciw, {b['abstain']} wstrz.")
+    x, width = PAD + 28, W - 2 * PAD - 56
+    name_w, num_w, row = 250, 250, 54
+    h = 28 + len(b["clubs"]) * row + 10
+    d.rounded_rectangle((PAD, y, W - PAD, y + h), 18, fill=SURFACE, outline=LINE, width=2)
+    ty = y + 28
+    for c in b["clubs"]:
+        d.text((x, ty + 4), c["club"], font=font("bold", 28), fill=TEXT)
+        bar_x, bar_w = x + name_w, width - name_w - num_w
+        result_bar(img, bar_x, ty + 10, bar_w, [(c["Y"], YES), (c["N"], NO), (c["A"], ABSTAIN)], height=22)
+        nums = [(str(c["Y"]), YES), (str(c["N"]), NO), (str(c["A"]), ABSTAIN)]
+        nx = x + width
+        for text, col in reversed(nums):   # right-aligned: za / przeciw / wstrz.
+            d.text((nx, ty + 4), text, font=font("bold", 28), fill=col, anchor="ra")
+            nx -= 80
+        ty += row
+    d.text((x + width, y + h + 10), "za · przeciw · wstrz.", font=font("regular", 22), fill=MUTED, anchor="ra")
+    return footer(img, y + h + 46)
+
+
+def write_bill_cards(summaries, site):
+    """Write BILL_DIR/<key>-1.png (the result) and -2.png (the clubs, when the law had a vote on the
+    whole) for every law in the summaries; noted in each as "images" and "imageSizes"."""
+    (site / BILL_DIR).mkdir(parents=True, exist_ok=True)
+    # only days still young enough to post (social.POST_MAX_AGE): no hundreds of images a build for nothing
+    oldest = (date.today() - timedelta(days=POST_MAX_AGE + 1)).isoformat()
+    for s in summaries:
+        if s["day"] < oldest:
+            continue
+        for b in s.get("bills", []):
+            imgs = [bill_result(b)] + ([bill_clubs(b)] if b["clubs"] else [])
+            b["images"], b["imageSizes"] = [], []
+            for i, img in enumerate(imgs, 1):
+                img.save(site / BILL_DIR / f"{b['key']}-{i}.png", optimize=True)
+                b["images"].append(f"{SITE_URL}{BILL_DIR}/{b['key']}-{i}.png")
+                b["imageSizes"].append(list(img.size))
 
 
 # ------------------------------------------------------------- clubs

@@ -1219,8 +1219,9 @@ def run():
     # Day summaries as images. They need Pillow and a font; without either
     # the summaries are still published, as text only.
     try:
-        from .card import write_cards
+        from .card import write_bill_cards, write_cards
         write_cards(ctx["summaries"], SITE)
+        write_bill_cards(ctx["summaries"], SITE)   # a post's images for each law decided (social.bill_posts)
     except (ImportError, RuntimeError) as e:
         print(f"summary images skipped: {e}")
     try:
