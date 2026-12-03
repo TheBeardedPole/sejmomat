@@ -344,6 +344,22 @@ Live on sejmomat.pl:
   mówcy" (four, then "i jeszcze N osób") for 12 s when the next one changes and every 90 s; (3) the log notes
   each item and speaker change ("tablica: punkt 19", "tablica: przemawia …; następny: …"), the timed truth
   `tools/plan_bench.py` lacked, roles included.
+- **The stream's cards** (redesign, 3-4 December 2026; `Overlay.speaker_base`, `point_base`, `timer`, `card_head`): while
+  someone has the floor, a speaker card (820 px, `CARD_W`, ends before the pop-ups bottom right): club-colour edge, photo
+  (initials for a minister from outside the Sejm), NA MÓWNICY with PROWADZI and the chair on the right, the name with the
+  club's pills (`name_fit`: middle names dropped, then smaller, then cut), facts as labels over values (OKRĘG, NA
+  MÓWNICY OD, WYSTĄPIEŃ W KADENCJI), a band with PUNKT N in spaced capitals, the title (scrolls) and an outlined DRUK
+  tag, and a timer column from the board's clock (`live_board.read_clock`, digits only, every `CLOCK_EVERY` 10 s,
+  counted down on the picture's clock between; ZOSTAŁO, a bar, "z 1:30" = the clock as the speaker began; PONAD CZAS in
+  red), only when the board's speaker is the bar's. A new speaker is introduced for `SPEAKER_SECONDS` on the card widened
+  across the picture (`CARD_WIDE`, `INTRO_ANIM` 0.5 s each way) with FREKWENCJA, WYŁAMANIA, INTERPELACJE (ZMIANY KLUBU
+  unless 0) beside the name, in place of the speaker pop-up. Nobody on the floor: the item's card (PUNKT N [WG PLANU],
+  subject, DRUK / HARMONOGRAM / OSTATNIE GŁOSOWANIE). The lineup, the bar's other states and the pop-up cards (fact,
+  Top 5, region, AI, promo: `card_head`, no slanted strip) share the type (spaced capitals, SemiBold) and panel; the break
+  comparisons and full-screen scenes were already in this style. Type: variable Noto Sans in `tools/fonts/`
+  (`Overlay.vfont`; the VPS's Debian Noto has no SemiBold). The lineup's strip says when the board's list should end
+  ("koniec pytań / wystąpień ok. HH:MM": speeches left times the median of the list's latest, questions and speeches
+  apart). Checked on replays of 3 December 2026 (17:20) and `tools/cards_pdf.py` (now skips data pages it cannot draw).
 - **Breaks in the stream:** the caption reader also saves a 64x36 thumbnail; held on the
   wide shot of the hall (`tools/break/*.png`, mean difference ≤ 18) for 60 s, with no vote
   for 2 min and no speaker named for 3 min, it is a break (from the stream's first picture,

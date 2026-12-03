@@ -103,7 +103,7 @@ def main():
 
     live_overlay.CARD_SCALE = 1.0   # drawn at full size, to be read on paper
     overlay = Overlay(font(True), font(False), ROOT / "static" / "logo-white.png", "SEJMOMAT · karty transmisji")
-    ids = {x for c, _ in pages for x in [c.get("mp")] + [r["mp"] for r in c.get("rows") or []] if x}
+    ids = {x for c, _ in pages for x in [c.get("mp")] + [r.get("mp") for r in c.get("rows") or [] if isinstance(r, dict)] if x}
     print(f"photos: {len(ids)} …", flush=True)
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(overlay.photo, sorted(ids)))
@@ -120,7 +120,11 @@ def main():
             scene = Image.frombytes("RGBA", (W, H), overlay.frame_scene(overlay.compare(c, 10.0, 20.0)))
             frame.alpha_composite(scene)
         else:
-            drawn = overlay.card(c, 10.0, 20.0)   # the still part of its turn: counted in, rows in
+            try:
+                drawn = overlay.card(c, 10.0, 20.0)   # the still part of its turn: counted in, rows in
+            except Exception as e:   # a kind the stream shows another way: noted on its page, the rest still printed
+                drawn = None
+                print(f"page {i}: {c.get('kind')} not drawn ({type(e).__name__}: {e})", file=sys.stderr)
             if drawn:
                 img, _, _ = drawn
                 frame.alpha_composite(img, ((W - img.width) // 2, (H - img.height) // 2))

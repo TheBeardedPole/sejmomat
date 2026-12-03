@@ -185,6 +185,15 @@ def clamp(x):
 
 
 MARQUEE_SPEED = 60   # pixels a second: a bar line too long for the box scrolls this fast
+VF_FONT = Path(__file__).resolve().parent / "fonts" / "NotoSans-VF.ttf"
+# the speaker card (Overlay.speaker_base, 3 December 2026): its size, and the colours it adds
+CARD_W, CARD_TOP, CARD_BAND, TIMER_W = 820, 128, 40, 150   # 820: ends before the pop-up cards (bottom right)
+CARD_WIDE = W - 40                                          # a new speaker's introduction: the card across the picture
+NAVY = (12, 20, 36)
+BAND_BG = (28, 40, 62)
+MUTED_TXT = (140, 152, 172)
+TIMER_BLUE = (120, 190, 255)
+OVER_RED = (226, 76, 70)
 
 
 class Overlay:
@@ -214,6 +223,27 @@ class Overlay:
             self._fonts[key] = ImageFont.truetype(self.bold_path if bold else self.regular_path, size)
         return self._fonts[key]
 
+    def vfont(self, size, weight="Regular"):
+        """Noto Sans at a named weight ("Regular", "Medium", "SemiBold", "Bold") from the variable font
+        shipped in tools/fonts (the server's own has no SemiBold); the plain fonts if it cannot be used."""
+        key = ("vf", size, weight)
+        if key not in self._fonts:
+            try:
+                f = ImageFont.truetype(str(VF_FONT), size)
+                f.set_variation_by_name(weight)
+            except Exception:
+                f = self.font(size, weight in ("SemiBold", "Bold"))
+            self._fonts[key] = f
+        return self._fonts[key]
+
+    @staticmethod
+    def spaced(d, x, y, text, font, fill, track=1.5, anchor="lm"):
+        """Letter-spaced capitals (the small labels: NA MÓWNICY, PROWADZI, PUNKT 30); returns where they end."""
+        for ch in text:
+            d.text((x, y), ch, font=font, fill=fill, anchor=anchor)
+            x += font.getlength(ch) + track
+        return x - track
+
     # ---- the caption box, the label and the logo: redrawn only when the text changes
     def fit(self, text, font, width):
         """The text, cut short with "…" to fit the width."""
@@ -236,7 +266,7 @@ class Overlay:
             tries = [name, f"{parts[0]} {' '.join(parts[i - 1:])}"]
         smallest = smallest or round(size * 0.8)
         for s_ in range(size, smallest - 1, -1):
-            f = self.font(s_, True)
+            f = self.vfont(s_, "Bold")
             for t in tries:
                 if f.getlength(t) <= width:
                     return t, f
@@ -273,7 +303,8 @@ class Overlay:
             kicker, headline = first.split(" · ", 1)
         else:
             kicker, headline = "Debata", first
-        f_head, f_line, f_kick = self.font(21, True), self.font(16), self.font(15, True)
+        # the speaker card's type (speaker_base): SemiBold headline, spaced capitals for the kicker
+        f_head, f_line, f_kick = self.vfont(21, "SemiBold"), self.vfont(16), self.vfont(12, "Bold")
         pad, top = 20, 44
         lines = [(t, f_line, c) for t, c in ((topic, LIGHT_BLUE), (vote, YELLOW)) if t and t.strip()]
         tags = 0
@@ -282,8 +313,8 @@ class Overlay:
             tags = club_chip(ImageDraw.Draw(Image.new("RGBA", (900, 40))), 0, 20, chip, self.font(16, True), self.font(13, True), note, role) + 16
         want = max([f_head.getlength(headline) + tags] + [f.getlength(t) for t, f, _ in lines])
         f_chair = self.font(13, True)
-        if chair:   # the strip holds the kicker and, at its right end, who runs the sitting
-            want = max(want, f_kick.getlength(kicker.upper()) + 70 + 24 + f_chair.getlength(chair.upper()))
+        if chair:   # the kicker's line holds, at its right end, who runs the sitting
+            want = max(want, sum(f_kick.getlength(c) + 1.6 for c in kicker.upper()) + 40 + 24 + 90 + self.vfont(13, "SemiBold").getlength(chair))
         width = round(min(BOX_MAX, max(BOX_MIN, want + 2 * pad + 2)))
         inner = width - 2 * pad
         # a long agenda item takes two lines; a speaker's name one, with the chip after it
@@ -298,17 +329,25 @@ class Overlay:
         box = Image.new("RGBA", (width, height), (0, 0, 0, 0))
         b = ImageDraw.Draw(box)
         colour = club_colour(chip) if chip else ACCENT
-        b.rounded_rectangle((0, 0, width - 1, height - 1), 16, fill=(12, 20, 36, 230))
+        b.rounded_rectangle((0, 0, width - 1, height - 1), 16, fill=NAVY + (245,))
         kick = kicker.upper()
-        sw = round(f_kick.getlength(kick)) + 70
-        b.polygon([(0, 0), (sw, 0), (sw - 22, 32), (0, 32)], fill=colour + (255,))
-        b.rounded_rectangle((0, 0, 40, 32), 16, fill=colour + (255,))
-        b.rectangle((0, 16, 40, 32), fill=colour + (255,))
-        b.text((pad, 16), kick, font=f_kick, fill="white", anchor="lm")
-        if chair:
-            cap = f_chair.getbbox("H")
-            b.text((width - pad, 16 + (cap[3] - cap[1]) / 2), self.fit(chair.upper(), f_chair, width - sw - 2 * pad),
-                   font=f_chair, fill=(170, 180, 196), anchor="rs")
+        # the kicker as spaced capitals (no strip behind it), a coloured edge on the left as on the speaker card
+        b.rounded_rectangle((0, 0, 10, height - 1), 5, fill=colour + (255,))
+        sw = self.spaced(b, pad, 18, kick, f_kick, LIGHT_BLUE, track=1.6) + 24
+        if chair:   # as on the speaker card: PROWADZI in spaced capitals, the name, the club muted
+            m = re.match(r"Obrady prowadzi: (?:wice)?marszałek (.+?)(?: · (.+))?$", chair)
+            name, club = (m[1], m[2]) if m else (chair, None)
+            fn, fc, fl = self.vfont(13, "SemiBold"), self.vfont(12), self.vfont(11, "Bold")
+            x = width - pad
+            if club:
+                x -= fc.getlength(club)
+                b.text((x, 18), club, font=fc, fill=MUTED_TXT, anchor="lm")
+                x -= 7
+            label_w = sum(fl.getlength(c) + 1.4 for c in "PROWADZI") + 8
+            name = self.fit(name, fn, max(40, x - sw - label_w))
+            x -= fn.getlength(name)
+            b.text((x, 18), name, font=fn, fill=(225, 232, 245), anchor="lm")
+            self.spaced(b, x - label_w, 18, "PROWADZI", fl, MUTED_TXT, track=1.4)
         y = top
         for line in heads:
             b.text((pad, y), line, font=f_head, fill="white")
@@ -346,6 +385,215 @@ class Overlay:
         self._base = (key, im)
         return im
 
+    # ---- the speaker card: the bar while someone has the floor (3 December 2026 redesign)
+    def speaker_base(self, sp):
+        """The card for a speaker, bottom left, in place of base()'s box: the club's edge, the photo (or
+        initials), NA MÓWNICY with the chair on the right, the name with the club's pills, the facts as
+        labels over values, and a band below with the agenda item (PUNKT 30 in spaced capitals, the title,
+        an outlined DRUK tag); the right-hand column is left for timer(). sp: {"name", "club", "note", "role", "mp",
+        "facts": [(label, value)], "band": (tag, title, print) or None, "chair": (name, club) or None}.
+        Drawn once per content, like base()."""
+        key = ("speaker", sp["name"], sp.get("club"), sp.get("note"), sp.get("role"), sp.get("mp"),
+               tuple(sp.get("facts") or ()), sp.get("band"), sp.get("chair"), sp.get("width"), tuple(sp.get("extra") or ()))
+        if self._base[0] == key:
+            return self._base[1]
+        self._marquee = []
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        band = sp.get("band")
+        h = CARD_TOP + (CARD_BAND if band else 0)
+        # sp["width"]: wider while a new speaker is introduced (CARD_WIDE), with sp["extra"] facts beside the name
+        x0, y0, w = 20, H - 18 - h, sp.get("width") or CARD_W
+        self._bar_top = y0
+        self._timer_box = (x0 + w - TIMER_W, y0, x0 + w, y0 + CARD_TOP)
+        colour = club_colour(sp["club"]) if sp.get("club") else ACCENT
+        d.rounded_rectangle((x0, y0, x0 + w, y0 + h), 18, fill=NAVY + (245,))
+        if band:
+            d.rounded_rectangle((x0, y0 + CARD_TOP, x0 + w, y0 + h), 18, fill=BAND_BG + (250,))
+            d.rectangle((x0, y0 + CARD_TOP, x0 + w, y0 + CARD_TOP + 18), fill=BAND_BG + (250,))
+        d.rounded_rectangle((x0, y0, x0 + 12, y0 + CARD_TOP), 6, fill=colour + (255,))
+        # the photo, or the initials on the club's colour (a minister from outside the Sejm)
+        px, py, pw, ph = x0 + 28, y0 + (CARD_TOP - 112) // 2, 92, 112
+        photo = self.photo(sp["mp"]) if sp.get("mp") else None
+        if photo:
+            scale = max(pw / photo.width, ph / photo.height)
+            pic = photo.resize((round(photo.width * scale), round(photo.height * scale)), Image.LANCZOS)
+            pic = pic.crop(((pic.width - pw) // 2, 0, (pic.width - pw) // 2 + pw, ph)).convert("RGBA")
+            mask = Image.new("L", (pw, ph), 0)
+            ImageDraw.Draw(mask).rounded_rectangle((0, 0, pw - 1, ph - 1), 12, fill=255)
+            pic.putalpha(mask)
+            im.alpha_composite(pic, (px, py))
+        else:
+            d.rounded_rectangle((px, py, px + pw, py + ph), 12, fill=mix(colour, NAVY, 0.35) + (255,))
+            initials = "".join(part[0] for part in sp["name"].split()[:2] if part).upper()
+            d.text((px + pw / 2, py + ph / 2), initials, font=self.vfont(34, "Bold"), fill="white", anchor="mm")
+        tx, rx = x0 + 136, x0 + w - TIMER_W
+        self.spaced(d, tx, y0 + 22, "NA MÓWNICY", self.vfont(12, "Bold"), LIGHT_BLUE)
+        chair = sp.get("chair")
+        if chair:   # right-aligned before the timer's column, a little above the kicker's line
+            name, club = chair
+            fn, fc, fl = self.vfont(13, "SemiBold"), self.vfont(12), self.vfont(11, "Bold")
+            cy = y0 + 17
+            x = rx - 18
+            if club:
+                x -= fc.getlength(club)
+                d.text((x, cy), club, font=fc, fill=MUTED_TXT, anchor="lm")
+                x -= 7
+            x -= fn.getlength(name)
+            d.text((x, cy), name, font=fn, fill=(225, 232, 245), anchor="lm")
+            x -= sum(fl.getlength(c) + 1.4 for c in "PROWADZI") + 8
+            self.spaced(d, x, cy, "PROWADZI", fl, MUTED_TXT, track=1.4)
+        # the club's pills measured off-image first, so the name gets all the room that is left; a name
+        # still too long loses middle names, then shrinks a little, then is cut (name_fit)
+        chips_w = 0
+        if sp.get("club") or sp.get("role"):
+            chips_w = club_chip(ImageDraw.Draw(Image.new("RGBA", (900, 40))), 0, 20, sp.get("club"), self.font(16, True),
+                                self.font(13, True), sp.get("note"), sp.get("role")) + 16
+        name, f_name = self.name_fit(sp["name"], 30, rx - tx - 24 - chips_w, smallest=24)
+        d.text((tx, y0 + 54), name, font=f_name, fill="white", anchor="lm")
+        chips_end = tx + f_name.getlength(name)
+        if sp.get("club") or sp.get("role"):
+            chips_end = club_chip(d, tx + f_name.getlength(name) + 16, y0 + 55, sp.get("club"), self.font(16, True),
+                                  self.font(13, True), sp.get("note"), sp.get("role"))
+        extra = sp.get("extra") or ()
+        if extra:   # the introduction's facts, labels over values, in the name's row up to the timer's column
+            f_lab, f_val = self.vfont(11, "Bold"), self.vfont(16, "SemiBold")
+            widths = [max(sum(f_lab.getlength(c) + 1.0 for c in lab), f_val.getlength(val)) for lab, val in extra]
+            x = max(chips_end + 40, rx - 24 - sum(widths) - 30 * (len(widths) - 1))
+            for (lab, val), wd in zip(extra, widths):
+                if x + wd > rx - 20:
+                    break
+                self.spaced(d, x, y0 + 46, lab, f_lab, MUTED_TXT, track=1.0)
+                d.text((x, y0 + 64), val, font=f_val, fill="white", anchor="lm")
+                x += wd + 30
+        x = tx
+        f_lab, f_val = self.vfont(11, "Bold"), self.vfont(16, "SemiBold")
+        for label, value in sp.get("facts") or ():
+            lw = sum(f_lab.getlength(c) + 1.0 for c in label)
+            value = self.fit(value, f_val, rx - x - 20)
+            if x + max(lw, 30) > rx - 20:
+                break
+            self.spaced(d, x, y0 + 90, label, f_lab, MUTED_TXT, track=1.0)
+            d.text((x, y0 + 108), value, font=f_val, fill="white", anchor="lm")
+            x += max(lw, f_val.getlength(value)) + 34
+        d.line((rx, y0 + 18, rx, y0 + CARD_TOP - 18), fill=(255, 255, 255, 40), width=1)
+        if band:
+            tag, title, printed = band
+            by = y0 + CARD_TOP + CARD_BAND // 2
+            x = x0 + 22
+            if tag:   # letter-spaced capitals in light blue, no box (chosen 3 December 2026)
+                x = self.spaced(d, x + 6, by, tag, self.vfont(12, "Bold"), TIMER_BLUE, track=1.6) + 14
+            ft = self.vfont(16, "SemiBold")
+            right = x0 + w - 22
+            if printed:
+                fp = self.vfont(12, "SemiBold")
+                pt = printed.upper()
+                pw_ = fp.getlength(pt) + 18
+                d.rounded_rectangle((right - pw_, by - 11, right, by + 11), 6, outline=(120, 140, 170), width=1)
+                d.text((right - pw_ + 9, by), pt, font=fp, fill=(170, 184, 206), anchor="lm")
+                right -= pw_ + 14
+            inner = round(right - x)
+            if title and ft.getlength(title) <= inner:
+                d.text((x, by), title, font=ft, fill="white", anchor="lm")
+            elif title:   # too long for the band: it scrolls (frame), as the bar's lines do
+                gap = "     ·     "
+                period = round(ft.getlength(title + gap))
+                strip = Image.new("RGBA", (2 * period + inner, 26), (0, 0, 0, 0))
+                ImageDraw.Draw(strip).text((0, 13), title + gap + title + gap + title, font=ft, fill="white", anchor="lm")
+                self._marquee.append((strip, round(x), round(by - 13), inner, period))
+        f = self.font(18)
+        box = d.textbbox((28, 24), self.label, font=f)
+        d.rounded_rectangle((box[0] - 8, box[1] - 7, box[2] + 8, box[3] + 7), 6, fill=(0, 0, 0, 153))
+        d.text((28, 24), self.label, font=f, fill="white")
+        if self.logo:
+            im.alpha_composite(self.logo, (W - self.logo.width - 24, 22))
+        self._base = (key, im)
+        return im
+
+    def point_base(self, pt):
+        """The card while nobody has the floor (the speaker card's sibling): the item's tag in spaced
+        capitals with the chair on the right, its subject as the headline (up to two lines), and facts as
+        labels over values (DRUK, HARMONOGRAM, OSTATNIE GŁOSOWANIE). pt: {"tag", "title", "facts":
+        [(label, value)], "chair": (name, club) or None}. Drawn once per content."""
+        key = ("point", pt.get("tag"), pt.get("title"), tuple(pt.get("facts") or ()), pt.get("chair"))
+        if self._base[0] == key:
+            return self._base[1]
+        self._marquee = []
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        f_head = self.vfont(23, "SemiBold")
+        x0, w = 20, CARD_W
+        heads = self.wrap(pt.get("title") or "", f_head, w - 60, lines=2) if pt.get("title") else []
+        facts = pt.get("facts") or []
+        h = 44 + 32 * len(heads) + (52 if facts else 0) + 14
+        y0 = H - 18 - h
+        self._bar_top, self._timer_box = y0, None
+        d.rounded_rectangle((x0, y0, x0 + w, y0 + h), 18, fill=NAVY + (245,))
+        d.rounded_rectangle((x0, y0, x0 + 12, y0 + h), 6, fill=ACCENT + (255,))
+        tx = x0 + 34
+        end = self.spaced(d, tx, y0 + 22, (pt.get("tag") or "OBRADY").upper(), self.vfont(12, "Bold"), LIGHT_BLUE, track=1.6)
+        if pt.get("chair"):
+            name, club = pt["chair"]
+            fn, fc, fl = self.vfont(13, "SemiBold"), self.vfont(12), self.vfont(11, "Bold")
+            x = x0 + w - 24
+            if club:
+                x -= fc.getlength(club)
+                d.text((x, y0 + 20), club, font=fc, fill=MUTED_TXT, anchor="lm")
+                x -= 7
+            label_w = sum(fl.getlength(c) + 1.4 for c in "PROWADZI") + 8
+            name = self.fit(name, fn, max(40, x - end - 30 - label_w))
+            x -= fn.getlength(name)
+            d.text((x, y0 + 20), name, font=fn, fill=(225, 232, 245), anchor="lm")
+            self.spaced(d, x - label_w, y0 + 20, "PROWADZI", fl, MUTED_TXT, track=1.4)
+        y = y0 + 44
+        for line in heads:
+            d.text((tx, y + 14), line, font=f_head, fill="white", anchor="lm")
+            y += 32
+        x = tx
+        f_lab, f_val = self.vfont(11, "Bold"), self.vfont(16, "SemiBold")
+        for label, value in facts:
+            lw = sum(f_lab.getlength(c) + 1.0 for c in label)
+            value = self.fit(value, f_val, x0 + w - 24 - x)
+            if x + max(lw, 30) > x0 + w - 24:
+                break
+            self.spaced(d, x, y + 12, label, f_lab, MUTED_TXT, track=1.0)
+            d.text((x, y + 31), value, font=f_val, fill="white", anchor="lm")
+            x += max(lw, f_val.getlength(value)) + 34
+        f = self.font(18)
+        box = d.textbbox((28, 24), self.label, font=f)
+        d.rounded_rectangle((box[0] - 8, box[1] - 7, box[2] + 8, box[3] + 7), 6, fill=(0, 0, 0, 153))
+        d.text((28, 24), self.label, font=f, fill="white")
+        if self.logo:
+            im.alpha_composite(self.logo, (W - self.logo.width - 24, 22))
+        self._base = (key, im)
+        return im
+
+    def timer(self, im, left, total=None):
+        """The speaking time, in the card's right-hand column: ZOSTAŁO 4:42 with a bar of the time used
+        and "z 5:00"; over the time, PONAD CZAS +0:24 in red. left: seconds (negative: over); total:
+        the time the speaker was given, if known. Drawn every second on a copy of the card, which
+        itself stays cached."""
+        if left is None or not getattr(self, "_timer_box", None):
+            return
+        d = ImageDraw.Draw(im)
+        x0, y0, x1, y1 = self._timer_box
+        cx, mid = (x0 + x1) / 2, (y0 + y1) / 2
+        over = left < 0
+        s = abs(int(round(left)))
+        text = f"{'+' if over else ''}{s // 60}:{s % 60:02d}"
+        d.text((cx, mid - 40), "PONAD CZAS" if over else "ZOSTAŁO", font=self.vfont(12, "Bold"),
+               fill=OVER_RED if over else MUTED_TXT, anchor="mm")
+        d.text((cx, mid - 2), text, font=self.vfont(42, "Bold"), fill=OVER_RED if over else "white", anchor="mm")
+        if total:
+            bx0, bx1, by = x0 + 22, x1 - 22, mid + 32
+            d.rounded_rectangle((bx0, by, bx1, by + 6), 3, fill=(255, 255, 255, 45))
+            share = 1.0 if over else max(0.0, min(1.0, left / total))
+            if share > 0:
+                d.rounded_rectangle((bx0, by, bx0 + max(6, round((bx1 - bx0) * share)), by + 6), 3,
+                                    fill=(OVER_RED if over else TIMER_BLUE) + (255,))
+            t = int(total)
+            d.text((cx, by + 20), f"z {t // 60}:{t % 60:02d}", font=self.vfont(12), fill=MUTED_TXT, anchor="mm")
+
     # ---- who speaks next, from the agenda board in the hall (tools/live_board.py), standing on the bar
     LINEUP_ROW = 28
     LINEUP_STRIP = 30
@@ -359,10 +607,11 @@ class Overlay:
             return self._lineups[key]
         if len(self._lineups) > 20:
             self._lineups.clear()
-        f_kick, f_name, f_club, f_more = self.font(14, True), self.font(18, True), self.font(15), self.font(15)
+        # the speaker card's type (speaker_base): spaced capitals for the heading, SemiBold names
+        f_kick, f_name, f_club, f_more = self.vfont(12, "Bold"), self.vfont(17, "SemiBold"), self.vfont(13), self.vfont(14)
         pad = 18
-        f_end = self.font(13, True)
-        want = max([f_kick.getlength(h.upper()) + 60 + (f_end.getlength(end) + 28 if end else 0) for h in heads] +
+        f_end = self.vfont(12, "SemiBold")
+        want = max([sum(f_kick.getlength(c) + 1.6 for c in h.upper()) + 40 + (f_end.getlength(end) + 28 if end else 0) for h in heads] +
                    [24 + f_name.getlength(n) + 10 + f_club.getlength(club_short(c) if c else "") for n, c in rows] +
                    [f_more.getlength(more or "")])
         # a little room over the widest line: widths rounded down cut "Tomaszewski" to "Tomaszews…" (3 Dec 2026)
@@ -380,10 +629,10 @@ class Overlay:
             name = self.fit(name, f_name, width - 2 * pad - 24 - (f_club.getlength(club_short(club)) + 10 if club else 0))
             d.text((pad + 22, cy), name, font=f_name, fill=fill, anchor="lm")
             if club:
-                d.text((pad + 22 + f_name.getlength(name) + 10, cy + 1), club_short(club), font=f_club, fill=(150, 162, 182), anchor="lm")
+                d.text((pad + 22 + f_name.getlength(name) + 10, cy + 1), club_short(club), font=f_club, fill=MUTED_TXT, anchor="lm")
             y += self.LINEUP_ROW
         if more:
-            d.text((pad + 22, y + self.LINEUP_ROW // 2), more, font=f_more, fill=LIGHT_BLUE, anchor="lm")
+            d.text((pad + 22, y + self.LINEUP_ROW // 2), more, font=f_more, fill=MUTED_TXT, anchor="lm")
         self._lineups[key] = (im, width, height)
         return self._lineups[key]
 
@@ -398,18 +647,14 @@ class Overlay:
         h = round(folded + (height - folded) * e)
         box = Image.new("RGBA", (width, h), (0, 0, 0, 0))
         b = ImageDraw.Draw(box)
-        b.rounded_rectangle((0, 0, width - 1, h - 1), 14, fill=(12, 20, 36, 230))
+        b.rounded_rectangle((0, 0, width - 1, h - 1), 14, fill=NAVY + (245,))
         # the rows' top part: the next speaker always, those after them as the box grows (upwards: it stands on the bar)
         box.alpha_composite(full.crop((0, self.LINEUP_STRIP, width, h - 6)), (0, self.LINEUP_STRIP))
+        # the heading in the speaker card's style: spaced capitals in light blue, no strip behind them
         kick = (heads[1] if e >= 0.5 else heads[0]).upper()
-        f_kick = self.font(14, True)
-        sw = round(f_kick.getlength(kick)) + 56
-        b.polygon([(0, 0), (sw, 0), (sw - 20, self.LINEUP_STRIP), (0, self.LINEUP_STRIP)], fill=ACCENT + (255,))
-        b.rounded_rectangle((0, 0, 36, self.LINEUP_STRIP), 14, fill=ACCENT + (255,))
-        b.rectangle((0, 15, 36, self.LINEUP_STRIP), fill=ACCENT + (255,))
-        b.text((18, self.LINEUP_STRIP // 2), kick, font=f_kick, fill="white", anchor="lm")
+        self.spaced(b, 18, self.LINEUP_STRIP // 2 + 3, kick, self.vfont(12, "Bold"), LIGHT_BLUE, track=1.6)
         if end:
-            b.text((width - 16, self.LINEUP_STRIP // 2), end, font=self.font(13, True), fill=LIGHT_BLUE, anchor="rm")
+            b.text((width - 16, self.LINEUP_STRIP // 2 + 3), end, font=self.vfont(12, "SemiBold"), fill=MUTED_TXT, anchor="rm")
         im.alpha_composite(box, (20, self._bar_top - h - 8))
 
     # ---- the panel with what an amendment changes, on a dark background
@@ -506,6 +751,17 @@ class Overlay:
         tile.alpha_composite(lg, ((size - lg.width) // 2, (size - lg.height) // 2))   # a transparent PNG too
         return tile
 
+    def card_head(self, d, width, h, title, colour, right_room=70):
+        """A pop-up card's header in the speaker card's style (speaker_base): the club's colour as an
+        edge on the left, the title in spaced capitals in light blue, a hairline under it. Replaces the
+        slanted title strip (3 December 2026)."""
+        d.rounded_rectangle((0, 0, 10, h - 1), 5, fill=colour + (255,))
+        text, size = title.upper(), 13
+        while size > 10 and sum(self.vfont(size, "Bold").getlength(c) + 1.6 for c in text) > width - 26 - right_room:
+            size -= 1
+        self.spaced(d, 26, 23, text, self.vfont(size, "Bold"), LIGHT_BLUE, track=1.6)
+        d.line((24, 44, width - 24, 44), fill=(255, 255, 255, 34), width=1)
+
     def card_base(self, card):
         """The card without what moves (the number), drawn once. Kept with the card itself: an
         id is reused once its object is gone, and a new speaker's card got the last one's picture."""
@@ -532,11 +788,8 @@ class Overlay:
         im = Image.new("RGBA", (width, h), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
         colour = club_colour(card.get("club")) if card.get("club") else ACCENT
-        d.rounded_rectangle((0, 0, width - 1, h - 1), 16, fill=(12, 20, 36, 236))
-        # the title strip in the club's colour, with a slanted end, as on a scoreboard
-        d.polygon([(0, 0), (width - 60, 0), (width - 90, 44), (0, 44)], fill=colour + (255,))
-        d.rounded_rectangle((0, 0, 40, 44), 16, fill=colour + (255,))
-        d.text((20, 9), card["title"].upper(), font=self.font(21, True), fill="white")
+        d.rounded_rectangle((0, 0, width - 1, h - 1), 16, fill=NAVY + (245,))
+        self.card_head(d, width, h, card["title"], colour)
         # the corner: a speaker's club logo on its white tile; "?!" on every other card (and an MP
         # whose club has no logo)
         badge = self.logo_badge(card.get("club"), 36) if card["kind"] in ("mp", "cloud") and card.get("club") not in (None, "niez.") else None
@@ -719,14 +972,9 @@ class Overlay:
             width, h = 560, 44 + 12 + max(len(card["rows"]), 5 if card.get("kind") == "region" else 0) * 54 + 8   # a small club's has fewer rows
             im = Image.new("RGBA", (width, h), (0, 0, 0, 0))
             d = ImageDraw.Draw(im)
-            d.rounded_rectangle((0, 0, width - 1, h - 1), 16, fill=(12, 20, 36, 236))
+            d.rounded_rectangle((0, 0, width - 1, h - 1), 16, fill=NAVY + (245,))
             colour = club_colour(card["for_club"]) if card.get("for_club") else ACCENT
-            d.polygon([(0, 0), (width - 60, 0), (width - 90, 44), (0, 44)], fill=colour + (255,))
-            d.rounded_rectangle((0, 0, 40, 44), 16, fill=colour + (255,))
-            title, size = card["title"].upper(), 21
-            while size > 14 and self.font(size, True).getlength(title) > width - 120:
-                size -= 1
-            d.text((20, 22), title, font=self.font(size, True), fill="white", anchor="lm")
+            self.card_head(d, width, h, card["title"], colour, right_room=110)
             badge = self.logo_badge(card.get("for_club"), 36) if card.get("for_club") else None
             if badge:
                 im.alpha_composite(badge, (width - 50, 4))
@@ -1461,16 +1709,25 @@ class Overlay:
         return base, x0, y0
 
     def frame(self, item, topic, vote, panel=None, card=None, chip=None, note=None, clock=None, chair=None, mini=None, role=None,
-              lineup=None):
-        """One frame: the bar, then the amendment panel or the card. Returns RGBA bytes.
+              lineup=None, speaker=None, timer=None, point=None):
+        """One frame: the bar (or, with `speaker`, the speaker card: speaker_base), then the amendment
+        panel or the card. timer: (seconds left, seconds given) for the card's clock. Returns RGBA bytes.
         Most frames are the same as the one before (nothing moves): those are not redrawn."""
         which = None if card is None else next((k for k, c in self._stills.items() if c[1] is card), False)
-        base = self.base(item, topic, vote, chip, note, chair, role)
+        if speaker:
+            base = self.speaker_base(speaker)
+        elif point:
+            base = self.point_base(point)
+        else:
+            self._timer_box = None
+            base = self.base(item, topic, vote, chip, note, chair, role)
         # a line too long for the bar scrolls: MARQUEE_SPEED pixels a second, so these frames all differ
         offset = int(time.monotonic() * MARQUEE_SPEED) if self._marquee else None
+        tkey = timer and (int(round(timer[0])), timer[1])
         key = ((item, topic, vote, chip, note, clock, chair, role), panel and (panel[0], tuple(panel[1])), which,
                mini and (id(mini[0]), mini[1], mini[2]), offset,
-               lineup and (lineup[0], tuple(lineup[1]), lineup[2], round(lineup[3], 2), lineup[4:])) if which is not False else None
+               lineup and (lineup[0], tuple(lineup[1]), lineup[2], round(lineup[3], 2), lineup[4:]),
+               (speaker or point) and self._base[0], tkey) if which is not False else None
         if key is not None and self._last[0] == key:
             return self._last[1]
         im = base.copy()
@@ -1478,6 +1735,8 @@ class Overlay:
             o = offset % period
             im.alpha_composite(strip.crop((o, 0, o + width, strip.height)), (x, y))
         self.clock_pill(im, clock)
+        if speaker and timer:
+            self.timer(im, *timer)
         if lineup:   # (heads, rows, more, unfold[, end]): who speaks next, standing on the bar
             self.lineup(im, *lineup)
         if panel:

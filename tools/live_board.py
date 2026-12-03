@@ -221,6 +221,30 @@ def parse(lines, matcher=None):
 TEXT_PART = 0.86          # the board's text above this share of its height; the clock below (y 340-374 of 384)
 
 
+def read_clock(path):
+    """The speaking clock alone (the strip below TEXT_PART), as signed seconds, or None: a small
+    picture and Tesseract told to read one line of digits, read every frame (the full board only when
+    its text changes), so the stream's timer stays in step with the hall's."""
+    try:
+        im = Image.open(path).convert("L")
+    except OSError:
+        return None
+    strip = im.crop((0, int(im.height * TEXT_PART), im.width, im.height))
+    big = strip.resize((strip.width * SCALE, strip.height * SCALE), Image.LANCZOS)
+    tmp = Path(path).with_suffix(".clock.png")
+    big.save(tmp)
+    try:
+        out = subprocess.run(["nice", "-n", "10", "tesseract", str(tmp), "-", "--psm", "7",
+                              "-c", "tessedit_char_whitelist=0123456789:-"],
+                             capture_output=True, text=True, timeout=10, env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return None
+    finally:
+        tmp.unlink(missing_ok=True)
+    m = CLOCK.match(out.strip())
+    return seconds(m) if m else None
+
+
 def changed(a, b):
     """Whether picture `b` differs from picture `a` (paths or None) enough to be read again: the
     text only, as the clock below it changes every second."""
