@@ -453,6 +453,16 @@ Live on sejmomat.pl:
   result. Also per MP `absent`, `inHall`, `decidingAbsences`, `decidingInHall` in `api/v1/mps.json` (clubs: the
   deciding ones), rows in the MP and club comparisons (`static/card.js`, neutral), and vote pages split those who
   did not vote into "nieobecni" and "na sali, bez głosu" (`data-hall`, `static/app.js`).
+  Same day, second round: `data/cannot_vote.json` (Król from 2026-10-23, Ziobro from 2025-10-18, Romanowski from
+  2024-11-22: the day after their last vote) leaves out MPs who could not vote, from their absences and from every
+  counterfactual. A third kind, "losers" (only the absent of the side that lost: 44 votes, e.g. 67-67, the
+  coalition's Kodeks wyborczy failed 213:215 with Tusk, Domański, Szłapka away), and "na granicy" where a turn is
+  under one whole vote (a divided club's fractions; an exact tie is not). Quorum checks never count. "Najbliższe
+  głosowania" (`absences.close`): at most 3 MPs voting otherwise would have turned it, or the losing side's absent
+  would have, or come within 2 (70-25: one short, Sterczewski in the hall had voted against before): 59 votes. A
+  simulator on the page (`static/gdyby.js`, data embedded as `#sim-data`, ballots from `dane/glosy/<s>.json`):
+  quick moves (all absent with their clubs, only the losing side's, those in the hall) and any MP's vote cycled;
+  checked in jsdom on 70-25 (losers 223:222, Sterczewski against 223:223, fails).
 - **MP tier list** (`tierlista.html`, menu Posłowie, 17 November 2026): `templates/tierlist.html`,
   `static/tierlist.js`, data `dane/tierlista.json` (the build: sitting MPs with club, district, voivodeship,
   birth date, terms since 1997). Categories renamed, recoloured, moved, added, removed (default S–F); MPs

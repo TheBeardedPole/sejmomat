@@ -513,8 +513,20 @@ def build_context():
     # who did not vote: away, or in the hall without voting; and the votes they would have turned
     # with their club (sejmomat/absences.py, "Gdyby wszyscy byli")
     all_votes = sorted(by_id.values(), key=lambda v: (v["date"], v["votingNumber"]))
-    absence_classes = absences.classify(all_votes)
+    absence_classes = absences.classify(all_votes, absences.cannot_vote())
     absence_found = absences.decided(all_votes, absence_classes)
+    absence_close = absences.close(all_votes, absence_classes)
+    # the page's simulator: every vote it lists, with its rule and who did not vote and why (the ballots
+    # themselves the browser reads from dane/glosy/<sitting>.json)
+    sim_votes = {}
+    for v in [d["vote"] for d in absence_found] + [c["vote"] for c in absence_close]:
+        key = f"{v['sitting']}-{v['votingNumber']}"
+        if key not in sim_votes:
+            got = absence_classes.get((v["sitting"], v["votingNumber"]), {})
+            sim_votes[key] = {"s": v["sitting"], "n": v["votingNumber"], "date": v["date"][:16], "title": v.get("agenda") or v["title"],
+                              "topic": (v.get("topic") or "").strip().rstrip("."), "rule": v["majorityType"], "need": v["majorityVotes"],
+                              "outcome": v.get("outcome"), "hall": sorted(mp for mp, k in got.items() if k == "hall"),
+                              "cannot": sorted(mp for mp, k in got.items() if k == "cannot")}
     mp_presence, club_presence = absences.presence(all_votes, absence_classes)
     mp_decided, club_decided = absences.tally(absence_found)
     for r in mp_rows:
@@ -525,7 +537,8 @@ def build_context():
         dcd = club_decided.get(c["id"], {})
         c["decided_absent"], c["decided_hall"] = dcd.get("absent", 0), dcd.get("hall", 0)
     return {
-        "absences": {"classes": absence_classes, "found": absence_found},
+        "absences": {"classes": absence_classes, "found": absence_found, "close": absence_close,
+                     "sim": sorted(sim_votes.values(), key=lambda x: (x["date"], x["n"]), reverse=True)},
         "mps": mps, "clubs": clubs, "sittings": sittings, "by_id": by_id,
         "mp_rows": mp_rows, "mp_by_id": {r["mp"]["id"]: r for r in mp_rows}, "top_words": top_words, "gov_roles": gov_roles, "gov_people": gov_people,
         "club_rows": club_rows, "club_slug": club_slug, "professions": profession_table(mp_rows),
