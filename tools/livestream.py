@@ -508,6 +508,8 @@ THUMB = (64, 36)
 SPEAKER_SECONDS = 20                                    # how long a speaker who has just begun is introduced (the card widened)
 INTRO_ANIM = 0.5                                        # seconds to widen and to fold back
 INTRO_STEPS = 12                                        # widths in between (each drawn once and kept)
+PATH_SECONDS = 12                                       # after it, a club changer's path (Ścieżka klubowa) this long
+PATH_URL = "https://sejmomat.pl/api/v1/mps/{}.json"     # an MP's club history, when there is no local build
 STATE = Path.home() / ".cache" / "sejmomat-live.json"   # the speaker and chair, for a quick restart
 RUN_FILE = Path.home() / ".cache" / "sejmomat-live-run.json"   # when the stream last stopped for a restart
 RESTART_NOTICE = "Restart serwera transmisji: wracamy za chwilę, możliwe kilka sekund przerwy."
@@ -1797,6 +1799,41 @@ def main():
             text += f" · druk nr {slot['prints'][0]}"
         return text
 
+    # a club changer's path (Overlay.club_path): their club history from the site's API, fetched once in
+    # the background the first time they are on the card; {mp: card, or None while fetching, or False}
+    paths = {}
+    path_pool = ThreadPoolExecutor(max_workers=1)
+
+    def fetch_path(mp, name):
+        try:
+            local = ROOT / "site" / "api" / "v1" / "mps" / f"{mp}.json"
+            if local.exists():
+                data = json.loads(local.read_text(encoding="utf-8"))
+            else:
+                with urllib.request.urlopen(urllib.request.Request(PATH_URL.format(mp), headers={"User-Agent": "sejmomat-live"}), timeout=20) as r:
+                    data = json.load(r)
+            hist = data.get("clubHistory") or []
+            rows = [{"club": h["club"], "from": h["from"][:10], "to": h["to"][:10], "votes": h.get("votes", 0),
+                     "rename": bool(h.get("rename"))} for h in hist]
+            n = sum(1 for r in rows[1:] if not r["rename"])
+            if not rows or not n:
+                paths[mp] = False
+                return
+            rows[-1]["now"] = True
+            word = "zmiana" if n == 1 else "zmiany" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "zmian"
+            paths[mp] = {"kind": "path", "title": "Ścieżka klubowa", "club": rows[-1]["club"], "name": name,
+                         "summary": f"{n} {word} klubu w kadencji", "rows": rows}
+        except Exception as e:
+            print(f"ścieżka klubowa {mp}: nie wczytano ({e})", file=sys.stderr, flush=True)
+            paths[mp] = False
+
+    def club_path(mp, name):
+        """The path card for an MP, or None (not fetched yet: the fetch starts; no changes; failed)."""
+        if mp not in paths:
+            paths[mp] = None
+            path_pool.submit(fetch_path, mp, name)
+        return paths[mp] or None
+
     def point_head(slot):
         """(tag, title) of an item for the cards: ("PUNKT 19", "O ustanowieniu…"), "WG PLANU" added when it
         is the plan's guess, ("GŁOSOWANIA", "") for a block of votes."""
@@ -2372,6 +2409,12 @@ def main():
                     card_spec["extra"] = [(lab.upper(), val) for lab, val in sp["stats"]
                                           if not (lab == "zmiany klubu" and str(val) == "0")]
                 card = None
+            # then, for a club changer, their path as the next pop-up (the history fetched meanwhile)
+            switches = next((int(v) for lab, v in sp["stats"] if lab == "zmiany klubu" and str(v).isdigit()), 0)
+            if switches and sp.get("mp"):
+                path = club_path(sp["mp"], sp["name"])
+                if path and SPEAKER_SECONDS <= t < SPEAKER_SECONDS + PATH_SECONDS:
+                    card = overlay.card(path, t - SPEAKER_SECONDS, PATH_SECONDS)
         lineup = lineup_now(clock) if (not recent or floor) and not panel and not mini else None
         return overlay.frame(item, topic, vote, panel, card, chip, note, clock=f"{clock:%H:%M}", chair=chair_now["text"], mini=mini, role=role,
                              lineup=lineup, speaker=card_spec, timer=card_time, point=point_spec)

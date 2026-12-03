@@ -189,6 +189,7 @@ VF_FONT = Path(__file__).resolve().parent / "fonts" / "NotoSans-VF.ttf"
 # the speaker card (Overlay.speaker_base, 3 December 2026): its size, and the colours it adds
 CARD_W, CARD_TOP, CARD_BAND, TIMER_W = 820, 128, 40, 150   # 820: ends before the pop-up cards (bottom right)
 CARD_WIDE = W - 40                                          # a new speaker's introduction: the card across the picture
+PATH_ROW = 34                                               # a row of a club changer's path (Overlay.club_path)
 NAVY = (12, 20, 36)
 BAND_BG = (28, 40, 62)
 MUTED_TXT = (140, 152, 172)
@@ -762,6 +763,38 @@ class Overlay:
         self.spaced(d, 26, 23, text, self.vfont(size, "Bold"), LIGHT_BLUE, track=1.6)
         d.line((24, 44, width - 24, 44), fill=(255, 255, 255, 34), width=1)
 
+    def club_path(self, d, width, card):
+        """The body of a club changer's card ("Ścieżka klubowa"): the name and how many changes, then a
+        timeline, a row per club: its colour as a dot on a line, its name, when (one day: the date
+        alone), the votes cast in it; the present club lit, "obecnie". card["rows"]: [{"club", "from",
+        "to", "votes", "rename", "now"}], dates as "YYYY-MM-DD"."""
+        months = ("sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru")
+        day = lambda iso: f"{int(iso[8:10])} {months[int(iso[5:7]) - 1]} {iso[:4]}"
+        month = lambda iso: f"{months[int(iso[5:7]) - 1]} {iso[:4]}"
+        d.text((26, 66), self.fit(card["name"], self.vfont(22, "SemiBold"), width - 220), font=self.vfont(22, "SemiBold"), fill="white", anchor="lm")
+        d.text((width - 24, 66), card["summary"], font=self.vfont(14), fill=MUTED_TXT, anchor="rm")
+        top = 44 + 58
+        rows = card["rows"]
+        line_x = 34
+        d.line((line_x, top + PATH_ROW // 2, line_x, top + PATH_ROW * (len(rows) - 1) + PATH_ROW // 2), fill=(70, 84, 110, 255), width=2)
+        f_club, f_when, f_votes = self.vfont(17, "SemiBold"), self.vfont(14), self.vfont(13)
+        for i, r in enumerate(rows):
+            cy = top + i * PATH_ROW + PATH_ROW // 2
+            colour = club_colour(r["club"]) if r["club"] != "niez." else (125, 135, 148)
+            rad = 8 if r.get("now") else 6
+            d.ellipse((line_x - rad, cy - rad, line_x + rad, cy + rad), fill=colour + (255,),
+                      outline=(255, 255, 255, 255) if r.get("now") else None, width=2)
+            name = "niezrzeszony" if r["club"] == "niez." else club_short(r["club"])
+            d.text((line_x + 20, cy), name, font=f_club, fill="white" if r.get("now") else (215, 222, 235), anchor="lm")
+            x = line_x + 20 + f_club.getlength(name) + 12
+            if r.get("rename"):
+                d.text((x, cy), "zmiana nazwy", font=f_when, fill=MUTED_TXT, anchor="lm")
+                x += f_when.getlength("zmiana nazwy") + 12
+            when = day(r["from"]) if r["from"][:10] == r["to"][:10] else \
+                f"{month(r['from'])} – {'obecnie' if r.get('now') else month(r['to'])}"
+            d.text((x, cy), when, font=f_when, fill=LIGHT_BLUE if r.get("now") else MUTED_TXT, anchor="lm")
+            d.text((width - 24, cy), f"{r['votes']} gł.", font=f_votes, fill=MUTED_TXT, anchor="rm")
+
     def card_base(self, card):
         """The card without what moves (the number), drawn once. Kept with the card itself: an
         id is reused once its object is gone, and a new speaker's card got the last one's picture."""
@@ -771,6 +804,8 @@ class Overlay:
             return hit[1]
         # an MP's card with their constituency has a line more
         width, h = 560, 296 if card["kind"] == "mp" and card.get("district") else 268
+        if card["kind"] == "path":   # a club changer's path: a row per club (club_path below)
+            h = 44 + 58 + PATH_ROW * len(card["rows"]) + 16
         if card["kind"] == "ai":
             # a bill's AI summary (tools/live_ai.py): the headline, then the text or the main changes
             # in as many lines as they take (up to nine), the card as tall as that
@@ -792,12 +827,14 @@ class Overlay:
         self.card_head(d, width, h, card["title"], colour)
         # the corner: a speaker's club logo on its white tile; "?!" on every other card (and an MP
         # whose club has no logo)
-        badge = self.logo_badge(card.get("club"), 36) if card["kind"] in ("mp", "cloud") and card.get("club") not in (None, "niez.") else None
+        badge = self.logo_badge(card.get("club"), 36) if card["kind"] in ("mp", "cloud", "path") and card.get("club") not in (None, "niez.") else None
         if badge:
             im.alpha_composite(badge, (width - 52, 4))
         else:
             d.text((width - 50, 12), "AI" if card["kind"] == "ai" else "?!", font=self.font(20, True), fill=YELLOW)
-        if card["kind"] == "promo":
+        if card["kind"] == "path":
+            self.club_path(d, width, card)
+        elif card["kind"] == "promo":
             # a word about the site: a headline, a line or two, the address in yellow
             d.text((24, 60), card["headline"], font=self.font(28, True), fill="white")
             for i, line in enumerate(textwrap.wrap(card.get("text") or "", 54)[:3]):
@@ -1038,7 +1075,7 @@ class Overlay:
         base = self.card_base(card).copy()
         d = ImageDraw.Draw(base)
         width, h = base.size
-        if card["kind"] in ("promo", "cloud", "podium", "ai"):
+        if card["kind"] in ("promo", "cloud", "podium", "ai", "path"):
             return self._shine(base, t, length)
         # the number counts up (numbers only; "99,1%" or "261:172" are shown as they are)
         value = card["value"]

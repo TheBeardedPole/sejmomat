@@ -353,7 +353,10 @@ Live on sejmomat.pl:
   counted down on the picture's clock between; ZOSTAŁO, a bar, "z 1:30" = the clock as the speaker began; PONAD CZAS in
   red), only when the board's speaker is the bar's. A new speaker is introduced for `SPEAKER_SECONDS` on the card widened
   across the picture (`CARD_WIDE`, `INTRO_ANIM` 0.5 s each way) with FREKWENCJA, WYŁAMANIA, INTERPELACJE (ZMIANY KLUBU
-  unless 0) beside the name, in place of the speaker pop-up. Nobody on the floor: the item's card (PUNKT N [WG PLANU],
+  unless 0) beside the name, in place of the speaker pop-up. Then, for a club changer, "Ścieżka klubowa" for
+  `PATH_SECONDS` (12 s, `Overlay.club_path`): a timeline of their clubs this term with dates and votes cast, the present
+  one lit, from the site's `api/v1/mps/<id>.json` clubHistory (fetched in the background the first time they are on
+  the card; 76 MPs on 3 December 2026, Jakubiak 5 changes). Checked on a replay of Sachajko, 3 December 15:25. Nobody on the floor: the item's card (PUNKT N [WG PLANU],
   subject, DRUK / HARMONOGRAM / OSTATNIE GŁOSOWANIE). The lineup, the bar's other states and the pop-up cards (fact,
   Top 5, region, AI, promo: `card_head`, no slanted strip) share the type (spaced capitals, SemiBold) and panel; the break
   comparisons and full-screen scenes were already in this style. Type: variable Noto Sans in `tools/fonts/`
