@@ -318,6 +318,20 @@ def post_x(text, image, alt, size, env):
     return call("/2/tweets", body)["data"]["id"]
 
 
+def check_x(env):
+    """Who the X keys sign in as, and whether they may post: (username, access level), from one
+    read (GET /2/users/me, nothing posted). The level comes in the answer's x-access-level header:
+    "read" means the access token was made before the app was given "Read and write" (regenerate it)."""
+    base = (env.get("X_API_URL") or "https://api.x.com").rstrip("/")
+    url = f"{base}/2/users/me"
+    req = urllib.request.Request(url, headers={"Authorization": oauth1_header("GET", url, *(env[k] for k in X_KEYS))})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())["data"]["username"], r.headers.get("x-access-level") or "?"
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"{url}: HTTP {e.code} {e.read().decode(errors='replace')[:500]}") from None
+
+
 BLUESKY_KEYS = ("BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD")
 
 
@@ -393,6 +407,15 @@ def publish(items, env=os.environ, dry_run=False, now=None, state_path=STATE):
         print("no credentials set: nothing to post to (showing what is due)")
         dry_run, active = True, {"(none)": None}
     ok, images = True, {}
+    if dry_run and "x" in active:
+        # a manual run without publishing: the X login checked by a read (one user read), nothing posted
+        try:
+            user, level = check_x(env)
+            print(f"x: signed in as @{user}, access {level}" + ("" if "write" in level else
+                  " (cannot post: regenerate the access token after setting the app to Read and write)"))
+        except Exception as e:
+            ok = False
+            print(f"x: login check failed: {e}", file=sys.stderr)
     for name, fn in active.items():
         todo = due(items, state.get(name, {}), now)
         if not todo:
