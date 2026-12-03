@@ -416,6 +416,12 @@ def publish(items, env=os.environ, dry_run=False, now=None, state_path=STATE):
         except Exception as e:
             ok = False
             print(f"x: login check failed: {e}", file=sys.stderr)
+            # what the keys look like, not what they are: which one is in the wrong place
+            # (an OAuth 2.0 Client ID is ~34 characters, an API Key ~25; an access token "<digits>-…")
+            for k in X_KEYS:
+                v = env.get(k) or ""
+                print(f"x: {k}: {len(v)} characters" + (", starts with <digits>-" if re.match(r"\d+-", v) else "")
+                      + (", has spaces or line breaks" if v != v.strip() or any(c.isspace() for c in v) else ""), file=sys.stderr)
     for name, fn in active.items():
         todo = due(items, state.get(name, {}), now)
         if not todo:
