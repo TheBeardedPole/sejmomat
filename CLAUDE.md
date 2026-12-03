@@ -465,9 +465,14 @@ Waiting on the owner:
 
 - **Posting day summaries** (no social media accounts yet) (`.github/workflows/social.yml`): to X
   and/or Bluesky, off until the repository variable `SOCIAL_AUTOPOST` is
-  `true`; needs secrets `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`,
-  `X_ACCESS_TOKEN_SECRET` and/or `BLUESKY_HANDLE`,
-  `BLUESKY_APP_PASSWORD` (the X API is paid per post). A manual run
+  `true`; needs secrets `X_CLIENT_ID`, `X_CLIENT_SECRET`, `X_REFRESH_TOKEN`, `X_TOKEN_KEY`
+  and/or `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD` (the X API is paid per post: $0.015, $0.20 with a link).
+  X (3 December 2026, signed in as @Sejmomat): OAuth 2.0, as new apps get no OAuth 1.0a keys. Each run
+  refreshes once; X's new refresh token is kept encrypted (`X_TOKEN_KEY`) in `data/x_token.enc`, committed
+  by the workflow, so runs must not go two ways at once (one branch, `concurrency: social`). The console's
+  tokens lack `media.write`: a new login comes from a one-off PKCE script (Authorize on X, callback
+  `http://127.0.0.1:8799/callback` registered on the app), which sets the three secrets; then delete
+  `data/x_token.enc` so the new `X_REFRESH_TOKEN` is used. A manual run without "publish" checks the login. A manual run
   without "publish" only shows what would be posted.
 - Scheduled data updates are paused until the date in the repository
   variable `PAUSE_SCHEDULED_UNTIL`.
