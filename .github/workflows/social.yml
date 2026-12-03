@@ -2,7 +2,8 @@ name: Podsumowanie dnia w mediach społecznościowych
 
 # Posts the summary of a voting day (python -m sejmomat.social post) on the
 # services whose credentials are set as repository secrets:
-#   X:       X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET
+#   X:       X_CLIENT_ID, X_CLIENT_SECRET (OAuth 2.0), X_REFRESH_TOKEN (the first one), X_TOKEN_KEY
+#            (encrypts each new refresh token into data/x_token.enc, committed with data/social.json)
 #   Bluesky: BLUESKY_HANDLE, BLUESKY_APP_PASSWORD
 # Scheduled runs do nothing unless the repository variable SOCIAL_AUTOPOST is
 # "true". A manual run only shows what would be posted, unless told to publish.
@@ -37,27 +38,29 @@ jobs:
           sparse-checkout: |
             /sejmomat/
             /data/social.json
+            /data/x_token.enc
 
       - name: Post what is due
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           SOCIAL_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish }}
-          X_API_KEY: ${{ secrets.X_API_KEY }}
-          X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          X_TOKEN_KEY: ${{ secrets.X_TOKEN_KEY }}
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
         run: python3 -m sejmomat.social post
 
-      # also after a failure: posts that did go out must not be repeated
+      # also after a failure: posts that did go out must not be repeated, and X's new refresh
+      # token must be kept (the old one is spent once refreshed, a dry run's check included)
       - name: Record what was posted
         if: always()
         run: |
-          [ -f data/social.json ] || exit 0
+          [ -f data/social.json ] || [ -f data/x_token.enc ] || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --sparse data/social.json
+          for f in data/social.json data/x_token.enc; do [ -f "$f" ] && git add --sparse "$f"; done
           if ! git diff --cached --quiet; then
             git commit -m "Wpisy w mediach społecznościowych $(date -u +%F)"
             git pull --rebase origin "${GITHUB_REF_NAME}"   # main may have moved since checkout

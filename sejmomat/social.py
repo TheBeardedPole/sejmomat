@@ -17,12 +17,10 @@ environment (see PLATFORMS) and records what went out in data/social.json,
 so a day is never posted twice.
 """
 import base64
-import hashlib
-import hmac
 import json
 import os
 import re
-import secrets
+import subprocess
 import sys
 import time
 import urllib.error
@@ -281,32 +279,75 @@ def _request(url, body, headers):
         raise RuntimeError(f"{url}: HTTP {e.code} {e.read().decode(errors='replace')[:500]}") from None
 
 
-def oauth1_header(method, url, key, key_secret, token, token_secret, nonce=None, timestamp=None):
-    """Authorization header of an OAuth 1.0a request (HMAC-SHA1) whose body is
-    JSON, i.e. takes no part in the signature."""
-    quote = lambda s: urllib.parse.quote(str(s), safe="")
-    params = {
-        "oauth_consumer_key": key, "oauth_nonce": nonce or secrets.token_hex(16),
-        "oauth_signature_method": "HMAC-SHA1", "oauth_timestamp": str(timestamp or int(time.time())),
-        "oauth_token": token, "oauth_version": "1.0",
-    }
-    base_url, _, query = url.partition("?")
-    signed = sorted((quote(k), quote(v)) for k, v in [*params.items(), *urllib.parse.parse_qsl(query)])
-    base = "&".join([method.upper(), quote(base_url), quote("&".join(f"{k}={v}" for k, v in signed))])
-    digest = hmac.new(f"{quote(key_secret)}&{quote(token_secret)}".encode(), base.encode(), hashlib.sha1).digest()
-    params["oauth_signature"] = base64.b64encode(digest).decode()
-    return "OAuth " + ", ".join(f'{quote(k)}="{quote(v)}"' for k, v in sorted(params.items()))
+# X signs in with OAuth 2.0 (OAuth 1.0a keys are not given to new apps, and end on 31 January 2027):
+# the app's Client ID and Secret, and a refresh token that buys a two-hour access token. X answers each
+# refresh with a new refresh token and the old one stops working, so the new one is kept, encrypted
+# with X_TOKEN_KEY, in data/x_token.enc (committed with data/social.json); X_REFRESH_TOKEN is only the
+# first one, from the developer console.
+X_KEYS = ("X_CLIENT_ID", "X_CLIENT_SECRET")
+X_TOKEN_FILE = DATA / "x_token.enc"
+X_SCOPES = {"tweet.read", "tweet.write", "users.read", "media.write", "offline.access"}
+_x = {}   # this run's access token and the scopes it was granted
 
 
-X_KEYS = ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_TOKEN_SECRET")
+def _x_base(env):
+    return (env.get("X_API_URL") or "https://api.x.com").rstrip("/")
+
+
+def _crypt(text, key, decrypt=False):
+    """AES-256 by openssl, the key from the environment (not the command line, which others can see)."""
+    cmd = ["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-salt", "-base64", "-A", "-pass", "env:X_TOKEN_KEY"]
+    out = subprocess.run(cmd + (["-d"] if decrypt else []), input=text.encode(), capture_output=True, check=True,
+                         env={**os.environ, "X_TOKEN_KEY": key})
+    return out.stdout.decode().strip()
+
+
+def x_refresh_token(env):
+    """The refresh token to use: the one kept last (data/x_token.enc), else the first one (X_REFRESH_TOKEN)."""
+    if env.get("X_TOKEN_KEY") and X_TOKEN_FILE.exists():
+        return _crypt(X_TOKEN_FILE.read_text(encoding="utf-8").strip(), env["X_TOKEN_KEY"], decrypt=True)
+    return (env.get("X_REFRESH_TOKEN") or "").strip()
+
+
+def x_access(env):
+    """This run's access token, refreshed once; the new refresh token kept at once, before anything
+    else can fail (the old one is spent)."""
+    if "token" not in _x:
+        refresh = x_refresh_token(env)
+        if not refresh:
+            raise RuntimeError("no refresh token (X_REFRESH_TOKEN, or data/x_token.enc with X_TOKEN_KEY)")
+        cid, secret = env["X_CLIENT_ID"].strip(), env["X_CLIENT_SECRET"].strip()
+        body = urllib.parse.urlencode({"grant_type": "refresh_token", "refresh_token": refresh, "client_id": cid}).encode()
+        got = _request(f"{_x_base(env)}/2/oauth2/token", body, {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Authorization": "Basic " + base64.b64encode(f"{cid}:{secret}".encode()).decode()})
+        if got.get("refresh_token"):
+            if env.get("X_TOKEN_KEY"):
+                X_TOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
+                X_TOKEN_FILE.write_text(_crypt(got["refresh_token"], env["X_TOKEN_KEY"]) + "\n", encoding="utf-8")
+            else:
+                print("x: X_TOKEN_KEY not set: the new refresh token is not kept, the next run cannot sign in", file=sys.stderr)
+        _x.update(token=got["access_token"], scope=got.get("scope", ""))
+    return _x["token"]
+
+
+def check_x(env):
+    """Who the X login is and what it may do: (username, the scopes granted), from one read
+    (GET /2/users/me), nothing posted."""
+    url = f"{_x_base(env)}/2/users/me"
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {x_access(env)}"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())["data"]["username"], _x.get("scope", "")
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"{url}: HTTP {e.code} {e.read().decode(errors='replace')[:500]}") from None
 
 
 def post_x(text, image, alt, size, env):
     """Publish a post on X, with the image (PNG bytes) if there is one;
     returns the post's id."""
-    base = (env.get("X_API_URL") or "https://api.x.com").rstrip("/")
-    call = lambda path, body: _request(f"{base}{path}", body, {
-        "Authorization": oauth1_header("POST", f"{base}{path}", *(env[k] for k in X_KEYS))})
+    base = _x_base(env)
+    call = lambda path, body: _request(f"{base}{path}", body, {"Authorization": f"Bearer {x_access(env)}"})
     body = {"text": text}
     if image:
         media = call("/2/media/upload", {"media": base64.b64encode(image).decode(), "media_category": "tweet_image"})["data"]["id"]
@@ -316,20 +357,6 @@ def post_x(text, image, alt, size, env):
             print(f"x: image description not set: {e}", file=sys.stderr)
         body["media"] = {"media_ids": [media]}
     return call("/2/tweets", body)["data"]["id"]
-
-
-def check_x(env):
-    """Who the X keys sign in as, and whether they may post: (username, access level), from one
-    read (GET /2/users/me, nothing posted). The level comes in the answer's x-access-level header:
-    "read" means the access token was made before the app was given "Read and write" (regenerate it)."""
-    base = (env.get("X_API_URL") or "https://api.x.com").rstrip("/")
-    url = f"{base}/2/users/me"
-    req = urllib.request.Request(url, headers={"Authorization": oauth1_header("GET", url, *(env[k] for k in X_KEYS))})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return json.loads(r.read())["data"]["username"], r.headers.get("x-access-level") or "?"
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"{url}: HTTP {e.code} {e.read().decode(errors='replace')[:500]}") from None
 
 
 BLUESKY_KEYS = ("BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD")
@@ -410,18 +437,18 @@ def publish(items, env=os.environ, dry_run=False, now=None, state_path=STATE):
     if dry_run and "x" in active:
         # a manual run without publishing: the X login checked by a read (one user read), nothing posted
         try:
-            user, level = check_x(env)
-            print(f"x: signed in as @{user}, access {level}" + ("" if "write" in level else
-                  " (cannot post: regenerate the access token after setting the app to Read and write)"))
+            user, scope = check_x(env)
+            missing = X_SCOPES - set(scope.split())
+            print(f"x: signed in as @{user}" + (f"; missing scopes: {' '.join(sorted(missing))} (make the token again with them)"
+                                                if missing else "; can post with images"))
         except Exception as e:
             ok = False
             print(f"x: login check failed: {e}", file=sys.stderr)
-            # what the keys look like, not what they are: which one is in the wrong place
-            # (an OAuth 2.0 Client ID is ~34 characters, an API Key ~25; an access token "<digits>-…")
-            for k in X_KEYS:
+            # what the keys look like, not what they are
+            for k in (*X_KEYS, "X_REFRESH_TOKEN", "X_TOKEN_KEY"):
                 v = env.get(k) or ""
-                print(f"x: {k}: {len(v)} characters" + (", starts with <digits>-" if re.match(r"\d+-", v) else "")
-                      + (", has spaces or line breaks" if v != v.strip() or any(c.isspace() for c in v) else ""), file=sys.stderr)
+                print(f"x: {k}: {len(v)} characters" + (", has spaces or line breaks" if any(c.isspace() for c in v) else ""), file=sys.stderr)
+            print(f"x: kept token file: {'yes' if X_TOKEN_FILE.exists() else 'no'}", file=sys.stderr)
     for name, fn in active.items():
         todo = due(items, state.get(name, {}), now)
         if not todo:
