@@ -339,7 +339,8 @@ window.SejmomatCards = (() => {
     return bottom + 24;
   };
 
-  // a, b: {name, sub, photo, turnout, brokeLine, speeches, questions, signedMotions, clubSwitches}
+  // a, b: {name, sub, photo, turnout, brokeLine, speeches, questions, signedMotions, clubSwitches,
+  //        absent, inHall, decidingAbsences, decidingInHall (the last four once the build has them)}
   const compareMps = async (a, b, logoSrc) => {
     const [canvas, d] = blank();
     const [pa, pb, logo] = await Promise.all([loadPhoto(a.photo), loadPhoto(b.photo), loadLogo(logoSrc)]);
@@ -350,11 +351,19 @@ window.SejmomatCards = (() => {
       ["interpelacje i zapytania", a.questions, b.questions],
       ["wyłamania z linii klubu", a.brokeLine, b.brokeLine, String, true],
       ["podpisane poprawki i wnioski", a.signedMotions, b.signedMotions],
+      // votes not cast (sejmomat/absences.py): neutral, as not voting in the hall can be a protest;
+      // drawn once the build has the figures (static files go live before a rebuild)
+      ...(a.absent === undefined ? [] : [
+        ["nieobecności w głosowaniach", a.absent, b.absent, String, true],
+        ["na sali, bez głosu", a.inHall, b.inHall, String, true],
+        ["nieobecności, które przesądziły o wyniku", a.decidingAbsences + a.decidingInHall, b.decidingAbsences + b.decidingInHall, String, true],
+      ]),
     ]);
     return footer(canvas, y, logo);
   };
 
-  // a, b: {name, sub, members, cohesion, effectiveness, turnout, speeches, questions}; agreement: {rate, votes} or null
+  // a, b: {name, sub, members, cohesion, effectiveness, turnout, speeches, questions, absent, inHall, deciding};
+  // agreement: {rate, votes} or null
   const compareClubs = async (a, b, agreement, logoSrc) => {
     const [canvas, d] = blank();
     const logo = await loadLogo(logoSrc);
@@ -367,6 +376,11 @@ window.SejmomatCards = (() => {
       ["średni udział posłów w głosowaniach", a.turnout, b.turnout, pct],
       ["wystąpienia na posła", a.speeches, b.speeches, one],
       ["interpelacje na posła", a.questions, b.questions, one],
+      ...(a.absent === undefined ? [] : [
+        ["nieobecności na posła", a.absent, b.absent, one, true],
+        ["na sali, bez głosu, na posła", a.inHall, b.inHall, one, true],
+        ["głosowania przesądzone nieobecnością posłów klubu", a.deciding, b.deciding, String, true],
+      ]),
     ]);
     if (agreement) {
       panel(d, y, 120);

@@ -127,6 +127,7 @@ def write_api(ctx, generated):
         {"id": c["id"], "name": c["name"], "exists": c["current"], "members": [r["mp"]["id"] for r in c["members"]],
          "cohesion": round(c["cohesion"], 4), "effectiveness": round(c["effectiveness"], 4),
          "splitVotes": len(c["split"]), "brokeLine": c["rebellions"],
+         "decidingAbsences": c.get("decided_absent", 0), "decidingInHall": c.get("decided_hall", 0),
          "agreement": [{"club": o["club"], "rate": round(o["rate"], 4), "sharedVotes": o["both"]} for o in c["agreement"]]}
         for c in ctx["club_rows"]
     ])
@@ -242,6 +243,10 @@ def _mp(r, full):
         "signedMotions": len(r["signed"]), "signedAdopted": r["signed_adopted"], "clubSwitches": r["switches"],
         "speeches": (r.get("speeches") or {}).get("spoken", 0) + (r.get("speeches") or {}).get("written", 0),
         "questions": len(r.get("questions") or []),
+        # votes not cast: away, or in the hall without voting; and such votes their not voting decided
+        # (sejmomat/absences.py)
+        "absent": r.get("absent", 0), "inHall": r.get("in_hall", 0),
+        "decidingAbsences": r.get("decided_absent", 0), "decidingInHall": r.get("decided_hall", 0),
     }
     if full:
         out["clubHistory"] = [{"club": h["club"], "from": h["from"], "to": h["to"], "votes": h["votes"],

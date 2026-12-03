@@ -198,8 +198,11 @@
         const c = clubs.find((x) => x.id === id);
         const members = rows.filter((m) => m.active && m.club === id);
         const avg = (k) => (members.length ? members.reduce((t, m) => t + (m[k] || 0), 0) / members.length : 0);
+        const has = members.some((m) => m.absent !== undefined);   // figures from sejmomat/absences.py, after a rebuild
         return { name: short(id), sub: "", members: members.length, cohesion: c.cohesion, effectiveness: c.effectiveness,
-          turnout: avg("turnout"), speeches: avg("speeches"), questions: avg("questions") };
+          turnout: avg("turnout"), speeches: avg("speeches"), questions: avg("questions"),
+          absent: has ? avg("absent") : undefined, inHall: has ? avg("inHall") : undefined,
+          deciding: (c.decidingAbsences || 0) + (c.decidingInHall || 0) };
       };
       const go = () => {
         if (pa.value === pb.value) return clear(L.sameClub);

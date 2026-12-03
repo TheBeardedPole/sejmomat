@@ -70,13 +70,14 @@
 <div class="table-scroll">
 <table class="clubs-table" data-ballots="{{ site_root }}dane/glosy/{{ v.sitting }}.json" data-mps="{{ site_root }}dane/poslowie.json"
   data-vote="{{ v.votingNumber }}" data-root="{{ root }}"
-  data-labels='{{ {"Y": _(VOTE_LABEL["Y"]), "N": _(VOTE_LABEL["N"]), "A": _(VOTE_LABEL["A"]), "X": _(VOTE_LABEL["X"]), "rebel": _("wyłamanie z linii klubu")} | tojson }}'>
+  data-labels='{{ {"Y": _(VOTE_LABEL["Y"]), "N": _(VOTE_LABEL["N"]), "A": _(VOTE_LABEL["A"]), "X": _(VOTE_LABEL["X"]), "rebel": _("wyłamanie z linii klubu"), "absent": _("nieobecni"), "hall": _("na sali, bez głosu"), "hallTip": _("Głosował(a) tuż przed tym głosowaniem i tuż po nim, w tym nie oddał(a) głosu.")} | tojson }}'>
   <thead><tr><th>{{ _("Klub / koło") }}</th><th class="num">{{ _("za") }}</th><th class="num">{{ _("przeciw") }}</th><th class="num">{{ _("wstrz.") }}</th><th class="num">{{ _("nie gł.") }}</th><th>{{ _("linia klubu") }}</th><th></th></tr></thead>
   <tbody>
   {% set rows = [] %}
   {% for club, c in v.clubs.items() %}{% set _x = rows.append((c.Y + c.N + c.A + c.X, club, c)) %}{% endfor %}
   {% for total, club, c in rows | sort(reverse=true) %}
-    <tr class="club-row" data-club="{{ club }}" data-rebels="{{ c.rebels | map(attribute='0') | join(',') }}">
+    <tr class="club-row" data-club="{{ club }}" data-rebels="{{ c.rebels | map(attribute='0') | join(',') }}"
+      data-hall="{{ (v.ballots[club].X if v.ballots and club in v.ballots else []) | select('in', in_hall or []) | join(',') }}">
       <td><button type="button" class="club-toggle" aria-expanded="false" aria-controls="names-{{ loop.index }}" title="{{ clubs.get(club, club) if club != "niez." else _("posłowie niezrzeszeni") }}">{{ _("niezrzeszeni") if club == "niez." else club }}</button></td>
       <td class="num v-Y">{{ c.Y }}</td><td class="num v-N">{{ c.N }}</td><td class="num v-A">{{ c.A }}</td><td class="num v-X">{{ c.X }}</td>
       <td>{% if c.line %}{{ _(LINE_LABEL[c.line]) }} <span class="muted">({{ c.share | pct }})</span>{% elif club in ("niez.",) %}<span class="muted">—</span>{% else %}<span class="muted">{{ _("podzielony") }}</span>{% endif %}</td>
@@ -84,7 +85,6 @@
     </tr>
     <tr id="names-{{ loop.index }}" class="names-row" hidden data-pagefind-ignore>
       <td colspan="7">
-        <div class="muted"><a href="{{ root }}klub/{{ club_slug(club) }}.html">{{ clubs.get(club, club) }}</a></div>
         <div class="name-cols"></div>
       </td>
     </tr>

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "_macros.html" import how, crumbs %}
+{% from "_section_nav.html" import section_nav with context %}
+{% set found = absences.found %}
+{% set away = found | selectattr("kind", "equalto", "absent") | list | reverse | list %}
+{% set hall = found | selectattr("kind", "equalto", "hall") | list | reverse | list %}
+{% set votes_n = found | map(attribute="vote") | map(attribute="votingNumber") | list | length %}
+{% block title %}{{ _("Gdyby wszyscy byli") }}{% endblock %}
+{% block description %}{{ _("Głosowania, których wynik byłby inny, gdyby zagłosowali posłowie nieobecni albo obecni na sali, którzy nie głosowali.") }}{% endblock %}
+{% block content %}
+{{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))], _("Gdyby wszyscy byli")) }}
+<style>
+  .abs-table td:nth-child(2) { min-width: 18em; }
+  .abs-table .res { white-space: nowrap; }
+  .abs-table details summary { cursor: pointer; }
+  .abs-table details ul { margin: .3em 0 0; padding-left: 1.1em; columns: 2; }
+</style>
+<h1>{{ _("Gdyby wszyscy byli") }}</h1>
+{{ section_nav("bills", "gdyby-wszyscy-byli.html") }}
+<p>{{ _("W tej kadencji") }} {{ away | length }} {{ away | length | plural(_("głosowanie skończyłoby się"), _("głosowania skończyłyby się"), _("głosowań skończyłoby się")) }}
+  {{ _("inaczej, gdyby zagłosowali nieobecni posłowie, a") }} {{ hall | length }} {{ _("gdyby zagłosowali ci, którzy byli na sali, ale nie oddali głosu.") }}</p>
+{% call how(_("Jak liczymy?")) %}
+<p>{{ _("Dane Sejmu nie mówią, dlaczego poseł nie głosował: każdy taki głos jest zapisany jako nieobecność. Rozpoznajemy to po sąsiednich głosowaniach: kto głosował zarówno w ciągu 10 minut przed danym głosowaniem, jak i w ciągu 10 minut po nim, był na sali i w tym głosowaniu nie oddał głosu (zwykle wyjmując kartę). Pozostali byli nieobecni. Prowadzący obrady zwykle nie głosuje, ale w danych nie wyróżnia się na tle innych posłów.") }}</p>
+<p>{{ _("Każdego niegłosującego posła dodajemy tak, jak w tym głosowaniu głosował jego klub: w proporcjach głosów za, przeciw i wstrzymujących się. Posłowie niezrzeszeni nie mają klubu: głosowanie uznajemy za rozstrzygnięte przez nieobecnych tylko wtedy, gdy wynik zmienia się niezależnie od tego, jak by zagłosowali. Wynik liczymy według większości wymaganej w tym głosowaniu (zwykłej, bezwzględnej lub ustawowej); te same reguły dają wynik Sejmu we wszystkich głosowaniach kadencji.") }}</p>
+<p>{{ _("Przy posłach podajemy tylko tych, których klub głosował przeciw wynikowi, który zapadł: nieobecność posła, którego klub głosował za przyjętym projektem, nie przesądziła o niczym.") }}</p>
+{% endcall %}
+
+<div class="grid">
+  <div class="card stat"><b>{{ away | length }}</b>{{ _("głosowań przesądzonych przez nieobecnych") }}</div>
+  <div class="card stat"><b>{{ hall | length }}</b>{{ _("głosowań przesądzonych przez obecnych, którzy nie głosowali") }}</div>
+</div>
+
+{% macro rows_table(items, who_label) %}
+<div class="table-scroll"><table class="abs-table">
+  <thead><tr><th data-sort="text">{{ _("Data") }}</th><th data-sort="text">{{ _("Głosowanie") }}</th>
+    <th>{{ _("Wynik") }}</th><th>{{ _("Gdyby głosowali wszyscy") }}</th><th>{{ who_label }}</th></tr></thead>
+  <tbody>
+  {% for d in items %}{% set v = d.vote %}
+  <tr>
+    <td data-v="{{ v.date }}"><a href="{{ root }}glosowanie/{{ v.sitting }}-{{ v.votingNumber }}.html">{{ v.date[:10] | date_pl }}</a></td>
+    <td lang="pl">{{ v.agenda or v.title }}{% if v.topic %} <span class="muted">· {{ v.topic | trim(".") }}</span>{% endif %}</td>
+    <td class="res">{{ v.outcome or (_("przyjęto") if d.actual else _("odrzucono")) }}<br><span class="muted">{{ v.yes }} : {{ v.no }} : {{ v.abstain }}</span></td>
+    <td class="res"><b>{{ _("wynik odwrotny") }}</b><br><span class="muted">{{ _("ok.") }} {{ d["if"][0] }} : {{ d["if"][1] }} : {{ d["if"][2] }}</span></td>
+    <td>{% for club, n in d.clubs | dictsort(by="value", reverse=true) %}{{ _("niezrzeszeni") if club == "niez." else club_short(club) }} {{ n }}{{ ", " if not loop.last }}{% endfor %}
+      {% if d.mps %}<details><summary>{{ d.mps | length }} {{ d.mps | length | plural(_("poseł, którego klub głosował przeciw wynikowi"), _("posłów, których klub głosował przeciw wynikowi"), _("posłów, których klub głosował przeciw wynikowi")) }}</summary>
+        <ul>{% for mp in d.mps %}{% set r = mp_by_id.get(mp) %}<li>{% if r %}<a href="{{ root }}posel/{{ mp }}.html">{{ r.mp.firstLastName }}</a>{% else %}#{{ mp }}{% endif %}</li>{% endfor %}</ul></details>{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endmacro %}
+
+<h2>{{ _("Przesądzili nieobecni") }}</h2>
+<p class="muted">{{ _("Od najnowszych. Wynik: za : przeciw : wstrzymało się.") }}</p>
+{{ rows_table(away, _("Nieobecni według klubów")) }}
+
+<h2>{{ _("Przesądzili obecni, którzy nie głosowali") }}</h2>
+<p class="muted">{{ _("Posłowie, którzy głosowali tuż przed i tuż po tym głosowaniu, a w nim nie oddali głosu.") }}</p>
+{{ rows_table(hall, _("Na sali, bez głosu, według klubów")) }}
+
+{% set sitting_now = mp_rows | selectattr("mp.active") | list %}
+<h2>{{ _("Najczęściej na sali, bez głosu") }}</h2>
+<p class="muted">{{ _("Posłowie obecnej kadencji, którzy najczęściej byli na sali i nie głosowali, w całej kadencji.") }}</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>{{ _("Poseł") }}</th><th>{{ _("Klub") }}</th><th class="num">{{ _("na sali, bez głosu") }}</th><th class="num">{{ _("nieobecności") }}</th></tr></thead>
+  <tbody>
+  {% for r in (sitting_now | sort(attribute="in_hall", reverse=true))[:20] %}
+  <tr><td><a href="{{ root }}posel/{{ r.mp.id }}.html">{{ r.mp.firstLastName }}</a></td><td>{{ club_short(r.mp.club or "niez.") }}</td>
+    <td class="num">{{ r.in_hall }}</td><td class="num">{{ r.absent }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

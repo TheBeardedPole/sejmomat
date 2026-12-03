@@ -10,7 +10,7 @@ from functools import cache
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
+from . import absences, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
 from .facts import facts
 from .stats import compute as compute_voting_stats
 from .config import DATA, ROOT, SITE, SITE_URL, STATIC, TEMPLATES, TERM, GA_ID
@@ -510,7 +510,22 @@ def build_context():
 
     linked = sum(1 for v in by_id.values() for a in v["amendments"] if a["item"])
     total = sum(1 for v in by_id.values() for a in v["amendments"])
+    # who did not vote: away, or in the hall without voting; and the votes they would have turned
+    # with their club (sejmomat/absences.py, "Gdyby wszyscy byli")
+    all_votes = sorted(by_id.values(), key=lambda v: (v["date"], v["votingNumber"]))
+    absence_classes = absences.classify(all_votes)
+    absence_found = absences.decided(all_votes, absence_classes)
+    mp_presence, club_presence = absences.presence(all_votes, absence_classes)
+    mp_decided, club_decided = absences.tally(absence_found)
+    for r in mp_rows:
+        p, dcd = mp_presence.get(r["mp"]["id"], {}), mp_decided.get(r["mp"]["id"], {})
+        r["absent"], r["in_hall"] = p.get("absent", 0), p.get("hall", 0)
+        r["decided_absent"], r["decided_hall"] = dcd.get("absent", 0), dcd.get("hall", 0)
+    for c in club_rows:
+        dcd = club_decided.get(c["id"], {})
+        c["decided_absent"], c["decided_hall"] = dcd.get("absent", 0), dcd.get("hall", 0)
     return {
+        "absences": {"classes": absence_classes, "found": absence_found},
         "mps": mps, "clubs": clubs, "sittings": sittings, "by_id": by_id,
         "mp_rows": mp_rows, "mp_by_id": {r["mp"]["id"]: r for r in mp_rows}, "top_words": top_words, "gov_roles": gov_roles, "gov_people": gov_people,
         "club_rows": club_rows, "club_slug": club_slug, "professions": profession_table(mp_rows),
@@ -1061,6 +1076,7 @@ def _pages(ctx):
     yield "pending.html", "poprawki-oczekujace.html", {}
     yield "frozen.html", "zamrazarka.html", {}
     yield "vetoes.html", "weta.html", {}
+    yield "absences.html", "gdyby-wszyscy-byli.html", {}   # votes the MPs who did not vote would have turned
     yield "ai.html", "ai/index.html", {}
     for x in ctx["vetoes"]["vetoes"]:
         yield "veto.html", f"weto/{x['slug']}.html", {"x": x}
@@ -1098,7 +1114,10 @@ def _pages(ctx):
             "sitting": s, "votings": votings, "sitting_clubs": {club for v in votings for club in v["ballots"]},
             "agenda": ctx["sitting_agendas"].get(s)}
         for v in votings:
-            yield "voting.html", f"glosowanie/{s}-{v['votingNumber']}.html", {"v": v}
+            # MPs in the hall who did not vote (sejmomat/absences.py): the page lists them apart from the absent
+            got = ctx["absences"]["classes"].get((v["sitting"], v["votingNumber"]), {})
+            yield "voting.html", f"glosowanie/{s}-{v['votingNumber']}.html", {
+                "v": v, "in_hall": {mp for mp, kind in got.items() if kind == "hall"}}
     for b in ctx["bills"]:
         yield "bill.html", f"ustawa/{b['root']}.html", {"b": b}
     for r in ctx["mp_rows"]:

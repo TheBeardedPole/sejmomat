@@ -442,6 +442,17 @@ Live on sejmomat.pl:
   reloaded with the timetable every 10 min. Tests: `tests/test_live_ai.py`. Checked on replays of 22 October
   19:18 (vote 203, print 604) and 5 November 12:45 (debate on 3263).
 
+- **Gdyby wszyscy byli** (`gdyby-wszyscy-byli.html`, menu Ustawy, 3 December 2026; `sejmomat/absences.py`, tests
+  `tests/test_absences.py`): votes whose result the MPs who did not vote would have turned. The API records every
+  non-vote as "ABSENT" (its `present` is always 0), so an MP counts as in the hall (usually took the card out) when
+  they voted both within 10 min before and within 10 min after the vote, else away: 12.8% of the term's non-votes are
+  in the hall. Each is added as their club voted (in its proportions); independents must not matter (the result
+  turns whichever way they go); the vote's own rule (simple, absolute, statutory: reproduces all 5,321 results). Term:
+  11 votes turned by the absent (e.g. 67-4, Kodeks karny, passed 217:213, ~224:227 with them), 4 by those in the hall
+  (48-35, kryptoaktywa, 211:211 with 3 of Polska 2050 in the hall). MPs named only where their club voted against the
+  result. Also per MP `absent`, `inHall`, `decidingAbsences`, `decidingInHall` in `api/v1/mps.json` (clubs: the
+  deciding ones), rows in the MP and club comparisons (`static/card.js`, neutral), and vote pages split those who
+  did not vote into "nieobecni" and "na sali, bez głosu" (`data-hall`, `static/app.js`).
 - **MP tier list** (`tierlista.html`, menu Posłowie, 17 November 2026): `templates/tierlist.html`,
   `static/tierlist.js`, data `dane/tierlista.json` (the build: sitting MPs with club, district, voivodeship,
   birth date, terms since 1997). Categories renamed, recoloured, moved, added, removed (default S–F); MPs
