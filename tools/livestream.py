@@ -525,6 +525,8 @@ LINEUP_FOR = 12                                         # …for this long, and 
 LINEUP_PHASE = 45                                       # its turn kept apart from the plan's word in the bar (PLAN_INFO_*)
 LINEUP_ANIM = 0.5                                       # seconds to unfold or fold
 LINEUP_ROWS = 4
+LIST_SAMPLES = 6                                        # the end of a list of speakers: the median of this many latest speeches…
+LIST_DEFAULT = {"questions": 60, "speeches": 300}       # …or, before two are timed, the clock's time at the start, else these seconds
 FACT_SECONDS = 12                                       # a fact card is on screen this long…
 FACT_EVERY = 60                                         # …once in this many seconds, so a long day does not run through them
 CLUB_AFTER = 40                                         # a speech this far in: the cards are the speaker's club's Top 5s
@@ -1521,7 +1523,8 @@ def main():
     # The agenda board in the hall (tools/live_board.py): read from its own ffmpeg, as far ahead of
     # the picture as the captions, so what it says is known when the picture gets there. It names the
     # item under way (the plan's guess, corrected: where()) and who speaks next (the lineup on the bar).
-    board = {"log": [], "point": None, "cand": None, "speaker": None, "items": {}, "slots": {}, "state": None}
+    board = {"log": [], "point": None, "cand": None, "speaker": None, "items": {}, "slots": {}, "state": None,
+             "starts": []}   # starts: (moment, item, "questions" | "speeches", the clock then) per speaker
     board_lead = lead if recogniser else (LOOKAHEAD if not (args.fast or args.no_lookahead) and (args.at or args.delay >= LOOKAHEAD + 30) else 0)
     board_src = None
     if BOARD_ENC != "off" and shutil.which("tesseract") and not (args.fast or args.transcript):
@@ -1557,6 +1560,9 @@ def main():
         who = st["speaker"] and st["speaker"]["name"]
         if st["kind"] in ("list", "single", "questions") and who != board["speaker"]:
             board["speaker"], board["since"] = who, seen
+            if who and st["kind"] == "list":   # timed per list: questions and speeches apart
+                board["starts"].append((seen, st["point"], list_kind(st), st["clock"]))
+                del board["starts"][:-200]
             nxt = st["queue"][0]["name"] if st["queue"] else None
             role = f", {st['role']}" if st["role"] else ""
             print(f"{seen:%H:%M:%S} tablica: {'przemawia ' + who + role if who else 'nikt nie przemawia'}"
@@ -1642,6 +1648,35 @@ def main():
             card = {"custom": True, "name": b["name"], "club": None, "board_role": st.get("role")}
         return card, st["since"], b["mp"] or b["name"]
 
+    def list_kind(st):
+        """A list of speakers as the board labels it: a round of questions ("Pytanie zadaje poseł:", about
+        a minute each) or speeches (club statements and the debate, minutes each), timed apart."""
+        return "questions" if (st.get("label") or "").lower().startswith("pytanie") else "speeches"
+
+    def list_end(st, clock):
+        """When the board's list of speakers should be over, in words ("koniec pytań ok. 21:40"), or
+        None: the speeches still to come ("pozostało N", the speaker counted) times the median length
+        of this list's latest ones, less what the current speaker has already spoken, rounded up to 5 min."""
+        if not st.get("left"):
+            return None
+        kind = list_kind(st)
+        mine = [(t, clk) for t, p, k, clk in board["starts"] if p == st["point"] and k == kind]
+        gaps = [(b[0] - a[0]).total_seconds() for a, b in zip(mine, mine[1:])]
+        gaps = [g for g in gaps if 15 <= g <= 1200][-LIST_SAMPLES:]
+        if len(gaps) >= 2:
+            each = sorted(gaps)[len(gaps) // 2]
+        elif mine and mine[-1][1] and mine[-1][1] > 0:
+            each = mine[-1][1]   # the speaking time the clock showed as the speaker began
+        else:
+            each = LIST_DEFAULT[kind]
+        if st["speaker"] and board.get("since"):
+            left = max(0, each - (clock - board["since"]).total_seconds()) + (st["left"] - 1) * each
+        else:
+            left = st["left"] * each
+        end = clock + timedelta(seconds=left)
+        end += timedelta(minutes=(5 - end.minute % 5) % 5, seconds=-end.second, microseconds=-end.microsecond)
+        return f"koniec {'pytań' if kind == 'questions' else 'wystąpień'} ok. {end:%H:%M}"
+
     def lineup_now(clock):
         """The lineup for the bar at `clock`: (heads, rows, "i jeszcze N" or None, how far unfolded),
         or None when the board shows no list. Folded it names the next speaker; it unfolds into the
@@ -1669,7 +1704,11 @@ def main():
             unfold = max(window(lineup_state["since"]), window(ts - (ts - LINEUP_PHASE) % LINEUP_EVERY))
         questions = (st["label"] or "").lower().startswith("pytanie")
         heads = ("Następne pytanie", "Kolejne pytania") if questions else ("Następny mówca", "Kolejni mówcy")
-        return heads, rows, more, round(unfold * 12) / 12
+        try:   # a help, drawn every frame: never the stream's end
+            end = list_end(st, clock)
+        except Exception:
+            end = None
+        return heads, rows, more, round(unfold * 12) / 12, end
 
     def where(clock):
         """(how late the sitting runs, the slot it is in by the plan) at the picture's `clock`;

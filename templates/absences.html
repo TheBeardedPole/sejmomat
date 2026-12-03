@@ -63,7 +63,16 @@
 </div>
 
 <h2 id="symulator">{{ _("Sprawdź sam") }}</h2>
-<p class="muted">{{ _("Wybierz głosowanie, dodaj nieobecnych albo zmień głos dowolnego posła (kliknięcie zmienia: za, przeciw, wstrzymał się, nie głosował). Kropka oznacza posła, który był na sali i nie głosował.") }}</p>
+<p class="muted">{{ _("Sprawdź, jak blisko było każde z tych głosowań: dodaj nieobecnych albo zmień głos dowolnego posła, a wynik przeliczy się według większości wymaganej w tym głosowaniu.") }}</p>
+{% call how(_("Jak korzystać z symulatora?")) %}
+<ol>
+  <li>{{ _("Wybierz głosowanie z listy albo użyj linku „symuluj” przy głosowaniu w tabelach niżej.") }}</li>
+  <li>{{ _("Dodaj nieobecnych jednym przyciskiem: „Nieobecni głosują jak ich kluby” dodaje wszystkich, „Tylko nieobecni przegranej strony” tylko tych z klubów, które przegrały, a „Obecni na sali głosują jak kluby” posłów, którzy byli na sali i nie głosowali. Każdy z nich głosuje tak jak większość jego klubu.") }}</li>
+  <li>{{ _("Rozwiń klub, żeby zobaczyć jego posłów. Każdy poseł to przycisk: kolejne wybranie zmienia jego głos na za, przeciw, wstrzymał się, nie głosował.") }}</li>
+  <li>{{ _("Wynik nad tabelą liczy się na bieżąco: obok zobaczysz prawdziwy wynik i ile głosów brakuje do zmiany. Liczby z plusem i minusem w tabeli to różnica względem prawdziwego głosowania. „Przywróć” wraca do prawdziwych głosów.") }}</li>
+</ol>
+<p>{{ _("Kolory: zielony za, czerwony przeciw, żółty wstrzymał się, szary nie głosował. Pogrubiony poseł ma zmieniony głos. Kropka po nazwisku: był na sali i nie głosował. Przekreślony: nie mógł głosować (pomijamy go).") }}</p>
+{% endcall %}
 <div id="sim" data-site="{{ site_root }}" data-root="{{ root }}" data-clubs='{{ absences.clubNames | tojson }}'
   data-labels='{{ {"passed": _("przyjęto"), "failed": _("odrzucono"), "really": _("naprawdę:"), "turned": _("wynik odwrotny niż naprawdę"),
      "short": _("do zmiany wyniku brakuje głosów"), "changed": _("zmienione głosy"), "moveAbsent": _("Nieobecni głosują jak ich kluby"),

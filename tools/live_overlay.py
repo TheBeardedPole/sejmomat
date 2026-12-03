@@ -350,21 +350,23 @@ class Overlay:
     LINEUP_ROW = 28
     LINEUP_STRIP = 30
 
-    def _lineup_full(self, heads, rows, more):
+    def _lineup_full(self, heads, rows, more, end=None):
         """The lineup unfolded, drawn once per content: the strip ("KOLEJNI MÓWCY"), one row per
         name with their club's dot and name, "i jeszcze N" under them, top down in the order they speak.
         Folded, only its top shows (the strip and the next speaker); unfolding reveals the rows below."""
-        key = (heads, tuple(rows), more)
+        key = (heads, tuple(rows), more, end)
         if key in self._lineups:
             return self._lineups[key]
         if len(self._lineups) > 20:
             self._lineups.clear()
         f_kick, f_name, f_club, f_more = self.font(14, True), self.font(18, True), self.font(15), self.font(15)
         pad = 18
-        want = max([f_kick.getlength(h.upper()) + 60 for h in heads] +
+        f_end = self.font(13, True)
+        want = max([f_kick.getlength(h.upper()) + 60 + (f_end.getlength(end) + 28 if end else 0) for h in heads] +
                    [24 + f_name.getlength(n) + 10 + f_club.getlength(club_short(c) if c else "") for n, c in rows] +
                    [f_more.getlength(more or "")])
-        width = round(min(BOX_MAX - 120, max(300, want + 2 * pad)))
+        # a little room over the widest line: widths rounded down cut "Tomaszewski" to "Tomaszews…" (3 Dec 2026)
+        width = round(min(BOX_MAX - 120, max(300, want + 2 * pad + 12)))
         n = len(rows) + (1 if more else 0)
         height = self.LINEUP_STRIP + n * self.LINEUP_ROW + 10
         im = Image.new("RGBA", (width, height), (0, 0, 0, 0))   # the rows alone: lineup() draws the box
@@ -385,11 +387,12 @@ class Overlay:
         self._lineups[key] = (im, width, height)
         return self._lineups[key]
 
-    def lineup(self, im, heads, rows, more, unfold):
+    def lineup(self, im, heads, rows, more, unfold, end=None):
         """Laid on `im` above the bar: folded (unfold 0) the strip and the next speaker, unfolded
         (1) every name in `rows` and "i jeszcze N"; in between the box grows upwards. heads: the
-        strip's words folded and unfolded ("Następny mówca", "Kolejni mówcy")."""
-        full, width, height = self._lineup_full(heads, rows, more)
+        strip's words folded and unfolded ("Następny mówca", "Kolejni mówcy"); end: when the list
+        should be over ("koniec pytań ok. 21:40"), at the strip's right end."""
+        full, width, height = self._lineup_full(heads, rows, more, end)
         folded = self.LINEUP_STRIP + self.LINEUP_ROW + 10
         e = ease_out(clamp(unfold))
         h = round(folded + (height - folded) * e)
@@ -405,6 +408,8 @@ class Overlay:
         b.rounded_rectangle((0, 0, 36, self.LINEUP_STRIP), 14, fill=ACCENT + (255,))
         b.rectangle((0, 15, 36, self.LINEUP_STRIP), fill=ACCENT + (255,))
         b.text((18, self.LINEUP_STRIP // 2), kick, font=f_kick, fill="white", anchor="lm")
+        if end:
+            b.text((width - 16, self.LINEUP_STRIP // 2), end, font=self.font(13, True), fill=LIGHT_BLUE, anchor="rm")
         im.alpha_composite(box, (20, self._bar_top - h - 8))
 
     # ---- the panel with what an amendment changes, on a dark background
@@ -1465,7 +1470,7 @@ class Overlay:
         offset = int(time.monotonic() * MARQUEE_SPEED) if self._marquee else None
         key = ((item, topic, vote, chip, note, clock, chair, role), panel and (panel[0], tuple(panel[1])), which,
                mini and (id(mini[0]), mini[1], mini[2]), offset,
-               lineup and (lineup[0], tuple(lineup[1]), lineup[2], round(lineup[3], 2))) if which is not False else None
+               lineup and (lineup[0], tuple(lineup[1]), lineup[2], round(lineup[3], 2), lineup[4:])) if which is not False else None
         if key is not None and self._last[0] == key:
             return self._last[1]
         im = base.copy()
@@ -1473,7 +1478,7 @@ class Overlay:
             o = offset % period
             im.alpha_composite(strip.crop((o, 0, o + width, strip.height)), (x, y))
         self.clock_pill(im, clock)
-        if lineup:   # (heads, rows, more, unfold): who speaks next, standing on the bar
+        if lineup:   # (heads, rows, more, unfold[, end]): who speaks next, standing on the bar
             self.lineup(im, *lineup)
         if panel:
             p = self.panel(*panel)
