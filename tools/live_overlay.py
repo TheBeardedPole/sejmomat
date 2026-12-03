@@ -456,16 +456,16 @@ class Overlay:
             chips_end = club_chip(d, tx + f_name.getlength(name) + 16, y0 + 55, sp.get("club"), self.font(16, True),
                                   self.font(13, True), sp.get("note"), sp.get("role"))
         extra = sp.get("extra") or ()
-        if extra:   # the introduction's facts, labels over values, in the name's row up to the timer's column
-            f_lab, f_val = self.vfont(11, "Bold"), self.vfont(16, "SemiBold")
+        if extra:   # the introduction's figures: a label, then a large number filling down to the facts' row
+            f_lab, f_val = self.vfont(11, "Bold"), self.vfont(34, "Bold")
             widths = [max(sum(f_lab.getlength(c) + 1.0 for c in lab), f_val.getlength(val)) for lab, val in extra]
-            x = max(chips_end + 40, rx - 24 - sum(widths) - 30 * (len(widths) - 1))
+            x = max(chips_end + 40, rx - 28 - sum(widths) - 36 * (len(widths) - 1))
             for (lab, val), wd in zip(extra, widths):
                 if x + wd > rx - 20:
                     break
-                self.spaced(d, x, y0 + 46, lab, f_lab, MUTED_TXT, track=1.0)
-                d.text((x, y0 + 64), val, font=f_val, fill="white", anchor="lm")
-                x += wd + 30
+                self.spaced(d, x, y0 + 50, lab, f_lab, MUTED_TXT, track=1.0)
+                d.text((x, y0 + 84), val, font=f_val, fill="white", anchor="lm")
+                x += wd + 36
         x = tx
         f_lab, f_val = self.vfont(11, "Bold"), self.vfont(16, "SemiBold")
         for label, value in sp.get("facts") or ():
