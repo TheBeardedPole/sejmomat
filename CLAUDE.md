@@ -414,6 +414,9 @@ Live on sejmomat.pl:
   their bill was matched by the law's title against processes with a stage since mid-October). Shown open on the
   bill page (`templates/_ai.html`), folded on its votes, prints and veto; a bill with no votes yet (no bill page)
   on its print pages, from `ai_bills`. Keyed by the site's root (a joint bill: the lowest print, e.g. 2007 not 2010).
+  3 December 2026: the bills on sittings 70 and 71 (30 more). Processes no longer list `prints`, so a Senate item's
+  bill is the process number itself; 3278's title grew in the Sejm and was matched by hand. 3040's print is only the
+  cover letter: summarised from its "ustawa i uzasadnienie" .docx (model Claude Opus 5.5).
   **In the stream** (`tools/live_ai.py`): the bill debated by the plan gets an AI card at most every 150 s
   (AI_CARD_EVERY; the summary, then its points a few to a card, in turn), and before a bill's first vote in a run
   and its vote on the whole, with no amendment to show, the summary full screen ("O czym jest projekt", badge

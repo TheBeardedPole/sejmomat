@@ -1986,5 +1986,424 @@
   "insufficient": false,
   "model": "Claude Sonnet 5.5",
   "date": "2026-11-15"
+ },
+ "1964": {
+  "summary": "Projekt wprowadza Kartę Rodziny Mundurowej, czyli dokument (plastikowy albo w aplikacji mObywatel) dla żołnierzy, funkcjonariuszy wybranych służb, weteranów i ich rodzin. Karta ma dawać korzystniejszy niż ogólny dostęp do towarów i usług oferowanych przez podmioty publiczne i prywatne. Autorzy projektu wskazują, że ma to wesprzeć rodziny mundurowe, wzmocnić prestiż służby oraz zwiększyć liczbę kandydatów do służby i ograniczyć odejścia z niej.",
+  "points": [
+   "Prawo do Karty mają m.in. żołnierze zawodowi, terytorialni i aktywnej rezerwy, funkcjonariusze Policji, Straży Granicznej, Państwowej Straży Pożarnej i Służby Ochrony Państwa, weterani oraz osoby pobierające wojskowe lub policyjne świadczenia emerytalne i rentowe, a także ich małżonkowie i dzieci na utrzymaniu.",
+   "Kartę przyznaje na wniosek właściwy organ, np. dowódca jednostki albo komendant. Karta jest wydawana nieodpłatnie, a jej przyznanie nie wymaga decyzji administracyjnej, natomiast odmowa lub utrata prawa do Karty następuje w drodze decyzji, od której przysługuje odwołanie.",
+   "Podmioty, które przyznają posiadaczom Karty uprawnienia, mogą używać znaku \"Tu honorujemy Kartę Rodziny Mundurowej\". Podmioty prywatne robią to na podstawie umów z Ministrem Obrony Narodowej i ministrem spraw wewnętrznych.",
+   "Projekt zmienia inne ustawy: wprowadza ulgi 37% i 49% w przejazdach pociągami, bezkolejkowy dostęp rodzin do świadczeń zdrowotnych w placówkach wojskowych i resortu spraw wewnętrznych, pierwszeństwo przyjęcia do przedszkoli dla dzieci przeniesionych w związku ze służbą oraz zwolnienie z podatku dochodowego za wydanie Karty.",
+   "Dzień 15 maja zostaje ustanowiony Dniem Rodziny Mundurowej. Koszty wydawania Kart i ulg w przejazdach mają być pokrywane z budżetu państwa."
+  ],
+  "who": "Projekt dotyczy najbardziej żołnierzy, funkcjonariuszy służb mundurowych, weteranów oraz członków ich rodzin.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "2080": {
+  "summary": "Projekt znosi limit dwóch wyborów na urząd wójta, burmistrza lub prezydenta miasta w tej samej gminie, czyli tzw. zasadę dwukadencyjności. Autorzy projektu wskazują, że limit ogranicza prawo do kandydowania w sposób, na który nie pozwala Konstytucja.",
+  "points": [
+   "Uchylenie art. 11 § 4 Kodeksu wyborczego, który wprowadzał limit dwukrotnego wyboru na wójta, burmistrza lub prezydenta miasta w danej gminie.",
+   "Uchylenie art. 17 ustawy z 11 stycznia 2018 r., który wyłączał z limitu osoby wybrane na te urzędy przed wejściem w życie tamtej ustawy.",
+   "Wejście w życie po 14 dniach od ogłoszenia.",
+   "Autorzy powołują się na orzecznictwo Trybunału Konstytucyjnego i wskazują, że w 2024 r. wyborcy zmienili wójta, burmistrza lub prezydenta w 39% gmin bez żadnego limitu."
+  ],
+  "who": "Projekt dotyczy najbardziej osób, które chcą kandydować na wójta, burmistrza lub prezydenta miasta po dwukrotnym wyborze, oraz wyborców w gminach.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "2704": {
+  "summary": "Projekt zmienia sposób ustalania, ilu posłów wybiera się w każdym okręgu wyborczym. Zamiast zapisywać te liczby w ustawie, ma je określać w rozporządzeniu minister właściwy do spraw wewnętrznych, na wniosek Państwowej Komisji Wyborczej. Autorzy projektu wskazują, że obecna zmiana wymaga długiej ścieżki legislacyjnej, przez co liczba posłów w okręgach nie zawsze odpowiada aktualnej liczbie ludności.",
+  "points": [
+   "Z Kodeksu wyborczego i jego załącznika znika liczba posłów wybieranych w poszczególnych okręgach, a granice okręgów nadal ustala ustawa.",
+   "Państwowa Komisja Wyborcza ma składać ministrowi wniosek o zmianę liczby posłów w okręgach, gdy wynika to ze zmiany liczby mieszkańców, a minister ma wydać rozporządzenie zgodne z tym wnioskiem.",
+   "Zmiany liczby posłów w okręgach byłyby zakazane w ciągu 6 miesięcy przed końcem kadencji Sejmu oraz od zarządzenia wyborów po skróceniu kadencji do dnia stwierdzenia ważności wyborów.",
+   "Przepisy przejściowe: Komisja ma złożyć pierwszy wniosek w ciągu 30 dni od wejścia ustawy w życie, na podstawie danych z Centralnego Rejestru Wyborców, a minister ma wydać rozporządzenie w ciągu 30 dni od jego otrzymania.",
+   "Ustawa miałaby wejść w życie po 30 dniach od ogłoszenia, a zmiany w Kodeksie wyborczym z chwilą wejścia w życie pierwszego rozporządzenia."
+  ],
+  "who": "Projekt dotyczy najbardziej Państwowej Komisji Wyborczej, ministra właściwego do spraw wewnętrznych oraz wyborców, od których liczby w okręgach zależy podział mandatów poselskich.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "2705": {
+  "summary": "Projekt zmienia zasady zgłaszania kandydatów do terytorialnych i obwodowych komisji wyborczych oraz dostosowuje Kodeks wyborczy do aktualnego podziału administracyjnego i innych przepisów. Autorzy projektu wskazują, że ma to przywrócić rozwiązania z lat 2011-2018, które dawały większe uprawnienia komitetom wyborczym zgłaszającym listy lub kandydatów, i ograniczyć ryzyko powstawania tzw. komitetów-widm.",
+  "points": [
+   "Pełnomocnik wyborczy komitetu albo upoważniona przez niego osoba może zgłosić jednego kandydata do każdej terytorialnej komisji wyborczej na obszarze działania komitetu.",
+   "Do obwodowej komisji wyborczej można zgłosić jednego kandydata na obszarze okręgu, w którym komitet zarejestrował listę kandydatów albo kandydata na prezydenta, senatora lub wójta. Ta sama zasada obejmuje odrębne obwody głosowania.",
+   "Gdy zgłoszonych kandydatów jest więcej niż miejsc w komisji, skład wyłania się w publicznym losowaniu spośród osób zgłoszonych zgodnie z nowymi zasadami.",
+   "Z przepisów skreśla się wyraz \"ewidencyjny\", zastępuje wyraz \"uwzględniającego\" wyrazem \"oddalającego\", poprawia odesłanie do uchylonego przepisu i zmienia nazwę powiatu jeleniogórskiego na karkonoski.",
+   "Nowe zasady zgłaszania do komisji mają się stosować do wyborów zarządzonych po upływie 6 miesięcy od wejścia w życie, a pozostałe przepisy wchodzą w życie po 14 dniach od ogłoszenia."
+  ],
+  "who": "Projekt dotyczy najbardziej komitetów wyborczych, ich pełnomocników oraz organów wyborczych obsadzających komisje wyborcze.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "2869": {
+  "summary": "Projekt rozszerza uprawnienia Żandarmerii Wojskowej wobec osób niebędących żołnierzami oraz porządkuje i uzupełnia jej narzędzia do wykrywania i ścigania przestępstw i wykroczeń, w tym skarbowych. Autorzy projektu wskazują, że zmiany mają odpowiedzieć na nowe zagrożenia dla bezpieczeństwa państwa, poprawić skuteczność działań formacji i odciążyć Policję.",
+  "points": [
+   "Żandarmeria Wojskowa zyska uprawnienia wobec osób cywilnych: będzie mogła ustalać ich tożsamość przy realizacji swoich zadań, reagować na noszenie mundurów i odznak wojskowych wbrew przepisom oraz na zakłócanie czynności żandarmów.",
+   "Obejmie też cywilów, którzy współdziałają z żołnierzami w przestępstwie albo biorą udział w przetargu lub wykonują zamówienie publiczne dla jednostki wojskowej. Autorzy podają przykład zmowy przetargowej firm, w której nie uczestniczą żołnierze.",
+   "Żandarmeria dostanie wprost w ustawie zadania dotyczące przestępstw skarbowych i wykroczeń skarbowych, a także ochrony fizycznej placówek zagranicznych i ich personelu w miejscach stacjonowania Polskich Kontyngentów Wojskowych, wskazanych przez ministra spraw zagranicznych.",
+   "Ustawowo uregulowany zostanie pion operacyjno-rozpoznawczy, który według autorów już działa na podstawie zarządzenia ministra. Komendant Główny dostanie też ustawową podstawę do przeprowadzania kontroli w podległych jednostkach.",
+   "Żandarmi będą mogli rejestrować obraz i dźwięk podczas interwencji (np. kamerami nasobnymi) oraz obraz w izbach zatrzymań. Zapisy bez znaczenia dla postępowań mają być przechowywane co najmniej 30 dni, nie dłużej niż 60 dni, a potem niszczone."
+  ],
+  "who": "Projekt dotyczy najbardziej żołnierzy Żandarmerii Wojskowej oraz osób niebędących żołnierzami, wobec których formacja będzie mogła podejmować czynności, w tym wykonawców zamówień dla wojska.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3000": {
+  "summary": "Projekt określa zasady prowadzenia spraw w formie elektronicznej w urzędach i jednostkach publicznych oraz nadaje cyfrowym odwzorowaniom (skanom) dokumentów papierowych wartość dowodową równą dokumentowi, z którego powstały. Autorzy projektu wskazują, że część urzędów nie uznaje za oryginalne akt spraw zawierających dokumenty elektroniczne i skany, a obecne przepisy nie regulują ich statusu ani postępowania z papierową dokumentacją po zeskanowaniu.",
+  "points": [
+   "Skan zastępuje dokument papierowy i jest z nim tożsamy jako źródło informacji o wartości dowodowej i historycznej, jeśli spełnia trzy warunki: zostaje wykonany zgodnie z wymaganiami technicznymi, ma kwalifikowany podpis elektroniczny upoważnionej osoby lub kwalifikowaną pieczęć elektroniczną jednostki oraz jest ewidencjonowany i przechowywany w systemie teleinformatycznym.",
+   "Dokumenty elektroniczne mają być przechowywane w systemie spełniającym wymagania ustawy, m.in. zabezpieczającym przed zmianą i usunięciem dokumentów, rejestrującym zmiany wprowadzane przez użytkowników i umożliwiającym odtworzenie przebiegu sprawy. Taki system pełni też funkcję archiwum zakładowego lub składnicy akt.",
+   "Papierowe dokumenty, które w pełni zeskanowano, mają być przechowywane dwa lata, licząc od 1 stycznia roku następującego po roku ich zgromadzenia, a potem mogą być brakowane, czyli niszczone w ustalonym trybie.",
+   "Dokumenty elektroniczne będące materiałami archiwalnymi mają trafiać do archiwów państwowych po 10 latach, a papierowe po 25 latach.",
+   "W służbach specjalnych skany będą mogły być opatrywane innym podpisem elektronicznym niż kwalifikowany, a warunki dla tego podpisu określą w rozporządzeniach Prezes Rady Ministrów i Minister Obrony Narodowej. Przepisy dotyczące rozporządzeń przenoszą też część upoważnień do ministra kultury."
+  ],
+  "who": "Projekt dotyczy najbardziej organów państwowych, samorządowych i ich jednostek, które prowadzą sprawy w systemach elektronicznych, a także archiwów państwowych.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3003": {
+  "summary": "Projekt zbiera w jednej ustawie zasady stosowania sankcji, czyli środków ograniczających: unijnych oraz krajowych. Autorzy projektu wskazują, że dotychczasowe przepisy były rozproszone, co utrudniało wdrażanie sankcji i rodziło spory kompetencyjne między organami. Projekt wdraża też dyrektywę UE 2024/1226 o przestępstwach związanych z naruszaniem sankcji.",
+  "points": [
+   "Podział kompetencji między organami administracji oraz utworzenie Zespołu do spraw Środków Ograniczających, który ma koordynować ich działania.",
+   "Krajowe środki ograniczające wobec państw spoza UE, EFTA i EOG: Rada Ministrów może rozporządzeniem zakazać lub ograniczyć współpracę gospodarczą, np. obrót towarami, tranzyt czy usługi. Środki obowiązują do 24 miesięcy z możliwością przedłużenia.",
+   "Krajowa lista osób i podmiotów, wobec których można zamrozić środki finansowe i zasoby gospodarcze, zakazać ich udostępniania, wykluczyć z zamówień publicznych lub wpisać cudzoziemców na wykaz osób niepożądanych. Nowa przesłanka wpisu dotyczy wspierania obcej ingerencji i manipulacji w środowisku informacyjnym, wymierzonej w bezpieczeństwo narodowe.",
+   "Administracyjne kary pieniężne oraz odpowiedzialność karna za naruszanie zakazów, niedopełnienie obowiązków i obchodzenie sankcji, zarówno unijnych, jak i krajowych.",
+   "Zmiany w kilkunastu innych ustawach, m.in. w Kodeksie karnym, prawie bankowym i ustawie o cudzoziemcach."
+  ],
+  "who": "Projekt dotyczy najbardziej przedsiębiorców i instytucji finansowych, które muszą stosować sankcje, oraz organów administracji je wdrażających i kontrolujących.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3034": {
+  "summary": "Projekt wprowadza do Kodeksu rodzinnego i opiekuńczego pojęcie pieczy współdzielonej, czyli sytuacji, w której dziecko mieszka z każdym z rodziców w powtarzających się, porównywalnych okresach. Zgodnie z projektem piecza współdzielona ma być zasadą, od której sąd odstępuje, gdy wymaga tego dobro dziecka. Autorzy projektu wskazują, że ten model najlepiej służy dziecku, a obecne przepisy go nie definiują i sądy różnie je stosują.",
+  "points": [
+   "Sąd orzekający o rozwodzie lub o rozłączeniu rodziców ma rozstrzygać także o pieczy nad dzieckiem. Przy pozostawieniu władzy rodzicielskiej obojgu rodzicom ma ustalać pieczę współdzieloną, chyba że dobro dziecka wymaga innego rozstrzygnięcia.",
+   "Konflikt rodziców nie byłby samodzielnym powodem odstąpienia od pieczy współdzielonej. Można od niej odstąpić w szczególności, gdy stan zdrowia dziecka lub jednego z rodziców jest przeciwwskazaniem, a przy przeszkodzie czasowej sąd ustala harmonogram wprowadzenia pieczy.",
+   "Zmiana miejsca zamieszkania dziecka do innego powiatu bez zgody drugiego rodzica lub sądu byłaby nadużyciem władzy rodzicielskiej. Przy pieczy współdzielonej miejscowość lub miejscowości zamieszkania dziecka ustalają rodzice w porozumieniu lub sąd, a dziecko może mieć więcej niż jedno miejsce zamieszkania.",
+   "Zakres alimentów zależałby także od czasu, jaki dziecko spędza z każdym z rodziców, a przy pieczy współdzielonej od rażących różnic w sytuacji majątkowej rodziców.",
+   "Świadczenie wychowawcze przy pieczy współdzielonej przysługuje każdemu z rodziców w połowie kwoty. Zmienia się też związana z tym dokumentacja w ustawach o pomocy państwa w wychowywaniu dzieci i o świadczeniach rodzinnych."
+  ],
+  "who": "Projekt dotyczy najbardziej rozwodzących się lub żyjących w rozłączeniu rodziców małoletnich dzieci oraz sądów rodzinnych orzekających o opiece nad dziećmi.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3040": {
+  "summary": "Projekt łagodzi kary za to, że rolnik lub inny profesjonalny użytkownik środków ochrony roślin nie prowadzi ich ewidencji w formie elektronicznej, której wymaga rozporządzenie unijne od 1 stycznia 2027 r. Za takie naruszenia popełnione w okresie przejściowym, do 31 grudnia 2029 r., kontrolerzy mieliby poprzestawać na pouczeniu, zwróceniu uwagi lub ostrzeżeniu zamiast grzywny. Autorzy projektu wskazują, że rolnicy potrzebują czasu na dostosowanie się do nowego obowiązku, a jednolite zasady dadzą im pewność prawną.",
+  "points": [
+   "Za nieprowadzenie lub nieprzechowywanie elektronicznej ewidencji zabiegów środkami ochrony roślin, popełnione do końca okresu przejściowego (31 grudnia 2029 r.), stosuje się tylko środki oddziaływania wychowawczego, np. pouczenie lub ostrzeżenie, bez grzywny.",
+   "Sam obowiązek prowadzenia ewidencji elektronicznej zostaje, bo wynika z rozporządzenia unijnego, którego prawo krajowe nie może wyłączyć.",
+   "Według uzasadnienia złagodzenie dotyczy osób, które prowadzą ewidencję w innej formie, np. papierowej.",
+   "Obowiązek dotyczy m.in. wszystkich rolników, niezależnie od powierzchni gospodarstwa.",
+   "Projekt ma wejść w życie 1 stycznia 2027 r., gdy ewidencja elektroniczna stanie się obowiązkowa."
+  ],
+  "who": "Projekt dotyczy najbardziej rolników i innych profesjonalnych użytkowników środków ochrony roślin oraz organów, które ich kontrolują.",
+  "insufficient": false,
+  "model": "Claude Opus 5.5",
+  "date": "2026-12-03"
+ },
+ "3087": {
+  "summary": "Projekt rozszerza w postępowaniu karnym możliwości kończenia spraw przez porozumienie stron, czyli bez pełnego procesu. Autorzy projektu wskazują, że ma to przyspieszyć postępowania, obniżyć ich koszty i zapewnić pokrzywdzonym szybsze naprawienie szkody, a oskarżonym pozwolić na łagodniejszą karę w zamian za współpracę.",
+  "points": [
+   "Nowe umorzenie ugodowe: prokurator umarza postępowanie w sprawie niektórych drobniejszych występków (m.in. przeciwko mieniu bez przemocy, do wartości 20 000 złotych), jeśli podejrzany i pokrzywdzony zawarli i wykonali ugodę, a podejrzany nie był karany za przestępstwo umyślne.",
+   "Prokurator może uzależnić takie umorzenie od świadczenia na rzecz Skarbu Państwa w wysokości od 1000 do 20 000 złotych. Przy drobnych fałszerstwach i poświadczeniu nieprawdy w dokumencie (wypadki mniejszej wagi), gdzie nie ma pokrzywdzonego, takie świadczenie jest warunkiem umorzenia.",
+   "Umorzone postępowanie jest wznawiane, jeśli w ciągu dwóch lat od umorzenia ta sama osoba popełni przestępstwo umyślne i zostanie za nie prawomocnie skazana.",
+   "Dobrowolne poddanie się karze (wniosek oskarżonego o wyrok bez dalszego postępowania dowodowego) będzie możliwe przy przestępstwach zagrożonych karą do 15 lat więzienia, także w trakcie rozprawy. Na wniosek oskarżonego prokurator wskaże, na jakie warunki porozumienia się zgodzi.",
+   "Nowe zasady łagodzenia kary przy takich porozumieniach: kara więzienia nie może przekroczyć dwóch trzecich albo trzech czwartych górnej granicy zagrożenia, zależnie od etapu postępowania. Sąd może też m.in. zastosować nadzwyczajne złagodzenie kary albo warunkowo zawiesić wykonanie kary."
+  ],
+  "who": "Projekt dotyczy najbardziej osób podejrzanych i oskarżonych o mniej poważne przestępstwa, pokrzywdzonych oraz prokuratorów i sądów karnych.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3154": {
+  "summary": "Projekt to ustawa okołobudżetowa: zawiera szczególne rozwiązania potrzebne do wykonania budżetu państwa na rok 2027. Autorzy projektu wskazują, że przepisy odpowiadają kwotom ujętym w projekcie ustawy budżetowej. Zmiany dotyczą m.in. pożyczki dla Polskiej Agencji Żeglugi Powietrznej, limitów wynagrodzeń, papierów skarbowych, dotacji i wydatków drogowych.",
+  "points": [
+   "Minister finansów może udzielić Polskiej Agencji Żeglugi Powietrznej nieoprocentowanej pożyczki do 1,5 mld zł. Autorzy projektu wyjaśniają, że opłaty trasowe agencji zostały zajęte na podstawie wyroku sądu w Brukseli w sprawie przeciwko Polsce, więc agencja straciła główne źródło finansowania.",
+   "Podstawa wymiaru wynagrodzeń w spółkach z udziałem państwa i samorządów ma wynosić 4671,97 zł, a podstawa maksymalnego wynagrodzenia miesięcznego osób kierujących niektórymi podmiotami 6299,84 zł. Według autorów to kwoty z 2026 r. zwiększone o 103,0 %.",
+   "Minister właściwy do spraw budżetu może przekazywać państwowym osobom prawnym skarbowe papiery wartościowe na polecenie Prezesa Rady Ministrów, do 500 mln zł wartości nominalnej, z limitem sprzedaży 50 mln zł dziennie.",
+   "Szef Kancelarii Prezesa Rady Ministrów może dać Centrum Obsługi Administracji Rządowej dotację do 9 700 tys. zł na inwestycje, a Szef Kancelarii Prezydenta może przenosić wydatki na obiekty zabytkowe między działami budżetu.",
+   "Na Program Wzmocnienia Krajowej Sieci Drogowej do 2030 roku przeznacza się do 3 350 000 000 zł z Krajowego Funduszu Drogowego. Projekt przedłuża też na rok 2027 możliwość dysponowania papierami wartościowymi przez Fundusz Inwestycji Kapitałowych, związany z produkcją amunicji."
+  ],
+  "who": "Projekt dotyczy najbardziej instytucji publicznych i spółek państwowych objętych budżetem na 2027 r., w tym Polskiej Agencji Żeglugi Powietrznej.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3163": {
+  "summary": "Projekt zmienia ustawę o przeciwdziałaniu praniu pieniędzy i finansowaniu terroryzmu w trzech obszarach: środków ograniczających wobec finansowania rozprzestrzeniania broni masowego rażenia, zasad dostępu do Centralnego Rejestru Beneficjentów Rzeczywistych oraz elektronicznej wymiany informacji z Generalnym Inspektorem Informacji Finansowej. Autorzy projektu wskazują, że zmiany wykonują prawo Unii Europejskiej, m.in. dyrektywę 2024/1640, oraz zalecenia międzynarodowych organizacji.",
+  "points": [
+   "Zakres zadań Generalnego Inspektora Informacji Finansowej oraz Komitetu Bezpieczeństwa Finansowego obejmuje także stosowanie szczególnych środków ograniczających, w tym kontrolę ich przestrzegania i prowadzenie listy osób i podmiotów objętych tymi środkami.",
+   "Beneficjent rzeczywisty może złożyć wniosek o wyłączenie dostępu do swoich danych w rejestrze, jeśli ich ujawnienie narażałoby go na niewspółmierne ryzyko stania się ofiarą wskazanych przestępstw albo nie ma pełnej zdolności do czynności prawnych. Decyzję wydaje organ właściwy w sprawach rejestru.",
+   "Zgłoszenia do rejestru dokonuje się nieodpłatnie przez system teleinformatyczny, z podpisem elektronicznym i oświadczeniem o prawdziwości danych.",
+   "Instytucje obowiązane mają oceniać ryzyko prania pieniędzy i finansowania terroryzmu związane z nowymi produktami, usługami i technologiami przed ich udostępnieniem oraz uwzględniać krajową ocenę ryzyka.",
+   "Wszystkie instytucje obowiązane mogą nie przeprowadzić pojedynczej transakcji, gdy nie da się zastosować środków bezpieczeństwa finansowego, i muszą dokumentować podjęte działania. Z obowiązków ustawy wyłącza się też spółki z grupy prowadzące księgi rachunkowe wyłącznie dla spółek z tej samej grupy."
+  ],
+  "who": "Projekt dotyczy najbardziej instytucji obowiązanych (np. banków i innych podmiotów objętych przepisami o przeciwdziałaniu praniu pieniędzy), beneficjentów rzeczywistych wpisanych do rejestru oraz Generalnego Inspektora Informacji Finansowej.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3231": {
+  "summary": "Projekt zmienia zasady zawieszania kształcenia w szkołach doktorskich oraz obejmuje doktorantów obowiązkowym ubezpieczeniem chorobowym, z prawem do świadczeń w razie choroby, rodzicielstwa lub wypadku. Autorzy projektu wskazują, że dziś doktorant w przerwie w kształceniu zachowuje stypendium, ale nie ma prawa do zasiłków, mimo opłacanych składek. Projekt ma też zapewnić osobom po ukończeniu szkoły doktorskiej dostęp do infrastruktury badawczej do czasu zakończenia postępowania o nadanie stopnia doktora.",
+  "points": [
+   "Szkoła doktorska zawiesza kształcenie na wniosek doktoranta na okres odpowiadający każdemu urlopowi związanemu z rodzicielstwem, także wychowawczemu. Z innych przyczyn, określonych w regulaminie szkoły, może zawiesić je łącznie na nie więcej niż 24 miesiące.",
+   "Regulamin szkoły doktorskiej ma określać przyczyny takiego zawieszenia oraz sposób rozpatrywania wniosku doktoranta i jego zastrzeżeń do rozstrzygnięcia.",
+   "Doktoranci podlegają obowiązkowo ubezpieczeniu chorobowemu. W okresie choroby stypendium wypłaca się na zasadach wynagrodzenia chorobowego z Kodeksu pracy, a potem przysługuje zasiłek chorobowy.",
+   "Stypendium doktoranckie nie przysługuje m.in. w okresie, gdy doktorant spełnia warunki do świadczeń z ubezpieczeń chorobowego lub wypadkowego, ani w okresie zawieszenia kształcenia z tych przyczyn. Zmieniają się też zasady ustalania podstawy zasiłku chorobowego.",
+   "Osoba, która ukończyła szkołę doktorską i złożyła wniosek o wszczęcie postępowania w sprawie stopnia doktora, korzysta bezpłatnie z infrastruktury badawczej i informatycznej uczelni do końca tego postępowania."
+  ],
+  "who": "Projekt dotyczy najbardziej doktorantów, podmiotów prowadzących szkoły doktorskie oraz osób, które ukończyły kształcenie w szkole doktorskiej i czekają na obronę doktoratu.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3232": {
+  "summary": "Projekt pozwala pracodawcy zwrócić się do uczelni o potwierdzenie danych z papierowego dyplomu ukończenia studiów, gdy ma uzasadnione wątpliwości co do ich prawdziwości. Autorzy projektu wskazują, że dziś pracodawcy nie mają skutecznego sposobu, by sprawdzić wykształcenie kandydata lub pracownika bezpośrednio w uczelni, bo według stanowiska Prezesa Urzędu Ochrony Danych Osobowych przepisy tego nie przewidują. Projekt ma charakter deregulacyjny.",
+  "points": [
+   "Uczelnia na wniosek pracodawcy potwierdza zgodność danych z dyplomu z własną dokumentacją przebiegu studiów, czyli teczką akt osobowych studenta i księgą dyplomów.",
+   "Wniosek zawiera dane pracodawcy (m.in. REGON i adres do doręczeń elektronicznych), imię, nazwisko absolwenta i numer dyplomu, zakres danych do potwierdzenia oraz uzasadnienie. Składa się go i obsługuje wyłącznie elektronicznie.",
+   "Przy dyplomach wydanych po 12 lipca 2019 r. pracodawca musi najpierw sprawdzić zabezpieczenia dyplomu przed fałszerstwem. Przepis nie dotyczy papierowego dyplomu, który wydano też w wersji elektronicznej, bo wtedy pracodawca sprawdza go w repozytorium dyplomów elektronicznych.",
+   "Uczelnia pobiera opłatę w wysokości 0,5 % przeciętnego wynagrodzenia z trzeciego kwartału poprzedniego roku, zaokrągloną w górę do pełnych złotych.",
+   "Uczelnia odpowiada niezwłocznie, nie później niż w 30 dni od złożenia kompletnego wniosku, a informację podpisuje rektor lub osoba przez niego upoważniona. Braki we wniosku trzeba uzupełnić w 7 dni, inaczej wniosek zostaje bez rozpoznania, a opłata nie wraca."
+  ],
+  "who": "Projekt dotyczy najbardziej pracodawców weryfikujących dyplomy kandydatów i pracowników oraz uczelni, które będą te wnioski rozpatrywać.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3245": {
+  "summary": "Projekt przesuwa termin wejścia w życie kar pieniężnych za błędy związane z Krajowym Systemem e-Faktur (KSeF) z 1 stycznia 2027 r. na 1 stycznia 2028 r. Przedłuża też do 30 czerwca 2030 r. mechanizm odwrotnego obciążenia VAT (przeniesienie rozliczenia podatku ze sprzedawcy na nabywcę) dla gazu, energii elektrycznej i usług przenoszenia uprawnień do emisji gazów cieplarnianych. Autorzy projektu wskazują, że podatnicy potrzebują więcej czasu na dostosowanie się do KSeF, a odwrotne obciążenie ogranicza nadużycia i obniża koszty uczestnictwa w rynku giełdowym.",
+  "points": [
+   "Kary za nieprawidłowości w KSeF mają obowiązywać dopiero od 1 stycznia 2028 r., a nie od 1 stycznia 2027 r.",
+   "Mechanizm odwrotnego obciążenia dla gazu w systemie gazowym, energii elektrycznej i uprawnień do emisji ma działać do 30 czerwca 2030 r., zamiast do 31 grudnia 2026 r. Autorzy zaznaczają, że data ta jest zbieżna z propozycją Komisji Europejskiej, która wymaga jeszcze zgody Rady UE.",
+   "Z przepisu o karach zostaje skreślone odesłanie do sytuacji tzw. awarii całkowitej KSeF, w której faktur nie wprowadza się do systemu po awarii. Autorzy opisują to jako usunięcie oczywistego błędu.",
+   "Projekt poprawia też dwa przepisy ustawy o VAT: zmienia sformułowanie o nadawaniu numeru fakturom w KSeF oraz poprawia błędne odesłanie dotyczące faktur wystawianych podczas niedostępności systemu.",
+   "Ustawa ma wejść w życie 31 grudnia 2026 r., a rząd wnosi o skrócenie postępowania w Sejmie."
+  ],
+  "who": "Projekt dotyczy najbardziej podatników VAT objętych obowiązkiem wystawiania faktur w KSeF oraz uczestników giełdowego obrotu gazem, energią elektryczną i uprawnieniami do emisji.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3261": {
+  "summary": "Projekt wdraża unijną dyrektywę 2026/470, która upraszcza przepisy o raportowaniu przez firmy informacji o wpływie na środowisko, sprawy społeczne i ład korporacyjny (tzw. sprawozdawczość zrównoważonego rozwoju, czyli ESG). Zawęża krąg firm objętych tym obowiązkiem i wprowadza ograniczenia w żądaniu danych od mniejszych partnerów handlowych. Autorzy projektu wskazują, że w Polsce oznacza to zmniejszenie liczby zobowiązanych jednostek o około 90% w porównaniu z pierwotnymi przepisami.",
+  "points": [
+   "Obowiązek raportowania ESG obejmie jednostki, w których zatrudnienie przekracza 1000 osób, a przychody netto ze sprzedaży towarów i produktów przekraczają 1 900 000 000 zł, przy czym oba progi muszą być przekroczone w roku obrotowym i w roku go poprzedzającym.",
+   "Jednostka przestaje podlegać obowiązkowi, jeśli w dwóch kolejnych latach obrotowych nie przekroczy co najmniej jednego z progów.",
+   "Mniejsze podmioty w łańcuchu wartości (do 1000 zatrudnionych) mogą odmówić podania informacji wykraczających poza dobrowolne standardy, a umowne zapisy zobowiązujące do ich przekazania mają być niewiążące.",
+   "Firma może pominąć w raporcie informacje niejawne, objęte tajemnicą przedsiębiorstwa lub takie, których ujawnienie istotnie zaszkodziłoby jej sytuacji rynkowej, pod warunkiem ujawnienia faktu pominięcia.",
+   "Z ustawy znikają definicje jednostki średniej i dużej grupy oraz standardy raportowania dla małych i średnich jednostek, a dochodzą definicje finansowej jednostki holdingowej i jednostki chronionej."
+  ],
+  "who": "Projekt dotyczy najbardziej dużych przedsiębiorstw i grup kapitałowych raportujących ESG oraz mniejszych firm z ich łańcucha dostaw, od których te raportujące firmy zbierają dane.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3262": {
+  "summary": "Projekt wdraża dwie dyrektywy unijne dotyczące gospodarowania odpadami: o zużytym sprzęcie elektrycznym i elektronicznym oraz o odpadach. Zmienia daty, od których producenci odpowiadają za zużyty sprzęt, i wprowadza instytucję autoryzowanego przedstawiciela, czyli podmiotu w Polsce, który w imieniu zagranicznej firmy wykonuje jej obowiązki. Autorzy projektu wskazują, że zmiany wynikają z wyroku Trybunału Sprawiedliwości UE oraz z zarzutów Komisji Europejskiej wobec Polski.",
+  "points": [
+   "W ustawie o zużytym sprzęcie zmieniają się daty, od których producent odpowiada za zbieranie i przetwarzanie zużytego sprzętu: 1 stycznia 2018 r. dla większości sprzętu i 1 stycznia 2016 r. dla paneli fotowoltaicznych. Autorzy wskazują, że ma to zapobiec obciążaniu producentów ze skutkiem wstecznym.",
+   "Dla starszego sprzętu domowego producent odpowiada proporcjonalnie do udziału w masie sprzętu wprowadzonego do obrotu w danej grupie, a w przypadku sprzętu innego niż domowy, który nie jest zastępowany nowym, koszty ponosi jego użytkownik.",
+   "Zagraniczni wprowadzający pojazdy, baterie i akumulatory oraz produkty w opakowaniach z państw UE mogą wyznaczyć autoryzowanego przedstawiciela w Polsce.",
+   "Obowiązkowe wyznaczenie przedstawiciela dotyczy zagranicznych firm sprzedających baterie, akumulatory lub produkty w opakowaniach na odległość bezpośrednio użytkownikom końcowym w Polsce.",
+   "Autoryzowani przedstawiciele mają być wpisywani do rejestru BDO przez marszałka województwa przed rozpoczęciem działalności, a nazwa EFTA jest ujednolicana w przepisach."
+  ],
+  "who": "Projekt dotyczy najbardziej producentów i importerów sprzętu elektrycznego, pojazdów, baterii i opakowań, w tym zagranicznych firm sprzedających te produkty w Polsce.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3264": {
+  "summary": "Projekt przedłuża z 2026 r. do 2032 r. dotychczasową zasadę naliczania odpisu na zakładowy fundusz świadczeń socjalnych (ZFŚS) dla pracowników uczelni publicznych. Odpis ma nadal wynosić tyle, ile w 2018 r., z możliwością zwiększenia go po uzgodnieniu ze związkami zawodowymi. Autorzy projektu wskazują, że ma to dać uczelniom stabilność finansową i przewidywalność planowania.",
+  "points": [
+   "W art. 262 ustawy wprowadzającej Prawo o szkolnictwie wyższym i nauce wyrazy \"W latach 2019–2026\" zastępuje się wyrazami \"W latach 2019–2032\".",
+   "Odpis na ZFŚS dla pracowników uczelni publicznej nadal wynosi tyle, ile odpis dokonany w 2018 r.",
+   "Uczelnia może zwiększyć odpis po uzgodnieniu ze związkami zawodowymi, ale nie wyżej niż do 6,5% planowanych w roku poprzednim rocznych wynagrodzeń osobowych.",
+   "Bez zmiany od 2027 r. odpis liczyłby się według ogólnych zasad: 6,5% planowanych wynagrodzeń oraz odpis na byłych pracowników będących emerytami lub rencistami.",
+   "Projekt ma wejść w życie 1 stycznia 2027 r."
+  ],
+  "who": "Projekt dotyczy najbardziej uczelni publicznych oraz ich pracowników, którym przysługują świadczenia z funduszu socjalnego.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3267": {
+  "summary": "Projekt wprowadza automatyczne ustalanie przez ZUS prawa do świadczenia wychowawczego (800+) na kolejny okres świadczeniowy, tak aby rodzice i opiekunowie nie musieli co roku składać nowego wniosku. Dodatkowo rozszerza krąg osób uprawnionych o osoby, którym sąd powierzył sprawowanie bieżącej pieczy nad dzieckiem. Autorzy projektu wskazują, że wniosek składany co roku zwykle powiela dane, które ZUS już posiada, a zmiana dla osób sprawujących bieżącą pieczę odpowiada na postulat Rzecznika Praw Dziecka.",
+  "points": [
+   "ZUS z urzędu ustali prawo do świadczenia na kolejny okres dla osób, które na 31 maja danego roku mają przyznane świadczenie na dane dziecko. Nadal trzeba zgłaszać każdą zmianę wpływającą na prawo do świadczenia.",
+   "Wniosek będzie nadal potrzebny, gdy prawo do świadczenia na dziecko nie jest jeszcze ustalone, na przykład po urodzeniu dziecka czy powrocie rodziny z zagranicy. Prawo nie zostaje przyznane na okres dłuższy niż rok.",
+   "Do osób uprawnionych dołączą osoby, którym sąd powierzył sprawowanie bieżącej pieczy nad dzieckiem. Zostaną one traktowane podobnie jak opiekunowie prawni.",
+   "Banki, kasy oszczędnościowo-kredytowe i inne podmioty pośredniczące w składaniu wniosków będą mogły przechowywać dane z wniosków do 10 lat, w celu m.in. rozpatrywania reklamacji, po czym dane zostaną usunięte.",
+   "Przepisy o automatycznym odnawianiu mają wejść w życie 1 lutego 2027 r. i być stosowane od okresu świadczeniowego 2027/2028. ZUS ma być wyłączony ze stosowania prawa zamówień publicznych przy dostosowaniu systemów informatycznych."
+  ],
+  "who": "Projekt dotyczy najbardziej rodzin pobierających świadczenie 800+, a także osób, którym sąd powierzył bieżącą pieczę nad dzieckiem, oraz ZUS, który ma dostosować swoje systemy.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3278": {
+  "summary": "Projekt podnosi roczne limity wydatków z budżetu państwa na przygotowanie i przeprowadzanie egzaminu ósmoklasisty, egzaminu maturalnego, egzaminów zawodowych i eksternistycznych na lata 2026-2034 oraz zmienia mechanizm pilnowania tych limitów. Autorzy projektu wskazują, że dotychczasowe limity okazały się za niskie: w 2026 r. do egzaminów przystąpiło więcej osób niż szacowano, a koszty wzrosły m.in. przez inflację, wynagrodzenia egzaminatorów i liczbę wniosków o wgląd do prac oraz o weryfikację sumy punktów. Projekt zwiększa też od 2028 r. limit środków Funduszu Pracy na egzaminy zawodowe.",
+  "points": [
+   "Limit wydatków na egzaminy na 2026 r. rośnie do 382 mln zł (autorzy wskazują, że jest to wzrost z 365 mln zł), a na kolejne lata ustala się go na poziomie od 472 mln zł w 2027 r. do 639 mln zł w 2034 r.",
+   "Limit obejmuje wprost zadania związane z przygotowywaniem, a nie tylko przeprowadzaniem egzaminów.",
+   "Minister edukacji monitoruje wykorzystanie limitów, a dyrektor Centralnej Komisji Egzaminacyjnej do 31 marca każdego roku informuje go na piśmie o szacowanych wydatkach i zagrożeniu przekroczenia limitu.",
+   "Gdy limitowi grozi przekroczenie, wdraża się mechanizm korygujący: ograniczenie wydatków na egzaminy albo zmianę warunków wynagradzania egzaminatorów i innych osób. Wdrażają go dyrektorzy komisji egzaminacyjnych lub minister, zależnie od rodzaju działania.",
+   "Roczny maksymalny limit środków Funduszu Pracy na egzaminy zawodowe i egzaminy potwierdzające kwalifikacje w zawodzie rośnie z 50 mln zł do 65 mln zł od 1 stycznia 2028 r."
+  ],
+  "who": "Projekt dotyczy najbardziej Centralnej Komisji Egzaminacyjnej i okręgowych komisji egzaminacyjnych, egzaminatorów oraz uczniów i absolwentów zdających egzaminy.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3296": {
+  "summary": "Projekt dodaje służbę w Służbie Celnej do katalogu służb, których okres liczy się żołnierzom zawodowym powołanym po 31 grudnia 2012 r. przy ustalaniu prawa do emerytury wojskowej. Dzięki temu osoby te mogłyby nabyć emeryturę po 15 latach łącznej służby, a nie po 25 latach służby wojskowej. Autorzy projektu wskazują, że ma to ujednolicić zasady dla służb mundurowych i odpowiada na wyrok Trybunału Konstytucyjnego z 3 marca 2015 r. (sygn. K 39/13).",
+  "points": [
+   "Służba w Służbie Celnej będzie wymieniona w art. 18a ust. 2 pkt 2 ustawy emerytalnej żołnierzy, obok Policji, Straży Granicznej, Państwowej Straży Pożarnej i innych służb.",
+   "Zasada dotyczy też żołnierzy zwolnionych ze służby przed wejściem w życie ustawy, na ich wniosek.",
+   "Służba Celno-Skarbowa zostanie dopisana w art. 32a, 32c i 39a, co pozwoli ponownie ustalić wysokość emerytury wojskowej przez doliczenie dotychczas nieuwzględnionych okresów służby, na wniosek emeryta, od dnia wejścia ustawy w życie.",
+   "Emeryt wojskowy ponownie przyjęty do Służby Celno-Skarbowej będzie miał zawieszone prawo do emerytury, także jeśli został przyjęty przed wejściem ustawy w życie. Zawieszenie następuje od pierwszego dnia miesiąca po miesiącu wejścia ustawy w życie.",
+   "Ustawa ma wejść w życie pierwszego dnia miesiąca następującego po miesiącu ogłoszenia."
+  ],
+  "who": "Projekt dotyczy najbardziej byłych funkcjonariuszy Służby Celnej i Służby Celno-Skarbowej, którzy później pełnili zawodową służbę wojskową, a według autorów projektu jest to grupa około 59 osób.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3299": {
+  "summary": "Projekt zmienia przepisy Kodeksu postępowania cywilnego o tym, który sąd rozpoznaje sprawy przeciwko bankom. Sprzedaż roszczenia innej firmie (przelew wierzytelności) nie ma zmieniać sądu: sprawa ma trafiać do sądu właściwego dla miejsca zamieszkania konsumenta. Autorzy projektu wskazują, że ma to rozproszyć sprawy, w tym o tzw. sankcję kredytu darmowego, z przeciążonych sądów wielkomiejskich i przyspieszyć postępowania.",
+  "points": [
+   "W art. 37[2] § 1 zamiast ogólnego pojęcia powoda pojawia się strona, która dokonywała czynności bankowej z bankiem. Sprawę można wytoczyć w sądzie jej miejsca zamieszkania lub siedziby. Następca prawny, np. spadkobierca, jest traktowany jak ta strona.",
+   "Nowy § 3 mówi, że przelew wierzytelności nie wpływa na właściwość sądu. Według autorów dziś firmy skupujące roszczenia kierują pozwy do sądów w miastach, w których mają siedziby.",
+   "Przepis przejściowy na 5 lat od wejścia w życie: powództwo konsumenta o roszczenia związane z oświadczeniem o tzw. sankcji kredytu darmowego (art. 45 ust. 1 ustawy o kredycie konsumenckim) wytacza się w sądzie miejsca zamieszkania konsumenta.",
+   "Gdy konsument nie mieszka w Polsce, sprawa toczy się według jego ostatniego miejsca zamieszkania w Polsce. Pozew ma zawierać oznaczenie miejsca zamieszkania konsumenta.",
+   "Przepis przejściowy nie obejmuje powództw banków lub nabywców wierzytelności przeciwko konsumentom: takie sprawy toczą się w sądzie miejsca zamieszkania konsumenta jako pozwanego. Ustawa ma wejść w życie po upływie miesiąca od ogłoszenia."
+  ],
+  "who": "Projekt dotyczy najbardziej konsumentów spłacających kredyty, banków, firm skupujących roszczenia od konsumentów oraz sądów rozpoznających takie sprawy.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3332": {
+  "summary": "Projekt zmienia Prawo lotnicze, aby w Polsce zaczęły działać unijne przepisy o zasilaniu samolotów prądem na postoju. Zamiast włączonych silników samoloty mają korzystać z zewnętrznego zasilania elektrycznego, co według autorów projektu zmniejszy emisję zanieczyszczeń i hałasu. Projekt wskazuje organ nadzorujący, obowiązki zarządzających lotniskami i kary za ich niedopełnienie.",
+  "points": [
+   "Zarządzający lotniskami należącymi do unijnej sieci transportowej (TEN-T) mają zapewnić samolotom zasilanie elektryczne na postoju, przy terminalach i na stanowiskach oddalonych. Prąd ma pochodzić z sieci albo być wytwarzany na miejscu bez paliw kopalnych.",
+   "Lotniska o ruchu powyżej 4 mln pasażerów rocznie mają zapewnić też infrastrukturę do dostarczania wstępnie klimatyzowanego powietrza do samolotów na stanowiskach przy terminalach.",
+   "Nadzór nad tym obowiązkiem ma sprawować Prezes Urzędu Lotnictwa Cywilnego. Za każde stanowisko niespełniające wymogów projekt przewiduje karę 10 000 zł.",
+   "Lotnisko, na którym w poprzednich trzech latach odbywało się średnio mniej niż 10 000 lotów handlowych rocznie, może wnioskować o zwolnienie z obowiązku zasilania stanowisk oddalonych. Prezes Urzędu ma rozpatrzyć wniosek w ciągu 7 dni roboczych.",
+   "Przepisy mają być stosowane etapami: od 1 stycznia 2030 r. (zasilanie stanowisk oddalonych i źródło prądu), od 1 stycznia 2031 r. (klimatyzowane powietrze, sieć bazowa) i od 1 stycznia 2041 r. (sieć kompleksowa)."
+  ],
+  "who": "Projekt dotyczy najbardziej zarządzających lotniskami należącymi do bazowej i kompleksowej transeuropejskiej sieci transportowej oraz Urzędu Lotnictwa Cywilnego.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3333": {
+  "summary": "Projekt podnosi granice stawki dziennej grzywny w Kodeksie karnym: dolną z 10 zł do 100 zł, a górną z 2000 zł do 10 000 zł. Autorzy projektu wskazują, że granice te nie zmieniały się od 1997 r., a w tym czasie wartość pieniądza istotnie spadła, np. najniższe wynagrodzenie wzrosło z 406 zł do 4806 zł. Zdaniem autorów grzywna w wysokości około 100 zł za przestępstwo jest przy obecnej sile nabywczej pieniądza zbyt niska.",
+  "points": [
+   "Stawka dzienna grzywny nie może być niższa niż 100 zł ani wyższa niż 10 000 zł. Liczba stawek (od 10 do 540) pozostaje bez zmian.",
+   "Sąd nadal ustala stawkę, biorąc pod uwagę dochody sprawcy, jego warunki osobiste i rodzinne, stosunki majątkowe i możliwości zarobkowe.",
+   "Z Kodeksu karnego znikają art. 33 § 1a i § 2a, które wprowadzały podwyższone minimalne grzywny. Autorzy uznają je za zbędne, bo przy nowych stawkach prowadziłyby do zbyt wysokich dolnych granic.",
+   "W art. 37a § 1 dolna granica grzywny orzekanej zamiast krótkiej kary pozbawienia wolności wynosi 40 stawek dziennych. Kara ograniczenia wolności w tym przepisie nadal nie może być krótsza niż 4 miesiące.",
+   "Ustawa ma wejść w życie po upływie 14 dni od dnia ogłoszenia."
+  ],
+  "who": "Projekt dotyczy najbardziej osób skazywanych przez sądy na grzywnę za przestępstwa oraz sądów, które ją wymierzają.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3334": {
+  "summary": "Projekt podnosi z 500 zł do 3000 zł górną granicę grzywny, którą można nałożyć w drodze mandatu za wykroczenia określone w Prawie o miarach. Autorzy projektu wskazują, że obecny limit jest zbyt niski, by działać odstraszająco, a kontrola zlecona przez NIK wykazała m.in. nieprawidłowe odmierzanie paliwa przez dystrybutory.",
+  "points": [
+   "W Kodeksie postępowania w sprawach o wykroczenia pojawia się nowy przepis: w postępowaniu mandatowym za czyny z art. 26 ust. 1 Prawa o miarach można nałożyć grzywnę do 3000 zł.",
+   "Zmiana obejmuje wszystkie wykroczenia z tego artykułu, m.in. używanie przyrządów pomiarowych bez wymaganej kontroli lub niespełniających wymagań, podawanie wielkości w nielegalnych jednostkach miar oraz świadome utrudnianie pracy organów administracji miar.",
+   "Autorzy projektu wskazują, że górna granica 500 zł obowiązuje od 2003 r., a od tego czasu zmieniła się siła nabywcza pieniądza.",
+   "Pułap 3000 zł ma pozwolić dopasować grzywnę do szkodliwości czynu i jednocześnie nie powodować nadmiernej liczby odmów przyjęcia mandatu, które trafiałyby do sądów.",
+   "Projekt ma wejść w życie po upływie 30 dni od ogłoszenia. Według oceny skutków regulacji nie ma wpływu na wydatki sektora finansów publicznych, a skala ewentualnego wzrostu dochodów z mandatów jest trudna do oszacowania."
+  ],
+  "who": "Projekt dotyczy najbardziej osób i firm używających przyrządów pomiarowych podlegających kontroli, np. właścicieli stacji paliw, oraz organów, które nakładają mandaty, głównie urzędów miar.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3335": {
+  "summary": "Projekt wprowadza do Kodeksu rodzinnego i opiekuńczego pojęcie pieczy współdzielonej, czyli sytuacji, gdy oboje rodzice po rozstaniu mają władzę rodzicielską i naprzemiennie sprawują bieżącą pieczę nad dzieckiem. Autorzy projektu wskazują, że brak definicji powoduje niepewność prawną i różne rozstrzygnięcia sądów w podobnych sprawach. Projekt wzmacnia też ochronę dzieci przed przemocą domową i zmienia przepisy o postępowaniu w sprawach rodzinnych.",
+  "points": [
+   "Sąd, jeśli jest to zgodne z dobrem dziecka, powierza władzę rodzicielską obojgu rodzicom o różnych miejscach pobytu i orzeka pieczę współdzieloną w powtarzających się, lecz niekoniecznie równych okresach. Bierze pod uwagę m.in. zdanie dziecka, jego wiek i zdrowie, zdolność rodziców do współpracy, odległość między ich miejscami pobytu i dotychczasowy podział obowiązków.",
+   "Gdy sąd nie orzeka pieczy współdzielonej, ustala miejsce pobytu dziecka u jednego z rodziców. Przy pieczy współdzielonej sąd może w uzasadnionych przypadkach odstąpić od ustalania wysokości kosztów utrzymania dziecka przypadających na każdego z rodziców.",
+   "Sądy mają ustalać, czy dziecko ma zapewnione bezpieczeństwo i ochronę przed przemocą domową, a kontakty z dzieckiem mają być ustalane tak, by nie zagrażały osobie doznającej przemocy. Do obowiązków rodziców dochodzi zapewnienie dziecku bezpieczeństwa, ochrony prywatności i wizerunku, co według autorów obejmuje też publikowanie treści o dziecku w mediach społecznościowych.",
+   "Zmiany w postępowaniu: sąd rozwodowy nie musi orzekać o kontaktach, gdy są podstawy do wyroku zaocznego albo nie jest znane miejsce pobytu rodzica, ani gdy dziecko trafia do pieczy zastępczej. Zabezpieczenie na czas sprawy co do zasady też polega na pieczy współdzielonej. Sprawy o władzę rodzicielską, kontakty i alimenty wszczęte przed rozwodem są przekazywane sądowi rozwodowemu.",
+   "Dotychczasowe określenia „opieka naprzemienna” w przepisach podatkowych i o świadczeniach (m.in. Aktywny rodzic) zastępuje „piecza współdzielona”. Wcześniejsze prawomocne orzeczenia o takim sposobie sprawowania pieczy będą uznane za orzeczenia pieczy współdzielonej."
+  ],
+  "who": "Projekt dotyczy najbardziej rodziców rozwodzących się, w separacji lub żyjących w rozłączeniu oraz ich dzieci, a także sądów rodzinnych.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3362": {
+  "summary": "Projekt wprowadza zasady wystawiania i przekazywania elektronicznych świadectw zgodności (eCoC), czyli dokumentów potwierdzających, że nowy pojazd odpowiada typowi, który uzyskał homologację (zatwierdzenie typu). Świadectwa mają trafiać do centralnej ewidencji pojazdów i stamtąd być pobierane przy rejestracji. Autorzy projektu wskazują, że wynika to z unijnych przepisów, które po 29 listopada 2026 r. mają wymagać wersji elektronicznej, i że część przepisów wydzielono z wcześniejszego projektu ze względu na pilność.",
+  "points": [
+   "Producent ma wystawiać w formie elektronicznej świadectwo zgodności i oświadczenie z danymi potrzebnymi do rejestracji dla pojazdów kategorii M, N i O, które mają unijną homologację wydaną przez Dyrektora Transportowego Dozoru Technicznego. Dla pozostałych pojazdów forma elektroniczna będzie dobrowolna.",
+   "Urząd rejestrujący pojazd ma pobierać elektroniczne dokumenty z centralnej ewidencji pojazdów. Gdy homologację wydał organ innego państwa UE, urząd ma wysłać zapytanie przez krajowy punkt dostępu.",
+   "Powstaje krajowy punkt dostępu przy ewidencji, prowadzony przez ministra właściwego do spraw informatyzacji, który umożliwia wymianę danych o świadectwach z innymi państwami UE w systemie EUCARIS.",
+   "Dyrektor TDT ma informować producenta o stwierdzonej niezgodności świadectwa z homologacją oraz zapewniać producentom pojazdów wieloetapowych dostęp do świadectw z wcześniejszych etapów produkcji.",
+   "Gdy nie da się uzyskać od producenta oświadczenia z danymi pojazdu, będzie można złożyć zaświadczenie z dodatkowego badania technicznego. Część przepisów ma być stosowana po 8 i po 12 miesiącach od wejścia w życie ustawy."
+  ],
+  "who": "Projekt dotyczy najbardziej producentów, importerów i dystrybutorów nowych pojazdów, Transportowego Dozoru Technicznego oraz urzędów rejestrujących pojazdy.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3363": {
+  "summary": "Projekt zmienia Kodeks karny i Kodeks wykroczeń w trzech miejscach: rozszerza opis przestępstwa czynnej napaści na funkcjonariusza publicznego, wprowadza surowsze typy przestępstwa organizowania innym osobom nielegalnego przekraczania granicy oraz podnosi dolną granicę grzywny za samo nielegalne przekroczenie granicy. Autorzy projektu wskazują, że chcą wzmocnić ochronę funkcjonariuszy, ujednolicić sporną w orzecznictwie kwalifikację użycia samochodu przeciwko funkcjonariuszowi oraz odebrać opłacalność organizowaniu nielegalnego przekraczania granicy.",
+  "points": [
+   "Czynna napaść na funkcjonariusza publicznego lub osobę mu pomagającą będzie podlegała karze od roku do 10 lat więzienia także wtedy, gdy sprawca działa w inny sposób bezpośrednio zagrażający życiu.",
+   "Organizowanie innym osobom nielegalnego przekraczania granicy w celu osiągnięcia korzyści majątkowej lub osobistej będzie zagrożone karą od roku do 10 lat więzienia.",
+   "Gdy sprawca naraża życie lub zdrowie wielu osób, kara wyniesie od 2 do 12 lat więzienia.",
+   "Gdy następstwem takiego czynu jest śmierć człowieka, kara wyniesie od 3 do 20 lat więzienia.",
+   "Za zwykłe nielegalne przekroczenie granicy, będące wykroczeniem, grzywna ma wynosić co najmniej 500 złotych, a autorzy wskazują, że dziś dolna granica to 20 złotych."
+  ],
+  "who": "Projekt dotyczy najbardziej osób organizujących nielegalne przekraczanie granicy, osób przekraczających granicę wbrew przepisom oraz sprawców napaści na funkcjonariuszy publicznych, w tym kierowców.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3385": {
+  "summary": "Projekt ustala na cały 2027 rok cenę maksymalną gazu, 197,29 zł/MWh (bez VAT i akcyzy), stosowaną w rozliczeniach z odbiorcami objętymi szczególną ochroną. Sprzedawcom gazu ma być wypłacana rekompensata za różnicę między ceną z taryfy a ceną maksymalną, a źródłem pieniędzy ma być nowa danina od dużych firm importujących gaz. Autorzy projektu wskazują, że ma to ograniczyć skutki niestabilności rynku gazu i wzrostu cen oraz zapewnić odbiorcom większą przewidywalność kosztów.",
+  "points": [
+   "Od 1 stycznia do 31 grudnia 2027 r. sprzedawcy gazu stosują wobec odbiorców chronionych cenę maksymalną 197,29 zł/MWh. Jeśli cena w taryfie zatwierdzonej przez Prezesa URE jest niższa, stosuje się niższą cenę.",
+   "Odbiorcy chronieni to m.in. gospodarstwa domowe, wspólnoty i spółdzielnie mieszkaniowe oraz podmioty świadczące kluczowe usługi publiczne. Część z nich musi złożyć stosowne oświadczenie, bez niego cena maksymalna im nie przysługuje.",
+   "Sprzedawcy dostają miesięczną rekompensatę, liczoną jako ilość dostarczonego gazu razy różnica między ceną z taryfy a ceną maksymalną. Wypłaca ją Zarządca Rozliczeń S.A. w terminie 60 dni od otrzymania prawidłowego wniosku, a po zakończeniu okresu następuje rozliczenie i ewentualny zwrot nienależnych kwot z odsetkami.",
+   "Nowa gazowa danina wynosi 10 % przychodów netto ze sprzedaży gazu ziemnego wysokometanowego w Polsce w 2027 r. Płacą ją przedsiębiorstwa zajmujące się obrotem gazem z zagranicą, które mają co najmniej 10 % przepustowości w wymienionych punktach.",
+   "Gdy ceny gazu spadną, sprzedawca musi wnioskować o obniżenie taryfy, a Prezes URE dostaje nowe uprawnienia do skracania taryf i ustalania cen przejściowych. Projekt przewiduje też kary pieniężne za niestosowanie ceny maksymalnej oraz za niewpłacenie daniny lub niezłożenie sprawozdania."
+  ],
+  "who": "Projekt dotyczy najbardziej gospodarstw domowych i innych odbiorców chronionych kupujących gaz, a także sprzedawców gazu oraz dużych importerów gazu płacących daninę.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
+ },
+ "3388": {
+  "summary": "Projekt porządkuje zasady tworzenia i utrzymywania obowiązkowych zapasów ropy naftowej i paliw oraz zwiększa rolę Rządowej Agencji Rezerw Strategicznych. Autorzy projektu wskazują, że zmiany odpowiadają na postulaty rynku, mają wyrównać konkurencję i zapobiegać nagłym spadkom łącznych zapasów w kraju.",
+  "points": [
+   "Nowe definicje: rozpoczęcia działalności, przerwy w działalności, podjęcia jej po przerwie i trwałego zakończenia. Przedsiębiorca rozpoczynający produkcję lub przywóz paliw tworzy zapasy narastająco od pierwszej jednostki produktu.",
+   "Firma, która przerwie albo trwale zakończy działalność, ma utrzymywać zapasy obowiązkowe jeszcze przez 12 miesięcy albo sprzedać je Agencji na swój wniosek. Przy przerwie dłuższej niż 2 lata obowiązki zapasowe liczy się od nowa, jak przy rozpoczęciu działalności.",
+   "Agencja może odkupić ropę lub paliwa z zapasów obowiązkowych i handlowych, a przy odkupie nie stosuje się Prawa zamówień publicznych. Wnioski oceniane są m.in. według dostępnych środków, wielkości i lokalizacji zapasów.",
+   "Informację o zamiarze przerwy lub zakończenia działalności trzeba przekazać Agencji co najmniej 30 dni wcześniej, a nie jak dotąd 14 dni. Rejestr zapasów obejmie też adres do doręczeń elektronicznych i nowe informacje o przerwach.",
+   "Zmiany w zapasach ciężkiego oleju opałowego oraz termin korekty zapasów ropy utrzymywanej zamiast paliw (30 czerwca). Projekt zmienia też przepisy o zabezpieczeniach niepieniężnych na giełdzie energii, aby mechanizm, który wygasa 1 stycznia 2027 r., działał na stałe."
+  ],
+  "who": "Projekt dotyczy najbardziej producentów i handlowców paliw oraz importerów ropy i paliw, a także Rządowej Agencji Rezerw Strategicznych.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-03"
  }
 }
