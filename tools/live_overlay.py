@@ -195,6 +195,7 @@ BAND_BG = (28, 40, 62)
 MUTED_TXT = (140, 152, 172)
 TIMER_BLUE = (120, 190, 255)
 OVER_RED = (226, 76, 70)
+SCENE_RULE = (44, 58, 86)      # the break and vote scenes' line under the heading: solid, a lighter navy
 
 
 class Overlay:
@@ -763,6 +764,13 @@ class Overlay:
         self.spaced(d, 26, 23, text, self.vfont(size, "Bold"), LIGHT_BLUE, track=1.6)
         d.line((24, 44, width - 24, 44), fill=(255, 255, 255, 34), width=1)
 
+    def scene_edge(self, d, pw, ph, colour=ACCENT):
+        """A break scene's heading in the cards' style (card_head, speaker_base): the accent as an edge on the
+        left and a solid line under the heading, in place of the gradient strip and the yellow rule (4 Dec 2026).
+        The line is opaque, a lighter navy: a see-through one picked up the video and came out speckled."""
+        d.rounded_rectangle((0, 0, 12, ph - 1), 6, fill=colour + (255,))
+        d.rectangle((36, 97, pw - 36, 98), fill=SCENE_RULE + (255,))
+
     def club_path(self, d, width, card):
         """The body of a club changer's card ("Ścieżka klubowa"): the name and how many changes, then a
         timeline, a row per club: its colour as a dot on a line, its name, when (one day: the date
@@ -1268,22 +1276,20 @@ class Overlay:
                     del self._cards[k]
             im = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
             d = ImageDraw.Draw(im)
-            bg = (12, 20, 36)
-            d.rounded_rectangle((0, 0, pw - 1, ph - 1), 24, fill=bg + (236,))
-            for i in range(pw):   # the heading strip, the accent fading to the right
-                d.line((i, 0, i, 96), fill=mix(bg, ACCENT, 0.9 * (1 - i / pw) ** 0.7) + (236,))
-            d.rectangle((0, 96, pw, 99), fill=YELLOW + (255,))
+            bg = NAVY
+            d.rounded_rectangle((0, 0, pw - 1, ph - 1), 24, fill=bg + (245,))
+            self.scene_edge(d, pw, ph)
             # the title on the left, what it counts on the right; a title too long for both gets a
             # smaller size, then the subtitle goes under it ("Sejmowa liga: najlepsi na 68. posiedzeniu")
-            fs, room = self.font(18), pw - 72
+            fs, room = self.vfont(17), pw - 72
             sub_w = fs.getlength(subtitle)
-            size = next((z for z in (34, 30, 26) if self.font(z, True).getlength(title.upper()) + sub_w + 32 <= room), None)
+            size = next((z for z in (36, 32, 28) if self.vfont(z, "SemiBold").getlength(title) + sub_w + 32 <= room), None)
             if size:
-                d.text((36, 30), title.upper(), font=self.font(size, True), fill="white")
-                d.text((pw - 36, 48), subtitle, font=fs, fill=(215, 222, 235), anchor="rm")
+                d.text((36, 50), title, font=self.vfont(size, "SemiBold"), fill="white", anchor="lm")
+                d.text((pw - 36, 50), subtitle, font=fs, fill=MUTED_TXT, anchor="rm")
             else:
-                d.text((36, 18), self.fit(title.upper(), self.font(30, True), room), font=self.font(30, True), fill="white")
-                d.text((36, 62), subtitle, font=fs, fill=(215, 222, 235))
+                d.text((36, 36), self.fit(title, self.vfont(30, "SemiBold"), room), font=self.vfont(30, "SemiBold"), fill="white", anchor="lm")
+                d.text((36, 74), subtitle, font=fs, fill=MUTED_TXT, anchor="lm")
             rows_im = []
             for number, text, badge, state in rows[:9]:
                 r = Image.new("RGBA", (pw - 48, 50), (0, 0, 0, 0))
@@ -1291,12 +1297,12 @@ class Overlay:
                 lit = state == "next"
                 rd.rounded_rectangle((0, 0, r.width - 1, 49), 12, fill=(mix(bg, ACCENT, 0.55) if lit else mix(bg, (255, 255, 255), 0.06)) + (255,))
                 dim = state == "done"
-                rd.text((18, 25), number, font=self.font(20, True), fill=(140, 150, 168) if dim else YELLOW, anchor="lm")
-                f = self.font(19, lit)
+                rd.text((18, 25), number, font=self.vfont(19, "SemiBold"), fill=(110, 122, 142) if dim else TIMER_BLUE, anchor="lm")
+                f = self.vfont(19, "SemiBold" if lit else "Regular")
                 room = r.width - 110 - (f.getlength(badge) + 40 if badge else 0)
                 rd.text((96, 25), self.fit(text, f, room), font=f, fill=(150, 160, 178) if dim else (240, 242, 248), anchor="lm")
                 if badge:
-                    fb = self.font(15, True)
+                    fb = self.vfont(14, "SemiBold")
                     bw = fb.getlength(badge)
                     colour = {"adopted": (40, 150, 90), "rejected": (190, 60, 60), "next": (255, 212, 121), "done": (70, 80, 98)}.get(state, (70, 80, 98))
                     bx = r.width - 18 - bw
@@ -1348,11 +1354,9 @@ class Overlay:
             d = ImageDraw.Draw(im)
             hall_top = 100
             d.rounded_rectangle((0, 0, pw - 1, ph - 1), 24, fill=(18, 34, 61, 240))
-            for i in range(pw):   # the heading strip, the accent fading to the right
-                d.line((i, 0, i, 96), fill=mix((18, 34, 61), ACCENT, 0.9 * (1 - i / pw) ** 0.7) + (240,))
-            d.rectangle((0, 96, pw, 99), fill=YELLOW + (255,))
-            d.text((36, 30), title.upper(), font=self.font(32, True), fill="white")
-            d.text((pw - 36, 48), subtitle, font=self.font(18), fill=(215, 222, 235), anchor="rm")
+            self.scene_edge(d, pw, ph)
+            d.text((36, 50), title, font=self.vfont(36, "SemiBold"), fill="white", anchor="lm")
+            d.text((pw - 36, 50), subtitle, font=self.vfont(17), fill=MUTED_TXT, anchor="rm")
             # the benches: rows of dots in arcs round the rostrum
             cx, cy = pw / 2, ph - 34
             rx, ry = pw * 0.44, (ph - hall_top - 20) * 0.92
@@ -1428,15 +1432,13 @@ class Overlay:
                 del self._cards[k]
             im = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
             d = ImageDraw.Draw(im)
-            bg = (12, 20, 36)
-            d.rounded_rectangle((0, 0, pw - 1, ph - 1), 24, fill=bg + (236,))
-            for i in range(pw):   # the heading strip, as the lists have it
-                d.line((i, 0, i, 96), fill=mix(bg, ACCENT, 0.9 * (1 - i / pw) ** 0.7) + (236,))
-            d.rectangle((0, 96, pw, 99), fill=YELLOW + (255,))
-            d.text((36, 12), title.upper(), font=self.font(32, True), fill="white")
+            bg = NAVY
+            d.rounded_rectangle((0, 0, pw - 1, ph - 1), 24, fill=bg + (245,))
+            self.scene_edge(d, pw, ph)
+            d.text((36, 34), title, font=self.vfont(34, "SemiBold"), fill="white", anchor="lm")
             nw = round(self.font(18, True).getlength(note)) + 24 if note else 0
-            d.text((36, 76), self.fit(subtitle, self.font(18), pw - 72 - max(nw, 240 if badge else 0)), font=self.font(18),
-                   fill=(215, 222, 235), anchor="lm")
+            d.text((36, 76), self.fit(subtitle, self.vfont(17), pw - 72 - max(nw, 240 if badge else 0)), font=self.vfont(17),
+                   fill=MUTED_TXT, anchor="lm")
             if note:   # what the result means, where it reads the other way round (a motion to reject)
                 d.text((pw - 36, 78), note, font=self.font(18, True), fill=YELLOW, anchor="rm")
             if badge:
@@ -1503,14 +1505,12 @@ class Overlay:
                 del self._cards[k]
             im = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
             d = ImageDraw.Draw(im)
-            bg = (12, 20, 36)
-            d.rounded_rectangle((0, 0, pw - 1, ph - 1), 24, fill=bg + (236,))
-            for i in range(pw):
-                d.line((i, 0, i, 96), fill=mix(bg, ACCENT, 0.9 * (1 - i / pw) ** 0.7) + (236,))
-            d.rectangle((0, 96, pw, 99), fill=YELLOW + (255,))
-            d.text((36, 12), self.fit(title.upper(), self.font(32, True), pw - 72 - (240 if badge else 0)),
-                   font=self.font(32, True), fill="white")
-            d.text((36, 76), self.fit(subtitle, self.font(18), pw - 72), font=self.font(18), fill=(215, 222, 235), anchor="lm")
+            bg = NAVY
+            d.rounded_rectangle((0, 0, pw - 1, ph - 1), 24, fill=bg + (245,))
+            self.scene_edge(d, pw, ph)
+            d.text((36, 34), self.fit(title, self.vfont(34, "SemiBold"), pw - 72 - (240 if badge else 0)),
+                   font=self.vfont(34, "SemiBold"), fill="white", anchor="lm")
+            d.text((36, 76), self.fit(subtitle, self.vfont(17), pw - 72), font=self.vfont(17), fill=MUTED_TXT, anchor="lm")
             if badge:
                 text, colour = badge
                 fb = self.font(20, True)
@@ -1546,19 +1546,19 @@ class Overlay:
             del self._cards[k]
         im = Image.new("RGBA", (MINI_W, MINI_H), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
-        bg = (12, 20, 36)
-        d.rounded_rectangle((0, 0, MINI_W - 1, MINI_H - 1), 16, fill=bg + (230,))
-        for i in range(MINI_W):
-            d.line((i, 0, i, 50), fill=mix(bg, ACCENT, 0.9 * (1 - i / MINI_W) ** 0.7) + (230,))
-        d.rectangle((0, 50, MINI_W, 52), fill=YELLOW + (255,))
+        # the cards' style (scene_edge): navy, an edge on the left, a solid line under the heading
+        d.rounded_rectangle((0, 0, MINI_W - 1, MINI_H - 1), 16, fill=NAVY + (245,))
+        d.rounded_rectangle((0, 0, 8, MINI_H - 1), 4, fill=ACCENT + (255,))
+        d.rectangle((16, 52, MINI_W - 16, 53), fill=SCENE_RULE + (255,))
         text, colour = badge
-        fb = self.font(14, True)
+        fb = self.vfont(13, "Bold")
         bw = fb.getlength(text)
         d.rounded_rectangle((MINI_W - 14 - bw - 16, 10, MINI_W - 14, 34), 8, fill=colour + (255,))
         d.text((MINI_W - 14 - bw - 8, 22), text, font=fb, fill="white", anchor="lm")
-        d.text((16, 8), self.fit(title.upper(), self.font(18, True), MINI_W - 50 - bw), font=self.font(18, True), fill="white")
-        d.text((16, 40), self.fit(note or subtitle, self.font(13, bool(note)), MINI_W - 32), font=self.font(13, bool(note)),
-               fill=YELLOW if note else (215, 222, 235), anchor="lm")
+        ft = self.vfont(18, "SemiBold")
+        d.text((20, 21), self.fit(title, ft, MINI_W - 50 - bw), font=ft, fill="white", anchor="lm")
+        fs = self.vfont(13, "SemiBold" if note else "Regular")
+        d.text((20, 42), self.fit(note or subtitle, fs, MINI_W - 36), font=fs, fill=YELLOW if note else MUTED_TXT, anchor="lm")
         xs, ys = [q[0] for q in seats], [q[1] for q in seats]
         ax0, ay0, ax1, ay1 = 20, 62, MINI_W - 20, MINI_H - 52
         k = min((ax1 - ax0) / (max(xs) - min(xs)), (ay1 - ay0) / (max(ys) - min(ys)))
@@ -1567,7 +1567,7 @@ class Overlay:
         for x, y, c in seats:
             bx, by = round(ox + (x - min(xs)) * k), round(oy + (y - min(ys)) * k)
             d.rectangle((bx - 1, by - 1, bx + 2, by + 2), fill=(c or (36, 48, 70)) + (255,))
-        f = self.font(14, True)
+        f = self.vfont(14, "SemiBold")
         for i, (c, label) in enumerate(totals):   # two by two
             x, y = 18 + (i % 2) * 168, MINI_H - 42 + (i // 2) * 20
             d.rounded_rectangle((x, y - 5, x + 10, y + 5), 3, fill=c + (255,))
@@ -1599,13 +1599,13 @@ class Overlay:
         if self.logo:
             im.alpha_composite(self.logo, (W - self.logo.width - 24, 22))
         pill = self._cards.get(("pill", label))
-        if pill is None:
-            f = self.font(17, True)
-            text = label
-            pill = Image.new("RGBA", (round(f.getlength(text)) + 40, 36), (0, 0, 0, 0))
+        if pill is None:   # navy, the label in spaced capitals (the cards' style)
+            f = self.vfont(13, "Bold")
+            tw = sum(f.getlength(c) + 1.8 for c in label)
+            pill = Image.new("RGBA", (round(tw) + 36, 36), (0, 0, 0, 0))
             pd = ImageDraw.Draw(pill)
-            pd.rounded_rectangle((0, 0, pill.width - 1, 35), 12, fill=(255, 212, 121, 255))
-            pd.text((20, 18), text, font=f, fill=(12, 20, 36), anchor="lm")
+            pd.rounded_rectangle((0, 0, pill.width - 1, 35), 10, fill=NAVY + (240,))
+            self.spaced(pd, 18, 18, label, f, LIGHT_BLUE, track=1.8)
             self._cards[("pill", label)] = pill
         im.alpha_composite(pill, (CMP_BOX[0], 22))
         if clock:   # beside the break's pill
@@ -1613,8 +1613,8 @@ class Overlay:
             fb = self.font(18, True)
             cap = fb.getbbox("0")
             x = CMP_BOX[0] + pill.width + 10
-            d.rounded_rectangle((x, 22, x + fb.getlength(clock) + 24, 58), 12, fill=(12, 20, 36, 230))
-            d.text((x + 12, 40 + (cap[3] - cap[1]) / 2), clock, font=fb, fill=YELLOW, anchor="ls")
+            d.rounded_rectangle((x, 22, x + fb.getlength(clock) + 24, 58), 10, fill=YELLOW + (255,))
+            d.text((x + 12, 40 + (cap[3] - cap[1]) / 2), clock, font=fb, fill=NAVY, anchor="ls")
         img, x, y = scene
         im.alpha_composite(img, (x, y))
         if self.credit:   # the music playing, credited (CC BY), small, bottom left
@@ -1703,8 +1703,8 @@ class Overlay:
         if key not in self._cards:
             im = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
             d = ImageDraw.Draw(im)
-            bg = (12, 20, 36)
-            d.rounded_rectangle((0, 0, pw - 1, ph - 1), 24, fill=bg + (236,))
+            bg = NAVY
+            d.rounded_rectangle((0, 0, pw - 1, ph - 1), 24, fill=bg + (245,))
             game = "sejmdle" in card["url"]
             accent = (39, 122, 76) if game else (201, 147, 10)
             for i in range(28, pw - 28):   # inside the rounded corners

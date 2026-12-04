@@ -358,8 +358,11 @@ Live on sejmomat.pl:
   one lit, from the site's `api/v1/mps/<id>.json` clubHistory (fetched in the background the first time they are on
   the card; 76 MPs on 3 December 2026, Jakubiak 5 changes). Checked on a replay of Sachajko, 3 December 15:25. Nobody on the floor: the item's card (PUNKT N [WG PLANU],
   subject, DRUK / HARMONOGRAM / OSTATNIE GŁOSOWANIE). The lineup, the bar's other states and the pop-up cards (fact,
-  Top 5, region, AI, promo: `card_head`, no slanted strip) share the type (spaced capitals, SemiBold) and panel; the break
-  comparisons and full-screen scenes were already in this style. Type: variable Noto Sans in `tools/fonts/`
+  Top 5, region, AI, promo: `card_head`, no slanted strip) share the type (spaced capitals, SemiBold) and panel. The
+  break and vote scenes (lists, the chamber, a vote's result, text and AI scenes, the small result window) lost the
+  gradient strip and yellow rule for the accent edge and a solid lighter-navy line under the heading (`scene_edge`,
+  `SCENE_RULE`; a see-through line came out speckled), titles in SemiBold as written; the break's tag is navy with
+  spaced capitals beside a yellow clock. The comparisons keep their club-colour plates. Type: variable Noto Sans in `tools/fonts/`
   (`Overlay.vfont`; the VPS's Debian Noto has no SemiBold). The lineup's strip says when the board's list should end
   ("koniec pytań / wystąpień ok. HH:MM": speeches left times the median of the list's latest, questions and speeches
   apart). Checked on replays of 3 December 2026 (17:20) and `tools/cards_pdf.py` (now skips data pages it cannot draw).
