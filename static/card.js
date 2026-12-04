@@ -5,15 +5,57 @@
 // window, static/share.js). The PNG is handed over as a download and nothing is
 // kept: the canvas and the file's address are dropped right after.
 //
-// window.SejmomatCards: mp(data, kind), compareMps(a, b), compareClubs(a, b) give a
-// canvas; save(canvas, file) hands it over.
+// window.SejmomatCards: mp(data, kind, look), compareMps(a, b, logo, look), compareClubs(a, b,
+// agreement, logo, look) give a canvas; save(canvas, file) hands it over. `look` is "" (Sejmomat's
+// own) or "neon": the site's Neon style (static/neon.css) as an image: dark, a faint grid, neon
+// colours, square panels with corner brackets, glowing names, monospace labels and scanlines.
 window.SejmomatCards = (() => {
   const W = 1200, MIN_H = 675, PAD = 64, GAP = 20, FOOT = 132;
-  const BG = "#fbfaf8", SURFACE = "#ffffff", TEXT = "#1d1d1f", MUTED = "#6b6b70", LINE = "#e4e2dd";
-  const YES = "#1f7a4d", NO = "#b3261e", ABSTAIN = "#9a6b00", NOT_CAST = "#8a8a8f";
-  const FOOT_BG = "#1d5fc4", FOOT_TEXT = "#ffffff", FOOT_MUTED = "#d3e2f8";
+  // the palette and type of the look being drawn, set by use() at the start of each image
+  const LOOKS = {
+    "": {
+      BG: "#fbfaf8", SURFACE: "#ffffff", TEXT: "#1d1d1f", MUTED: "#6b6b70", LINE: "#e4e2dd",
+      YES: "#1f7a4d", NO: "#b3261e", ABSTAIN: "#9a6b00", NOT_CAST: "#8a8a8f",
+      FOOT_BG: "#1d5fc4", FOOT_TEXT: "#ffffff", FOOT_MUTED: "#d3e2f8", ACCENT: "#1d5fc4", ON_ACCENT: "#ffffff",
+    },
+    neon: {
+      BG: "#07060f", SURFACE: "#0f0d22", TEXT: "#ece9ff", MUTED: "#9c97c9", LINE: "#2b2654",
+      YES: "#3dffa8", NO: "#ff3d6e", ABSTAIN: "#ffc23d", NOT_CAST: "#8a86b0",
+      FOOT_BG: "#0f0d22", FOOT_TEXT: "#ece9ff", FOOT_MUTED: "#9c97c9", ACCENT: "#00f0ff", ON_ACCENT: "#07060f",
+    },
+  };
+  let BG, SURFACE, TEXT, MUTED, LINE, YES, NO, ABSTAIN, NOT_CAST, FOOT_BG, FOOT_TEXT, FOOT_MUTED, ACCENT, ON_ACCENT;
+  let neon = false;
+  const CYAN = "#00f0ff", MAGENTA = "#ff2bd6";
   const FAMILY = '"Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-  const font = (weight, size) => `${weight === "bold" ? 700 : 400} ${size}px ${FAMILY}`;
+  const MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace', DISPLAY = '"Chakra Petch", system-ui, sans-serif';
+  // Neon: big figures and names in Chakra Petch (monospace would be too wide for the tiles), the rest monospace
+  const font = (weight, size) => `${weight === "bold" ? 700 : 400} ${size}px ${neon ? (size >= 40 ? DISPLAY : MONO) : FAMILY}`;
+  // Neon's fonts come with the site (static/fonts/); loaded here, as the page may be in another style
+  const fontDir = new URL("fonts/", document.querySelector('script[src*="card.js"]')?.src || location.href);
+  let neonFonts = null;
+  const loadNeonFonts = () => (neonFonts ??= Promise.all([
+    ["JetBrains Mono", "JetBrainsMono.woff2", "100 800"], ["Chakra Petch", "ChakraPetch-Regular.woff2", "400"],
+    ["Chakra Petch", "ChakraPetch-Bold.woff2", "700"],
+  ].map(([family, file, weight]) => new FontFace(family, `url(${new URL(file, fontDir)})`, { weight }).load()
+    .then((f) => document.fonts.add(f)).catch(() => {}))));
+  const use = async (look) => {
+    neon = look === "neon";
+    ({ BG, SURFACE, TEXT, MUTED, LINE, YES, NO, ABSTAIN, NOT_CAST, FOOT_BG, FOOT_TEXT, FOOT_MUTED, ACCENT, ON_ACCENT } = LOOKS[neon ? "neon" : ""]);
+    if (neon) await loadNeonFonts();
+  };
+  use("");
+  const R = (r) => (neon ? 0 : r);   // Neon's corners are square
+  const kick = (s) => (neon ? `> ${s}` : s);
+  // Neon's corner brackets on a panel
+  const brackets = (d, x, y, w, h, color = CYAN, len = 22) => {
+    if (!neon) return;
+    d.fillStyle = color;
+    for (const [cx, cy, sx, sy] of [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]]) {
+      d.fillRect(sx > 0 ? cx : cx - len, sy > 0 ? cy : cy - 3, len, 3);
+      d.fillRect(sx > 0 ? cx : cx - 3, sy > 0 ? cy : cy - len, 3, len);
+    }
+  };
   const pct = (x) => `${(x * 100).toFixed(1).replace(".", ",")}%`;
   const day = new Intl.DateTimeFormat("pl", { day: "numeric", month: "long", year: "numeric" });
   const date = (iso) => day.format(new Date(`${iso.slice(0, 10)}T12:00:00`));
@@ -40,11 +82,18 @@ window.SejmomatCards = (() => {
     d.font = f;
     d.fillStyle = color;
     d.textAlign = align;
+    // Neon: big type glows in its own colour (names in cyan)
+    const glow = neon && parseInt(f.split(" ")[1], 10) >= 40;
+    if (glow) {
+      d.shadowColor = color === TEXT ? "rgba(0, 240, 255, .55)" : color;
+      d.shadowBlur = 18;
+    }
     d.fillText(s, x, y);
+    if (glow) d.shadowBlur = 0;
   };
   const rounded = (d, x, y, w, h, r, fill, stroke) => {
     d.beginPath();
-    d.roundRect(x, y, w, h, r);
+    d.roundRect(x, y, w, h, R(r));
     d.fillStyle = fill;
     d.fill();
     if (stroke) {
@@ -73,7 +122,7 @@ window.SejmomatCards = (() => {
   const photoBox = (d, photo, x, top, w, h, r = 18) => {
     d.save();
     d.beginPath();
-    d.roundRect(x, top, w, h, r);
+    d.roundRect(x, top, w, h, R(r));
     d.clip();
     if (photo) {
       const scale = Math.max(w / photo.width, h / photo.height);
@@ -83,6 +132,12 @@ window.SejmomatCards = (() => {
       d.fillRect(x, top, w, h);
     }
     d.restore();
+    if (neon) {   // a magenta frame with cyan brackets
+      d.strokeStyle = MAGENTA;
+      d.lineWidth = 2;
+      d.strokeRect(x + 1, top + 1, w - 2, h - 2);
+      brackets(d, x - 6, top - 6, w + 12, h + 12, CYAN, 18);
+    }
   };
 
   // header with the photo on the right; returns where the content starts
@@ -90,7 +145,7 @@ window.SejmomatCards = (() => {
     const photoW = photo ? 150 : 0, room = W - 2 * PAD - (photo ? photoW + 32 : 0);
     let y = PAD - 8;
     d.textBaseline = "top";
-    text(d, kicker, PAD, y, font("bold", 24), MUTED);
+    text(d, kick(kicker), PAD, y, font("bold", 24), neon ? MAGENTA : MUTED);
     y += 40;
     d.font = font("bold", 68);
     for (const line of wrap(d, data.name, room, 2)) {
@@ -114,6 +169,7 @@ window.SejmomatCards = (() => {
     rows.forEach(([number, label, color, badge], i) => {
       const x = PAD + (i % 3) * (tileW + GAP), ty = y + Math.floor(i / 3) * (tileH + GAP);
       rounded(d, x, ty, tileW, tileH, 18, SURFACE, LINE);
+      brackets(d, x, ty, tileW, tileH);
       let size = 60;
       if (badge) {
         // "TOP N%" as a pill in the top right corner, in the site's blue; a
@@ -124,18 +180,20 @@ window.SejmomatCards = (() => {
           d.font = font("bold", size);
           if (d.measureText(String(number)).width <= tileW - 24 - 20 - bw - 12) break;
         }
-        rounded(d, x + tileW - 20 - bw, ty + 22, bw, 36, 18, FOOT_BG);
+        rounded(d, x + tileW - 20 - bw, ty + 22, bw, 36, 18, neon ? MAGENTA : ACCENT);
         d.textBaseline = "middle";
-        text(d, label, x + tileW - 20 - bw / 2, ty + 41, font("bold", 22), FOOT_TEXT, "center");
+        text(d, label, x + tileW - 20 - bw / 2, ty + 41, font("bold", 22), neon ? "#ffffff" : ON_ACCENT, "center");
         d.textBaseline = "top";
       }
       // the number's baseline stays where a 60-pixel one has it
       d.textBaseline = "alphabetic";
       d.font = font("bold", 60);
-      text(d, String(number), x + 24, ty + 12 + d.measureText(String(number)).fontBoundingBoxAscent, font("bold", size), color);
+      text(d, String(number), x + 24, ty + 12 + d.measureText(String(number)).fontBoundingBoxAscent, font("bold", size), neon && color === TEXT ? CYAN : color);
       d.textBaseline = "top";
-      d.font = font("regular", 24);
-      wrap(d, label, tileW - 48, 2).forEach((line, k) => text(d, line, x + 24, ty + 94 + k * 31, font("regular", 24), MUTED));
+      // Neon's monospace is wide: its labels a size smaller, so they fit on two lines
+      const ls = neon ? 20 : 24;
+      d.font = font("regular", ls);
+      wrap(d, label, tileW - 48, 2).forEach((line, k) => text(d, line, x + 24, ty + 94 + k * 31, font("regular", ls), MUTED));
     });
     return y + Math.ceil(rows.length / 3) * (tileH + GAP) + GAP;
   };
@@ -143,7 +201,7 @@ window.SejmomatCards = (() => {
     const total = parts.reduce((t, [n]) => t + n, 0) || 1;
     d.save();
     d.beginPath();
-    d.roundRect(x, y, width, height, height / 2);
+    d.roundRect(x, y, width, height, R(height / 2));
     d.clip();
     d.fillStyle = LINE;
     d.fillRect(x, y, width, height);
@@ -163,11 +221,19 @@ window.SejmomatCards = (() => {
     d.drawImage(canvas, 0, 0);
     d.fillStyle = FOOT_BG;
     d.fillRect(0, height - FOOT, W, FOOT);
+    if (neon) {   // a neon rule over the footer, cyan to magenta to yellow, as under the site's header
+      const g = d.createLinearGradient(0, 0, W, 0);
+      g.addColorStop(0, CYAN); g.addColorStop(0.55, MAGENTA); g.addColorStop(1, "#f9f002");
+      d.fillStyle = g;
+      d.shadowColor = MAGENTA; d.shadowBlur = 16;
+      d.fillRect(0, height - FOOT, W, 4);
+      d.shadowBlur = 0;
+    }
     const mid = height - FOOT / 2 + 16, lead = "Zobacz więcej na ";
     d.textBaseline = "alphabetic";
     text(d, lead, PAD, mid, font("regular", 36), FOOT_TEXT);
     d.font = font("regular", 36);
-    text(d, "sejmomat.pl", PAD + d.measureText(lead).width, mid, font("bold", 50), FOOT_TEXT);
+    text(d, "sejmomat.pl", PAD + d.measureText(lead).width, mid, font("bold", 50), neon ? CYAN : FOOT_TEXT);
     if (logo) {
       // the site's wordmark over the data credit, as on the site's own images (sejmomat/card.py)
       const lh = 40, lw = Math.round(logo.width * lh / logo.height);
@@ -176,9 +242,16 @@ window.SejmomatCards = (() => {
     } else {
       text(d, "Dane: API Sejmu RP", W - PAD, mid, font("regular", 24), FOOT_MUTED, "right");
     }
+    if (neon) {   // scanlines over the whole image
+      d.fillStyle = "rgba(0, 0, 0, .18)";
+      for (let sy = 0; sy < height; sy += 4) d.fillRect(0, sy + 2, W, 1);
+    }
     return out;
   };
-  const panel = (d, y, height) => rounded(d, PAD, y, W - 2 * PAD, height, 18, SURFACE, LINE);
+  const panel = (d, y, height) => {
+    rounded(d, PAD, y, W - 2 * PAD, height, 18, SURFACE, LINE);
+    brackets(d, PAD, y, W - 2 * PAD, height);
+  };
 
   const term = (d, data, photo) => {
     const t = data.term, top = t.top || {};
@@ -213,7 +286,7 @@ window.SejmomatCards = (() => {
       }
       panel(d, y, 28 + 44 + rows.length * 58 + 14);
       let ty = y + 28;
-      text(d, "CHARAKTERYSTYCZNE SŁOWA W WYSTĄPIENIACH", x0, ty, font("bold", 22), MUTED);
+      text(d, kick("CHARAKTERYSTYCZNE SŁOWA W WYSTĄPIENIACH"), x0, ty, font("bold", 22), neon ? MAGENTA : MUTED);
       ty += 44;
       for (const row of rows) {
         for (const [w, rx2, cw] of row) {
@@ -239,7 +312,7 @@ window.SejmomatCards = (() => {
     const x = PAD + 28, width = W - 2 * PAD - 56;
     panel(d, y, 28 + 38 + 26 + 16 + 40 + 18);
     let ty = y + 28;
-    text(d, "GŁOSY POSŁA NA TYM POSIEDZENIU", x, ty, font("bold", 22), MUTED);
+    text(d, kick("GŁOSY POSŁA NA TYM POSIEDZENIU"), x, ty, font("bold", 22), neon ? MAGENTA : MUTED);
     ty += 38;
     const parts = [[s.Y, YES, "za"], [s.N, NO, "przeciw"], [s.A, ABSTAIN, "wstrz."], [s.X, NOT_CAST, "nie głosował(a)"]];
     bar(d, x, ty, width, parts.map(([n, c]) => [n, c]));
@@ -264,10 +337,22 @@ window.SejmomatCards = (() => {
     const d = canvas.getContext("2d");
     d.fillStyle = BG;
     d.fillRect(0, 0, W, height);
+    if (neon) {   // two neon hazes in the corners and a faint grid, as behind the site's pages
+      for (const [gx, gy, c] of [[W, 0, "rgba(255, 43, 214, .14)"], [0, 900, "rgba(0, 240, 255, .10)"]]) {
+        const g = d.createRadialGradient(gx, gy, 0, gx, gy, 800);
+        g.addColorStop(0, c); g.addColorStop(1, "rgba(0, 0, 0, 0)");
+        d.fillStyle = g;
+        d.fillRect(0, 0, W, height);
+      }
+      d.fillStyle = "rgba(0, 240, 255, .06)";
+      for (let gx = 0; gx < W; gx += 44) d.fillRect(gx, 0, 1, height);
+      for (let gy = 0; gy < height; gy += 44) d.fillRect(0, gy, W, 1);
+    }
     return [canvas, d];
   };
 
-  const mp = async (data, kind) => {
+  const mp = async (data, kind, look = "") => {
+    await use(look);
     const [canvas, d] = blank();
     const [photo, logo] = await Promise.all([loadPhoto(data.photo), loadLogo(data.logo)]);
     const y = (kind === "sitting" ? sitting : term)(d, data, photo);
@@ -292,12 +377,14 @@ window.SejmomatCards = (() => {
       text(d, label, mid, cy - 22, font("regular", 22), MUTED, "center");
       for (const [v, side] of [[a, -1], [b, 1]]) {
         const len = Math.round((half - 100) * (v / max));   // room left for a value as wide as "100,0%"
-        d.fillStyle = FOOT_BG;
+        d.fillStyle = ACCENT;
         d.globalAlpha = neutral ? 0.55 : v >= max ? 0.9 : 0.35;
+        if (neon) { d.shadowColor = CYAN; d.shadowBlur = v >= max && !neutral ? 12 : 0; }
         d.beginPath();
-        d.roundRect(side < 0 ? mid - 24 - len : mid + 24, cy + 4, Math.max(len, 4), 14, 7);
+        d.roundRect(side < 0 ? mid - 24 - len : mid + 24, cy + 4, Math.max(len, 4), 14, R(7));
         d.fill();
         d.globalAlpha = 1;
+        d.shadowBlur = 0;
         text(d, show(v), side < 0 ? x + 28 : x + width - 28, cy + 8, font(!neutral && v >= max && a !== b ? "bold" : "regular", 40), TEXT, side < 0 ? "left" : "right");
       }
       ry += rowH;
@@ -309,7 +396,7 @@ window.SejmomatCards = (() => {
   const pair = (d, kicker, left, right, photos) => {
     let y = PAD - 8;
     d.textBaseline = "top";
-    text(d, kicker, W / 2, y, font("bold", 24), MUTED, "center");
+    text(d, kick(kicker), W / 2, y, font("bold", 24), neon ? MAGENTA : MUTED, "center");
     y += 52;
     const colW = (W - 2 * PAD - 120) / 2, ph = photos ? 150 : 0, pw = Math.round(ph * 0.8);
     const sides = [[left, PAD, "left"], [right, W - PAD, "right"]];
@@ -333,15 +420,16 @@ window.SejmomatCards = (() => {
       bottom = Math.max(bottom, ty);
     });
     d.textBaseline = "middle";
-    rounded(d, W / 2 - 40, y + (photos ? ph / 2 : 30) - 30, 80, 60, 30, FOOT_BG);
-    text(d, "vs", W / 2, y + (photos ? ph / 2 : 30), font("bold", 30), FOOT_TEXT, "center");
+    rounded(d, W / 2 - 40, y + (photos ? ph / 2 : 30) - 30, 80, 60, 30, neon ? MAGENTA : ACCENT);
+    text(d, "vs", W / 2, y + (photos ? ph / 2 : 30), font("bold", 30), neon ? "#ffffff" : ON_ACCENT, "center");
     d.textBaseline = "top";
     return bottom + 24;
   };
 
   // a, b: {name, sub, photo, turnout, brokeLine, speeches, questions, signedMotions, clubSwitches,
   //        absent, inHall, decidingAbsences, decidingInHall (the last four once the build has them)}
-  const compareMps = async (a, b, logoSrc) => {
+  const compareMps = async (a, b, logoSrc, look = "") => {
+    await use(look);
     const [canvas, d] = blank();
     const [pa, pb, logo] = await Promise.all([loadPhoto(a.photo), loadPhoto(b.photo), loadLogo(logoSrc)]);
     let y = pair(d, "PORÓWNANIE POSŁÓW · X KADENCJA", a, b, [pa, pb]);
@@ -364,7 +452,8 @@ window.SejmomatCards = (() => {
 
   // a, b: {name, sub, members, cohesion, effectiveness, turnout, speeches, questions, absent, inHall, deciding};
   // agreement: {rate, votes} or null
-  const compareClubs = async (a, b, agreement, logoSrc) => {
+  const compareClubs = async (a, b, agreement, logoSrc, look = "") => {
+    await use(look);
     const [canvas, d] = blank();
     const logo = await loadLogo(logoSrc);
     let y = pair(d, "PORÓWNANIE KLUBÓW · X KADENCJA", a, b, null);
@@ -385,7 +474,7 @@ window.SejmomatCards = (() => {
     if (agreement) {
       panel(d, y, 120);
       d.textBaseline = "middle";
-      text(d, pct(agreement.rate), PAD + 32, y + 60, font("bold", 56), TEXT);
+      text(d, pct(agreement.rate), PAD + 32, y + 60, font("bold", 56), neon ? CYAN : TEXT);
       d.font = font("bold", 56);
       const lx = PAD + 32 + d.measureText(pct(agreement.rate)).width + 24;
       text(d, "głosowań, w których oba kluby głosowały tak samo", lx, y + 44, font("regular", 26), TEXT);

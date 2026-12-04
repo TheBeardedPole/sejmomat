@@ -31,7 +31,10 @@
 {#- the "Klasyczny" look (static/klasyczny.css), for readers who chose it in the header's "Wygląd" menu:
     written in here, after style.css, so the page is drawn in it from the start #}
 <meta name="sejmomat-style" content="{{ site_root }}static/klasyczny.css?v={{ static_version('klasyczny.css') }}">
-<script>try{if(localStorage.getItem("sejmomat-style")==="klasyczny"){document.documentElement.dataset.style="klasyczny";document.write('<link rel="stylesheet" id="style-klasyczny" href="'+document.querySelector('meta[name="sejmomat-style"]').content+'">')}}catch(e){}</script>
+{#- "Neon" (static/neon.css, its motion in static/neon.js): one meta per further style, "sejmomat-style-<name>";
+    for Neon the page starts hidden (html.nx-pre) and neon.js prints it piece by piece #}
+<meta name="sejmomat-style-neon" content="{{ site_root }}static/neon.css?v={{ static_version('neon.css') }}" data-js="{{ site_root }}static/neon.js?v={{ static_version('neon.js') }}">
+<script>try{var s=localStorage.getItem("sejmomat-style"),m=/^[a-z]+$/.test(s||"")&&document.querySelector('meta[name="sejmomat-style'+(s==="klasyczny"?"":"-"+s)+'"]');if(m){document.documentElement.dataset.style=s;if(s==="neon"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("nx-pre");document.write('<link rel="stylesheet" id="style-'+s+'" href="'+m.content+'">'+(m.dataset.js?'<script src="'+m.dataset.js+'" id="script-'+s+'" defer><\/script>':''))}}catch(e){}</script>
 {% block head %}{% endblock %}
 </head>
 <body>

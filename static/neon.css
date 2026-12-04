@@ -1,0 +1,431 @@
+/* "Neon": a cyberpunk look, a cyberdeck terminal, chosen in the header's "Wygląd" menu (static/header.js) and loaded after
+   style.css only for readers who pick it (templates/base.html), like static/klasyczny.css. Night by
+   default (deep indigo, cyan and magenta neon, a yellow for actions), a paler daytime version for
+   the light mode. The motion (boot screen, typed headings, numbers that decrypt, glitches) is in
+   static/neon.js and stays off for readers who ask for reduced motion. Vote and club colours keep
+   their meaning. Fonts under the SIL Open Font License (static/fonts/OFL-*.txt): JetBrains Mono for
+   the interface, Chakra Petch for the page's title; long reading stays in a plain sans. */
+@font-face { font-family: "Chakra Petch"; src: url("fonts/ChakraPetch-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url("fonts/ChakraPetch-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url("fonts/ChakraPetch-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+/* ---------- colours ---------- */
+/* day: pale lavender paper, ink-dark magenta and teal so text keeps its contrast */
+:root {
+  --bg: #f3f0fb; --surface: #ffffff; --text: #170f2e; --muted: #574f78; --line: #d6cdf0;
+  --accent: #b0008a; --accent-hover: #6c00b8; --accent-bg: #fbe4f6; --on-accent: #ffffff;
+  --cyan: #00708f; --magenta: #b0008a; --volt: #f4e600; --on-volt: #0b0716;
+  --y: #00804a; --n: #c8003c; --a: #8a5a00; --x: #6e6890; --live: #e0004b; --on-live: #ffffff;
+  --ins-bg: #d8f7e8; --del-bg: #ffe0e8; --warn-bg: #fff5c2;
+  --section: #ece6fa; --section-strong: #e0d6f7;
+  --glow: 0 0 0 transparent; --glow-strong: 0 0 0 transparent;
+  --text-glow: none;
+  --grid: rgb(108 0 184 / .06);
+  --scan: rgb(23 15 46 / .035);
+  --float-shadow: 0 8px 28px rgb(60 0 120 / .18);
+  --nx-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+  --nx-font: var(--nx-mono);
+  --nx-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+}
+/* night: the main version */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #07060f; --surface: #0f0d22; --text: #ece9ff; --muted: #9c97c9; --line: #2b2654;
+    --accent: #00f0ff; --accent-hover: #ff3bd7; --accent-bg: #10264a; --on-accent: #04030a;
+    --cyan: #00f0ff; --magenta: #ff2bd6; --volt: #f9f002; --on-volt: #07060f;
+    --y: #3dffa8; --n: #ff3d6e; --a: #ffc23d; --x: #8a86b0; --live: #ff2e63; --on-live: #07060f;
+    --ins-bg: #0d3324; --del-bg: #3d0d22; --warn-bg: #3a2d05;
+    --section: #141133; --section-strong: #1c1845;
+    --glow: 0 0 6px rgb(0 240 255 / .35), 0 0 18px rgb(0 240 255 / .12);
+    --glow-strong: 0 0 8px rgb(255 43 214 / .55), 0 0 26px rgb(255 43 214 / .25);
+    --text-glow: 0 0 6px rgb(0 240 255 / .55), 0 0 22px rgb(0 240 255 / .25);
+    --grid: rgb(0 240 255 / .045);
+    --scan: rgb(0 0 0 / .22);
+    --float-shadow: 0 0 0 1px rgb(0 240 255 / .25), 0 10px 40px rgb(0 0 0 / .7);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #07060f; --surface: #0f0d22; --text: #ece9ff; --muted: #9c97c9; --line: #2b2654;
+  --accent: #00f0ff; --accent-hover: #ff3bd7; --accent-bg: #10264a; --on-accent: #04030a;
+  --cyan: #00f0ff; --magenta: #ff2bd6; --volt: #f9f002; --on-volt: #07060f;
+  --y: #3dffa8; --n: #ff3d6e; --a: #ffc23d; --x: #8a86b0; --live: #ff2e63; --on-live: #07060f;
+  --ins-bg: #0d3324; --del-bg: #3d0d22; --warn-bg: #3a2d05;
+  --section: #141133; --section-strong: #1c1845;
+  --glow: 0 0 6px rgb(0 240 255 / .35), 0 0 18px rgb(0 240 255 / .12);
+  --glow-strong: 0 0 8px rgb(255 43 214 / .55), 0 0 26px rgb(255 43 214 / .25);
+  --text-glow: 0 0 6px rgb(0 240 255 / .55), 0 0 22px rgb(0 240 255 / .25);
+  --grid: rgb(0 240 255 / .045);
+  --scan: rgb(0 0 0 / .22);
+  --float-shadow: 0 0 0 1px rgb(0 240 255 / .25), 0 10px 40px rgb(0 0 0 / .7);
+}
+
+/* ---------- the page ---------- */
+body {
+  font-family: var(--nx-font); font-size: .95rem; letter-spacing: -.01em;
+  background-color: var(--bg);
+  /* a faint grid, and two neon hazes in the corners */
+  background-image:
+    radial-gradient(60vmax 40vmax at 100% 0%, rgb(255 43 214 / .08), transparent 70%),
+    radial-gradient(60vmax 40vmax at 0% 100%, rgb(0 240 255 / .07), transparent 70%),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+  background-attachment: fixed;
+}
+/* scanlines over everything; they never take a click */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 9990; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, var(--scan) 2px 3px);
+  animation: nx-flicker 7s steps(1) infinite;
+}
+/* a CRT's darker edges, at night */
+:root[data-theme="dark"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: 9989; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / .5) 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body::before {
+    content: ""; position: fixed; inset: 0; z-index: 9989; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / .5) 100%);
+  }
+}
+@keyframes nx-flicker { 0%, 100% { opacity: 1; } 47% { opacity: .82; } 48% { opacity: 1; } 83% { opacity: .9; } }
+::selection { background: var(--magenta); color: #ffffff; }
+html { scrollbar-color: var(--magenta) var(--bg); }
+input, textarea { caret-color: var(--magenta); caret-shape: block; }
+/* long reading (bill texts, amendments, method) stays in a plain sans */
+.print-text, .amendment .text, .diff, .prose p, .prose li { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 0; }
+
+/* ---------- type ---------- */
+h1, h2, h3 { font-family: var(--nx-font); }
+h1 { font-family: var(--nx-display);
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1.12;
+  text-transform: uppercase; letter-spacing: .03em; color: var(--text);
+  text-shadow: var(--text-glow);
+}
+h2 { font-size: 1.2rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+/* section headings: a prompt before, a dashed rule after, out to the edge */
+main h2:not(.h3) { display: flex; align-items: baseline; gap: 1ch; }
+main h2:not(.h3)::before { content: ">"; flex: none; font-weight: 500; color: var(--magenta); text-shadow: var(--glow-strong); }
+main h2:not(.h3)::after { content: ""; flex: 1 1 2ch; min-width: 2ch; border-top: 1px dashed var(--line); transform: translateY(-.3em); }
+/* a panel's own heading: an inverse-video title tab */
+:is(.card, .interests-form) > :is(h2, h3):first-child {
+  display: inline-block; margin-top: 0; padding: 1px 10px; background: var(--cyan); color: var(--on-accent);
+  font-size: .95rem; text-shadow: none;
+}
+:is(.card, .interests-form) > :is(h2, h3):first-child::before, :is(.card, .interests-form) > :is(h2, h3):first-child::after { content: none; }
+h3 { font-weight: 600; letter-spacing: .01em; }
+.crumbs { font-family: var(--nx-mono); font-size: .78rem; text-transform: lowercase; letter-spacing: .02em; }
+.crumbs li + li::before { content: "/"; color: var(--magenta); }
+a { text-underline-offset: .2em; }
+/* links: inverse video under the pointer, like a terminal's selection */
+main a:not(.btn):not(.btn2):not(.tag):not(.badge):hover, .foot a:hover {
+  background: var(--accent); color: var(--on-accent); text-decoration: none; text-shadow: none;
+  box-shadow: 0 0 0 2px var(--accent), var(--glow);
+}
+
+/* ---------- surfaces ---------- */
+.card, .vcard, .wg, .interests-form, .side-toc, .placeholder, .reminder, .share-preview {
+  border-radius: 0;
+}
+/* deck panels: a faint frame with neon corner brackets */
+.card, .interests-form {
+  --nx-br: var(--cyan);
+  position: relative; border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  background:
+    linear-gradient(var(--nx-br), var(--nx-br)) top left / 14px 2px no-repeat,
+    linear-gradient(var(--nx-br), var(--nx-br)) top left / 2px 14px no-repeat,
+    linear-gradient(var(--nx-br), var(--nx-br)) top right / 14px 2px no-repeat,
+    linear-gradient(var(--nx-br), var(--nx-br)) top right / 2px 14px no-repeat,
+    linear-gradient(var(--nx-br), var(--nx-br)) bottom left / 14px 2px no-repeat,
+    linear-gradient(var(--nx-br), var(--nx-br)) bottom left / 2px 14px no-repeat,
+    linear-gradient(var(--nx-br), var(--nx-br)) bottom right / 14px 2px no-repeat,
+    linear-gradient(var(--nx-br), var(--nx-br)) bottom right / 2px 14px no-repeat,
+    color-mix(in srgb, var(--surface) 90%, transparent);
+  transition: border-color .2s, box-shadow .2s;
+}
+.card:hover { --nx-br: var(--magenta); border-color: color-mix(in srgb, var(--cyan) 45%, var(--line)); box-shadow: var(--glow); }
+.card .card { border: 0; background: transparent; box-shadow: none; }
+
+/* ---------- controls ---------- */
+.btn, .btn2 {
+  font-family: var(--nx-mono); font-size: .86rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+  border-radius: 0;
+}
+.btn::before, .btn2::before { content: "["; opacity: .7; }
+.btn::after, .btn2::after { content: "]"; opacity: .7; }
+/* solid buttons get cut corners; outlined ones keep their whole border */
+.btn { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+.btn:not(:disabled), a.btn { background: var(--volt); border-color: var(--volt); color: var(--on-volt); }
+.btn:not(:disabled):hover, a.btn:hover { background: var(--cyan); border-color: var(--cyan); color: var(--on-accent); animation: nx-jolt .25s steps(2) 1; }
+.btn2 { background: transparent; color: var(--accent); border-color: var(--accent); }
+.btn2:hover { background: var(--accent-bg); color: var(--accent-hover); border-color: var(--accent-hover); }
+@keyframes nx-jolt { 0% { transform: translate(0); } 33% { transform: translate(-2px, 1px); } 66% { transform: translate(2px, -1px); } 100% { transform: translate(0); } }
+.tag, .toggle-chip, .badge { border-radius: 0; font-family: var(--nx-mono); font-size: .76rem; letter-spacing: .03em; }
+.tag:hover, .tag.on { box-shadow: var(--glow); }
+.badge.adopted { background: transparent; border: 1px solid var(--y); color: var(--y); }
+.badge.rejected { background: transparent; border: 1px solid var(--n); color: var(--n); }
+.badge.warn { background: transparent; border: 1px solid var(--a); color: var(--a); }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  border-radius: 0; background-color: var(--surface); border-color: var(--line); font-family: var(--nx-mono);
+}
+input:not([type="checkbox"]):not([type="radio"]):focus, select:focus, textarea:focus { border-color: var(--cyan); box-shadow: var(--glow); }
+:is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--volt); outline-offset: 2px; box-shadow: 0 0 0 4px rgb(249 240 2 / .25);
+}
+
+/* ---------- tables and tabs ---------- */
+th { font-family: var(--nx-mono); font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--cyan); }
+/* monospace is wide: tables a little tighter so they keep their width */
+table { font-size: .84rem; letter-spacing: -.03em; }
+td { font-variant-numeric: tabular-nums; }
+/* a sitting's votes (static/breakdown.js) and other tables with a result badge: the badge wraps, so a long
+   result ("Wniosek odrzucony: projekt trafia do dalszych prac") stops taking the room of the vote's title */
+td > .badge { white-space: normal; min-width: 17ch; max-width: 26ch; line-height: 1.35; padding-block: 2px; }
+.sitting-votes th { letter-spacing: .02em; }
+/* the vote's title takes the spare room, not the (mostly empty) column of who broke the line */
+.sitting-votes th:nth-child(2) { width: 40%; }
+@media (max-width: 640px) { .sitting-votes th:nth-child(2) { width: auto; } .sitting-votes td:nth-child(2) { min-width: 22ch; } }
+tbody tr { transition: background-color .15s; }
+tbody tr:hover { background: var(--accent-bg); box-shadow: inset 3px 0 var(--magenta); }
+.tab-bar { border-bottom-color: var(--line); }
+.tab-bar a { font-family: var(--nx-mono); font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; }
+.tab-bar a[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); text-shadow: var(--text-glow); box-shadow: 0 8px 12px -10px var(--accent); }
+.stat b, .wg-stats .st b { font-family: var(--nx-mono); font-weight: 700; color: var(--accent); text-shadow: var(--text-glow); font-variant-numeric: tabular-nums; }
+
+/* ---------- the home page's last / now / next ---------- */
+.wg { border-color: var(--line); background: var(--line); }
+.wg > div { background: var(--surface); }
+.wg > .wg-now { background: linear-gradient(160deg, color-mix(in srgb, var(--magenta) 10%, var(--surface)), var(--surface) 60%); }
+.wg.live { border-color: var(--live); box-shadow: 0 0 18px -4px var(--live); }
+.wg .k { font-family: var(--nx-mono); letter-spacing: .1em; color: var(--magenta); }
+.wg-title { font-weight: 700; }
+.interests-form { background-color: var(--section); }
+.interest-chips .toggle-chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); box-shadow: var(--glow); }
+
+/* ---------- header ---------- */
+.top {
+  font-family: var(--nx-font);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(10px) saturate(1.4); -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  border-bottom: 0;
+}
+.top::after {   /* a neon rule under the header */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--cyan), var(--magenta) 55%, var(--volt));
+  box-shadow: 0 0 12px rgb(255 43 214 / .5);
+}
+.brand .logo {
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  filter: drop-shadow(0 0 6px rgb(0 240 255 / .45));
+}
+.brand:hover .logo, .nx-glitching .brand .logo { animation: nx-logo-glitch .5s steps(3) 1; }
+@keyframes nx-logo-glitch {
+  0% { transform: translate(0); clip-path: inset(0 0 0 0); }
+  20% { transform: translate(-3px, 1px); clip-path: inset(10% 0 55% 0); }
+  40% { transform: translate(3px, -1px); clip-path: inset(60% 0 5% 0); }
+  60% { transform: translate(-1px, 0); clip-path: inset(30% 0 30% 0); }
+  100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+}
+.top nav a, .top .nav-item > a { font-family: var(--nx-mono); font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
+.top nav a:hover { color: var(--accent); text-shadow: var(--text-glow); text-decoration: none; }
+.top .nav-item > a[aria-current="page"] { color: var(--accent); }
+.site-search input { border-radius: 0; font-family: var(--nx-mono); }
+.nav-game { border-radius: 0; background: var(--magenta); color: #ffffff !important; box-shadow: var(--glow-strong); font-family: var(--nx-mono); text-transform: uppercase; letter-spacing: .05em; }
+.nav-share, .theme-switch, .nav-toggle, .look-menu, .look-opts button, .sub, .sub a { border-radius: 0; }
+.look-style .look-opts { grid-template-columns: repeat(3, auto); }
+.look-opts [data-style-pick="neon"] { font-family: var(--nx-mono); color: var(--magenta); }
+
+/* ---------- footer ---------- */
+.foot { font-family: var(--nx-mono); font-size: .76rem; border-top: 1px solid var(--line); }
+.foot::before { content: "// EOF"; display: block; margin-bottom: 8px; color: var(--magenta); letter-spacing: .2em; }
+
+/* square corners throughout (pills, tags, tabs, the support window and button), as in static/klasyczny.css */
+*, *::before, *::after { border-radius: 0 !important; }
+.support-pill { font-family: var(--nx-mono); text-transform: uppercase; letter-spacing: .06em; box-shadow: var(--glow); }
+
+/* ---------- the status bar (static/neon.js) ---------- */
+body:has(.nx-status) { padding-bottom: 26px; }
+body:has(.nx-status) .support-pill { bottom: 38px; }
+.nx-status {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 9980; display: flex; align-items: center; gap: 0;
+  height: 26px; overflow: hidden; white-space: nowrap;
+  background: color-mix(in srgb, var(--bg) 88%, transparent); border-top: 1px solid var(--line);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  font-family: var(--nx-mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+}
+.nx-status > span { padding: 0 12px; border-right: 1px solid var(--line); line-height: 26px; }
+.nx-st-id { background: var(--magenta); color: #ffffff; font-weight: 700; border-right: 0 !important; }
+.nx-st-path { color: var(--cyan); text-transform: none; }
+.nx-st-msg { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.nx-st-link { color: var(--y); }
+.nx-st-clock { color: var(--volt); font-variant-numeric: tabular-nums; border-right: 0 !important; }
+:root[data-theme="light"] .nx-st-clock { color: var(--accent-hover); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .nx-st-clock { color: var(--accent-hover); } }
+@media (max-width: 640px) { .nx-st-path, .nx-st-link { display: none; } }
+
+/* ---------- printed piece by piece (static/neon.js) ---------- */
+/* from the first paint until the script has marked the pieces; shown anyway after 2.5 s should it not run */
+html.nx-pre main, html.nx-pre .top .wrap, html.nx-pre .foot { opacity: 0; animation: nx-failsafe .01s 2.5s forwards; }
+@keyframes nx-failsafe { to { opacity: 1; } }
+.nx-wait { opacity: 0 !important; }
+/* text: wiped in left to right in steps, like a terminal printing, then a phosphor flicker */
+.nx-in { animation: nx-print .34s steps(9, end) both; }
+@keyframes nx-print {
+  0% { clip-path: inset(0 100% 0 0); filter: brightness(2.2); }
+  65% { clip-path: inset(0 0 0 0); opacity: 1; }
+  75% { opacity: .35; }
+  85% { opacity: 1; filter: brightness(1.4); }
+  100% { clip-path: inset(0 0 0 0); filter: none; }
+}
+/* rows, images and shaped controls: a flicker only */
+.nx-in-flick { animation: nx-flick .3s steps(5, end) both; }
+@keyframes nx-flick { 0% { opacity: 0; } 30% { opacity: 1; filter: brightness(2); } 50% { opacity: .3; } 70% { opacity: 1; } 100% { opacity: 1; filter: none; } }
+/* panels power on: the frame lights up and settles */
+.nx-in-frame { animation: nx-power .42s steps(6, end) both; }
+@keyframes nx-power {
+  0% { opacity: 0; transform: scaleY(.04); box-shadow: 0 0 24px var(--cyan); }
+  40% { opacity: 1; transform: scaleY(1); }
+  60% { opacity: .5; }
+  80% { opacity: 1; box-shadow: 0 0 16px rgb(0 240 255 / .4); }
+  100% { opacity: 1; transform: none; box-shadow: none; }
+}
+
+/* photos (static/neon.js): a torn, glitching signal while they download... */
+img.nx-img-wait, img.nx-img-lost {
+  color: transparent;   /* no alt text or broken-image icon over the glitch */
+  background-color: #0b0a1a;
+  background-image:
+    linear-gradient(to bottom, transparent 0 9%, rgb(255 43 214 / .65) 9% 12%, transparent 12% 31%,
+      rgb(0 240 255 / .55) 31% 33%, transparent 33% 52%, rgb(255 255 255 / .4) 52% 53%, transparent 53% 68%,
+      rgb(249 240 2 / .45) 68% 71%, transparent 71% 86%, rgb(0 240 255 / .35) 86% 90%, transparent 90%),
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / .06) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(255 43 214 / .12) 0 3px, transparent 3px 11px, rgb(0 240 255 / .1) 11px 13px, transparent 13px 19px);
+  background-size: 100% 230%, 100% 3px, 19px 100%;
+  animation: nx-signal .5s steps(1) infinite;
+  outline: 1px solid var(--magenta); outline-offset: -1px;
+}
+img.nx-img-lost { animation: none; outline-color: var(--n); filter: saturate(.4); }
+@keyframes nx-signal {
+  0% { background-position: 0 0, 0 0, 0 0; transform: none; }
+  15% { background-position: 0 -38%, 0 1px, 7px 0; transform: translateX(-3px) skewX(-4deg); }
+  30% { background-position: 0 -71%, 0 2px, -5px 0; transform: translateX(2px); }
+  45% { background-position: 0 -12%, 0 0, 3px 0; transform: none; }
+  60% { background-position: 0 -90%, 0 1px, -9px 0; transform: translateX(4px) skewX(3deg); }
+  75% { background-position: 0 -55%, 0 2px, 11px 0; transform: translateX(-1px); }
+  90% { background-position: 0 -24%, 0 0, -2px 0; transform: none; }
+}
+/* ...then switched on like a CRT: a bright line opens into the picture, flickers, colours split and settle */
+.nx-img-in { animation: nx-crt-on .75s ease-out both; transform-origin: 50% 50%; }
+@keyframes nx-crt-on {
+  0% { transform: scale(1.1, .006); filter: brightness(6) saturate(0); }
+  16% { transform: scale(1, .006); filter: brightness(6) saturate(0); }
+  34% { transform: scale(1, 1.06); filter: brightness(2.6) contrast(1.5) saturate(.4); }
+  44% { transform: scale(1, 1); filter: brightness(.55) contrast(1.4); }
+  52% { filter: brightness(1.7) drop-shadow(-4px 0 rgb(255 0 90 / .85)) drop-shadow(4px 0 rgb(0 240 255 / .85)); }
+  64% { filter: brightness(.85) drop-shadow(-2px 0 rgb(255 0 90 / .7)) drop-shadow(2px 0 rgb(0 240 255 / .7)); }
+  80% { filter: brightness(1.15) drop-shadow(-1px 0 rgb(255 0 90 / .45)) drop-shadow(1px 0 rgb(0 240 255 / .45)); }
+  100% { transform: none; filter: none; }
+}
+/* the box around a photo-sized one (static/neon.js): the tag while it loads, scanlines while it switches on */
+.nx-img-box { position: relative; display: inline-block; flex: none; line-height: 0; vertical-align: top; }
+.nx-img-box::after {
+  content: "▓ " attr(data-tag); position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  padding: 2px 6px; background: var(--bg); color: var(--magenta); border: 1px solid var(--magenta);
+  font: 600 .62rem/1.4 var(--nx-mono); letter-spacing: .1em; white-space: nowrap; pointer-events: none;
+  animation: nx-blink .8s steps(1) infinite;
+}
+.nx-img-box:has(img.nx-img-lost)::after { color: var(--n); border-color: var(--n); animation: none; }
+.nx-img-box.nx-crt::after {
+  content: ""; inset: 0; left: 0; top: 0; transform: none; padding: 0; border: 0; animation: nx-crt-lines .75s ease-out forwards;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / .45) 2px 3px);
+}
+@keyframes nx-crt-lines { 0%, 60% { opacity: 1; } 100% { opacity: .0; } }
+
+/* ---------- motion helpers used by static/neon.js ---------- */
+/* a typed heading keeps its real text (read by screen readers, holding the layout) under the typed copy */
+.nx-ghost { position: relative; display: inline-block; color: transparent !important; text-shadow: none !important; }
+.nx-typed { position: absolute; inset: 0; pointer-events: none; }
+.nx-caret {
+  display: inline-block; width: .55em; height: 1em; margin-left: .08em; vertical-align: -.12em;
+  background: var(--magenta); box-shadow: var(--glow-strong);
+  animation: nx-blink 1s steps(1) infinite;
+}
+@keyframes nx-blink { 50% { opacity: 0; } }
+.nx-scramble { color: var(--magenta) !important; }
+/* the glitch on the page's title: two shifted copies, cyan and magenta */
+.nx-glitch { position: relative; }
+.nx-glitch::before, .nx-glitch::after {
+  content: attr(data-nx-text); position: absolute; inset: 0; pointer-events: none; opacity: 0;
+}
+.nx-glitch:hover::before, .nx-glitch.nx-on::before { opacity: .8; color: var(--cyan); animation: nx-split-a .4s steps(4) 1; }
+.nx-glitch:hover::after, .nx-glitch.nx-on::after { opacity: .8; color: var(--magenta); animation: nx-split-b .4s steps(4) 1; }
+@keyframes nx-split-a {
+  0% { transform: translate(-3px, 0); clip-path: inset(0 0 70% 0); }
+  50% { transform: translate(3px, 0); clip-path: inset(40% 0 20% 0); }
+  100% { transform: translate(0); clip-path: inset(0 0 100% 0); opacity: 0; }
+}
+@keyframes nx-split-b {
+  0% { transform: translate(3px, 0); clip-path: inset(65% 0 0 0); }
+  50% { transform: translate(-3px, 0); clip-path: inset(10% 0 50% 0); }
+  100% { transform: translate(0); clip-path: inset(100% 0 0 0); opacity: 0; }
+}
+/* the whole page shaken (the "kworum" secret) */
+.nx-shake main { animation: nx-shake .6s steps(6) 1; }
+@keyframes nx-shake {
+  0%, 100% { transform: none; filter: none; }
+  20% { transform: translate(-4px, 2px) skewX(-2deg); filter: hue-rotate(60deg); }
+  40% { transform: translate(5px, -2px); filter: hue-rotate(-60deg) saturate(2); }
+  60% { transform: translate(-3px, 0) skewX(2deg); }
+  80% { transform: translate(2px, 1px); filter: invert(.1); }
+}
+.nx-toast {
+  position: fixed; left: 50%; bottom: 32px; z-index: 9995; transform: translateX(-50%);
+  padding: 12px 20px; background: var(--bg); color: var(--volt); border: 1px solid var(--volt);
+  font-family: var(--nx-mono); font-size: .9rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: 0 0 24px rgb(249 240 2 / .35); animation: nx-toast 2.6s ease forwards;
+}
+@keyframes nx-toast { 0% { opacity: 0; transform: translate(-50%, 12px); } 10%, 80% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
+
+/* the boot screen, once a visit */
+.nx-boot {
+  position: fixed; inset: 0; z-index: 9998; display: flex; align-items: center; justify-content: center;
+  padding: 24px; background: #05040c; color: #3dffa8; cursor: pointer;
+  font-family: var(--nx-mono); font-size: clamp(.78rem, 1.6vw, 1rem); line-height: 1.7;
+}
+.nx-boot::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / .35) 2px 3px);
+}
+.nx-boot pre { margin: 0; width: min(640px, 100%); white-space: pre-wrap; font: inherit; text-shadow: 0 0 6px rgb(61 255 168 / .6); }
+.nx-boot .nx-ok { color: #00f0ff; text-shadow: 0 0 6px rgb(0 240 255 / .7); }
+.nx-boot .nx-hi { color: #ff2bd6; text-shadow: 0 0 8px rgb(255 43 214 / .8); }
+.nx-boot .nx-skip { position: absolute; right: 20px; bottom: 16px; color: #6d68a0; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+.nx-boot.nx-out { animation: nx-boot-out .45s steps(5) forwards; }
+@keyframes nx-boot-out {
+  0% { opacity: 1; clip-path: inset(0); }
+  40% { opacity: 1; clip-path: inset(45% 0 45% 0); }
+  100% { opacity: 0; clip-path: inset(50% 0 50% 0); }
+}
+
+/* ---------- day mode: lighter effects ---------- */
+:root[data-theme="light"] body::after { animation: none; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) body::after { animation: none; }
+}
+
+/* ---------- readers who asked for less motion: the look stays, the motion goes ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body::after, .btn:hover, a.btn:hover, .brand:hover .logo, .nx-glitch::before, .nx-glitch::after, .nx-caret, .nx-shake main { animation: none !important; }
+  .nx-glitch::before, .nx-glitch::after { content: none; }
+  .nx-wait, html.nx-pre main, html.nx-pre .top .wrap, html.nx-pre .foot { opacity: 1 !important; }
+  .nx-in, .nx-in-flick, .nx-in-frame, .nx-img-in, img.nx-img-wait, .nx-img-box::after { animation: none !important; }
+}
+
+@media print {
+  body { background: #ffffff; }
+  body::after, body::before, .top::after, main h2::before, main h2::after, .foot::before, .nx-status { content: none; display: none; }
+  .nx-wait, html.nx-pre main { opacity: 1 !important; }
+  h1 { text-shadow: none; }
+}

@@ -81,6 +81,17 @@ Live on sejmomat.pl:
   `sejmomat-theme`, also read by Sejmdle). MP and club pages show their
   sections as tabs (`templates/_tabs.html`, script in `static/app.js`);
   ids inside a section still work as links. Club pages tag former members.
+  Styles in the "Wygląd" menu: Sejmomat, Klasyczny (`static/klasyczny.css`) and Neon (branch
+  `cyberpunk-theme`: `static/neon.css`, motion in `static/neon.js`: a boot screen once a visit, typed
+  headings, figures that decrypt, glitches, "kworum" typed anywhere; none of it under reduced motion).
+  Neon is a cyberdeck terminal: monospace interface, panels with corner brackets, a status bar, the page
+  printed piece by piece (hidden from the first paint by `html.nx-pre`, shown by CSS after 2.5 s if the
+  script never runs), photos glitching while they load and switched on like a CRT. The share window's
+  drawn images (MP, two MPs, two clubs; `static/card.js` `look`) can be Neon too ("Styl" in the window,
+  at first the reader's style); the day and club images are the build's PNGs and stay as they are.
+  A club's sitting breakdown folds its MPs away ("Posłowie klubu na tym posiedzeniu (N)", closed at first).
+  A further style is a meta `sejmomat-style-<name>` in `templates/base.html` (stylesheet, optional
+  `data-js`) plus a button in `_header.html`; `static/header.js` and the head script handle the rest.
   Word clouds leave out the words of a club's name.
 - **Images to share** on club and MP pages ("Grafika do udostępnienia"):
   a term overview and the latest sitting, in Polish. Club images are made

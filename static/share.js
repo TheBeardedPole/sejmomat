@@ -94,6 +94,14 @@
     return s;
   };
   const variant = (value = "kadencja") => field(L.variant, select([["kadencja", L.term], ["posiedzenie", L.sitting]], value));
+  // the look of the images drawn here (static/card.js): Sejmomat's own or Neon; at first the style the
+  // reader browses in, then kept for the window's other kinds
+  let look = document.documentElement.dataset.style === "neon" ? "neon" : "";
+  const lookField = (go) => {
+    const s = select([["", "Sejmomat"], ["neon", "Neon"]], look);
+    s.addEventListener("change", () => { look = s.value; go(); });
+    return field(L.look || "Styl", s);
+  };
 
   // MPs: a field with the names to pick from (the browser's own list as one types)
   let mpList = null;
@@ -159,12 +167,12 @@
             data = JSON.parse(new DOMParser().parseFromString(page, "text/html").getElementById("mp-card").textContent);
           }
           if (kind === "sitting" && !data.sitting) throw new Error("no sitting");
-          return window.SejmomatCards.mp(data, kind);
+          return window.SejmomatCards.mp(data, kind, look);
         }, `sejmomat-${slug(m.name)}-${kind === "sitting" ? "posiedzenie" : "kadencja"}`);
       };
       input.addEventListener("change", go);
       which.addEventListener("change", go);
-      fields.replaceChildren(f, which);
+      fields.replaceChildren(f, which, lookField(go));
       clear();
       if (preset) {
         input.value = preset;
@@ -180,12 +188,12 @@
         if ((a.value.trim() && !ma) || (b.value.trim() && !mb)) return clear(L.noMp);
         if (!ma || !mb) return clear(L.pickBoth);
         if (ma.id === mb.id) return clear(L.same);
-        showDrawn(() => window.SejmomatCards.compareMps(side(ma), side(mb), dialog.dataset.logo),
+        showDrawn(() => window.SejmomatCards.compareMps(side(ma), side(mb), dialog.dataset.logo, look),
           `sejmomat-${slug(ma.name)}-vs-${slug(mb.name)}`);
       };
       a.addEventListener("change", go);
       b.addEventListener("change", go);
-      fields.replaceChildren(fa, fb);
+      fields.replaceChildren(fa, fb, lookField(go));
       clear(L.pickBoth);
       a.focus();
     },
@@ -208,12 +216,12 @@
         if (pa.value === pb.value) return clear(L.sameClub);
         const shared = clubs.find((x) => x.id === pa.value)?.agreement?.find((x) => x.club === pb.value);
         showDrawn(() => window.SejmomatCards.compareClubs(figures(pa.value), figures(pb.value),
-          shared ? { rate: shared.rate, votes: shared.sharedVotes } : null, dialog.dataset.logo),
+          shared ? { rate: shared.rate, votes: shared.sharedVotes } : null, dialog.dataset.logo, look),
         `sejmomat-${slug(short(pa.value))}-vs-${slug(short(pb.value))}`);
       };
       pa.addEventListener("change", go);
       pb.addEventListener("change", go);
-      fields.replaceChildren(field(L.first, pa), field(L.second, pb));
+      fields.replaceChildren(field(L.first, pa), field(L.second, pb), lookField(go));
       go();
     },
   };

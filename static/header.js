@@ -126,14 +126,22 @@
   // The style: Sejmomat's own, or "Klasyczny" (static/klasyczny.css on top of style.css), kept
   // like the theme and written into the page by the inline script in <head> (templates/base.html).
   // Pages without it (Sejmdle) leave the style out of the menu.
+  // Further styles ("Neon") each have a meta "sejmomat-style-<name>", its stylesheet in content and
+  // any script in data-js (static/neon.js, which starts and stops itself on <html data-style>).
   const STYLE_KEY = "sejmomat-style";
   const styleHref = document.querySelector('meta[name="sejmomat-style"]')?.content;
+  const styleMeta = (style) => /^[a-z]+$/.test(style || "")
+    ? document.querySelector(`meta[name="sejmomat-style${style === "klasyczny" ? "" : "-" + style}"]`) : null;
   const setStyle = (style) => {
-    document.getElementById("style-klasyczny")?.remove();
-    if (style === "klasyczny" && styleHref) {
-      const link = Object.assign(document.createElement("link"), { rel: "stylesheet", id: "style-klasyczny", href: styleHref });
+    document.querySelectorAll('link[id^="style-"]').forEach((l) => l.remove());
+    const meta = styleMeta(style);
+    if (meta) {
+      const link = Object.assign(document.createElement("link"), { rel: "stylesheet", id: `style-${style}`, href: meta.content });
       document.querySelector('link[rel="stylesheet"][href*="style.css"]')?.after(link);
       document.documentElement.dataset.style = style;
+      if (meta.dataset.js && !document.getElementById(`script-${style}`)) {
+        document.head.append(Object.assign(document.createElement("script"), { src: meta.dataset.js, id: `script-${style}` }));
+      }
     } else {
       delete document.documentElement.dataset.style;
     }
@@ -164,6 +172,7 @@
     if (!btn || !menu) return;
     const styleGroup = menu.querySelector(".look-style");
     if (styleGroup && !styleHref) styleGroup.hidden = true;
+    menu.querySelectorAll("[data-style-pick]").forEach((b) => { if (b.dataset.stylePick && !styleMeta(b.dataset.stylePick)) b.hidden = true; });
     const sync = () => {
       menu.querySelectorAll("[data-theme-pick]").forEach((b) => b.setAttribute("aria-checked", String((b.dataset.themePick === "dark") === isDark())));
       const style = document.documentElement.dataset.style || "";
