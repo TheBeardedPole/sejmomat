@@ -19,7 +19,7 @@
 </details>
 {% endif %}
 {% endif %}
-{% from "_ai.html" import ai_summary with context %}{{ ai_summary(b, root, open=true) }}
+{% from "_ai.html" import ai_summary, ai_request with context %}{{ ai_summary(b, root, open=true) }}{% if not b.ai %}{{ ai_request(b.root, root) }}{% endif %}
 {% if b.veto %}{% set x = b.veto %}{% from "_veto.html" import veto_status with context %}
 <div class="callout" id="weto"><p><strong>{{ _("Weto Prezydenta") }}:</strong> {{ x.president }} {{ _("odmówił podpisania ustawy") }} {{ x.veto | date_pl }}.</p>
   <p>{{ veto_status(x, root) }}</p>
