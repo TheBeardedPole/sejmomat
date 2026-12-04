@@ -1,0 +1,73 @@
+name: Wideo na X
+
+# Posts one video on X by hand (python -m sejmomat.social video): the video and the post's text are the assets
+# video.mp4 and post.txt of a draft release (drafts are not public), named by its tag. Without "publish" the run
+# only checks the login and shows the text. Same secrets and token file as social.yml, and the same
+# concurrency group: X's refresh token is spent on each use, so the two must not run at once.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag szkicu wydania z plikami video.mp4 i post.txt"
+        required: true
+      publish:
+        description: "Opublikuj naprawdę (bez tego tylko sprawdzi logowanie)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /sejmomat/
+            /data/social.json
+            /data/x_token.enc
+
+      - name: Fetch the video and the text from the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          mkdir -p /tmp/post
+          rel=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=50" --jq ".[] | select(.tag_name == \"$TAG\") | .id" | head -1)
+          [ -n "$rel" ] || { echo "no release $TAG"; exit 1; }
+          for name in video.mp4 post.txt; do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/releases/$rel/assets" --jq ".[] | select(.name == \"$name\") | .id")
+            gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > "/tmp/post/$name"
+          done
+          ls -la /tmp/post
+
+      - name: Post
+        env:
+          SOCIAL_DRY_RUN: ${{ !inputs.publish }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          X_TOKEN_KEY: ${{ secrets.X_TOKEN_KEY }}
+        run: python3 -m sejmomat.social video /tmp/post/video.mp4 "$(cat /tmp/post/post.txt)"
+
+      # X's new refresh token must be kept, after a failure too (the old one is spent once refreshed)
+      - name: Keep the new refresh token
+        if: always()
+        run: |
+          [ -f data/x_token.enc ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse data/x_token.enc
+          if ! git diff --cached --quiet; then
+            git commit -m "Token X po wpisie z wideo $(date -u +%F)"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi
