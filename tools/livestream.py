@@ -25,6 +25,7 @@ Sejm's terms for rebroadcasting its feed.
 """
 import argparse
 import array
+import concurrent.futures
 import json
 import unicodedata
 from collections import Counter
@@ -636,7 +637,35 @@ def proposed_by(v):
     return f"{form} przez: {names}"
 
 
+# an amendment's panel is worked out off the drawing loop: the first of a bill's amendments reads and links
+# its whole report, which for the 2027 budget took 5 s here and 22 s on the stream's server, and the
+# picture froze for as long (4 December 2026). Until it is ready the panel is empty (no amendment screen
+# yet); the stream asks ahead of each vote, so it is usually there in time. --fast renders wait for it.
+_diff_pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+_diff_pending = set()
+DIFF_WAIT = False
+
+
 def diff_panel(v, width=46, lines=None):
+    """diff_panel_now's answer if it is ready, else ("", [], None, None) while it is worked out in the background."""
+    key = (v["sitting"], v["votingNumber"], width, lines)
+    if DIFF_WAIT or (key in _diffs and (_diffs[key][1][1] or time.time() - _diffs[key][0] < 60)):
+        return diff_panel_now(v, width, lines)
+    if key not in _diff_pending:
+        _diff_pending.add(key)
+
+        def work():
+            try:
+                diff_panel_now(v, width, lines)
+            except Exception as e:
+                print(f"poprawka {v.get('votingNumber')}: {e}", file=sys.stderr, flush=True)
+            finally:
+                _diff_pending.discard(key)
+        _diff_pool.submit(work)
+    return ("", [], None, None)
+
+
+def diff_panel_now(v, width=46, lines=None):
     """(heading, [page of (colour, line)], print number, who proposed it and the committee's advice)
     for a vote on amendments or minority
     motions: what the first of them changes in the bill (removed lines red, added green), or
@@ -915,6 +944,8 @@ def main():
     ap.add_argument("--font", help="regular font file")
     ap.add_argument("--font-bold", help="bold font file")
     args = ap.parse_args()
+    global DIFF_WAIT
+    DIFF_WAIT = args.fast   # a --fast file render is not real time: amendment panels may be waited for
     if not shutil.which("ffmpeg"):
         sys.exit("ffmpeg is needed.")
 
@@ -1603,7 +1634,10 @@ def main():
                         # the text as before; the clock read again (it moves every second: the card's timer),
                         # every CLOCK_EVERY seconds, counted on from the last reading between
                         last = board.get("clock_at")
-                        if not last or (seen - last[0]).total_seconds() >= CLOCK_EVERY:
+                        # only while someone has the floor: the clock means nothing during votes or a break
+                        if board["state"].get("speaker") is None:
+                            value = None
+                        elif not last or (seen - last[0]).total_seconds() >= CLOCK_EVERY:
                             value = live_board.read_clock(path)
                             board["clock_at"] = (seen, value)
                         else:

@@ -40,12 +40,25 @@ def _fold(s):
     return re.sub(r"[^A-Z\- ]", "", "".join(c for c in s if not unicodedata.combining(c))).strip()
 
 
+WHITE_MIN, WHITE_MAX = 0.002, 0.35   # share of near-white pixels with letters worth reading (below: none; above: a white picture)
+_last = [None, ""]                   # the latest band read: its thresholded outline and its text
+
+
 def read(path):
-    """The caption band's text: bright letters kept, the rest dropped, read by Tesseract."""
+    """The caption band's text: bright letters kept, the rest dropped, read by Tesseract. Tesseract runs
+    only when there may be a caption: some near-white letters, not a white picture (the Sejm's full-screen
+    vote board, during votes), and not the same band as last time (its text again). It used to run on
+    every snapshot, once a second all day (4 December 2026)."""
     try:
         im = Image.open(path).convert("L")
     except Exception:
         return ""
+    white = sum(im.point(lambda p: 1 if p > 245 else 0).histogram()[1:]) / (im.width * im.height)
+    if white < WHITE_MIN or white > WHITE_MAX:
+        return ""
+    outline = im.resize((48, 8)).point(lambda p: 1 if p > 200 else 0).tobytes()
+    if outline == _last[0]:
+        return _last[1]
     # only near-white kept: the caption's letters; at 190 a white shirt or papers behind the
     # chair's caption (the Marshal at the desk) came through too and buried it
     bw = im.point(lambda p: 0 if p > 245 else 255).resize((im.width * 2, im.height * 2), Image.LANCZOS)
@@ -54,11 +67,13 @@ def read(path):
     try:
         # one thread, below the stream: by itself Tesseract spreads one small picture over every
         # core, at the stream's priority, taking turns from the encoder once a second
-        return subprocess.run(["nice", "-n", "10", "tesseract", str(out), "-", "-l", "pol", "--psm", "6"],
+        text = subprocess.run(["nice", "-n", "10", "tesseract", str(out), "-", "-l", "pol", "--psm", "6"],
                               capture_output=True, text=True, timeout=20,
                               env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout
     except (FileNotFoundError, subprocess.TimeoutExpired):
         return ""
+    _last[:] = [outline, text]
+    return text
 
 
 # who may chair a sitting (the Marshal and deputy marshals in this term): a chair's caption
