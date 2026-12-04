@@ -1,4 +1,4 @@
-// "Gdyby wszyscy byli" simulator (templates/absences.html): a vote's ballots from
+// "Co gdyby?" simulator (templates/absences.html): a vote's ballots from
 // dane/glosy/<sitting>.json, each MP a button that cycles their vote (za, przeciw,
 // wstrzymał się, nie głosował), and quick moves: the absent voting with their club, only
 // the losing side's absent, those in the hall. The result is worked out under the vote's own
@@ -11,6 +11,11 @@
   const L = JSON.parse(box.dataset.labels);
   const base = box.dataset.site, root = box.dataset.root;
   const CLUB = JSON.parse(box.dataset.clubs || "{}");
+  // factions within clubs by party (data/parties.json): MP -> [club, key]; key -> name. Counted only while
+  // the MP votes with that club
+  const FACT = JSON.parse(box.dataset.factions || '{"of": {}, "names": {}}');
+  const factionOf = (mp, club) => { const f = FACT.of[mp]; return f && f[0] === club ? f[1] : null; };
+  const pickedFaction = new Map();   // club -> faction key chosen in its row ("" the whole club), kept across redraws
   const CYCLE = { Y: "N", N: "A", A: "X", X: "Y" };
   const el = (tag, props = {}, ...kids) => {
     const e = Object.assign(document.createElement(tag), props);
@@ -94,13 +99,34 @@
           const ct = { Y: 0, N: 0, A: 0, X: 0 }, c0 = { Y: 0, N: 0, A: 0, X: 0 };
           for (const [mp, c] of mine) { ct[c] += 1; c0[was.get(mp)] += 1; }
           const total = mine.length || 1, moved = mine.some(([mp, c]) => c !== was.get(mp));
-          const list = el("td", { colSpan: 6 }, el("div", { className: "sim-mps" }, ...mine
+          // the whole club, or one of its factions, at once: every member who could vote set to one choice, or
+          // back to the real votes
+          const keys = [...new Set(mine.map(([mp]) => factionOf(mp, club)).filter(Boolean))];
+          const chosen = keys.includes(pickedFaction.get(club)) ? pickedFaction.get(club) : "";
+          const setClub = (code) => {
+            const only = keys.includes(pickedFaction.get(club)) ? pickedFaction.get(club) : "";   // as chosen now, not at the last redraw
+            for (const [mp] of mine) {
+              if (only && factionOf(mp, club) !== only) continue;
+              if (why(mp) !== "cannot" || was.get(mp) !== "X") now.set(mp, code === "R" ? was.get(mp) : code);
+            }
+            draw();
+          };
+          const who = keys.length
+            ? el("select", { className: "sim-faction", onchange: (e) => pickedFaction.set(club, e.target.value) },
+                el("option", { value: "", textContent: L.wholeClub.replace(/:$/, ""), selected: !chosen }),
+                ...keys.map((k) => el("option", { value: k, textContent: `${L.faction} ${FACT.names[k] || k}`, selected: k === chosen })))
+            : L.wholeClub;
+          const flip = el("div", { className: "sim-clubflip" }, who,
+            ...["Y", "N", "A", "X"].map((k) => el("button", { type: "button", className: `v-${k}`, textContent: L[k], onclick: () => setClub(k) })),
+            el("button", { type: "button", textContent: L.restoreClub, onclick: () => setClub("R") }));
+          const list = el("td", { colSpan: 6 }, flip, el("div", { className: "sim-mps" }, ...mine
             .sort(([a], [b]) => (names[a] || "").split(" ").at(-1).localeCompare((names[b] || "").split(" ").at(-1)))
             .map(([mp, c]) => {
               const w = was.get(mp) === "X" ? why(mp) : null;
               return el("button", {
                 type: "button", className: `sim-mp v-${c}${c !== was.get(mp) ? " moved" : ""}${w ? ` was-${w}` : ""}`,
-                disabled: w === "cannot", title: `${L[c]}${w ? ` · ${L.why[w]}` : ""}`,
+                disabled: w === "cannot",
+                title: `${L[c]}${w ? ` · ${L.why[w]}` : ""}${factionOf(mp, club) ? ` · ${FACT.names[factionOf(mp, club)]}` : ""}`,
                 textContent: names[mp] || `#${mp}`,
                 onclick: () => { now.set(mp, CYCLE[now.get(mp)]); draw(); },
               });

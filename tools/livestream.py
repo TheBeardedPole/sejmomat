@@ -1813,9 +1813,16 @@ def main():
                 with urllib.request.urlopen(urllib.request.Request(PATH_URL.format(mp), headers={"User-Agent": "sejmomat-live"}), timeout=20) as r:
                     data = json.load(r)
             hist = data.get("clubHistory") or []
-            rows = [{"club": h["club"], "from": h["from"][:10], "to": h["to"][:10], "votes": h.get("votes", 0),
-                     "rename": bool(h.get("rename"))} for h in hist]
-            n = sum(1 for r in rows[1:] if not r["rename"])
+            # a club renamed (Polska2050-TD -> Polska2050) is not a change: its rows are merged into one, under
+            # the later name, its dates and votes together (the owner, 4 December 2026: no "zmiana nazwy" on air)
+            rows = []
+            for h in hist:
+                row = {"club": h["club"], "from": h["from"][:10], "to": h["to"][:10], "votes": h.get("votes", 0)}
+                if h.get("rename") and rows:
+                    rows[-1].update(club=row["club"], to=row["to"], votes=rows[-1]["votes"] + row["votes"])
+                else:
+                    rows.append(row)
+            n = len(rows) - 1
             if not rows or not n:
                 paths[mp] = False
                 return
@@ -1936,6 +1943,10 @@ def main():
         """A club's name on the stream's chamber scenes: as on the site, a few shorter still."""
         return {"Konfederacja_KP": "KKP"}.get(club) or club_short(club)
 
+    # the chamber scene's legend lists every club: short codes
+    HALL_CODE = {"Lewica": "NL", "RozwojPlus": "R+", "Konfederacja": "Konf.", "Polska2050": "PL2050", "Polska2050-TD": "PL2050",
+                 "PSL-TD": "PSL", "Demokracja": "Dem.", "Konfederacja_KP": "KKP", "Centrum": "Centrum", "Razem": "Razem"}
+
     def clubs_hall(t, length):
         """Kluby na sali: the chamber filling club by club, from the left wing to the right, the
         clubs counted as their seats come in (the largest first in the legend, every club alike)."""
@@ -1946,7 +1957,9 @@ def main():
         for _, _, mp in rows:
             if mp in club:
                 total[club[mp]] = total.get(club[mp], 0) + 1
-        top = sorted(total, key=lambda c: -total[c])[:6]
+        # every club, largest first, independents last, under short codes (4 December 2026: was the six largest
+        # and "inni")
+        every = sorted(total, key=lambda c: (c.startswith("niez"), -total[c]))
 
         def legend(p):
             lit = hall["sweep"][:round(p * len(rows))]
@@ -1955,9 +1968,8 @@ def main():
                 mp = rows[i][2]
                 if mp in club:
                     n[club[mp]] = n.get(club[mp], 0) + 1
-            out = [(live_overlay.club_colour(c), f"{'niezrzeszeni' if c.startswith('niez') else stream_short(c)} {n.get(c, 0)}") for c in top]
-            rest = sum(v for c, v in n.items() if c not in top)
-            return out + ([((125, 135, 148), f"inni {rest}")] if len(total) > len(top) else [])
+            return [(live_overlay.club_colour(c), f"{HALL_CODE.get(c) or ('niez.' if c.startswith('niez') else stream_short(c))} {n.get(c, 0)}")
+                    for c in every]
 
         return overlay.hall_scene(("clubs",), "Kluby na sali", f"{sum(total.values())} posłów · miejsca według planu sali Kancelarii Sejmu",
                                   seats, hall["sweep"], legend, t, length)

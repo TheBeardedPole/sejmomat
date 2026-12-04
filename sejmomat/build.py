@@ -10,7 +10,7 @@ from functools import cache
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import absences, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
+from . import absences, factions, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
 from .facts import facts
 from .stats import compute as compute_voting_stats
 from .config import DATA, ROOT, SITE, SITE_URL, STATIC, TEMPLATES, TERM, GA_ID
@@ -528,6 +528,12 @@ def build_context():
                               "outcome": v.get("outcome"), "hall": sorted(mp for mp, k in got.items() if k == "hall"),
                               "left": sorted(mp for mp, k in got.items() if k == "left"),
                               "cannot": sorted(mp for mp, k in got.items() if k == "cannot")}
+    # factions within clubs by party, present or past (sejmomat/factions.py, data/parties.json): how each votes
+    # against the rest of its club, and who is in which for the simulator
+    faction_data = factions.load()
+    faction_rows = factions.cohesion(all_votes, faction_data)
+    sim_factions = {mp: [club, key] for mp, (club, key) in faction_data["of"].items()}
+    faction_names = {f["key"]: f["name"] for c in faction_data["clubs"].values() for f in c["factions"]}
     mp_presence, club_presence = absences.presence(all_votes, absence_classes)
     mp_decided, club_decided = absences.tally(absence_found)
     for r in mp_rows:
@@ -542,7 +548,9 @@ def build_context():
         "absences": {"classes": absence_classes, "found": absence_found, "close": absence_close,
                      "sim": sorted(sim_votes.values(), key=lambda x: (x["date"], x["n"]), reverse=True),
                      # clubs as the simulator names them ("Rozwój Plus", not "RozwojPlus")
-                     "clubNames": {c: social.club_short(c) for v in all_votes for c in (v.get("ballots") or {})}},
+                     "clubNames": {c: social.club_short(c) for v in all_votes for c in (v.get("ballots") or {})},
+                     "factions": faction_rows, "factionsChecked": faction_data["checked"],
+                     "simFactions": {"of": sim_factions, "names": faction_names}},
         "mps": mps, "clubs": clubs, "sittings": sittings, "by_id": by_id,
         "mp_rows": mp_rows, "mp_by_id": {r["mp"]["id"]: r for r in mp_rows}, "top_words": top_words, "gov_roles": gov_roles, "gov_people": gov_people,
         "club_rows": club_rows, "club_slug": club_slug, "professions": profession_table(mp_rows),

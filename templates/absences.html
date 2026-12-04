@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 {% from "_macros.html" import how, crumbs %}
 {% from "_section_nav.html" import section_nav with context %}
-{# Gdyby wszyscy byli (sejmomat/absences.py): votes the MPs who did not vote would have turned, the
+{# Co gdyby? (sejmomat/absences.py; the address stays gdyby-wszyscy-byli.html, links to it are out): votes the MPs who did not vote would have turned, the
    closest votes, and a simulator (static/gdyby.js) that loads any of them. #}
 {% set found = absences.found %}
 {% set away = found | selectattr("kind", "equalto", "absent") | list | reverse | list %}
 {% set losers = found | selectattr("kind", "equalto", "losers") | list | reverse | list %}
 {% set hall = found | selectattr("kind", "equalto", "hall") | list | reverse | list %}
 {% set close = absences.close %}
-{% block title %}{{ _("Gdyby wszyscy byli") }}{% endblock %}
+{% block title %}{{ _("Co gdyby?") }}{% endblock %}
 {% block description %}{{ _("Głosowania, których wynik byłby inny, gdyby zagłosowali posłowie nieobecni albo obecni na sali, którzy nie głosowali.") }}{% endblock %}
 {% block content %}
-{{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))], _("Gdyby wszyscy byli")) }}
+{{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))], _("Co gdyby?")) }}
 <style>
   .abs-table td:nth-child(2) { min-width: 16em; }
   .abs-table .res { white-space: nowrap; }
@@ -41,9 +41,13 @@
   .sim-mp.v-Y { color: var(--y); } .sim-mp.v-N { color: var(--n); } .sim-mp.v-A { color: var(--a); } .sim-mp.v-X { color: var(--x); }
   .sim-mp.moved { font-weight: 700; border-color: currentColor; box-shadow: 0 0 0 1px currentColor inset; }
   .sim-mp.was-hall::after { content: " ●"; font-size: .7em; }
+  .sim-clubflip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; margin-bottom: .3em; font-size: .85em; color: var(--muted); }
+  .sim-clubflip select { font: inherit; padding: .1em .3em; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+  .sim-clubflip button { font: inherit; padding: .15em .7em; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+  .sim-clubflip button.v-Y { color: var(--y); } .sim-clubflip button.v-N { color: var(--n); } .sim-clubflip button.v-A { color: var(--a); }
   .sim-mp:disabled { opacity: .45; cursor: not-allowed; text-decoration: line-through; }
 </style>
-<h1>{{ _("Gdyby wszyscy byli") }}</h1>
+<h1>{{ _("Co gdyby?") }}</h1>
 {{ section_nav("bills", "gdyby-wszyscy-byli.html") }}
 <p>{{ _("W tej kadencji") }} {{ away | length }} {{ away | length | plural(_("głosowanie skończyłoby się"), _("głosowania skończyłyby się"), _("głosowań skończyłoby się")) }}
   {{ _("inaczej, gdyby zagłosowali wszyscy nieobecni posłowie, a") }} {{ losers | length }} {{ _("gdyby przyszli tylko nieobecni ze strony, która przegrała.") }}</p>
@@ -74,12 +78,14 @@
 <p>{{ _("Kolory: zielony za, czerwony przeciw, żółty wstrzymał się, szary nie głosował. Pogrubiony poseł ma zmieniony głos. Kropka po nazwisku: był na sali i nie głosował. Przekreślony: nie mógł głosować (pomijamy go).") }}</p>
 {% endcall %}
 <div id="sim" data-site="{{ site_root }}" data-root="{{ root }}" data-clubs='{{ absences.clubNames | tojson }}'
+  data-factions='{{ absences.simFactions | tojson }}'
   data-labels='{{ {"passed": _("przyjęto"), "failed": _("odrzucono"), "really": _("naprawdę:"), "turned": _("wynik odwrotny niż naprawdę"),
      "short": _("do zmiany wyniku brakuje głosów"), "changed": _("zmienione głosy"), "moveAbsent": _("Nieobecni głosują jak ich kluby"),
      "moveLosers": _("Tylko nieobecni przegranej strony"), "moveHall": _("Obecni na sali głosują jak kluby"), "reset": _("Przywróć"),
      "club": _("Klub / koło"), "Y": _("za"), "N": _("przeciw"), "A": _("wstrz."), "X": _("nie gł."), "indep": _("niezrzeszeni"),
      "loading": _("Wczytuję głosy…"), "failedLoad": _("Nie udało się wczytać głosów."),
      "why": {"absent": _("nieobecny"), "hall": _("na sali, bez głosu"), "left": _("opuścił salę"), "cannot": _("nie mógł głosować")},
+     "wholeClub": _("Cały klub:"), "restoreClub": _("przywróć"), "faction": _("frakcja"),
      "rules": {"SIMPLE_MAJORITY": _("większość zwykła"), "ABSOLUTE_MAJORITY": _("większość bezwzględna"), "STATUTORY_MAJORITY": _("większość ustawowa")}} | tojson }}'>
   <label class="sim-pick">{{ _("Głosowanie") }} <select id="sim-vote"></select></label>
   <div id="sim-out"><p class="muted">{{ _("Wczytuję głosy…") }}</p></div>
@@ -163,4 +169,33 @@
   {% endfor %}
   </tbody>
 </table></div>
+{% set facs = absences.factions | selectattr("votes") | list %}
+{% if facs %}
+<h2 id="frakcje">{{ _("Frakcje w klubach") }}</h2>
+{% set top = facs | sort(attribute="rate", reverse=true) | first %}
+<p>{{ _("Jak często grupy posłów z jednej partii, obecnej lub dawnej, głosowały inaczej niż reszta ich klubu. Najczęściej:") }}
+  {{ top.name }} ({{ club_short(top.club) }}), {{ "%.1f" | format(top.rate * 100) | replace(".", ",") }}% {{ _("jej głosowań") }}.
+  {{ _("W symulatorze każdą frakcję można przestawić osobno.") }}</p>
+{% call how(_("Jak liczymy?")) %}
+<p>{{ _("Frakcje to posłowie danej partii, także dawnej, według ich członkostwa: w Lewicy dawne SLD i Wiosna (przed połączeniem w Nową Lewicę w 2021) oraz stowarzyszenie Wspólne Jutro (posłanki, które odeszły z Razem i zostały w klubie); w KO dawna Nowoczesna, dawna Inicjatywa Polska i Zieloni; w PiS dawna Suwerenna Polska; w Konfederacji Nowa Nadzieja i Ruch Narodowy. Pozostali posłowie klubu są jego resztą.") }}</p>
+<p>{{ _("W każdym głosowaniu bierzemy wybór frakcji (za, przeciw albo wstrzymanie: to, co wybrała większość jej głosujących posłów) i wybór reszty klubu, razem z innymi frakcjami. Liczymy głosowania, w których głosowało co najmniej dwóch posłów z każdej strony, bez głosowań kworum i bez remisów wewnątrz strony. Poseł liczy się z frakcją tylko wtedy, gdy głosował jako członek tego klubu.") }}</p>
+<p>{{ _("Skąd są dane? Członkostwo w partiach sprawdziliśmy ręcznie w artykułach Wikipedii o partiach (źródło przy każdej frakcji), stan na") }} {{ absences.factionsChecked }}. {{ _("Jeśli ktoś jest przypisany błędnie, napisz do nas.") }}</p>
+{% endcall %}
+<div class="table-scroll"><table class="clubs-table">
+  <thead><tr><th>{{ _("Klub") }}</th><th>{{ _("Frakcja") }}</th><th class="num">{{ _("posłów") }}</th><th class="num">{{ _("głosowań") }}</th><th class="num">{{ _("inaczej niż reszta klubu") }}</th></tr></thead>
+  <tbody>
+  {% for f in facs | sort(attribute="rate", reverse=true) %}
+  <tr><td>{{ club_short(f.club) }}</td>
+    <td><b>{{ f.name }}</b> <a class="muted" href="{{ f.source }}" rel="noopener">{{ _("źródło") }}</a><br><span class="muted">{{ f.about }}</span>
+      {% if f.examples %}<details><summary>{{ _("Ostatnie głosowania inaczej niż reszta") }}</summary><ul>
+      {% for e in f.examples %}<li><a href="{{ root }}glosowanie/{{ e.sitting }}-{{ e.votingNumber }}.html">{{ e.date }} · {{ e.title }}</a>
+        <span class="muted">· {{ e.topic }} · {{ f.name }}: {{ {"Y": _("za"), "N": _("przeciw"), "A": _("wstrz.")}[e.faction] }}, {{ _("reszta") }}: {{ {"Y": _("za"), "N": _("przeciw"), "A": _("wstrz.")}[e.rest] }}</span></li>
+      {% endfor %}</ul></details>{% endif %}
+      {% if f.notes %}<details><summary>{{ _("Uwagi") }}</summary><ul>{% for mp, note in f.notes | dictsort %}<li><a href="{{ root }}posel/{{ mp }}.html">{{ mp_by_id[mp | int].mp.firstLastName if (mp | int) in mp_by_id else "#" ~ mp }}</a>: {{ note }}</li>{% endfor %}</ul></details>{% endif %}</td>
+    <td class="num">{{ f.members | length }}</td><td class="num">{{ f.votes }}</td>
+    <td class="num">{{ f.apart }} ({{ "%.1f" | format(f.rate * 100) | replace(".", ",") }}%)</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
 {% endblock %}

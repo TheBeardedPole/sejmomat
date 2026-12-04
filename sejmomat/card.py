@@ -7,6 +7,7 @@ cards have the site's address in the footer. Needs Pillow and one of the
 fonts in FONTS. MP cards are drawn in the reader's browser instead
 (static/card.js), in the same layout.
 """
+import re
 from collections import Counter
 from datetime import date, timedelta
 from functools import cache
@@ -137,15 +138,21 @@ def result_bar(img, x, y, width, parts, height=26):
     img.paste(bar, (x, y), mask)
 
 
-def footer(img, y):
-    """Crop the card below its content and add the band with the site's address."""
-    height = max(MIN_H, y + PAD - GAP + FOOT)
+def footer(img, y, height=None, link=None):
+    """Crop the card below its content and add the band with the site's address. height: a fixed size
+    instead (the bill posts' cards, alike for X's two-image layout); link: a page's short address
+    ("sejmomat.pl/2704") in place of the site's."""
+    height = height or max(MIN_H, y + PAD - GAP + FOOT)
     img = img.crop((0, 0, W, height))
     d = ImageDraw.Draw(img)
     d.rectangle((0, height - FOOT, W, height), fill=FOOT_BG)
     mid, lead = height - FOOT // 2 + 16, "Zobacz więcej na "   # the text's baseline
+    address = link or "sejmomat.pl"
+    size = 50
+    while size > 34 and font("regular", 36).getlength(lead) + font("bold", size).getlength(address) > W - 2 * PAD - 260:
+        size -= 2
     d.text((PAD, mid), lead, font=font("regular", 36), fill=FOOT_TEXT, anchor="ls")
-    d.text((PAD + font("regular", 36).getlength(lead), mid), "sejmomat.pl", font=font("bold", 50), fill=FOOT_TEXT, anchor="ls")
+    d.text((PAD + font("regular", 36).getlength(lead), mid), address, font=font("bold", size), fill=FOOT_TEXT, anchor="ls")
     logo = _logo()
     if logo:
         # the site's wordmark over the data credit, on the right of the band
@@ -273,13 +280,18 @@ def _counts(d, x, y, parts, size=28):
             x += font("regular", size).getlength("  ·  ")
 
 
+BILL_H = 1372   # both images of a bill's post: 1200 x 1372 (7:8), the shape of each half of X's two-image layout
+
+
 def bill_result(b):
-    """The first image: what was decided, the vote as a bar, and the amendments adopted (whose)."""
-    img = Image.new("RGB", (W, 3000), BG)
+    """The first image: what was decided, the vote as a bar, the amendments adopted (whose), and for a
+    law that stays its AI summary (as many whole sentences as fit); a fixed size, the law's address below."""
+    img = Image.new("RGB", (W, BILL_H), BG)
     d = ImageDraw.Draw(img)
     inner, (word, color) = W - 2 * PAD, BILL_KICKER[b["result"]]
     y = header(d, f"GŁOSOWANIE W SEJMIE · {date_fmt('pl')(b['day']).upper()}", b["short"][:1].upper() + b["short"][1:],
                f"{b['sitting']}. posiedzenie Sejmu · głosowanie nr {b['votingNumber']}")
+    top = y   # where the content starts: centred below the header at the end (_centred)
     x, width = PAD + 28, inner - 56
     if b["yes"] is not None:
         d.rounded_rectangle((PAD, y, W - PAD, y + 196), 18, fill=SURFACE, outline=LINE, width=2)
@@ -293,12 +305,12 @@ def bill_result(b):
         d.text((PAD, y), word, font=font("bold", 40), fill=color)
         y += 64
     if b["amendmentVotes"]:
-        rows = b["adopted"][:BILL_AMEND_ROWS]
+        rows = b["adopted"][:BILL_AMEND_ROWS if not b.get("ai") else 3]   # with a summary below, fewer rows
         more = len(b["adopted"]) - len(rows)
         h = 28 + 44 + 60 + len(rows) * 42 + (42 if more else 0) + 18
         d.rounded_rectangle((PAD, y, W - PAD, y + h), 18, fill=SURFACE, outline=LINE, width=2)
         ty = y + 28
-        d.text((x, ty), "POPRAWKI SENATU" if b["result"] == "senate" else "POPRAWKI", font=font("bold", 22), fill=MUTED)
+        d.text((x, ty), "PRZYJĘTE POPRAWKI" if b["result"] == "senate" else "POPRAWKI", font=font("bold", 22), fill=MUTED)
         ty += 44
         n, k = b["amendmentVotes"], b["amendmentVotesAdopted"]
         d.text((x, ty), f"przyjęte {k} z {n}", font=font("bold", 40), fill=TEXT)
@@ -313,33 +325,81 @@ def bill_result(b):
         if more:
             d.text((x, ty), f"… i {more} więcej", font=font("regular", 26), fill=MUTED)
         y += h + GAP
-    return footer(img, y)
+    if b.get("ai"):
+        # the AI summary: whole sentences, as many as fit above the footer
+        bottom = BILL_H - FOOT - PAD + 12
+        f_ai, step = font("regular", 28), 40
+        room_lines = max(0, (bottom - y - 28 - 44 - 28) // step)
+        sentences = re.split(r"(?<=[.!?])\s+", b["ai"].strip())
+        lines, taken = [], []
+        for sent in sentences:
+            got = wrap(" ".join(taken + [sent]), f_ai, width)
+            if len(got) > room_lines:
+                break
+            taken.append(sent)
+            lines = got
+        if not lines and room_lines:   # one long sentence: cut to the room there is
+            lines = wrap(b["ai"], f_ai, width, max_lines=room_lines)
+        if lines:
+            h = 28 + 44 + len(lines) * step + 22
+            d.rounded_rectangle((PAD, y, W - PAD, y + h), 18, fill=SURFACE, outline=LINE, width=2)
+            # a law the Sejm turned down was only ever a bill
+            heading = "O CZYM BYŁ PROJEKT" if b["result"] in ("rejected", "rejected_first") else "O CZYM JEST USTAWA"
+            d.text((x, y + 28), heading, font=font("bold", 22), fill=MUTED)
+            tag = "STRESZCZENIE AI"
+            tw = font("bold", 18).getlength(tag) + 24
+            d.rounded_rectangle((x + width - tw, y + 24, x + width, y + 56), 16, fill=(110, 76, 196))
+            d.text((x + width - tw / 2, y + 40), tag, font=font("bold", 18), fill="white", anchor="mm")
+            ty = y + 28 + 44
+            for line in lines:
+                d.text((x, ty), line, font=f_ai, fill=TEXT)
+                ty += step
+            y += h + GAP
+    return footer(_centred(img, top, y), 0, height=BILL_H, link=b.get("link"))
+
+
+def _centred(img, top, end):
+    """The part of a fixed-size card between its header (top) and the end of its content moved down to the
+    middle of the room above the footer, so a short card (no amendments, no summary) is not top-heavy."""
+    room = BILL_H - FOOT - top
+    used = end - top
+    shift = max(0, (room - used) // 2 - GAP)
+    if shift <= 0:
+        return img
+    block = img.crop((0, top, W, end))
+    ImageDraw.Draw(img).rectangle((0, top, W, end + shift), fill=BG)
+    img.paste(block, (0, top + shift))
+    return img
 
 
 def bill_clubs(b):
-    """The second image: each club's votes as a bar (for, against, abstained), largest club first."""
-    img = Image.new("RGB", (W, 3000), BG)
+    """The second image: each club's votes as a bar (for, against, abstained), largest club first, the
+    rows spread to fill the same fixed size as the first image; the law's address below."""
+    img = Image.new("RGB", (W, BILL_H), BG)
     d = ImageDraw.Draw(img)
     word, color = BILL_KICKER[b["result"]]
     y = header(d, "JAK GŁOSOWAŁY KLUBY", b["short"][:1].upper() + b["short"][1:],
                f"{word.capitalize()}: {b['yes']} {b.get('yesWord', 'za')}, {b['no']} przeciw, {b['abstain']} wstrz.")
     x, width = PAD + 28, W - 2 * PAD - 56
-    name_w, num_w, row = 250, 250, 54
-    h = 28 + len(b["clubs"]) * row + 10
+    name_w, num_w = 250, 250
+    bottom = BILL_H - FOOT - PAD - 30
+    n = max(1, len(b["clubs"]))
+    row = max(48, min(76, (bottom - y - 28 - 10) // n))
+    h = 28 + n * row + 10
     d.rounded_rectangle((PAD, y, W - PAD, y + h), 18, fill=SURFACE, outline=LINE, width=2)
     ty = y + 28
     for c in b["clubs"]:
-        d.text((x, ty + 4), c["club"], font=font("bold", 28), fill=TEXT)
+        cy = ty + row // 2
+        d.text((x, cy), c["club"], font=font("bold", 28), fill=TEXT, anchor="lm")
         bar_x, bar_w = x + name_w, width - name_w - num_w
-        result_bar(img, bar_x, ty + 10, bar_w, [(c["Y"], YES), (c["N"], NO), (c["A"], ABSTAIN)], height=22)
-        nums = [(str(c["Y"]), YES), (str(c["N"]), NO), (str(c["A"]), ABSTAIN)]
+        result_bar(img, bar_x, cy - 11, bar_w, [(c["Y"], YES), (c["N"], NO), (c["A"], ABSTAIN)], height=22)
         nx = x + width
-        for text, col in reversed(nums):   # right-aligned: za / przeciw / wstrz.
-            d.text((nx, ty + 4), text, font=font("bold", 28), fill=col, anchor="ra")
+        for text, col in reversed([(str(c["Y"]), YES), (str(c["N"]), NO), (str(c["A"]), ABSTAIN)]):
+            d.text((nx, cy), text, font=font("bold", 28), fill=col, anchor="rm")
             nx -= 80
         ty += row
-    d.text((x + width, y + h + 10), f"{b.get('yesWord', 'za')} · przeciw · wstrz.", font=font("regular", 22), fill=MUTED, anchor="ra")
-    return footer(img, y + h + 46)
+    d.text((x + width, y + h + 12), f"{b.get('yesWord', 'za')} · przeciw · wstrz.", font=font("regular", 22), fill=MUTED, anchor="ra")
+    return footer(img, 0, height=BILL_H, link=b.get("link"))
 
 
 def write_bill_cards(summaries, site):

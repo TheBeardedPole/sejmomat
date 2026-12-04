@@ -1,0 +1,57 @@
+{
+  "_about": "Factions within clubs by party membership, present or past (sejmomat/factions.py). Hand-checked against the sources named for each faction; an MP not listed is in the club's rest. Review when an MP changes party or club. Ids are the Sejm API's MP ids.",
+  "checked": "2026-12-04",
+  "clubs": {
+    "Lewica": {
+      "rest": "pozostali",
+      "factions": [
+        {"key": "sld", "name": "ex-SLD", "about": "z SLD przed połączeniem w Nową Lewicę (2021)",
+         "source": "https://pl.wikipedia.org/wiki/Nowa_Lewica",
+         "members": [58, 59, 76, 472, 201, 364, 369, 389, 395, 339, 419, 460, 215],
+         "notes": {"76": "wcześniej Razem; w Nowej Lewicy we frakcji SLD (od 2021)"}},
+        {"key": "wiosna", "name": "ex-Wiosna", "about": "z Wiosny przed połączeniem w Nową Lewicę (2021)",
+         "source": "https://pl.wikipedia.org/wiki/Nowa_Lewica",
+         "members": [90, 177, 198, 266, 402, 328, 383]},
+        {"key": "wspolne-jutro", "name": "Wspólne Jutro", "about": "stowarzyszenie Ruch Wspólne Jutro, posłanki, które odeszły z Razem w 2024 i zostały w klubie Lewicy",
+         "source": "https://pl.wikipedia.org/wiki/Partia_Razem",
+         "members": [110, 273, 417]}
+      ]
+    },
+    "KO": {
+      "rest": "PO",
+      "factions": [
+        {"key": "nowoczesna", "name": "ex-Nowoczesna", "about": "z Nowoczesnej (w 2025 połączonej z PO w partię Koalicja Obywatelska)",
+         "source": "https://pl.wikipedia.org/wiki/Nowoczesna",
+         "members": [67, 491, 218, 479, 478, 261, 313, 371, 448]},
+        {"key": "ipl", "name": "ex-Inicjatywa Polska", "about": "z Inicjatywy Polskiej (rozwiązanej w 2025)",
+         "source": "https://pl.wikipedia.org/wiki/Inicjatywa_Polska",
+         "members": [263, 291, 144]},
+        {"key": "zieloni", "name": "Zieloni", "about": "z partii Zieloni",
+         "source": "https://pl.wikipedia.org/wiki/Zieloni_(Polska)",
+         "members": [451, 138, 394],
+         "notes": {"394": "wystąpiła z partii we wrześniu 2025, została w klubie KO"}}
+      ]
+    },
+    "PiS": {
+      "rest": "PiS",
+      "factions": [
+        {"key": "suwerenna-polska", "name": "ex-Suwerenna Polska", "about": "z Suwerennej Polski (dawniej Solidarna Polska, połączonej z PiS w 2024)",
+         "source": "https://pl.wikipedia.org/wiki/Suwerenna_Polska",
+         "members": [109, 146, 150, 151, 154, 202, 224, 234, 311, 333, 404, 407, 435, 438, 437, 456, 279, 180],
+         "notes": {"180": "w klubie PiS do 2024, teraz niezrzeszony; liczony tylko w głosowaniach z klubem PiS"}}
+      ]
+    },
+    "Konfederacja": {
+      "rest": "pozostali",
+      "_rest": "Michał Połuboczek (490): out of Nowa Nadzieja in November 2026, in the club without a party (the owner, 4 December 2026)",
+      "factions": [
+        {"key": "nowa-nadzieja", "name": "Nowa Nadzieja", "about": "z Nowej Nadziei",
+         "source": "https://pl.wikipedia.org/wiki/Nowa_Nadzieja_(polska_partia_polityczna)",
+         "members": [16, 80, 241, 285, 424, 422, 296, 401]},
+        {"key": "ruch-narodowy", "name": "Ruch Narodowy", "about": "z Ruchu Narodowego",
+         "source": "https://pl.wikipedia.org/wiki/Ruch_Narodowy",
+         "members": [33, 32, 254, 399, 412, 397, 485]}
+      ]
+    }
+  }
+}

@@ -49,6 +49,7 @@ default key (SEJMOMAT_RTMP), whose title is set in YouTube Studio or with `title
 """
 import getpass
 import http.server
+import hashlib
 import json
 import os
 import queue
@@ -192,11 +193,36 @@ def publicize(video, sitting, day, suffix="", thumbnail=None):
     except urllib.error.HTTPError as e:
         failed.append(f"opis: {_reason(e)}")
     if thumbnail:
-        try:
-            yt._upload(f"thumbnails/set?videoId={video}", thumbnail, "image/jpeg")
-        except urllib.error.HTTPError as e:
-            failed.append(f"miniatura: {_reason(e)}")
+        # the same picture is not sent twice to the same broadcast: every restart of the stream called this, and
+        # YouTube allows few thumbnail uploads a day (uploadRateLimitExceeded, 4 December 2026, after five restarts)
+        digest = hashlib.sha256(thumbnail).hexdigest()
+        sent = _thumbs_sent()
+        if sent.get(video) != digest:
+            try:
+                yt._upload(f"thumbnails/set?videoId={video}", thumbnail, "image/jpeg")
+                sent[video] = digest
+                _thumbs_keep(sent)
+            except urllib.error.HTTPError as e:
+                failed.append(f"miniatura: {_reason(e)}")
     return "; ".join(failed)
+
+
+THUMBS = Path.home() / ".cache" / "sejmomat-live-thumbs.json"   # broadcast id -> the hash of the thumbnail it was given
+
+
+def _thumbs_sent():
+    try:
+        return json.loads(THUMBS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _thumbs_keep(sent):
+    try:
+        THUMBS.parent.mkdir(parents=True, exist_ok=True)
+        THUMBS.write_text(json.dumps(dict(list(sent.items())[-30:])), encoding="utf-8")   # the last month's broadcasts
+    except OSError:
+        pass
 
 PRIVACY = os.environ.get("SEJMOMAT_YT_PRIVACY", "").strip() or "public"   # of the broadcast the stream makes for a day
 TITLE_FOR = 900          # seconds the stream keeps looking for its broadcast to give it the title

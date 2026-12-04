@@ -28,6 +28,7 @@ import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .analysis import MIN_CLUB_VOTERS, NO_CLUB
@@ -312,6 +313,13 @@ def bill_posts(ctx, votes):
                 if c not in NO_CLUB and x["Y"] + x["N"] + x["A"] >= MIN_CLUB_VOTERS],
             "lines": {} if not decide else {k or "split": c for k, c in club_lines(decide).items() if c},
         }
+        # its page's short address (sejmomat.pl/<root print>, printed on the images: a link in the post costs
+        # 13 times as much on X and cuts its reach), and its AI summary, whatever the result (data/ai/bills.json)
+        root = vs[0].get("bill")
+        item["link"] = f"sejmomat.pl/{root}" if root else None
+        ai = (bill or {}).get("ai") or {}
+        if ai.get("summary") and not ai.get("insufficient"):
+            item["ai"] = ai["summary"]
         item["caption"] = bill_caption(item)
         item["alts"] = bill_alts(item)
         out.append(item)
@@ -322,6 +330,8 @@ BILL_HEAD = {"passed": "✅ #Sejm uchwalił ustawę", "rejected": "❌ #Sejm odr
              "rejected_first": "❌ #Sejm odrzucił w pierwszym czytaniu projekt", "senate": "📨 #Sejm o poprawkach Senatu",
              "senate_kept": "✅ #Sejm odrzucił wniosek Senatu o odrzucenie ustawy", "senate_dropped": "❌ Ustawa upada: #Sejm przyjął wniosek Senatu o jej odrzuceniu",
              "veto_overridden": "✅ #Sejm odrzucił weto Prezydenta", "veto_upheld": "❌ Weto Prezydenta utrzymane"}
+# results that leave a law standing: their posts carry its AI summary (social.bill_posts, card.bill_result)
+BILL_KEPT = {"passed", "senate", "senate_kept", "veto_overridden"}
 # what "za" meant where it did not mean for the law (social.bill_posts): said in the post, on its cards
 BILL_YES = {"rejected_first": "za odrzuceniem", "senate_kept": "za odrzuceniem wniosku Senatu",
             "senate_dropped": "za odrzuceniem wniosku Senatu", "veto_overridden": "za odrzuceniem weta",
@@ -479,6 +489,43 @@ def post_x(text, image, alt, size, env):
     if ids:
         body["media"] = {"media_ids": ids}
     return call("/2/tweets", body)["data"]["id"]
+
+
+VIDEO_CHUNK = 4 * 1024 * 1024   # X's chunked upload: at most 5 MB a segment (8 MB the server's limit)
+
+
+def post_x_video(text, path, env, poll=time.sleep):
+    """Publish a post on X with a video (an MP4 file): X's chunked upload (initialize, append the file in
+    segments, finalize, wait for processing), then the post. Returns the post's id. Needs media.write."""
+    base = _x_base(env)
+    auth = lambda: {"Authorization": f"Bearer {x_access(env)}"}
+    data = Path(path).read_bytes()
+    media = _request(f"{base}/2/media/upload/initialize",
+                     {"media_type": "video/mp4", "total_bytes": len(data), "media_category": "tweet_video"}, auth())["data"]["id"]
+    for i in range(0, len(data), VIDEO_CHUNK):
+        boundary = "----sejmomat" + secrets_hex()
+        body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"segment_index\"\r\n\r\n{i // VIDEO_CHUNK}\r\n"
+                f"--{boundary}\r\nContent-Disposition: form-data; name=\"media\"; filename=\"video.mp4\"\r\n"
+                f"Content-Type: application/octet-stream\r\n\r\n").encode() + data[i:i + VIDEO_CHUNK] + f"\r\n--{boundary}--\r\n".encode()
+        _request(f"{base}/2/media/upload/{media}/append", body, {**auth(), "Content-Type": f"multipart/form-data; boundary={boundary}"})
+    info = (_request(f"{base}/2/media/upload/{media}/finalize", b"", {**auth(), "Content-Type": "application/json"})
+            .get("data") or {}).get("processing_info")
+    for _ in range(120):   # processing: pending, in_progress, then succeeded or failed
+        if not info or info.get("state") == "succeeded":
+            break
+        if info.get("state") == "failed":
+            raise RuntimeError(f"X could not process the video: {info}")
+        poll(max(1, int(info.get("check_after_secs") or 2)))
+        req = urllib.request.Request(f"{base}/2/media/upload?command=STATUS&media_id={media}", headers=auth())
+        with urllib.request.urlopen(req, timeout=60) as r:
+            info = (json.loads(r.read()).get("data") or {}).get("processing_info")
+    else:
+        raise RuntimeError("X did not finish processing the video in time")
+    return _request(f"{base}/2/tweets", {"text": text, "media": {"media_ids": [media]}}, auth())["data"]["id"]
+
+
+def secrets_hex():
+    return os.urandom(8).hex()
 
 
 def _shots(image, alt, size):
@@ -669,6 +716,20 @@ def _published():
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if args[:1] == ["video"]:
+        # one post with a video, by hand (.github/workflows/social-video.yml): video FILE "text"; without
+        # publishing (SOCIAL_DRY_RUN or --dry-run) the login is checked and nothing is posted
+        path, text = args[1], args[2]
+        if weight(text) > LIMIT:
+            sys.exit(f"text too long: {weight(text)}/{LIMIT}")
+        dry = "--dry-run" in args or os.environ.get("SOCIAL_DRY_RUN") == "true"
+        user, scope = check_x(os.environ)
+        print(f"x: signed in as @{user}; video {Path(path).stat().st_size / 1e6:.1f} MB; text {weight(text)}/{LIMIT}")
+        if dry:
+            print(f"--- would post:\n{text}")
+            sys.exit(0)
+        print(f"x: posted video ({post_x_video(text, path, os.environ)})")
+        sys.exit(0)
     if args[:1] == ["post"]:
         sys.exit(0 if publish(_published(), dry_run="--dry-run" in args or os.environ.get("SOCIAL_DRY_RUN") == "true") else 1)
     from .build import build_context  # needs data/ and the build's dependencies

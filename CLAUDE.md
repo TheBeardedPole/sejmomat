@@ -485,6 +485,24 @@ Live on sejmomat.pl:
   simulator on the page (`static/gdyby.js`, data embedded as `#sim-data`, ballots from `dane/glosy/<s>.json`):
   quick moves (all absent with their clubs, only the losing side's, those in the hall) and any MP's vote cycled;
   checked in jsdom on 70-25 (losers 223:222, Sterczewski against 223:223, fails).
+- **Co gdyby?** (4 December 2026; the page above renamed, address kept): the simulator flips a whole club, or one of
+  its factions (a picker in each club's row), to one choice or back. **Factions** (`sejmomat/factions.py`,
+  `data/parties.json`, tests `tests/test_factions.py`): MPs grouped by party membership, present or past, checked by hand
+  against Polish Wikipedia's party articles (a source per faction, `checked` date): Lewica ex-SLD / ex-Wiosna / Wspólne
+  Jutro (ex-Razem), KO ex-Nowoczesna / ex-Inicjatywa Polska / Zieloni, PiS ex-Suwerenna Polska, Konfederacja Nowa Nadzieja /
+  Ruch Narodowy; the rest of each club is its rest (Połuboczek out of NN in November 2026: rest, per the owner). A faction
+  counts only while its MP votes with that club. "Frakcje w klubach" on the page: how often each faction's choice differed
+  from the rest of its club (other factions included; at least 2 voting each side, no quorum checks or ties): term to
+  4 December 2026, NN 4.4%, RN 4.2%, Wspólne Jutro 2.1%, Zieloni 1.3%, ex-SP 0.9%, ex-SLD 0.7%, ex-Wiosna 0.3%,
+  ex-Nowoczesna and ex-iPL 0. Review the file when an MP changes party or club.
+- **Bill posts on X, second look** (4 December 2026): both images a fixed 1200x1372 (each half of X's two-image layout),
+  content centred; the footer names the law's own page ("sejmomat.pl/2704", printed, not linked); an "O czym jest ustawa"
+  / "O czym był projekt" panel with the AI summary (whole sentences that fit) for every law that has one.
+  `social.post_x_video` and `python -m sejmomat.social video FILE "text"` post a video (X's chunked upload); not run yet.
+- **Stream, 4 December 2026:** the YouTube thumbnail is uploaded once per broadcast and picture (hash kept in
+  `~/.cache/sejmomat-live-thumbs.json`; restarts had hit uploadRateLimitExceeded); the club path merges a club's rename into
+  one row; Lewica red and Razem purple in the overlay; the chamber scene's legend lists every club by short code (KO, PiS,
+  R+, PSL, NL, Konf., PL2050, Centrum, Razem, KKP, Dem., niez.).
 - **MP tier list** (`tierlista.html`, menu Posłowie, 17 November 2026): `templates/tierlist.html`,
   `static/tierlist.js`, data `dane/tierlista.json` (the build: sitting MPs with club, district, voivodeship,
   birth date, terms since 1997). Categories renamed, recoloured, moved, added, removed (default S–F); MPs

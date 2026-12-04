@@ -93,8 +93,9 @@ BOX_MIN, BOX_MAX = 460, 820   # the caption box in the bottom left: its width, a
 STILL = 1.7          # seconds into its turn after which a card stops moving
 CARD_SCALE = 0.7     # cards are drawn at full size, then shrunk, so they stay out of the way
 # club colours as on the stats page (the brighter, dark-background set)
+# Lewica red and Razem purple (4 December 2026: the two pinks were hard to tell apart on the chamber scene)
 CLUBS = {"KO": "#f07a45", "PiS": "#4a90e8", "RozwojPlus": "#22c08a", "Polska2050": "#f2b01c", "Polska2050-TD": "#f2b01c",
-         "PSL-TD": "#2aa52a", "Lewica": "#e0457f", "Konfederacja": "#8f84ee", "Centrum": "#b39af0", "Razem": "#d063aa",
+         "PSL-TD": "#2aa52a", "Lewica": "#dc2f3c", "Konfederacja": "#8f84ee", "Centrum": "#b39af0", "Razem": "#a23bd0",
          "Demokracja": "#79acc4", "Republikanie": "#5a86d8", "Konfederacja_KP": "#a99cf0", "Kukiz15": "#9a9a9a"}
 
 
@@ -775,7 +776,7 @@ class Overlay:
         """The body of a club changer's card ("Ścieżka klubowa"): the name and how many changes, then a
         timeline, a row per club: its colour as a dot on a line, its name, when (one day: the date
         alone), the votes cast in it; the present club lit, "obecnie". card["rows"]: [{"club", "from",
-        "to", "votes", "rename", "now"}], dates as "YYYY-MM-DD"."""
+        "to", "votes", "now"}] (renames already merged by the stream), dates as "YYYY-MM-DD"."""
         months = ("sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru")
         day = lambda iso: f"{int(iso[8:10])} {months[int(iso[5:7]) - 1]} {iso[:4]}"
         month = lambda iso: f"{months[int(iso[5:7]) - 1]} {iso[:4]}"
@@ -795,9 +796,6 @@ class Overlay:
             name = "niezrzeszony" if r["club"] == "niez." else club_short(r["club"])
             d.text((line_x + 20, cy), name, font=f_club, fill="white" if r.get("now") else (215, 222, 235), anchor="lm")
             x = line_x + 20 + f_club.getlength(name) + 12
-            if r.get("rename"):
-                d.text((x, cy), "zmiana nazwy", font=f_when, fill=MUTED_TXT, anchor="lm")
-                x += f_when.getlength("zmiana nazwy") + 12
             when = day(r["from"]) if r["from"][:10] == r["to"][:10] else \
                 f"{month(r['from'])} – {'obecnie' if r.get('now') else month(r['to'])}"
             d.text((x, cy), when, font=f_when, fill=LIGHT_BLUE if r.get("now") else MUTED_TXT, anchor="lm")
@@ -1475,13 +1473,19 @@ class Overlay:
         st["drawn"] = max(st["drawn"], n)
         base = st["im"].copy()
         bd = ImageDraw.Draw(base)
-        # the legend, its figures rising with the seats
-        f = self.font(19, True)
+        # the legend, its figures rising with the seats; smaller type and gaps when every club is listed and
+        # it would not fit (measured with the final figures, so it does not shrink as they rise)
+        items, final = legend(p), legend(1)
+        size, gap = 19, 28
+        while size > 14 and 40 + sum(24 + self.font(size, True).getlength(lab) + gap for _, lab in final) > pw - 30:
+            size -= 1
+            gap = max(16, gap - 3)
+        f = self.font(size, True)
         x = 40
-        for colour, label in legend(p):
+        for colour, label in items:
             bd.rounded_rectangle((x, ph - 46, x + 16, ph - 30), 4, fill=colour + (255,))
             bd.text((x + 24, ph - 38), label, font=f, fill=(236, 238, 245), anchor="lm")
-            x += 24 + round(f.getlength(label)) + 28
+            x += 24 + round(f.getlength(label)) + gap
         done = side(bd, t) if side else True
         if t < 0.5:
             y0 += round((1 - ease_out_back(clamp(t / 0.5), 1.0)) * 40)
