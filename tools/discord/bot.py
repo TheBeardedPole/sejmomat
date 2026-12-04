@@ -4,6 +4,9 @@
 - Live indicator: every minute asks server/youtube-live.php whether @Sejmomat is on air; the
   indicator channel's name, the bot's "Streaming" status and, on going live, a post in #na-żywo
   pinging 🔔 Posiedzenia with a thread for the day.
+- Sejmowa liga (api/v1/fantasy/game.json, every FANTASY_EVERY): in #sejmowa-liga a new kolejka
+  (pinging 🔔 Liga), a reminder REMIND_BEFORE its lock, and once a kolejka's points are final its
+  best MP per position and the leaderboard's top 5 (server/fantasy.php?a=board).
 - AI summaries: reads the readers' requests (server/ai-request.php) every QUEUE_EVERY; each new bill
   goes to #zatwierdzanie-ai (Generuj / Odrzuć / Zablokuj) and to #prośby-o-streszczenia (👍 to add
   weight). /streszczenie <druk> asks from Discord. After "Generuj", tools/discord/summarize.py
@@ -53,6 +56,8 @@ GENERATIONS_PER_DAY = 15     # `claude -p` runs per day, whatever is clicked
 DISCORD_REQUESTS_PER_DAY = 3 # /streszczenie per member per day
 HOLD_WHILE_LIVE = True
 LIVE_ANNOUNCE_GAP = 2 * 3600 # no second "on air" ping within this after the last
+FANTASY_EVERY = 900
+REMIND_BEFORE = 24 * 3600    # the league's reminder before squads lock
 INDICATOR = {True: "🔴 NA ŻYWO", False: "⚫ transmisja offline"}
 
 log = logging.getLogger("sejmomat-discord")
@@ -269,7 +274,7 @@ class Bot(discord.Client):
             app = await self.application_info()
             self.owner_id = app.owner.id
         log.info("ready as %s, owner %s", self.user, self.owner_id)
-        for loop in (self.live_loop, self.queue_loop):
+        for loop in (self.live_loop, self.queue_loop, self.fantasy_loop):
             if not loop.is_running():
                 loop.start()
 
@@ -549,8 +554,84 @@ class Bot(discord.Client):
                 if r.get("state") == "held":
                     await self.generate(druk)
 
+    # --- Sejmowa liga
+
+    @tasks.loop(seconds=FANTASY_EVERY)
+    async def fantasy_loop(self):
+        channel = self.channel("sejmowa-liga") if "sejmowa-liga" in self.server["channels"] else None
+        if channel is None:
+            return
+        try:
+            game = await asyncio.to_thread(http_json, f"{SITE}/api/v1/fantasy/game.json")
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            log.warning("fantasy game.json: %s", e)
+            return
+        f = self.state.setdefault("fantasy", {})
+        first_run = "final" not in f
+        f.setdefault("final", [])
+        if first_run:   # do not post results of kolejki finished before the bot knew of them
+            f["final"] = [k["id"] for k in game.get("played") or [] if k.get("final")]
+        role = self.server["roles"].get("liga")
+        ping = f"<@&{role}> " if role else ""
+        mentions = discord.AllowedMentions(roles=True)
+        k = game.get("kolejka") if game.get("state") != "off" else None
+        if k and f.get("opened") != k["id"]:
+            f["opened"] = k["id"]
+            lock = datetime.fromisoformat(k["lock"])
+            await channel.send(f"🗳️ {ping}**Kolejka {k['number']} otwarta** (posiedzenie {self.days(k['dates'])}). "
+                               f"Składy zamykają się <t:{int(lock.timestamp())}:F> (<t:{int(lock.timestamp())}:R>).\n"
+                               f"{SITE}/fantasy", allowed_mentions=mentions)
+        if k and f.get("reminded") != k["id"]:
+            lock = datetime.fromisoformat(k["lock"])
+            left = lock.timestamp() - time.time()
+            if 0 < left <= REMIND_BEFORE:
+                f["reminded"] = k["id"]
+                await channel.send(f"⏰ {ping}Składy na kolejkę {k['number']} zamykają się <t:{int(lock.timestamp())}:R>. "
+                                   f"Ostatnia chwila na transfery i kapitana: {SITE}/fantasy", allowed_mentions=mentions)
+        for done in game.get("played") or []:
+            if done.get("final") and done["id"] not in f["final"]:
+                f["final"].append(done["id"])
+                await self.fantasy_results(channel, game, done)
+        save_state(self.state)
+
+    @staticmethod
+    def days(dates):
+        d = [datetime.fromisoformat(x) for x in dates]
+        months = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września",
+                  "października", "listopada", "grudnia"]
+        if len(d) == 1:
+            return f"{d[0].day} {months[d[0].month - 1]}"
+        return f"{d[0].day}–{d[-1].day} {months[d[-1].month - 1]}" if d[0].month == d[-1].month else \
+            f"{d[0].day} {months[d[0].month - 1]} – {d[-1].day} {months[d[-1].month - 1]}"
+
+    async def fantasy_results(self, channel, game, done):
+        try:
+            pts = await asyncio.to_thread(http_json, f"{SITE}/api/v1/fantasy/points/{done['id']}.json")
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            log.warning("fantasy points %s: %s", done["id"], e)
+            return
+        positions, names = pts.get("positions") or game.get("positions") or [], game.get("mps") or {}
+        best = []
+        for i, pos in enumerate(positions):
+            scored = [(m["p"][i], mp) for mp, m in (pts.get("mps") or {}).items() if len(m.get("p") or []) > i]
+            if scored:
+                top = max(p for p, _ in scored)
+                who = [names.get(mp, [mp, ""]) for p, mp in scored if p == top][:2]
+                best.append(f"**{pos}**: " + ", ".join(f"{n} ({c})" for n, c in who) + f" · {top} pkt")
+        lines = [f"🏁 **Kolejka {done['number']}: wyniki ostateczne**", "", "Najlepsi posłowie na pozycjach:", *best]
+        try:
+            board = (await asyncio.to_thread(http_json, f"{SITE}/srv/fantasy.php?a=board")).get("rows") or []
+        except (urllib.error.URLError, OSError, ValueError):
+            board = []
+        if board:
+            # "last" is the latest kolejka scored, which may already be the next one
+            lines += ["", "Ranking ogólny:"] + [f"{r['rank']}. {r['nick']}: {r['total']} pkt" for r in board[:5]]
+        lines += ["", f"{SITE}/fantasy"]
+        await channel.send("\n".join(lines)[:1990], allowed_mentions=discord.AllowedMentions.none())
+
     @live_loop.before_loop
     @queue_loop.before_loop
+    @fantasy_loop.before_loop
     async def _wait(self):
         await self.wait_until_ready()
 

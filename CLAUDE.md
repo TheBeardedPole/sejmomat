@@ -539,6 +539,9 @@ Live on sejmomat.pl:
   (`tools/discord/summarize.py`, Sonnet, no tools) after the owner's "Generuj", held while the stream is live,
   and on "Opublikuj" commits it to `data/ai/bills.json` and pushes with a deploy key. Limits: 10 open, 20 new a
   day, 15 summaries a day. "Zablokuj" adds the print to `data/ai/blocked.json`.
+  **#sejmowa-liga:** every 15 min the bot reads `api/v1/fantasy/game.json`: a new kolejka (ping 🔔 Liga), a reminder
+  24 h before squads lock, and when a kolejka's points turn final its best MP per position and the top 5 of
+  `fantasy.php?a=board` (results of kolejki finished before the bot first ran are skipped).
 
 Waiting on the owner:
 

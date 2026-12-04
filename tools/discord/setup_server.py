@@ -36,8 +36,9 @@ ROLES = [   # name, colour, hoisted, permissions beyond @everyone
     ("🔔 Posiedzenia", 0, False, 0),
     ("🔔 Sejmdle", 0, False, 0),
     ("🔔 Nowości", 0, False, 0),
+    ("🔔 Liga", 0, False, 0),
 ]
-PING_ROLES = {"posiedzenia": "🔔 Posiedzenia", "sejmdle": "🔔 Sejmdle", "nowosci": "🔔 Nowości"}
+PING_ROLES = {"posiedzenia": "🔔 Posiedzenia", "sejmdle": "🔔 Sejmdle", "liga": "🔔 Liga", "nowosci": "🔔 Nowości"}
 
 # Read-only for everyone (only moderators and the bot post), private (moderators only),
 # or open. The live indicator is a voice channel nobody joins: its name is the indicator.
@@ -67,6 +68,7 @@ LAYOUT = [
     ("🎮 GRY", None, [
         ("sejmdle", TEXT, "open", "Codzienne zagadki: sejmomat.pl/sejmdle"),
         ("twarze-w-minutę", TEXT, "open", "Wyniki i rekordy."),
+        ("sejmowa-liga", TEXT, "open", "Sejmowa liga (sejmomat.pl/fantasy): nowe kolejki, przypomnienia przed zamknięciem składów, wyniki."),
     ]),
     ("💬 SPOŁECZNOŚĆ", None, [
         ("ogólny", TEXT, "open", None),
@@ -268,6 +270,7 @@ def roles_message():
                         "Włącz albo wyłącz oznaczenia:\n"
                         "**Posiedzenia**: start transmisji i ważne głosowania\n"
                         "**Sejmdle**: nowa zagadka dnia\n"
+                        "**Liga**: nowa kolejka Sejmowej ligi i przypomnienie przed zamknięciem składów\n"
                         "**Nowości**: nowe funkcje sejmomat.pl"}],
             "components": [{"type": 1, "components": buttons}]}
 
