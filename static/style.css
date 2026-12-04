@@ -948,3 +948,48 @@ details.how .how-body p:last-child { margin-bottom: 0; }
 .timetable-peek { list-style: none; padding-left: 0; margin: 6px 0; font-size: .92rem; }
 .timetable-peek li { margin: 3px 0; padding-left: 3.4em; text-indent: -3.4em; }
 .timetable-peek .num { display: inline-block; width: 3.4em; text-indent: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* the chamber as an editable vote (static/chamber.js: Co gdyby?, predictions) */
+.chamber-box { position: relative; }
+.chamber-sim.sala-plan { width: 100%; max-width: none; }
+.chamber-sim rect { transition: opacity .15s, stroke-width .15s; }
+.chamber-sim rect.v-Y { fill: var(--y); }
+.chamber-sim rect.v-N { fill: var(--n); }
+.chamber-sim rect.v-A { fill: var(--a); }
+.chamber-sim rect.v-X { fill: color-mix(in srgb, var(--x) 45%, var(--surface)); }
+.chamber-sim rect.v-U { fill: var(--surface); stroke: var(--x); stroke-dasharray: 2 1.5; }
+.chamber-sim rect.moved { stroke: var(--text); stroke-width: 2; }
+.chamber-sim rect.off { opacity: .3; cursor: not-allowed; }
+.chamber-sim rect.dim { opacity: .22; }
+.chamber-sim rect.lit { stroke: var(--accent); stroke-width: 2.4; }
+.chamber-sim rect.picked { stroke: var(--accent); stroke-width: 3; }
+.chamber-sim rect:focus-visible { outline: none; stroke: var(--accent); stroke-width: 3; }
+.chamber-sim .chamber-extra { font-size: 12px; fill: var(--muted); }
+.chamber-tip, .chamber-menu { position: absolute; z-index: 5; transform: translate(-50%, calc(-100% - 10px));
+  background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .18); font-size: .85rem; line-height: 1.35; }
+.chamber-tip { padding: .4em .7em; pointer-events: none; white-space: nowrap; }
+.chamber-menu { padding: .6em .7em .7em; min-width: 15rem; }
+.chamber-menu-head { margin: 0 1.6em .5em 0; }
+.chamber-close { position: absolute; top: .2em; right: .35em; border: 0; background: none; font-size: 1.3rem; cursor: pointer; color: var(--muted); }
+.chamber-choices { display: flex; flex-wrap: wrap; gap: .35em; }
+.chamber-choices button { font: inherit; padding: .3em .75em; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+.chamber-choices button.v-Y { color: var(--y); } .chamber-choices button.v-N { color: var(--n); }
+.chamber-choices button.v-A { color: var(--a); } .chamber-choices button.v-X { color: var(--x); }
+.chamber-choices button.on { background: color-mix(in srgb, currentColor 14%, var(--surface)); border-color: currentColor; font-weight: 700; }
+.chamber-choices button.v-reset { color: var(--muted); }
+.chamber-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .4em; margin: .4em 0 .6em; font-size: .9rem; }
+.chamber-toolbar select, .chamber-toolbar button { font: inherit; padding: .25em .7em; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+.chamber-toolbar button.v-Y { color: var(--y); } .chamber-toolbar button.v-N { color: var(--n); }
+.chamber-toolbar button.v-A { color: var(--a); } .chamber-toolbar button.v-X { color: var(--x); }
+.chamber-legend { display: flex; flex-wrap: wrap; gap: .3em 1em; font-size: .8rem; color: var(--muted); margin-top: .3em; }
+.chamber-legend i { display: inline-block; width: .8em; height: .8em; border-radius: 3px; margin-right: .35em; vertical-align: -.05em; }
+@media (max-width: 640px) {
+  /* seats big enough to tap: the plan wider than the screen, scrolled sideways (as the home page's plan) */
+  .chamber-box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .chamber-sim.sala-plan { width: 760px; }
+  .chamber-tip { display: none; }
+  .chamber-menu { position: fixed; left: 0 !important; right: 0; bottom: 0; top: auto !important; transform: none;
+    border-radius: 14px 14px 0 0; padding: 1em 1em calc(1em + env(safe-area-inset-bottom)); }
+  .chamber-choices button { flex: 1 1 auto; padding: .6em .8em; }
+}

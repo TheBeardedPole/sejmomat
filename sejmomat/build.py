@@ -4,7 +4,7 @@ import json
 import re
 import shutil
 from collections import Counter, defaultdict
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from urllib.parse import quote
 from functools import cache
 
@@ -534,6 +534,42 @@ def build_context():
     faction_rows = factions.cohesion(all_votes, faction_data)
     sim_factions = {mp: [club, key] for mp, (club, key) in faction_data["of"].items()}
     faction_names = {f["key"]: f["name"] for c in faction_data["clubs"].values() for f in c["factions"]}
+    # predictions (przewiduj.html, static/predict.js): the upcoming sitting's bills to predict, and the final
+    # votes of the last months, so a prediction kept in the reader's browser can be checked against its result
+    predict_items = []
+
+    def predict_from(sitting_no, agenda_of, done):
+        for g in agenda_of["groups"]:
+            for item in g["items"]:
+                if not item.get("prints") or not item.get("root"):
+                    continue
+                text = item.get("text") or ""
+                low = text.lower()
+                rule = "THREE_FIFTHS" if ("weto" in low or "ponownego rozpatrzenia" in low or "ponowne rozpatrzenie" in low) else "SIMPLE_MAJORITY"
+                ai = ai_bills.get(item["root"]) or {}
+                predict_items.append({"root": item["root"], "sitting": sitting_no, "done": done, "n": item["n"], "title": text,
+                                      "prints": item["prints"], "rule": rule,
+                                      "ai": ai.get("summary") if ai.get("summary") and not ai.get("insufficient") else None})
+
+    # the upcoming sitting's items, and the last finished sitting's (so a prediction is still there to compare
+    # once its vote is in and the next agenda is out)
+    if upcoming:
+        predict_from(upcoming["number"], upcoming, False)
+    finished = [n for n in sitting_agendas if not upcoming or n < upcoming["number"]]
+    if finished:
+        predict_from(max(finished), sitting_agendas[max(finished)], True)
+    # a bill's result: its vote on the whole at the sitting it was predicted for (not an earlier motion to reject,
+    # where "za" was against the bill), keyed "<sitting>:<root>"
+    wanted = {(i["sitting"], str(i["root"])) for i in predict_items}
+    predict_results = {}
+    for v in all_votes:
+        key = (v["sitting"], str(v.get("bill")))
+        if key in wanted and v.get("ballots") and "całością" in (v.get("topic") or "").lower():
+            predict_results[f"{key[0]}:{key[1]}"] = {"s": v["sitting"], "n": v["votingNumber"], "date": v["date"][:10], "rule": v["majorityType"],
+                                                     "need": v["majorityVotes"], "yes": v["yes"], "no": v["no"], "abstain": v["abstain"],
+                                                     "topic": (v.get("topic") or "").strip()}
+    predict = {"sitting": upcoming["number"] if upcoming else None, "dates": upcoming["dates"] if upcoming else [],
+               "items": predict_items, "results": predict_results}
     mp_presence, club_presence = absences.presence(all_votes, absence_classes)
     mp_decided, club_decided = absences.tally(absence_found)
     for r in mp_rows:
@@ -551,6 +587,7 @@ def build_context():
                      "clubNames": {c: social.club_short(c) for v in all_votes for c in (v.get("ballots") or {})},
                      "factions": faction_rows, "factionsChecked": faction_data["checked"],
                      "simFactions": {"of": sim_factions, "names": faction_names}},
+        "predict": predict,
         "mps": mps, "clubs": clubs, "sittings": sittings, "by_id": by_id,
         "mp_rows": mp_rows, "mp_by_id": {r["mp"]["id"]: r for r in mp_rows}, "top_words": top_words, "gov_roles": gov_roles, "gov_people": gov_people,
         "club_rows": club_rows, "club_slug": club_slug, "professions": profession_table(mp_rows),
@@ -1101,6 +1138,7 @@ def _pages(ctx):
     yield "pending.html", "poprawki-oczekujace.html", {}
     yield "frozen.html", "zamrazarka.html", {}
     yield "vetoes.html", "weta.html", {}
+    yield "predict.html", "przewiduj.html", {}   # predict how the Sejm will vote on a bill (static/predict.js)
     yield "absences.html", "gdyby-wszyscy-byli.html", {}   # votes the MPs who did not vote would have turned
     yield "ai.html", "ai/index.html", {}
     for x in ctx["vetoes"]["vetoes"]:

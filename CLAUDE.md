@@ -495,6 +495,17 @@ Live on sejmomat.pl:
   from the rest of its club (other factions included; at least 2 voting each side, no quorum checks or ties): term to
   4 December 2026, NN 4.4%, RN 4.2%, Wspólne Jutro 2.1%, Zieloni 1.3%, ex-SP 0.9%, ex-SLD 0.7%, ex-Wiosna 0.3%,
   ex-Nowoczesna and ex-iPL 0. Review the file when an MP changes party or club.
+- **The chamber as a vote** (`static/chamber.js`, styles `.chamber-*` in `static/style.css`, 4 December 2026): the seating
+  plan (`dane/sala.json`) with each seat coloured by vote, a tooltip on hover, a click menu (za / przeciw / wstrz. /
+  nie gł. / back; a sheet at the bottom on phones, where the plan is 760 px wide and scrolls), a group of seats lit.
+  Used by "Co gdyby?" (above the club table, with a club / faction toolbar) and by **Przewiduj głosowanie**
+  (`przewiduj.html`, `templates/predict.html`, `static/predict.js`, menu Ustawy): the upcoming sitting's items with a
+  print (`predict.items`, AI summary, rule three fifths for a veto, else simple), MPs in office set by club, faction or
+  seat, quick starts (coalition for / opposition against, everyone for); kept in localStorage `sejmomat-przewidywania`
+  by root print and in a share link `#p=<root>.<run-length votes in MP id order>`, nothing sent. Once the bill's final
+  vote is in the build (`predict.results`, the last 120 days) the page shows the real result, whether the predicted one
+  matched, and the seats right among those predicted. `app.js` takes the first `.clubs-table` on a page as a vote's club
+  table: other tables must not use that class (the factions table is `.fac-table`).
 - **Bill posts on X, second look** (4 December 2026): both images a fixed 1200x1372 (each half of X's two-image layout),
   content centred; the footer names the law's own page ("sejmomat.pl/2704", printed, not linked); an "O czym jest ustawa"
   / "O czym był projekt" panel with the AI summary (whole sentences that fit) for every law that has one.

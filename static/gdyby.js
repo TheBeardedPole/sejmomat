@@ -33,6 +33,7 @@
   for (const v of VOTES) pick.append(el("option", { value: `${v.s}-${v.n}`, textContent: `${v.date.slice(0, 10)} · ${v.s}-${v.n} · ${v.topic || v.title}`.slice(0, 120) }));
 
   let vote, now, was, clubOf, names;   // the vote, MP -> choice now, MP -> choice cast, MP -> club
+  let plan, chamber, chamberWrap, group = "";   // the seating plan, the chamber (static/chamber.js), its toolbar's pick
   const open = new Set();               // clubs whose MPs are shown: kept open across redraws
 
   const passed = (y, n, a) => vote.rule === "SIMPLE_MAJORITY" ? y > n : vote.rule === "ABSOLUTE_MAJORITY" ? y > n + a : y >= vote.need;
@@ -86,11 +87,12 @@
         el("span", { className: "muted", textContent: ` · ${L.rules[vote.rule]} · ${L.really} ${ok0 ? L.passed : L.failed} ${t0.Y} : ${t0.N} : ${t0.A}` }),
         el("br"),
         el("span", { textContent: ok !== ok0 ? `${L.turned} (${L.changed}: ${changed})` : `${L.short}: ${short(t)}${changed ? ` · ${L.changed}: ${changed}` : ""}` })),
+      chamberWrap || null,
       el("div", { className: "sim-moves" },
         el("button", { type: "button", className: "btn2", textContent: L.moveAbsent, onclick: () => move("absent") }),
         el("button", { type: "button", className: "btn2", textContent: L.moveLosers, onclick: () => move("losers") }),
         el("button", { type: "button", className: "btn2", textContent: L.moveHall, onclick: () => move("hall") }),
-        el("button", { type: "button", className: "btn2 sim-reset", textContent: L.reset, onclick: () => { now = new Map(was); draw(); } })),
+        el("button", { type: "button", className: "btn2 sim-reset", textContent: L.reset, onclick: () => { for (const [mp, c] of was) now.set(mp, c); draw(); } })),
       el("div", { className: "table-scroll" }, el("table", { className: "clubs-table sim-clubs" },
         el("thead", {}, el("tr", {}, el("th", { textContent: L.club }), el("th"),
           ...[L.Y, L.N, L.A, L.X].map((h) => el("th", { className: "num", textContent: h })))),
@@ -147,6 +149,49 @@
             }));
           return [head, row];
         })))));
+    if (chamber) chamber.update();
+  };
+
+  // the chamber: built once per vote, recoloured on each redraw; its toolbar picks a club or a faction
+  // (its seats lit), then sets them all to one choice or back
+  const members = (key) => key.startsWith("f:")
+    ? [...now.keys()].filter((mp) => factionOf(mp, clubOf.get(mp)) === key.slice(2))
+    : key ? [...now.keys()].filter((mp) => clubOf.get(mp) === key.slice(2)) : [];
+  const buildChamber = () => {
+    group = "";
+    const clubs = [...new Set(clubOf.values())].sort((a, b) =>
+      [...clubOf.values()].filter((x) => x === b).length - [...clubOf.values()].filter((x) => x === a).length);
+    const facs = [...new Set([...now.keys()].map((mp) => factionOf(mp, clubOf.get(mp))).filter(Boolean))];
+    const select = el("select", { "aria-label": L.pickGroup, onchange: (e) => { group = e.target.value; chamber.light(members(group)); } },
+      el("option", { value: "", textContent: L.pickGroup }),
+      ...clubs.map((c) => el("option", { value: `c:${c}`, textContent: c === "niez." ? L.indep : (CLUB[c] || c) })),
+      ...facs.map((f) => el("option", { value: `f:${f}`, textContent: `${L.faction} ${FACT.names[f] || f}` })));
+    const setGroup = (code) => {
+      for (const mp of members(group)) {
+        if (why(mp) === "cannot" && was.get(mp) === "X") continue;
+        now.set(mp, code === "R" ? was.get(mp) : code);
+      }
+      draw();
+    };
+    const box2 = el("div");
+    chamberWrap = el("div", { className: "sim-chamber" },
+      el("div", { className: "chamber-toolbar" }, select,
+        ...["Y", "N", "A", "X"].map((k) => el("button", { type: "button", className: `v-${k}`, textContent: L[k], onclick: () => setGroup(k) })),
+        el("button", { type: "button", textContent: L.restoreClub, onclick: () => setGroup("R") })),
+      box2,
+      el("div", { className: "chamber-legend" }, ...["Y", "N", "A", "X"].map((k) =>
+        el("span", {}, el("i", { style: `background:${k === "X" ? "color-mix(in srgb, var(--x) 45%, var(--surface))" : `var(--${k.toLowerCase()})`}` }), L[k])),
+        el("span", { textContent: L.chamberHint })));
+    chamber = window.SejmChamber(box2, plan, {
+      state: now, was, voters: [...was.keys()], labels: { ...L, reset: L.restoreClub, close: L.close, extra: L.extraSeats },
+      info: (mp) => {
+        const f = factionOf(mp, clubOf.get(mp)), w = was.get(mp) === "X" ? L.why[why(mp)] : null;
+        const c = clubOf.get(mp);
+        return { name: names[mp] || `#${mp}`, club: c === "niez." ? L.indep : (CLUB[c] || c), extra: [f && FACT.names[f], w].filter(Boolean).join(" · ") };
+      },
+      disabled: (mp) => why(mp) === "cannot" && was.get(mp) === "X",
+      onSet: (mp, code) => { now.set(mp, code || was.get(mp)); draw(); },
+    });
   };
 
   const load = async (key) => {
@@ -155,7 +200,9 @@
     pick.value = `${v.s}-${v.n}`;
     out.replaceChildren(el("p", { className: "muted", textContent: L.loading }));
     try {
-      const [ballots, who] = await Promise.all([get(`${base}dane/glosy/${v.s}.json`), get(`${base}dane/poslowie.json`)]);
+      const [ballots, who, seats] = await Promise.all([get(`${base}dane/glosy/${v.s}.json`), get(`${base}dane/poslowie.json`),
+        get(`${base}dane/sala.json`).catch(() => null)]);
+      plan = seats;
       vote = v;
       names = who;
       open.clear();
@@ -165,6 +212,8 @@
         for (const k of ["Y", "N", "A", "X"]) for (const mp of groups[k] || []) { was.set(mp, k); clubOf.set(mp, club); }
       }
       now = new Map(was);
+      chamber = chamberWrap = null;
+      if (plan && window.SejmChamber) buildChamber();
       draw();
     } catch (e) {
       out.replaceChildren(el("p", { className: "muted", textContent: L.failedLoad }));

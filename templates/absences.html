@@ -73,6 +73,7 @@
   <li>{{ _("Wybierz głosowanie z listy albo użyj linku „symuluj” przy głosowaniu w tabelach niżej.") }}</li>
   <li>{{ _("Dodaj nieobecnych jednym przyciskiem: „Nieobecni głosują jak ich kluby” dodaje wszystkich, „Tylko nieobecni przegranej strony” tylko tych z klubów, które przegrały, a „Obecni na sali głosują jak kluby” posłów, którzy byli na sali i nie głosowali. Każdy z nich głosuje tak jak większość jego klubu.") }}</li>
   <li>{{ _("Rozwiń klub, żeby zobaczyć jego posłów. Każdy poseł to przycisk: kolejne wybranie zmienia jego głos na za, przeciw, wstrzymał się, nie głosował.") }}</li>
+  <li>{{ _("Na planie sali każde miejsce to poseł w kolorze jego głosu. Najedź na miejsce, żeby zobaczyć, kto to; kliknij, żeby zmienić głos. Nad planem możesz zaznaczyć cały klub albo frakcję i przestawić ją jednym przyciskiem.") }}</li>
   <li>{{ _("Wynik nad tabelą liczy się na bieżąco: obok zobaczysz prawdziwy wynik i ile głosów brakuje do zmiany. Liczby z plusem i minusem w tabeli to różnica względem prawdziwego głosowania. „Przywróć” wraca do prawdziwych głosów.") }}</li>
 </ol>
 <p>{{ _("Kolory: zielony za, czerwony przeciw, żółty wstrzymał się, szary nie głosował. Pogrubiony poseł ma zmieniony głos. Kropka po nazwisku: był na sali i nie głosował. Przekreślony: nie mógł głosować (pomijamy go).") }}</p>
@@ -86,11 +87,14 @@
      "loading": _("Wczytuję głosy…"), "failedLoad": _("Nie udało się wczytać głosów."),
      "why": {"absent": _("nieobecny"), "hall": _("na sali, bez głosu"), "left": _("opuścił salę"), "cannot": _("nie mógł głosować")},
      "wholeClub": _("Cały klub:"), "restoreClub": _("przywróć"), "faction": _("frakcja"),
+     "pickGroup": _("Zaznacz klub albo frakcję"), "close": _("Zamknij"), "extraSeats": _("Głosowali, a nie zasiadają już w Sejmie:"),
+     "chamberHint": _("Kliknij miejsce, żeby zmienić głos posła."),
      "rules": {"SIMPLE_MAJORITY": _("większość zwykła"), "ABSOLUTE_MAJORITY": _("większość bezwzględna"), "STATUTORY_MAJORITY": _("większość ustawowa")}} | tojson }}'>
   <label class="sim-pick">{{ _("Głosowanie") }} <select id="sim-vote"></select></label>
   <div id="sim-out"><p class="muted">{{ _("Wczytuję głosy…") }}</p></div>
 </div>
 <script type="application/json" id="sim-data">{{ absences.sim | tojson }}</script>
+<script src="{{ site_root }}static/chamber.js?v={{ static_version('chamber.js') }}" defer></script>
 <script src="{{ site_root }}static/gdyby.js?v={{ static_version('gdyby.js') }}" defer></script>
 
 <h2>{{ _("Najbliższe głosowania") }}</h2>
@@ -181,7 +185,7 @@
 <p>{{ _("W każdym głosowaniu bierzemy wybór frakcji (za, przeciw albo wstrzymanie: to, co wybrała większość jej głosujących posłów) i wybór reszty klubu, razem z innymi frakcjami. Liczymy głosowania, w których głosowało co najmniej dwóch posłów z każdej strony, bez głosowań kworum i bez remisów wewnątrz strony. Poseł liczy się z frakcją tylko wtedy, gdy głosował jako członek tego klubu.") }}</p>
 <p>{{ _("Skąd są dane? Członkostwo w partiach sprawdziliśmy ręcznie w artykułach Wikipedii o partiach (źródło przy każdej frakcji), stan na") }} {{ absences.factionsChecked }}. {{ _("Jeśli ktoś jest przypisany błędnie, napisz do nas.") }}</p>
 {% endcall %}
-<div class="table-scroll"><table class="clubs-table">
+<div class="table-scroll"><table class="fac-table">
   <thead><tr><th>{{ _("Klub") }}</th><th>{{ _("Frakcja") }}</th><th class="num">{{ _("posłów") }}</th><th class="num">{{ _("głosowań") }}</th><th class="num">{{ _("inaczej niż reszta klubu") }}</th></tr></thead>
   <tbody>
   {% for f in facs | sort(attribute="rate", reverse=true) %}

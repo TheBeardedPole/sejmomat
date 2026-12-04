@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "_macros.html" import how, crumbs %}
+{% from "_section_nav.html" import section_nav with context %}
+{# Predict a vote (static/predict.js, static/chamber.js): a bill from the upcoming sitting's agenda, each club, faction
+   or MP set on the seating plan; kept in the reader's browser and shared by link, nothing sent. Once the Sejm votes,
+   the prediction is set against the result (predict.results, from the build). #}
+{% block title %}{{ _("Przewiduj głosowanie") }}{% endblock %}
+{% block description %}{{ _("Przewidź, jak zagłosuje Sejm: ustaw kluby, frakcje i posłów na planie sali, sprawdź wynik i porównaj go z prawdziwym głosowaniem.") }}{% endblock %}
+{% block content %}
+{{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))], _("Przewiduj głosowanie")) }}
+<style>
+  .pred-pick { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; margin: .6em 0; }
+  .pred-pick select { font: inherit; max-width: 100%; padding: .3em .5em; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+  .pred-result { padding: .7em .9em; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: .6em 0; }
+  .pred-result.pass b.res { color: var(--y); } .pred-result.fail b.res { color: var(--n); }
+  .pred-result .bar { height: 12px; margin: .45em 0 .2em; }
+  .pred-check { padding: .7em .9em; border-radius: 12px; margin: .6em 0; background: color-mix(in srgb, var(--accent) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); }
+  .pred-actions { display: flex; flex-wrap: wrap; gap: .4em; margin: .6em 0; }
+  .pred-ai { font-size: .92em; color: var(--muted); margin: .3em 0 .2em; }
+</style>
+<h1>{{ _("Przewiduj głosowanie") }}</h1>
+{{ section_nav("bills", "przewiduj.html") }}
+<p>{{ _("Wybierz ustawę z porządku najbliższego posiedzenia i ustaw, jak zagłosują kluby, frakcje i posłowie. Wynik liczy się na bieżąco. Po głosowaniu w Sejmie zobaczysz, ile miejsc udało Ci się trafić.") }}</p>
+{% call how(_("Jak to działa?")) %}
+<ol>
+  <li>{{ _("Wybierz ustawę. Większość potrzebną do przyjęcia ustawiamy według rodzaju głosowania (zwykła albo trzy piąte przy wecie); możesz ją zmienić.") }}</li>
+  <li>{{ _("Nad planem sali zaznacz klub albo frakcję i ustaw jej głos jednym przyciskiem. Pojedynczego posła zmienisz, klikając jego miejsce.") }}</li>
+  <li>{{ _("Miejsca bez typu są obramowane. Wynik liczy tylko ustawione głosy.") }}</li>
+  <li>{{ _("Typ zapisuje się w Twojej przeglądarce (nic nie wysyłamy). Link „Udostępnij” zawiera cały typ, więc możesz go wysłać znajomym.") }}</li>
+  <li>{{ _("Gdy Sejm zagłosuje, pod wynikiem pojawi się porównanie: wynik prawdziwy i liczba trafionych miejsc.") }}</li>
+</ol>
+{% endcall %}
+{% if predict["items"] %}
+<div id="pred" data-site="{{ site_root }}" data-root="{{ root }}" data-clubs='{{ absences.clubNames | tojson }}'
+  data-factions='{{ absences.simFactions | tojson }}'
+  data-labels='{{ {"Y": _("za"), "N": _("przeciw"), "A": _("wstrz."), "X": _("nie gł."), "?": _("bez typu"),
+     "passed": _("przyjęta"), "failed": _("odrzucona"), "unset": _("bez typu"), "pickGroup": _("Zaznacz klub albo frakcję"),
+     "faction": _("frakcja"), "indep": _("niezrzeszeni"), "clear": _("wyczyść"), "close": _("Zamknij"), "reset": _("bez typu"),
+     "share": _("Udostępnij"), "copied": _("Link skopiowany"), "resetAll": _("Zacznij od nowa"), "coalition": _("Koalicja za, opozycja przeciw"),
+     "allYes": _("Wszyscy za"), "chamberHint": _("Kliknij miejsce, żeby ustawić głos posła."), "rule": _("Większość:"),
+     "need": _("do przyjęcia potrzeba"), "votesShort": _("głosów"), "summary": _("O czym jest projekt (streszczenie AI)"),
+     "actual": _("Prawdziwy wynik"), "hit": _("Trafione miejsca"), "of": _("z"), "showActual": _("Pokaż prawdziwe głosy"), "showMine": _("Pokaż mój typ"),
+     "rightResult": _("Wynik trafiony"), "wrongResult": _("Wynik nietrafiony"), "fromLink": _("Typ z linku. Zmień coś, żeby zapisać go jako swój."),
+     "rules": {"SIMPLE_MAJORITY": _("zwykła"), "ABSOLUTE_MAJORITY": _("bezwzględna"), "THREE_FIFTHS": _("trzy piąte (weto)")},
+     "point": _("pkt"), "print": _("druk"), "sitting": _("posiedzenie"), "doneTag": _("po głosowaniach"), "nextTag": _("najbliższe")} | tojson }}'>
+  <div class="pred-pick">
+    <label>{{ _("Ustawa") }} <select id="pred-item"></select></label>
+    <label>{{ _("Większość:") }} <select id="pred-rule"></select></label>
+  </div>
+  <div id="pred-out"><p class="muted">{{ _("Wczytuję plan sali…") }}</p></div>
+</div>
+<script type="application/json" id="pred-data">{{ predict | tojson }}</script>
+<script src="{{ site_root }}static/chamber.js?v={{ static_version('chamber.js') }}" defer></script>
+<script src="{{ site_root }}static/predict.js?v={{ static_version('predict.js') }}" defer></script>
+{% else %}
+<p class="muted">{{ _("Porządek najbliższego posiedzenia nie jest jeszcze znany. Zajrzyj, gdy Sejm go opublikuje.") }}</p>
+{% endif %}
+{% endblock %}
