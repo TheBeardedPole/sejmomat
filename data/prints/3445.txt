@@ -1,0 +1,1033 @@
+                                                                       Druk nr 3445
+                                                                 Warszawa, 2 grudnia 2026 r.
+            SEJM
+RZECZYPOSPOLITEJ POLSKIEJ
+          X kadencja
+    Prezes Rady Ministrów
+       RM-0610-208-26
+
+
+                                                              Pan
+                                                              Włodzimierz Czarzasty
+                                                              Marszałek Sejmu
+                                                              Rzeczypospolitej Polskiej
+
+
+
+
+        Szanowny Panie Marszałku,
+       na podstawie art. 118 ust. 1 Konstytucji Rzeczypospolitej Polskiej przedstawiam
+ Sejmowi Rzeczypospolitej Polskiej projekt ustawy
+
+
+ - o zmianie ustawy o infrastrukturze informacji
+   przestrzennej.
+
+         Do prezentowania stanowiska Rządu w tej sprawie w toku prac parlamentarnych
+ został upoważniony Minister Finansów i Gospodarki.
+
+
+                                                           Z poważaniem
+                                                            Donald Tusk
+                                            /podpisano kwalifikowanym podpisem elektronicznym/
+
+
+
+
+              Tłoczono z polecenia Marszałka Sejmu Rzeczypospolitej Polskiej
+                                                                                    Projekt
+                                             U S T AWA
+
+                                               z dnia
+
+                  o zmianie ustawy o infrastrukturze informacji przestrzennej
+
+
+     Art. 1. W ustawie z dnia 4 marca 2010 r. o infrastrukturze informacji przestrzennej
+(Dz. U. z 2025 r. poz. 242) wprowadza się następujące zmiany:
+1)   w art. 13 po ust. 2 dodaje się ust. 2a w brzmieniu:
+          „2a. Informacje objęte ewidencją, o której mowa w ust. 2, są udostępniane przez
+     Głównego Geodetę Kraju za pośrednictwem interfejsu programistycznego aplikacji
+     (API).”;
+2)   w art. 21:
+     a)   w ust. 2 pkt 1 otrzymuje brzmienie:
+          „1) formułowanie opinii i wniosków dotyczących:
+                  a)   rozwoju i funkcjonowania infrastruktury, w tym jej kompletności pod
+                       względem tematycznym, obszarowym i zmienności w czasie,
+                  b)   kierunkowych założeń rozwoju infrastruktury,
+                  c)   strategicznych kierunków, wytycznych lub rekomendacji w zakresie
+                       dostosowania infrastruktury do wymagań wynikających z horyzontalnych
+                       regulacji Unii Europejskiej;”,
+     b)   uchyla się ust. 3,
+     c)   po ust. 3 dodaje się ust. 3a w brzmieniu:
+                  „3a. Podstawą działania Rady w danym roku kalendarzowym jest roczny plan
+          pracy Rady zatwierdzony przez ministra właściwego do spraw budownictwa,
+          planowania i zagospodarowania przestrzennego oraz mieszkalnictwa.”,
+     d)   ust. 4 otrzymuje brzmienie:
+                  „4. Przewodniczący Rady przekazuje ministrowi właściwemu do spraw
+          budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa:
+          1)      projekt rocznego planu pracy Rady w terminie do dnia 30 listopada roku
+                  poprzedzającego rok, którego dotyczy plan;
+          2)      sprawozdanie z działalności Rady za rok poprzedni w terminie do dnia 31
+                  stycznia każdego roku.”,
+     e)   po ust. 4 dodaje się ust. 4a w brzmieniu:
+                                               –2–
+
+
+                  „4a.   Minister    właściwy     do    spraw       budownictwa,      planowania
+          i zagospodarowania przestrzennego oraz mieszkalnictwa zatwierdza roczny plan
+          pracy Rady w terminie do dnia 31 grudnia roku poprzedzającego rok, którego
+          dotyczy plan.”,
+     f)   ust. 5 otrzymuje brzmienie:
+                  „5. Roczny plan pracy Rady, o którym mowa w ust. 3a, oraz sprawozdanie,
+          o którym mowa w ust. 4 pkt 2, udostępnia się w Biuletynie Informacji Publicznej
+          urzędu obsługującego ministra właściwego do spraw budownictwa, planowania
+          i zagospodarowania przestrzennego oraz mieszkalnictwa.”;
+3)   w art. 22:
+     a)   w ust. 1 pkt 8 otrzymuje brzmienie:
+          „8) przedstawiciele ministrów, o których mowa w art. 3 pkt 7 lit. a−f, w randze
+                  dyrektora lub zastępcy dyrektora komórki organizacyjnej urzędu obsługującego
+                  ministra, wyznaczeni przez tych ministrów;”,
+     b)   po ust. 2 dodaje się ust. 2a w brzmieniu:
+                  „2a. Członek Rady może upoważnić inną osobę do udziału w posiedzeniu Rady
+          w swoim zastępstwie. Upoważnienia udziela się w formie pisemnej. Jeżeli w treści
+          upoważnienia nie ma odmiennego zastrzeżenia, upoważnienie umocowuje osobę
+          upoważnioną do wyrażania stanowiska w imieniu zastępowanego członka Rady oraz
+          w jego imieniu brania udziału w głosowaniu na posiedzeniu Rady, którego dotyczy
+          to upoważnienie.”,
+     c)   ust. 3 i 4 otrzymują brzmienie:
+                  „3. Przewodniczącym Rady jest Główny Geodeta Kraju. Minister właściwy do
+          spraw budownictwa, planowania i zagospodarowania przestrzennego oraz
+          mieszkalnictwa       na    wniosek     Głównego         Geodety     Kraju    powołuje
+          wiceprzewodniczącego Rady spośród jej członków oraz udostępnia informację
+          o składzie     osobowym     Rady   w   Biuletynie      Informacji   Publicznej   urzędu
+          obsługującego tego ministra.
+                  4. Obsługę administracyjną prac Rady zapewnia Główny Urząd Geodezji
+          i Kartografii.”.
+
+     Art. 2. 1. Z dniem wejścia w życie niniejszej ustawy tracą moc powołania, o których
+mowa w art. 22 ust. 3 ustawy zmienianej w art. 1.
+     2. W terminie 30 dni od dnia wejścia w życie niniejszej ustawy:
+                                            –3–
+
+
+1)   ministrowie, o których mowa w art. 3 pkt 7 lit. a−f ustawy zmienianej w art. 1, wyznaczą
+     przedstawicieli, o których mowa w art. 22 ust. 1 pkt 8 ustawy zmienianej w art. 1 w
+     brzmieniu nadanym niniejszą ustawą,
+2)   Komisja Wspólna Rządu i Samorządu Terytorialnego wyznaczy przedstawicieli,
+     o których mowa w art. 22 ust. 1 pkt 9 ustawy zmienianej w art. 1,
+3)   minister   właściwy   do    spraw   budownictwa,    planowania      i   zagospodarowania
+     przestrzennego oraz mieszkalnictwa powoła przedstawicieli, o których mowa w art. 22
+     ust. 1 pkt 10 ustawy zmienianej w art. 1
+– uwzględniając zadania Rady Infrastruktury Informacji Przestrzennej, zwanej dalej „Radą”,
+o których mowa w art. 21 ust. 2 ustawy zmienianej w art. 1 w brzmieniu nadanym niniejszą
+ustawą.
+
+     Art. 3. 1. Przewodniczący    Rady    przekaże   ministrowi   właściwemu       do    spraw
+budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa w terminie
+3 miesięcy od dnia wejścia w życie ustawy plan pracy Rady na 2027 r. z propozycjami zmian,
+uwzględniającymi zadania Rady, o których mowa w art. 21 ust. 2 ustawy zmienianej w art. 1
+w brzmieniu nadanym niniejszą ustawą.
+     2. Minister właściwy do spraw budownictwa, planowania i zagospodarowania
+przestrzennego oraz mieszkalnictwa zatwierdzi plan pracy Rady na 2027 r. uwzględniający
+propozycje zmian, o których mowa w ust. 1, w terminie miesiąca od dnia jego przekazania.
+
+     Art. 4. Dotychczasowe przepisy wykonawcze wydane na podstawie art. 22 ust. 6 ustawy
+zmienianej w art. 1 tracą moc z dniem wejścia w życie przepisów wykonawczych wydanych
+na podstawie art. 22 ust. 6 ustawy zmienianej w art. 1 w brzmieniu nadanym niniejszą ustawą,
+jednak niepóźniej niż po upływie 6 miesięcy od dnia wejścia w życie niniejszej ustawy.
+
+     Art. 5. Ustawa wchodzi w życie po upływie 14 dni od dnia ogłoszenia.
+                                        UZASADNIENIE
+
+Potrzeba nowelizacji ustawy z dnia 4 marca 2010 r. o infrastrukturze informacji przestrzennej
+(Dz. U. z 2025 r. poz. 242), zwanej dalej „ustawą o IIP”, spowodowana jest koniecznością
+dostosowania części przepisów związanych z działaniem i organizacją Rady Infrastruktury
+Informacji Przestrzennej, zwanej dalej „Radą”, do realnych warunków jej funkcjonowania.
+Podstawą działania Rady są przepisy art. 21-22 ustawy o IIP, która implementuje przepisy
+dyrektywy 2007/2/WE Parlamentu Europejskiego i Rady z dnia 14 marca 2007 r.
+ustanawiającej infrastrukturę informacji przestrzennej we Wspólnocie Europejskiej (INSPIRE)
+(Dz. Urz. UE L 108 z 25.04.2007, str.1, z późn. zm.). Należy mieć na uwadze, że sama
+dyrektywa nie zawiera jednak w swojej treści postanowień dotyczących ustanowienia
+i funkcjonowania tego typu ciała doradczego.
+
+Zgodnie z przepisami art. 22 ustawy o IIP w skład Rady wchodzą:
+
+ 1)    Główny Geodeta Kraju;
+
+ 2)    Główny Geolog Kraju;
+
+ 3)    Generalny Dyrektor Ochrony Środowiska;
+
+ 4)    Główny Inspektor Ochrony Środowiska;
+
+ 5)    Prezes Państwowego Gospodarstwa Wodnego Wody Polskie;
+
+ 6)    Prezes Głównego Urzędu Statystycznego;
+
+ 7)    Szef Biura Hydrograficznego Marynarki Wojennej;
+
+ 8)    przedstawiciele innych organów administracji rządowej w randze sekretarza lub
+       podsekretarza stanu wyznaczeni przez Prezesa Rady Ministrów na wniosek ministra
+       właściwego do spraw budownictwa, planowania i zagospodarowania przestrzennego
+       oraz mieszkalnictwa;
+
+ 9)    czterej przedstawiciele jednostek samorządu terytorialnego wyznaczeni przez Komisję
+       Wspólną Rządu i Samorządu Terytorialnego;
+
+ 10)   czterej przedstawiciele instytucji naukowych lub organizacji pozarządowych powołani
+       przez ministra właściwego do spraw budownictwa, planowania i zagospodarowania
+       przestrzennego oraz mieszkalnictwa.
+
+Rada działa przy ministrze właściwym do spraw budownictwa, planowania i zagospodarowania
+przestrzennego oraz mieszkalnictwa i jest jego organem opiniodawczo-doradczym.
+Art. 1 pkt 1 projektu ustawy
+
+Doprecyzowano kwestię techniczną, że informacje objęte ewidencją zbiorów oraz usług danych
+przestrzennych, o której mowa w ust. 2 ustawy o IIP, są udostępniane za pośrednictwem
+interfejsu programistycznego aplikacji (API).
+
+Korzystanie z API zapewnia otwarty, bezkosztowy i automatyczny dostęp dla każdego
+zainteresowanego do aktualnych danych i umożliwia ich ponowne wykorzystanie.
+W przypadku ewidencji zbiorów oraz usług danych przestrzennych objętych infrastrukturą,
+zwaną dalej „ewidencją”, ma to kluczowe znaczenie, gdyż wykazywane w ewidencji usługi dla
+zbiorów danych przestrzennych są podłączane i wykorzystywane w gminnych, powiatowych i
+wojewódzkich systemach informacji przestrzennej.
+
+Udostępnianie aktualnych adresów usług za pośrednictwem API będzie korzystne z punktu
+widzenia aktualności danych w systemach informacji przestrzennej na różnych poziomach
+administracji publicznej, a także będzie sprzyjało rozwojowi branży geoinformatycznej, dla
+której kluczowy jest dostęp do najbardziej aktualnych danych przez m.in. usługi WFS
+wykazywane w ewidencji. Udostępnianie danych za pośrednictwem API umożliwi ich
+wykorzystanie w innych systemach teleinformatycznych (m.in. w Systemie Rejestru
+Urbanistycznego), a także w ramach rozwoju otwartego oprogramowania geoinformacyjnego
+(np. wtyczki do oprogramowania QGIS), co docelowo przyczyni się do zwiększenia
+wykorzystania ewidencji oraz poprawy jakości danych.
+
+Mając na uwadze, że dane w ewidencji ulegają zmianom w czasie wydaje się, że jest to
+właściwy sposób zapewnienia dostępu do aktualnych danych zgodnie z art. 24 ustawy z dnia
+11 sierpnia 2021 r. o otwartych danych i ponownym wykorzystywaniu informacji sektora
+publicznego (Dz. U. z 2023 r. poz. 1524).
+
+Art. 1 pkt 2 lit. c–f oraz art. 3 projektu ustawy
+
+Celem zwiększenia nadzoru przez ministra właściwego do spraw budownictwa, planowania
+i zagospodarowania przestrzennego oraz mieszkalnictwa nad funkcjonowaniem Rady
+wprowadzono przepisy dotyczące zatwierdzenia przez ww. ministra rocznego planu pracy
+Rady. Określono także termin przekazania ministrowi ww. planu oraz sprawozdania z jego
+realizacji, a także termin zatwierdzenia przedmiotowego sprawozdania przez ministra.
+Obecnie, mimo że Rada jest organem opiniodawczo-doradczym ministra właściwego do spraw
+budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa, nie ma on
+wpływu na zadania realizowane przez Radę w ramach planu pracy.
+
+
+                                                2
+Art. 1 pkt 2 lit. a projektu ustawy
+
+Zadania Rady zostały opisane w art. 21 ust. 2 ustawy o IIP i należy do nich obecnie:
+
+1) opiniowanie, na wniosek ministra właściwego do spraw budownictwa, planowania
+    i zagospodarowania przestrzennego oraz mieszkalnictwa, projektów aktów prawnych,
+    standardów, przedsięwzięć organizacyjnych, naukowych i edukacyjnych, planów
+    i sprawozdań dotyczących infrastruktury, w tym dotyczących koordynacji i współdziałania
+    oraz kontaktów z Komisją Europejską;
+
+2) występowanie z inicjatywami dotyczącymi usprawnienia infrastruktury pod względem
+    organizacyjnym i technicznym oraz rozszerzenia jej zakresu tematycznego.
+
+Doświadczenia Ministerstwa Rozwoju i Technologii związane z pracą, funkcjonowaniem
+i realizacją bieżących zadań Rady, powodują konieczność aktualizacji ich zakresu i kierunku.
+Rada jest organem opiniodawczo-doradczym ministra właściwego do spraw budownictwa,
+planowania i zagospodarowania przestrzennego oraz mieszkalnictwa, a więc obecnie Ministra
+Finansów i Gospodarki, i powinna realizować zadania, które będą pomocne ministrowi
+w realizacji przypisanych mu zadań ustawowych, a więc zadania koordynacji tworzenia,
+utrzymywania i rozwijania infrastruktury informacji przestrzennej, o których mowa w art. 18
+ust. 1 ustawy o IIP.
+
+Obecnie przypisane przez ustawę zadania Rady nie były przez nią w praktyce realizowane –
+właściwy minister nie występował do Rady o zaopiniowanie projektów dokumentów oraz
+planów i sprawozdań dotyczących infrastruktury, z uwagi na fakt, że Rada obraduje tylko kilka
+razy w oku (średnio raz na kwartał), a organy wiodące otrzymują przedmiotowe dokumenty do
+opiniowania w ramach pracy Rady Ministrów podczas uzgodnień międzyresortowych na okres
+od kilku do kilkunastu dni. Ponadto od momentu przejęcia przez ministra właściwego do spraw
+budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa zadania
+koordynacji infrastruktury informacji przestrzennej, a więc od 2018 r., Rada ani razu nie
+wystąpiła do ministra z propozycjami inicjatyw dotyczących usprawnienia infrastruktury
+informacji przestrzennej. Mając na względzie powyższe należy stwierdzić, że Rada nie
+realizuje swoich zadań ustawowych.
+
+Proponuje się zatem nałożenie na Radę zadań bardziej merytorycznych, które pozwalałyby na
+diagnozę faktycznego rozwoju infrastruktury informacji przestrzennej w kraju oraz
+weryfikowałyby dotychczasowe kierunki działania i tworzenia infrastruktury informacji
+przestrzennej. Celem ulepszania i dalszego rozwoju infrastruktury jest przede wszystkim
+
+
+                                              3
+wyznaczanie nowych kierunków i występowanie z inicjatywami dotyczącymi jej usprawnienia
+zarówno pod względem organizacyjnym i technicznym jak i być może rozszerzenia jej zakresu
+tematycznego, i tym w opinii ustawodawcy powinna zajmować się Rada. Mając na względzie
+powyższe, zaproponowano w projekcie ustawy zastąpienie obecnego zadania opiniowania
+dokumentów i przedsięwzięć – nowymi zadaniami merytorycznymi oraz pozostawiono Radzie
+możliwość występowania z inicjatywami dotyczącymi usprawnienia infrastruktury, zawartą w
+art. 21 ust. 2 pkt 2 ustawy o IIP.
+
+Do zadań Rady należeć będzie:
+
+1) formułowanie opinii i wniosków dotyczących:
+
+     a)        rozwoju i funkcjonowania infrastruktury, w tym jej kompletności pod względem
+          tematycznym, obszarowym i zmienności w czasie,
+
+     b)        kierunkowych założeń rozwoju infrastruktury,
+
+     c)        strategicznych    kierunków,   wytycznych   lub   rekomendacji   w   zakresie
+          dostosowania infrastruktury do wymagań wynikających z horyzontalnych regulacji
+          Unii Europejskiej;
+
+2) występowanie z inicjatywami dotyczącymi usprawnienia infrastruktury pod względem
+    organizacyjnym i technicznym oraz rozszerzenia jej zakresu tematycznego.
+
+Dodatkowo w związku z zastąpieniem zawartego w art. 21 ust. 2 pkt 1 ustawy o IIP zadania
+opiniowania dokumentów i przedsięwzięć nowymi zadaniami, dokonano uchylenia ust. 3
+w przedmiotowej jednostce redakcyjnej, która zawierała bezpośrednie odesłanie do
+zmienianego przepisu.
+
+Art. 1 pkt 3 lit. a i b projektu ustawy
+
+Obowiązujące przepisy ustawy o IIP nie umożliwiają uczestnictwa w posiedzeniach Rady
+i głosowania nad podejmowanymi uchwałami przez osoby upoważnione przez członków Rady
+w przypadku ich absencji na poszczególnych posiedzeniach. Członkami Rady są osoby
+piastujące funkcje naczelnych organów centralnych oraz wyznaczeni przez Prezesa Rady
+Ministrów sekretarze i podsekretarze stanu z poszczególnych resortów, jednak dotychczasowa
+praktyka pokazuje, że co do zasady w posiedzeniach Rady uczestniczą zamiast nich osoby w
+randze dyrektorów/zastępców dyrektorów departamentów, naczelników wydziałów lub
+upoważnieni przez kierownictwo przedstawiciele organów centralnych. Sporządzane listy
+obecności na posiedzeniach Rady wskazują na ciągłe absencje w posiedzeniach wyznaczonych
+
+
+                                              4
+przepisami członków Rady zarówno poszczególnych resortów jak i innych organów
+centralnych. Należy zatem przyjąć, że faktyczna ranga posiedzeń Rady nie odpowiada
+przepisom ustawy o IIP.
+
+Biorąc powyższe pod uwagę, zaproponowano dostosowanie przepisów dotyczących
+funkcjonowania Rady do realnych warunków związanych z jej działaniem i organizacją, które
+uproszczą dotychczasowe regulacje, a co za tym idzie spowodują lepszą i prostszą organizację
+pracy Rady.
+
+Ponadto po analizie aktów prawnych regulujących kwestie działania Rady należy stwierdzić,
+iż udzielane dotąd przez członków Rady upoważnienia do wyrażania stanowiska w imieniu
+zastępowanego członka Rady, na podstawie uchwały nr 12 Rady Infrastruktury Informacji
+Przestrzennej z dnia 18 października 2013 r. dotyczącej zmiany uchwały nr 1 z dnia 7 marca
+2011 r. w sprawie szczegółowych zasad funkcjonowania Rady Infrastruktury Informacji
+Przestrzennej, są nieważne, w związku z uchyleniem przepisów rozporządzenia Ministra
+Cyfryzacji z dnia 8 lutego 2017 r. w sprawie Rady Infrastruktury Informacji Przestrzennej
+(Dz. U. poz. 240), które było podstawą wydania uchwały.
+
+Kwestie uchwał reguluje art. 93 Konstytucji Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r.
+(Dz. U. poz. 483, z późn. zm.). Powyższy przepis jest literalnie ograniczony przedmiotowo do
+aktów o charakterze wewnętrznym, które nie mogą stanowić podstawy decyzji wobec
+obywateli, osób prawnych oraz innych podmiotów, jednak dopuszczalne jest, zgodnie
+z poglądami orzecznictwa (wyrok Trybunału Konstytucyjnego z dnia 1 grudnia 1998 r.
+K 21/98.) i doktryny (Marcin Olszówka „Konstytucyjny paradygmat aktu prawa
+wewnętrznego”, Ius Novum 2013, nr 2, s. 93–120.), poszerzanie kręgu podmiotów
+uprawnionych do wydawania przepisów o charakterze wewnętrznym, jeżeli znajduje to
+podstawę w wyraźnych postanowieniach konstytucyjnych jak i z mocy regulacji ustawowych.
+
+Kwestia uchwał regulowana jest również w § 133–135 załącznika do rozporządzenia Prezesa
+Rady Ministrów z dnia 20 czerwca 2002 r. w sprawie „Zasad techniki prawodawczej” (Dz. U.
+z 2026 r. poz. 300), z przepisów tych jednak wprost wynika, że uchwały muszą m.in. być
+zgodne z powszechnie obowiązującym prawem, a więc z każdym aktem należącym do tej
+kategorii (co odzwierciedla hierarchię źródeł prawa) oraz wydawane na podstawie przepisu,
+który upoważnia dany podmiot do uregulowania określonego zakresu spraw i który wyznacza
+zadania lub kompetencje danego podmiotu.
+
+Uchwała Rady z dnia 18 października 2013 r. dotycząca zmiany uchwały nr 1 z dnia 7 marca
+
+
+                                              5
+2011 r. w sprawie szczegółowych zasad funkcjonowania Rady Infrastruktury Informacji
+Przestrzennej, umożliwiająca udzielanie przez członków Rady upoważnienia do wyrażania
+stanowiska w imieniu zastępowanego członka Rady nie spełnia ww. wymogów.
+
+Dodatkowo kwestię składu Rady określa art. 22 ust. 1–3 ustawy o IIP jednak żaden z ww.
+przepisów ustawy nie przewiduje możliwości udzielania przez członków Rady upoważnienia
+do wyrażania stanowiska w imieniu zastępowanego członka Rady w razie jego nieobecności.
+Biorąc pod uwagę założenie racjonalności prawodawcy, przyjąć należy, że ustawodawca nie
+chciał wprowadzenia takiego rozwiązania. W przeciwnym wypadku zawarłby taką
+ewentualność w przepisach ustawy, podobnie jak ma to miejsce np. w art. 5 ust. 4 ustawy z dnia
+4 lipca 2019 r. o systemie instytucji rozwoju (Dz. U. z 2026 r. poz. 9, z późn. zm.).
+
+W związku z powyższym, aby umożliwić zastępowanie członków Rady niezbędna jest zmiana
+przepisów ustawy o IIP. W projekcie ustawy w art. 1 pkt 3 lit. a przyjęto, że przedstawicieli
+organów administracji rządowej w randze sekretarza lub podsekretarza stanu wyznaczonych
+przez Prezesa Rady Ministrów na wniosek ministra właściwego do spraw budownictwa,
+planowania i zagospodarowania przestrzennego oraz mieszkalnictwa zastąpią przedstawiciele
+tych organów, ale niższej rangi – dyrektorzy, zastępcy dyrektorów. Dodatkowo w art. 1 pkt 3
+lit. b projektu ustawy zaproponowano przepis umożliwiający udzielania upoważnień przez
+członków Rady innym osobom, w przypadku niemożności uczestnictwa w posiedzeniu Rady.
+
+Art. 1 pkt 3 lit. c projektu ustawy
+
+Z racji przyjętej historycznie zasady, że przewodniczącym Rady był Główny Geodeta Kraju w
+nowelizowanych przepisach ujęto to w przepis prawa oraz doprecyzowano, że
+wiceprzewodniczącego wyznacza minister właściwy do spraw budownictwa, planowania
+i zagospodarowania przestrzennego oraz mieszkalnictwa na wniosek Głównego Geodety
+Kraju. Z tego względu również przyjęto zasadę, że obsługę administracyjną prac Rady
+zapewnia Główny Urząd Geodezji i Kartografii, z racji faktu, że przez ostatnie lata (co najmniej
+od 2018 r.) posiedzenia Rady organizował Główny Urząd Geodezji i Kartografii w swojej
+siedzibie.
+
+Wejście      w   życie   ustawy   spowoduje     utratę   mocy     powołań    przewodniczącego
+i wiceprzewodniczącego Rady, wydanych na podstawie art. 22 ust. 3 ustawy o IIP. Dodatkowo
+w związku z faktem, że procedowany projekt ustawy zakłada zmianę charakteru i zakresu zadań
+realizowanych przez Radę, które to zadania są bezpośrednio realizowane przez jej członków,
+nowo zdefiniowane zadania stojące przed Radą wymagają dokonania weryfikacji przez
+
+
+                                               6
+Komisję Wspólną Rządu i Samorządu Terytorialnego oraz instytucje naukowe i organizacje
+pozarządowe, kompetencji swoich przedstawicieli do Rady i ich kompetencji do realizacji
+nowych zadań. Uwzględniając zatem nowo nałożone zadania na Radę, w terminie 30 dni od
+dnia wejścia w życie ustawy:
+
+   − ministrowie, o których mowa w art. 3 pkt 7 lit. a–f ustawy o IIP, wyznaczą swoich
+       przedstawicieli do Rady,
+
+   − Komisja       Wspólna     Rządu   i   Samorządu     Terytorialnego   wyznaczy     czterech
+       przedstawicieli jednostek samorządu terytorialnego do Rady,
+
+   − minister właściwy do spraw budownictwa, planowania i zagospodarowania
+       przestrzennego oraz mieszkalnictwa powoła czterech przedstawicieli instytucji
+       naukowych lub organizacji pozarządowych do Rady.
+
+Dodatkowo przewiduje się, że przewodniczący Rady przekaże ministrowi właściwemu do
+spraw budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa w
+terminie 3 miesięcy od dnia wejścia w życie ustawy plan pracy Rady na 2027 rok z
+propozycjami zmian uwzględniającymi zadania Rady, o których mowa w projektowanym art.
+21 ust. 2 ustawy o IIP. Minister w terminie miesiąca od dnia przekazania zmienionego planu
+pracy Rady przez przewodniczącego Rady będzie miał obowiązek go zatwierdzić.
+
+Dotychczasowe przepisy wykonawcze wydane na podstawie art. 22 ust. 6 ustawy o IIP,
+regulujące m.in. organizację i tryb pracy Rady, mając na uwadze zakres realizowanych przez
+Radę zadań, efektywność funkcjonowania Rady oraz jej reprezentatywność, utracą moc
+z dniem wejścia w życie przepisów wykonawczych wydanych na podstawie projektowanego
+art. 22 ust. 6 ustawy o IIP, jednak niepóźniej niż po upływie 6 miesięcy od dnia wejścia w życie
+ustawy.
+
+Przewiduje się, że ustawa wejdzie w życie po upływie 14 dni od dnia ogłoszenia.
+
+Projekt ustawy nie ma wpływu na przedsiębiorczość w tym na sektor mikro-, małych i średnich
+przedsiębiorstw.
+
+Zgodnie z art. 5 ustawy z dnia 7 lipca 2005 r. o działalności lobbingowej w procesie stanowienia
+prawa (Dz. U. z 2026 r. poz. 936) oraz § 52 uchwały nr 190 Rady Ministrów z dnia 29
+października 2013 r. – Regulamin pracy Rady Ministrów (M.P. z 2026 r. poz. 404), projekt
+ustawy został zamieszczony w Biuletynie Informacji Publicznej na stronie podmiotowej
+Rządowego Centrum Legislacji, w serwisie „Rządowy Proces Legislacyjny”.
+
+
+                                               7
+Projekt ustawy nie zawiera przepisów technicznych i w związku z tym nie podlega procedurze
+notyfikacji w rozumieniu przepisów rozporządzenia Rady Ministrów z dnia 23 grudnia 2002 r.
+w sprawie sposobu funkcjonowania krajowego systemu notyfikacji norm i aktów prawnych
+(Dz. U. poz. 2039, z późn. zm.).
+
+Projekt ustawy nie jest sprzeczny z prawem Unii Europejskiej i nie wymaga przedstawienia
+właściwym organom i instytucjom Unii Europejskiej.
+
+
+
+
+                                            8
+                                                                            Data sporządzenia
+Nazwa projektu
+                                                                            19.11.2026 r.
+Projekt ustawy o zmianie ustawy o infrastrukturze informacji
+przestrzennej                                                               Źródło:
+                                                                            Inicjatywa własna
+Ministerstwo wiodące i ministerstwa współpracujące
+                                                                            Nr w Wykazie prac legislacyjnych i
+Ministerstwo Rozwoju i Technologii
+                                                                            programowych Rady Ministrów:
+Osoba odpowiedzialna za projekt w randze Ministra, Sekretarza Stanu         UD414
+lub Podsekretarza Stanu
+Michał Jaros – Sekretarz Stanu w Ministerstwie Rozwoju i Technologii
+
+Kontakt do opiekuna merytorycznego projektu
+Lidia Wyszomirska – Główny specjalista w Wydziale Geodezji i
+Kartografii w Departamencie Architektury, Budownictwa i Geodezji
+Ministerstwa Rozwoju i Technologii
+Tel. 22 323 40 01, mail: sekretariatDAB@mrit.gov.pl
+                                  OCENA SKUTKÓW REGULACJI
+1. Jaki problem jest rozwiązywany?
+Ustawa o zmianie ustawy o infrastrukturze informacji przestrzennej ma za zadanie rozwiązać kwestie organizacyjne
+związane z działaniem Rady Infrastruktury Informacji Przestrzennej, zwanej dalej „Radą”. Podstawą funkcjonowania Rady
+są przepisy art. 21–22 ustawy z dnia 4 marca 2010 r. o infrastrukturze informacji przestrzennej (Dz. U. z 2025 r. poz. 242),
+zwanej dalej „ustawą o IIP”, która implementuje przepisy dyrektywy 2007/2/WE Parlamentu Europejskiego i Rady z dnia
+14 marca 2007 r. ustanawiającej infrastrukturę informacji przestrzennej we Wspólnocie Europejskiej (INSPIRE) (Dz. Urz.
+UE L 108 z 25.04.2007, str. 1, z późn. zm.). Należy mieć na uwadze, że sama dyrektywa nie zawiera jednak w swoje treści
+postanowień dotyczących ustanowienia i funkcjonowania ciała doradczego jakim jest Rada.
+Zgodnie z art. 22 ust. 1 ustawy o IIP w skład Rady wchodzą:
+    1) Główny Geodeta Kraju;
+    2) Główny Geolog Kraju;
+    3) Generalny Dyrektor Ochrony Środowiska;
+    4) Główny Inspektor Ochrony Środowiska;
+    5) Prezes Państwowego Gospodarstwa Wodnego Wody Polskie;
+    6) Prezes Głównego Urzędu Statystycznego;
+    7) Szef Biura Hydrograficznego Marynarki Wojennej;
+    8) przedstawiciele innych organów administracji rządowej w randze sekretarza lub podsekretarza stanu wyznaczeni
+       przez Prezesa Rady Ministrów na wniosek ministra właściwego do spraw budownictwa, planowania i
+       zagospodarowania przestrzennego oraz mieszkalnictwa;
+    9) czterej przedstawiciele jednostek samorządu terytorialnego wyznaczeni przez Komisję Wspólną Rządu i
+       Samorządu Terytorialnego;
+    10) czterej przedstawiciele instytucji naukowych lub organizacji pozarządowych powołani przez ministra właściwego
+        do spraw budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa.
+Obowiązujące przepisy ustawy o IIP nie umożliwiają uczestnictwa w posiedzeniach Rady i głosowania nad
+podejmowanymi uchwałami przez osoby upoważnione przez członków Rady w przypadku ich absencji na poszczególnych
+posiedzeniach. Członkami Rady są osoby piastujące funkcje naczelnych organów centralnych oraz wyznaczeni przez
+Prezesa Rady Ministrów sekretarze i podsekretarze stanu z poszczególnych resortów, jednak dotychczasowa praktyka
+pokazuje, że co do zasady w posiedzeniach Rady uczestniczą zamiast nich osoby w randze dyrektorów/zastępców
+dyrektorów departamentów, naczelników wydziałów lub upoważnieni przez kierownictwo przedstawiciele organów
+centralnych. Sporządzane listy obecności na posiedzeniach Rady wskazują na ciągłe absencje przedstawicieli resortów
+oraz innych organów centralnych w posiedzeniach Rady. Należy zatem przyjąć, że faktyczna ranga posiedzeń Rady nie
+odpowiada przepisom ustawy o IIP.
+Ponadto analiza aktów prawnych regulujących kwestie działania Rady prowadzi do wniosku, iż udzielane dotąd przez
+członków Rady upoważnienia do wyrażania stanowiska w imieniu zastępowanego członka Rady, na podstawie uchwały
+nr 12 Rady Infrastruktury Informacji Przestrzennej z dnia 18 października 2013 r. dotyczącej zmiany uchwały nr 1 z dnia
+7 marca 2011 r. w sprawie szczegółowych zasad funkcjonowania Rady Infrastruktury Informacji Przestrzennej, są
+nieważne, w związku z uchyleniem przepisów rozporządzenia Ministra Cyfryzacji z dnia 8 lutego 2017 r. w sprawie Rady
+Infrastruktury Informacji Przestrzennej (Dz. U. poz. 240), które było podstawą wydania uchwały.
+Kwestie uchwał reguluje art. 93 Konstytucji Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r. (Dz. U. poz. 483, z późn.
+zm.). Powyższy przepis jest literalnie ograniczony przedmiotowo jednak dopuszczalne jest, zgodnie z poglądami
+orzecznictwa (wyrok Trybunału Konstytucyjnego z dnia 1 grudnia 1998 r. K 21/98.) i doktryny (Marcin Olszówka
+„Konstytucyjny paradygmat aktu prawa wewnętrznego”, Ius Novum 2013, nr 2, s. 93–120.), poszerzanie kręgu podmiotów
+uprawnionych do wydawania przepisów o charakterze wewnętrznym, jeżeli znajduje to podstawę w wyraźnych
+postanowieniach konstytucyjnych jak i z mocy regulacji ustawowych.
+Kwestia uchwał regulowana jest również przez § 133–135 załącznika do rozporządzenia Prezesa Rady Ministrów z dnia
+20 czerwca 2002 r. w sprawie „Zasad techniki prawodawczej” (Dz. U. z 2026 r. poz. 300). Ze wskazanych przepisów
+wprost wynika, że uchwały muszą m.in. być zgodne z powszechnie obowiązującym prawem, a więc z każdym aktem
+należącym do tej kategorii (co odzwierciedla hierarchię źródeł prawa) oraz są wydawane na podstawie przepisu, który
+upoważnia dany podmiot do uregulowania określonego zakresu spraw i który wyznacza zadania lub kompetencje danego
+podmiotu.
+Uchwała Rady z dnia 18 października 2013 r. dotycząca zmiany uchwały nr 1 z dnia 7 marca 2011 r. w sprawie
+szczegółowych zasad funkcjonowania Rady Infrastruktury Informacji Przestrzennej, umożliwiająca udzielanie przez
+członków Rady upoważnienia do wyrażania stanowiska w imieniu zastępowanego członka Rady nie spełnia ww.
+wymogów.
+Dodatkowo kwestię składu Rady określa art. 22 ust. 1–3 ustawy o IIP, jednak żaden z ww. przepisów ustawy nie przewiduje
+możliwości udzielania przez członków Rady upoważnienia do wyrażania stanowiska w imieniu zastępowanego członka
+Rady w razie jego nieobecności. Biorąc pod uwagę założenie racjonalności prawodawcy, przyjąć należy, że ustawodawca
+nie chciał wprowadzenia takiego rozwiązania. W przeciwnym wypadku zawarłby taką ewentualność w przepisach ustawy,
+podobnie jak ma to miejsce np. w art. 5 ust. 4 ustawy z dnia 4 lipca 2019 r. o systemie instytucji rozwoju (Dz. U. z 2026 r.
+poz. 9, z późn. zm.).
+W związku z powyższym, aby umożliwić zastępowanie członków Rady niezbędna jest zmiana przepisów ustawy.
+Ponadto, stwierdzono m.in.:
+1. brak w przepisach prawa odpowiednich narzędzi przysługujących ministrowi właściwemu do spraw budownictwa,
+   planowania i zagospodarowania przestrzennego oraz mieszkalnictwa do sprawowania nadzoru nad funkcjonowaniem
+   Rady. Obecnie, mimo że Rada jest organem opiniodawczo-doradczym, Minister Finansów i Gospodarki nie ma
+   większego wpływu na zadania realizowane przez Radę;
+2. niedostateczną realizację przez Radę (przynajmniej od momentu przejęcia przez właściwego ministra w 2018 r. zadania
+   koordynacji infrastruktury informacji przestrzennej) przypisanych jej zadań ustawowych:
+  −    wynikających z art. 21 ust. 2 pkt 1 ustawy o IIP – brak występowania przez właściwego ministra o zaopiniowanie
+       przez Radę projektów dokumentów oraz planów i sprawozdań dotyczących infrastruktury informacji
+       przestrzennej,
+  −    wynikających z art. 21 ust. 2 pkt 2 ustawy o IIP – brak występowania przez Radę do właściwego ministra z
+       propozycjami inicjatyw dotyczących usprawnienia infrastruktury informacji przestrzennej.
+3. Konieczność uregulowania kwestii organizacyjnych działania Rady – mimo że obsługę administracyjną prac Rady
+   zapewnia Ministerstwo Rozwoju i Technologii przez ostatnie lata, z inicjatywy Głównego Geodety Kraju, (co
+   najmniej od 2018 r.) posiedzenia Rady organizowane były w siedzibie Głównego Urzędu Geodezji i Kartografii.
+
+2. Rekomendowane rozwiązanie, w tym planowane narzędzia interwencji, i oczekiwany efekt
+Zaproponowano dostosowanie przepisów dotyczących funkcjonowania Rady do realnych warunków związanych z jej
+działaniem i organizacją, które uproszczą dotychczasowe regulacje, a co za tym idzie spowodują lepszą i prostszą
+organizację pracy Rady.
+W projekcie ustawy proponuje się by w składzie Rady przedstawicieli organów administracji rządowej w randze sekretarza
+lub podsekretarza stanu, wyznaczonych przez Prezesa Rady Ministrów na wniosek ministra właściwego do spraw
+budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa, zastąpili przedstawiciele tych
+organów, ale niższej rangi (dyrektorzy, zastępcy dyrektorów), powoływani przez właściwych ministrów. Dodatkowo
+wprowadzono przepis umożliwiający zastępowanie członków Rady w przypadku ich nieobecności w posiedzeniu Rady.
+Jednocześnie, celem zwiększenia nadzoru przez ministra właściwego do spraw budownictwa, planowania
+i zagospodarowania przestrzennego oraz mieszkalnictwa nad funkcjonowaniem Rady, wprowadzono przepisy dotyczące
+zatwierdzenia przez ww. ministra rocznego planu pracy Rady. Określono także termin przekazania ministrowi ww. planu
+oraz sprawozdania z jego realizacji, a także termin zatwierdzenia przedmiotowego sprawozdania przez Ministra.
+
+                                                            2
+Proponuje się nałożenie na Radę zadań bardziej merytorycznych, które pozwalałyby na diagnozę faktycznego rozwoju
+infrastruktury informacji przestrzennej w kraju oraz weryfikowałyby dotychczasowe kierunki działania i tworzenia
+infrastruktury informacji przestrzennej. Mając na uwadze ulepszanie i dalszy rozwój infrastruktury, proponuje się, aby
+zadania Rady koncentrowały się przede wszystkim na wyznaczaniu nowych kierunków rozwoju infrastruktury i
+występowaniu z inicjatywami dotyczącymi usprawnienia infrastruktury zarówno pod względem organizacyjnym i
+technicznym, a także ewentualnego rozszerzenia jej zakresu tematycznego. Mając na względzie powyższe, zaproponowano
+w projekcie ustawy zastąpienie obecnego zadania opiniowania dokumentów i przedsięwzięć – nowymi zadaniami
+merytorycznymi oraz pozostawiono Radzie możliwość występowania z inicjatywami dotyczącymi usprawnienia
+infrastruktury, zawartą w art. 21 ust. 2 pkt 2 ustawy o IIP.
+Do zadań Rady należeć będzie:
+ 1) formułowanie opinii i wniosków dotyczących:
+     a) rozwoju i funkcjonowania infrastruktury, w tym jej kompletności pod względem tematycznym, obszarowym i
+         zmienności w czasie,
+     b) kierunkowych założeń rozwoju infrastruktury,
+     c) strategicznych kierunków, wytycznych lub rekomendacji w zakresie dostosowania infrastruktury do wymagań
+         wynikających z horyzontalnych regulacji Unii Europejskiej;
+ 2) występowanie z inicjatywami dotyczącymi usprawnienia infrastruktury pod względem organizacyjnym
+    i technicznym oraz rozszerzenia jej zakresu tematycznego.
+Z racji przyjętej historycznie zasady, że przewodniczącym Rady jest Główny Geodeta Kraju w projekcie ustawy ujęto tę
+prawidłowość oraz doprecyzowano, że wiceprzewodniczącego wyznacza minister właściwy do spraw budownictwa,
+planowania i zagospodarowania przestrzennego oraz mieszkalnictwa na wniosek Głównego Geodety Kraju. W projekcie
+ustawy zawarto również zasadę, że obsługę administracyjną prac Rady zapewnia Główny Geodeta Kraju, z racji faktu, że
+dotychczas wszystkie posiedzenia Rady organizował Główny Geodeta Kraju w siedzibie Głównego Urzędu Geodezji
+i Kartografii.
+Ponadto przewiduje się aktualizację części przepisów związanych bezpośrednio z powyższymi zmianami.
+3. Jak problem został rozwiązany w innych krajach, w szczególności krajach członkowskich OECD/UE?
+Przepisy dyrektywy 2007/2/WE Parlamentu Europejskiego i Rady z dnia 14 marca 2007 r. ustanawiającej infrastrukturę
+informacji przestrzennej we Wspólnocie Europejskiej (INSPIRE) nie zawierają w swojej treści postanowień dotyczących
+ustanowienia i funkcjonowania ciała doradczego jakim jest Rada. W związku z powyższym przedmiotowe kwestie nie są
+uregulowane w przepisach innych państw, a powołanie Rady jest inicjatywą własną.
+
+4. Podmioty, na które oddziałuje projekt
+           Grupa                    Wielkość                  Źródło danych                     Oddziaływanie
+Główny Urząd Geodezji i                1              Przepisy prawa                    Zwiększona liczba zadań
+Kartografii                                                                             wynikająca z nałożenia
+                                                                                        obowiązku zapewnienia
+                                                                                        obsługi administracyjnej prac
+                                                                                        Rady.
+Minister właściwy do                    1             Dane własne Ministerstwa          Zwiększona liczba zadań
+spraw budownictwa,                                    Rozwoju i Technologii             związanych z nadzorem nad
+planowania i                                                                            funkcjonowaniem Rady.
+zagospodarowania
+przestrzennego oraz
+mieszkalnictwa
+Organy wiodące, o których     Obecnie 26              Zgodnie z art. 22 ust. 1 ustawy   Zmniejszenie rangi
+mowa w art. 3 pkt 7 ustawy                            o IIP                             przedstawicieli
+o IIP, oraz przedstawiciele                                                             reprezentujących organy
+innych organów                                                                          administracji rządowej z
+administracji rządowej                                                                  sekretarza/podsekretarza stanu
+                                                                                        na dyrektora/zastępcę dyrektora
+                                                                                        komórki organizacyjnej urzędu
+                                                                                        obsługującego ten organ.
+                                                                                        Dodatkowo umożliwienie
+                                                                                        zastępowania członków Rady
+                                                                                        w przypadku ich nieobecności
+                                                                                        w posiedzeniu Rady.
+
+
+                                                         3
+5. Informacje na temat zakresu, czasu trwania i podsumowanie wyników konsultacji
+Zgodnie z art. 5 ustawy z dnia 7 lipca 2005 r. o działalności lobbingowej w procesie stanowienia prawa (Dz. U. z 2026 r.
+poz. 936) oraz § 52 ust. 1 uchwały nr 190 Rady Ministrów z dnia 29 października 2013 r. – Regulamin pracy Rady
+Ministrów (M.P. z 2026 r. poz. 404) projekt został udostępniony w Biuletynie Informacji Publicznej na stronie
+podmiotowej Rządowego Centrum Legislacji, w serwisie „Rządowy proces legislacyjny”. Uzgodnienia międzyresortowe
+i opiniowanie odbyły się w dniach 10 czerwca–1 lipca 2026 r. i trwały 21 dni.
+Projekt nie był przedmiotem prekonsultacji przeprowadzonych przed opracowaniem projektu.
+W ramach opiniowania projekt został przekazany do następujących podmiotów:
+     1) Związek Powiatów Polskich,
+     2) Związek Miast Polskich,
+     3) Unia Metropolii Polskich,
+     4) Związek Województw Polskich,
+     5) Główny Geolog Kraju,
+     6) Generalny Dyrektor Ochrony Środowiska,
+     7) Główny Inspektor Ochrony Środowiska,
+     8) Prezes Państwowego Gospodarstwa Wodnego Wody Polskie,
+     9) Prezes Głównego Urzędu Statystycznego,
+     10) Szef Biura Hydrograficznego Marynarki Wojennej.
+Projekt ustawy został również przekazany do zaopiniowania przez Komisję Wspólną Rządu i Samorządu Terytorialnego i
+w dniu 17 września 2026 r. uzyskał pozytywną opinię Komisji.
+Projekt ustawy w ramach konsultacji publicznych nie był przekazywany do określonych podmiotów społecznych, w
+związku z tym, że zmiany zawarte w projekcie oddziałują wyłącznie na administrację publiczną. Projekt został jednak
+opublikowany na stronie internetowej Rządowego Centrum Legislacji w zakładce „Rządowy Proces Legislacyjnych”, co
+umożliwiało zgłoszenie uwag do projektu w ramach konsultacji publicznych.
+
+6. Wpływ na sektor finansów publicznych
+(ceny stałe z 2025 r.)                      Skutki w okresie 10 lat od wejścia w życie zmian [mln zł]
+                                                                                                               Łącznie
+                         0      1       2        3       4        5       6       7        8       9    10
+                                                                                                                (0-10)
+ Dochody ogółem          0      0       0        0       0        0       0        0       0       0     0         0
+   budżet państwa        0      0       0        0       0        0       0        0       0       0     0         0
+        JST              0      0       0        0       0        0       0        0       0       0     0         0
+ pozostałe jednostki
+                         0      0       0        0       0        0       0        0       0       0     0         0
+    (oddzielnie)
+  Wydatki ogółem         0      0       0        0       0        0       0        0       0       0     0         0
+   budżet państwa        0      0       0        0       0        0       0        0       0       0     0         0
+
+        JST              0      0       0        0       0        0       0        0       0       0     0         0
+ pozostałe jednostki
+                         0      0       0        0       0        0       0        0       0       0     0         0
+    (oddzielnie)
+   Saldo ogółem          0      0       0        0       0        0       0        0       0       0     0         0
+
+   budżet państwa        0      0       0        0       0        0       0        0       0       0     0         0
+
+        JST              0      0       0        0       0        0       0        0       0       0     0         0
+ pozostałe jednostki
+                         0      0       0        0       0        0       0        0       0       0     0         0
+    (oddzielnie)
+                         Projekt ustawy nie powoduje zwiększenia wydatków w stosunku do wielkości wynikających z
+Źródła finansowania
+                         obowiązujących przepisów.
+
+
+
+
+                                                             4
+Dodatkowe informacje,
+                         Projekt ustawy spowoduje koszty po stronie Głównego Urzędu Geodezji i Kartografii z tytułu obsługi
+w tym wskazanie
+                         administracyjnej prac Rady – obecnie koszty te ponosiło Ministerstwo Rozwoju i Technologii. Koszty
+źródeł danych i
+                         te wpisują się w tę samą część klasyfikacji budżetowej – część 18 dział 710 rozdział 71021 i zostały
+przyjętych do obliczeń
+                         wyliczone w sposób przedstawiony poniżej.
+założeń
+                         Art. 22 ust. 1 pkt 10 ustawy o IIP stanowi, że w skład Rady wchodzą m.in. czterej przedstawiciele
+                         instytucji naukowych lub organizacji pozarządowych powołani przez ministra właściwego do spraw
+                         budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa. Zgodnie z § 7
+                         rozporządzenia z dnia 21 listopada 2018 r. w sprawie Rady Infrastruktury Informacji Przestrzennej –
+                         ww. członkom Rady, za udział w posiedzeniu przysługuje wynagrodzenie w wysokości 35 % kwoty
+                         bazowej dla osób zajmujących kierownicze stanowiska państwowe, ustalanej corocznie w ustawie
+                         budżetowej.
+                         Zgodnie z art. 9 ust. 1 pkt 2 lit. a ustawy budżetowej na rok 2026 kwota bazowa dla osób zajmujących
+                         kierownicze stanowiska państwowe wynosi 1 935,26 zł. Za udział w posiedzeniu Rady przysługuje
+                         wynagrodzenie dla jednego członka w wysokości 35 % kwoty bazowej, zatem jest to 677,34 zł.
+                         Zgodnie z art. 22 ust. 1 pkt 10 ustawy o IIP maksymalna liczba powołanych do składu osób, którym
+                         przysługuje wynagrodzenie, to 4 osoby, tj. 677,34 zł x 4 = 2 709,36 zł.
+                         Na podstawie założenia, że w ciągu roku odbędą się minimum 4 posiedzenia Rady, przy
+                         maksymalnym udziale członków, o których mowa w art. 22 ust. 1 pkt 10 ustawy o IIP, koszt wyniesie
+                         – 2 709,36 x 4 = 10 837,44.
+                         Łącznie koszty obsługi administracyjnej prac Rady wyniosą 10 837,44 zł.
+                         Zgodnie z informacją za 2025 r. – koszty obsługi administracyjnej prac Rady przez Ministerstwo
+                         Rozwoju i Technologii wyniosły łącznie 3 945,66 zł.
+                         Mając na względzie, że powyższe koszty wpisują się w tą samą część klasyfikacji budżetowej – część
+                         18 dział 710 rozdział 71021 – nie przewiduje się skutków finansowych dla budżetu państwa z tytułu
+                         wprowadzanych zmian.
+
+7. Wpływ na konkurencyjność gospodarki i przedsiębiorczość, w tym funkcjonowanie przedsiębiorców, oraz na
+   rodzinę, obywateli i gospodarstwa domowe
+                                                           Skutki
+Czas w latach od wejścia w życie zmian          0          1            2        3          5          10     Łącznie (0-10)
+W ujęciu          duże przedsiębiorstwa     0          0            0        0          0          0          0
+pieniężnym        sektor mikro-, małych i   0          0            0        0          0          0          0
+(w mln zł,        średnich
+ceny stałe z      przedsiębiorstw
+…… r.)            rodzina, obywatele oraz   0          0            0        0          0          0          0
+                  gospodarstwa domowe
+W ujęciu          duże przedsiębiorstwa     Nie dotyczy
+niepieniężnym     sektor mikro-, małych i
+                  średnich
+                  przedsiębiorstw
+                  rodzina, obywatele oraz
+                  gospodarstwa domowe
+                   osoby niepełnosprawne
+                   i osoby starsze
+Dodatkowe informacje,
+w tym wskazanie           Wejście w życie zmiany ustawy o infrastrukturze informacji przestrzennej nie będzie powodowało
+źródeł danych i           skutków finansowych dla przedsiębiorców oraz rodzin, obywateli, w tym osób starszych i
+przyjętych do obliczeń    niepełnosprawnych oraz gospodarstw domowych.
+założeń
+8. Zmiana obciążeń regulacyjnych (w tym obowiązków informacyjnych) wynikających z projektu
+   nie dotyczy
+Wprowadzane są obciążenia poza bezwzględnie         tak
+wymaganymi przez UE (szczegóły w odwróconej tabeli  nie
+zgodności).                                          nie dotyczy
+
+
+
+
+                                                            5
+    zmniejszenie liczby dokumentów                             zwiększenie liczby dokumentów
+    zmniejszenie liczby procedur                               zwiększenie liczby procedur
+    skrócenie czasu na załatwienie sprawy                      wydłużenie czasu na załatwienie sprawy
+    inne:                                                      inne:
+
+Wprowadzane obciążenia są przystosowane do ich                 tak
+elektronizacji.                                                nie
+                                                                nie dotyczy
+
+Komentarz:
+Projekt nie generuje dodatkowych obciążeń regulacyjnych.
+
+9. Wpływ na rynek pracy
+
+Projektowana regulacja nie będzie miała wpływu na rynek pracy.
+
+10. Wpływ na pozostałe obszary
+
+   środowisko naturalne                     demografia                                informatyzacja
+   sytuacja i rozwój regionalny             mienie państwowe                          zdrowie
+   sądy powszechne, administracyjne         inne:
+lub wojskowe
+
+Omówienie wpływu         Nie dotyczy.
+
+11. Planowane wykonanie przepisów aktu prawnego
+
+Wejście w życie aktu prawnego przewiduje się po upływie 14 dni od dnia ogłoszenia.
+
+12. W jaki sposób i kiedy nastąpi ewaluacja efektów projektu oraz jakie mierniki zostaną zastosowane?
+
+W trakcie obowiązywania ustawy, przez analizę wprowadzonych rozwiązań.
+
+13. Załączniki (istotne dokumenty źródłowe, badania, analizy itp.)
+-
+
+
+
+
+                                                           6
+Raport z konsultacji publicznych i opiniowania projektu ustawy o zmianie ustawy o
+infrastrukturze informacji przestrzennej (UD414)
+Projekt ustawy o zmianie ustawy o infrastrukturze informacji przestrzennej został skierowany
+do opiniowania w dniu 10 czerwca 2026 r. z terminem na zgłaszanie uwag 21 dni. Nie
+przekazano projektu ustawy do konsultacji publicznych do określonych podmiotów
+społecznych, w związku z tym, że zmiany zawarte w projekcie oddziałują wyłącznie na
+administrację publiczną. Projekt został udostępniony w Biuletynie Informacji Publicznej
+Rządowego Centrum Legislacji w zakładce „Rządowy Proces Legislacyjnych”, co umożliwiało
+zgłoszenie uwag przez zainteresowane podmioty publiczne.
+
+Omówienie wyników przeprowadzanych w ramach konsultacji publicznych
+i opiniowania.
+
+W ramach opiniowania projekt ustawy bezpośrednio otrzymały następujące organy, instytucje
+i organizacje:
+    1)   Związek Powiatów Polskich;
+    2)   Związek Miast Polskich;
+    3)   Unia Metropolii Polskich;
+    4)   Związek Województw Polskich;
+    5)   Główny Geolog Kraju;
+    6)   Generalny Dyrektor Ochrony Środowiska;
+    7)   Główny Inspektor Ochrony Środowiska;
+    8)   Prezes Państwowego Gospodarstwa Wodnego Wody Polskie;
+    9)   Prezes Głównego Urzędu Statystycznego;
+    10) Szef Biura Hydrograficznego Marynarki Wojennej.
+
+W ramach przeprowadzonego opiniowania uwagi zgłosiły następujące podmioty:
+   1)    Główny Inspektorat Ochrony Środowiska;
+   2)    Państwowe Gospodarstwo Wodne – Wody Polskie;
+   3)    Związek Powiatów Polskich.
+
+
+Nie zgłoszono uwag w ramach konsultacji publicznych.
+Informacja o sposobie odniesienia się do zgłoszonych uwag zawarta została w zestawieniu
+uwag dołączonych do niniejszego raportu. Wszystkie uwagi, które wpłynęły do Ministerstwa
+Rozwoju i Technologii, zostały przeanalizowane i rozpatrzone.
+Projekt ustawy nie wymagał przedstawienia właściwym organom i instytucjom Unii
+Europejskiej, w tym Europejskiemu Bankowi Centralnemu, w celu uzyskania opinii, dokonania
+powiadomienia, konsultacji albo uzgodnienia.
+Zgodnie z art. 5 ustawy z dnia 7 lipca 2005 r. o działalności lobbingowej w procesie
+stanowienia prawa (Dz. U. z 2026 r. poz. 936) oraz § 52 ust. 1 uchwały nr 190 Rady
+Ministrów z dnia 29 października 2013 r. – Regulamin pracy Rady Ministrów (M.P. z 2026 r.
+poz. 404) projekt rozporządzenia został udostępniony w Biuletynie Informacji Publicznej
+Rządowego Centrum Legislacji w zakładce „Rządowy Proces Legislacyjny”. Żaden podmiot
+nie zgłosił zainteresowania pracami nad projektem w trybie ww. ustawy o działalności
+lobbingowej w procesie stanowienia prawa.
+
+
+Załącznik:
+Tabelaryczne zestawienie otrzymanych uwag.
+Nazwa dokumentu:
+Projekt ustawy o zmianie ustawy o infrastrukturze informacji przestrzennej (UD414)
+
+
+Lp.         Zgłaszający   Treść uwagi i uzasadnienie                               Propozycja zmian                  Stanowisko MRiT
+
+1           Główny         W odniesieniu do art. 1 pkt 2 lit. a, dotyczącego       W związku z powyższym             Uwaga została uwzględniona z modyfikacją.
+            Inspektorat    projektowanego art. 21 ust. 2 ustawy, określającego     zasadne jest uzupełnienie
+                                                                                                                     Do zadań Rady Infrastruktury Informacji
+            Ochrony        zadania Rady Infrastruktury Informacji Przestrzennej,   katalogu zadań Rady o działania
+                                                                                                                     Przestrzennej dodano działania związane z
+            Środowiska     wskazać należy, że projektowane zadania Rady            związane z opracowywaniem
+                                                                                                                     formułowaniem opinii i wniosków dotyczących
+                           obejmujące ocenę rozwoju i funkcjonowania               strategicznych kierunków,
+                                                                                                                     strategicznych kierunków, wytycznych lub
+                           infrastruktury, określanie kierunkowych założeń jej     wytycznych lub rekomendacji
+                                                                                                                     rekomendacji dotyczących dostosowania
+                           dalszego rozwoju oraz występowanie z inicjatywami       dotyczących dostosowania
+                                                                                                                     infrastruktury informacji przestrzennej do
+                           dotyczącymi usprawnienia infrastruktury pod             infrastruktury informacji
+                                                                                                                     wymagań wynikających z horyzontalnych
+                           względem organizacyjnym i technicznym powinny           przestrzennej do wymagań
+                                                                                                                     regulacji Unii Europejskiej.
+                           uwzględniać aktualne oraz projektowane horyzontalne     wynikających z horyzontalnych
+                           regulacje Unii Europejskiej w zakresie danych,          regulacji Unii Europejskiej w
+                           otwartych danych, interoperacyjności oraz               zakresie danych, otwartych
+                           cyberbezpieczeństwa.                                    danych, jak również wymagań
+                                                                                   wynikających z rozporządzenia
+                           Należy zauważyć, że trwający proces zmian
+                                                                                   2023/138. Uzupełnienie
+                           europejskich ram prawnych dotyczących infrastruktury
+                                                                                   katalogu zadań Rady pozwoli
+                           informacji przestrzennej, w szczególności prac nad
+                                                                                   zapewnić spójność krajowej
+                           rewizją dyrektywy INSPIRE, a także wdrażanie aktów
+                                                                                   infrastruktury informacji
+                           prawnych regulujących zarządzanie danymi, ich
+                                                                                   przestrzennej z europejskimi
+                           interoperacyjność i ponowne wykorzystywanie,
+                                                                                   ramami prawnymi dotyczącymi
+                           wpływają bezpośrednio na sposób funkcjonowania,
+                                                                                   danych oraz stworzy podstawy
+                           rozwoju oraz oceny infrastruktury informacji
+                                                                                   do skoordynowanego
+                           przestrzennej. W tym kontekście wątpliwości budzi
+                                                                                   planowania jej rozwoju,
+                           możliwość dokonywania oceny rozwoju i
+                                                                                   utrzymania i finansowania przez
+                           funkcjonowania infrastruktury w sposób obiektywny,
+                                                                                   właściwe organy administracji
+                           mierzalny i porównywalny przy wykorzystaniu
+                                                                                   publicznej.
+                           dotychczasowych mechanizmów i wskaźników.
+                           Znaczenie w tym zakresie mają również zmiany
+                           organizacyjne i techniczne na poziomie Unii
+                           Europejskiej, w tym wycofanie Komisji Europejskiej
+                           jako walidatora INSPIRE oraz Geoportalu INSPIRE,
+                           które wpływają na dotychczasowy model
+                           monitorowania i oceny europejskiej infrastruktury
+                           informacji przestrzennej. Jednocześnie
+                           rozporządzenie wykonawcze Komisji (UE) 2023/138 z
+                           dnia 21 grudnia 2022 r. ustanawiające wykaz
+                           szczególnych zbiorów danych o wysokiej wartości
+                           oraz warunki ich publikacji i ponownego
+                           wykorzystywania, zwane dalej „rozporządzeniem
+                 2023/138”, określa nowe wymagania dotyczące
+                 sposobu udostępniania danych, w tym danych
+                 przestrzennych, istotnie rozszerzając obowiązki
+                 podmiotów publicznych w tym zakresie.
+
+9    PGW Wody   Art. 21 ust. 2 pkt 1 przed zmianą występował w            Obecnie w art. 21 ust. 2 pkt 1     Uwaga została uwzględniona.
+     Polskie    następującym brzmieniu:                                   nie ma treści mówiącej o opinii,
+                                                                                                             Uchylono ust. 3 w art. 21 ustawy zmienianej.
+                                                                          a więc cały art. 21 ust. 3
+                ,,1) opiniowanie, na wniosek ministra właściwego do
+                                                                          powinien zostać usunięty lub
+                spraw budownictwa, planowania i zagospodarowania
+                                                                          zmieniony.
+                przestrzennego oraz mieszkalnictwa, projektów aktów
+                prawnych, standardów, przedsięwzięć organizacyjnych,
+                naukowych i edukacyjnych, planów i sprawozdań
+                dotyczących infrastruktury, w tym dotyczących
+                koordynacji i współdziałania oraz kontaktów z Komisją
+                Europejską’’.
+                Został zastąpiony przez:
+                1) ocena rozwoju i funkcjonowania infrastruktury, w tym
+                jej kompletności pod względem tematycznym,
+                obszarowym i zmienności w czasie.
+                Ustęp 3 pozostał niezmieniony, a odwołuje się do opinii
+                w ust. 2 pkt 1.
+                „Opinie, o których mowa w ust. 2 pkt 1, Rada
+                przedstawia w terminie 30 dni od dnia otrzymania
+                wniosku oraz udostępnia w Biuletynie Informacji
+                Publicznej ministra właściwego do spraw budownictwa,
+                planowania i zagospodarowania przestrzennego oraz
+                mieszkalnictwa.”
+
+10   PGW Wody   W propozycji zmian dla art. 21 jest mowa o dodaniu        Uzupełnienie propozycji treści     Uwaga została uwzględniona z modyfikacją.
+     Polskie    ustępów 3a-3b. Przedstawiona została tylko treść          art. 21 ust. 3b.
+                                                                                                             Wykreślono z art. 21 ustawy zmienianej
+                ustępu 3a.
+                                                                                                             informację o dodaniu ust. 3b.
+
+
+
+11   Związek    Uwaga do art. 1 pkt 2 lit. a) ustawy zmieniającej w       Proponuje się uzupełnienie         Uwaga została uwzględniona.
+     Powiatów   odniesieniu do art. 21 ust. 2 ustawy zmienianej           projektu o następujący przepis:
+     Polskich
+                Projektowane nowe brzmienie art. 21 ust. 2 zastępuje      „b) uchyla się ust. 3;”
+                dotychczasowy katalog zadań Rady,
+                                                                          Jednocześnie zwraca się
+                w tym uchyla zadanie opiniowania, na wniosek ministra,
+                                                                          uwagę, że usunięcie funkcji
+                projektów aktów prawnych, standardów, przedsięwzięć,
+                                                                          opiniodawczej wymaga
+                planów i sprawozdań (dotychczasowy art. 21 ust. 2 pkt
+                                                                          rozstrzygnięcia o charakterze
+                1). Projekt pozostawia jednak bez zmian art. 21 ust. 3,
+                                                                          kierunkowym. Zarówno
+                zgodnie z którym „Opinie, o których mowa w ust. 2 pkt
+                1, Rada przedstawia w terminie 30 dni od dnia              niezmieniany art. 21 ust. 1, jak i
+                otrzymania wniosku oraz udostępnia                         uzasadnienie projektu
+                w Biuletynie Informacji Publicznej […]".                   konsekwentnie określają Radę
+                                                                           jako „organ opiniodawczo-
+                Po wejściu w życie nowelizacji w obecnie
+                                                                           doradczy" ministra. Jeżeli
+                proponowanym brzmieniu, art. 21 ust. 3 stanie się
+                                                                           intencją projektodawcy jest
+                przepisem bezprzedmiotowym. Odsyła on do „opinii, o
+                                                                           zachowanie funkcji
+                których mowa w ust. 2 pkt 1", podczas gdy nowy ust. 2
+                                                                           opiniodawczej Rady, trafniejsze
+                pkt 1 nie przewiduje już wydawania opinii, lecz ocenę
+                                                                           od uchylenia ust. 3 byłoby
+                rozwoju i funkcjonowania infrastruktury. W nowym
+                                                                           uzupełnienie katalogu zadań w
+                katalogu zadań nie występują ani „opinie", ani
+                                                                           ust. 2 o zadanie opiniodawcze i
+                „wniosek" ministra, do których ust. 3 się odwołuje, ani
+                                                                           odpowiednie dostosowanie ust.
+                czynność, której miałby dotyczyć określony w nim 30-
+                                                                           3.
+                dniowy termin. Pozostawienie tego przepisu narusza
+                zasadę spójności wewnętrznej aktu oraz wymóg, by
+                odesłanie kierowało do adekwatnej, istniejącej jednostki
+                redakcyjnej.
+
+12   Związek    Uwaga do art. 1 pkt 2 lit. b) ustawy zmieniającej w        Proponuje się następujące            Uwaga została uwzględniona z modyfikacją
+     Powiatów   odniesieniu do art. 21 ust. 3a ustawy zmienianej           brzmienie przepisu:                  wynikającą z uwag Rządowego Centrum
+     Polskich                                                                                                   Legislacji.
+                Projektowany art. 21 ust. 3a otrzymał brzmienie:           „Podstawę działania Rady w
+                                                                           danym roku kalendarzowym
+                „Podstawę działania Rady w danym roku
+                                                                           stanowi roczny plan pracy,
+                kalendarzowym stanowi roczny plany pracy,
+                                                                           opracowywany przez Radę i
+                opracowywany przez Radę i zatwierdzony przez
+                                                                           zatwierdzany przez ministra
+                ministra właściwego do spraw budownictwa,
+                                                                           właściwego do spraw
+                planowania i zagospodarowania przestrzennego oraz
+                                                                           budownictwa, planowania i
+                mieszkalnictwa."
+                                                                           zagospodarowania
+                Przepis zawiera błąd redakcyjny oraz niespójność           przestrzennego oraz
+                stylistyczno-językową. Po pierwsze, rzeczownik „plany"     mieszkalnictwa."
+                (liczba mnoga) nie odpowiada pozostałym składnikom
+                zdania sformułowanym w liczbie pojedynczej („roczny",
+                „opracowywany", „zatwierdzony"), co narusza zgodność
+                podmiotu z określeniami i orzecznikiem. Po drugie,
+                imiesłów „zatwierdzony" (dokonany) sąsiaduje z
+                imiesłowem „opracowywany" (niedokonany), choć oba
+                odnoszą się do tej samej, cyklicznie powtarzalnej
+                czynności; konsekwentne jest użycie formy
+                niedokonanej.
+
+13   Związek    Uwaga do art. 1 pkt 2 lit. e) ustawy zmieniającej w        Proponuje się następujące            Uwaga została uwzględniona.
+     Powiatów   odniesieniu do art. 21 ust. 5 ustawy zmienianej            brzmienie przepisu:
+     Polskich
+                Projektowana zmiana art. 21 ust. 5 polega na               „5. Plan pracy Rady, o którym
+                zastąpieniu sformułowania „Rady oraz sprawozdanie, o       mowa w ust. 3a, oraz
+                których" wyrazami „Rady, o którym mowa w ust. 4a,          sprawozdanie, o którym mowa w
+oraz sprawozdanie, o którym". W rezultacie ust. 5 ma      ust. 4 pkt 2, udostępnia się w
+odsyłać w zakresie planu pracy do ust. 4a, a w zakresie   Biuletynie Informacji Publicznej
+sprawozdania do ust. 4.                                   ministra właściwego do spraw
+                                                          budownictwa, planowania i
+Odesłanie do ust. 4a jest nieprecyzyjne. Projektowany
+                                                          zagospodarowania
+ust. 4a nie posługuje się pojęciem „plan pracy Rady"
+                                                          przestrzennego oraz
+jako dokumentem podlegającym udostępnieniu, lecz
+                                                          mieszkalnictwa."
+reguluje czynność i termin jego zatwierdzenia przez
+ministra („Plan pracy zatwierdzany jest przez ministra
+[…] do końca grudnia […]"). Właściwszym wyborem w
+kontekście odniesienia w przedmiocie definicji rocznego
+planu pracy, stanowiącego podstawę działania Rady,
+jest natomiast plan, o którym mowa w projektowanym
+art. 21 ust. 3a. Takie odesłanie jednoznacznie wskazuje
+jednostki redakcyjne, w których plan pracy i
+sprawozdanie zostały zdefiniowane jako dokumenty
+(ust. 3a oraz ust. 4 pkt 2), a nie jednostkę regulującą
+wyłącznie czynność zatwierdzenia planu (ust. 4a).
+Jednocześnie jednoznacznie przesądza, że
+udostępnieniu podlega plan zatwierdzony, stanowiący
+podstawę działania Rady, a nie jego projekt.
+
