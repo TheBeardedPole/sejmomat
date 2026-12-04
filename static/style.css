@@ -948,3 +948,7 @@ details.how .how-body p:last-child { margin-bottom: 0; }
 .timetable-peek { list-style: none; padding-left: 0; margin: 6px 0; font-size: .92rem; }
 .timetable-peek li { margin: 3px 0; padding-left: 3.4em; text-indent: -3.4em; }
 .timetable-peek .num { display: inline-block; width: 3.4em; text-indent: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* "Poproś o streszczenie AI" (templates/_ai.html ai_request, static/ai-request.js) */
+.ai-request { margin: 4px 0 14px; }
+.ai-request .note { margin: 6px 0 0; }
+.ai-request .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }

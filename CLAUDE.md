@@ -422,6 +422,21 @@ Live on sejmomat.pl:
   browser in the cards' style (photos `photo-mini`, which the Sejm's API allows for sejmomat.pl). Club
   colours: the `--c-*` variables of `.sala`, now also on `.tl`. Events `tierlist_export`, `tierlist_share`.
 
+- **Discord server and bot** (branch `discord`, 4 December 2026): server "Sejmomat" laid out by
+  `tools/discord/setup_server.py` (safe to rerun; rules in `tools/discord/zasady.md`, ids in `server.json`):
+  roles, channels, Community mode, AutoMod, the rules and the ping-role picker. `tools/discord/bot.py`
+  (systemd `sejmomat-discord` on the VPS, Nice=15, CPUQuota=50%, MemoryMax=1G; code in `/opt/sejmomat-discord`
+  until the branch is merged, data and git in `/opt/sejmomat`; token and keys in `/etc/sejmomat-discord.env`):
+  ping roles, the live indicator (channel name, "Streaming" status, a ping and a day's thread in #na-żywo, from
+  `youtube-live.php`), and **AI summary requests**: the "Poproś o streszczenie AI" button on bill and print pages
+  without one (`templates/_ai.html` ai_request, `static/ai-request.js`: proof of work, honeypot) posts to
+  `server/ai-request.php` (only prints in the build's `api/v1/ai-eligible.json`, `build.ai_requestable`; 1 per bill
+  and 5 a day per hashed address); the bot reads the queue every 5 min, posts bills to #zatwierdzanie-ai and
+  #prośby-o-streszczenia (also `/streszczenie <druk>`), writes a summary with `claude -p`
+  (`tools/discord/summarize.py`, Sonnet, no tools) after the owner's "Generuj", held while the stream is live,
+  and on "Opublikuj" commits it to `data/ai/bills.json` and pushes with a deploy key. Limits: 10 open, 20 new a
+  day, 15 summaries a day. "Zablokuj" adds the print to `data/ai/blocked.json`.
+
 Waiting on the owner:
 
 - **Sejmowa liga setup** before launch: (1) Google Cloud Console → a project → OAuth consent screen

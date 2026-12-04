@@ -502,6 +502,7 @@ def build_context():
     ai_bills = json.loads(ai_path.read_text(encoding="utf-8")) if ai_path.exists() else {}
     for b in bill_rows:
         b["ai"] = ai_bills.get(b["root"])
+    ai_eligible = ai_requestable(bill_by_root, ai_bills)
     pending_by_root = defaultdict(list)
     for g in pending_amendments:
         pending_by_root[g["root"]].append(g)
@@ -523,7 +524,7 @@ def build_context():
         "summaries": social.summaries({"by_id": by_id, "bill_by_root": bill_by_root}),
         "printed": set(printed), "printed_list": printed, "upcoming": upcoming, "planned": planned, "timetable_days": timetable_days, "sitting_agendas": sitting_agendas,
         "committee_rows": committee_rows, "pending_amendments": pending_amendments, "pending_by_root": pending_by_root,
-        "pending_prints": {g["print"] for g in pending_amendments}, "frozen": frozen, "vetoes": veto_data, "ai_bills": ai_bills, "questions_summary": questions_summary, "fill_gaps": fill_gaps, "committee_names": {c["code"]: c["name"] for c in committee_rows},
+        "pending_prints": {g["print"] for g in pending_amendments}, "frozen": frozen, "vetoes": veto_data, "ai_bills": ai_bills, "ai_eligible": ai_eligible, "questions_summary": questions_summary, "fill_gaps": fill_gaps, "committee_names": {c["code"]: c["name"] for c in committee_rows},
         "votes_by_print": votes_by_print, "decided": decided, "sources": sources,
         "interest_list": [{"id": i["id"], "pl": i["pl"], "en": i["en"]} for i in interests.load()],
         # the prints with a page here as [first, last] runs, for the schedule's links (static/schedule.js)
@@ -973,6 +974,25 @@ def asset_version():
     return digest.hexdigest()[:10]
 
 
+def ai_requestable(bill_by_root, ai_bills):
+    """Bills without an AI summary that readers may ask for (the button in templates/_ai.html,
+    server/ai-request.php, tools/discord/bot.py): every bill page's root and every print's root
+    print, with enough print text to summarise, less those blocked by hand (data/ai/blocked.json)."""
+    blocked_path = DATA / "ai" / "blocked.json"
+    blocked = set(json.loads(blocked_path.read_text(encoding="utf-8"))) if blocked_path.exists() else set()
+    roots = set(bill_by_root)
+    for path in (DATA / "prints").glob("*.json"):
+        meta = print_meta(path.stem)
+        if isinstance(meta, dict) and meta.get("processPrint"):
+            roots.add(str(meta["processPrint"][0]))
+    return {r for r in roots if r.isdigit() and r not in ai_bills and r not in blocked
+            and len(print_text(r) or "") >= AI_MIN_TEXT}
+
+
+DISCORD_INVITE = "https://discord.gg/nxQ8TcqKVQ"   # tools/discord: #zasady, no expiry, no use limit
+AI_MIN_TEXT = 1500   # characters of print text below which a print is a cover letter, not a bill
+
+
 @cache
 def static_version(name):
     """Content version of one script in static/ that only some pages load
@@ -1226,6 +1246,8 @@ def run():
     # Fun facts for the stream's quiet moments (tools/livestream.py).
     (SITE / "api" / "v1").mkdir(parents=True, exist_ok=True)
     (SITE / "api" / "v1" / "ciekawostki.json").write_text(json.dumps(facts(ctx), ensure_ascii=False, indent=1), encoding="utf-8")
+    # Bills a reader may ask an AI summary for (server/ai-request.php accepts only these).
+    (SITE / "api" / "v1" / "ai-eligible.json").write_text(json.dumps(sorted(ctx["ai_eligible"], key=int)), encoding="utf-8")
     # The maps on the stats page (static/stats.js).
     (SITE / "dane").mkdir(exist_ok=True)
     (SITE / "dane" / "statystyki.json").write_text(json.dumps(ctx["voting_stats"]["json"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -1316,7 +1338,9 @@ def run():
         "<IfModule mod_rewrite.c>\n  RewriteEngine On\n"
         "  RewriteRule ^([0-9]{1,5}(-[A-Z])?)/?$ /druk/$1.html [R=302,L]\n"
         # the fantasy game's address said on the stream: sejmomat.pl/fantasy -> liga.html
-        "  RewriteRule ^fantasy/?$ /liga.html [R=302,L]\n</IfModule>\n"
+        "  RewriteRule ^fantasy/?$ /liga.html [R=302,L]\n"
+        # the Discord server's permanent invite (made by the bot, never expires): sejmomat.pl/discord
+        f"  RewriteRule ^discord/?$ {DISCORD_INVITE} [R=302,L]\n</IfModule>\n"
         "<IfModule mod_deflate.c>\n"
         "  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/xml\n"
         "</IfModule>\n"

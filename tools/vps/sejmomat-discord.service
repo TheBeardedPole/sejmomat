@@ -1,0 +1,27 @@
+# The Sejmomat Discord bot (tools/discord/bot.py), installed by tools/discord/setup-vps.sh.
+# Kept light beside the stream: low priority, capped CPU and memory, idle I/O.
+[Unit]
+Description=Sejmomat Discord bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=sejmomat
+Group=sejmomat
+# code: CODE_DIR (the discord branch, copied until it is merged); data and git: /opt/sejmomat
+WorkingDirectory=/opt/sejmomat
+EnvironmentFile=/etc/sejmomat-discord.env
+Environment=HOME=/var/lib/sejmomat SEJMOMAT_ROOT=/opt/sejmomat PATH=/var/lib/sejmomat/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/opt/sejmomat/.venv/bin/python CODE_DIR/tools/discord/bot.py
+Restart=always
+RestartSec=30
+StateDirectory=sejmomat-discord
+Nice=15
+CPUQuota=50%
+MemoryMax=1G
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
