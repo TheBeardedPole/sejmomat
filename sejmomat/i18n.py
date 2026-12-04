@@ -1224,6 +1224,10 @@ EN = {
     "Streszczenie projektu (AI)": "Summary of the bill (AI)",
     "Napisał model językowy na podstawie druku projektu, bez ludzkiej weryfikacji; może coś pominąć. Opisuje projekt w wersji złożonej, nie zmiany wprowadzone w Sejmie.": "Written by a language model from the bill's print, without human review; it may leave things out. It describes the bill as submitted, not the changes made in the Sejm.",
     "Wszystkie streszczenia": "All summaries",
+    "Poproś o streszczenie AI": "Ask for an AI summary",
+    "Serwer na Discordzie": "Discord server",
+    "Ten projekt nie ma jeszcze streszczenia. Prośbę sprawdzamy ręcznie, więc streszczenie pojawi się z opóźnieniem albo wcale.":
+        "This bill has no summary yet. Requests are checked by hand, so a summary comes later or not at all.",
     "ustaw": "laws", "ustawy": "laws",
     # the MP tier list (templates/tierlist.html, static/tierlist.js)
     "Tier lista posłów": "MP tier list",

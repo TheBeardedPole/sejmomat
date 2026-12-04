@@ -16,7 +16,8 @@
 {% if root_print %}{% from "_ai.html" import ai_summary with context %}
 {# a bill not voted on yet has no bill page: its summary straight from data/ai/bills.json #}
 {% if root_print in bill_by_root %}{{ ai_summary(bill_by_root[root_print], root, elsewhere=true) }}
-{% elif ai_bills.get(root_print) %}{{ ai_summary({"root": root_print, "ai": ai_bills[root_print]}, root) }}{% endif %}{% endif %}
+{% elif ai_bills.get(root_print) %}{{ ai_summary({"root": root_print, "ai": ai_bills[root_print]}, root) }}{% endif %}
+{% if not ai_bills.get(root_print) %}{% from "_ai.html" import ai_request with context %}{{ ai_request(root_print, root) }}{% endif %}{% endif %}
 
 {{ osr_sections(osr, num, root, printed, [], sejm_consult) }}
 

@@ -164,6 +164,7 @@ def describe(sitting, day, suffix=""):
     lines += ["", f"Głosowania na żywo: {SITE}/glosowanie-na-zywo.html",
               f"Harmonogram obrad: {SITE}/harmonogram-obrad.html",
               f"Porządek posiedzenia: {SITE}/nadchodzace-posiedzenie.html",
+              f"Rozmowa na Discordzie: {SITE}/discord",
               "", "#Sejm #NaŻywo #PosiedzenieSejmu"]
     text = "\n".join(lines).replace("<", "‹").replace(">", "›")[:4900]
     tags, used = [], 0

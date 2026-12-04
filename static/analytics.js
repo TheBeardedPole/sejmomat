@@ -18,6 +18,7 @@
 //   scroll_depth   25/50/75/100 % of a long page
 //   page_not_found the 404 page, with the address and where the reader came from
 //   game_start, game_complete, game_left_unfinished   Sejmdle (from sejmdle.js through smTrack)
+//   ai_request     "Poproś o streszczenie AI" sent (static/ai-request.js): item_id (the print)
 // Pain points:
 //   js_error       uncaught errors and rejections from the site's own scripts
 //   request_failed / request_slow   fetch() answers that fail or take over 5 s (Sejm API, data files)
