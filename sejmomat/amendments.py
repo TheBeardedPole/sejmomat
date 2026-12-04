@@ -38,12 +38,14 @@ _PAGE_NUM_RE = re.compile(r"^\s*[–—-]?\s*\d+\s*[–—-]?\s*$")
 _ITEM_RE = re.compile(r"^(\s*)([\dlIO]{1,3})\s?\)\s*(.*)$")
 _SINGLE_RE = re.compile(r"następując(?:ą|y)\s+(?:poprawkę|wniosek)", re.I)
 _REC_RE = re.compile(r"[–—-]\s*(przyjąć|odrzucić)\s*\.?\s*$")
-_AUTHOR_RE = re.compile(
-    r"^\s*[–—-]\s*("
+_AUTHOR_BODY = (
     r"(?:pos(?:eł|ł|l)\w*|KKP|KK|Koło|Klub\w*|klub\w*|koło|Komisj\w*|Prezydium|Rada|Rząd)\b.*"
     r"|K\s?P[\sA-Z].*"  # "KP PiS", also misread as "K PKO" / "KPKO"
-    r")$"
 )
+_AUTHOR_RE = re.compile(r"^\s*[–—-]\s*(" + _AUTHOR_BODY + r")$")
+# the budget's report puts the proposer and the advice on one line, with no dash before the proposer:
+# "KP PiS                - odrzucić" (druk 3387-A, 4 December 2026; 88 of 89 amendments had no author)
+_AUTHOR_BARE_RE = re.compile(r"^\s*(" + _AUTHOR_BODY + r")$")
 _NOTE_RE = re.compile(r"^\s*Uwaga\s*:?\s*(.*)$")
 _END_RE = re.compile(r"^\s*(Warszawa,|Tłoczono)")
 # Signature lines also end the list, but the same words occur in quoted law
@@ -143,7 +145,7 @@ def parse_report(text, section):
         if r := _REC_RE.search(line):
             cur.recommendation = r[1]
             rest = line[: r.start()]
-        if a := _AUTHOR_RE.match(rest):
+        if a := (_AUTHOR_RE.match(rest) or (r and _AUTHOR_BARE_RE.match(rest.rstrip()))):
             cur.authors.append(re.sub(r"^K\s?P\s*", "KP ", a[1].strip().rstrip(";")))
         elif rest.strip() and not r:
             if cur.authors:
