@@ -149,7 +149,7 @@ def footer(img, y, height=None, link=None):
     mid, lead = height - FOOT // 2 + 16, "Zobacz więcej na "   # the text's baseline
     address = link or "sejmomat.pl"
     size = 50
-    while size > 34 and font("regular", 36).getlength(lead) + font("bold", size).getlength(address) > W - 2 * PAD - 260:
+    while size > 28 and font("regular", 36).getlength(lead) + font("bold", size).getlength(address) > W - 2 * PAD - 300:
         size -= 2
     d.text((PAD, mid), lead, font=font("regular", 36), fill=FOOT_TEXT, anchor="ls")
     d.text((PAD + font("regular", 36).getlength(lead), mid), address, font=font("bold", size), fill=FOOT_TEXT, anchor="ls")
