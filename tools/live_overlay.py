@@ -126,13 +126,14 @@ def pill(d, x, cy, text, font, fill, fg="white", h=None, outline=None):
     return x + w + 2 * pad
 
 
-def club_chip(d, x, cy, club, font, tag_font, now=None, role=None):
+def club_chip(d, x, cy, club, font, tag_font, now=None, role=None, name=None):
     """A club's pill in its colour, then a "Koalicja"/"Opozycja" one, then an MP's government role
     ("Wicemin. · MON"), then, for a past day when the MP has since moved, "(obecnie: <club>)", all
     centred on cy; returns where they end."""
     h = round(font.size * 1.6)
     # no club (a minister from outside the Sejm, party unknown): the role alone
-    end = pill(d, x, cy, club, font, club_colour(club) + (255,), h=h) if club else x - 8
+    label = club_short(club, name) if club and club.startswith("niez") else club   # gendered for an independent
+    end = pill(d, x, cy, label, font, club_colour(club) + (255,), h=h) if club else x - 8
     s_ = side(club) if club else None
     if s_:
         coalition = s_ == "Koalicja"
@@ -174,10 +175,22 @@ def ease_out(x):
 
 # a club's id as the lineup shows it (the board writes the API's ids: "Konfederacja_KP", "niez.")
 CLUB_SHOW = {"Konfederacja_KP": "Konf. KP", "Polska2050": "Polska 2050", "Polska2050-TD": "Polska 2050",
-             "RozwojPlus": "Rozwój Plus", "niez.": "niezrzeszony"}
+             "RozwojPlus": "Rozwój Plus"}
+# men's first names ending in -a (every other such name in the term is a woman's: 54 of them, and none of the
+# 78 others, 4 December 2026)
+MALE_A = {"Kuba", "Barnaba", "Kosma", "Bonawentura", "Jarema", "Dyzma", "Sasza"}
 
 
-def club_short(club):
+def is_woman(name):
+    """Whether an MP is a woman, from the first name (Polish women's names end in -a)."""
+    first = (name or "").split()[0] if (name or "").split() else ""
+    return first.endswith("a") and first not in MALE_A
+
+
+def club_short(club, name=None):
+    """A club as the stream writes it; an independent "niezrzeszona" or "niezrzeszony" by the MP's name."""
+    if club and club.startswith("niez"):
+        return "niezrzeszona" if is_woman(name) else "niezrzeszony"
     return CLUB_SHOW.get(club, club)
 
 
@@ -313,7 +326,7 @@ class Overlay:
         tags = 0
         if chip or role:
             # the chip and tag, drawn off-image first to measure them
-            tags = club_chip(ImageDraw.Draw(Image.new("RGBA", (900, 40))), 0, 20, chip, self.font(16, True), self.font(13, True), note, role) + 16
+            tags = club_chip(ImageDraw.Draw(Image.new("RGBA", (900, 40))), 0, 20, chip, self.font(16, True), self.font(13, True), note, role, headline) + 16
         want = max([f_head.getlength(headline) + tags] + [f.getlength(t) for t, f, _ in lines])
         f_chair = self.font(13, True)
         if chair:   # the kicker's line holds, at its right end, who runs the sitting
@@ -365,7 +378,7 @@ class Overlay:
             # on the name's line, centred on its capitals, a little apart from it
             cap = f_head.getbbox("H")
             club_chip(b, pad + round(f_head.getlength(heads[0])) + 16, top + (cap[1] + cap[3]) / 2, chip,
-                      self.font(16, True), self.font(13, True), note, role)
+                      self.font(16, True), self.font(13, True), note, role, headline)
         y += 2
         for text, f, c in lines:
             if f.getlength(text) <= inner:
@@ -451,13 +464,13 @@ class Overlay:
         chips_w = 0
         if sp.get("club") or sp.get("role"):
             chips_w = club_chip(ImageDraw.Draw(Image.new("RGBA", (900, 40))), 0, 20, sp.get("club"), self.font(16, True),
-                                self.font(13, True), sp.get("note"), sp.get("role")) + 16
+                                self.font(13, True), sp.get("note"), sp.get("role"), sp.get("name")) + 16
         name, f_name = self.name_fit(sp["name"], 30, rx - tx - 24 - chips_w, smallest=24)
         d.text((tx, y0 + 54), name, font=f_name, fill="white", anchor="lm")
         chips_end = tx + f_name.getlength(name)
         if sp.get("club") or sp.get("role"):
             chips_end = club_chip(d, tx + f_name.getlength(name) + 16, y0 + 55, sp.get("club"), self.font(16, True),
-                                  self.font(13, True), sp.get("note"), sp.get("role"))
+                                  self.font(13, True), sp.get("note"), sp.get("role"), sp.get("name"))
         extra = sp.get("extra") or ()
         if extra:   # the introduction's figures: a label, then a large number filling down to the facts' row
             f_lab, f_val = self.vfont(11, "Bold"), self.vfont(34, "Bold")
@@ -615,7 +628,7 @@ class Overlay:
         pad = 18
         f_end = self.vfont(12, "SemiBold")
         want = max([sum(f_kick.getlength(c) + 1.6 for c in h.upper()) + 40 + (f_end.getlength(end) + 28 if end else 0) for h in heads] +
-                   [24 + f_name.getlength(n) + 10 + f_club.getlength(club_short(c) if c else "") for n, c in rows] +
+                   [24 + f_name.getlength(n) + 10 + f_club.getlength(club_short(c, n) if c else "") for n, c in rows] +
                    [f_more.getlength(more or "")])
         # a little room over the widest line: widths rounded down cut "Tomaszewski" to "Tomaszews…" (3 Dec 2026)
         width = round(min(BOX_MAX - 120, max(300, want + 2 * pad + 12)))
@@ -629,10 +642,11 @@ class Overlay:
             colour = club_colour(club) if club else (125, 135, 148)
             d.ellipse((pad, cy - 6, pad + 12, cy + 6), fill=colour + (255,))
             fill = "white" if i == 0 else (215, 222, 235)
-            name = self.fit(name, f_name, width - 2 * pad - 24 - (f_club.getlength(club_short(club)) + 10 if club else 0))
+            label = club_short(club, name) if club else ""   # by the whole name, before it is cut to fit
+            name = self.fit(name, f_name, width - 2 * pad - 24 - (f_club.getlength(label) + 10 if club else 0))
             d.text((pad + 22, cy), name, font=f_name, fill=fill, anchor="lm")
             if club:
-                d.text((pad + 22 + f_name.getlength(name) + 10, cy + 1), club_short(club), font=f_club, fill=MUTED_TXT, anchor="lm")
+                d.text((pad + 22 + f_name.getlength(name) + 10, cy + 1), label, font=f_club, fill=MUTED_TXT, anchor="lm")
             y += self.LINEUP_ROW
         if more:
             d.text((pad + 22, y + self.LINEUP_ROW // 2), more, font=f_more, fill=MUTED_TXT, anchor="lm")
@@ -793,7 +807,7 @@ class Overlay:
             rad = 8 if r.get("now") else 6
             d.ellipse((line_x - rad, cy - rad, line_x + rad, cy + rad), fill=colour + (255,),
                       outline=(255, 255, 255, 255) if r.get("now") else None, width=2)
-            name = "niezrzeszony" if r["club"] == "niez." else club_short(r["club"])
+            name = club_short(r["club"], card.get("name"))
             d.text((line_x + 20, cy), name, font=f_club, fill="white" if r.get("now") else (215, 222, 235), anchor="lm")
             x = line_x + 20 + f_club.getlength(name) + 12
             when = day(r["from"]) if r["from"][:10] == r["to"][:10] else \
@@ -919,7 +933,7 @@ class Overlay:
             d.text((x0, 58), name, font=f_name, fill="white")
             low = f_name.getbbox("gjpyŁ")[3]   # the name's lowest ink
             cy = 58 + low + 12 + 13
-            club_chip(d, x0, cy, card["club"], self.font(16, True), self.font(13, True), card.get("now"), card.get("role"))
+            club_chip(d, x0, cy, card["club"], self.font(16, True), self.font(13, True), card.get("now"), card.get("role"), card.get("name"))
             # the constituency on a line of its own under the chip, its number and town whole
             if card.get("district"):
                 f_d = self.font(17)
@@ -988,11 +1002,12 @@ class Overlay:
             # the name, up to the number on the right
             # the name, then its club's pill on the same line, both up to the number on the right
             f_club = self.font(13, True)
-            club_w = f_club.getlength(r["club"]) + 2 * round(21 * 0.38) + 12
+            club_txt = club_short(r["club"], r["name"]) if r["club"].startswith("niez") else r["club"]
+            club_w = f_club.getlength(club_txt) + 2 * round(21 * 0.38) + 12
             name, f_name = self.name_fit(r["name"], 19, 514 - 96 - 16 - club_w - self.font(24, True).getlength(r["value"]), 15)
             cap = f_name.getbbox("H")
             d.text((96, 25 + (cap[3] - cap[1]) / 2), name, font=f_name, fill="white", anchor="ls")
-            pill(d, 96 + f_name.getlength(name) + 12, 25, r["club"], f_club, club_colour(r["club"]) + (255,), h=21)
+            pill(d, 96 + f_name.getlength(name) + 12, 25, club_txt, f_club, club_colour(r["club"]) + (255,), h=21)
             d.text((514, 25), r["value"], font=self.font(24, True), fill=YELLOW, anchor="rm")
             rows.append(im)
         self._cards[key] = rows

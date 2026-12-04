@@ -60,8 +60,27 @@
     const tip = Object.assign(document.createElement("div"), { className: "chamber-tip", hidden: true });
     const menu = Object.assign(document.createElement("div"), { className: "chamber-menu", hidden: true });
     menu.setAttribute("role", "dialog");
+    // the plan's size, small / medium / large, chosen above it and kept for every page that shows it
+    const SIZE_KEY = "sejmomat-plan-rozmiar", S = L.sizes || { label: "Plan sali:", S: "mały", M: "średni", L: "duży" };
+    let size0 = "M";
+    try { size0 = ["S", "M", "L"].includes(localStorage.getItem(SIZE_KEY)) ? localStorage.getItem(SIZE_KEY) : "M"; } catch (e) { /* none */ }
+    const sizes = document.createElement("div");
+    sizes.className = "chamber-size";
+    sizes.append(S.label);
+    const setSize = (k) => {
+      box.dataset.size = k;
+      for (const b of sizes.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.k === k));
+      try { localStorage.setItem(SIZE_KEY, k); } catch (e) { /* private mode */ }
+    };
+    for (const k of ["S", "M", "L"]) {
+      const b = Object.assign(document.createElement("button"), { type: "button", textContent: S[k] });
+      b.dataset.k = k;
+      b.onclick = () => setSize(k);
+      sizes.append(b);
+    }
     box.classList.add("chamber-box");
-    box.replaceChildren(svg, tip, menu);
+    box.replaceChildren(sizes, svg, tip, menu);
+    setSize(size0);
 
     const describe = (mp) => {
       const i = opts.info(mp) || {};

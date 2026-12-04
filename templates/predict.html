@@ -10,6 +10,9 @@
 {{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))], _("Przewiduj głosowanie")) }}
 <style>
   .pred-pick { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; margin: .6em 0; }
+  .pred-pick label { display: flex; flex-wrap: wrap; align-items: center; gap: .4em; max-width: 100%; min-width: 0; }
+  .pred-pick label:first-child { flex: 1 1 100%; }
+  .pred-pick label:first-child select { flex: 1 1 18em; min-width: 0; width: 100%; }
   .pred-pick select { font: inherit; max-width: 100%; padding: .3em .5em; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
   .pred-result { padding: .7em .9em; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: .6em 0; }
   .pred-result.pass b.res { color: var(--y); } .pred-result.fail b.res { color: var(--n); }
@@ -35,10 +38,10 @@
   data-factions='{{ absences.simFactions | tojson }}'
   data-labels='{{ {"Y": _("za"), "N": _("przeciw"), "A": _("wstrz."), "X": _("nie gł."), "?": _("bez typu"),
      "passed": _("przyjęta"), "failed": _("odrzucona"), "unset": _("bez typu"), "pickGroup": _("Zaznacz klub albo frakcję"),
-     "faction": _("frakcja"), "indep": _("niezrzeszeni"), "clear": _("wyczyść"), "close": _("Zamknij"), "reset": _("bez typu"),
+     "faction": _("frakcja"), "indep": _("niezrzeszeni"), "clear": _("wyczyść"), "close": _("Zamknij"), "sizes": {"label": _("Plan sali:"), "S": _("mały"), "M": _("średni"), "L": _("duży")}, "reset": _("bez typu"),
      "share": _("Udostępnij"), "copied": _("Link skopiowany"), "resetAll": _("Zacznij od nowa"), "coalition": _("Koalicja za, opozycja przeciw"),
      "allYes": _("Wszyscy za"), "chamberHint": _("Kliknij miejsce, żeby ustawić głos posła."), "rule": _("Większość:"),
-     "need": _("do przyjęcia potrzeba"), "votesShort": _("głosów"), "summary": _("O czym jest projekt (streszczenie AI)"),
+     "need": _("do przyjęcia potrzeba"), "votesShort": _("głosów"), "voteForms": [_("głos"), _("głosy"), _("głosów")], "summary": _("O czym jest projekt (streszczenie AI)"),
      "actual": _("Prawdziwy wynik"), "hit": _("Trafione miejsca"), "of": _("z"), "showActual": _("Pokaż prawdziwe głosy"), "showMine": _("Pokaż mój typ"),
      "rightResult": _("Wynik trafiony"), "wrongResult": _("Wynik nietrafiony"), "fromLink": _("Typ z linku. Zmień coś, żeby zapisać go jako swój."),
      "rules": {"SIMPLE_MAJORITY": _("zwykła"), "ABSOLUTE_MAJORITY": _("bezwzględna"), "THREE_FIFTHS": _("trzy piąte (weto)")},

@@ -50,6 +50,9 @@
   };
   const save = () => { if (item) { store.put(keyOf(item), { v: encode(), rule: pickRule.value, at: Date.now() }); store.put("_last", keyOf(item)); } };
 
+  // Polish plural of "głos" (1 głos, 2-4 głosy, 5+ głosów; 12-14 głosów)
+  const forms = (n) => { const f = L.voteForms || [L.votesShort, L.votesShort, L.votesShort];
+    return n === 1 ? f[0] : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? f[1] : f[2]; };
   const tally = () => {
     const t = { Y: 0, N: 0, A: 0, X: 0, "?": 0 };
     for (const mp of ids) t[state.get(mp)] += 1;
@@ -112,7 +115,7 @@
     kids.push(el("div", { className: `pred-result ${set ? (ok ? "pass" : "fail") : ""}` },
       set ? el("b", { className: "res", textContent: ok ? L.passed : L.failed }) : el("b", { textContent: L.unset }),
       ` ${t.Y} : ${t.N} : ${t.A}`,
-      el("span", { className: "muted", textContent: ` · ${L.X} ${t.X}${t["?"] ? ` · ${L.unset} ${t["?"]}` : ""} · ${L.need} ${needFor(t, rule)} ${L.votesShort}` }),
+      el("span", { className: "muted", textContent: ` · ${L.X} ${t.X}${t["?"] ? ` · ${L.unset} ${t["?"]}` : ""} · ${L.need} ${needFor(t, rule)} ${forms(needFor(t, rule))}` }),
       bar));
     if (actual) {
       // the real vote: its result and the seats the prediction got right, among those predicted

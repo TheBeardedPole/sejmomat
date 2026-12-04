@@ -951,7 +951,12 @@ details.how .how-body p:last-child { margin-bottom: 0; }
 
 /* the chamber as an editable vote (static/chamber.js: Co gdyby?, predictions) */
 .chamber-box { position: relative; }
-.chamber-sim.sala-plan { width: 100%; max-width: none; }
+.chamber-sim.sala-plan { width: 100%; max-width: none; margin: 0 auto; }
+.chamber-box[data-size="S"] .chamber-sim.sala-plan { max-width: 520px; }
+.chamber-box[data-size="M"] .chamber-sim.sala-plan { max-width: 760px; }
+.chamber-size { display: flex; justify-content: flex-end; align-items: center; gap: .3em; font-size: .8rem; color: var(--muted); margin-bottom: .2em; }
+.chamber-size button { font: inherit; padding: .1em .6em; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+.chamber-size button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 .chamber-sim rect { transition: opacity .15s, stroke-width .15s; }
 .chamber-sim rect.v-Y { fill: var(--y); }
 .chamber-sim rect.v-N { fill: var(--n); }
@@ -987,7 +992,8 @@ details.how .how-body p:last-child { margin-bottom: 0; }
 @media (max-width: 640px) {
   /* seats big enough to tap: the plan wider than the screen, scrolled sideways (as the home page's plan) */
   .chamber-box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .chamber-sim.sala-plan { width: 760px; }
+  .chamber-sim.sala-plan, .chamber-box[data-size] .chamber-sim.sala-plan { width: 760px; max-width: none; }
+  .chamber-size { display: none; }
   .chamber-tip { display: none; }
   .chamber-menu { position: fixed; left: 0 !important; right: 0; bottom: 0; top: auto !important; transform: none;
     border-radius: 14px 14px 0 0; padding: 1em 1em calc(1em + env(safe-area-inset-bottom)); }
