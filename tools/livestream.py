@@ -446,7 +446,9 @@ def captions(shown, tags, title):
         vote = f"Głosowanie nr {v['votingNumber']} · sprawdzenie kworum" + (f": obecnych {present} posłów" if present else "")
     else:
         result = "PRZYJĘTO" if passed(v) else "ODRZUCONO"
-        vote = f"Głosowanie nr {v['votingNumber']} · {short_topic(v.get('topic'))} · {result}: {v['yes']} za / {v['no']} przeciw / {v['abstain']} wstrz."
+        by = proposed_by(v)   # an amendment's or minority motion's proposers: "Zgłoszona przez: KO"
+        vote = (f"Głosowanie nr {v['votingNumber']} · {short_topic(v.get('topic'))}" + (f" ({by})" if by else "")
+                + f" · {result}: {v['yes']} za / {v['no']} przeciw / {v['abstain']} wstrz.")
         if senate_amendment(v):   # the Sejm votes on rejecting a Senate amendment: "za" rejects it
             vote += " · poprawka Senatu " + ("odrzucona" if passed(v) else "przyjęta")
     return "\n".join(lines), (f"Temat: {topic}" if topic else " "), vote   # a line too long scrolls (live_overlay)
@@ -530,6 +532,7 @@ LINEUP_FOR = 12                                         # …for this long, and 
 LINEUP_PHASE = 45                                       # its turn kept apart from the plan's word in the bar (PLAN_INFO_*)
 LINEUP_ANIM = 0.5                                       # seconds to unfold or fold
 LINEUP_ROWS = 4
+READ_CATCHUP = os.environ.get("SEJMOMAT_READ_CATCHUP", "").strip() or "2"   # ffmpeg -readrate_catchup for the video (see ffmpeg_command)
 CLOCK_EVERY = 10                                        # the board's clock read this often (s); between, counted on from the last reading
 LIST_SAMPLES = 6                                        # the end of a list of speakers: the median of this many latest speeches…
 LIST_DEFAULT = {"questions": 60, "speeches": 300}       # …or, before two are timed, the clock's time at the start, else these seconds
@@ -629,7 +632,10 @@ def proposed_by(v):
     topic = (v.get("topic") or "").lower()
     if not topic.startswith(("poprawk", "wniosek mniejszości", "wnioski mniejszości")):
         return None
-    who = diff_panel(v)[3]
+    # any panel of this vote already worked out will do (the amendment's own screen asks for one ahead of
+    # the vote, at its own width); else this one is asked for, in the background
+    who = next((got[1][3] for key, got in list(_diffs.items()) if key[:2] == (v["sitting"], v["votingNumber"]) and got[1][3]), None)
+    who = who or diff_panel(v)[3]
     if not who:
         return None
     names = who.split(" · komisja")[0].removeprefix("zgłasza: ")
@@ -832,7 +838,10 @@ def ffmpeg_command(src, out, snapshot, fast=False, music=None):
     needed here, as when snapshot_command reads them ahead). The picture ends when the
     overlay does (stdin closed), so a file is finished properly."""
     proxy = ["-http_proxy", VIDEO_PROXY] if VIDEO_PROXY else []
-    inputs = [*([] if fast else ["-re"]), *proxy, *FROM_START, "-i", src,
+    # -re reads the video in real time; after a stall (a slow segment from the CDN, a frame that took long)
+    # ffmpeg's default catch-up is 1.05x, so the stream ran further behind with every stall during the votes of
+    # 4 December 2026 (60 s and growing): READ_CATCHUP times real time instead, until it is level again
+    inputs = [*([] if fast else ["-re", "-readrate_catchup", READ_CATCHUP]), *proxy, *FROM_START, "-i", src,
               "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-framerate", str(FPS), "-thread_queue_size", "64", "-i", "pipe:0"]
     if music:   # the break music, from this script: a named pipe of raw samples (silence between breaks)
         inputs += ["-f", "s16le", "-ar", str(RATE), "-ac", "2", "-thread_queue_size", "16", "-i", music]
@@ -2027,9 +2036,18 @@ def main():
 
         ok = passed(v)
         topic = vote_topic(v)
-        return overlay.hall_scene(("vote", v["sitting"], v["votingNumber"]), "Jak głosował Sejm",
+        return overlay.hall_scene(("vote", v["sitting"], v["votingNumber"], vote_note(v)), "Jak głosował Sejm",
                                   f"Głosowanie nr {v['votingNumber']}, {v['date'][11:16]} · {topic}", seats, hall["wave"], legend, t, length,
-                                  badge=("PRZYJĘTO", (40, 150, 90)) if ok else ("ODRZUCONO", (190, 60, 60)), note=reject_note(v))
+                                  badge=("PRZYJĘTO", (40, 150, 90)) if ok else ("ODRZUCONO", (190, 60, 60)), note=vote_note(v))
+
+    def vote_note(v, short=False):
+        """The gold note beside a vote's result: what it means where it reads the other way round
+        (reject_note), else who proposed the amendment or minority motion ("Zgłoszona przez: KO")."""
+        note = reject_note(v, short)
+        if note:
+            return note
+        by = proposed_by(v)
+        return textwrap.shorten(by, 46 if short else 60, placeholder="…") if by else None
 
     def reject_note(v, short=False):
         """A motion to reject a bill reads the other way round: rejecting it keeps the bill going. So
@@ -2096,11 +2114,11 @@ def main():
 
         ok = passed(v)
         topic = vote_topic(v)
-        return overlay.hall_scene(("result", v["sitting"], v["votingNumber"]), f"Głosowanie nr {v['votingNumber']}",
+        return overlay.hall_scene(("result", v["sitting"], v["votingNumber"], vote_note(v)), f"Głosowanie nr {v['votingNumber']}",
                                   f"{v['date'][11:16]} · {topic}", seats, hall["wave"], legend, t, length,
                                   badge=("PRZYJĘTO", (40, 150, 90)) if ok else ("ODRZUCONO", (190, 60, 60)),
                                   area=(30, 118, 580, (live_overlay.CMP_BOX[3] - live_overlay.CMP_BOX[1]) - 70), side=side,
-                                  note=reject_note(v))
+                                  note=vote_note(v))
 
     def vote_mini(v):
         """The small window of a vote's result (live_overlay.mini_vote)."""
@@ -2111,10 +2129,10 @@ def main():
             n[c] = n.get(c, 0) + 1
         names = {"Y": "za", "N": "przeciw", "A": "wstrzymało się", "X": "nie głosowało"}
         topic = vote_topic(v)
-        return overlay.mini_vote((v["sitting"], v["votingNumber"]), f"Głosowanie nr {v['votingNumber']}",
+        return overlay.mini_vote((v["sitting"], v["votingNumber"], vote_note(v, True)), f"Głosowanie nr {v['votingNumber']}",
                                  f"{v['date'][11:16]} · {topic}", seats,
                                  [(VOTE_COLOUR[c], f"{n.get(c, 0)} {names[c]}") for c in ("Y", "N", "A", "X")],
-                                 ("PRZYJĘTO", (40, 150, 90)) if passed(v) else ("ODRZUCONO", (190, 60, 60)), note=reject_note(v, True))
+                                 ("PRZYJĘTO", (40, 150, 90)) if passed(v) else ("ODRZUCONO", (190, 60, 60)), note=vote_note(v, True))
 
     def agenda_scene(shown, t, length, slot):
         """Porządek obrad: the whole agenda, nine items a page, a page every 10 s, going on from
