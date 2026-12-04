@@ -182,7 +182,8 @@ table { font-size: .84rem; letter-spacing: -.03em; }
 td { font-variant-numeric: tabular-nums; }
 /* a sitting's votes (static/breakdown.js) and other tables with a result badge: the badge wraps, so a long
    result ("Wniosek odrzucony: projekt trafia do dalszych prac") stops taking the room of the vote's title */
-td > .badge { white-space: normal; min-width: 17ch; max-width: 26ch; line-height: 1.35; padding-block: 2px; }
+td > .badge { white-space: normal; line-height: 1.35; }
+.sitting-votes td > .badge { min-width: 17ch; max-width: 26ch; padding-block: 2px; }
 .sitting-votes th { letter-spacing: .02em; }
 /* the vote's title takes the spare room, not the (mostly empty) column of who broke the line */
 .sitting-votes th:nth-child(2) { width: 40%; }
