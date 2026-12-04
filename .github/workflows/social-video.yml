@@ -1,14 +1,14 @@
-name: Wideo na X
+name: Wpis z wideo lub grafiką na X
 
-# Posts one video on X by hand (python -m sejmomat.social video): the video and the post's text are the assets
-# video.mp4 and post.txt of a draft release (drafts are not public), named by its tag. Without "publish" the run
+# Posts one video or image on X by hand (python -m sejmomat.social video / image): the assets of a draft release,
+# video.mp4 or post.png (with alt.txt), and post.txt (drafts are not public), named by its tag. Without "publish" the run
 # only checks the login and shows the text. Same secrets and token file as social.yml, and the same
 # concurrency group: X's refresh token is spent on each use, so the two must not run at once.
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag szkicu wydania z plikami video.mp4 i post.txt"
+        description: "Tag szkicu wydania z plikami video.mp4 lub post.png (i alt.txt) oraz post.txt"
         required: true
       publish:
         description: "Opublikuj naprawdę (bez tego tylko sprawdzi logowanie)"
@@ -43,8 +43,8 @@ jobs:
           mkdir -p /tmp/post
           rel=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=50" --jq ".[] | select(.tag_name == \"$TAG\") | .id" | head -1)
           [ -n "$rel" ] || { echo "no release $TAG"; exit 1; }
-          for name in video.mp4 post.txt; do
-            id=$(gh api "repos/$GITHUB_REPOSITORY/releases/$rel/assets" --jq ".[] | select(.name == \"$name\") | .id")
+          # every asset there: video.mp4 or post.png (with alt.txt), and post.txt
+          gh api "repos/$GITHUB_REPOSITORY/releases/$rel/assets" --jq '.[] | "\(.id) \(.name)"' | while read -r id name; do
             gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > "/tmp/post/$name"
           done
           ls -la /tmp/post
@@ -56,7 +56,12 @@ jobs:
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
           X_TOKEN_KEY: ${{ secrets.X_TOKEN_KEY }}
-        run: python3 -m sejmomat.social video /tmp/post/video.mp4 "$(cat /tmp/post/post.txt)"
+        run: |
+          if [ -f /tmp/post/video.mp4 ]; then
+            python3 -m sejmomat.social video /tmp/post/video.mp4 "$(cat /tmp/post/post.txt)"
+          else
+            python3 -m sejmomat.social image /tmp/post/post.png "$(cat /tmp/post/post.txt)" "$(cat /tmp/post/alt.txt 2>/dev/null)"
+          fi
 
       # X's new refresh token must be kept, after a failure too (the old one is spent once refreshed)
       - name: Keep the new refresh token

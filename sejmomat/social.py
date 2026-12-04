@@ -716,6 +716,19 @@ def _published():
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if args[:1] == ["image"]:
+        # one post with an image, by hand (.github/workflows/social-video.yml): image FILE "text" "alt text"
+        path, text, alt = args[1], args[2], args[3] if len(args) > 3 else ""
+        if weight(text) > LIMIT:
+            sys.exit(f"text too long: {weight(text)}/{LIMIT}")
+        dry = "--dry-run" in args or os.environ.get("SOCIAL_DRY_RUN") == "true"
+        user, scope = check_x(os.environ)
+        print(f"x: signed in as @{user}; image {Path(path).stat().st_size / 1e3:.0f} kB; text {weight(text)}/{LIMIT}")
+        if dry:
+            print(f"--- would post:\n{text}\n--- alt: {alt}")
+            sys.exit(0)
+        print(f"x: posted image ({post_x(text, Path(path).read_bytes(), alt, None, os.environ)})")
+        sys.exit(0)
     if args[:1] == ["video"]:
         # one post with a video, by hand (.github/workflows/social-video.yml): video FILE "text"; without
         # publishing (SOCIAL_DRY_RUN or --dry-run) the login is checked and nothing is posted
