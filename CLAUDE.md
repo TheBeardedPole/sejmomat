@@ -535,7 +535,7 @@ Live on sejmomat.pl:
   without one (`templates/_ai.html` ai_request, `static/ai-request.js`: proof of work, honeypot) posts to
   `server/ai-request.php` (only prints in the build's `api/v1/ai-eligible.json`, `build.ai_requestable`; 1 per bill
   and 5 a day per hashed address); the bot reads the queue every 5 min, posts bills to #zatwierdzanie-ai and
-  #prośby-o-streszczenia (also `/streszczenie <druk>`), writes a summary with `claude -p`
+  #prośby-o-streszczenia (also `/streszczenie <druk>`, explained in a pinned note; the owner's `/generuj <druk>` skips the queue), writes a summary with `claude -p`
   (`tools/discord/summarize.py`, Sonnet, no tools) after the owner's "Generuj", held while the stream is live,
   and on "Opublikuj" commits it to `data/ai/bills.json` and pushes with a deploy key. Limits: 10 open, 20 new a
   day, 15 summaries a day. "Zablokuj" adds the print to `data/ai/blocked.json`.

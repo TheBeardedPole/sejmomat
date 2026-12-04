@@ -267,6 +267,14 @@ class Bot(discord.Client):
         async def streszczenie(interaction: discord.Interaction, druk: app_commands.Range[int, 1, 999999]):
             await self.discord_request(interaction, str(druk))
 
+        # the owner's shortcut: no queue, straight to the summary and its review in #zatwierdzanie-ai
+        # (shown only to administrators; the owner check in owner_generate decides)
+        @self.tree.command(name="generuj", description="Napisz od razu streszczenie AI druku (tylko właściciel)", guild=guild)
+        @app_commands.describe(druk="Numer druku, np. 3278")
+        @app_commands.default_permissions(administrator=True)
+        async def generuj(interaction: discord.Interaction, druk: app_commands.Range[int, 1, 999999]):
+            await self.owner_generate(interaction, str(druk))
+
         await self.tree.sync(guild=guild)
 
     async def on_ready(self):
@@ -277,6 +285,21 @@ class Bot(discord.Client):
         for loop in (self.live_loop, self.queue_loop, self.fantasy_loop):
             if not loop.is_running():
                 loop.start()
+        await self.pin_howto()
+
+    async def pin_howto(self):
+        """Once: a pinned note in #prośby-o-streszczenia on how to ask from Discord."""
+        if self.state.get("howto_pinned"):
+            return
+        msg = await self.channel("prośby-o-streszczenia").send(
+            "ℹ️ **Jak poprosić o streszczenie AI projektu ustawy?**\n"
+            "• Na sejmomat.pl: przycisk „Poproś o streszczenie AI” na stronie projektu, który go jeszcze nie ma.\n"
+            "• Tutaj: wpisz `/streszczenie` i numer druku, np. `/streszczenie 3278` (do 3 próśb dziennie).\n"
+            "Każda prośba pojawia się na tym kanale; 👍 pod nią to głos za. Streszczenia pisze model językowy, "
+            "a każde przed publikacją sprawdza człowiek, więc to może potrwać.")
+        await msg.pin(reason="instrukcja")
+        self.state["howto_pinned"] = msg.id
+        save_state(self.state)
 
     # --- interactions: role buttons and the summary buttons (custom ids survive restarts)
 
@@ -458,6 +481,37 @@ class Bot(discord.Client):
         else:
             await interaction.response.send_message("Prośba zapisana. Właściciel sprawdza je ręcznie, więc to może potrwać.", ephemeral=True)
             await self.post_new()
+
+    async def owner_generate(self, interaction, druk):
+        if interaction.user.id != self.owner_id:
+            await interaction.response.send_message("Ta komenda jest dla właściciela serwera.", ephemeral=True)
+            return
+        r = self.state["requests"].get(druk)
+        if r and r.get("state") in ("generating", "review"):
+            await interaction.response.send_message(f"Druk {druk} jest już w toku: zobacz <#{self.channel('zatwierdzanie-ai').id}>.", ephemeral=True)
+            return
+        if not (ROOT / "data" / "prints" / f"{druk}.txt").exists():
+            await interaction.response.send_message(f"Nie mam tekstu druku {druk} (może jest za nowy, dane odświeżają się co 10 min).", ephemeral=True)
+            return
+        if counter(self.state, "generations") >= GENERATIONS_PER_DAY:
+            await interaction.response.send_message(f"Dzienny limit {GENERATIONS_PER_DAY} streszczeń wyczerpany.", ephemeral=True)
+            return
+        has = druk in json.loads((ROOT / "data" / "ai" / "bills.json").read_text(encoding="utf-8"))
+        r = self.state["requests"].setdefault(druk, {"count": 0, "title": summarize.print_title(druk)})
+        r.update(state="sent", note="zlecone z Discorda" + (", nadpisze obecne streszczenie" if has else ""))
+        msg = await self.channel("zatwierdzanie-ai").send(embed=request_embed(druk, r), view=request_buttons(druk, r))
+        r["admin_msg"] = msg.id
+        save_state(self.state)
+        live = HOLD_WHILE_LIVE and self.state["live"].get("live")
+        await interaction.response.send_message(
+            f"Druk {druk}: " + ("transmisja trwa, streszczenie ruszy po jej końcu." if live else "piszę streszczenie, za chwilę będzie do sprawdzenia.")
+            + (" Uwaga: ten druk ma już streszczenie, publikacja je zastąpi." if has else ""), ephemeral=True)
+        if live:
+            r["state"], r["note"] = "held", "ruszy po transmisji"
+            save_state(self.state)
+            await self.refresh_request(druk)
+        else:
+            await self.generate(druk)
 
     async def post_new(self):
         """Post waiting bills for a decision, within OPEN_MAX open and ALERTS_PER_DAY a day."""
