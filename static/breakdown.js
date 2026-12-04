@@ -125,8 +125,11 @@
         el("td", { className: "num", textContent: m.rebel }),
       ]));
     return [
-      el("h3", { textContent: L.members }),
-      tableOf([th(L.mp), th(L.votes, true), th(L.missed, true), th(L.rebel, true)], memberRows),
+      // the club's MPs fold away (closed at first: for a large club the list is long and the votes are below it)
+      el("details", { className: "members-box" }, [
+        el("summary", {}, [el("h3", { textContent: `${L.members} (${memberRows.length})` })]),
+        tableOf([th(L.mp), th(L.votes, true), th(L.missed, true), th(L.rebel, true)], memberRows),
+      ]),
       el("h3", { textContent: L.votes }),
       tableOf([th(L.nr, true), th(L.voting), th(L.outcome), th(L.vote.Y, true), th(L.vote.N, true), th(L.short.A, true),
         th(L.short.X, true), th(L.clubLine), th(L.rebel)], rows),
