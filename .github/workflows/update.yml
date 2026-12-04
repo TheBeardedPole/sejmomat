@@ -59,8 +59,15 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - name: Install poppler (pdftotext), Tesseract (OCR for scanned prints) and a font (summary images)
-        run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-pol fonts-noto-core
+      # The build needs only the font; poppler and Tesseract read prints and veto scans in the fetch,
+      # so a rebuild without fetching (a manual run with "fetch" off) leaves them out.
+      - name: Install a font (summary images), and for the fetch poppler (pdftotext) and Tesseract (OCR for scanned prints)
+        run: |
+          pkgs="fonts-noto-core"
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ "${{ inputs.fetch }}" = "true" ]; then
+            pkgs="$pkgs poppler-utils tesseract-ocr tesseract-ocr-pol"
+          fi
+          sudo apt-get update && sudo apt-get install -y $pkgs
 
       - run: pip install -r requirements.txt
 
