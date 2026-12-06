@@ -179,9 +179,17 @@ Live on sejmomat.pl:
 - **Posts to share by hand** (`python -m sejmomat.posts [date] [--days N]`,
   `sejmomat/posts.py`): writes `posts/<date>/` (not in git) with images
   and `posts.txt` (caption and alt text each). "MPs from A to Z": the MPs
-  serving on 18 October 2026 by surname, fixed in `data/posts_order.json`,
-  1 and 2 on alternate days, from 18 October 2026 (the last on 20 August 2027); a club and a
+  serving on 18 October 2026 by surname, fixed in `data/posts_order.json`; a club and a
   minister once a week each; the voting-day summary the morning after.
+  **A to Z on X** (6 December 2026, `.github/workflows/social-adoz.yml`, `python -m sejmomat.posts post`,
+  tests `tests/test_posts_adoz.py`): 1 and 2 MPs on alternate days from `SERIES_START` (8 December 2026)
+  to `SERIES_END` (15 October 2027: the election must be a Sunday 13 October-11 November 2027, the
+  earliest 17 October, silence from the 16th; move it once the President sets the date). Runs at 10:00
+  and 17:00 UTC: before 15:00 Warsaw one MP, after it the rest of the day's share; a day's share keeps an
+  even line to the end (`due_today`), so missed runs are made up, at most 3 a day. Posted MPs in
+  `data/social.json` ("adoz": id -> day, per service "mp:<id>"); MPs who left are skipped, their number
+  kept. Same `concurrency: social` as social.yml (the X token). A manual run without "publish" shows the
+  posts and touches no token. The hand-made folders follow the same schedule.
   Cards: `card.mp_term` (the browser's `static/card.js` draws the same),
   `card.minister`, `card.club_term`. Needs a `git pull` first, about 2
   minutes (it loads the whole build context).
