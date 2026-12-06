@@ -4,6 +4,7 @@
     python -m sejmomat.posts 2026-10-21      # a given day
     python -m sejmomat.posts --days 7        # today and the six days after
     python -m sejmomat.posts post [--dry-run]   # post the A-to-Z MPs due now (.github/workflows/social-adoz.yml)
+    python -m sejmomat.posts post 2026-12-08 --dry-run   # what that day's late run would post
 
 Each day gets posts/<date>/: the images, and posts.txt with a caption and
 an image description (alt text) for each. The folder is not in git and not
@@ -321,7 +322,16 @@ def post(env=os.environ, dry_run=False, now=None):
 if __name__ == "__main__":
     args = sys.argv[1:]
     if args[:1] == ["post"]:
-        sys.exit(0 if post(dry_run="--dry-run" in args or os.environ.get("SOCIAL_DRY_RUN") == "true") else 1)
+        dry = "--dry-run" in args or os.environ.get("SOCIAL_DRY_RUN") == "true"
+    as_of = os.environ.get("SOCIAL_AS_OF") or next((a for a in args if a[:1].isdigit()), None)
+    if as_of and not dry:
+        sys.exit("a date (SOCIAL_AS_OF) only for a dry run: the real posts go out on their own day")
+    # a dry run as if it were 18:00 on that day (the day's late run), to see a day ahead
+    when = datetime.combine(date.fromisoformat(as_of), datetime.min.time()).replace(hour=18) if as_of else None
+    if when:
+        from .social import WARSAW
+        when = when.replace(tzinfo=WARSAW)
+    sys.exit(0 if post(dry_run=dry, now=when) else 1)
     first = date.fromisoformat(next((a for a in args if a[:1].isdigit()), date.today().isoformat()))
     n = int(args[args.index("--days") + 1]) if "--days" in args else 1
     make([first + timedelta(days=k) for k in range(n)])
