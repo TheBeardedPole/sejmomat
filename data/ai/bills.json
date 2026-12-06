@@ -2405,5 +2405,20 @@
   "insufficient": false,
   "model": "Claude Sonnet 5.5",
   "date": "2026-12-03"
+ },
+ "760": {
+  "summary": "Rząd proponuje zmiany w przepisach o systemie kaucyjnym dla opakowań na napoje: doprecyzowanie zasad wydawania i cofania zezwoleń, większy nadzór ministra klimatu oraz nowe zasady rozliczania VAT od kaucji. Autorzy projektu wskazują, że zmiany mają zapewnić planowe uruchomienie systemów kaucyjnych w 2025 r. oraz ich rzetelne i przejrzyste działanie, a także uwzględniają postulaty branż zgłoszone w konsultacjach w I kwartale 2024 r.",
+  "points": [
+   "Podmiot reprezentujący prowadzący system kaucyjny ma zapewnić w każdej gminie co najmniej jeden stacjonarny punkt odbierania opakowań. Uruchomienie systemu nie może nastąpić wcześniej niż 1 października 2025 r., a termin uruchomienia wskazany w zezwoleniu nie może być dłuższy niż 24 miesiące od jego wydania.",
+   "Zaostrzone są wymogi wobec podmiotów reprezentujących: członkowie rady nadzorczej, zarządu i prokurenci nie mogą być prawomocnie skazani za umyślne przestępstwo lub umyślne przestępstwo skarbowe, a sam podmiot nie może być skazany na podstawie ustawy o odpowiedzialności podmiotów zbiorowych. Minister ma też większy nadzór: harmonogramy działań, możliwość wezwania do zmiany lub cofnięcia zezwolenia oraz nadanie decyzji rygoru natychmiastowej wykonalności.",
+   "Wojewódzki inspektor ochrony środowiska ma kontrolować podmiot reprezentujący przed uruchomieniem systemu i w pierwszym roku po nim. Podmioty, które dostały zezwolenie przed wejściem w życie ustawy, muszą złożyć wniosek o jego zmianę, a w razie braku kompletnego wniosku w terminie zezwolenie zostanie cofnięte bez odszkodowania.",
+   "Od 2026 r. wprowadzający, którzy nie przystąpili do żadnego systemu kaucyjnego, zapłacą potrójną stawkę opłaty produktowej dla danego rodzaju opakowania na napoje. Z obowiązku objęcia systemem wyłączono opakowania po mleku, jogurcie i innych pitnych produktach mlecznych. Autorzy uzasadniają to względami sanitarnymi w sklepach.",
+   "W VAT płatnikiem podatku od niezwróconych kaucji ma być podmiot reprezentujący, a podatnikiem pozostaje wprowadzający produkty w opakowaniach. Kaucja pobierana na kolejnych etapach obrotu nie wchodzi do podstawy opodatkowania, a różnicę między kaucją pobraną a zwróconą rozlicza się raz w roku w JPK_VAT za styczeń lub pierwszy kwartał kolejnego roku.",
+   "Projekt wprowadza nowy wzór oznakowania opakowań objętych systemem kaucyjnym, z okresem przejściowym, w którym można stosować stary i nowy wzór. Zbieranie odpadów opakowaniowych z systemu kaucyjnego ma nie wymagać zezwolenia na zbieranie odpadów. Zmieniają się też zasady sporządzania dokumentów DPR i dokumentów dla eksportu lub dostawy wewnątrzwspólnotowej odpadów z systemu kaucyjnego."
+  ],
+  "who": "Projekt dotyczy najbardziej podmiotów reprezentujących prowadzących systemy kaucyjne, wprowadzających produkty w opakowaniach na napoje, sklepów i hurtowni zbierających opakowania oraz recyklerów, a pośrednio konsumentów zwracających opakowania.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-06"
  }
 }
