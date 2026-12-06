@@ -15,6 +15,10 @@ on:
         description: "Opublikuj naprawdę (bez tego tylko pokaże treść wpisów)"
         type: boolean
         default: false
+      as_of:
+        description: "Pokaż jak w dniu RRRR-MM-DD o 18:00 (tylko bez publikacji)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -50,6 +54,7 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           SOCIAL_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish }}
+          SOCIAL_AS_OF: ${{ inputs.as_of }}
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
