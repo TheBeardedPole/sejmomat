@@ -280,6 +280,7 @@ if (mchangeForm) {
 const tabBar = document.querySelector(".tab-bar");
 const tabPanels = document.querySelector(".tab-panels");
 const tabs = tabBar ? [...tabBar.querySelectorAll("a")] : [];
+let tabSelect = null;   // the drop-down that stands in for the bar when its tabs do not fit (fitTabs)
 const showTab = (id, focus = false) => {
   const tab = tabs.find((t) => t.getAttribute("aria-controls") === id);
   if (!tab) return;
@@ -293,6 +294,7 @@ const showTab = (id, focus = false) => {
   if (tab.offsetLeft < tabBar.scrollLeft || tab.offsetLeft + tab.offsetWidth > tabBar.scrollLeft + tabBar.clientWidth) {
     tabBar.scrollLeft = tab.offsetLeft - 16;
   }
+  if (tabSelect) tabSelect.value = id;
   if (focus) tab.focus();
 };
 if (tabBar && tabPanels && tabs.length) {
@@ -316,6 +318,29 @@ if (tabBar && tabPanels && tabs.length) {
       history.replaceState(null, "", next.getAttribute("href"));
     });
   }
+  // When the tabs do not fit in one row (phones, pages with many sections), a drop-down takes the
+  // bar's place rather than a row that scrolls sideways with nothing to show there is more.
+  tabSelect = document.createElement("select");
+  tabSelect.className = "tab-select";
+  tabSelect.setAttribute("aria-label", tabBar.getAttribute("aria-label") || "");
+  for (const t of tabs) {
+    const label = [...t.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join("").trim();
+    const count = t.querySelector(".tab-count")?.textContent.trim();
+    tabSelect.add(new Option(count ? `${label} (${count})` : label, t.getAttribute("aria-controls")));
+  }
+  tabSelect.addEventListener("change", () => {
+    showTab(tabSelect.value);
+    history.replaceState(null, "", `#${tabSelect.value}`);
+  });
+  tabBar.after(tabSelect);
+  const fitTabs = () => {
+    tabBar.classList.remove("compact");   // measured shown: a hidden bar has no width
+    tabBar.classList.toggle("compact", tabBar.scrollWidth > tabBar.clientWidth + 1);
+  };
+  let fitting = 0;
+  window.addEventListener("resize", () => { cancelAnimationFrame(fitting); fitting = requestAnimationFrame(fitTabs); });
+  document.fonts?.ready.then(fitTabs);
+  fitTabs();
   showTab(tabs[0].getAttribute("aria-controls"));
   tabPanels.classList.add("ready");
 }
@@ -329,7 +354,8 @@ const revealTarget = () => {
   const panel = target.closest(".tab-panels > .tab-panel");
   if (panel) showTab(panel.id);
   for (let d = target.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true;
-  (target === panel ? tabBar : target).scrollIntoView({ block: "start" });
+  const nav = tabBar?.classList.contains("compact") ? tabSelect : tabBar;
+  (target === panel ? nav : target).scrollIntoView({ block: "start" });
 };
 window.addEventListener("hashchange", revealTarget);
 revealTarget();
