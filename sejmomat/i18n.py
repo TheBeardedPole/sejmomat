@@ -530,7 +530,7 @@ EN = {
     "Uchwała Senatu odrzucona — ustawa przyjęta": "Senate resolution rejected — bill stands",
     "Uchwała Senatu utrzymana — ustawa odrzucona": "Senate resolution upheld — bill falls",
     # law comparison
-    "Zmiany w obowiązującym prawie": "Changes to existing law",
+    "Zmiany w obowiązującym prawie": "Changes to existing law", "Zmiany w prawie": "Changes to law", "O projekcie": "About the bill", "Głosowania i poprawki": "Votes and amendments",
     "Spis zmian": "Index of changes",
     "Autor projektu": "Submitted by", "Autor": "Author",
     "Rada Ministrów": "Government (Council of Ministers)", "Posłowie": "MPs",
