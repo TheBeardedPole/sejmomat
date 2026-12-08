@@ -72,21 +72,21 @@
     }
     return { pct: of ? got / of : null, cnt };
   };
-  // a point on the map for any answer function q -> "Y" | "N" | "A" | other (not counted)
+  // a point on the editorial map for any answer function q -> "Y" | "N" | "A" | other (not counted):
+  // x from the economic tags (L: "tak" pulls left, R: right), y from the social ones (P: up, K: down)
   const point = (ans, qs) => {
     let xs = 0, xn = 0, ys = 0, yn = 0;
     for (const q of qs) {
       const a = ans(q);
       if (!"YNA".includes(a || "-")) continue;
-      if ("YN".includes(q.coal) && "YN".includes(q.opp) && q.coal !== q.opp) {
-        xs += a === q.coal ? 1 : a === q.opp ? -1 : 0; xn += 1;
-      }
-      if (q.axis) {
-        ys += (a === "Y" ? 1 : a === "N" ? -1 : 0) * (q.axis === "P" ? 1 : -1); yn += 1;
-      }
+      const v = a === "Y" ? 1 : a === "N" ? -1 : 0;
+      if (q.econ) { xs += v * (q.econ === "R" ? 1 : -1); xn += 1; }
+      if (q.soc) { ys += v * (q.soc === "P" ? 1 : -1); yn += 1; }
     }
-    return { x: xn ? xs / xn : null, y: yn ? ys / yn : null, xn, yn };
+    // an axis resting on fewer than MIN_TAGGED answers would say more about those few votes than about anyone
+    return { x: xn >= MIN_TAGGED ? xs / xn : null, y: yn >= MIN_TAGGED ? ys / yn : null, xn, yn };
   };
+  const MIN_TAGGED = 3;
 
   // ---- towns (as on the MP list: static/app.js placeIndex) ----
   const placeIndex = (places) => {
@@ -257,7 +257,7 @@
 
     // answers vs clubs
     body.append(h("h3", { textContent: L.answersTitle }));
-    const shown = data.clubs.filter((c) => c.size >= 10);
+    const shown = data.clubs;   // every sitting club, small ones too (Razem, KKP)
     const table = h("table", { className: "kp-table" });
     table.append(h("thead", {}, h("tr", {}, [h("th", { textContent: L.question }), h("th", { textContent: L.yourAnswer }),
       ...shown.map((c) => h("th", { textContent: c.name }))])));
@@ -307,21 +307,35 @@
 
   let mapView = "data";
   // A map: points from pt(answer function) -> {x, y} (y null on a one-axis map), axis end labels, notes.
+  // Axis names sit outside the frame; the reader's star and the axis names are obstacles for the club labels,
+  // which move up or down (or to the other side of their dot) until they overlap nothing and stay inside.
   const draw = (pt, ends, two, notes = []) => {
-    const W = 400, P = 44, H = two ? 400 : 150;
-    const clip = (v) => Math.max(-1.1, Math.min(1.1, v));
-    const X = (x) => P + ((clip(x) + 1) / 2) * (W - 2 * P);
-    const Y = (y) => (two ? P + ((1 - clip(y)) / 2) * (H - 2 * P) : H / 2);
+    const PX = 64, PY = 34, S = 312;
+    const W = S + 2 * PX, H = two ? S + 2 * PY + 22 : 150;
+    const clip = (v) => Math.max(-1, Math.min(1, v));
+    const X = (x) => PX + ((clip(x) + 1) / 2) * S;
+    const Y = (y) => (two ? PY + ((1 - clip(y)) / 2) * S : 60);
     const g = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "kp-map", role: "img", "aria-label": L.mapTitle });
     const text = (x, y, anchor, t) => svg("text", { x, y, "text-anchor": anchor }, document.createTextNode(t));
-    g.append(svg("rect", { x: P, y: two ? P : H / 2 - 1, width: W - 2 * P, height: two ? H - 2 * P : 2, fill: "none", stroke: "var(--line)" }));
+    const width = (t) => t.length * 7.2 + 4;
+    const boxes = [];   // {x0, y (baseline), w}
+    const free = (x0, y, w) => x0 >= 2 && x0 + w <= W - 2 && y - 11 >= 0 && y + 3 <= H &&
+      !boxes.some((b) => Math.abs(b.y - y) < 14 && x0 < b.x0 + b.w && b.x0 < x0 + w);
+    const fixed = (x, y, anchor, t) => {
+      const w = width(t), x0 = anchor === "middle" ? x - w / 2 : anchor === "end" ? x - w : x;
+      boxes.push({ x0, y, w });
+      g.append(text(x, y, anchor, t));
+    };
+    const bottom = two ? PY + S : 60;
+    g.append(svg("rect", { x: PX, y: two ? PY : 59, width: S, height: two ? S : 2, fill: "none", stroke: "var(--line)" }));
     if (two) {
-      g.append(svg("line", { x1: W / 2, y1: P, x2: W / 2, y2: H - P, stroke: "var(--line)" }), svg("line", { x1: P, y1: H / 2, x2: W - P, y2: H / 2, stroke: "var(--line)" }));
-      if (ends.top) g.append(text(W / 2, P - 10, "middle", ends.top));
-      if (ends.bottom) g.append(text(W / 2, H - P + 20, "middle", ends.bottom));
+      g.append(svg("line", { x1: PX + S / 2, y1: PY, x2: PX + S / 2, y2: PY + S, stroke: "var(--line)" }), svg("line", { x1: PX, y1: PY + S / 2, x2: PX + S, y2: PY + S / 2, stroke: "var(--line)" }));
+      if (ends.top) fixed(PX + S / 2, PY - 12, "middle", ends.top);
+      if (ends.bottom) fixed(PX + S / 2, bottom + 20, "middle", ends.bottom);
     }
-    if (ends.left) g.append(text(P, two ? H - 8 : H / 2 + 30, "start", `← ${ends.left}`));
-    if (ends.right) g.append(text(W - P, two ? H - 8 : H / 2 + 30, "end", `${ends.right} →`));
+    const sideY = two ? bottom + 40 : 100;
+    if (ends.left) fixed(PX, sideY, "start", `← ${ends.left}`);
+    if (ends.right) fixed(PX + S, sideY, "end", `${ends.right} →`);
     const ok = (p) => p && p.x !== null && (!two || p.y !== null);
     let seed = 7;   // the same jitter on every drawing of a one-axis map
     const jitter = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280 - 0.5) * 30;
@@ -332,46 +346,52 @@
       c.append(svg("title", {}, document.createTextNode(m.n)));
       g.append(c);
     }
-    // clubs, largest first; a label goes on the side away from the nearer edge and moves up or down
-    // until it overlaps no label already placed
-    const width = (t) => t.length * 7 + 4;
-    const spots = data.clubs.filter((c) => c.size >= 3).map((c) => ({ c, p: pt((q) => c.pos[idx.get(q.id)]) })).filter((x) => ok(x.p))
-      .map(({ c, p }) => ({ c, cx: X(p.x), cy: Y(two ? p.y : 0) }));
-    const placed = spots.map(({ cx, cy }) => ({ x0: cx - 8, y: cy + 4, w: 16 }));   // the dots themselves
-    for (const { c, cx, cy } of spots) {
-      const left = cx > W / 2, w = width(c.name);
-      let ly = cy + 4;
-      for (const dy of [0, -14, 14, -28, 28, -42, 42, -56, 56]) {
-        const y = cy + 4 + dy, x0 = left ? cx - 10 - w : cx + 10;
-        if (!placed.some((b) => Math.abs(b.y - y) < 13 && x0 < b.x0 + b.w && b.x0 < x0 + w)) { ly = y; placed.push({ x0, y, w }); break; }
-      }
-      g.append(svg("g", { class: "club" }, [
-        svg("circle", { cx, cy, r: 7, fill: clubVar(c.id), stroke: "var(--surface)", "stroke-width": 2 }),
-        text(left ? cx - 10 : cx + 10, ly, left ? "end" : "start", c.name),
-      ]));
-    }
     const you = pt((q) => (state.answers[q.id] === "S" ? undefined : state.answers[q.id]));
-    if (ok(you)) {
-      const cx = X(you.x), cy = Y(two ? you.y : 0), r = 11;
+    const spots = data.clubs.filter((c) => c.size >= 3).map((c) => ({ c, p: pt((q) => c.pos[idx.get(q.id)]) })).filter((x) => ok(x.p))
+      .map(({ c, p }) => ({ name: c.name, id: c.id, cx: X(p.x), cy: Y(two ? p.y : 0) }));
+    const me = ok(you) ? { name: L.you, cx: X(you.x), cy: Y(two ? you.y : 0), you: true } : null;
+    for (const s of [...spots, ...(me ? [me] : [])]) boxes.push({ x0: s.cx - 9, y: s.cy + 5, w: 18 });   // the dots
+    const label = (s) => {
+      const w = width(s.name);
+      const sides = s.cx > W / 2 ? ["end", "start"] : ["start", "end"];
+      for (const dy of [0, -14, 14, -28, 28, -42, 42, -56, 56, -70, 70]) {
+        for (const side of sides) {
+          const x = side === "start" ? s.cx + 12 : s.cx - 12, x0 = side === "start" ? x : x - w, y = s.cy + 4 + dy;
+          if (free(x0, y, w)) { boxes.push({ x0, y, w }); return text(x, y, side, s.name); }
+        }
+      }
+      return null;   // nowhere free: the dot keeps its tooltip
+    };
+    for (const s of spots) {
+      const dot = svg("circle", { cx: s.cx, cy: s.cy, r: 7, fill: clubVar(s.id), stroke: "var(--surface)", "stroke-width": 2 });
+      dot.append(svg("title", {}, document.createTextNode(s.name)));
+      g.append(svg("g", { class: "club" }, [dot]));
+    }
+    if (me) {
+      const r = 11;
       const star = Array.from({ length: 10 }, (_, k) => {
         const a = (Math.PI / 5) * k - Math.PI / 2, rr = k % 2 ? r * 0.45 : r;
-        return `${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`;
+        return `${(me.cx + rr * Math.cos(a)).toFixed(1)},${(me.cy + rr * Math.sin(a)).toFixed(1)}`;
       }).join(" ");
-      g.append(svg("g", { class: "you" }, [
-        svg("polygon", { points: star, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 1.5 }),
-        text(cx + 14, cy - 8, "start", L.you),
-      ]));
+      g.append(svg("g", { class: "you" }, [svg("polygon", { points: star, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 1.5 }), label(me)]));
     }
+    for (const s of spots) { const t = label(s); if (t) g.append(svg("g", { class: "club" }, [t])); }
     return h("div", {}, [g, ...notes.map((n) => h("p", { className: "muted kp-note", textContent: n }))]);
   };
 
-  // Editorial map: coalition–opposition from the clubs' lines at the time, progressive–conservative from tags.
+  // Editorial map: a classic compass, economically left–right across, progressive–conservative up and down,
+  // both from editorial tags. With no answered question on one axis, only the other is drawn.
   const editorialMap = (qs) => {
     const you = point((q) => state.answers[q.id], qs);
-    const two = you.y !== null;
-    return draw((ans) => { const p = point(ans, qs); return two ? p : { x: p.x, y: null }; },
-      { left: L.axisOpp, right: L.axisCoal, top: L.axisProg, bottom: L.axisCons }, two,
-      [L.edNote, ...(two ? [] : [L.mapNoAxis])]);
+    const hasX = you.x !== null, hasY = you.y !== null;
+    if (!hasX && !hasY) return h("p", { className: "muted kp-note", textContent: L.edNone });
+    // a one-axis map lies across: the social axis is then drawn left (conservative) to right (progressive)
+    const pt = (ans) => {
+      const p = point(ans, qs);
+      return hasX && hasY ? p : { x: hasX ? p.x : p.y, y: null };
+    };
+    const ends = hasX ? { left: L.axisEconL, right: L.axisEconR, top: L.axisProg, bottom: L.axisCons } : { left: L.axisCons, right: L.axisProg };
+    return draw(pt, ends, hasX && hasY, [L.edNote, ...(hasX && hasY ? [] : [hasX ? L.edNoSoc : L.edNoEcon])]);
   };
 
   // Data map: the two main components of the sitting MPs' votes on this length's questions (from the build).
@@ -391,7 +411,7 @@
     const pull = (a, sign) => c.q.map((k, j) => [data.questions[k].short, c.axes[a][j] * sign])
       .sort((x, y) => y[1] - x[1]).slice(0, 3).map((x) => x[0]).join(", ");
     const pct = (v) => `${Math.round(v * 100)}%`;
-    return draw(pt, { right: fmt(L.axisN, { n: 1 }), top: fmt(L.axisN, { n: 2 }) }, true, [
+    return draw(pt, { left: L.axisOpp, right: L.axisCoal, top: fmt(L.axisN, { n: 2 }) }, true, [
       L.dataNote,
       fmt(L.axisDesc1, { share: pct(c.share[0]), plus: pull(0, 1), minus: pull(0, -1) }),
       fmt(L.axisDesc2, { share: pct(c.share[1]), plus: pull(1, 1), minus: pull(1, -1) }),

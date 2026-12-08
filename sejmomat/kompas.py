@@ -3,8 +3,8 @@ and is matched with the clubs and sitting MPs, and placed on two axes.
 
 data/kompas.json lists the votes in question order, each with a tier (1 = in the 10-question
 version, 2 = from 30, 3 = from 50, 4 = only in the 100), a question about the law itself ("tak" =
-for the law), a short label and an optional axis direction (P: support counts as progressive,
-K: as conservative; editorial labels). `build` writes what the page needs to dane/kompas.json:
+for the law), a short label and optional editorial directions for the editorial map: soc (P: support
+counts as progressive, K: as conservative) and econ (L: as economically left, R: as right). `build` writes what the page needs to dane/kompas.json:
 
 - a position per question in the law's terms: Y for the law, N against, A abstain. For a motion to
   reject (and a vote on rejecting a Senate amendment) the ballots are flipped: "za" the motion is
@@ -14,7 +14,7 @@ K: as conservative; editorial labels). `build` writes what the page needs to dan
   those who voted agreed or none voted;
 - MPs: every sitting MP's own position per question, "-" when they did not vote;
 - the coalition's and the opposition's line at the time (clubs in stats.COALITION vs the rest,
-  independents left out), for the editorial map's coalition axis;
+  independents left out), kept for reference;
 - the data map, per length: the two main components of the sitting MPs' votes on that length's
   questions (Y = 1, N = -1, A = 0, a missed vote = the question's mean), no labels of ours. The page
   projects the reader, MPs and clubs onto them the same way (a skipped question = the mean).
@@ -84,7 +84,7 @@ def build(ctx, places=None, district_names=None):
         ballots.append(pos)
         summary = (ai.get(v.get("bill")) or {}).get("summary") if v.get("bill") else None
         qs.append({
-            "id": q["id"], "tier": q["tier"], "q": q["q"], "short": q["short"], "axis": q.get("axis"),
+            "id": q["id"], "tier": q["tier"], "q": q["q"], "short": q["short"], "soc": q.get("soc"), "econ": q.get("econ"),
             "flip": flip, "date": v["date"][:10], "outcome": v.get("outcome"),
             "yes": v["yes"], "no": v["no"], "abstain": v["abstain"],
             "coal": line(side["coal"]), "opp": line(side["opp"]),
@@ -113,8 +113,8 @@ VALUE = {"Y": 1.0, "N": -1.0, "A": 0.0}
 
 def components(mps, clubs, qs, tier):
     """The data map for one length: {"q": [question indexes], "mean", "axes": [[loading per question] x2],
-    "scale": [x2], "share": [share of the variance x2]}. Axis 1 is turned so the largest club sits on its
-    positive side; axis 2 so its strongest question's "tak" is positive. Scores are divided by the largest
+    "scale": [x2], "share": [share of the variance x2]}. Axis 1 (in this term the coalition against the
+    opposition, 80-86% of the variance) is turned so the largest club sits on its positive side; axis 2 so its strongest question's "tak" is positive. Scores are divided by the largest
     MP score, so MPs fill -1..1."""
     cols = [k for k, q in enumerate(qs) if q["tier"] <= tier]
     m = np.array([[VALUE.get(mp["pos"][k], np.nan) for k in cols] for mp in mps])

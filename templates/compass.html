@@ -69,8 +69,8 @@
 <p>{{ _("Każde pytanie to jedno głosowanie w Sejmie, opisane jako pytanie o samą ustawę: „Tak” oznacza poparcie ustawy. Gdy Sejm głosował nad wnioskiem o odrzucenie projektu, głos „za” wnioskiem liczymy jako sprzeciw wobec ustawy.") }}</p>
 <p>{{ _("Stanowisko klubu to głos co najmniej 60% jego obecnych posłów, którzy wtedy głosowali. Kluby powstałe w trakcie kadencji oceniamy więc po wcześniejszych głosach ich posłów. Gdy klub był podzielony, to pytanie się nie liczy.") }}</p>
 <p>{{ _("Zgodność: ta sama odpowiedź to pełny punkt, „wstrzymuję się” wobec „tak” lub „nie” to pół punktu. Pytania oznaczone jako ważne liczą się podwójnie. Pominięte pytania się nie liczą.") }}</p>
-<p>{{ _("Mapa z danych: osie to dwie główne składowe głosów wszystkich obecnych posłów na pytaniach wybranej długości (analiza składowych głównych). Opuszczone przez posła lub pominięte przez Ciebie pytania liczą się jak średnia. Osie same z siebie nie mają nazw; przy mapie podajemy pytania, które najmocniej ciągną w każdą stronę.") }}</p>
-<p>{{ _("Mapa redakcyjna. Oś koalicja–opozycja: jak często Twoje odpowiedzi zgadzają się z większością klubów koalicji, a jak często z większością opozycji (posłowie niezrzeszeni się nie liczą). Oś postępowe–konserwatywne opiera się na oznaczeniach redakcji: przy części pytań zaznaczyliśmy, czy poparcie ustawy uznajemy za postępowe, czy za konserwatywne. Pozostałe pytania tej osi nie zmieniają.") }}</p>
+<p>{{ _("Mapa z danych: osie to dwie główne składowe głosów wszystkich obecnych posłów na pytaniach wybranej długości (analiza składowych głównych). Pierwsza w tej kadencji oddziela koalicję od opozycji, więc tak ją podpisujemy; drugiej nie nadajemy nazwy, a przy mapie podajemy pytania, które najmocniej ciągną w każdą stronę. Opuszczone przez posła lub pominięte przez Ciebie pytania liczą się jak średnia.") }}</p>
+<p>{{ _("Mapa redakcyjna to klasyczny kompas: oś gospodarcza (lewicowe–prawicowe) i oś światopoglądowa (postępowe–konserwatywne). Przy części pytań redakcja zaznaczyła, czy poparcie ustawy uznaje za gospodarczo lewicowe lub prawicowe i czy za postępowe lub konserwatywne. Pozostałe pytania tych osi nie zmieniają. Oś pokazujemy, gdy dotyczą jej co najmniej 3 Twoje odpowiedzi.") }}</p>
 <p>{{ _("Odpowiedzi zostają tylko w Twojej przeglądarce. Link do udostępnienia zawiera same odpowiedzi, więc nic nie trafia na nasz serwer.") }}</p>
 {% endcall %}
 <noscript><p>{{ _("Kompas działa w przeglądarce. Włącz JavaScript, by z niego skorzystać.") }}</p></noscript>
@@ -89,10 +89,13 @@
     "basis": _("na podstawie {n} pytań"), "mapTitle": _("Twoje miejsce na mapie"),
     "axisCoal": _("Koalicja"), "axisOpp": _("Opozycja"), "axisProg": _("Postępowe"), "axisCons": _("Konserwatywne"),
     "you": _("Ty"), "mapData": _("Mapa z danych"), "mapEd": _("Mapa redakcyjna"), "axisN": _("oś {n}"),
-    "dataNote": _("Osie wyznaczają same głosowania: oś 1 to największa różnica w tym, jak głosowali posłowie na tych pytaniach, oś 2 to kolejna. Nie nadajemy im nazw."),
+    "dataNote": _("Osie wyznaczają same głosowania. Oś 1 to największa różnica w tym, jak głosowali posłowie na tych pytaniach: w tej kadencji to podział na koalicję i opozycję. Oś 2 to kolejna różnica; nie nadajemy jej nazwy."),
     "axisDesc1": _("Oś 1 (pozioma, {share} różnic w głosowaniach): w prawo ciągnie „tak” dla: {plus}; w lewo: {minus}."),
     "axisDesc2": _("Oś 2 (pionowa, {share} różnic w głosowaniach): w górę ciągnie „tak” dla: {plus}; w dół: {minus}."),
-    "edNote": _("Oś koalicja–opozycja wynika z głosów klubów. Oś postępowe–konserwatywne opiera się na oznaczeniach redakcji."), "mapNoAxis": _("Twoje odpowiedzi nie obejmują żadnego pytania z osi postępowe–konserwatywne, więc pokazujemy tylko oś koalicja–opozycja."),
+    "edNote": _("Klasyczny kompas: obie osie opierają się na oznaczeniach redakcji przy części pytań, nie na samych głosowaniach."), "axisEconL": _("Gospodarczo lewicowe"), "axisEconR": _("Gospodarczo prawicowe"),
+    "edNoSoc": _("Mniej niż 3 Twoje odpowiedzi dotyczą osi postępowe–konserwatywne, więc pokazujemy tylko oś gospodarczą."),
+    "edNoEcon": _("Mniej niż 3 Twoje odpowiedzi dotyczą osi gospodarczej, więc pokazujemy tylko oś postępowe–konserwatywne. Wydłuż kompas, by zobaczyć obie osie."),
+    "edNone": _("Za mało Twoich odpowiedzi dotyczy pytań oznaczonych przez redakcję. Wydłuż kompas, by zobaczyć tę mapę."),
     "mpsTitle": _("Posłowie, którzy głosowali najbardziej jak Ty"), "townTitle": _("Posłowie z Twojego okręgu"),
     "townPlaceholder": _("Wpisz miejscowość, np. Grudziądz"), "townNone": _("Nie znamy tej miejscowości. Wpisz miasto powiatowe albo siedzibę powiatu."),
     "townFound": _("{town}: okręg nr {num} ({name})"),
