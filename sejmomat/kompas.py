@@ -1,8 +1,8 @@
 """Kompas sejmowy (kompas.html, static/kompas.js): the reader answers real votes of the term
 and is matched with the clubs and sitting MPs, and placed on two axes.
 
-data/kompas.json lists the votes in question order, each with a tier (1 = in the 10-question
-version, 2 = from 30, 3 = from 50, 4 = only in the 100), a question about the law itself ("tak" =
+data/kompas.json lists the votes in question order, each with a tier (1 = in the 30-question
+version, 2 = from 60, 3 = only in the 100), a question about the law itself ("tak" =
 for the law), a short label and optional editorial directions for the editorial map: soc (P: support
 counts as progressive, K: as conservative) and econ (L: as economically left, R: as right). `build` writes what the page needs to dane/kompas.json:
 
@@ -27,7 +27,7 @@ import numpy as np
 from .config import DATA
 from .stats import COALITION
 
-TIER_SIZES = {1: 10, 2: 30, 3: 50, 4: 100}
+TIER_SIZES = {1: 30, 2: 60, 3: 100}
 COHESION = 0.6
 FLIP = {"Y": "N", "N": "Y", "A": "A"}
 

@@ -1261,6 +1261,7 @@ EN = {
     "Podpis": "Signature", "Podpis, np. @twój_nick": "Signature, e.g. @your_handle", "Autor: {name}": "By {name}",
     "Wygląd grafiki": "Image style", "Jasna": "Light", "Ciemna": "Dark",
     # the Sejm compass (templates/compass.html, static/kompas.js)
+    "Obie mapy dotyczą tylko głosowań w tym Sejmie: pokazują, gdzie jesteś wobec ustaw, nad którymi głosowali posłowie, a nie Twoje poglądy polityczne w ogóle. Środek mapy z danych to przeciętny poseł tej kadencji.": "Both maps cover only votes in this Sejm: they show where you stand on the laws MPs voted on, not your political views overall. The centre of the data map is the average MP of this term.",
     "Osie wyznaczają same głosowania. Oś 1 to największa różnica w tym, jak głosowali posłowie na tych pytaniach: w tej kadencji to podział na koalicję i opozycję. Oś 2 to kolejna różnica; nie nadajemy jej nazwy.": "The votes alone set the axes. Axis 1 is the largest difference in how MPs voted on these questions: in this term, the split between the coalition and the opposition. Axis 2 is the next difference; we do not name it.",
     "Klasyczny kompas: obie osie opierają się na oznaczeniach redakcji przy części pytań, nie na samych głosowaniach.": "A classic compass: both axes rest on editorial labels on some questions, not on the votes themselves.",
     "Gospodarczo lewicowe": "Economically left",
@@ -1280,9 +1281,8 @@ EN = {
     "Kompas działa w przeglądarce. Włącz JavaScript, by z niego skorzystać.": "The compass runs in the browser. Turn on JavaScript to use it.",
     "Wybierz długość": "Choose a length",
     "Wróć do swoich odpowiedzi": "Back to your answers",
-    "Mini": "Mini",
+    "Krótki": "Short",
     "Średni": "Medium",
-    "Rozszerzony": "Extended",
     "Pełny": "Full",
     "{n} pytań": "{n} questions",
     "ok. {m} min": "about {m} min",

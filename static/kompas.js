@@ -1,7 +1,7 @@
 // Kompas sejmowy (kompas.html): real votes of the term as questions about the law ("Tak" = for it), the
 // reader's answers matched with the sitting clubs and MPs, and a map on two axes (coalition–opposition from
 // the data, progressive–conservative from editorial labels). Data: dane/kompas.json (sejmomat/kompas.py).
-// Four nested lengths: tier 1 = the first 10 questions, 2 = 30, 3 = 50, 4 = 100. Answers are kept in this
+// Three nested lengths: tier 1 = the first 30 questions, 2 = 60, 3 = 100. Answers are kept in this
 // browser (localStorage "sejmomat-kompas") and can be shared as a link (#k=<length><one letter a question>);
 // nothing is sent to the server.
 (() => {
@@ -27,7 +27,7 @@
   const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
   const clubVar = (c) => `var(--c-${{ "Polska2050-TD": "Polska2050", "niez.": "other" }[c] || c}, var(--c-other))`;
   const LETTER = { Y: L.yes, N: L.no, A: L.abstain, S: L.skip };
-  const LEN_NAMES = { 1: L.len1, 2: L.len2, 3: L.len3, 4: L.len4 };
+  const LEN_NAMES = { 1: L.len1, 2: L.len2, 3: L.len3 };
 
   let data, state, fromLink = false;
   const blank = () => ({ len: null, answers: {}, imp: {}, i: 0, done: false });
@@ -225,7 +225,7 @@
       b.dataset.k = k; b.setAttribute("role", "tab"); b.onclick = () => show(k);
       tabs.append(b);
     }
-    body.append(tabs, mapBox);
+    body.append(tabs, mapBox, h("p", { className: "kp-scope", textContent: L.scopeNote }));
     show(mapView);
 
     // MPs
@@ -276,7 +276,7 @@
 
     // actions
     const act = h("div", { className: "kp-actions" });
-    if (state.len < 4) {
+    if (data.tiers[state.len + 1]) {
       const next = state.len + 1;
       const more = h("button", { type: "button", className: "btn", textContent: fmt(L.more, { name: LEN_NAMES[next], n: data.tiers[next] }) });
       more.onclick = () => { adopt(); state.len = next; state.done = false; state.i = firstOpen(); save(); ask(); };
@@ -427,12 +427,15 @@
     ]);
   };
 
+  // a share link opened in a tab already on this page: read it like a fresh visit
+  addEventListener("hashchange", () => { if (/^#k=/.test(location.hash)) location.reload(); });
+
   // ---- start ----
   fetch(root.dataset.src).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => {
     data = d;
     data.tiers = Object.fromEntries(Object.entries(d.tiers).map(([k, v]) => [Number(k), v]));
     data.questions.forEach((q, k) => idx.set(q.id, k));
-    const m = location.hash.match(/^#k=([1-4][YNASyna-]*)$/);
+    const m = location.hash.match(/^#k=([1-9][YNASyna-]*)$/);
     const linked = m && decode(m[1]);
     if (linked) { state = linked; fromLink = true; results(); return; }
     try { state = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { state = blank(); }

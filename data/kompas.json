@@ -1,5 +1,5 @@
 {
- "_about": "Kompas sejmowy (kompas.html, sejmomat/kompas.py): głosowania w kolejności pytań. tier 1 = wersja mini (10), 2 = do średniej (30), 3 = do rozszerzonej (50), 4 = do pełnej (100); każda dłuższa wersja zawiera krótsze. Pytanie dotyczy samej ustawy: „tak” = poparcie ustawy; przy wniosku o odrzucenie build odwraca stanowiska. soc: P = poparcie ustawy liczy się jako postępowe, K = jako konserwatywne; econ: L = jako gospodarczo lewicowe, R = jako gospodarczo prawicowe; puste = poza daną osią (oznaczenia redakcyjne, szkic AI do akceptacji właściciela). Zestaw tymczasowy z 8 grudnia 2026, do zastąpienia wyborem właściciela.",
+ "_about": "Kompas sejmowy (kompas.html, sejmomat/kompas.py): głosowania w kolejności pytań. tier 1 = wersja krótka (30), 2 = do średniej (60), 3 = do pełnej (100); każda dłuższa wersja zawiera krótsze. Pytanie dotyczy samej ustawy: „tak” = poparcie ustawy; przy wniosku o odrzucenie build odwraca stanowiska. soc: P = poparcie ustawy liczy się jako postępowe, K = jako konserwatywne; econ: L = jako gospodarczo lewicowe, R = jako gospodarczo prawicowe; puste = poza daną osią (oznaczenia redakcyjne, szkic AI do akceptacji właściciela). Zestaw tymczasowy z 8 grudnia 2026, do zastąpienia wyborem właściciela.",
  "questions": [
   {
    "id": "67-4",
@@ -83,7 +83,7 @@
   },
   {
    "id": "71-129",
-   "tier": 2,
+   "tier": 1,
    "soc": null,
    "econ": null,
    "short": "Budżet 2027",
@@ -91,7 +91,7 @@
   },
   {
    "id": "67-10",
-   "tier": 2,
+   "tier": 1,
    "soc": "P",
    "econ": null,
    "short": "Aborcja przy ciężkich wadach płodu",
@@ -99,7 +99,7 @@
   },
   {
    "id": "39-47",
-   "tier": 2,
+   "tier": 1,
    "soc": null,
    "econ": "R",
    "short": "Nauczyciele specjaliści bez etatu",
@@ -107,7 +107,7 @@
   },
   {
    "id": "49-26",
-   "tier": 2,
+   "tier": 1,
    "soc": "P",
    "econ": null,
    "short": "Język śląski",
@@ -115,7 +115,7 @@
   },
   {
    "id": "53-66",
-   "tier": 2,
+   "tier": 1,
    "soc": "P",
    "econ": null,
    "short": "Rozwody w urzędzie",
@@ -123,7 +123,7 @@
   },
   {
    "id": "53-68",
-   "tier": 2,
+   "tier": 1,
    "soc": null,
    "econ": null,
    "short": "Likwidacja CBA",
@@ -131,7 +131,7 @@
   },
   {
    "id": "6-14",
-   "tier": 2,
+   "tier": 1,
    "soc": "P",
    "econ": null,
    "short": "Antykoncepcja awaryjna bez recepty",
@@ -139,7 +139,7 @@
   },
   {
    "id": "1-40",
-   "tier": 2,
+   "tier": 1,
    "soc": "P",
    "econ": null,
    "short": "Refundacja in vitro",
@@ -147,7 +147,7 @@
   },
   {
    "id": "37-60",
-   "tier": 2,
+   "tier": 1,
    "soc": null,
    "econ": null,
    "short": "Wiatraki bliżej domów",
@@ -155,7 +155,7 @@
   },
   {
    "id": "40-122",
-   "tier": 2,
+   "tier": 1,
    "soc": null,
    "econ": null,
    "short": "Koniec limitu kadencji wójtów",
@@ -163,7 +163,7 @@
   },
   {
    "id": "30-16",
-   "tier": 2,
+   "tier": 1,
    "soc": "P",
    "econ": null,
    "short": "Mowa nienawiści",
@@ -171,7 +171,7 @@
   },
   {
    "id": "39-156",
-   "tier": 2,
+   "tier": 1,
    "soc": null,
    "econ": null,
    "short": "Pomoc dla uchodźców z Ukrainy",
@@ -179,7 +179,7 @@
   },
   {
    "id": "40-50",
-   "tier": 2,
+   "tier": 1,
    "soc": null,
    "econ": null,
    "short": "800 plus dla cudzoziemców tylko przy pracy",
@@ -187,7 +187,7 @@
   },
   {
    "id": "43-57",
-   "tier": 2,
+   "tier": 1,
    "soc": "P",
    "econ": null,
    "short": "Zakaz ferm futerkowych",
@@ -195,7 +195,7 @@
   },
   {
    "id": "44-89",
-   "tier": 2,
+   "tier": 1,
    "soc": null,
    "econ": null,
    "short": "Wyższa opłata cukrowa",
@@ -203,7 +203,7 @@
   },
   {
    "id": "41-29",
-   "tier": 2,
+   "tier": 1,
    "soc": null,
    "econ": null,
    "short": "Ustawa o CPK Prezydenta",
@@ -211,7 +211,7 @@
   },
   {
    "id": "17-11",
-   "tier": 2,
+   "tier": 1,
    "soc": null,
    "econ": "R",
    "short": "Ulga w podatku od zysków giełdowych",
@@ -219,7 +219,7 @@
   },
   {
    "id": "14-19",
-   "tier": 2,
+   "tier": 1,
    "soc": null,
    "econ": "L",
    "short": "Podatek od flipowania mieszkań",
@@ -227,7 +227,7 @@
   },
   {
    "id": "16-19",
-   "tier": 2,
+   "tier": 1,
    "soc": null,
    "econ": null,
    "short": "Koniec komisji ds. wpływów rosyjskich",
@@ -235,7 +235,7 @@
   },
   {
    "id": "58-53",
-   "tier": 2,
+   "tier": 1,
    "soc": "P",
    "econ": null,
    "short": "Rzecznicy praw uczniowskich",
@@ -243,7 +243,7 @@
   },
   {
    "id": "16-12",
-   "tier": 3,
+   "tier": 2,
    "soc": null,
    "econ": null,
    "short": "Nowa ustawa o Trybunale",
@@ -251,7 +251,7 @@
   },
   {
    "id": "50-5",
-   "tier": 3,
+   "tier": 2,
    "soc": null,
    "econ": null,
    "short": "Skutki uchwał neo-KRS",
@@ -259,7 +259,7 @@
   },
   {
    "id": "54-27",
-   "tier": 3,
+   "tier": 2,
    "soc": null,
    "econ": null,
    "short": "Owoce zatrutego drzewa",
@@ -267,7 +267,7 @@
   },
   {
    "id": "27-15",
-   "tier": 3,
+   "tier": 2,
    "soc": null,
    "econ": null,
    "short": "Kto sprawdza ważność wyborów 2025",
@@ -275,7 +275,7 @@
   },
   {
    "id": "43-36",
-   "tier": 3,
+   "tier": 2,
    "soc": null,
    "econ": null,
    "short": "Głosowanie korespondencyjne",
@@ -283,7 +283,7 @@
   },
   {
    "id": "68-63",
-   "tier": 3,
+   "tier": 2,
    "soc": null,
    "econ": null,
    "short": "Liczba posłów w okręgach",
@@ -291,7 +291,7 @@
   },
   {
    "id": "62-80",
-   "tier": 3,
+   "tier": 2,
    "soc": null,
    "econ": null,
    "short": "Senacka zmiana Kodeksu wyborczego",
@@ -299,7 +299,7 @@
   },
   {
    "id": "63-44",
-   "tier": 3,
+   "tier": 2,
    "soc": "K",
    "econ": null,
    "short": "Sprzeciw wobec paktu migracyjnego",
@@ -307,7 +307,7 @@
   },
   {
    "id": "43-44",
-   "tier": 3,
+   "tier": 2,
    "soc": null,
    "econ": null,
    "short": "Zmiany w ustawie o cudzoziemcach",
@@ -315,7 +315,7 @@
   },
   {
    "id": "49-34",
-   "tier": 3,
+   "tier": 2,
    "soc": "K",
    "econ": null,
    "short": "Trudniejsze obywatelstwo",
@@ -323,7 +323,7 @@
   },
   {
    "id": "39-131",
-   "tier": 3,
+   "tier": 2,
    "soc": null,
    "econ": null,
    "short": "Reforma szpitali",
@@ -331,7 +331,7 @@
   },
   {
    "id": "28-17",
-   "tier": 3,
+   "tier": 2,
    "soc": null,
    "econ": "L",
    "short": "Płace w ogłoszeniach o pracę",
@@ -339,7 +339,7 @@
   },
   {
    "id": "52-9",
-   "tier": 3,
+   "tier": 2,
    "soc": null,
    "econ": "L",
    "short": "Inspekcja pracy zmienia umowy",
@@ -347,7 +347,7 @@
   },
   {
    "id": "61-30",
-   "tier": 3,
+   "tier": 2,
    "soc": "P",
    "econ": null,
    "short": "Kobiety w zarządach spółek",
@@ -355,7 +355,7 @@
   },
   {
    "id": "61-40",
-   "tier": 3,
+   "tier": 2,
    "soc": "K",
    "econ": null,
    "short": "Bez neutralnych płciowo ogłoszeń o pracę",
@@ -363,7 +363,7 @@
   },
   {
    "id": "45-24",
-   "tier": 3,
+   "tier": 2,
    "soc": null,
    "econ": null,
    "short": "Reforma podstawy programowej",
@@ -371,7 +371,7 @@
   },
   {
    "id": "54-33",
-   "tier": 3,
+   "tier": 2,
    "soc": "P",
    "econ": null,
    "short": "Osobowość prawna Odry",
@@ -379,7 +379,7 @@
   },
   {
    "id": "30-19",
-   "tier": 3,
+   "tier": 2,
    "soc": null,
    "econ": null,
    "short": "Zerowy VAT na żywność",
@@ -387,7 +387,7 @@
   },
   {
    "id": "27-22",
-   "tier": 3,
+   "tier": 2,
    "soc": null,
    "econ": "L",
    "short": "Zamrożenie cen energii",
@@ -395,7 +395,7 @@
   },
   {
    "id": "68-89",
-   "tier": 3,
+   "tier": 2,
    "soc": null,
    "econ": null,
    "short": "Ustawa o sankcjach",
@@ -403,55 +403,15 @@
   },
   {
    "id": "66-106",
-   "tier": 4,
+   "tier": 2,
    "soc": null,
    "econ": "L",
    "short": "Zabezpieczenie socjalne artystów",
    "q": "Czy państwo ma dopłacać do składek artystów zawodowych?"
   },
   {
-   "id": "47-99",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Budżet 2026",
-   "q": "Czy popierasz budżet państwa na 2026 rok?"
-  },
-  {
-   "id": "24-153",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Budżet 2025",
-   "q": "Czy popierasz budżet państwa na 2025 rok?"
-  },
-  {
-   "id": "55-39",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Szczelniejszy system SENT",
-   "q": "Czy rozszerzyć system SENT monitorowania przewozu towarów, by walczyć z oszustwami podatkowymi?"
-  },
-  {
-   "id": "44-39",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Zwolnienie dla zagranicznych funduszy",
-   "q": "Czy doprecyzować zwolnienie z CIT dla zagranicznych funduszy inwestycyjnych i emerytalnych, jak proponuje rząd?"
-  },
-  {
-   "id": "37-45",
-   "tier": 4,
-   "soc": null,
-   "econ": "R",
-   "short": "Mniej sprawozdań podatkowych firm",
-   "q": "Czy przyjąć rządową deregulację w podatku CIT, dotyczącą jawności i sprawozdań podatkowych dużych firm?"
-  },
-  {
    "id": "43-47",
-   "tier": 4,
+   "tier": 2,
    "soc": null,
    "econ": "L",
    "short": "Wyższy CIT dla banków",
@@ -459,55 +419,15 @@
   },
   {
    "id": "43-49",
-   "tier": 4,
+   "tier": 2,
    "soc": null,
    "econ": "L",
    "short": "Uszczelnienie fundacji rodzinnych",
    "q": "Czy uszczelnić opodatkowanie fundacji rodzinnych?"
   },
   {
-   "id": "67-50",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Zmiany w PIT i CIT",
-   "q": "Czy przyjąć rządową nowelizację podatków PIT, CIT i ryczałtu z 2026 roku?"
-  },
-  {
-   "id": "57-107",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Przedawnienie podatków",
-   "q": "Czy zmienić zasady przedawnienia zobowiązań podatkowych, jak proponuje rząd?"
-  },
-  {
-   "id": "30-20",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Niższy VAT na gaz",
-   "q": "Czy obniżyć VAT na gaz do 8% w 2025 roku?"
-  },
-  {
-   "id": "30-21",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Niższy VAT na prąd",
-   "q": "Czy obniżyć VAT na prąd w 2025 roku?"
-  },
-  {
-   "id": "44-75",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Wyższa akcyza na alkohol",
-   "q": "Czy podnieść akcyzę na alkohol w latach 2026-2027?"
-  },
-  {
    "id": "29-7",
-   "tier": 4,
+   "tier": 2,
    "soc": null,
    "econ": null,
    "short": "Akcyza na e-papierosy",
@@ -515,127 +435,31 @@
   },
   {
    "id": "32-35",
-   "tier": 4,
+   "tier": 2,
    "soc": null,
    "econ": null,
    "short": "Wyższe opłaty za parkowanie",
    "q": "Czy miasta mają móc pobierać wyższe opłaty za parkowanie?"
   },
   {
-   "id": "43-40",
-   "tier": 4,
-   "soc": null,
-   "econ": "L",
-   "short": "Portal cen mieszkań",
-   "q": "Czy deweloperzy mają podawać ceny mieszkań w publicznym portalu?"
-  },
-  {
    "id": "54-30",
-   "tier": 4,
+   "tier": 2,
    "soc": null,
    "econ": "R",
    "short": "Łatwiejszy obrót ziemią rolną",
    "q": "Czy poluzować zasady kupna i sprzedaży ziemi rolnej?"
   },
   {
-   "id": "39-76",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Środki ochrony roślin",
-   "q": "Czy przyjąć rządowe zmiany w ewidencji środków ochrony roślin (przepisy UE)?"
-  },
-  {
-   "id": "43-27",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Ustawa o zdrowiu zwierząt",
-   "q": "Czy przyjąć nową ustawę o zdrowiu zwierząt, wdrażającą prawo UE o chorobach zwierząt?"
-  },
-  {
-   "id": "37-78",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Metan w górnictwie",
-   "q": "Czy wdrożyć unijne zasady ograniczania emisji metanu w górnictwie?"
-  },
-  {
-   "id": "45-46",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Cło węglowe CBAM",
-   "q": "Czy wdrożyć unijne cło węglowe (CBAM) na import?"
-  },
-  {
-   "id": "39-80",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Podział spółek energetycznych",
-   "q": "Czy ułatwić podział spółek energetycznych?"
-  },
-  {
-   "id": "38-34",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Zapasy ropy i gazu",
-   "q": "Czy zmienić zasady utrzymywania strategicznych zapasów ropy i gazu, jak proponuje rząd?"
-  },
-  {
-   "id": "68-92",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Elektroodpady",
-   "q": "Czy przyjąć unijne zasady odpowiedzialności producentów za zużyty sprzęt elektroniczny?"
-  },
-  {
    "id": "52-30",
-   "tier": 4,
+   "tier": 2,
    "soc": null,
    "econ": "R",
    "short": "Mniej raportowania ESG",
    "q": "Czy zwolnić część firm z raportowania ESG?"
   },
   {
-   "id": "42-27",
-   "tier": 4,
-   "soc": null,
-   "econ": "R",
-   "short": "Szybsze procedury przy zabytkach",
-   "q": "Czy uprościć i przyspieszyć procedury przy zabytkach?"
-  },
-  {
-   "id": "39-53",
-   "tier": 4,
-   "soc": null,
-   "econ": "R",
-   "short": "Łagodniejsze kary skarbowe",
-   "q": "Czy złagodzić kary za drobne przestępstwa skarbowe (deregulacja)?"
-  },
-  {
-   "id": "42-30",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Asesorzy w sprawach rodzinnych",
-   "q": "Czy asesorzy sądowi mają orzekać w sprawach rodzinnych i nieletnich?"
-  },
-  {
-   "id": "52-69",
-   "tier": 4,
-   "soc": null,
-   "econ": "R",
-   "short": "Mniej obowiązków funduszy",
-   "q": "Czy znieść część obowiązków niepublicznych funduszy inwestycyjnych zamkniętych?"
-  },
-  {
    "id": "65-82",
-   "tier": 4,
+   "tier": 2,
    "soc": null,
    "econ": null,
    "short": "Umorzenie starych długów w ZUS",
@@ -643,15 +467,199 @@
   },
   {
    "id": "60-31",
-   "tier": 4,
+   "tier": 2,
    "soc": null,
    "econ": "L",
    "short": "Ochrona przed mobbingiem",
    "q": "Czy przyjąć nową definicję mobbingu i silniejszą ochronę pracowników?"
   },
   {
+   "id": "59-28",
+   "tier": 2,
+   "soc": null,
+   "econ": null,
+   "short": "Patostreaming",
+   "q": "Czy uczynić patostreaming przestępstwem?"
+  },
+  {
+   "id": "47-99",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Budżet 2026",
+   "q": "Czy popierasz budżet państwa na 2026 rok?"
+  },
+  {
+   "id": "24-153",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Budżet 2025",
+   "q": "Czy popierasz budżet państwa na 2025 rok?"
+  },
+  {
+   "id": "55-39",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Szczelniejszy system SENT",
+   "q": "Czy rozszerzyć system SENT monitorowania przewozu towarów, by walczyć z oszustwami podatkowymi?"
+  },
+  {
+   "id": "44-39",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Zwolnienie dla zagranicznych funduszy",
+   "q": "Czy doprecyzować zwolnienie z CIT dla zagranicznych funduszy inwestycyjnych i emerytalnych, jak proponuje rząd?"
+  },
+  {
+   "id": "37-45",
+   "tier": 3,
+   "soc": null,
+   "econ": "R",
+   "short": "Mniej sprawozdań podatkowych firm",
+   "q": "Czy przyjąć rządową deregulację w podatku CIT, dotyczącą jawności i sprawozdań podatkowych dużych firm?"
+  },
+  {
+   "id": "67-50",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Zmiany w PIT i CIT",
+   "q": "Czy przyjąć rządową nowelizację podatków PIT, CIT i ryczałtu z 2026 roku?"
+  },
+  {
+   "id": "57-107",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Przedawnienie podatków",
+   "q": "Czy zmienić zasady przedawnienia zobowiązań podatkowych, jak proponuje rząd?"
+  },
+  {
+   "id": "30-20",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Niższy VAT na gaz",
+   "q": "Czy obniżyć VAT na gaz do 8% w 2025 roku?"
+  },
+  {
+   "id": "30-21",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Niższy VAT na prąd",
+   "q": "Czy obniżyć VAT na prąd w 2025 roku?"
+  },
+  {
+   "id": "44-75",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Wyższa akcyza na alkohol",
+   "q": "Czy podnieść akcyzę na alkohol w latach 2026-2027?"
+  },
+  {
+   "id": "43-40",
+   "tier": 3,
+   "soc": null,
+   "econ": "L",
+   "short": "Portal cen mieszkań",
+   "q": "Czy deweloperzy mają podawać ceny mieszkań w publicznym portalu?"
+  },
+  {
+   "id": "39-76",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Środki ochrony roślin",
+   "q": "Czy przyjąć rządowe zmiany w ewidencji środków ochrony roślin (przepisy UE)?"
+  },
+  {
+   "id": "43-27",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Ustawa o zdrowiu zwierząt",
+   "q": "Czy przyjąć nową ustawę o zdrowiu zwierząt, wdrażającą prawo UE o chorobach zwierząt?"
+  },
+  {
+   "id": "37-78",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Metan w górnictwie",
+   "q": "Czy wdrożyć unijne zasady ograniczania emisji metanu w górnictwie?"
+  },
+  {
+   "id": "45-46",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Cło węglowe CBAM",
+   "q": "Czy wdrożyć unijne cło węglowe (CBAM) na import?"
+  },
+  {
+   "id": "39-80",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Podział spółek energetycznych",
+   "q": "Czy ułatwić podział spółek energetycznych?"
+  },
+  {
+   "id": "38-34",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Zapasy ropy i gazu",
+   "q": "Czy zmienić zasady utrzymywania strategicznych zapasów ropy i gazu, jak proponuje rząd?"
+  },
+  {
+   "id": "68-92",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Elektroodpady",
+   "q": "Czy przyjąć unijne zasady odpowiedzialności producentów za zużyty sprzęt elektroniczny?"
+  },
+  {
+   "id": "42-27",
+   "tier": 3,
+   "soc": null,
+   "econ": "R",
+   "short": "Szybsze procedury przy zabytkach",
+   "q": "Czy uprościć i przyspieszyć procedury przy zabytkach?"
+  },
+  {
+   "id": "39-53",
+   "tier": 3,
+   "soc": null,
+   "econ": "R",
+   "short": "Łagodniejsze kary skarbowe",
+   "q": "Czy złagodzić kary za drobne przestępstwa skarbowe (deregulacja)?"
+  },
+  {
+   "id": "42-30",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Asesorzy w sprawach rodzinnych",
+   "q": "Czy asesorzy sądowi mają orzekać w sprawach rodzinnych i nieletnich?"
+  },
+  {
+   "id": "52-69",
+   "tier": 3,
+   "soc": null,
+   "econ": "R",
+   "short": "Mniej obowiązków funduszy",
+   "q": "Czy znieść część obowiązków niepublicznych funduszy inwestycyjnych zamkniętych?"
+  },
+  {
    "id": "40-77",
-   "tier": 4,
+   "tier": 3,
    "soc": null,
    "econ": "R",
    "short": "Dostęp do danych z ZUS",
@@ -659,23 +667,15 @@
   },
   {
    "id": "59-16",
-   "tier": 4,
+   "tier": 3,
    "soc": null,
    "econ": null,
    "short": "Zmiany w ustawie o narkomanii",
    "q": "Czy przyjąć rządowe zmiany w ustawie o przeciwdziałaniu narkomanii?"
   },
   {
-   "id": "59-28",
-   "tier": 4,
-   "soc": null,
-   "econ": null,
-   "short": "Patostreaming",
-   "q": "Czy uczynić patostreaming przestępstwem?"
-  },
-  {
    "id": "40-97",
-   "tier": 4,
+   "tier": 3,
    "soc": "P",
    "econ": null,
    "short": "Język wilamowski",
@@ -683,7 +683,7 @@
   },
   {
    "id": "55-34",
-   "tier": 4,
+   "tier": 3,
    "soc": null,
    "econ": null,
    "short": "Egzaminy z języka polskiego",
@@ -691,7 +691,7 @@
   },
   {
    "id": "51-58",
-   "tier": 4,
+   "tier": 3,
    "soc": null,
    "econ": null,
    "short": "Zespoły parlamentarne",
@@ -699,7 +699,7 @@
   },
   {
    "id": "51-14",
-   "tier": 4,
+   "tier": 3,
    "soc": null,
    "econ": null,
    "short": "Zadośćuczynienie dla ofiar z lat 1945-1946",
@@ -707,7 +707,7 @@
   },
   {
    "id": "55-47",
-   "tier": 4,
+   "tier": 3,
    "soc": null,
    "econ": null,
    "short": "Wykonywanie wyroków ETPC",
@@ -715,7 +715,7 @@
   },
   {
    "id": "62-35",
-   "tier": 4,
+   "tier": 3,
    "soc": null,
    "econ": null,
    "short": "Reklama polityczna",
@@ -723,7 +723,7 @@
   },
   {
    "id": "26-18",
-   "tier": 4,
+   "tier": 3,
    "soc": "P",
    "econ": null,
    "short": "Badania myśliwych",
@@ -731,7 +731,7 @@
   },
   {
    "id": "46-59",
-   "tier": 4,
+   "tier": 3,
    "soc": "P",
    "econ": null,
    "short": "Badania posiadaczy broni",
@@ -739,7 +739,7 @@
   },
   {
    "id": "38-60",
-   "tier": 4,
+   "tier": 3,
    "soc": null,
    "econ": null,
    "short": "Zawód psychologa",
@@ -747,7 +747,7 @@
   },
   {
    "id": "37-48",
-   "tier": 4,
+   "tier": 3,
    "soc": null,
    "econ": null,
    "short": "Instytut Witosa",
@@ -755,7 +755,7 @@
   },
   {
    "id": "68-56",
-   "tier": 4,
+   "tier": 3,
    "soc": null,
    "econ": null,
    "short": "Fundusz socjalny na uczelniach",
@@ -763,7 +763,7 @@
   },
   {
    "id": "70-23",
-   "tier": 4,
+   "tier": 3,
    "soc": null,
    "econ": null,
    "short": "Komisje wyborcze",
@@ -771,7 +771,7 @@
   },
   {
    "id": "69-64",
-   "tier": 4,
+   "tier": 3,
    "soc": null,
    "econ": null,
    "short": "CIT dla portów",
@@ -779,7 +779,7 @@
   },
   {
    "id": "64-37",
-   "tier": 4,
+   "tier": 3,
    "soc": null,
    "econ": null,
    "short": "Prawa konsumenta",
@@ -787,7 +787,7 @@
   },
   {
    "id": "68-41",
-   "tier": 4,
+   "tier": 3,
    "soc": null,
    "econ": null,
    "short": "Pranie pieniędzy",
@@ -795,7 +795,7 @@
   },
   {
    "id": "66-121",
-   "tier": 4,
+   "tier": 3,
    "soc": null,
    "econ": null,
    "short": "Zmiany w PESEL",

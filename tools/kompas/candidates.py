@@ -3,8 +3,8 @@
 Ranks the term's contested votes (big clubs on opposite sides) and writes
 tools/kompas/out/candidates.csv and candidates.md: one or two votes per bill,
 topics kept varied, so the owner can choose and order the final 100
-(mini = first 10, mid = 30, extended = 50, max = 100) in data/kompas.json.
-Also writes out/picker.html: open it, sort votes into the four tiers, copy the JSON.
+(short = first 30, medium = 60, full = 100) in data/kompas.json.
+Also writes out/picker.html: open it, sort votes into the three tiers, copy the JSON.
 
     python tools/kompas/candidates.py [--n 200]
 """

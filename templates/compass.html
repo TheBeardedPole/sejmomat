@@ -60,6 +60,7 @@
   .kp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
   .kp-tabs [aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .kp-note { font-size: .9rem; max-width: 75ch; }
+  .kp-scope { font-size: .95rem; max-width: 75ch; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-bg); border-radius: 0 8px 8px 0; }
 </style>
 {{ crumbs(root, [(root ~ "poslowie.html", _("Posłowie"))], _("Kompas sejmowy")) }}
 <h1>{{ _("Kompas sejmowy") }}</h1>
@@ -78,7 +79,7 @@
 <div id="kompas" class="kp js-only" data-src="{{ site_root }}dane/kompas.json" data-root="{{ root }}"
   data-labels="{{ {
     "pick": _("Wybierz długość"), "resume": _("Wróć do swoich odpowiedzi"),
-    "len1": _("Mini"), "len2": _("Średni"), "len3": _("Rozszerzony"), "len4": _("Pełny"),
+    "len1": _("Krótki"), "len2": _("Średni"), "len3": _("Pełny"),
     "lenN": _("{n} pytań"), "lenTime": _("ok. {m} min"),
     "of": _("Pytanie {i} z {n}"), "yes": _("Tak"), "no": _("Nie"), "abstain": _("Wstrzymuję się"), "skip": _("Pomiń"),
     "important": _("Ważne dla mnie"), "back": _("Wstecz"), "finish": _("Zobacz wynik"),
@@ -92,6 +93,7 @@
     "dataNote": _("Osie wyznaczają same głosowania. Oś 1 to największa różnica w tym, jak głosowali posłowie na tych pytaniach: w tej kadencji to podział na koalicję i opozycję. Oś 2 to kolejna różnica; nie nadajemy jej nazwy."),
     "axisDesc1": _("Oś 1 (pozioma, {share} różnic w głosowaniach): w prawo ciągnie „tak” dla: {plus}; w lewo: {minus}."),
     "axisDesc2": _("Oś 2 (pionowa, {share} różnic w głosowaniach): w górę ciągnie „tak” dla: {plus}; w dół: {minus}."),
+    "scopeNote": _("Obie mapy dotyczą tylko głosowań w tym Sejmie: pokazują, gdzie jesteś wobec ustaw, nad którymi głosowali posłowie, a nie Twoje poglądy polityczne w ogóle. Środek mapy z danych to przeciętny poseł tej kadencji."),
     "edNote": _("Klasyczny kompas: obie osie opierają się na oznaczeniach redakcji przy części pytań, nie na samych głosowaniach."), "axisEconL": _("Gospodarczo lewicowe"), "axisEconR": _("Gospodarczo prawicowe"),
     "edNoSoc": _("Mniej niż 3 Twoje odpowiedzi dotyczą osi postępowe–konserwatywne, więc pokazujemy tylko oś gospodarczą."),
     "edNoEcon": _("Mniej niż 3 Twoje odpowiedzi dotyczą osi gospodarczej, więc pokazujemy tylko oś postępowe–konserwatywne. Wydłuż kompas, by zobaczyć obie osie."),
