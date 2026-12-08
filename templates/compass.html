@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% from "_macros.html" import crumbs, how %}
+{% from "_section_nav.html" import section_nav with context %}
+{# Kompas sejmowy: the reader answers real votes of the term and is matched with the clubs and sitting MPs.
+   Everything runs in the browser (static/kompas.js, data dane/kompas.json from sejmomat/kompas.py); answers
+   stay in this browser (localStorage "sejmomat-kompas") or in a share link (#k=…), nothing is sent. #}
+{% block title %}{{ _("Kompas sejmowy") }}{% endblock %}
+{% block description %}{{ _("Zagłosuj tak jak posłowie w prawdziwych głosowaniach tej kadencji i sprawdź, z którym klubem i z którymi posłami zgadzasz się najczęściej.") }}{% endblock %}
+{% block content %}
+<style>
+  .kp { --kp-gap: 14px; }
+  .kp-lengths { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 14px 0; }
+  .kp-length { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border: 1px solid var(--line);
+    border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .kp-length:hover, .kp-length:focus-visible { border-color: var(--accent); }
+  .kp-length b { font-size: 1.15rem; }
+  .kp-length span { color: var(--muted); font-size: .9rem; }
+  .kp-resume { margin: 8px 0 0; }
+  .kp-card { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 18px; margin: 10px 0; }
+  .kp-progress { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-bottom: 10px; }
+  .kp-progress i { display: block; height: 100%; background: var(--accent); transition: width .2s; }
+  .kp-count { color: var(--muted); font-size: .9rem; margin: 0 0 6px; }
+  .kp-short { color: var(--muted); font-weight: 600; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; margin: 0; }
+  .kp-q { font-size: 1.3rem; line-height: 1.35; margin: 6px 0 10px; }
+  .kp-meta { color: var(--muted); font-size: .9rem; margin: 0 0 8px; }
+  .kp-ai { margin: 8px 0 4px; font-size: .95rem; }
+  .kp-ai summary { cursor: pointer; color: var(--accent); }
+  .kp-ai .badge { font-size: .7rem; font-weight: 700; letter-spacing: .05em; padding: 1px 6px; border-radius: 4px; background: var(--accent-bg); color: var(--accent); margin-left: 4px; }
+  .kp-answers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 8px; }
+  .kp-answers button { min-height: 52px; font-weight: 600; }
+  .kp-answers .on { outline: 3px solid var(--accent); outline-offset: 1px; }
+  @media (max-width: 560px) { .kp-answers { grid-template-columns: 1fr 1fr; } }
+  .kp-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .kp-imp { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .kp-imp input { width: 18px; height: 18px; }
+  .kp-rank { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+  .kp-rank li { display: grid; grid-template-columns: minmax(7em, 11em) 1fr 3.5em; align-items: center; gap: 10px; }
+  .kp-bar { height: 22px; border-radius: 6px; background: color-mix(in srgb, var(--line) 70%, transparent); overflow: hidden; }
+  .kp-bar i { display: block; height: 100%; background: var(--club, var(--accent)); }
+  .kp-rank .pct { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kp-rank .n { color: var(--muted); font-size: .8rem; font-weight: 400; }
+  .kp-map { width: 100%; max-width: 560px; display: block; margin: 8px auto; }
+  .kp-map text { font: 12px system-ui, sans-serif; fill: var(--muted); }
+  .kp-map .club text { font-weight: 700; fill: var(--text); }
+  .kp-map .you text { font-weight: 800; fill: var(--text); }
+  .kp-mps { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 4px; }
+  .kp-mps li { display: flex; gap: 8px; align-items: baseline; }
+  .kp-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--club, var(--c-other)); flex: none; }
+  .kp-town { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); width: min(22em, 100%); }
+  .kp-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .kp-table th, .kp-table td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: top; }
+  .kp-table th:first-child, .kp-table td:first-child { text-align: left; }
+  .kp-table .Y { color: var(--y); font-weight: 700; } .kp-table .N { color: var(--n); font-weight: 700; } .kp-table .A { color: var(--a); font-weight: 700; }
+  .kp-table .x { color: var(--x); }
+  .kp-table-wrap { overflow-x: auto; }
+  .kp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .kp-status { margin: 4px 0; font-size: .9rem; }
+  .kp-status:empty { display: none; }
+  .kp h2 { margin-top: 26px; }
+  .kp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .kp-tabs [aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .kp-note { font-size: .9rem; max-width: 75ch; }
+</style>
+{{ crumbs(root, [(root ~ "poslowie.html", _("Posłowie"))], _("Kompas sejmowy")) }}
+<h1>{{ _("Kompas sejmowy") }}</h1>
+{{ section_nav("mps", "kompas.html") }}
+<p>{{ _("Odpowiedz na pytania o prawdziwe głosowania tej kadencji. Na koniec zobaczysz, z którym klubem i z którymi posłami zgadzasz się najczęściej.") }}</p>
+{% call how(_("Jak liczymy?")) %}
+<p>{{ _("Każde pytanie to jedno głosowanie w Sejmie, opisane jako pytanie o samą ustawę: „Tak” oznacza poparcie ustawy. Gdy Sejm głosował nad wnioskiem o odrzucenie projektu, głos „za” wnioskiem liczymy jako sprzeciw wobec ustawy.") }}</p>
+<p>{{ _("Stanowisko klubu to głos co najmniej 60% jego obecnych posłów, którzy wtedy głosowali. Kluby powstałe w trakcie kadencji oceniamy więc po wcześniejszych głosach ich posłów. Gdy klub był podzielony, to pytanie się nie liczy.") }}</p>
+<p>{{ _("Zgodność: ta sama odpowiedź to pełny punkt, „wstrzymuję się” wobec „tak” lub „nie” to pół punktu. Pytania oznaczone jako ważne liczą się podwójnie. Pominięte pytania się nie liczą.") }}</p>
+<p>{{ _("Mapa z danych: osie to dwie główne składowe głosów wszystkich obecnych posłów na pytaniach wybranej długości (analiza składowych głównych). Opuszczone przez posła lub pominięte przez Ciebie pytania liczą się jak średnia. Osie same z siebie nie mają nazw; przy mapie podajemy pytania, które najmocniej ciągną w każdą stronę.") }}</p>
+<p>{{ _("Mapa redakcyjna. Oś koalicja–opozycja: jak często Twoje odpowiedzi zgadzają się z większością klubów koalicji, a jak często z większością opozycji (posłowie niezrzeszeni się nie liczą). Oś postępowe–konserwatywne opiera się na oznaczeniach redakcji: przy części pytań zaznaczyliśmy, czy poparcie ustawy uznajemy za postępowe, czy za konserwatywne. Pozostałe pytania tej osi nie zmieniają.") }}</p>
+<p>{{ _("Odpowiedzi zostają tylko w Twojej przeglądarce. Link do udostępnienia zawiera same odpowiedzi, więc nic nie trafia na nasz serwer.") }}</p>
+{% endcall %}
+<noscript><p>{{ _("Kompas działa w przeglądarce. Włącz JavaScript, by z niego skorzystać.") }}</p></noscript>
+
+<div id="kompas" class="kp js-only" data-src="{{ site_root }}dane/kompas.json" data-root="{{ root }}"
+  data-labels="{{ {
+    "pick": _("Wybierz długość"), "resume": _("Wróć do swoich odpowiedzi"),
+    "len1": _("Mini"), "len2": _("Średni"), "len3": _("Rozszerzony"), "len4": _("Pełny"),
+    "lenN": _("{n} pytań"), "lenTime": _("ok. {m} min"),
+    "of": _("Pytanie {i} z {n}"), "yes": _("Tak"), "no": _("Nie"), "abstain": _("Wstrzymuję się"), "skip": _("Pomiń"),
+    "important": _("Ważne dla mnie"), "back": _("Wstecz"), "finish": _("Zobacz wynik"),
+    "vote": _("Głosowanie z {date}"), "seeVote": _("Zobacz głosowanie"), "aiSummary": _("O czym jest projekt"), "aiBadge": _("STRESZCZENIE AI"),
+    "aiNote": _("Streszczenie napisane przez AI na podstawie projektu, bez ludzkiej weryfikacji."),
+    "flipNote": _("Sejm głosował nad wnioskiem o odrzucenie projektu."),
+    "resultTitle": _("Twój wynik"), "clubsTitle": _("Z którym klubem zgadzasz się najczęściej"),
+    "basis": _("na podstawie {n} pytań"), "mapTitle": _("Twoje miejsce na mapie"),
+    "axisCoal": _("Koalicja"), "axisOpp": _("Opozycja"), "axisProg": _("Postępowe"), "axisCons": _("Konserwatywne"),
+    "you": _("Ty"), "mapData": _("Mapa z danych"), "mapEd": _("Mapa redakcyjna"), "axisN": _("oś {n}"),
+    "dataNote": _("Osie wyznaczają same głosowania: oś 1 to największa różnica w tym, jak głosowali posłowie na tych pytaniach, oś 2 to kolejna. Nie nadajemy im nazw."),
+    "axisDesc1": _("Oś 1 (pozioma, {share} różnic w głosowaniach): w prawo ciągnie „tak” dla: {plus}; w lewo: {minus}."),
+    "axisDesc2": _("Oś 2 (pionowa, {share} różnic w głosowaniach): w górę ciągnie „tak” dla: {plus}; w dół: {minus}."),
+    "edNote": _("Oś koalicja–opozycja wynika z głosów klubów. Oś postępowe–konserwatywne opiera się na oznaczeniach redakcji."), "mapNoAxis": _("Twoje odpowiedzi nie obejmują żadnego pytania z osi postępowe–konserwatywne, więc pokazujemy tylko oś koalicja–opozycja."),
+    "mpsTitle": _("Posłowie, którzy głosowali najbardziej jak Ty"), "townTitle": _("Posłowie z Twojego okręgu"),
+    "townPlaceholder": _("Wpisz miejscowość, np. Grudziądz"), "townNone": _("Nie znamy tej miejscowości. Wpisz miasto powiatowe albo siedzibę powiatu."),
+    "townFound": _("{town}: okręg nr {num} ({name})"),
+    "answersTitle": _("Twoje odpowiedzi i głosy klubów"), "question": _("Pytanie"), "yourAnswer": _("Ty"),
+    "more": _("Wydłuż do wersji: {name} ({n} pytań)"), "restart": _("Zacznij od nowa"), "share": _("Udostępnij link"),
+    "copied": _("Link skopiowany."), "copyFail": _("Nie udało się skopiować. Skopiuj adres z paska przeglądarki."),
+    "restartConfirm": _("Na pewno? Twoje odpowiedzi zostaną usunięte."), "fromLink": _("To wynik z udostępnionego linku."),
+    "tooFew": _("Odpowiedz na co najmniej 5 pytań, by zobaczyć wynik."), "error": _("Nie udało się wczytać kompasu."),
+    "clubsNote": _("Tylko pytania, przy których klub głosował zgodnie."),
+  } | tojson | forceescape }}">
+  <p class="kp-status muted" role="status" aria-live="polite"></p>
+  <div class="kp-body"></div>
+</div>
+<script src="{{ site_root }}static/kompas.js?v={{ static_version('kompas.js') }}" defer></script>
+{% endblock %}

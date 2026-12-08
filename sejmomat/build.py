@@ -1178,6 +1178,7 @@ def _pages(ctx):
     yield "upcoming.html", "nadchodzace-posiedzenie.html", {}
     yield "timetable.html", "harmonogram-obrad.html", {}
     yield "tierlist.html", "tierlista.html", {}
+    yield "compass.html", "kompas.html", {}
     yield "latest.html", "ostatnie-posiedzenie.html", {}
     yield "events.html", "wydarzenia.html", {}
     yield "mps_for_you.html", "poslowie-dla-ciebie.html", {}
@@ -1422,6 +1423,13 @@ def run():
         {"term": TERM, "mps": sorted(tier_mps, key=lambda m: (m["s"], m["n"])),
          "clubs": [[c, "Niezrzeszeni" if c == "niez." else club_short(c)] for c in tier_clubs]},
         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    # Kompas sejmowy (kompas.html, static/kompas.js, sejmomat/kompas.py): questions, clubs' and MPs' positions.
+    from . import kompas
+    district_names = {r["mp"]["districtNum"]: r["mp"].get("districtName") or "" for r in ctx["mp_rows"] if r["mp"].get("districtNum")}
+    compass = kompas.build(ctx, places.by_district(), district_names)
+    if compass:
+        (SITE / "dane" / "kompas.json").write_text(json.dumps(compass, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # Interests on the home page: recent events and suggested MPs per topic (sejmomat/interests.py, static/home.js).
     committee_list = json.loads((DATA / "committees.json").read_text(encoding="utf-8")) if (DATA / "committees.json").exists() else []

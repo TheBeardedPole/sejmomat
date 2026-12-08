@@ -1,0 +1,705 @@
+{
+ "_about": "Kompas sejmowy (kompas.html, sejmomat/kompas.py): głosowania w kolejności pytań. tier 1 = wersja mini (10), 2 = do średniej (30), 3 = do rozszerzonej (50), 4 = do pełnej (100); każda dłuższa wersja zawiera krótsze. Pytanie dotyczy samej ustawy: „tak” = poparcie ustawy; przy wniosku o odrzucenie build odwraca stanowiska. axis: P = poparcie ustawy liczy się jako postępowe, K = jako konserwatywne, puste = poza tą osią (oznaczenia redakcyjne, szkic AI do akceptacji właściciela). Zestaw tymczasowy z 8 grudnia 2026, do zastąpienia wyborem właściciela.",
+ "questions": [
+  {
+   "id": "67-4",
+   "tier": 1,
+   "axis": "P",
+   "short": "Dekryminalizacja aborcji",
+   "q": "Czy przerwanie ciąży za zgodą kobiety do 12. tygodnia i pomoc w nim mają przestać być przestępstwem?"
+  },
+  {
+   "id": "65-10",
+   "tier": 1,
+   "axis": "P",
+   "short": "Status osoby najbliższej",
+   "q": "Czy pary, także jednopłciowe, mają móc zawrzeć u notariusza umowę dającą status osoby najbliższej (odrzucenie weta Prezydenta)?"
+  },
+  {
+   "id": "71-129",
+   "tier": 1,
+   "axis": null,
+   "short": "Budżet 2027",
+   "q": "Czy popierasz budżet państwa na 2027 rok przygotowany przez rząd?"
+  },
+  {
+   "id": "29-42",
+   "tier": 1,
+   "axis": "K",
+   "short": "Zawieszenie prawa do azylu",
+   "q": "Czy rząd ma móc czasowo wstrzymać przyjmowanie wniosków o azyl, gdy sąsiednie państwo celowo przerzuca migrantów przez granicę?"
+  },
+  {
+   "id": "41-30",
+   "tier": 1,
+   "axis": "K",
+   "short": "Obowiązkowa religia lub etyka",
+   "q": "Czy w szkołach i przedszkolach mają być obowiązkowe dwie godziny religii lub etyki tygodniowo?"
+  },
+  {
+   "id": "32-17",
+   "tier": 1,
+   "axis": null,
+   "short": "Niższa składka zdrowotna firm",
+   "q": "Czy obniżyć i uprościć składkę zdrowotną przedsiębiorców?"
+  },
+  {
+   "id": "14-29",
+   "tier": 1,
+   "axis": null,
+   "short": "Luzowanie zakazu handlu w niedziele",
+   "q": "Czy poluzować zakaz handlu w niedziele?"
+  },
+  {
+   "id": "51-27",
+   "tier": 1,
+   "axis": null,
+   "short": "Pożyczki SAFE na zbrojenia",
+   "q": "Czy Polska ma wziąć unijną pożyczkę SAFE na zbrojenia, rozliczaną przez fundusz w BGK?"
+  },
+  {
+   "id": "50-104",
+   "tier": 1,
+   "axis": null,
+   "short": "Nowy wybór sędziów do KRS",
+   "q": "Czy sędziowie członkowie KRS mają być wybierani przez samych sędziów, a nie przez Sejm?"
+  },
+  {
+   "id": "70-87",
+   "tier": 1,
+   "axis": "P",
+   "short": "Zmiany w prawie łowieckim",
+   "q": "Czy zaostrzyć zasady polowań i dać mieszkańcom i ochronie przyrody więcej do powiedzenia (obywatelski projekt)?"
+  },
+  {
+   "id": "67-10",
+   "tier": 2,
+   "axis": "P",
+   "short": "Aborcja przy ciężkich wadach płodu",
+   "q": "Czy przywrócić możliwość przerwania ciąży przy ciężkich i nieodwracalnych wadach płodu?"
+  },
+  {
+   "id": "39-47",
+   "tier": 2,
+   "axis": null,
+   "short": "Nauczyciele specjaliści bez etatu",
+   "q": "Czy szkoły niepubliczne mają móc zatrudniać nauczycieli specjalistów bez limitu na umowach innych niż umowa o pracę?"
+  },
+  {
+   "id": "49-26",
+   "tier": 2,
+   "axis": "P",
+   "short": "Język śląski",
+   "q": "Czy uznać śląski za język regionalny?"
+  },
+  {
+   "id": "53-66",
+   "tier": 2,
+   "axis": "P",
+   "short": "Rozwody w urzędzie",
+   "q": "Czy zgodni małżonkowie mają móc rozwieść się w urzędzie stanu cywilnego, bez sądu?"
+  },
+  {
+   "id": "53-68",
+   "tier": 2,
+   "axis": null,
+   "short": "Likwidacja CBA",
+   "q": "Czy zlikwidować Centralne Biuro Antykorupcyjne i przekazać jego zadania innym służbom?"
+  },
+  {
+   "id": "6-14",
+   "tier": 2,
+   "axis": "P",
+   "short": "Antykoncepcja awaryjna bez recepty",
+   "q": "Czy antykoncepcja awaryjna ma znów być dostępna bez recepty?"
+  },
+  {
+   "id": "1-40",
+   "tier": 2,
+   "axis": "P",
+   "short": "Refundacja in vitro",
+   "q": "Czy państwo ma finansować leczenie niepłodności, w tym in vitro?"
+  },
+  {
+   "id": "37-60",
+   "tier": 2,
+   "axis": null,
+   "short": "Wiatraki bliżej domów",
+   "q": "Czy pozwolić stawiać wiatraki bliżej domów (minimum 500 m)?"
+  },
+  {
+   "id": "40-122",
+   "tier": 2,
+   "axis": null,
+   "short": "Koniec limitu kadencji wójtów",
+   "q": "Czy znieść limit dwóch kadencji wójtów, burmistrzów i prezydentów miast?"
+  },
+  {
+   "id": "30-16",
+   "tier": 2,
+   "axis": "P",
+   "short": "Mowa nienawiści",
+   "q": "Czy karać przemoc i nawoływanie do nienawiści także z powodu niepełnosprawności, wieku, płci lub orientacji seksualnej?"
+  },
+  {
+   "id": "39-156",
+   "tier": 2,
+   "axis": null,
+   "short": "Pomoc dla uchodźców z Ukrainy",
+   "q": "Czy przedłużyć legalny pobyt i dostęp do świadczeń dla uchodźców z Ukrainy?"
+  },
+  {
+   "id": "40-50",
+   "tier": 2,
+   "axis": null,
+   "short": "800 plus dla cudzoziemców tylko przy pracy",
+   "q": "Czy prawo cudzoziemców do 800 plus i innych świadczeń ma zależeć od tego, czy pracują w Polsce?"
+  },
+  {
+   "id": "65-115",
+   "tier": 2,
+   "axis": null,
+   "short": "Podatek od nadzwyczajnych zysków paliwowych",
+   "q": "Czy wprowadzić czasowy podatek od nadzwyczajnych zysków firm paliwowych w 2026 roku?"
+  },
+  {
+   "id": "43-57",
+   "tier": 2,
+   "axis": "P",
+   "short": "Zakaz ferm futerkowych",
+   "q": "Czy zakazać hodowli zwierząt na futra?"
+  },
+  {
+   "id": "44-89",
+   "tier": 2,
+   "axis": null,
+   "short": "Wyższa opłata cukrowa",
+   "q": "Czy podnieść opłatę od słodzonych napojów?"
+  },
+  {
+   "id": "41-29",
+   "tier": 2,
+   "axis": null,
+   "short": "Ustawa o CPK Prezydenta",
+   "q": "Czy uchwalić prezydencki projekt gwarantujący budowę Centralnego Portu Komunikacyjnego?"
+  },
+  {
+   "id": "17-11",
+   "tier": 2,
+   "axis": null,
+   "short": "Ulga w podatku od zysków giełdowych",
+   "q": "Czy zwolnić z podatku Belki część zysków z oszczędności i inwestycji?"
+  },
+  {
+   "id": "14-19",
+   "tier": 2,
+   "axis": null,
+   "short": "Podatek od flipowania mieszkań",
+   "q": "Czy wyżej opodatkować mieszkania sprzedawane krótko po zakupie (flipowanie)?"
+  },
+  {
+   "id": "16-19",
+   "tier": 2,
+   "axis": null,
+   "short": "Koniec komisji ds. wpływów rosyjskich",
+   "q": "Czy zlikwidować komisję do spraw badania wpływów rosyjskich powołaną w 2023 roku?"
+  },
+  {
+   "id": "58-53",
+   "tier": 2,
+   "axis": "P",
+   "short": "Rzecznicy praw uczniowskich",
+   "q": "Czy zapisać w ustawie prawa ucznia i powołać rzeczników praw uczniowskich?"
+  },
+  {
+   "id": "16-12",
+   "tier": 3,
+   "axis": null,
+   "short": "Nowa ustawa o Trybunale",
+   "q": "Czy uchwalić nową ustawę o Trybunale Konstytucyjnym, która ma zakończyć spór o jego skład?"
+  },
+  {
+   "id": "50-5",
+   "tier": 3,
+   "axis": null,
+   "short": "Skutki uchwał neo-KRS",
+   "q": "Czy uregulować skutki uchwał KRS z lat 2018-2025 (w tym powołań sędziów), jak proponuje rząd?"
+  },
+  {
+   "id": "54-27",
+   "tier": 3,
+   "axis": null,
+   "short": "Owoce zatrutego drzewa",
+   "q": "Czy w procesie karnym zakazać dowodów zdobytych przestępstwem (odrzucenie weta Prezydenta)?"
+  },
+  {
+   "id": "27-15",
+   "tier": 3,
+   "axis": null,
+   "short": "Kto sprawdza ważność wyborów 2025",
+   "q": "Czy sprawy o ważność wyborów prezydenckich 2025 ma rozpatrywać Sąd Najwyższy według szczególnych, przejściowych zasad zaproponowanych przez koalicję?"
+  },
+  {
+   "id": "43-36",
+   "tier": 3,
+   "axis": null,
+   "short": "Głosowanie korespondencyjne",
+   "q": "Czy każdy wyborca ma móc głosować korespondencyjnie?"
+  },
+  {
+   "id": "68-63",
+   "tier": 3,
+   "axis": null,
+   "short": "Liczba posłów w okręgach",
+   "q": "Czy liczby posłów w okręgach ma ustalać minister na wniosek PKW, a nie Sejm w ustawie?"
+  },
+  {
+   "id": "62-80",
+   "tier": 3,
+   "axis": null,
+   "short": "Senacka zmiana Kodeksu wyborczego",
+   "q": "Czy zmienić pracę komisji wyborczych i liczenie głosów po nieprawidłowościach w wyborach prezydenckich (projekt Senatu)?"
+  },
+  {
+   "id": "63-44",
+   "tier": 3,
+   "axis": "K",
+   "short": "Sprzeciw wobec paktu migracyjnego",
+   "q": "Czy przyjąć obywatelską ustawę, która ma chronić Polskę przed unijnym paktem migracyjnym?"
+  },
+  {
+   "id": "43-44",
+   "tier": 3,
+   "axis": null,
+   "short": "Zmiany w ustawie o cudzoziemcach",
+   "q": "Czy zmienić sposób składania wniosków cudzoziemców o pobyt w Polsce, jak proponuje rząd?"
+  },
+  {
+   "id": "49-34",
+   "tier": 3,
+   "axis": "K",
+   "short": "Trudniejsze obywatelstwo",
+   "q": "Czy zaostrzyć warunki nadawania obywatelstwa polskiego cudzoziemcom?"
+  },
+  {
+   "id": "39-131",
+   "tier": 3,
+   "axis": null,
+   "short": "Reforma szpitali",
+   "q": "Czy przyjąć rządową reformę szpitali, łatwiejsze łączenie i zmianę profilu oddziałów?"
+  },
+  {
+   "id": "28-17",
+   "tier": 3,
+   "axis": null,
+   "short": "Płace w ogłoszeniach o pracę",
+   "q": "Czy pracodawcy mają podawać wynagrodzenie w ogłoszeniach o pracę?"
+  },
+  {
+   "id": "52-9",
+   "tier": 3,
+   "axis": null,
+   "short": "Inspekcja pracy zmienia umowy",
+   "q": "Czy inspekcja pracy ma móc sama uznać umowę zlecenie lub B2B za umowę o pracę?"
+  },
+  {
+   "id": "61-30",
+   "tier": 3,
+   "axis": "P",
+   "short": "Kobiety w zarządach spółek",
+   "q": "Czy wprowadzić wymogi równowagi płci we władzach spółek giełdowych (dyrektywa UE)?"
+  },
+  {
+   "id": "61-40",
+   "tier": 3,
+   "axis": "K",
+   "short": "Bez neutralnych płciowo ogłoszeń o pracę",
+   "q": "Czy znieść obowiązek neutralnych płciowo nazw stanowisk w ogłoszeniach o pracę?"
+  },
+  {
+   "id": "45-24",
+   "tier": 3,
+   "axis": null,
+   "short": "Reforma podstawy programowej",
+   "q": "Czy przyjąć rządową reformę podstawy programowej w szkołach?"
+  },
+  {
+   "id": "54-33",
+   "tier": 3,
+   "axis": "P",
+   "short": "Osobowość prawna Odry",
+   "q": "Czy uznać rzekę Odrę za osobę prawną, by lepiej ją chronić?"
+  },
+  {
+   "id": "30-19",
+   "tier": 3,
+   "axis": null,
+   "short": "Zerowy VAT na żywność",
+   "q": "Czy przywrócić zerowy VAT na podstawową żywność w 2025 roku?"
+  },
+  {
+   "id": "27-22",
+   "tier": 3,
+   "axis": null,
+   "short": "Zamrożenie cen energii",
+   "q": "Czy przedłużyć mrożenie cen prądu, gazu i ciepła na cały 2025 rok?"
+  },
+  {
+   "id": "68-89",
+   "tier": 3,
+   "axis": null,
+   "short": "Ustawa o sankcjach",
+   "q": "Czy zebrać zasady sankcji unijnych i krajowych w jednej ustawie?"
+  },
+  {
+   "id": "66-106",
+   "tier": 4,
+   "axis": null,
+   "short": "Zabezpieczenie socjalne artystów",
+   "q": "Czy państwo ma dopłacać do składek artystów zawodowych?"
+  },
+  {
+   "id": "47-99",
+   "tier": 4,
+   "axis": null,
+   "short": "Budżet 2026",
+   "q": "Czy popierasz budżet państwa na 2026 rok?"
+  },
+  {
+   "id": "24-153",
+   "tier": 4,
+   "axis": null,
+   "short": "Budżet 2025",
+   "q": "Czy popierasz budżet państwa na 2025 rok?"
+  },
+  {
+   "id": "55-39",
+   "tier": 4,
+   "axis": null,
+   "short": "Szczelniejszy system SENT",
+   "q": "Czy rozszerzyć system SENT monitorowania przewozu towarów, by walczyć z oszustwami podatkowymi?"
+  },
+  {
+   "id": "44-39",
+   "tier": 4,
+   "axis": null,
+   "short": "Zwolnienie dla zagranicznych funduszy",
+   "q": "Czy doprecyzować zwolnienie z CIT dla zagranicznych funduszy inwestycyjnych i emerytalnych, jak proponuje rząd?"
+  },
+  {
+   "id": "37-45",
+   "tier": 4,
+   "axis": null,
+   "short": "Mniej sprawozdań podatkowych firm",
+   "q": "Czy przyjąć rządową deregulację w podatku CIT, dotyczącą jawności i sprawozdań podatkowych dużych firm?"
+  },
+  {
+   "id": "43-47",
+   "tier": 4,
+   "axis": null,
+   "short": "Wyższy CIT dla banków",
+   "q": "Czy podnieść podatek dochodowy banków?"
+  },
+  {
+   "id": "43-49",
+   "tier": 4,
+   "axis": null,
+   "short": "Uszczelnienie fundacji rodzinnych",
+   "q": "Czy uszczelnić opodatkowanie fundacji rodzinnych?"
+  },
+  {
+   "id": "67-50",
+   "tier": 4,
+   "axis": null,
+   "short": "Zmiany w PIT i CIT",
+   "q": "Czy przyjąć rządową nowelizację podatków PIT, CIT i ryczałtu z 2026 roku?"
+  },
+  {
+   "id": "57-107",
+   "tier": 4,
+   "axis": null,
+   "short": "Przedawnienie podatków",
+   "q": "Czy zmienić zasady przedawnienia zobowiązań podatkowych, jak proponuje rząd?"
+  },
+  {
+   "id": "30-20",
+   "tier": 4,
+   "axis": null,
+   "short": "Niższy VAT na gaz",
+   "q": "Czy obniżyć VAT na gaz do 8% w 2025 roku?"
+  },
+  {
+   "id": "30-21",
+   "tier": 4,
+   "axis": null,
+   "short": "Niższy VAT na prąd",
+   "q": "Czy obniżyć VAT na prąd w 2025 roku?"
+  },
+  {
+   "id": "44-75",
+   "tier": 4,
+   "axis": null,
+   "short": "Wyższa akcyza na alkohol",
+   "q": "Czy podnieść akcyzę na alkohol w latach 2026-2027?"
+  },
+  {
+   "id": "29-7",
+   "tier": 4,
+   "axis": null,
+   "short": "Akcyza na e-papierosy",
+   "q": "Czy podnieść akcyzę na papierosy i e-papierosy?"
+  },
+  {
+   "id": "32-35",
+   "tier": 4,
+   "axis": null,
+   "short": "Wyższe opłaty za parkowanie",
+   "q": "Czy miasta mają móc pobierać wyższe opłaty za parkowanie?"
+  },
+  {
+   "id": "43-40",
+   "tier": 4,
+   "axis": null,
+   "short": "Portal cen mieszkań",
+   "q": "Czy deweloperzy mają podawać ceny mieszkań w publicznym portalu?"
+  },
+  {
+   "id": "54-30",
+   "tier": 4,
+   "axis": null,
+   "short": "Łatwiejszy obrót ziemią rolną",
+   "q": "Czy poluzować zasady kupna i sprzedaży ziemi rolnej?"
+  },
+  {
+   "id": "39-76",
+   "tier": 4,
+   "axis": null,
+   "short": "Środki ochrony roślin",
+   "q": "Czy przyjąć rządowe zmiany w ewidencji środków ochrony roślin (przepisy UE)?"
+  },
+  {
+   "id": "43-27",
+   "tier": 4,
+   "axis": null,
+   "short": "Ustawa o zdrowiu zwierząt",
+   "q": "Czy przyjąć nową ustawę o zdrowiu zwierząt, wdrażającą prawo UE o chorobach zwierząt?"
+  },
+  {
+   "id": "37-78",
+   "tier": 4,
+   "axis": null,
+   "short": "Metan w górnictwie",
+   "q": "Czy wdrożyć unijne zasady ograniczania emisji metanu w górnictwie?"
+  },
+  {
+   "id": "45-46",
+   "tier": 4,
+   "axis": null,
+   "short": "Cło węglowe CBAM",
+   "q": "Czy wdrożyć unijne cło węglowe (CBAM) na import?"
+  },
+  {
+   "id": "39-80",
+   "tier": 4,
+   "axis": null,
+   "short": "Podział spółek energetycznych",
+   "q": "Czy ułatwić podział spółek energetycznych?"
+  },
+  {
+   "id": "38-34",
+   "tier": 4,
+   "axis": null,
+   "short": "Zapasy ropy i gazu",
+   "q": "Czy zmienić zasady utrzymywania strategicznych zapasów ropy i gazu, jak proponuje rząd?"
+  },
+  {
+   "id": "68-92",
+   "tier": 4,
+   "axis": null,
+   "short": "Elektroodpady",
+   "q": "Czy przyjąć unijne zasady odpowiedzialności producentów za zużyty sprzęt elektroniczny?"
+  },
+  {
+   "id": "52-30",
+   "tier": 4,
+   "axis": null,
+   "short": "Mniej raportowania ESG",
+   "q": "Czy zwolnić część firm z raportowania ESG?"
+  },
+  {
+   "id": "42-27",
+   "tier": 4,
+   "axis": null,
+   "short": "Szybsze procedury przy zabytkach",
+   "q": "Czy uprościć i przyspieszyć procedury przy zabytkach?"
+  },
+  {
+   "id": "39-53",
+   "tier": 4,
+   "axis": null,
+   "short": "Łagodniejsze kary skarbowe",
+   "q": "Czy złagodzić kary za drobne przestępstwa skarbowe (deregulacja)?"
+  },
+  {
+   "id": "42-30",
+   "tier": 4,
+   "axis": null,
+   "short": "Asesorzy w sprawach rodzinnych",
+   "q": "Czy asesorzy sądowi mają orzekać w sprawach rodzinnych i nieletnich?"
+  },
+  {
+   "id": "52-69",
+   "tier": 4,
+   "axis": null,
+   "short": "Mniej obowiązków funduszy",
+   "q": "Czy znieść część obowiązków niepublicznych funduszy inwestycyjnych zamkniętych?"
+  },
+  {
+   "id": "65-82",
+   "tier": 4,
+   "axis": null,
+   "short": "Umorzenie starych długów w ZUS",
+   "q": "Czy umorzyć długi wobec ZUS sprzed 1999 roku?"
+  },
+  {
+   "id": "60-31",
+   "tier": 4,
+   "axis": null,
+   "short": "Ochrona przed mobbingiem",
+   "q": "Czy przyjąć nową definicję mobbingu i silniejszą ochronę pracowników?"
+  },
+  {
+   "id": "40-77",
+   "tier": 4,
+   "axis": null,
+   "short": "Dostęp do danych z ZUS",
+   "q": "Czy banki i inne instytucje mają móc za zgodą przedsiębiorcy sprawdzać jego dane w ZUS?"
+  },
+  {
+   "id": "59-16",
+   "tier": 4,
+   "axis": null,
+   "short": "Zmiany w ustawie o narkomanii",
+   "q": "Czy przyjąć rządowe zmiany w ustawie o przeciwdziałaniu narkomanii?"
+  },
+  {
+   "id": "59-28",
+   "tier": 4,
+   "axis": null,
+   "short": "Patostreaming",
+   "q": "Czy uczynić patostreaming przestępstwem?"
+  },
+  {
+   "id": "40-97",
+   "tier": 4,
+   "axis": "P",
+   "short": "Język wilamowski",
+   "q": "Czy uznać wilamowski za język regionalny?"
+  },
+  {
+   "id": "55-34",
+   "tier": 4,
+   "axis": null,
+   "short": "Egzaminy z języka polskiego",
+   "q": "Czy zmienić organizację egzaminów z języka polskiego jako obcego?"
+  },
+  {
+   "id": "51-58",
+   "tier": 4,
+   "axis": null,
+   "short": "Zespoły parlamentarne",
+   "q": "Czy uregulować w ustawie zespoły parlamentarne?"
+  },
+  {
+   "id": "51-14",
+   "tier": 4,
+   "axis": null,
+   "short": "Zadośćuczynienie dla ofiar z lat 1945-1946",
+   "q": "Czy przyznać zadośćuczynienie ofiarom zbrodni popełnionych w latach 1945-1946 na tle narodowościowym lub religijnym przez oddziały podziemia?"
+  },
+  {
+   "id": "55-47",
+   "tier": 4,
+   "axis": null,
+   "short": "Wykonywanie wyroków ETPC",
+   "q": "Czy przyjąć ustawę o wykonywaniu wyroków Europejskiego Trybunału Praw Człowieka?"
+  },
+  {
+   "id": "62-35",
+   "tier": 4,
+   "axis": null,
+   "short": "Reklama polityczna",
+   "q": "Czy wdrożyć unijne zasady przejrzystości reklamy politycznej?"
+  },
+  {
+   "id": "26-18",
+   "tier": 4,
+   "axis": "P",
+   "short": "Badania myśliwych",
+   "q": "Czy myśliwi mają przechodzić regularne badania lekarskie i psychologiczne?"
+  },
+  {
+   "id": "46-59",
+   "tier": 4,
+   "axis": "P",
+   "short": "Badania posiadaczy broni",
+   "q": "Czy posiadacze broni mają przechodzić częstsze badania?"
+  },
+  {
+   "id": "38-60",
+   "tier": 4,
+   "axis": null,
+   "short": "Zawód psychologa",
+   "q": "Czy uregulować zawód psychologa i stworzyć jego samorząd zawodowy?"
+  },
+  {
+   "id": "37-48",
+   "tier": 4,
+   "axis": null,
+   "short": "Instytut Witosa",
+   "q": "Czy utworzyć Instytut imienia Wincentego Witosa?"
+  },
+  {
+   "id": "68-56",
+   "tier": 4,
+   "axis": null,
+   "short": "Fundusz socjalny na uczelniach",
+   "q": "Czy utrzymać do 2032 roku dotychczasowy odpis na fundusz socjalny pracowników uczelni?"
+  },
+  {
+   "id": "70-23",
+   "tier": 4,
+   "axis": null,
+   "short": "Komisje wyborcze",
+   "q": "Czy zmienić zasady zgłaszania członków komisji wyborczych?"
+  },
+  {
+   "id": "69-64",
+   "tier": 4,
+   "axis": null,
+   "short": "CIT dla portów",
+   "q": "Czy zmienić zwolnienie portów morskich z CIT, by spełniało unijne zasady pomocy publicznej?"
+  },
+  {
+   "id": "64-37",
+   "tier": 4,
+   "axis": null,
+   "short": "Prawa konsumenta",
+   "q": "Czy wzmocnić prawa konsumenta wobec ekościemy (dyrektywa UE)?"
+  },
+  {
+   "id": "68-41",
+   "tier": 4,
+   "axis": null,
+   "short": "Pranie pieniędzy",
+   "q": "Czy zaostrzyć przepisy o praniu pieniędzy i finansowaniu terroryzmu?"
+  },
+  {
+   "id": "66-121",
+   "tier": 4,
+   "axis": null,
+   "short": "Zmiany w PESEL",
+   "q": "Czy przyjąć rządowe zmiany w ewidencji ludności (PESEL)?"
+  }
+ ]
+}
