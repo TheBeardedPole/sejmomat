@@ -757,7 +757,7 @@
    "id": "68-56",
    "tier": 4,
    "soc": null,
-   "econ": "L",
+   "econ": null,
    "short": "Fundusz socjalny na uczelniach",
    "q": "Czy utrzymać do 2032 roku dotychczasowy odpis na fundusz socjalny pracowników uczelni?"
   },

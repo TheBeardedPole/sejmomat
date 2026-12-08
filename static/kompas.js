@@ -110,7 +110,8 @@
         h("b", { textContent: LEN_NAMES[t] }),
         h("span", { textContent: `${fmt(L.lenN, { n })} · ${fmt(L.lenTime, { m: Math.max(2, Math.round(n * 0.4)) })}` }),
       ]);
-      b.onclick = () => { state.len = Number(t); state.done = false; state.i = firstOpen(); save(); ask(); };
+      // a length picked here is a fresh start; earlier answers are kept only by "resume" and by extending a result
+      b.onclick = () => { adopt(); state = { ...blank(), len: Number(t) }; save(); ask(); };
       grid.append(b);
     }
     body.append(grid);
@@ -356,8 +357,9 @@
       const sides = s.cx > W / 2 ? ["end", "start"] : ["start", "end"];
       for (const dy of [0, -14, 14, -28, 28, -42, 42, -56, 56, -70, 70]) {
         for (const side of sides) {
-          const x = side === "start" ? s.cx + 12 : s.cx - 12, x0 = side === "start" ? x : x - w, y = s.cy + 4 + dy;
-          if (free(x0, y, w)) { boxes.push({ x0, y, w }); return text(x, y, side, s.name); }
+          const gap = s.you ? 20 : 12;   // the reader's label sits on a pill, clear of the ring
+          const x = side === "start" ? s.cx + gap : s.cx - gap, x0 = side === "start" ? x : x - w, y = s.cy + 4 + dy;
+          if (free(x0, y, w)) { boxes.push({ x0, y, w }); const t = text(x, y, side, s.name); t.box = { x0, y, w }; return t; }
         }
       }
       return null;   // nowhere free: the dot keeps its tooltip
@@ -368,12 +370,19 @@
       g.append(svg("g", { class: "club" }, [dot]));
     }
     if (me) {
-      const r = 11;
-      const star = Array.from({ length: 10 }, (_, k) => {
-        const a = (Math.PI / 5) * k - Math.PI / 2, rr = k % 2 ? r * 0.45 : r;
-        return `${(me.cx + rr * Math.cos(a)).toFixed(1)},${(me.cy + rr * Math.sin(a)).toFixed(1)}`;
-      }).join(" ");
-      g.append(svg("g", { class: "you" }, [svg("polygon", { points: star, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 1.5 }), label(me)]));
+      // the reader: dashed lines across the map at their place, a ring in the accent, "Ty" on a filled label
+      const lines = [svg("line", { x1: PX, y1: me.cy, x2: PX + S, y2: me.cy, stroke: "var(--accent)", "stroke-dasharray": "3 4", opacity: 0.6 })];
+      if (two) lines.push(svg("line", { x1: me.cx, y1: PY, x2: me.cx, y2: PY + S, stroke: "var(--accent)", "stroke-dasharray": "3 4", opacity: 0.6 }));
+      const ring = [svg("circle", { cx: me.cx, cy: me.cy, r: 9, fill: "var(--surface)", stroke: "var(--accent)", "stroke-width": 4 }),
+        svg("circle", { cx: me.cx, cy: me.cy, r: 3, fill: "var(--accent)" })];
+      const t = label(me);
+      const tag = [];
+      if (t) {
+        t.setAttribute("fill", "var(--on-accent)");
+        tag.push(svg("rect", { x: t.box.x0 - 5, y: t.box.y - 13, width: t.box.w + 6, height: 18, rx: 9, fill: "var(--accent)" }), t);
+      }
+      g.prepend(...lines.map((l) => { l.setAttribute("class", "you-line"); return l; }));
+      g.append(svg("g", { class: "you" }, [...ring, ...tag]));
     }
     for (const s of spots) { const t = label(s); if (t) g.append(svg("g", { class: "club" }, [t])); }
     return h("div", {}, [g, ...notes.map((n) => h("p", { className: "muted kp-note", textContent: n }))]);
