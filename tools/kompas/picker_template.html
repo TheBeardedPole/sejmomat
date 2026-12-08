@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Kompas: wybór głosowań</title>
+<style>
+body{font:15px/1.45 system-ui,sans-serif;margin:0;background:#11131a;color:#e6e6ea}
+header{position:sticky;top:0;background:#1b1e28;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #333;z-index:2}
+.cnt{padding:3px 9px;border-radius:12px;background:#2a2e3b}.cnt.ok{background:#1f5f3a}.cnt.over{background:#7a2a2a}
+main{max-width:980px;margin:0 auto;padding:12px}
+.card{background:#1b1e28;border:1px solid #2c3040;border-radius:8px;padding:10px 12px;margin:8px 0}
+.card.t1{border-left:5px solid #ffcc33}.card.t2{border-left:5px solid #4fb3ff}.card.t3{border-left:5px solid #b77dff}.card.t4{border-left:5px solid #7ad37a}.card.no{opacity:.45}
+.h{font-weight:600}.meta{color:#9aa0b0;font-size:13px}.za{color:#7ad37a}.pr{color:#ff7a7a}
+.ai{font-size:13px;color:#c8cad3;margin-top:4px}
+.btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+button{background:#2a2e3b;color:#e6e6ea;border:1px solid #3a3f50;border-radius:6px;padding:4px 10px;cursor:pointer}
+button.on{background:#e6e6ea;color:#11131a}
+select{background:#2a2e3b;color:#e6e6ea;border:1px solid #3a3f50;border-radius:6px;padding:3px}
+a{color:#8cc8ff}
+</style></head><body>
+<header>
+ <b>Kompas</b>
+ <span class="cnt" id="c1"></span><span class="cnt" id="c2"></span><span class="cnt" id="c3"></span><span class="cnt" id="c4"></span>
+ <label>Pokaż <select id="filt"><option value="all">wszystkie</option><option value="un">nieprzypisane</option><option value="sel">wybrane</option><option value="no">odrzucone</option></select></label>
+ <button id="exp">Kopiuj wybór (JSON)</button><span id="msg" class="meta"></span>
+</header>
+<main id="list"></main>
+<script>
+const DATA = __DATA__;
+const TIERS = {1:["Mini",10],2:["Mid",20],3:["Extended",20],4:["Max",50]};
+const KEY = "kompas-picker";
+let st = JSON.parse(localStorage.getItem(KEY) || "{}");
+const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+const C = {KO:"KO",PiS:"PiS","PSL-TD":"PSL",Polska2050:"PL2050","Polska2050-TD":"PL2050",Centrum:"Centrum",Lewica:"Lewica",Konfederacja:"Konf.",Konfederacja_KP:"KKP",Razem:"Razem"};
+const nm = s => s.split(" ").filter(Boolean).map(c => C[c]||c).join(", ");
+function counts(){
+  for (const t in TIERS){
+    const n = Object.values(st).filter(x => x.t == t).length, [name, want] = TIERS[t];
+    const el = document.getElementById("c"+t);
+    el.textContent = `${name}: ${n}/${want}`; el.className = "cnt" + (n == want ? " ok" : n > want ? " over" : "");
+  }
+}
+function render(){
+  const f = document.getElementById("filt").value, L = document.getElementById("list"); L.innerHTML = "";
+  for (const r of DATA){
+    const s = st[r.id] || {};
+    if (f == "un" && (s.t || s.no)) continue; if (f == "sel" && !s.t) continue; if (f == "no" && !s.no) continue;
+    const d = document.createElement("div");
+    d.className = "card" + (s.t ? " t"+s.t : "") + (s.no ? " no" : "");
+    d.innerHTML = `<div class="h">${r.rank}. ${r.bill}</div>
+      <div class="meta">${r.date} · ${r.kind}: ${r.topic} · ${r.yes}:${r.no}:${r.abstain}${r.cross ? " · koalicja podzielona" : ""} · wystąpień ${r.speeches}
+       · <a href="https://sejmomat.pl/glosowanie/${r.id}.html" target="_blank">głosowanie</a></div>
+      <div class="meta"><span class="za">Za: ${nm(r.za)}</span> · <span class="pr">Przeciw: ${nm(r.przeciw)}</span>${r.split ? " · Podzieleni: " + nm(r.split) : ""}</div>
+      ${r.tags ? `<div class="meta">Tematy: ${r.tags}</div>` : ""}
+      ${r.ai_summary ? `<div class="ai">AI: ${r.ai_summary}</div>` : ""}
+      <div class="btns"></div>`;
+    const b = d.querySelector(".btns");
+    for (const t in TIERS){
+      const x = document.createElement("button"); x.textContent = TIERS[t][0]; if (s.t == t) x.className = "on";
+      x.onclick = () => { st[r.id] = s.t == t ? {} : {t: +t}; save(); render(); }; b.append(x);
+    }
+    const no = document.createElement("button"); no.textContent = "Odrzuć"; if (s.no) no.className = "on";
+    no.onclick = () => { st[r.id] = s.no ? {} : {no: 1}; save(); render(); }; b.append(no);
+    L.append(d);
+  }
+  counts();
+}
+document.getElementById("filt").onchange = render;
+document.getElementById("exp").onclick = async () => {
+  const out = DATA.filter(r => st[r.id]?.t).map(r => ({id: r.id, tier: st[r.id].t}));
+  out.sort((a, b) => a.tier - b.tier);
+  await navigator.clipboard.writeText(JSON.stringify(out));
+  document.getElementById("msg").textContent = `Skopiowano ${out.length}. Wklej w czacie z Claude.`;
+};
+render();
+</script></body></html>
