@@ -18,14 +18,6 @@
    "q": "Czy pary, także jednopłciowe, mają móc zawrzeć u notariusza umowę dającą status osoby najbliższej (odrzucenie weta Prezydenta)?"
   },
   {
-   "id": "71-129",
-   "tier": 1,
-   "soc": null,
-   "econ": null,
-   "short": "Budżet 2027",
-   "q": "Czy popierasz budżet państwa na 2027 rok przygotowany przez rząd?"
-  },
-  {
    "id": "29-42",
    "tier": 1,
    "soc": "K",
@@ -80,6 +72,22 @@
    "econ": null,
    "short": "Zmiany w prawie łowieckim",
    "q": "Czy zaostrzyć zasady polowań i dać mieszkańcom i ochronie przyrody więcej do powiedzenia (obywatelski projekt)?"
+  },
+  {
+   "id": "65-115",
+   "tier": 1,
+   "soc": null,
+   "econ": "L",
+   "short": "Podatek od nadzwyczajnych zysków paliwowych",
+   "q": "Czy wprowadzić czasowy podatek od nadzwyczajnych zysków firm paliwowych w 2026 roku?"
+  },
+  {
+   "id": "71-129",
+   "tier": 2,
+   "soc": null,
+   "econ": null,
+   "short": "Budżet 2027",
+   "q": "Czy popierasz budżet państwa na 2027 rok przygotowany przez rząd?"
   },
   {
    "id": "67-10",
@@ -176,14 +184,6 @@
    "econ": null,
    "short": "800 plus dla cudzoziemców tylko przy pracy",
    "q": "Czy prawo cudzoziemców do 800 plus i innych świadczeń ma zależeć od tego, czy pracują w Polsce?"
-  },
-  {
-   "id": "65-115",
-   "tier": 2,
-   "soc": null,
-   "econ": "L",
-   "short": "Podatek od nadzwyczajnych zysków paliwowych",
-   "q": "Czy wprowadzić czasowy podatek od nadzwyczajnych zysków firm paliwowych w 2026 roku?"
   },
   {
    "id": "43-57",
