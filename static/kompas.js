@@ -311,10 +311,10 @@
   // which move up or down (or to the other side of their dot) until they overlap nothing and stay inside.
   const draw = (pt, ends, two, notes = []) => {
     const PX = 64, PY = 34, S = 312;
-    const W = S + 2 * PX, H = two ? S + 2 * PY + 22 : 150;
+    const W = S + 2 * PX, H = two ? S + 2 * PY + 22 : 230;
     const clip = (v) => Math.max(-1, Math.min(1, v));
     const X = (x) => PX + ((clip(x) + 1) / 2) * S;
-    const Y = (y) => (two ? PY + ((1 - clip(y)) / 2) * S : 60);
+    const Y = (y) => (two ? PY + ((1 - clip(y)) / 2) * S : 100);
     const g = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "kp-map", role: "img", "aria-label": L.mapTitle });
     const text = (x, y, anchor, t) => svg("text", { x, y, "text-anchor": anchor }, document.createTextNode(t));
     const width = (t) => t.length * 7.2 + 4;
@@ -326,14 +326,14 @@
       boxes.push({ x0, y, w });
       g.append(text(x, y, anchor, t));
     };
-    const bottom = two ? PY + S : 60;
-    g.append(svg("rect", { x: PX, y: two ? PY : 59, width: S, height: two ? S : 2, fill: "none", stroke: "var(--line)" }));
+    const bottom = two ? PY + S : 100;
+    g.append(svg("rect", { x: PX, y: two ? PY : 99, width: S, height: two ? S : 2, fill: "none", stroke: "var(--line)" }));
     if (two) {
       g.append(svg("line", { x1: PX + S / 2, y1: PY, x2: PX + S / 2, y2: PY + S, stroke: "var(--line)" }), svg("line", { x1: PX, y1: PY + S / 2, x2: PX + S, y2: PY + S / 2, stroke: "var(--line)" }));
       if (ends.top) fixed(PX + S / 2, PY - 12, "middle", ends.top);
       if (ends.bottom) fixed(PX + S / 2, bottom + 20, "middle", ends.bottom);
     }
-    const sideY = two ? bottom + 40 : 100;
+    const sideY = two ? bottom + 40 : H - 8;
     if (ends.left) fixed(PX, sideY, "start", `← ${ends.left}`);
     if (ends.right) fixed(PX + S, sideY, "end", `${ends.right} →`);
     const ok = (p) => p && p.x !== null && (!two || p.y !== null);
