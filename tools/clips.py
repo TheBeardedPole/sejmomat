@@ -5,6 +5,11 @@ upload: the debate on a bill and the votes on it, or a day's votes.
     python tools/clips.py bill 67:44            # the bill decided in vote 44 of sitting 67:
                                                 #   its main debate, then its votes
     python tools/clips.py votes 2026-10-22      # that day's votes (each block of them)
+    python tools/clips.py sitting 71            # the sitting's controversial bills, ranked; nothing rendered
+    python tools/clips.py sitting 71 --make     # render them: a debate per bill (each club's statement a
+                                                #   chapter), each club's statement on its own for the
+                                                #   top bill (--clubs N), the key votes in one video
+    python tools/clips.py upload clips/posiedzenie-71 [--dry-run]   # to YouTube, in order, into a playlist
 
 Videos go to clips/<name>/ (not in git) with a text file holding a title and a
 description to paste into YouTube. Who speaks comes from the transcript (data/
@@ -12,6 +17,16 @@ speeches), so the speaker card shows the moment each MP begins. Rendering runs
 as fast as the computer can (--fast), but reads the Sejm's archive, so it needs a
 Polish address (or SEJMOMAT_VIDEO_PROXY), like the stream. Needs `git pull` for
 the votes and transcripts.
+
+After a sitting (`sitting N`): its controversial bills (coalition and opposition voting
+SPLIT apart, or a margin of NARROW or fewer; --all for every bill) ranked by how close the final vote was, how far
+the coalition and the opposition voted apart, how long the debate was, and whether the
+bill has an AI summary (the important ones do). The club statements are found from the
+debate's shape: after the rapporteur (and a minister presenting) comes one longer
+speech per club, then the questions of a minute or two; a club speaking a second time,
+or a speech under CLUB_MIN, ends the round. Each video gets meta.json (title,
+description, playlist, order) for `upload`; uploads stop at YouTube's daily quota and
+pick up from where they stopped the next day (the video id is written back).
 
 "Contested": final votes on a bill (the whole bill, or rejecting it) where both
 "for" and "against" got at least 60 votes, closest first, with how far the
@@ -38,6 +53,13 @@ VOTES_BEFORE = timedelta(seconds=90)   # before the first vote of a block: the M
 VOTES_AFTER = timedelta(seconds=45)
 BLOCK_GAP = timedelta(minutes=20)      # votes further apart than this are separate blocks
 MIN_SPEECHES = 8                       # a day with fewer speeches on a bill is not its debate
+CLUB_MIN = timedelta(seconds=75)       # a shorter speech is a question, not a club's statement
+VOTE_BEFORE = timedelta(seconds=50)    # one vote in the compilation: the Marshal reading it out
+VOTE_AFTER = timedelta(seconds=15)     #   and the result on screen
+CLOSE = 20                             # a vote decided by this many or fewer goes into the compilation
+MAX_VOTES = 14                         # votes in the compilation at most
+SPLIT = 0.5                            # controversial: coalition and opposition "for" shares this far apart,
+NARROW = 30                            #   or decided by this many votes or fewer (both sides 60+)
 
 
 def when(s):
@@ -133,7 +155,9 @@ def render(at, seconds, out):
     """The stream tool over a stretch of the archive, to a file."""
     out.parent.mkdir(parents=True, exist_ok=True)
     cmd = [sys.executable, str(ROOT / "tools" / "livestream.py"), "--at", at.strftime("%Y-%m-%d %H:%M:%S"),
-           "--seconds", str(int(seconds)), "--out", str(out), "--fast", "--transcript"]
+           "--seconds", str(int(seconds)), "--out", str(out), "--fast"]
+    if (ROOT / "data" / "speeches" / f"{at:%Y-%m-%d}.json").exists():
+        cmd.append("--transcript")   # else speakers are read from the picture's caption, as live
     print(f"→ {out.name}: {at:%Y-%m-%d %H:%M:%S}, {seconds / 60:.0f} min", flush=True)
     subprocess.run(cmd, check=True)
 
@@ -176,6 +200,320 @@ def youtube_title(text, tail):
     return text + tail
 
 
+# ---- after a sitting: its key debates, club by club, and its key votes
+
+def pl(n, one, few, many):
+    from sejmomat.i18n import plural_fmt
+    return f"{n} {plural_fmt('pl')(n, one, few, many)}"
+
+
+def about(subj):
+    """"Projekt ustawy X" -> "o projekcie ustawy X", "Zmiana ustawy Y" -> "o zmianie ustawy Y"."""
+    for a, b in (("Projekt ", "o projekcie "), ("Zmiana ", "o zmianie ")):
+        if subj.startswith(a):
+            return b + subj[len(a):]
+    return "o " + subj[:1].lower() + subj[1:]
+
+
+def club_short(club):
+    from sejmomat.social import club_short as short
+    return short(club)
+
+
+def mp_clubs(votes, sitting):
+    """MP id -> club as they voted in the sitting (a club change shows), else the MP list's."""
+    out = {m["id"]: m.get("club") for m in json.loads((ROOT / "data" / "mps.json").read_text(encoding="utf-8"))}
+    for v in votes:
+        if v["sitting"] == sitting:
+            for club, b in (v.get("ballots") or {}).items():
+                for ids in b.values():
+                    out.update((i, club) for i in ids or [])
+    return out
+
+
+def debate_point(prints, before):
+    """(day, statements) of the debate that led to a vote: on the latest day up to it with
+    MIN_SPEECHES spoken speeches on the bill's prints, the agenda point with most of them,
+    all its spoken statements in order; or None."""
+    best = None
+    for day in transcripts():
+        if day["date"] > before:
+            continue
+        st = [x for x in day["statements"] if not x.get("unspoken") and x.get("start") and x.get("end")]
+        hits = [x for x in st if set(x.get("prints") or []) & prints]
+        if len(hits) < MIN_SPEECHES or (best and day["date"] <= best[0]):
+            continue
+        points = {}
+        for x in hits:
+            points[x["point"]] = points.get(x["point"], 0) + 1
+        point = max(points, key=points.get)
+        best = (day["date"], main_run(sorted((x for x in st if x["point"] == point), key=lambda x: x["start"])))
+    return best
+
+
+def main_run(statements):
+    """The longest unbroken stretch of a point's statements: a point taken up again hours
+    later (a rapporteur back from committee) would leave hours of other business between."""
+    runs = [[statements[0]]]
+    for x in statements[1:]:
+        if when(x["start"]) - when(runs[-1][-1]["end"]) > BLOCK_GAP:
+            runs.append([])
+        runs[-1].append(x)
+    return max(runs, key=len)
+
+
+def is_mp_speech(x):
+    f = (x.get("function") or "").lower()
+    return bool(x.get("mp")) and "poseł" in f and not any(w in f for w in ("minister", "stanu", "prezes"))
+
+
+def club_round(statements, clubs):
+    """The club statements opening a debate: [{club, names, start, end}] in order, or [] if
+    the debate has no such round (fewer than three)."""
+    i = 0
+    while i < len(statements) and (statements[i].get("rapporteur") or not is_mp_speech(statements[i])):
+        i += 1
+    i = max(i, 1)   # someone presents the bill, flagged as rapporteur or not
+    out, seen = [], set()
+    for x in statements[i:]:
+        if not is_mp_speech(x):
+            break
+        club = clubs.get(x["mp"]) or "niez."
+        key = f"niez:{x['mp']}" if club == "niez." else club
+        start, end = when(x["start"]), when(x["end"])
+        if out and out[-1]["key"] == key:      # a club's time shared by two of its MPs
+            out[-1]["end"] = end
+            out[-1]["names"].append(x["name"])
+            continue
+        if key in seen or end - start < CLUB_MIN:
+            break
+        seen.add(key)
+        out.append({"key": key, "club": club, "names": [x["name"]], "start": start, "end": end})
+    return out if len(out) >= 3 else []
+
+
+def ai_summarised():
+    f = ROOT / "data" / "ai" / "bills.json"
+    return set(json.loads(f.read_text(encoding="utf-8"))) if f.exists() else set()
+
+
+def ranked(votes, sitting):
+    """The sitting's bills, most important first: [(score, final vote, debate)], one per
+    bill (the vote on the whole rather than a motion to reject it)."""
+    ai = ai_summarised()
+    finals = sorted((v for v in votes if v["sitting"] == sitting and FINAL.search(v.get("topic") or "")),
+                    key=lambda v: "całością" not in v["topic"])
+    out, seen = [], []
+    for v in finals:
+        prints = prints_of(v["title"])
+        if not prints or any(prints & other for other in seen):
+            continue
+        seen.append(prints)
+        deb = debate_point(prints, v["date"][:10])
+        c, o = sides(v)
+        closeness = min(v["yes"], v["no"]) / max(v["yes"], v["no"], 1)
+        split = abs(c - o) if c is not None and o is not None else 0
+        speeches = len(deb[1]) if deb else 0
+        score = 3 * closeness + 2 * split + 2 * min(speeches / 40, 1) + (1 if prints & ai else 0)
+        out.append((score, v, deb))
+    return sorted(out, key=lambda t: -t[0])
+
+
+def controversial(v):
+    c, o = sides(v)
+    return (c is not None and o is not None and abs(c - o) >= SPLIT) or \
+        (abs(v["yes"] - v["no"]) <= NARROW and min(v["yes"], v["no"]) >= 60)
+
+
+def probe(path):
+    """A video file's length in seconds."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                       capture_output=True, text=True, check=True)
+    return float(r.stdout.strip())
+
+
+def stamp(seconds):
+    s = int(seconds)
+    return f"{s // 3600}:{s // 60 % 60:02d}:{s % 60:02d}" if s >= 3600 else f"{s // 60}:{s % 60:02d}"
+
+
+def chapters(marks):
+    """YouTube chapters: the first at 0:00, at least three, each at least 10 s long; else none."""
+    marks = sorted(marks)
+    keep = []
+    for t, label in marks:
+        if keep and t - keep[-1][0] < 10:
+            continue
+        keep.append((t, label))
+    if len(keep) < 3:
+        return []
+    keep[0] = (0, keep[0][1])
+    return [f"{stamp(t)} {label}" for t, label in keep]
+
+
+def cut(src, start, seconds, out):
+    """A stretch of a finished video, encoded again so it starts on the frame asked for."""
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.2f}", "-i", str(src), "-t", f"{seconds:.2f}",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
+                    "-movflags", "+faststart", str(out)], check=True)
+
+
+def write_meta(folder, file, order, title, description, playlist):
+    meta = folder / f"{Path(file).stem}.meta.json"
+    old = json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else {}
+    meta.write_text(json.dumps({"file": Path(file).name, "order": order, "title": title, "description": description,
+                                "playlist": playlist, "tags": ["Sejm", "Sejm RP", "posiedzenie Sejmu", "Sejmomat"],
+                                "video_id": old.get("video_id")}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+FOOTER = ["", "Transmisja Sejmu RP z napisami Sejmomatu: wyniki głosowań, co zmieniają poprawki, kto mówi.",
+          "Nagranie: Kancelaria Sejmu."]
+
+
+def sitting_name(votes, sitting, more=()):
+    """"71. posiedzenie Sejmu (2–4 grudnia 2026)": its voting days and the debates' days (more)."""
+    days = sorted({v["date"][:10] for v in votes if v["sitting"] == sitting} | set(more))
+    months = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września",
+              "października", "listopada", "grudnia"]
+    first, last = (datetime.fromisoformat(d) for d in (days[0], days[-1]))
+    if first == last:
+        span = f"{first.day} {months[first.month - 1]} {first.year}"
+    elif first.month == last.month:
+        span = f"{first.day}–{last.day} {months[last.month - 1]} {last.year}"
+    else:
+        span = f"{first.day} {months[first.month - 1]} – {last.day} {months[last.month - 1]} {last.year}"
+    return f"{sitting}. posiedzenie Sejmu ({span})"
+
+
+def make_bill(final, deb, clubs, folder, order, playlist, with_clubs):
+    """One video: the debate (chapters: rapporteur, each club, questions), then the votes.
+    With with_clubs, also each club's statement on its own. Returns the next order number."""
+    day, statements = deb
+    run = bill_votes(load_votes.cache, final)
+    prints = sorted(prints_of(final["title"]))
+    name = f"{final['date'][:10]}-projekt-{'-'.join(prints)}"
+    start, end = when(statements[0]["start"]) - PAD, when(statements[-1]["end"]) + PAD
+    parts = [folder / f"{name}-debata.mkv", folder / f"{name}-glosowania.mkv"]
+    render(start, (end - start).total_seconds(), parts[0])
+    vstart, vend = when(run[0]["date"]) - VOTES_BEFORE, when(run[-1]["date"]) + VOTES_AFTER
+    render(vstart, (vend - vstart).total_seconds(), parts[1])
+    debate_len = probe(parts[0])
+    video = folder / f"{name}.mp4"
+    join(parts, video)
+
+    rnd = club_round(statements, clubs)
+    off = lambda t: (t - start).total_seconds()
+    marks = [(0, "Sprawozdanie i przedstawienie projektu")]
+    marks += [(off(c["start"]), f"{club_short(c['club'])}: {', '.join(c['names'])}") for c in rnd]
+    if rnd:
+        marks.append((off(rnd[-1]["end"]), "Pytania i odpowiedzi"))
+    marks.append((debate_len, "Głosowania"))
+    subj = subject(final)
+    date = f"{when(final['date']):%d.%m.%Y}"
+    title = youtube_title(subj, f" – debata i głosowanie ({date})")
+    results = [f"{v['topic'][:1].upper() + v['topic'][1:].rstrip('.')}: {'przyjęto' if v['yes'] > v['no'] else 'odrzucono'} – {describe(v)}."
+               for v in run if FINAL.search(v.get("topic") or "")]
+    text = [agenda_title(final), "", *results,
+            f"Debata {datetime.fromisoformat(day):%d.%m.%Y}: {pl(len(statements), 'wystąpienie', 'wystąpienia', 'wystąpień')}"
+            + (f", stanowiska klubów i kół: {len(rnd)}." if rnd else "."), "",
+            *chapters(marks), *FOOTER]
+    write_meta(folder, video, order, title, "\n".join(text), playlist)
+    print(f"  {video.name}: {len(rnd)} stanowisk klubów")
+    order += 1
+
+    if with_clubs:
+        for c in rnd:
+            a = max(off(c["start"]) - 3, 0)
+            b = off(c["end"]) + 3
+            label = club_short(c["club"])
+            if c["club"] == "niez.":
+                label = "Poseł niezrzeszony"
+            slug = re.sub(r"[^a-z0-9]+", "-", c["key"].lower()).strip("-")
+            clip = folder / f"{name}-klub-{slug}.mp4"
+            cut(video, a, b - a, clip)
+            who = " i ".join(c["names"])
+            title = youtube_title(f"{who} ({label}) {about(subj)}", f" ({datetime.fromisoformat(day):%d.%m.%Y})")
+            text = [f"Stanowisko: {label}" + ("" if c["club"] == "niez." else f" ({who})") + ".", "",
+                    agenda_title(final), "", *results, *FOOTER]
+            write_meta(folder, clip, order, title, "\n".join(text), playlist)
+            order += 1
+    return order
+
+
+def make_votes(chosen, votes, sitting, folder, order, playlist):
+    """The key votes of the sitting in one video: the chosen bills' final votes and the
+    close ones, each with its reading-out and result, a chapter each."""
+    finals = {id(v) for _, v, _ in chosen}
+    pick = [v for v in votes if v["sitting"] == sitting and (id(v) in finals or (
+        FINAL.search(v.get("topic") or "") and abs(v["yes"] - v["no"]) <= CLOSE and min(v["yes"], v["no"]) >= 60))]
+    pick = sorted(pick, key=lambda v: (id(v) not in finals, abs(v["yes"] - v["no"])))[:MAX_VOTES]
+    pick.sort(key=lambda v: v["date"])
+    if not pick:
+        return order
+    spans = []   # [start, end, [votes]], overlapping ones merged
+    for v in pick:
+        a, b = when(v["date"]) - VOTE_BEFORE, when(v["date"]) + VOTE_AFTER
+        if spans and a <= spans[-1][1] + timedelta(seconds=30):
+            spans[-1][1] = b
+            spans[-1][2].append(v)
+        else:
+            spans.append([a, b, [v]])
+    parts, marks, t = [], [], 0.0
+    for i, (a, b, vs) in enumerate(spans, 1):
+        part = folder / f"glosowania-{i:02d}.mkv"
+        render(a, (b - a).total_seconds(), part)
+        for v in vs:
+            at = t + max((when(v["date"]) - VOTE_BEFORE - a).total_seconds(), 0)
+            outcome = "przyjęto" if v["yes"] > v["no"] else "odrzucono"
+            marks.append((at, youtube_title(subject(v), f": {outcome} {v['yes']}:{v['no']}")))
+        t += probe(part)
+        parts.append(part)
+    video = folder / f"posiedzenie-{sitting}-glosowania.mp4"
+    join(parts, video)
+    days = sorted({v["date"][:10] for v in pick})
+    title = youtube_title(f"Najważniejsze głosowania: {sitting}. posiedzenie Sejmu",
+                          f" ({', '.join(f'{datetime.fromisoformat(d):%d.%m.%Y}' for d in days)})")
+    text = [f"Głosowania nad projektami tego posiedzenia, które dzieliły Sejm najbardziej, i te rozstrzygnięte "
+            f"różnicą najwyżej {CLOSE} głosów.", "",
+            *[f"• {agenda_title(v)} – {'przyjęto' if v['yes'] > v['no'] else 'odrzucono'} ({describe(v)})" for v in pick],
+            "", *chapters(marks), *FOOTER]
+    write_meta(folder, video, order, title, "\n".join(text), playlist)
+    print(f"  {video.name}: {pl(len(pick), 'głosowanie', 'głosowania', 'głosowań')}")
+    return order + 1
+
+
+def sitting_cmd(args, votes):
+    chosen = ranked(votes, args.sitting)
+    if not args.all:
+        hidden = len(chosen)
+        chosen = [c for c in chosen if controversial(c[1])]
+        hidden -= len(chosen)
+        if hidden:
+            print(f"({hidden} bills where the coalition and the opposition voted alike left out; --all shows them)\n")
+    if not chosen:
+        sys.exit("No such bills in that sitting.")
+    clubs = mp_clubs(votes, args.sitting)
+    for i, (score, v, deb) in enumerate(chosen, 1):
+        rnd = club_round(deb[1], clubs) if deb else []
+        span = (f"debata {deb[0]} {deb[1][0]['start'][11:16]}–{deb[1][-1]['end'][11:16]}, {len(deb[1])} wystąpień, "
+                f"{len(rnd)} stanowisk klubów" if deb else "debata: brak w stenogramach")
+        print(f"{i:>2}. [{score:.1f}] {args.sitting}:{v['votingNumber']}  {describe(v)}\n    {subject(v)[:140]}\n    {span}")
+    if not args.make:
+        print(f"\nTo render: --make (the top {args.n}, or --pick 1,3,4); per-club videos for the top {args.clubs}.")
+        return
+    picked = [chosen[int(k) - 1] for k in args.pick.split(",")] if args.pick else chosen[:args.n]
+    picked = [c for c in picked if c[2]] or sys.exit("None of those has a debate in the transcripts.")
+    folder = OUT / f"posiedzenie-{args.sitting}"
+    folder.mkdir(parents=True, exist_ok=True)
+    playlist = sitting_name(votes, args.sitting, [deb[0] for _, _, deb in picked])
+    order = 1
+    for k, (_, v, deb) in enumerate(picked):
+        order = make_bill(v, deb, clubs, folder, order, playlist, with_clubs=k < args.clubs)
+    if not args.no_votes:
+        make_votes(picked, votes, args.sitting, folder, order, playlist)
+    print(f"\n{folder}\nCheck the videos and *.meta.json, then: python tools/clips.py upload {folder}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -186,8 +524,25 @@ def main():
     b.add_argument("--no-debate", action="store_true", help="only the votes")
     d = sub.add_parser("votes")
     d.add_argument("day", help="YYYY-MM-DD")
+    p = sub.add_parser("sitting")
+    p.add_argument("sitting", type=int)
+    p.add_argument("--make", action="store_true", help="render the videos (else only the ranking)")
+    p.add_argument("-n", type=int, default=3, help="bills to make videos of (the top ones)")
+    p.add_argument("--pick", help="instead of the top ones: their numbers in the ranking, e.g. 1,3,4")
+    p.add_argument("--clubs", type=int, default=1, help="for this many of the top bills, each club's statement on its own")
+    p.add_argument("--no-votes", action="store_true", help="no key-votes compilation")
+    p.add_argument("--all", action="store_true", help="every bill, not only the controversial ones")
+    u = sub.add_parser("upload")
+    u.add_argument("folder")
+    u.add_argument("--privacy", default="private", choices=("private", "unlisted", "public"))
+    u.add_argument("--dry-run", action="store_true", help="show what would go up, send nothing")
     args = ap.parse_args()
-    votes = load_votes()
+    if args.cmd == "upload":
+        from yt_upload import upload_folder
+        return upload_folder(Path(args.folder), args.privacy, args.dry_run)
+    votes = load_votes.cache = load_votes()
+    if args.cmd == "sitting":
+        return sitting_cmd(args, votes)
 
     if args.cmd == "list":
         for v in contested(votes, args.n):

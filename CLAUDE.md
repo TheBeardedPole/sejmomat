@@ -328,6 +328,21 @@ Live on sejmomat.pl:
   on the bill's prints, then its votes), `votes DAY`; a title and description
   per video. Uses `livestream.py --fast --transcript` (speakers from
   data/speeches, no OCR; file output at constant quality, finished properly).
+  **After a sitting** (branch `skroty-posiedzen`, 8 December 2026): `sitting N` ranks the sitting's
+  controversial bills (coalition and opposition "for" shares 50 points apart, or a margin of 30 or less;
+  `--all` for every bill) by closeness, split, debate length and AI summary; `--make` renders the top 3
+  (`--pick 1,3`): per bill one video, the debate's main unbroken stretch then its votes, with YouTube chapters
+  for the rapporteur, each club's statement and the questions; for the top bill (`--clubs N`) each club's
+  statement also on its own (cut from the finished video); and one "Najważniejsze głosowania" compilation (the
+  chosen bills' final votes and those decided by 20 or fewer). The club round is found from the debate's shape
+  (`club_round`: after the rapporteur and any minister, one speech per club of 75 s or more; two MPs of a club in a
+  row share its time; a club again or a shorter speech ends it), clubs as the MPs voted that sitting; checked on
+  sittings 70 and 71 (budget: all 10 clubs and koła in order). Each video gets `<name>.meta.json` (order, title,
+  description, playlist). `upload clips/posiedzenie-N [--dry-run] [--privacy private|unlisted|public]`
+  (`tools/yt_upload.py`, the chat's SEJMOMAT_YT_* login; resumable upload, a playlist per sitting kept in
+  `playlist.json`) sends them in order and writes each video_id back; on quotaExceeded it stops and the next
+  run goes on (an upload costs about 1,600 of the 10,000 daily units). Until the API project passes YouTube's
+  audit (the "Audit and Quota Extension Form"), API uploads stay private whatever is asked.
 
 - **Header** (`templates/_header.html`, `static/header.css`, `static/header.js`): one row
   at every width; Posiedzenia and Posłowie with submenus (hover, or their ▾ button), search
