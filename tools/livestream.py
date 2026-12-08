@@ -124,6 +124,19 @@ def load_transcript(day):
     return sorted(out, key=lambda x: x["start"])
 
 
+def load_points(day):
+    """[{start, end, point}] of every spoken statement that day with an agenda item (data/speeches): the
+    item under way, for the cards' band in a replay, in place of the plan's guess."""
+    path = ROOT / "data" / "speeches" / f"{day}.json"
+    out = []
+    for x in json.loads(path.read_text(encoding="utf-8"))["statements"] if path.exists() else []:
+        m = re.match(r"\s*(\d+)", x.get("point") or "")
+        if m and not x.get("unspoken") and x.get("start") and x.get("end"):
+            start, end = (datetime.fromisoformat(x[k]).replace(tzinfo=WARSAW) for k in ("start", "end"))
+            out.append({"start": start, "end": end, "point": int(m[1])})
+    return sorted(out, key=lambda x: x["start"])
+
+
 def clubs_on(day):
     """{MP id: club} on a day: as in that day's last vote (or the last one before it); every
     vote lists every MP under their club, absent ones too."""
@@ -521,6 +534,7 @@ RESTART_BANNER = 5                                      # seconds the picture sh
 RESTORE_WITHIN = 600                                    # seconds: a restart this soon after the last save names them again
 SPEAKER_BAR = 600                                       # how long the bar names a speaker (until the next one)
 CAPTION_LAG = 8                                         # the broadcast names a speaker this long after they begin, or later (10th percentile of 73 speeches, October 2026: median 12 s; tools/caption_lag.py)
+TRANSCRIPT_GAP = timedelta(minutes=3)                   # a replay with --transcript: the item of the last statement holds this long after it
 LOOKAHEAD = 25                                          # the captions are read this far ahead of the picture, so a speaker's card can start when they do
 SNAP_EVERY = 1                                          # a snapshot of the caption band every this many seconds (a name may be up for little more than a second)
 # the agenda board in the hall (Camera 4 of the broadcast, tools/live_board.py): the item under way, who
@@ -1203,6 +1217,7 @@ def main():
     # a past day (--transcript): who spoke when, from the transcript, instead of reading the screen
     transcript = load_transcript(start.date().isoformat()) if args.transcript else []
     mp_by_id = {m["id"]: m for m in load_mps(ROOT)} if transcript else {}
+    points = load_points(start.date().isoformat()) if args.transcript else []
     # a past day: the club each MP had then, with today's as a note where it has changed
     clubs_then = clubs_on(start.date().isoformat()) if transcript else {}
 
@@ -1825,6 +1840,13 @@ def main():
         st = board_at(clock)
         if st and st.get("point"):
             slot = board_slot(st, slot, naive, late)
+        elif points:
+            # a replay: the transcript says which item each statement was on; between two of them (up to
+            # TRANSCRIPT_GAP) the item goes on; past that (a break, votes) the plan's guess again
+            on = next((x for x in reversed(points) if x["start"] <= clock), None)
+            if on and clock <= on["end"] + TRANSCRIPT_GAP:
+                base = board_slot({"point": on["point"]}, slot, naive, late)
+                slot = board["slots"].setdefault(("transcript", id(base)), {**base, "src": "transcript"})
         return late, why, slot
 
     def plan_line(slot, over, clock):
@@ -1832,7 +1854,8 @@ def main():
         seconds in every PLAN_INFO_EVERY) where that comes from and how late the sitting runs."""
         if clock.timestamp() % PLAN_INFO_EVERY < PLAN_INFO_FOR:
             if slot.get("board"):   # the item from the board in the hall; the delay is still the plan's
-                return "Punkt wg tablicy w sali obrad" + (f" · harmonogram: {over}" if over else "")
+                src = "wg stenogramu" if slot.get("src") == "transcript" else "wg tablicy w sali obrad"
+                return f"Punkt {src}" + (f" · harmonogram: {over}" if over else "")
             return "Wg harmonogramu obrad" + (f" · {over}" if over else " · zgodnie z planem")
         return plan_label(slot)
 
@@ -1925,7 +1948,8 @@ def main():
         head = (f"PUNKT {pts[0]}" if len(pts) == 1 else f"PUNKTY {pts[0]}–{pts[-1]}") if pts else ""
         if clock.timestamp() % PLAN_INFO_EVERY < PLAN_INFO_FOR:
             # now and then: where the item comes from, and how late the sitting runs
-            said = "Według tablicy w sali obrad" if slot.get("board") else "Według harmonogramu obrad"
+            said = ("Według stenogramu" if slot.get("src") == "transcript" else
+                    "Według tablicy w sali obrad" if slot.get("board") else "Według harmonogramu obrad")
             return (head or None, said + (f" · {over}" if over else ""), None)
         if head and not slot.get("board"):
             head += " WG PLANU"
