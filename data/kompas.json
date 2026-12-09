@@ -10,12 +10,28 @@
    "q": "Czy przerwanie ciąży za zgodą kobiety do 12. tygodnia i pomoc w nim mają przestać być przestępstwem?"
   },
   {
+   "id": "32-17",
+   "tier": 1,
+   "soc": null,
+   "econ": "R",
+   "short": "Niższa składka zdrowotna firm",
+   "q": "Czy obniżyć i uprościć składkę zdrowotną przedsiębiorców?"
+  },
+  {
    "id": "65-10",
    "tier": 1,
    "soc": "P",
    "econ": null,
    "short": "Status osoby najbliższej",
    "q": "Czy pary, także jednopłciowe, mają móc zawrzeć u notariusza umowę dającą status osoby najbliższej (odrzucenie weta Prezydenta)?"
+  },
+  {
+   "id": "43-47",
+   "tier": 1,
+   "soc": null,
+   "econ": "L",
+   "short": "Wyższy CIT dla banków",
+   "q": "Czy podnieść podatek dochodowy banków?"
   },
   {
    "id": "29-42",
@@ -26,22 +42,6 @@
    "q": "Czy rząd ma móc czasowo wstrzymać przyjmowanie wniosków o azyl, gdy sąsiednie państwo celowo przerzuca migrantów przez granicę?"
   },
   {
-   "id": "41-30",
-   "tier": 1,
-   "soc": "K",
-   "econ": null,
-   "short": "Obowiązkowa religia lub etyka",
-   "q": "Czy w szkołach i przedszkolach mają być obowiązkowe dwie godziny religii lub etyki tygodniowo?"
-  },
-  {
-   "id": "32-17",
-   "tier": 1,
-   "soc": null,
-   "econ": "R",
-   "short": "Niższa składka zdrowotna firm",
-   "q": "Czy obniżyć i uprościć składkę zdrowotną przedsiębiorców?"
-  },
-  {
    "id": "14-29",
    "tier": 1,
    "soc": null,
@@ -50,28 +50,12 @@
    "q": "Czy poluzować zakaz handlu w niedziele?"
   },
   {
-   "id": "51-27",
+   "id": "41-30",
    "tier": 1,
-   "soc": null,
+   "soc": "K",
    "econ": null,
-   "short": "Pożyczki SAFE na zbrojenia",
-   "q": "Czy Polska ma wziąć unijną pożyczkę SAFE na zbrojenia, rozliczaną przez fundusz w BGK?"
-  },
-  {
-   "id": "50-104",
-   "tier": 1,
-   "soc": null,
-   "econ": null,
-   "short": "Nowy wybór sędziów do KRS",
-   "q": "Czy sędziowie członkowie KRS mają być wybierani przez samych sędziów, a nie przez Sejm?"
-  },
-  {
-   "id": "70-87",
-   "tier": 1,
-   "soc": "P",
-   "econ": null,
-   "short": "Zmiany w prawie łowieckim",
-   "q": "Czy zaostrzyć zasady polowań i dać mieszkańcom i ochronie przyrody więcej do powiedzenia (obywatelski projekt)?"
+   "short": "Obowiązkowa religia lub etyka",
+   "q": "Czy w szkołach i przedszkolach mają być obowiązkowe dwie godziny religii lub etyki tygodniowo?"
   },
   {
    "id": "65-115",
@@ -82,6 +66,54 @@
    "q": "Czy wprowadzić czasowy podatek od nadzwyczajnych zysków firm paliwowych w 2026 roku?"
   },
   {
+   "id": "51-27",
+   "tier": 1,
+   "soc": null,
+   "econ": null,
+   "short": "Pożyczki SAFE na zbrojenia",
+   "q": "Czy Polska ma wziąć unijną pożyczkę SAFE na zbrojenia, rozliczaną przez fundusz w BGK?"
+  },
+  {
+   "id": "27-22",
+   "tier": 1,
+   "soc": null,
+   "econ": "L",
+   "short": "Zamrożenie cen energii",
+   "q": "Czy przedłużyć mrożenie cen prądu, gazu i ciepła na cały 2025 rok?"
+  },
+  {
+   "id": "50-104",
+   "tier": 1,
+   "soc": null,
+   "econ": null,
+   "short": "Nowy wybór sędziów do KRS",
+   "q": "Czy sędziowie członkowie KRS mają być wybierani przez samych sędziów, a nie przez Sejm?"
+  },
+  {
+   "id": "17-11",
+   "tier": 1,
+   "soc": null,
+   "econ": "R",
+   "short": "Ulga w podatku od zysków giełdowych",
+   "q": "Czy zwolnić z podatku Belki część zysków z oszczędności i inwestycji?"
+  },
+  {
+   "id": "70-87",
+   "tier": 1,
+   "soc": "P",
+   "econ": null,
+   "short": "Zmiany w prawie łowieckim",
+   "q": "Czy zaostrzyć zasady polowań i dać mieszkańcom i ochronie przyrody więcej do powiedzenia (obywatelski projekt)?"
+  },
+  {
+   "id": "52-9",
+   "tier": 1,
+   "soc": null,
+   "econ": "L",
+   "short": "Inspekcja pracy zmienia umowy",
+   "q": "Czy inspekcja pracy ma móc sama uznać umowę zlecenie lub B2B za umowę o pracę?"
+  },
+  {
    "id": "67-10",
    "tier": 1,
    "soc": "P",
@@ -90,12 +122,12 @@
    "q": "Czy przywrócić możliwość przerwania ciąży przy ciężkich i nieodwracalnych wadach płodu?"
   },
   {
-   "id": "39-47",
+   "id": "14-19",
    "tier": 1,
    "soc": null,
-   "econ": "R",
-   "short": "Nauczyciele specjaliści bez etatu",
-   "q": "Czy szkoły niepubliczne mają móc zatrudniać nauczycieli specjalistów bez limitu na umowach innych niż umowa o pracę?"
+   "econ": "L",
+   "short": "Podatek od flipowania mieszkań",
+   "q": "Czy wyżej opodatkować mieszkania sprzedawane krótko po zakupie (flipowanie)?"
   },
   {
    "id": "49-26",
@@ -106,12 +138,28 @@
    "q": "Czy uznać śląski za język regionalny?"
   },
   {
+   "id": "67-37",
+   "tier": 1,
+   "soc": null,
+   "econ": null,
+   "short": "Progi PIT z inflacją",
+   "q": "Czy progi podatkowe w PIT mają co roku rosnąć razem z inflacją?"
+  },
+  {
    "id": "53-66",
    "tier": 1,
    "soc": "P",
    "econ": null,
    "short": "Rozwody w urzędzie",
    "q": "Czy zgodni małżonkowie mają móc rozwieść się w urzędzie stanu cywilnego, bez sądu?"
+  },
+  {
+   "id": "44-89",
+   "tier": 1,
+   "soc": null,
+   "econ": null,
+   "short": "Wyższa opłata cukrowa",
+   "q": "Czy podnieść opłatę od słodzonych napojów?"
   },
   {
    "id": "53-68",
@@ -122,20 +170,21 @@
    "q": "Czy zlikwidować Centralne Biuro Antykorupcyjne i przekazać jego zadania innym służbom?"
   },
   {
+   "id": "71-9",
+   "tier": 1,
+   "soc": null,
+   "econ": null,
+   "short": "Kancelaria Prezydenta na wsparcie ON",
+   "q": "Czy zabrać 100 mln zł z budżetu Kancelarii Prezydenta i przeznaczyć je na wsparcie osób z niepełnosprawnościami (budżet na 2027 r.)?",
+   "by": "Lewica"
+  },
+  {
    "id": "6-14",
    "tier": 1,
    "soc": "P",
    "econ": null,
    "short": "Antykoncepcja awaryjna bez recepty",
    "q": "Czy antykoncepcja awaryjna ma znów być dostępna bez recepty?"
-  },
-  {
-   "id": "1-40",
-   "tier": 1,
-   "soc": "P",
-   "econ": null,
-   "short": "Refundacja in vitro",
-   "q": "Czy państwo ma finansować leczenie niepłodności, w tym in vitro?"
   },
   {
    "id": "37-60",
@@ -146,12 +195,20 @@
    "q": "Czy pozwolić stawiać wiatraki bliżej domów (minimum 500 m)?"
   },
   {
-   "id": "40-122",
+   "id": "1-40",
+   "tier": 1,
+   "soc": "P",
+   "econ": null,
+   "short": "Refundacja in vitro",
+   "q": "Czy państwo ma finansować leczenie niepłodności, w tym in vitro?"
+  },
+  {
+   "id": "41-29",
    "tier": 1,
    "soc": null,
    "econ": null,
-   "short": "Koniec limitu kadencji wójtów",
-   "q": "Czy znieść limit dwóch kadencji wójtów, burmistrzów i prezydentów miast?"
+   "short": "Ustawa o CPK Prezydenta",
+   "q": "Czy uchwalić prezydencki projekt gwarantujący budowę Centralnego Portu Komunikacyjnego?"
   },
   {
    "id": "30-16",
@@ -186,61 +243,28 @@
    "q": "Czy zakazać hodowli zwierząt na futra?"
   },
   {
-   "id": "44-89",
-   "tier": 1,
-   "soc": null,
-   "econ": null,
-   "short": "Wyższa opłata cukrowa",
-   "q": "Czy podnieść opłatę od słodzonych napojów?"
-  },
-  {
-   "id": "41-29",
-   "tier": 1,
-   "soc": null,
-   "econ": null,
-   "short": "Ustawa o CPK Prezydenta",
-   "q": "Czy uchwalić prezydencki projekt gwarantujący budowę Centralnego Portu Komunikacyjnego?"
-  },
-  {
-   "id": "17-11",
-   "tier": 1,
+   "id": "39-47",
+   "tier": 2,
    "soc": null,
    "econ": "R",
-   "short": "Ulga w podatku od zysków giełdowych",
-   "q": "Czy zwolnić z podatku Belki część zysków z oszczędności i inwestycji?"
+   "short": "Nauczyciele specjaliści bez etatu",
+   "q": "Czy szkoły niepubliczne mają móc zatrudniać nauczycieli specjalistów bez limitu na umowach innych niż umowa o pracę?"
   },
   {
-   "id": "14-19",
-   "tier": 1,
-   "soc": null,
-   "econ": "L",
-   "short": "Podatek od flipowania mieszkań",
-   "q": "Czy wyżej opodatkować mieszkania sprzedawane krótko po zakupie (flipowanie)?"
-  },
-  {
-   "id": "16-19",
-   "tier": 1,
+   "id": "40-122",
+   "tier": 2,
    "soc": null,
    "econ": null,
-   "short": "Koniec komisji ds. wpływów rosyjskich",
-   "q": "Czy zlikwidować komisję do spraw badania wpływów rosyjskich powołaną w 2023 roku?"
+   "short": "Koniec limitu kadencji wójtów",
+   "q": "Czy znieść limit dwóch kadencji wójtów, burmistrzów i prezydentów miast?"
   },
   {
    "id": "58-53",
-   "tier": 1,
+   "tier": 2,
    "soc": "P",
    "econ": null,
    "short": "Rzecznicy praw uczniowskich",
    "q": "Czy zapisać w ustawie prawa ucznia i powołać rzeczników praw uczniowskich?"
-  },
-  {
-   "id": "71-9",
-   "tier": 1,
-   "soc": null,
-   "econ": null,
-   "short": "Kancelaria Prezydenta na wsparcie ON",
-   "q": "Czy zabrać 100 mln zł z budżetu Kancelarii Prezydenta i przeznaczyć je na wsparcie osób z niepełnosprawnościami (budżet na 2027 r.)?",
-   "by": "Lewica"
   },
   {
    "id": "16-12",
@@ -323,14 +347,6 @@
    "q": "Czy pracodawcy mają podawać wynagrodzenie w ogłoszeniach o pracę?"
   },
   {
-   "id": "52-9",
-   "tier": 2,
-   "soc": null,
-   "econ": "L",
-   "short": "Inspekcja pracy zmienia umowy",
-   "q": "Czy inspekcja pracy ma móc sama uznać umowę zlecenie lub B2B za umowę o pracę?"
-  },
-  {
    "id": "61-30",
    "tier": 2,
    "soc": "P",
@@ -371,28 +387,12 @@
    "q": "Czy przywrócić zerowy VAT na podstawową żywność w 2025 roku?"
   },
   {
-   "id": "27-22",
-   "tier": 2,
-   "soc": null,
-   "econ": "L",
-   "short": "Zamrożenie cen energii",
-   "q": "Czy przedłużyć mrożenie cen prądu, gazu i ciepła na cały 2025 rok?"
-  },
-  {
    "id": "66-106",
    "tier": 2,
    "soc": null,
    "econ": "L",
    "short": "Zabezpieczenie socjalne artystów",
    "q": "Czy państwo ma dopłacać do składek artystów zawodowych?"
-  },
-  {
-   "id": "43-47",
-   "tier": 2,
-   "soc": null,
-   "econ": "L",
-   "short": "Wyższy CIT dla banków",
-   "q": "Czy podnieść podatek dochodowy banków?"
   },
   {
    "id": "43-49",
@@ -484,6 +484,14 @@
    "short": "Pomoc dla cudzoziemców",
    "q": "Czy obciąć o 175 mln zł wydatki na pomoc dla cudzoziemców i przeznaczyć je na zmniejszenie deficytu (budżet na 2027 r.)?",
    "by": "Konfederacja"
+  },
+  {
+   "id": "16-19",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Koniec komisji ds. wpływów rosyjskich",
+   "q": "Czy zlikwidować komisję do spraw badania wpływów rosyjskich powołaną w 2023 roku?"
   },
   {
    "id": "37-45",
@@ -799,14 +807,6 @@
    "econ": null,
    "short": "Alkohol przez internet",
    "q": "Czy sklepy z koncesją mają móc sprzedawać alkohol przez internet?"
-  },
-  {
-   "id": "67-37",
-   "tier": 3,
-   "soc": null,
-   "econ": null,
-   "short": "Progi PIT z inflacją",
-   "q": "Czy progi podatkowe w PIT mają co roku rosnąć razem z inflacją?"
   },
   {
    "id": "58-38",
