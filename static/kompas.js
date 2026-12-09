@@ -137,6 +137,7 @@
       `${fmt(L.vote, { date: `${Number(d)}.${m}.${y}` })}${q.flip ? ` · ${L.flipNote}` : ""} · `,
       h("a", { href: `${SITE}glosowanie/${q.id}.html`, target: "_blank", rel: "noopener", textContent: L.seeVote }),
     ]));
+    if (q.note) card.append(h("p", { className: "kp-note", textContent: q.note }));   // the owner's note on a question (data/kompas.json)
     if (q.ai) {
       const det = h("details", { className: "kp-ai" }, [
         h("summary", {}, [L.aiSummary, h("span", { className: "badge", textContent: L.aiBadge })]),

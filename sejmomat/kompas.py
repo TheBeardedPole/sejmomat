@@ -93,7 +93,7 @@ def build(ctx, places=None, district_names=None):
             "id": q["id"], "tier": q["tier"], "q": q["q"], "short": q["short"],
             "flip": flip, "date": v["date"][:10], "outcome": v.get("outcome"),
             "yes": v["yes"], "no": v["no"], "abstain": v["abstain"],
-            "ai": summary, "amend": amend, "by": q.get("by"),
+            "ai": summary, "amend": amend, "by": q.get("by"), "note": q.get("note"),
             "budget": "budżetow" in (v.get("title") or ""),
         })
 

@@ -1,5 +1,5 @@
 {
- "_about": "Kompas sejmowy (kompas.html, sejmomat/kompas.py): głosowania w kolejności pytań. tier 1 = wersja krótka (30), 2 = do średniej (60), 3 = do pełnej (100); każda dłuższa wersja zawiera krótsze. tier 9 = tylko w osobnym zestawie poprawek budżetowych; jego kolejność to lista \"budget\" (może też zawierać pytania z wersji głównych). Pytanie o ustawę: „tak” = poparcie ustawy; przy wniosku o odrzucenie build odwraca stanowiska. Pytanie o poprawkę: „tak” = za poprawką; \"by\" = kto ją zgłosił. Pola soc/econ (dawne osie redakcyjne) nie są używane. Zestaw tymczasowy z 9 grudnia 2026, do zatwierdzenia przez właściciela.",
+ "_about": "Kompas sejmowy (kompas.html, sejmomat/kompas.py): głosowania w kolejności pytań. tier 1 = wersja krótka (30), 2 = do średniej (60), 3 = do pełnej (100); każda dłuższa wersja zawiera krótsze. tier 9 = tylko w osobnym zestawie poprawek budżetowych; jego kolejność to lista \"budget\" (może też zawierać pytania z wersji głównych). Pytanie o ustawę: „tak” = poparcie ustawy; przy wniosku o odrzucenie build odwraca stanowiska. Pytanie o poprawkę: „tak” = za poprawką; \"by\" = kto ją zgłosił. \"note\" = przypis pod pytaniem (np. dlaczego zostaje głosowanie z przeszłości). Pola soc/econ (dawne osie redakcyjne) nie są używane. Zestaw tymczasowy z 9 grudnia 2026, do zatwierdzenia przez właściciela.",
  "questions": [
   {
    "id": "67-4",
@@ -79,7 +79,8 @@
    "soc": null,
    "econ": "L",
    "short": "Zamrożenie cen energii",
-   "q": "Czy przedłużyć mrożenie cen prądu, gazu i ciepła na cały 2025 rok?"
+   "q": "Czy przedłużyć mrożenie cen prądu, gazu i ciepła na cały 2025 rok?",
+   "note": "To głosowanie dotyczy już minionego 2025 roku, ale zostawiamy je w kompasie: dobrze pokazuje stosunek do interwencji państwa w ceny."
   },
   {
    "id": "50-104",
