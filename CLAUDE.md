@@ -521,6 +521,18 @@ Live on sejmomat.pl:
   veto overrides, the President's motion in `data/vetoes.json`: what the vote would change, what "Tak" means (a motion to
   reject, a veto), the authors' reasons; no result. The bill's own AI summary is shown only for a question without an explanation (the two overlapped). A new
   question in `data/kompas.json` needs its explanation added there too (the fold is just missing without it).
+- **Kompas "Dla bezrobotnych"** (branch `claude/kompas-dla-bezrobotnych`, 9 December 2026): a fifth set, length 8 (share
+  links `#k=8…`), every substantive vote of the term in date order (`kompas.long_set`): the vote on the whole of each law
+  (the latest per bill; no resolutions, no first-reading rejections), every amendment and minority motion to the budget
+  laws (text from the amendment, or read from the report print by `_item_text` where the parser found none), veto
+  overrides unless the same law (by the vetoed law's full title) came back as a bill filed after the veto and was voted
+  on again (out: 46-75, 48-8, 55-13), the Prime Minister's and cabinet's election, confidence and no-confidence motions
+  (the Sejm's wording, `build.MOTIONS` note shown). 1,082 questions on 9 December 2026, no new AI text (the owner's
+  wish): a bill's existing AI summary and main-set explanations still show. The Senate's 38 budget amendments are left
+  out: their resolutions (919, 2103) are kept only as cover letters, so there is nothing to ask. Its own file
+  `dane/kompas-bezrobotni.json` (1.3 MB, a superset of `dane/kompas.json`, so answers carry over), loaded only when
+  picked (`data-src-long`). Checked in Chromium: the reader's answers and every club's cell against the raw ballots,
+  flipped questions included; a share link of all 1,082.
 - **The chamber as a vote** (`static/chamber.js`, styles `.chamber-*` in `static/style.css`, 4 December 2026): the seating
   plan (`dane/sala.json`) with each seat coloured by vote, a tooltip on hover, a click menu (za / przeciw / wstrz. /
   nie gł. / back; a sheet at the bottom on phones, where the plan is 760 px wide and scrolls), a group of seats lit.

@@ -24,6 +24,8 @@
     node.append(...[].concat(children).filter(Boolean));
     return node;
   };
+  // Polish plural: 2-4 (not 12-14) "pytania", else "pytań" (questions are never 1)
+  const few = (n) => n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14);
   const fmt = (s, vars) => Object.entries(vars).reduce((t, [k, v]) => t.replace(`{${k}}`, v), s);
   const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
   const clubVar = (c) => `var(--c-${{ "Polska2050-TD": "Polska2050", "niez.": "other" }[c] || c}, var(--c-other))`;
@@ -103,7 +105,7 @@
       const m = Math.max(2, Math.round(n * 0.4));
       const b = h("button", { type: "button", className: "kp-length" }, [
         h("b", { textContent: LEN_NAMES[t] }),
-        h("span", { textContent: `${fmt(L.lenN, { n })} · ${m >= 120 ? fmt(L.lenHours, { h: Math.round(m / 60) }) : fmt(L.lenTime, { m })}` }),
+        h("span", { textContent: `${fmt(few(n) ? L.lenN2 : L.lenN, { n })} · ${m >= 120 ? fmt(L.lenHours, { h: Math.round(m / 60) }) : fmt(L.lenTime, { m })}` }),
       ]);
       // a length picked here is a fresh start; earlier answers are kept only by "resume" and by extending a result
       b.onclick = () => ready(Number(t)).then(() => { adopt(); state = { ...blank(), len: Number(t) }; save(); ask(); });
