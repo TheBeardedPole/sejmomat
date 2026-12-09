@@ -1312,6 +1312,8 @@ EN = {
     "Kompas": "Compass",
     "Wyjaśnienie pytania": "About this question",
     "AI": "AI",
+    "Dlaczego kluby głosowały tak, a nie inaczej": "Why the clubs voted the way they did",
+    "Napisane przez AI na podstawie głosowań i wystąpień w Sejmie, bez ludzkiej weryfikacji. Cytaty pochodzą z debat; „(wnioskowane)” oznacza powód bez cytatu z debaty.": "Written by AI from the votes and speeches in the Sejm, not checked by a person. Quotes come from the debates (in Polish); \"(wnioskowane)\" marks a reason inferred without a quote from the debate.",
     "Wyjaśnienie napisane przez AI na podstawie opisu głosowania, projektu lub poprawki, bez ludzkiej weryfikacji.": "Explanation written by AI from the vote's description, the bill or the amendment, not checked by a person.",
     "Każde pytanie ma wyjaśnienie napisane przez AI (model Claude) na podstawie opisu głosowania, projektu lub poprawki: co zmieniało głosowanie i co oznacza „Tak”. Nikt go nie sprawdzał, a wynik głosowania i stanowiska klubów pochodzą z danych Sejmu.": "Every question has an explanation written by AI (a Claude model) from the vote's description, the bill or the amendment: what the vote would change and what “Yes” means. No one has checked it; the vote's result and the clubs' positions come from the Sejm's data.",
     "Każde pytanie to jedno głosowanie w Sejmie, opisane jako pytanie o samą ustawę: „Tak” oznacza poparcie ustawy. Gdy Sejm głosował nad wnioskiem o odrzucenie projektu, głos „za” wnioskiem liczymy jako sprzeciw wobec ustawy.": "Each question is one vote in the Sejm, asked about the law itself: “Yes” means support for the law. Where the Sejm voted on a motion to reject the bill, a vote for the motion counts as opposing the law.",

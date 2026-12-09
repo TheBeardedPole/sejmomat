@@ -6,7 +6,8 @@ data/kompas.json lists the votes in question order, each with a tier (1 = in the
 version, 2 = from 60, 3 = only in the 100), a question about the law itself ("tak" = for the law)
 and a short label. data/ai/kompas.json holds an AI explanation per question (written by Claude
 subagents from the vote's title, the bill's summary or print and the amendment's text). Its soc/econ fields (editorial axis tags from the earlier map version) are not
-used now. `build` writes what the page needs to dane/kompas.json:
+used now. data/ai/kompas_stances.json holds, per question, the clubs' lines with the reasons for them (AI,
+from the club votes, the bills' summaries and quotes from the debates), shown with the results. `build` writes what the page needs to dane/kompas.json:
 
 - a position per question in the law's terms: Y for the law, N against, A abstain. For a motion to
   reject (and a vote on rejecting a Senate amendment) the ballots are flipped: "za" the motion is
@@ -32,6 +33,13 @@ def load():
     """data/kompas.json: {"questions": [...], "budget": [ids of the budget set, in its order]}."""
     path = DATA / "kompas.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def stances():
+    """data/ai/kompas_stances.json: {question id: [{"who": clubs, "pos": their line, "why": [reasons]}]}."""
+    path = DATA / "ai" / "kompas_stances.json"
+    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return {k: v for k, v in data.items() if not k.startswith("_")}
 
 
 def explanations():
@@ -77,6 +85,7 @@ def build(ctx, places=None, district_names=None):
     active = {r["mp"]["id"]: r["mp"] for r in ctx["mp_rows"] if r["mp"].get("active")}
     ai = {root: b.get("ai") for root, b in ctx["bill_by_root"].items()}
     explain = explanations()
+    why = stances()
 
     qs, ballots = [], []
     for q in questions:
@@ -103,6 +112,7 @@ def build(ctx, places=None, district_names=None):
             "yes": v["yes"], "no": v["no"], "abstain": v["abstain"],
             "ai": summary, "amend": amend, "by": q.get("by"), "note": q.get("note"),
             "explain": explain.get(q["id"]),
+            "stances": why.get(q["id"]),
             "budget": "budżetow" in (v.get("title") or ""),
         })
 

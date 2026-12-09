@@ -1,0 +1,3785 @@
+{
+ "_about": "Stanowiska klubów w pytaniach kompasu (wersja pełna, 100 pytań): jak klub głosował i dlaczego. Napisane przez Claude Sonnet 5.5 (9 grudnia 2026) z głosów klubów, streszczeń projektów i cytatów z debat (data/ai/stances.json na gałęzi slowa-glosy, tools/stances.py); „(wnioskowane)” = powód bez cytatu z debaty. Kluby wg przynależności posłów 9 grudnia 2026; linia klubu jak w tabeli kompasu.",
+ "67-4": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Kobieta ma mieć prawo wyboru: „Każda kobieta w Polsce musi mieć prawo do decydowania o sobie.” (Iwona Hartwich)"
+   ]
+  },
+  {
+   "who": "Lewica, Razem, Centrum, Polska 2050 (za 12, przeciw 1, wstrz. 1)",
+   "pos": "Za",
+   "why": [
+    "Groźba kary ogranicza dostęp do pomocy: „Kryminalizacja aborcji utrudnia dostęp do opieki medycznej i sprawia, że kobiety obawiają się szukać pomocy.” (Klaudia Jachira, Centrum)"
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Zmiany są niekonstytucyjne: „to oczywiste łamanie prawa” (Agnieszka Górska)",
+    "Zamiast liberalizacji państwo powinno „skupić się na radykalnym zwiększeniu nakładów finansowych” (Czesław Hoc)"
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "„Nie można popierać takich rozwiązań.” (Robert Gontarz)",
+    "Ochrona życia od poczęcia (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec aborcji i ochrona życia nienarodzonych (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Podzielony (przeciw 14, za 10, wstrz. 2)",
+   "why": [
+    "Spór między skrzydłem konserwatywnym a zwolennikami liberalizacji (wnioskowane)"
+   ]
+  }
+ ],
+ "32-17": [
+  {
+   "who": "KO, Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Ulga dla przedsiębiorców, na którą długo czekali (Centrum mówi o 2,6 mln firm).",
+    "Prostsze zasady i mniejsze obciążenia drobnych firm; zdaniem Centrum składka jest w praktyce podatkiem."
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Za",
+   "why": [
+    "Częściowe odwrócenie negatywnych skutków wcześniejszych zmian, choć według Sawickiego to dopiero mały krok."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw (126 przeciw, 5 wstrz., 1 za)",
+   "why": [
+    "Fatalny stan finansów publicznych i rekordowy deficyt.",
+    "Szpitale stracą, jeśli ustawa nie zapewni dodatkowego finansowania."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw (34 przeciw, 2 wstrz.)",
+   "why": [
+    "Zagranie PR-owe na potrzeby kampanii."
+   ]
+  },
+  {
+   "who": "Lewica, Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Obniżka uderzy w finansowanie i tak obciążonej ochrony zdrowia."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Poparcie uzależniała od przyjęcia swoich poprawek."
+   ]
+  },
+  {
+   "who": "Demokracja",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Obawa, że mniejsze finansowanie pogorszy dostęp do leczenia i będzie sprzyjać prywatyzacji."
+   ]
+  }
+ ],
+ "65-10": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Ustawa pomoże dużej grupie ludzi: „Zróbmy coś razem dla ponad 2 mln obywateli.” (Patryk Jaskulski)"
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "To „nie jest żadną rewolucją, a ciężko wypracowanym kompromisem” (Izabela Bodnar)",
+    "Rozwiązanie ma poparcie społeczne, zdaniem Klaudii Jachiry popiera je „60% polskich kobiet”"
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Za",
+   "why": [
+    "„Osoby homoseksualne mają prawo do bycia w rodzinie.” (Michał Gramatyka)"
+   ]
+  },
+  {
+   "who": "Lewica, Razem",
+   "pos": "Za",
+   "why": [
+    "Ochrona prawna par jednopłciowych i równe traktowanie (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Za (za 23, przeciw 5)",
+   "why": [
+    "Poparcie dla koalicyjnego kompromisu, przy sprzeciwie części konserwatystów (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Weto to „głos rozsądku i konstytucyjny hamulec bezpieczeństwa” (Filip Kaczyński)",
+    "Obawa o rodzinę i dzietność, które ustawa miałaby osłabiać (Małgorzata Golińska)"
+   ]
+  },
+  {
+   "who": "Rozwój Plus, Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Ochrona małżeństwa i obawa przed wprowadzaniem związków partnerskich pod inną nazwą (wnioskowane)"
+   ]
+  }
+ ],
+ "43-47": [
+  {
+   "who": "KO (za 147, przeciw 1), PSL, Lewica, Centrum (za 14, przeciw 1), Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Banki mają wysokie zyski, a państwo potrzebuje pieniędzy na obronność (wnioskowane)",
+    "Polska 2050 zadeklarowała poparcie dla projektu (Piotr Górnikiewicz)"
+   ]
+  },
+  {
+   "who": "PiS (przeciw 135, wstrz. 6), Rozwój Plus (przeciw 35, wstrz. 3)",
+   "pos": "Przeciw",
+   "why": [
+    "Banki przerzucą koszt na klientów, a rząd łata w ten sposób budżet (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw (przeciw 10, wstrz. 6)",
+   "why": [
+    "Sprzeciw wobec podnoszenia podatków i ryzyko droższych usług bankowych (wnioskowane)"
+   ]
+  }
+ ],
+ "29-42": [
+  {
+   "who": "KO (za 137, przeciw 5), PSL",
+   "pos": "Za",
+   "why": [
+    "Obrona przed presją migracyjną z Białorusi (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Za",
+   "why": [
+    "„Głos za tą ustawą to głos za bezpieczeństwem Polski, za skuteczną ochroną granic i za prawdziwie humanitarną polityką migracyjną.” (Piotr Górnikiewicz)"
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Za (za 126, przeciw 7)",
+   "why": [
+    "Poparcie dla twardszej ochrony granicy (wnioskowane)",
+    "Jednocześnie ostra krytyka rządu za niebywałą hipokryzję w sprawie migracji (na podstawie wypowiedzi Małgorzaty Golińskiej)"
+   ]
+  },
+  {
+   "who": "Rozwój Plus (za 37, przeciw 1), Konfederacja",
+   "pos": "Za",
+   "why": [
+    "Ograniczenie nielegalnej migracji i bezpieczeństwo granic (wnioskowane)",
+    "W debacie krytycznie o projekcie mówił Marek Jakubiak, wskazując na konstytucję i bezpieczeństwo"
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za (za 13, przeciw 1)",
+   "why": [
+    "Względy bezpieczeństwa (wnioskowane)",
+    "Przeciwna Klaudia Jachira podkreślała krytykę ze strony organizacji broniących praw człowieka"
+   ]
+  },
+  {
+   "who": "Lewica, Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Zawieszanie azylu narusza prawa człowieka, konstytucję i zobowiązania międzynarodowe (wnioskowane)"
+   ]
+  }
+ ],
+ "14-29": [
+  {
+   "who": "KO",
+   "pos": "Za (150 za, 1 przeciw)",
+   "why": [
+    "Projektu nie należy wyrzucać bez debaty.",
+    "Trzeba usunąć patologie i dać zarobić zarówno dużym, jak i małym sklepom."
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Za",
+   "why": [
+    "Chce dalszej pracy nad projektem w komisji."
+   ]
+  },
+  {
+   "who": "Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Klienci powinni mieć możliwość zakupów w niedziele.",
+    "Handel w co drugą niedzielę zwiększyłby obroty, zatrudnienie i wpływy podatkowe.",
+    "Obecny stan prawny to patologia, a projekt jest kompromisem."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Poluzowanie zakazu służy wielkim sieciom handlowym."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Obecne przepisy działają i nie trzeba ich zmieniać."
+   ]
+  },
+  {
+   "who": "Lewica: Przeciw (17 przeciw, 1 za, 1 wstrz.), Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Prawo pracowników do odpoczynku jest ważniejsze niż wygoda zakupów.",
+    "Zmiana zaszkodzi małym, rodzinnym sklepom i służy głównie galeriom handlowym."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw (8 przeciw, 4 za, 1 wstrz.)",
+   "why": [
+    "Przeciwnicy: zmian nie oczekują pracownicy, ich rodziny ani większość przedsiębiorców.",
+    "Zwolennicy dalszych prac: wielu wyborców chce zmian, choć zdania są różne."
+   ]
+  },
+  {
+   "who": "Demokracja",
+   "pos": "Przeciw",
+   "why": [
+    "Popierała odrzucenie projektu już w pierwszym czytaniu."
+   ]
+  },
+  {
+   "who": "Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Obrona obecnych ograniczeń handlu (wnioskowane)."
+   ]
+  }
+ ],
+ "41-30": [
+  {
+   "who": "PiS, Rozwój Plus, Konfederacja",
+   "pos": "Za",
+   "why": [
+    "Wychowanie w wartościach i ustawowa ochrona lekcji przed decyzjami ministra (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Za",
+   "why": [
+    "Poparcie dla obecności religii lub etyki w szkole i dalszych prac nad projektem obywatelskim (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, Lewica, Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Religia nie powinna być obowiązkowa, potrzebny jest świecki charakter szkoły (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Przeciw (przeciw 8, za 4, wstrz. 1)",
+   "why": [
+    "Większość przeciw przymusowi, część za (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Podzielony (przeciw 8, za 5, wstrz. 2)",
+   "why": [
+    "Różnice światopoglądowe wewnątrz klubu (wnioskowane)"
+   ]
+  }
+ ],
+ "65-115": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Reakcja na wysokie ceny na stacjach: „obniżmy ceny na stacjach paliw razem” (Patryk Jaskulski)"
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "Koncerny bogacą się w nadzwyczajnej sytuacji, „wskutek wojny w Zatoce Perskiej” (Klaudia Jachira)"
+   ]
+  },
+  {
+   "who": "PSL, Lewica, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Wyrównanie budżetowi kosztów obniżek VAT i akcyzy na paliwa (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Podatek działa wstecz: „chcecie zmienić reguły gry po fakcie” (Małgorzata Golińska)",
+    "Nie obniży cen: „Przez to paliwo stanie się tańsze?” (Barbara Bartuś)"
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Projekt jest źle napisany i wymaga wielu poprawek (Marcin Horała)",
+    "Pieniądze z podatku powinny realnie wrócić do Polaków (Robert Gontarz)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec nowych podatków, których koszt może trafić do kierowców (wnioskowane)"
+   ]
+  }
+ ],
+ "51-27": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Impuls dla polskiego przemysłu zbrojeniowego, nowe miejsca pracy i eksport (Krzysztof Grabczuk)"
+   ]
+  },
+  {
+   "who": "PSL, Centrum",
+   "pos": "Za",
+   "why": [
+    "Sukces polskiej prezydencji i rządu (Andrzej Grzyb), w „newralgicznym momencie z punktu widzenia bezpieczeństwa” (Izabela Bodnar)"
+   ]
+  },
+  {
+   "who": "Lewica, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Szybsze finansowanie obronności i europejska współpraca (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "„To jest pułapka w ładnym opakowaniu.” (Małgorzata Golińska)"
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw (przeciw 38, wstrz. 1)",
+   "why": [
+    "Niejasny cel zadłużenia: „bierzemy kredyt na nie wiadomo co” (Marek Jakubiak)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw (przeciw 14, wstrz. 1)",
+   "why": [
+    "Sprzeciw wobec unijnego zadłużenia i uzależnienia od warunków Brukseli (wnioskowane)"
+   ]
+  }
+ ],
+ "27-22": [
+  {
+   "who": "PiS, Rozwój Plus (za 37, wstrz. 1)",
+   "pos": "Za",
+   "why": [
+    "Ochrona gospodarstw domowych, instytucji i mniejszych firm przed wysokimi rachunkami (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Przeciwdziałanie ubóstwu energetycznemu (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Przeciw",
+   "why": [
+    "Za wcześnie na ustawę, najpierw trzeba sprawdzić skutki przepisów z grudnia 2024 r. (Andrzej Grzyb)"
+   ]
+  },
+  {
+   "who": "KO, Lewica, Centrum, Polska 2050",
+   "pos": "Przeciw",
+   "why": [
+    "Koszt dla budżetu i preferowanie rządowych rozwiązań zamiast projektu opozycji (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Wstrzymał się (wstrz. 13, przeciw 2, za 1)",
+   "why": [
+    "Mrożenie cen nie usuwa przyczyn drogiej energii (wnioskowane)"
+   ]
+  }
+ ],
+ "50-104": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Wymóg konstytucji, stabilność państwa i zaufanie do sądów: „ten projekt należy zdecydowanie poprzeć w imię konstytucji (Dzwonek), w imię stabilności państwa i w imię zaufania obywateli do sądów” (K. Habura).",
+    "Odwrócenie zmian poprzedników: ustawa „cofa autorytarne zapędy poprzedników” (P. Jaskulski)."
+   ]
+  },
+  {
+   "who": "PSL, Lewica, Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Przywrócenie niezależności KRS od polityków i wykonanie orzeczeń sądów (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Obrona wyboru przez Sejm jako dającego Radzie demokratyczny mandat; ryzyko władzy środowiska sędziowskiego nad samym sobą (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Podzielony (8 przeciw, 6 wstrzymało się)",
+   "why": [
+    "Dystans zarówno do obecnego modelu, jak i do propozycji koalicji (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Razem, Demokracja",
+   "pos": "Wstrzymali się",
+   "why": [
+    "Brak pełnego poparcia dla któregokolwiek z modeli (wnioskowane)."
+   ]
+  }
+ ],
+ "17-11": [
+  {
+   "who": "PiS, Konfederacja, Centrum, Demokracja, Konfederacja KP",
+   "pos": "Za",
+   "why": [
+    "Zachęta do oszczędzania i mniejsze obciążenia podatkowe (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "Poparcie z postulatem szerszej ulgi: „Bardzo się cieszę, że taki projekt ustawy powstał, ale mam przekonanie, że powinniśmy iść dalej” (M. Gwóźdź)."
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Za (13 za, 1 wstrzymał się)",
+   "why": [
+    "Wspieranie długoterminowego oszczędzania (wnioskowane)."
+   ]
+  },
+  {
+   "who": "KO, PSL, Lewica",
+   "pos": "Przeciw",
+   "why": [
+    "Koszt dla budżetu i logika koalicji wobec projektu spoza rządu (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Ulga dla dochodów z kapitału sprzyja głównie zamożniejszym (wnioskowane)."
+   ]
+  }
+ ],
+ "70-87": [
+  {
+   "who": "KO",
+   "pos": "Za (131 za, 8 przeciw, 4 wstrz.)",
+   "why": [
+    "Założenia są słuszne, choć projekt wymaga dopracowania.",
+    "Pojawiła się też obawa, że stanie się pretekstem do przedwyborczej bitwy."
+   ]
+  },
+  {
+   "who": "Lewica, Razem",
+   "pos": "Za",
+   "why": [
+    "Pod projektem podpisało się ponad 200 tys. obywateli, więc zasługuje na dalsze prace.",
+    "Lewica broni m.in. potrzeby badań okresowych myśliwych."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "Oddolna inicjatywa o szerokim poparciu społecznym.",
+    "Niedoskonałości można poprawić w toku prac, ponad podziałami."
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Podzielony (6 za, 5 przeciw, 3 wstrz.)",
+   "why": [
+    "Za dalszymi pracami: ustawa wymaga poprawek i uwzględnienia obaw rolników, ale nie powinna trafić do kosza."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw (134 przeciw, 7 za)",
+   "why": [
+    "Przepisy rzekomo poprawiające bezpieczeństwo w rzeczywistości je zmniejszą.",
+    "Nadmiernie ograniczą myśliwych i osłabią polski model łowiectwa."
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Przeciw",
+   "why": [
+    "Projekt nie osiąga celów, a częściowo może przynieść odwrotne skutki.",
+    "Szkodzi nie tylko łowiectwu, ale i rolnictwu."
+   ]
+  },
+  {
+   "who": "Rozwój Plus, Demokracja",
+   "pos": "Przeciw",
+   "why": [
+    "Jednoznaczny sprzeciw i poparcie dla odrzucenia w pierwszym czytaniu."
+   ]
+  },
+  {
+   "who": "Konfederacja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Projekt jest ideologiczny, oderwany od rzeczywistości i szkodliwy."
+   ]
+  }
+ ],
+ "52-9": [
+  {
+   "who": "KO",
+   "pos": "Za (144 za, 1 wstrzymał się)",
+   "why": [
+    "Walka z nadużyciami: „To nie jest projekt przeciwko przedsiębiorcom. To projekt przeciwko nieuczciwej konkurencji i patologiom” (D. Jazłowiecka)."
+   ]
+  },
+  {
+   "who": "PSL, Lewica, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Ochrona pracowników i realizacja kamieni milowych KPO (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za (12 za, 1 wstrzymał się)",
+   "why": [
+    "Poparcie z zastrzeżeniami: „Idea jest słuszna, ale projekt nie jest doskonały” (I. Bodnar).",
+    "K. Jachira pytała o zarzut naruszenia swobody działalności gospodarczej."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Pominięcie praktyków: według F. Kaczyńskiego rząd nie uwzględnił „żadnej z 19 uwag Stowarzyszenia Inspektorów Pracy”."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec pracy z donosu do inspekcji pracy i rozrostu urzędów (M. Jakubiak)."
+   ]
+  },
+  {
+   "who": "Konfederacja, Demokracja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Ingerencja urzędnika w swobodę zawierania umów (wnioskowane)."
+   ]
+  }
+ ],
+ "67-10": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Kobieta musi mieć wybór; I. Hartwich: „Nikt nie ma prawa zmuszać kobiety do urodzenia dziecka z ciężką, nieodwracalną wadą płodu.”",
+    "Realizacja obietnicy odwrócenia skutków wyroku TK z 2020 r. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Zmiany są niekonstytucyjne; A. Górska: „to oczywiste łamanie prawa”.",
+    "Zamiast liberalizacji potrzebne jest, jak mówił Cz. Hoc, radykalne zwiększenie nakładów finansowych."
+   ]
+  },
+  {
+   "who": "Rozwój Plus, Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Ochrona życia także przy wadach płodu, zgodnie z wyrokiem TK (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Za (24 za, 5 przeciw, 1 wstrz.)",
+   "why": [
+    "Większość popiera powrót do przesłanki sprzed wyroku TK, a konserwatywna część klubu się temu sprzeciwia (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Prawo kobiet do decyzji i bezpieczeństwo zdrowotne, odwrócenie skutków wyroku TK (wnioskowane)"
+   ]
+  }
+ ],
+ "14-19": [
+  {
+   "who": "Lewica, Razem",
+   "pos": "Za",
+   "why": [
+    "Ograniczenie spekulacji podbijającej ceny mieszkań (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Za (124 za, 5 przeciw, 5 wstrzymało się)",
+   "why": [
+    "Hamowanie spekulacji (wnioskowane).",
+    "Były też wątpliwości: A. Adamczyk pytał, dlaczego obciążeni będą także kupujący „nie w celach spekulacyjnych”."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Za (30 za, 4 przeciw, 1 wstrzymał się)",
+   "why": [
+    "Przeciwdziałanie spekulacji mieszkaniami (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Przeciw",
+   "why": [
+    "Utrudnianie życia obywatelom: „taką absurdalną ustawę tutaj przygotowano” (K. Jachira)."
+   ]
+  },
+  {
+   "who": "KO, PSL, Polska 2050, Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Ryzyko uderzenia w zwykłych sprzedających i niechęć do nowych podatków (wnioskowane)."
+   ]
+  }
+ ],
+ "49-26": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Należne uznanie: „Ona się po prostu Ślązakom należy” (T. Głogowski).",
+    "„To akt sprawiedliwości i konsekwencji poszanowania faktów” (D. Jazłowiecka)."
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Wyraźne poparcie: klub „przaja tej ustawie” (A. Gomoła)."
+   ]
+  },
+  {
+   "who": "PSL, Lewica, Centrum, Razem",
+   "pos": "Za",
+   "why": [
+    "Ochrona regionalnej tożsamości i równe traktowanie z kaszubskim (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw (137 przeciw, 2 za, 1 wstrzymał się)",
+   "why": [
+    "Śląski jako dialekt polszczyzny i obawa o jedność narodową (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Rozwój Plus, Konfederacja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Podobne zastrzeżenia językowe i narodowe (wnioskowane)."
+   ]
+  }
+ ],
+ "67-37": [
+  {
+   "who": "PiS, Rozwój Plus, Konfederacja, Demokracja, Konfederacja KP",
+   "pos": "Za",
+   "why": [
+    "Ochrona przed ukrytą podwyżką podatków wskutek inflacji (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Ochrona realnych dochodów pracujących (wnioskowane)."
+   ]
+  },
+  {
+   "who": "KO, Lewica",
+   "pos": "Przeciw",
+   "why": [
+    "Koszt dla finansów publicznych i usług państwa (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Przeciw (13 przeciw, 1 za)",
+   "why": [
+    "Dyscyplina koalicyjna i troska o budżet (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Przeciw (15 przeciw, 9 za)",
+   "why": [
+    "Napięcie między lojalnością wobec rządu a poparciem dla niższych podatków (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Podzielony (7 za, 6 przeciw)",
+   "why": [
+    "Spór między ulgą dla podatników a kosztem dla budżetu (wnioskowane)."
+   ]
+  }
+ ],
+ "53-66": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Szybciej i prościej niż w sądzie, gdzie sprawa „trwa od kilku do kilkunastu miesięcy” (A. Hanajczyk).",
+    "Odciążenie sędziów (K. Habura)."
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Poparcie dla projektu: „Jako koło Razem popieramy ten projekt ustawy” (M. Stożek)."
+   ]
+  },
+  {
+   "who": "PSL, Lewica, Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Większa autonomia małżonków i sprawniejsze sądy (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Zarzut niekonstytucyjności: projekt „narusza wartości konstytucyjne, art. 18, który chroni małżeństwo i rodzinę, jak również art. 47” (C. Hoc)."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw (30 przeciw, 2 wstrzymało się, 1 za)",
+   "why": [
+    "Obawa o osłabienie trwałości małżeństwa (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw (12 przeciw, 2 za)",
+   "why": [
+    "W większości sprzeciw wobec ułatwiania rozwodów (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Demokracja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Ochrona instytucji małżeństwa (wnioskowane)."
+   ]
+  }
+ ],
+ "44-89": [
+  {
+   "who": "KO",
+   "pos": "Za (152 za, 1 przeciw)",
+   "why": [
+    "Ograniczenie otyłości i dodatkowe wpływy przy wysokim deficycie (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "Zrozumienie dla podwyżki, ale z zastrzeżeniem: „Szkoda jednak, że z tej regulacji wymyka się cała reszta produktów spożywczych” (K. Jachira)."
+   ]
+  },
+  {
+   "who": "PSL, Lewica, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Zdrowie publiczne i dochody budżetu (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus, Konfederacja, Demokracja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Kolejna danina podnosząca ceny, traktowana głównie jako sposób na łatanie budżetu (wnioskowane)."
+   ]
+  }
+ ],
+ "53-68": [
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Zarzuty naruszania praworządności i braku politycznej neutralności CBA; korupcję mają zwalczać instytucje neutralne politycznie (z uzasadnienia projektu).",
+    "Poseł KO Krzysztof Habura mówił o „przesłankach przemawiających za likwidacją tej agencji”."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "To polityczny odwet: „akt zemsty Donalda Tuska na instytucji, która łapała złodziei i łapówkarzy” (Paweł Hreniak, PiS).",
+    "Likwidacja ma ułatwić bezkarność: „aby wasi koledzy mogli bezkarnie kraść” (Filip Kaczyński, PiS)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Dystans zarówno wobec obecnego CBA, jak i sposobu jego zastąpienia (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Obawa, że rozproszenie zadań między inne służby osłabi walkę z korupcją (wnioskowane)."
+   ]
+  }
+ ],
+ "71-9": [
+  {
+   "who": "Lewica, KO, Razem",
+   "pos": "Za",
+   "why": [
+    "Wsparcie osób z niepełnosprawnościami jest pilniejsze niż wydatki Kancelarii (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za (13 za, 1 przeciw, 1 wstrzymujący się)",
+   "why": [
+    "Poparcie dla przesunięcia pieniędzy na cele społeczne (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Obrona budżetu Prezydenta przed cięciami uznawanymi za polityczne (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Przeciw (28 przeciw, 3 za, 1 wstrzymujący się)",
+   "why": [
+    "Większość nie poparła poprawki koalicjanta, prawdopodobnie by uniknąć tak dużego cięcia i sporu z Prezydentem (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Przeciw (9 przeciw, 4 za)",
+   "why": [
+    "Różnice co do skali lub sposobu cięcia (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec tego przesunięcia w budżecie (wnioskowane)."
+   ]
+  }
+ ],
+ "6-14": [
+  {
+   "who": "KO, Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Prawo do decydowania o sobie i swoim rodzicielstwie.",
+    "Przywrócenie normalności po zmianach z 2017 r.",
+    "Polska 2050 zarzuca przeciwnikom hipokryzję w argumencie o piętnastolatkach."
+   ]
+  },
+  {
+   "who": "Lewica, Razem",
+   "pos": "Za",
+   "why": [
+    "Polki powinny mieć taki dostęp jak kobiety w niemal całej Europie.",
+    "Odpowiedź na postulaty strajków kobiet; Razem poparło ustawę mimo zastrzeżeń do zmian w art. 96 Prawa farmaceutycznego."
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Za (23 za, 7 przeciw)",
+   "why": [
+    "Oficjalnie klub poparł projekt; sprzeciw części posłów ma podłoże światopoglądowe (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw (127 przeciw, 1 wstrz.)",
+   "why": [
+    "Narusza konstytucyjną ochronę życia od poczęcia.",
+    "Da piętnastolatkom dostęp do pigułki, którą klub uważa za wczesnoporonną."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Zarzut populizmu; jako rozsądniejszą opcję wskazywano sprzedaż bez recepty dopiero od 18 lat."
+   ]
+  },
+  {
+   "who": "Konfederacja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Brak wystarczającej ochrony kobiet.",
+    "Zdaniem Konfederacji to krok ku traktowaniu aborcji jak antykoncepcji."
+   ]
+  },
+  {
+   "who": "Demokracja",
+   "pos": "Przeciw",
+   "why": [
+    "Pigułka ma działanie wczesnoporonne."
+   ]
+  }
+ ],
+ "37-60": [
+  {
+   "who": "KO, PSL, Lewica, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Dotychczasowa liberalizacja nie wystarcza dla bezpieczeństwa energetycznego, a części gotowych planów miejscowych nie da się wykorzystać (z uzasadnienia projektu)."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "To dobra zmiana: „Powitajmy dobre zmiany i nie walczmy więcej z wiatrakami” (Klaudia Jachira)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Efekty przyjdą późno: nowe wiatraki w miksie „najwcześniej za 5, a prawdopodobnie dopiero za 7 lat” (Małgorzata Golińska).",
+    "Ustawa ma szkodzić polskiej wsi (Kazimierz Gwiazdowski)."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Zmiana jest zbędna: „Ustawa funkcjonuje i można budować wiatraki. Nie trzeba jej zmieniać” (Ryszard Bartosik).",
+    "Nie należy na siłę wspierać technologii, „która dzisiaj już nie jest nowoczesna” (Marcin Gwóźdź)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Ochrona mieszkańców i właścicieli nieruchomości, sceptycyzm wobec wspierania OZE (wnioskowane)."
+   ]
+  }
+ ],
+ "1-40": [
+  {
+   "who": "KO, PSL, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Projekt „potrzebny, pożyteczny i oczekiwany przez dziesiątki tysięcy Polaków” (Krzysztof Habura, KO).",
+    "Niepłodność dotyka wielu osób, a kryzys demograficzny uzasadnia finansowanie (z uzasadnienia projektu)."
+   ]
+  },
+  {
+   "who": "Lewica",
+   "pos": "Za",
+   "why": [
+    "Wsparcie dla wszystkich „niezależnie od tego, gdzie mieszkają i jaki jest stan ich konta” (Daria Gosek-Popiołek)."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "In vitro to „właściwa forma leczenia niepłodności” (Klaudia Jachira)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw (78 przeciw, 34 wstrzymujących się, 15 za)",
+   "why": [
+    "Niespójność zwolenników, którzy powołują się na demografię, a zarazem „propagują upowszechnienie aborcji” (Czesław Hoc).",
+    "Obawy o to, „na co będą wykorzystywane te pieniądze” (Barbara Bartuś)."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Podzielony (14 przeciw, 12 wstrzymujących się, 5 za)",
+   "why": [
+    "Spór między zastrzeżeniami etycznymi a poparciem dla pomocy niepłodnym parom (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Zdaniem Konrada Berkowicza popierający projekt źle zaczynają, a obiecana zmiana okazuje się pozorna.",
+    "Sprzeciw wobec nowych wydatków budżetowych (wnioskowane)."
+   ]
+  }
+ ],
+ "41-29": [
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "„Przywróćmy oryginalne CPK” (Marcin Horała, Rozwój Plus).",
+    "Projekt daje „jedyną szansę” na realizację ambitnych planów (Marek Gróbarczyk, PiS)."
+   ]
+  },
+  {
+   "who": "KO",
+   "pos": "Przeciw",
+   "why": [
+    "Inwestycja jest potrzebna, „ale w konsensusie” (Krzysztof Grabczuk)."
+   ]
+  },
+  {
+   "who": "PSL, Lewica",
+   "pos": "Przeciw",
+   "why": [
+    "Poparcie dla rządowej wersji inwestycji (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja, Razem",
+   "pos": "Za",
+   "why": [
+    "Chęć ustawowego zagwarantowania budowy CPK w szerszym zakresie (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Podzielony (5 za, 5 przeciw, 3 wstrzymujących się)",
+   "why": [
+    "Rozdźwięk między lojalnością koalicyjną a gotowością do dalszych prac nad projektem (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Podzielony (8 wstrzymujących się, 4 za, 3 przeciw)",
+   "why": [
+    "Jak wyżej, z przewagą unikania jednoznacznego stanowiska (wnioskowane)."
+   ]
+  }
+ ],
+ "30-16": [
+  {
+   "who": "KO, PSL, Lewica, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Pełniejsza realizacja konstytucyjnego zakazu dyskryminacji i zaleceń międzynarodowych (z uzasadnienia projektu)."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "Zmiana „jest oczywiście potrzebna” (Klaudia Jachira).",
+    "Brak karalności mowy nienawiści ma realne, dramatyczne skutki (Izabela Bodnar)."
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Odpowiedź na dramatyczne wydarzenia, do których dochodzi „praktycznie codziennie na ulicach polskich miast”; koło zgłosiło też własne poprawki (Marta Stożek)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus, Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Zagrożenie dla wolności słowa i ryzyko karania za poglądy (wnioskowane)."
+   ]
+  }
+ ],
+ "39-156": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Pomoc się opłaca: „każda złotówka wydana tu na pomoc państwa wraca do nas po trzykroć” (Patryk Jaskulski)."
+   ]
+  },
+  {
+   "who": "PSL, Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Wykonanie decyzji Rady UE o przedłużeniu ochrony czasowej (wnioskowane na podstawie uzasadnienia)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw (81 przeciw, 48 wstrzymujących się)",
+   "why": [
+    "Klub chce „stopniowego wygaszania tej ustawy” i ochrony czasowej (Paweł Hreniak)."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw (23 przeciw, 11 wstrzymujących się, 1 za)",
+   "why": [
+    "Programy, które po 3,5 roku trzeba nadal prowadzić, są błędne (Marek Jakubiak).",
+    "Apel o „partnerską współpracę i zdrowy rozsądek” (Marcin Gwóźdź)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec dalszych przywilejów i kosztów pomocy dla cudzoziemców (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Demokracja",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Stanowisko pośrednie między pomocą a jej wygaszaniem (wnioskowane)."
+   ]
+  }
+ ],
+ "40-50": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Rząd uszczelnia system i eliminuje nadużycia, które wynikały z braku zabezpieczeń za poprzedniej władzy (Patryk Jaskulski)."
+   ]
+  },
+  {
+   "who": "PSL, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Weryfikacja świadczeń przy jednoczesnym przedłużeniu pomocy dla Ukraińców (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Lewica",
+   "pos": "Za",
+   "why": [
+    "Poparcie w ramach koalicji i dla przedłużenia ochrony Ukraińców (wnioskowane).",
+    "W klubie padała też ostra krytyka: zmiany w 800+ „uderzą przede wszystkim w ukraińskie dzieci” (Daria Gosek-Popiołek)."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "Klaudia Jachira pytała, czemu warunek pracy ma dotyczyć tylko cudzoziemców, i chciała objąć nim wszystkich rodziców."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Odrzucono sześć poprawek PiS, uznanych przez klub za istotne dla Polaków (Paweł Hreniak)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Ograniczenia są zbyt słabe, a pomoc dla cudzoziemców nadal zbyt szeroka (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Sprzeciw wobec różnicowania dzieci przy jednoczesnej potrzebie przedłużenia ochrony Ukraińców (wnioskowane)."
+   ]
+  }
+ ],
+ "43-57": [
+  {
+   "who": "KO, PSL, Lewica, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Cierpienie zwierząt na fermach, udokumentowane nieprawidłowości i społeczne poparcie dla zakazu (z uzasadnienia projektu)."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "Projekt „może łączyć, a nie dzielić” (Klaudia Jachira)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Podzielony (81 za, 42 przeciw, 13 wstrzymujących się)",
+   "why": [
+    "Za: wrażliwość na los zwierząt, od dawna deklarowana przez Jarosława Kaczyńskiego (wnioskowane).",
+    "Przeciw: obrona hodowców, miejsc pracy i interesów wsi (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Podzielony (18 za, 13 przeciw, 5 wstrzymujących się)",
+   "why": [
+    "Podobny spór między ochroną zwierząt a interesem hodowców (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Obrona wolności gospodarczej i własności; zakaz przeniesie produkcję za granicę (wnioskowane)."
+   ]
+  }
+ ],
+ "39-47": [
+  {
+   "who": "KO, PSL, Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Większa elastyczność pomaga obsadzić etaty specjalistów, zwłaszcza przy niewielkiej liczbie godzin (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja, Konfederacja KP",
+   "pos": "Za",
+   "why": [
+    "Swoboda umów i mniej ograniczeń dla szkół niepublicznych (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Ryzyko wypychania nauczycieli z etatów i osłabienia opieki nad uczniami; także logika opozycji (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Lewica",
+   "pos": "Przeciw (14 przeciw, 3 za)",
+   "why": [
+    "Większość broni stabilnego zatrudnienia i sprzeciwia się umowom śmieciowym, mniejszość poparła koalicję (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec zatrudniania poza Kodeksem pracy (wnioskowane)."
+   ]
+  }
+ ],
+ "40-122": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Limit miał uderzyć w samorządowców niezależnych od PiS. Piotr Głowski: „zmiana ustawowa miała usunąć niezależnych i niepokornych”.",
+    "O władzy w gminie powinni decydować wyborcy (argument autorów projektu)."
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Za",
+   "why": [
+    "Wyborcy powinni móc ponownie wybrać sprawdzonego włodarza (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Dwukadencyjność powinna obowiązywać podobnie jak w przypadku prezydenta kraju (Barbara Bartuś)."
+   ]
+  },
+  {
+   "who": "Rozwój Plus, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Limit zapobiega utrwalaniu lokalnych układów (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Lewica",
+   "pos": "Za (12 za, 3 przeciw)",
+   "why": [
+    "Większość poparła dalsze prace razem z koalicją (wnioskowane).",
+    "Daria Gosek-Popiołek: „w demokracji ważne są mechanizmy zapobiegające monopolizacji władzy”."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za (12 za, 3 przeciw)",
+   "why": [
+    "Większość za wolnym wyborem mieszkańców (wnioskowane).",
+    "Klaudia Jachira uznała zniesienie limitu za „krok wstecz dla Polski samorządowej”."
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Za (12 za, 2 przeciw)",
+   "why": [
+    "Większość poszła z koalicją (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw (11 przeciw, 3 wstrzymało się, 2 za)",
+   "why": [
+    "Przeważa obawa przed zabetonowaniem władzy lokalnej (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Marta Stożek: „Wyrzućmy ten szkodliwy projekt do kosza.”"
+   ]
+  }
+ ],
+ "58-53": [
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Jednolite krajowe minimum zamiast rozproszonych przepisów i różnych statutów (argument autorów projektu).",
+    "Uczniowie potrzebują realnej ochrony przed naruszeniami ich praw (argument autorów projektu)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Osłabienie autorytetu nauczycieli i dyscypliny, więcej biurokracji (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja, Konfederacja KP, Demokracja",
+   "pos": "Przeciw",
+   "why": [
+    "Nadmierna ingerencja państwa w szkołę i prawa rodziców, kolejne urzędy (wnioskowane)."
+   ]
+  }
+ ],
+ "16-12": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Krzysztof Habura: ustawa „uzdrowi Trybunał Konstytucyjny, wyzwoli go z politycznego nacisku”."
+   ]
+  },
+  {
+   "who": "PSL, Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Zakończenie kryzysu, w tym udziału osób nieuprawnionych w orzekaniu, i odbudowa zaufania (argument autorów projektu)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Filip Kaczyński: to rozwiązania „demontujące obecny Trybunał Konstytucyjny”."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Paweł Jabłoński: „Chcecie partyjnej kontroli nad trybunałem”."
+   ]
+  },
+  {
+   "who": "Konfederacja, Konfederacja KP, Demokracja",
+   "pos": "Przeciw",
+   "why": [
+    "Obawa, że jedno polityczne przejęcie Trybunału zastąpi drugie (wnioskowane)."
+   ]
+  }
+ ],
+ "54-27": [
+  {
+   "who": "KO, PSL, Lewica, Centrum, Razem",
+   "pos": "Za",
+   "why": [
+    "Ochrona prawa do rzetelnego procesu i prywatności (argument autorów projektu).",
+    "O wykorzystaniu materiałów z kontroli operacyjnej powinien decydować sąd, a nie prokurator (argument autorów projektu)."
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Michał Gramatyka: „To jest dyskusja o wolności.”"
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Barbara Bartuś wskazywała, że złe prawo można eliminować przez współpracę i poprawę funkcjonowania sądów."
+   ]
+  },
+  {
+   "who": "Rozwój Plus, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Ryzyko, że sprawcy unikną kary mimo mocnych dowodów (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Poparcie dla ochrony przed nadużyciami służb przy zastrzeżeniach do kształtu przepisów (wnioskowane)."
+   ]
+  }
+ ],
+ "27-15": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Wyjściem z pata jest powierzenie decyzji sędziom Izby Karnej, Cywilnej oraz Pracy i Ubezpieczeń Społecznych (Krzysztof Habura)."
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Michał Gramatyka: „Chcemy legalnie potwierdzić ważność wyboru prezydenta Rzeczypospolitej.”",
+    "Adam Gomoła nie widział problemu w incydentalnym charakterze ustawy."
+   ]
+  },
+  {
+   "who": "PSL, Centrum, Razem",
+   "pos": "Za",
+   "why": [
+    "Uniknięcie sporu o skuteczność rozstrzygnięcia i zapewnienie stabilności państwa (argument autorów projektu)."
+   ]
+  },
+  {
+   "who": "Lewica",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Zastrzeżenia do kompromisu, który nie rozwiązuje problemu statusu sędziów (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Barbara Bartuś: koalicja „po prostu nie uznaje demokracji, nie uznaje wyników wyborów co do zasady”.",
+    "Marek Gróbarczyk nazwał te rozwiązania szkodliwymi dla państwa."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Paweł Jabłoński: ustawa Hołowni była fatalna, a koalicja jeszcze ją pogorszyła."
+   ]
+  },
+  {
+   "who": "Konfederacja, Konfederacja KP, Demokracja",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec zmiany reguł tuż przed wyborami (wnioskowane)."
+   ]
+  }
+ ],
+ "43-36": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Dobrowolna forma głosowania, która ułatwia udział i może podnieść frekwencję (argument autorów projektu)."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "Klaudia Jachira: ustawa daje szansę udziału w wyborach milionom Polaków za granicą."
+   ]
+  },
+  {
+   "who": "PSL, Lewica, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Łatwiejszy dostęp do wyborów (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Filip Kaczyński: projekt „pokazuje prawdziwe intencje koalicji 13 grudnia”.",
+    "Obawy o tajność głosowania i fałszerstwa (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Rozwój Plus, Konfederacja, Konfederacja KP, Demokracja",
+   "pos": "Przeciw",
+   "why": [
+    "Ryzyko nadużyć i słabsza kontrola nad kartami do głosowania (wnioskowane)."
+   ]
+  }
+ ],
+ "68-63": [
+  {
+   "who": "KO, PSL, Lewica, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Każdy mandat i głos powinien mieć równą wagę.",
+    "Podział mandatów będzie sprawiedliwszy i bliższy zasadzie proporcjonalności.",
+    "Polska 2050 zaznacza, że projekt nie jest doskonały."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "Głos w dużym mieście powinien znaczyć tyle samo co w małej miejscowości.",
+    "W klubie padła też wątpliwość, czy bez zabezpieczeń przed manipulacją nie lepiej zostawić kontrolę Sejmowi."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Za (38 za, 1 przeciw)",
+   "why": [
+    "Umiarkowana życzliwość ze względów merytorycznych i demograficznych, bez dyscypliny w klubie."
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Wyrównanie siły głosu wyborców (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "To majstrowanie przy prawie wyborczym, które ma zapewnić większość obozowi Donalda Tuska."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Widzi potrzebę aktualizacji norm przedstawicielstwa, ale do tego rozwiązania podchodzi sceptycznie."
+   ]
+  },
+  {
+   "who": "Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Kilkanaście lub więcej okręgów straciłoby mandaty, a inne zostałyby wzmocnione."
+   ]
+  },
+  {
+   "who": "Demokracja",
+   "pos": "Przeciw",
+   "why": [
+    "Obawa przed oddaniem rządowi wpływu na podział mandatów (wnioskowane)."
+   ]
+  }
+ ],
+ "62-80": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Danuta Jazłowiecka: „projekt wyraża szacunek dla wyborców i profesjonalizm”."
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Michał Gramatyka zapowiedział poparcie i aktywny udział w dalszych pracach: „Nie rozumiem wniosków o odrzucenie.”"
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "Poparcie dalszych prac, choć Klaudię Jachirę niepokoiło powierzenie ministrowi sprawiedliwości wyznaczania sędziów do okręgowych komisji wyborczych."
+   ]
+  },
+  {
+   "who": "PSL, Lewica",
+   "pos": "Za",
+   "why": [
+    "Większy profesjonalizm administracji wyborczej i zaufanie do wyników (argument autorów projektu)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Powrót do rozwiązań sprzed 2018 r. cofa zabezpieczenia wprowadzone za rządów PiS (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja, Konfederacja KP, Demokracja",
+   "pos": "Przeciw",
+   "why": [
+    "Obawa o wzrost wpływu rządzących na komisje (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Zastrzeżenia do kształtu proponowanych rozwiązań (wnioskowane)."
+   ]
+  }
+ ],
+ "63-44": [
+  {
+   "who": "KO",
+   "pos": "Przeciw",
+   "why": [
+    "Maria Małgorzata Janyska: projekt „nie wnosi on nic w kwestii wzmacniania bezpieczeństwa państwa”."
+   ]
+  },
+  {
+   "who": "PSL, Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Ustawa krajowa nie jest właściwym lub skutecznym narzędziem wobec prawa unijnego (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Za",
+   "why": [
+    "Paweł Hreniak: „Z szacunku dla inicjatywy obywatelskiej i zaangażowania w nią tylu osób należy podjąć pracę nad tym projektem.”",
+    "Norbert Jakub Kaczmarczyk wzywał: „Przyznajcie się do błędu i procedujcie nad tą ustawą.”"
+   ]
+  },
+  {
+   "who": "Rozwój Plus, Konfederacja, Konfederacja KP, Demokracja",
+   "pos": "Za",
+   "why": [
+    "Sprzeciw wobec przymusowej relokacji i obrona suwerenności w polityce migracyjnej (wnioskowane)."
+   ]
+  }
+ ],
+ "49-34": [
+  {
+   "who": "PiS",
+   "pos": "Za",
+   "why": [
+    "Obywatelstwo powinno być nagrodą za prawdziwą integrację, a nie czymś przyznawanym automatycznie."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "Potrzeba ostrzejszych kryteriów dla cudzoziemców (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Za",
+   "why": [
+    "Dobry kierunek, choć zmiany są dużo za słabe."
+   ]
+  },
+  {
+   "who": "Demokracja, Konfederacja KP",
+   "pos": "Za",
+   "why": [
+    "Poparcie dla projektu; według Demokracji wzmacnia on rangę obywatelstwa."
+   ]
+  },
+  {
+   "who": "KO",
+   "pos": "Przeciw",
+   "why": [
+    "To kopia projektu rządowego z nietrafionymi dodatkami, podczas gdy rząd już zajmuje się sprawą.",
+    "Ostra krytyka uzasadnienia projektu."
+   ]
+  },
+  {
+   "who": "Lewica, Centrum",
+   "pos": "Przeciw",
+   "why": [
+    "Zamiast wykluczania potrzebna jest oparta na faktach debata o integracji."
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Przeciw",
+   "why": [
+    "Zgoda, że obywatelstwa nie należy przyznawać zbyt szybko, ale trzeba uwzględnić więcej aspektów interesu państwa."
+   ]
+  },
+  {
+   "who": "Polska 2050, Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec projektu w tym kształcie (wnioskowane)."
+   ]
+  }
+ ],
+ "39-131": [
+  {
+   "who": "KO, PSL, Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Szpitale mają się uzupełniać zamiast konkurować: „żeby nie konkurować o kontrakt z Narodowym Funduszem Zdrowia, nie konkurować o lekarzy, o pielęgniarki” (Marek Hok, KO).",
+    "Oferta ma odpowiadać lokalnym potrzebom i kadrom, a reforma realizuje kamień milowy KPO (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Lewica",
+   "pos": "Za (16 za, 2 wstrzymujące się)",
+   "why": [
+    "Popiera porządkowanie sieci szpitali jako część programu koalicji (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus, Demokracja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Zagrożenie dla „poczucia bezpieczeństwa zdrowotnego obywateli Polski powiatowej” (Czesław Hoc, PiS).",
+    "Obawa przed likwidacją oddziałów w mniejszych szpitalach (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Reorganizacja nie rozwiązuje problemów finansowania i zarządzania w ochronie zdrowia (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Obawa, że konsolidacja posłuży cięciom i ograniczy dostęp do leczenia (wnioskowane)."
+   ]
+  }
+ ],
+ "28-17": [
+  {
+   "who": "KO, PSL, Polska 2050, Centrum",
+   "pos": "Za",
+   "why": [
+    "Jawność płac to większa sprawiedliwość i równość, szczególnie dla kobiet.",
+    "Projekt jest zasadny i potrzebny."
+   ]
+  },
+  {
+   "who": "Lewica, Razem",
+   "pos": "Za",
+   "why": [
+    "Dobry kierunek w walce z luką płacową i dyskryminacją.",
+    "Sam projekt wymaga jednak dopracowania."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Projekt jest źle napisany i nie zapewnia przejrzystości, którą zapowiada.",
+    "W debacie klub deklarował, że nie wnosi o odrzucenie i chce nad nim pracować, mimo to zagłosował przeciw projektowi."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Zastrzeżenia do jakości projektu i nowych obowiązków dla pracodawców (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Narusza swobodę umów."
+   ]
+  },
+  {
+   "who": "Demokracja",
+   "pos": "Przeciw",
+   "why": [
+    "W tym kształcie mocno zaszkodzi rynkowi pracy."
+   ]
+  },
+  {
+   "who": "Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec ingerencji państwa w relacje pracodawcy z pracownikiem (wnioskowane)."
+   ]
+  }
+ ],
+ "61-30": [
+  {
+   "who": "KO (150 za, 1 wstrzymujący się), PSL (31 za, 1 wstrzymujący się), Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "O awansie mają decydować „kompetencje, doświadczenie zawodowe i uczciwe zasady” (Klaudia Jachira, Centrum).",
+    "Trzeba wdrożyć dyrektywę i zwiększyć udział kobiet we władzach firm (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus, Konfederacja, Demokracja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "„Ograniczanie swobody działalności gospodarczej i narzucanie sztucznych parytetów to jest po prostu szaleństwo” (Barbara Bartuś, PiS)."
+   ]
+  }
+ ],
+ "61-40": [
+  {
+   "who": "PiS, Rozwój Plus, Demokracja, Konfederacja KP",
+   "pos": "Za",
+   "why": [
+    "PiS wnosiło o poparcie projektu i szybkie prace w komisji.",
+    "Obowiązek to zbędna, ideologiczna ingerencja w język i swobodę pracodawców (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Za",
+   "why": [
+    "„Głupie i ideologiczne przepisy należy uchylać jak najszybciej” (W. Tumanowicz)."
+   ]
+  },
+  {
+   "who": "KO",
+   "pos": "Przeciw",
+   "why": [
+    "Na uchylenie przepisów jest za wcześnie, bo nie można jeszcze ocenić ich faktycznych skutków (B. Lisowska).",
+    "Neutralne nazwy mają przeciwdziałać dyskryminacji w rekrutacji (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Przeciw",
+   "why": [
+    "Nie ma zdroworozsądkowego powodu, by teraz „wywracać do góry nogami” te przepisy (M. Orliński)."
+   ]
+  },
+  {
+   "who": "Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Projekt szuka problemu tam, gdzie go nie ma (B. Oliwiecka, Centrum).",
+    "Przepisy wspierają równe traktowanie kandydatów (wnioskowane)."
+   ]
+  }
+ ],
+ "45-24": [
+  {
+   "who": "KO, Lewica, Razem",
+   "pos": "Za",
+   "why": [
+    "Szkoła jest skostniała i wymaga zmian (M. Kołodziejczak, KO).",
+    "Reforma ma wzmocnić sprawczość uczniów, poprawić ich stan psychofizyczny i lepiej przygotować ich na przyszłość (A. Krzemiński, KO).",
+    "Lewica uznaje kierunek zmian za bardzo dobry."
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Za",
+   "why": [
+    "Klub zadeklarował poparcie dla ustawy w całości."
+   ]
+  },
+  {
+   "who": "Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Polską szkołę trzeba reformować (K. Jachira, Centrum).",
+    "Ustawa daje samorządom więcej swobody w nadzorze nad oświatą, choć nie rozwiązuje głównego problemu (B. Romowicz, Polska 2050)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Projekt jest szkodliwy i oznacza dalsze psucie polskiej edukacji.",
+    "Kolejne reformy wprowadzają chaos i są nietrwałe (M. Porzucek, PiS)."
+   ]
+  },
+  {
+   "who": "Konfederacja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "To „psucie polskiej edukacji” (W. Tumanowicz).",
+    "Korona chciała odrzucenia projektu i złożyła 54 poprawki, by ograniczyć jego skutki."
+   ]
+  },
+  {
+   "who": "Demokracja",
+   "pos": "Przeciw",
+   "why": [
+    "Ustawa nie poprawia jakości nauczania, nie zmniejsza biurokracji i nie wspiera nauczycieli."
+   ]
+  }
+ ],
+ "54-33": [
+  {
+   "who": "KO, Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "„Ustawa jest dobra, potrzebna i mam nadzieję, że będzie realnym początkiem zmian” (Klaudia Jachira, Centrum).",
+    "Lewica i Razem otwarcie poparły projekt; celem jest skuteczniejsza ochrona rzeki (cel wnioskowany)."
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Wstrzymał się (28 wstrzymujących się, 2 za)",
+   "why": [
+    "Prawdopodobnie obawy o skutki dla rolnictwa, gospodarki wodnej i żeglugi (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus, Konfederacja, Demokracja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "PiS złożył wniosek o odrzucenie projektu w pierwszym czytaniu (Małgorzata Golińska).",
+    "„Popieram odrzucenie tego idiotyzmu w pierwszym czytaniu” (Marek Jakubiak, Rozwój Plus)."
+   ]
+  }
+ ],
+ "30-19": [
+  {
+   "who": "PiS, Rozwój Plus, Konfederacja KP",
+   "pos": "Za",
+   "why": [
+    "Niższy VAT ma obniżyć ceny i ulżyć domowym budżetom (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Za",
+   "why": [
+    "Popiera obniżki podatków co do zasady (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "VAT na żywność najmocniej obciąża mniej zamożnych (wnioskowane)."
+   ]
+  },
+  {
+   "who": "KO (149 przeciw, 1 za), PSL, Lewica, Centrum, Polska 2050",
+   "pos": "Przeciw",
+   "why": [
+    "PiS sam podnosił podatki: „za waszych rządów, 22 razy podnosiliście podatki” (Krzysztof Grabczuk, KO).",
+    "Brak źródła finansowania: „Jak chcecie załatać tę dziurę?” (Izabela Bodnar, Centrum, o koszcie trzech obniżek szacowanym na 17 mld zł).",
+    "„Nie uprawiajcie taniego populizmu i rozdawnictwa” (Klaudia Jachira, Centrum)."
+   ]
+  },
+  {
+   "who": "Demokracja",
+   "pos": "Nie głosowali",
+   "why": []
+  }
+ ],
+ "66-106": [
+  {
+   "who": "KO, PSL, Lewica, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "„Ta ustawa to prosty gest solidarności, dostrzeżenie tego, że praca artystyczna jest ważna” (Daria Gosek-Popiołek, Lewica).",
+    "Dopłaty mają uzupełnić luki w ubezpieczeniu osób z nieregularnymi dochodami (wnioskowane z uzasadnienia projektu)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw (131 przeciw, 5 za, 1 wstrzymujący się)",
+   "why": [
+    "„Nie jesteśmy w stanie poprzeć przedstawionego projektu ustawy w tym kształcie” (Norbert Kaczmarczyk)."
+   ]
+  },
+  {
+   "who": "Rozwój Plus (35 przeciw, 1 wstrzymujący się), Konfederacja, Demokracja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec finansowania przywileju jednej grupy zawodowej z publicznych pieniędzy (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Przeciw (6 przeciw, 3 za, 1 wstrzymujący się)",
+   "why": [
+    "Za: to ustawa „godnościową, zabezpieczającą artystów o najniższych dochodach” (Klaudia Jachira).",
+    "Przeciw: prawdopodobnie wątpliwości co do kosztów i osobnych zasad dla jednego zawodu (wnioskowane)."
+   ]
+  }
+ ],
+ "43-49": [
+  {
+   "who": "KO (146 za, 1 przeciw), PSL, Lewica, Centrum (13 za, 1 wstrzymujący się), Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Ograniczenie wykorzystywania fundacji do unikania podatków (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus (35 przeciw, 2 wstrzymujące się), Konfederacja, Demokracja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Zmiana zasad niedługo po wprowadzeniu fundacji podważa stabilność prawa i zaufanie firm rodzinnych (wnioskowane).",
+    "Sprzeciw wobec zwiększania obciążeń podatkowych (wnioskowane)."
+   ]
+  }
+ ],
+ "29-7": [
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Wyższa cena ma ograniczać palenie i używanie e-papierosów, zwłaszcza wśród młodzieży. (wnioskowane)",
+    "Dodatkowe wpływy do budżetu. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw (przeciw 131, za 2, wstrz. 1)",
+   "why": [
+    "Filip Kaczyński: „Podsumowując, w imieniu Klubu Parlamentarnego Prawo i Sprawiedliwość deklaruję dalszy sprzeciw wobec niniejszej ustawy.”",
+    "Obciążenie konsumentów i ryzyko wzrostu szarej strefy. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw (przeciw 37, za 1)",
+   "why": [
+    "Sprzeciw opozycji wobec podwyżki podatku. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec podnoszenia podatków i ingerencji państwa w wybory dorosłych. (wnioskowane)"
+   ]
+  }
+ ],
+ "32-35": [
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Łukasz Horbatowski (KO): „My umożliwiamy samorządom gospodarowanie transportem w tej strefie.”",
+    "Opłaty pomagają ograniczać ruch i zwiększać rotację miejsc w centrach. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Przeciw (w PiS 1 wstrz.)",
+   "why": [
+    "Wyższe koszty dla kierowców, szczególnie dojeżdżających spoza miasta. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec nowych obciążeń i utrudniania korzystania z samochodu. (wnioskowane)"
+   ]
+  }
+ ],
+ "54-30": [
+  {
+   "who": "KO, PSL, Lewica, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Mniej barier i formalności dla właścicieli oraz nabywców ziemi. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "Klaudia Jachira: „Projekt tej ustawy to zaledwie kosmetyka, ale potrzebna.”"
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Obawa przed wyprzedażą. Marek Gróbarczyk: „I proszę być pewnym, że rolnicy zaprotestują przeciw takiemu działaniu, bo to dąży do tego samego: niekontrolowanej wyprzedaży polskiej ziemi.”",
+    "Obawa przed koncentracją ziemi i obcym kapitałem. Czesław Hoc: „Promujecie agroholdingi, agrokorporacje. Nie kłaniajcie się interesom Niemiec, interesom zachodnim.”"
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Ochrona polskiej ziemi i gospodarstw rodzinnych. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw (przeciw 13, za 1)",
+   "why": [
+    "Obawa przed przejmowaniem ziemi przez zagraniczne podmioty. (wnioskowane)"
+   ]
+  }
+ ],
+ "52-30": [
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Mniej biurokracji i kosztów dla firm, zgodnie z łagodzeniem wymogów w UE. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Za",
+   "why": [
+    "Każde ograniczenie obowiązków sprawozdawczych odciąża przedsiębiorców. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Prawdopodobnie zastrzeżenia do zakresu lub sposobu wprowadzenia zmian albo sprzeciw wobec całego rządowego pakietu; dane nie pokazują powodu. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Firmy powinny ujawniać swój wpływ na środowisko i pracowników. (wnioskowane)"
+   ]
+  }
+ ],
+ "65-82": [
+  {
+   "who": "KO, PSL, Lewica",
+   "pos": "Za (KO: za 145, przeciw 4; PSL: za 30, przeciw 1; Lewica: za 18, przeciw 2)",
+   "why": [
+    "Egzekucja jest mało skuteczna i kosztowna, a odzyskiwane kwoty pokrywają głównie koszty i odsetki. (wnioskowane z uzasadnienia projektu)"
+   ]
+  },
+  {
+   "who": "Centrum, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Zamknięcie bardzo starych spraw i odciążenie dłużników oraz ZUS. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Za",
+   "why": [
+    "Deregulacja i ulga dla przedsiębiorców. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw (przeciw 140, wstrz. 1)",
+   "why": [
+    "Umorzenie może być niesprawiedliwe wobec tych, którzy płacili składki. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Prawdopodobnie poparcie dla ulgi przy wątpliwościach, kto na niej skorzysta. (wnioskowane)"
+   ]
+  }
+ ],
+ "60-31": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Dotychczasowe przepisy o mobbingu i dyskryminacji budziły wiele wątpliwości interpretacyjnych.",
+    "Przemoc w pracy wymaga odpowiednich zabezpieczeń."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Popiera realne wzmocnienie ochrony, a E. Leniart chwaliła zniesienie wymogu udowodnienia rozstroju zdrowia.",
+    "Zgłaszano pytania o równowagę proponowanych rozwiązań."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Zmiany mogą okazać się bardziej kosmetyczne niż skuteczne; potrzebne są rozwiązania kompleksowe i powszechne."
+   ]
+  },
+  {
+   "who": "PSL, Lewica, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Projekt długo wyczekiwany, a według Lewicy to przepisy „na miarę XXI w.”"
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "Poparł ustawę, choć S. Ćwik krytykował liczne ocenne i nieostre sformułowania."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Brak równowagi między ochroną pracowników a bezpieczeństwem prawnym pracodawców."
+   ]
+  }
+ ],
+ "59-28": [
+  {
+   "who": "KO, Lewica, PSL, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Państwo musi reagować na to zjawisko.",
+    "Trzeba chronić dzieci, młodzież i osoby pokrzywdzone przed przemocą w sieci."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Za",
+   "why": [
+    "Domagał się „twardej, bezkompromisowej odpowiedzialności karnej dla patostreamerów czy patocelebrytów”."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "Popiera uregulowanie problemu, ostateczną decyzję uzależniał w debacie od poprawek."
+   ]
+  },
+  {
+   "who": "Rozwój Plus, Razem",
+   "pos": "Za",
+   "why": [
+    "Ochrona nieletnich przed brutalnymi treściami (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw (15 przeciw, 1 wstrzymujący się)",
+   "why": [
+    "Chce walczyć z patostreamingiem, ale nie za pomocą tego projektu.",
+    "Możliwe obawy o zbyt szerokie przepisy i wolność słowa (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Uzależniała poparcie od usunięcia ryzyk, które wskazał S. Zawiślak."
+   ]
+  }
+ ],
+ "71-5": [
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050",
+   "pos": "Przeciw (w KO 1 wstrz.)",
+   "why": [
+    "Koalicja kwestionuje legalność obecnego funkcjonowania TK. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "TK to organ konstytucyjny i musi mieć pieniądze na działanie. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Wstrzymał się (wstrz. 13, przeciw 1)",
+   "why": [
+    "Dystans wobec obu stron sporu o TK. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Prawdopodobnie sprzeciw zarówno wobec obecnego stanu TK, jak i usuwania go z budżetu. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-121": [
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Przygotowanie asystencji dla osób z niepełnosprawnościami wymaga zapewnionych pieniędzy już w 2027 r. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus, Konfederacja",
+   "pos": "Za (w Konfederacji 1 przeciw)",
+   "why": [
+    "Poparcie dla pomocy osobom z niepełnosprawnościami i okazja do pokonania rządu w głosowaniu. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Za (za 12, przeciw 1)",
+   "why": [
+    "Poparcie dla asystencji mimo odmiennego stanowiska większości koalicji. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Lewica, Centrum",
+   "pos": "Przeciw (w KO i Centrum po 1 za)",
+   "why": [
+    "Obrona budżetu w kształcie uzgodnionym przez koalicję. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-20": [
+  {
+   "who": "Konfederacja",
+   "pos": "Za",
+   "why": [
+    "Ograniczenie wydatków na cudzoziemców i zmniejszenie deficytu. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Za",
+   "why": [
+    "Priorytet dla potrzeb obywateli i sprzeciw wobec polityki migracyjnej rządu. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050",
+   "pos": "Przeciw (PSL: 2 za; Lewica: 1 za)",
+   "why": [
+    "Cięcie utrudniłoby realizację zobowiązań państwa wobec cudzoziemców. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Inaczej niż PiS; dane nie wyjaśniają powodu, możliwa obawa o skutki tak dużego cięcia. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Obrona pomocy dla migrantów i uchodźców. (wnioskowane)"
+   ]
+  }
+ ],
+ "16-19": [
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Ustawa narusza Konstytucję, m.in. zasadę demokratycznego państwa prawa i trójpodział władzy (uzasadnienie projektu).",
+    "Komisja była narzędziem walki politycznej wymierzonym w ówczesną opozycję (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Wpływy rosyjskie trzeba wyjaśnić, a likwidacja komisji to utrudnia (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Marcin Gwóźdź: „Chcecie rozliczać - macie do tego sąd, macie do tego prokuraturę.”",
+    "Marek Jakubiak (głos niejednoznaczny) zwracał uwagę, że jedne przepisy się likwiduje, a „w KPRM-ie znowu się komisja, że tak powiem, zawiązała”."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Za",
+   "why": [
+    "Sprzeciw wobec organu o szerokich uprawnieniach poza sądami (wnioskowane)."
+   ]
+  }
+ ],
+ "37-45": [
+  {
+   "who": "KO, PSL, Lewica (15 za, 2 przeciw), Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Klaudia Jachira: zniesienie obowiązku publikowania strategii podatkowej to „kolejny bardzo dobry krok w dobrym kierunku, chroniący interesy polskich przedsiębiorców”.",
+    "Mniej biurokracji w ramach pakietu deregulacyjnego (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Mniejsza jawność ułatwia dużym, zwłaszcza zagranicznym, firmom unikanie podatków (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Opinia publiczna powinna wiedzieć, jak wielki biznes rozlicza podatki (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw (11 przeciw, 3 za, 1 wstrz.)",
+   "why": [
+    "Możliwy spór między poparciem dla deregulacji a oceną, że zmiany są niewystarczające lub wadliwe (wnioskowane)."
+   ]
+  }
+ ],
+ "43-40": [
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Jawne ceny w jednym miejscu wzmacniają pozycję kupujących i ułatwiają ocenę rynku (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus (37 przeciw, 1 wstrz.)",
+   "pos": "Przeciw",
+   "why": [
+    "Zastrzeżenia do kształtu rozwiązania i sprzeciw opozycji wobec projektu koalicji; portal nie zwiększa podaży mieszkań (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Nowe obowiązki dla firm i większa ingerencja państwa w rynek (wnioskowane)."
+   ]
+  }
+ ],
+ "37-78": [
+  {
+   "who": "KO, Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Dostosowanie do standardów UE to wkład w ochronę klimatu, bezpieczeństwo energetyczne i zdrowie (M. Pępek, KO).",
+    "Chodzi o technologię, bezpieczeństwo i jakość życia, nie o ideologię (M. Popielarz, KO)."
+   ]
+  },
+  {
+   "who": "PSL, Lewica, Razem",
+   "pos": "Za",
+   "why": [
+    "PSL i Lewica zadeklarowały poparcie; motywem jest wykonanie obowiązków unijnych przy ochronie interesów branży (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Przeciw (w PiS 132 przeciw, 1 wstrzymujący się)",
+   "why": [
+    "To krok do likwidacji polskich kopalń.",
+    "Ustawa uderza w polski przemysł i interes narodowy; PiS liczyło na weto prezydenta."
+   ]
+  },
+  {
+   "who": "Konfederacja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Ustawa to hołd dla bożka klimatyzmu, a Polska powinna wydobywać i inwestować w nowe źródła energii (W. Tumanowicz).",
+    "Korona odrzuca unijną politykę klimatyczną i dekarbonizację."
+   ]
+  },
+  {
+   "who": "Demokracja",
+   "pos": "Przeciw",
+   "why": [
+    "To sabotaż polskiego górnictwa (J. Sachajko)."
+   ]
+  }
+ ],
+ "45-46": [
+  {
+   "who": "KO, Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Wyrównanie warunków konkurencji między producentami z UE i spoza niej (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Za",
+   "why": [
+    "Andrzej Grzyb: klub popiera regulację „związaną z wdrożeniem prawa europejskiego do prawa polskiego”, istotną też dla funkcjonowania gospodarki."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Marcin Gwóźdź: to „kolejne rozwiązanie, które obciąży obywateli - podatek węglowy”."
+   ]
+  },
+  {
+   "who": "Konfederacja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Wyższe koszty importu i cen oraz sprzeciw wobec unijnej polityki klimatycznej (wnioskowane)."
+   ]
+  }
+ ],
+ "42-27": [
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Łukasz Horbatowski (KO): „To kolejny dobry krok deregulacyjny”.",
+    "Piotr Górnikiewicz (Polska 2050): celem jest „uproszczenie procedur administracyjnych w obszarze ochrony zabytków i opieki nad zabytkami”."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Za",
+   "why": [
+    "Mniej formalności dla właścicieli i inwestorów (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus (37 przeciw, 1 za)",
+   "pos": "Przeciw",
+   "why": [
+    "Uproszczenia mogą osłabić nadzór konserwatorski (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Ryzyko, że na deregulacji skorzystają inwestorzy kosztem dziedzictwa (wnioskowane)."
+   ]
+  }
+ ],
+ "39-53": [
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Krzysztof Grabczuk (KO): „My mówimy, że ma być mniej kar”, a PiS chce utrzymywać „atmosferę strachu”."
+   ]
+  },
+  {
+   "who": "Konfederacja, Konfederacja KP",
+   "pos": "Za",
+   "why": [
+    "Mniejsza represyjność państwa wobec przedsiębiorców i podatników (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS (135 przeciw, 2 za), Rozwój Plus (32 przeciw, 1 za)",
+   "pos": "Przeciw",
+   "why": [
+    "Łagodniejsze sankcje mogą zachęcać do nadużyć i osłabiać dyscyplinę podatkową (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Pobłażliwość wobec przestępstw skarbowych szkodzi finansom publicznym i uczciwym podatnikom (wnioskowane)."
+   ]
+  }
+ ],
+ "42-30": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Patryk Jaskulski zachęcał do poparcia ponad podziałami, przywołując słowa posła Kalety, że „w normalnych warunkach” projekt byłby pożądany."
+   ]
+  },
+  {
+   "who": "PSL, Lewica, Centrum, Polska 2050, Razem, Konfederacja",
+   "pos": "Za",
+   "why": [
+    "Więcej orzekających to szansa na szybsze rozpoznawanie spraw rodzinnych (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Zastrzeżenia związane z obecną sytuacją w sądownictwie, mimo że sam pomysł mógłby być pożądany (wnioskowane na podstawie przywołanej wypowiedzi posła Kalety).",
+    "Sprawy dzieci i rodzin wymagają doświadczonych sędziów (wnioskowane)."
+   ]
+  }
+ ],
+ "51-58": [
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Tomasz Głogowski (KO) poparł zmiany.",
+    "Jasna podstawa prawna porządkuje działanie zespołów (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS (139 przeciw, 1 wstrz.), Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Obawa, że większość zyska narzędzie ograniczania zespołów tworzonych przez opozycję (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Konfederacja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Zbędna regulacja i ryzyko ograniczenia swobody posłów (wnioskowane)."
+   ]
+  }
+ ],
+ "51-14": [
+  {
+   "who": "KO, Lewica, Razem",
+   "pos": "Za",
+   "why": [
+    "Państwo powinno uznać krzywdę ofiar niezależnie od tego, kto był sprawcą (wnioskowane)."
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Piotr Górnikiewicz: „To niewielka cena za usunięcie stanu bezprawności i umocnienie zaufania obywateli do własnego państwa.”"
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "Klaudia Jachira dziękowała za bardzo potrzebną ustawę, sugerując jednocześnie, by pomyśleć o kolejnej grupie poszkodowanych, polskich Żydach."
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Za (20 za, 8 przeciw, 2 wstrz.)",
+   "why": [
+    "Prawdopodobnie różnice w ocenie powojennego podziemia i zakresu odpowiedzialności państwa (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus, Konfederacja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Obawa przed uderzeniem w pamięć o podziemiu niepodległościowym (wnioskowane).",
+    "Wątpliwości, czy państwo polskie powinno płacić za czyny oddziałów, które mu nie podlegały (wnioskowane)."
+   ]
+  }
+ ],
+ "55-47": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Ustawa ma „usuwać przyczyny naruszeń praw człowieka i wzmacniać wiarygodność Polski jako państwa prawa” (Patryk Jaskulski)."
+   ]
+  },
+  {
+   "who": "PSL, Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Sprawniejsze wykonywanie wyroków to element przywracania praworządności i wywiązywania się z międzynarodowych zobowiązań. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Obawa o zwiększenie wpływu orzeczeń ETPC na polskie prawo kosztem suwerenności i konstytucji. (wnioskowane)",
+    "Ryzyko wykorzystania ustawy w sporze o sądownictwo. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec silniejszego wiązania polskich władz decyzjami organów międzynarodowych. (wnioskowane)"
+   ]
+  }
+ ],
+ "62-35": [
+  {
+   "who": "KO, PSL, Lewica, Razem",
+   "pos": "Za",
+   "why": [
+    "Wyborcy powinni wiedzieć, kto płaci za reklamę polityczną, a państwo musi wdrożyć przepisy unijne. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "„Takie regulacje jak ta ustawa są teraz potrzebne, niezbędne” (Klaudia Jachira).",
+    "Klub oficjalnie popiera projekt (Izabela Bodnar)."
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Za",
+   "why": [
+    "„Klub Parlamentarny Polski 2050 oczywiście popiera to przedłożenie” (Michał Gramatyka)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw",
+   "why": [
+    "Wątpliwości co do bezstronnego stosowania przepisów: ustawa będzie tak mocna, „jak silna będzie determinacja i wola jej uczciwej i obiektywnej egzekucji” (Małgorzata Golińska)."
+   ]
+  },
+  {
+   "who": "Rozwój Plus, Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Obawa, że nowe obowiązki i nadzór ograniczą wolność słowa w kampaniach. (wnioskowane)"
+   ]
+  }
+ ],
+ "46-59": [
+  {
+   "who": "KO",
+   "pos": "Za",
+   "why": [
+    "Projekt zasługuje na debatę, choć ma wiele wad (A. Łącki)."
+   ]
+  },
+  {
+   "who": "Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Zagrożenia są realne, a ludzie powinni czuć się bezpiecznie, np. na spacerze w lesie.",
+    "„Czy komuś zaszkodziły kiedyś badania?” (E. Schädler, Polska 2050)."
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Podzielony (16 za, 15 przeciw)",
+   "why": [
+    "Przeciwnicy: skutki ustawy nie zostały przewidziane, a projekt jest nieprofesjonalny (U. Pasławska).",
+    "Zwolennicy: warto dalej pracować nad projektem w komisji (wnioskowane)."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Zmiana jest niepotrzebna i szkodliwa.",
+    "W praktyce uderza w Polski Związek Łowiecki (G. Lorek, PiS)."
+   ]
+  },
+  {
+   "who": "Konfederacja, Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Ustawa szkodzi bezpieczeństwu Polski i jest źle napisana (A. Zapałowski).",
+    "Polacy są rozbrojeni, więc nie należy dodatkowo ograniczać dostępu do broni (R. Fritz)."
+   ]
+  },
+  {
+   "who": "Demokracja",
+   "pos": "Przeciw",
+   "why": [
+    "Projekt jest ideologiczny, kosztowny i niepotrzebny."
+   ]
+  }
+ ],
+ "38-60": [
+  {
+   "who": "KO, PSL, Lewica",
+   "pos": "Za",
+   "why": [
+    "Potrzebne są jasne zasady zawodu, standardy etyczne i nadzór.",
+    "Regulacja ma służyć zdrowiu i bezpieczeństwu pacjentów."
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "Potrzeba regulacji nie budzi większych wątpliwości, ale przepisy wymagają dopracowania.",
+    "Zastrzeżenia dotyczyły m.in. wymagań wobec wykształcenia psychoterapeutów (W. Kulpa)."
+   ]
+  },
+  {
+   "who": "Centrum, Razem",
+   "pos": "Za",
+   "why": [
+    "Uporządkowanie rynku ma chronić przed „naciągaczami i hochsztaplerami” (K. Jachira).",
+    "Projekt warto dalej poprawiać i szybko uchwalić."
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Ochrona pacjentów i standardy zawodowe (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Ustawa jest potrzebna, „ale inna, nie w takim kształcie”."
+   ]
+  },
+  {
+   "who": "Demokracja",
+   "pos": "Za (2 za, 1 przeciw)",
+   "why": [
+    "J. Sachajko w pełni popierał uregulowanie zawodu i utworzenie samorządu."
+   ]
+  }
+ ],
+ "37-48": [
+  {
+   "who": "KO, PSL",
+   "pos": "Za",
+   "why": [
+    "Upamiętnienie wybitnego męża stanu i przywódcy ruchu ludowego, także przez działalność edukacyjną."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Za",
+   "why": [
+    "Witos zasługuje na uczczenie jako premier i obrońca polskiej wsi.",
+    "M. Woś ostrzegał przed obsadzeniem stanowiska dyrektora działaczem PSL."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "Uznanie zasług Witosa dla niepodległości i wsi (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Poparcie dla projektu deklarowała E. Szymanowska w imieniu klubu Polska 2050 - Trzecia Droga."
+   ]
+  },
+  {
+   "who": "Lewica",
+   "pos": "Za (16 za, 3 przeciw)",
+   "why": [
+    "Witos zasługuje na upamiętnienie, ale D. Olko pytała, czy nowa instytucja to najlepsza forma."
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw (12 przeciw, 1 wstrzymujący się)",
+   "why": [
+    "Za upamiętnieniem Witosa, przeciw powoływaniu nowej instytucji."
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec tworzenia kolejnego instytutu (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja KP",
+   "pos": "Przeciw",
+   "why": [
+    "Zapowiedziała brak poparcia; powodem mogła być niechęć do nowych wydatków i urzędów (wnioskowane)."
+   ]
+  }
+ ],
+ "68-56": [
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Stabilność finansowa uczelni i przewidywalność planowania (uzasadnienie autorów projektu)."
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw (139 przeciw, 1 za)",
+   "why": [
+    "Dalsze zamrożenie odpisu jest niekorzystne dla pracowników uczelni. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Rozwój Plus, Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Pracownicy tracą, gdy świadczenia socjalne nie rosną wraz z płacami i cenami. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Brak jednoznacznego poparcia i sprzeciwu wobec utrzymania obecnego stanu. (wnioskowane)"
+   ]
+  }
+ ],
+ "64-37": [
+  {
+   "who": "KO, PSL, Lewica, Polska 2050, Razem",
+   "pos": "Za",
+   "why": [
+    "Ochrona przed wprowadzającymi w błąd hasłami ekologicznymi i obowiązek wdrożenia prawa UE. (wnioskowane)",
+    "Poseł KO Łukasz Horbatowski przedstawił wniosek komisji o uchwalenie ustawy z poprawkami."
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Za",
+   "why": [
+    "Firmy „będą musieli udowodnić, że ich produkty rzeczywiście mają cechy eko” (Klaudia Jachira)."
+   ]
+  },
+  {
+   "who": "Rozwój Plus",
+   "pos": "Przeciw",
+   "why": [
+    "Klub nie poprze ustawy „bez wprowadzenia odpowiednich zabezpieczeń dla przedsiębiorców” i gwarancji rzeczywistej ochrony konsumentów (Marcin Gwóźdź)."
+   ]
+  },
+  {
+   "who": "PiS, Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Dodatkowe obowiązki i koszty dla firm wynikające z regulacji unijnych. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-13": [
+  {
+   "who": "Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Autor poprawki: ratownikom górskim potrzebne są wyższe pensje, a Sejm może oszczędzić na sobie. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Za (135 za, 5 przeciw)",
+   "why": [
+    "Poparcie dla ratowników i poprawki uderzającej w budżet zarządzany przez większość rządzącą. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Rozwój Plus, Konfederacja, Razem",
+   "pos": "Za",
+   "why": [
+    "Pieniądze są bardziej potrzebne w służbach ratunkowych niż w administracji sejmowej. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, Centrum",
+   "pos": "Przeciw",
+   "why": [
+    "Obrona projektu budżetu i środków na działanie Kancelarii Sejmu. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Przeciw (10 za, 19 przeciw)",
+   "why": [
+    "Większość trzymała się linii budżetowej, część poparła ratowników. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Lewica",
+   "pos": "Przeciw (19 przeciw, 2 za)",
+   "why": [
+    "Dyscyplina koalicyjna przy budżecie. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-3": [
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Autor poprawek: pracownicy budżetówki potrzebują realnego wzrostu płac, a najwyżsi urzędnicy mogą poczekać. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "Wyższe płace dla budżetówki i krytyka budżetu rządu z pozycji opozycji. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Centrum, Polska 2050",
+   "pos": "Przeciw",
+   "why": [
+    "Zbyt duży koszt dla finansów publicznych i obrona rządowego projektu budżetu. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Lewica",
+   "pos": "Przeciw (16 przeciw, 2 za)",
+   "why": [
+    "Lojalność koalicyjna mimo poparcia dwóch posłów dla podwyżek. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec zwiększania wydatków na administrację i deficytu. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-6": [
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Autor poprawki: ochrona zdrowia jest niedofinansowana i potrzebuje dodatkowych pieniędzy na leczenie. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "Ratowanie finansów NFZ i zarzut wobec rządu, że przeznacza na leczenie za mało. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Centrum, Polska 2050",
+   "pos": "Przeciw",
+   "why": [
+    "Wątpliwość, czy zapisanie wyższych wpływów podatkowych jest realne, i obrona rządowego budżetu. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Lewica",
+   "pos": "Przeciw (19 przeciw, 2 wstrzymało się)",
+   "why": [
+    "Dyscyplina koalicyjna mimo przywiązania do wyższych nakładów na zdrowie. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec wyższych podatków i dosypywania pieniędzy bez reformy systemu. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-36": [
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Państwo powinno mocniej finansować tanie mieszkania na wynajem. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "Okazja, by jako opozycja wytknąć rządowi zbyt małe wydatki na mieszkalnictwo. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Centrum",
+   "pos": "Przeciw",
+   "why": [
+    "Obrona projektu budżetu i niechęć do uszczuplania rezerw. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Lewica",
+   "pos": "Przeciw (13 przeciw, 2 za, 1 wstrz.)",
+   "why": [
+    "Dyscyplina koalicyjna, mimo że budownictwo społeczne należy do jej postulatów. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Przeciw (12 przeciw, 1 za)",
+   "why": [
+    "Poparcie dla budżetu koalicji. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Dystans zarówno do rządowego podziału pieniędzy, jak i do zwiększania roli państwa w mieszkalnictwie. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-119": [
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Niskie płace nie odpowiadają odpowiedzialności i całodobowemu trybowi pracy. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus, Konfederacja (14 za, 1 wstrz.)",
+   "pos": "Za",
+   "why": [
+    "Wsparcie dla służb ratunkowych i okazja do pokonania rządu w głosowaniu. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Wyłamała się z koalicji, prawdopodobnie uznając podwyżki za pilne dla bezpieczeństwa. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO",
+   "pos": "Przeciw (139 przeciw, 11 za)",
+   "why": [
+    "Obrona projektu budżetu i sprzeciw wobec osobnych podwyżek dla jednej grupy. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PSL (30 przeciw, 1 za), Lewica (14 przeciw, 3 za)",
+   "pos": "Przeciw",
+   "why": [
+    "Dyscyplina koalicyjna. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Centrum",
+   "pos": "Przeciw (10 przeciw, 3 za, 1 wstrz.)",
+   "why": [
+    "Większość trzymała się linii rządu. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-15": [
+  {
+   "who": "KO (152 za, 1 wstrz.), Centrum",
+   "pos": "Za",
+   "why": [
+    "Przywrócenie układu wydatków z rządowego projektu, w którym o pieniądzach z rezerwy decyduje rząd. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PSL (30 za, 1 przeciw), Lewica (20 za, 1 przeciw), Polska 2050 (11 za, 2 przeciw)",
+   "pos": "Za",
+   "why": [
+    "Dyscyplina koalicyjna przy budżecie. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus, Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec przywracania rządowej wersji i większej puli w dyspozycji rządu. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Pieniądze powinny zostać zagwarantowane na płace pracowników sądów. (wnioskowane)"
+   ]
+  }
+ ],
+ "24-19": [
+  {
+   "who": "KO (150 za, 1 wstrz.), Centrum, Polska 2050",
+   "pos": "Za",
+   "why": [
+    "Krytyczna ocena wydatków IPN i potrzeba dofinansowania inspekcji. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Lewica, Razem",
+   "pos": "Za",
+   "why": [
+    "Wzmocnienie ochrony praw pracowniczych, od dawna krytyczny stosunek do IPN. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Przeciw (24 przeciw, 6 za)",
+   "why": [
+    "Niechęć do cięć w IPN; to głównie głosy ludowców przesądziły o porażce poprawki. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus, Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "PiS i Rozwój Plus bronią IPN i jego polityki historycznej. (wnioskowane)",
+    "Konfederacja nie chciała przesuwać pieniędzy z IPN na rozbudowę kontroli firm. (wnioskowane)"
+   ]
+  }
+ ],
+ "3-10": [
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "Zapewnienie Radzie środków na działanie w czasie sporu o przejęcie mediów publicznych przez nowy rząd. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Brak zaufania do KRRiT kierowanej przez Macieja Świrskiego, kojarzonego z PiS. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec zwiększania wydatków na instytucje medialne. (wnioskowane)"
+   ]
+  }
+ ],
+ "3-13": [
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "Promowanie metod diagnozowania i leczenia przyczyn niepłodności jako alternatywy dla in vitro. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja, Konfederacja Korony Polskiej",
+   "pos": "Za",
+   "why": [
+    "Zastrzeżenia etyczne wobec in vitro i poparcie dla innych metod. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Priorytetem jest finansowanie in vitro jako metody o potwierdzonej skuteczności. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PSL",
+   "pos": "Przeciw",
+   "why": [
+    "Wspólna linia nowej koalicji przy budżecie. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-38": [
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "Niskie płace powodują odpływ pracowników i spowalniają postępowania. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Poparcie dla podwyżek w budżetówce. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Centrum, Polska 2050",
+   "pos": "Przeciw",
+   "why": [
+    "Obrona projektu budżetu i rezerwy. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Lewica",
+   "pos": "Przeciw (15 przeciw, 2 za)",
+   "why": [
+    "Dyscyplina koalicyjna. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja, Konfederacja Korony Polskiej",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Brak poparcia zarówno dla rządowego budżetu, jak i dla dodatkowych wydatków na administrację. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-7": [
+  {
+   "who": "PiS, Rozwój Plus, Razem",
+   "pos": "Za",
+   "why": [
+    "Płace na uczelniach są zbyt niskie i wymagają dodatkowych pieniędzy. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050",
+   "pos": "Przeciw",
+   "why": [
+    "Podniesienie prognozy VAT to niepewne źródło finansowania, które narusza konstrukcję budżetu. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja (13 przeciw, 1 wstrz.), Konfederacja Korony Polskiej",
+   "pos": "Przeciw",
+   "why": [
+    "Sceptycyzm wobec zwiększania wydatków na podstawie wyższych prognoz podatkowych. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-35": [
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Państwo powinno samo inwestować w produkcję, by zmniejszyć zależność od importu z Azji. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus, Konfederacja (13 za, 1 wstrz.), Konfederacja Korony Polskiej",
+   "pos": "Za",
+   "why": [
+    "Bezpieczeństwo lekowe i suwerenność gospodarcza. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050",
+   "pos": "Przeciw",
+   "why": [
+    "Obrona rezerw i projektu budżetu przed dużym wydatkiem dodanym poprawką. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-12": [
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Pomoc humanitarna dla Palestyńczyków w związku z kryzysem w Gazie. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO (152 przeciw, 1 za), PSL, Centrum, Polska 2050",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec zmian w rządowym projekcie budżetu. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Lewica",
+   "pos": "Przeciw (18 przeciw, 3 za)",
+   "why": [
+    "Większość trzymała się linii koalicji, część poparła pomoc humanitarną. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS (140 przeciw, 2 za), Rozwój Plus, Konfederacja, Konfederacja Korony Polskiej",
+   "pos": "Przeciw",
+   "why": [
+    "Niechęć do wydawania pieniędzy na pomoc zagraniczną i zarzuty wobec UNRWA dotyczące powiązań części personelu z Hamasem. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-64": [
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "Raków potrzebuje stadionu na miarę swoich wyników, a miasto skorzysta na wsparciu państwa. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Lewica, Centrum",
+   "pos": "Przeciw",
+   "why": [
+    "Koalicja broni rządowego projektu budżetu i odrzuca poprawki opozycji. (wnioskowane)",
+    "Stadion klubowy to przede wszystkim zadanie samorządu i klubu. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Podzielony (7 przeciw, 6 za)",
+   "why": [
+    "Rozdźwięk między dyscypliną koalicyjną a poparciem dla lokalnej inwestycji. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja, Razem",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Brak poparcia dla poprawki, ale też dla stanowiska rządu; Konfederacja zwykle sceptycznie patrzy na publiczne pieniądze dla klubów sportowych. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-37": [
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "Instytuty są niedofinansowane, zwłaszcza płacowo. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Stały postulat większych nakładów na naukę i wyższych płac badaczy. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Centrum, Polska 2050",
+   "pos": "Przeciw",
+   "why": [
+    "Uszczuplenie rezerwy mogłoby utrudnić finansowanie projektów unijnych. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Lewica",
+   "pos": "Przeciw (15 przeciw, 3 za)",
+   "why": [
+    "Większość trzyma się linii rządu, część posłów stawia wyżej finansowanie nauki. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Dystans zarówno wobec poprawki, jak i rządowego budżetu. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-31": [
+  {
+   "who": "Rozwój Plus, PiS, Konfederacja, Razem",
+   "pos": "Za",
+   "why": [
+    "Szkolenie i wyposażenie młodzieży to inwestycja w przyszłe kadry straży i obronę cywilną. (wnioskowane)",
+    "Rezerwa ogólna rządu może sfinansować konkretny cel. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050",
+   "pos": "Przeciw (w PSL 1 głos za, w Polsce 2050 3 za)",
+   "why": [
+    "Obrona rezerwy i rządowego układu wydatków; OSP ma już inne źródła finansowania. (wnioskowane)"
+   ]
+  }
+ ],
+ "3-11": [
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "Sąd potrzebuje pełnego finansowania, a cięcia uderzają w jego niezależność. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050, Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Sprzeciw wobec zwiększania wydatków instytucji, której obsadę i kierownictwo większość kwestionowała w sporze o praworządność. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Niechęć do opowiadania się po którejś stronie sporu PiS z koalicją. (wnioskowane)"
+   ]
+  }
+ ],
+ "47-72": [
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Za (w PiS 127 za, 5 przeciw; w Rozwoju Plus 32 za, 2 przeciw)",
+   "why": [
+    "Dodatkowe wsparcie dla organizacji i mediów mniejszości. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Programowe poparcie dla praw i kultury mniejszości. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Lewica, Centrum, Polska 2050",
+   "pos": "Przeciw",
+   "why": [
+    "Utrzymanie rządowego projektu budżetu. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw (12 przeciw, 4 za)",
+   "why": [
+    "Niechęć do zwiększania wydatków budżetowych. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-50": [
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "Państwo powinno pomóc w przygotowaniu dużej inwestycji transportowej. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Poparcie dla rozbudowy transportu publicznego. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Centrum",
+   "pos": "Przeciw",
+   "why": [
+    "Obrona rezerwy i budżetu; metro to na tym etapie zadanie miasta. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Lewica, Polska 2050",
+   "pos": "Przeciw (w Lewicy 18 przeciw, 2 za; w Polsce 2050 11 przeciw, 2 za)",
+   "why": [
+    "Dyscyplina koalicyjna, z pojedynczymi głosami za inwestycją. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Wstrzymał się",
+   "why": [
+    "Dystans wobec poprawki i rządowego budżetu. (wnioskowane)"
+   ]
+  }
+ ],
+ "71-118": [
+  {
+   "who": "Razem",
+   "pos": "Za",
+   "why": [
+    "Wyższe stypendia mają zapewnić doktorantom godne warunki i zatrzymać ich w nauce. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS, Rozwój Plus",
+   "pos": "Za",
+   "why": [
+    "Wsparcie młodych naukowców, a zarazem okazja do zakwestionowania budżetu rządu. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Centrum, Polska 2050",
+   "pos": "Przeciw (w Polsce 2050 1 głos za)",
+   "why": [
+    "Brak zgody na tak duży wydatek kosztem rezerwy. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Lewica",
+   "pos": "Przeciw (15 przeciw, 3 za)",
+   "why": [
+    "Większość lojalna wobec rządu, część popiera postulat. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Konfederacja",
+   "pos": "Przeciw (14 przeciw, 1 wstrzymujący się)",
+   "why": [
+    "Sprzeciw wobec dodatkowych wydatków. (wnioskowane)"
+   ]
+  }
+ ],
+ "66-139": [
+  {
+   "who": "KO, PSL, Centrum",
+   "pos": "Za (w KO 5 przeciw, w PSL 1 przeciw)",
+   "why": [
+    "Uregulowanie sprzedaży, która dziś działa w niejasnym stanie prawnym, z zachowaniem wymogu koncesji. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Rozwój Plus, Konfederacja",
+   "pos": "Za",
+   "why": [
+    "Swoboda działalności gospodarczej i wygoda dorosłych klientów. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "PiS",
+   "pos": "Przeciw (128 przeciw, 7 wstrzymujących się, 1 za)",
+   "why": [
+    "Łatwiejszy dostęp do alkoholu i trudniejsza kontrola wieku kupującego. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Lewica, Razem",
+   "pos": "Przeciw",
+   "why": [
+    "Zdrowie publiczne wymaga ograniczania dostępności alkoholu. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Polska 2050",
+   "pos": "Przeciw (11 przeciw, 3 za)",
+   "why": [
+    "Obawy o uzależnienia i dostęp nieletnich. (wnioskowane)"
+   ]
+  }
+ ],
+ "58-38": [
+  {
+   "who": "PiS, Rozwój Plus, Konfederacja, Razem",
+   "pos": "Za",
+   "why": [
+    "Kredytobiorca nie powinien latami płacić z umowy, którą sąd może unieważnić, ani czekać na osobne zabezpieczenie. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Centrum, Polska 2050",
+   "pos": "Przeciw",
+   "why": [
+    "O wstrzymaniu rat powinien decydować sąd w konkretnej sprawie, a automatyzm grozi nadużyciami. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Lewica",
+   "pos": "Przeciw (17 przeciw, 2 za)",
+   "why": [
+    "Dyscyplina koalicyjna, z pojedynczymi głosami za ochroną kredytobiorców. (wnioskowane)"
+   ]
+  }
+ ],
+ "57-28": [
+  {
+   "who": "PiS, Rozwój Plus, Konfederacja",
+   "pos": "Za (w PiS 1 przeciw)",
+   "why": [
+    "Blokada to środek ostateczny; bez tego warunku urząd zyskuje zbyt dużą władzę nad firmami i internetem. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "Razem, Polska 2050",
+   "pos": "Za (w Polsce 2050 1 przeciw)",
+   "why": [
+    "Zasada proporcjonalności i ochrona wolności w sieci. (wnioskowane)"
+   ]
+  },
+  {
+   "who": "KO, PSL, Lewica, Centrum",
+   "pos": "Przeciw (w KO 1 za, w Centrum 2 za)",
+   "why": [
+    "Nadzór musi móc szybko blokować oszukańcze strony, zanim klienci stracą pieniądze. (wnioskowane)"
+   ]
+  }
+ ]
+}

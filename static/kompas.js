@@ -361,6 +361,24 @@
     table.append(tb);
     body.append(h("div", { className: "kp-table-wrap" }, table));
 
+    // why the clubs voted as they did (data/ai/kompas_stances.json): only here, after the answers, so it cannot steer them
+    const why = qs.filter((q) => q.stances && q.stances.length);
+    if (why.length) {
+      body.append(h("h3", { textContent: L.whyTitle }), h("p", { className: "muted", textContent: L.whyNote }));
+      const list = h("div", { className: "kp-why" });
+      for (const q of why) {
+        const u = state.answers[q.id];
+        list.append(h("details", {}, [
+          h("summary", {}, [q.short, u && u !== "S" ? h("span", { className: `kp-you ${u}`, textContent: `${L.you}: ${LETTER[u]}` }) : ""]),
+          ...q.stances.map((g) => h("div", { className: "kp-why-g" }, [
+            h("p", {}, [h("b", { textContent: g.who }), `: ${g.pos}`]),
+            h("ul", {}, g.why.map((t) => h("li", { textContent: t }))),
+          ])),
+        ]));
+      }
+      body.append(list);
+    }
+
     // actions
     const act = h("div", { className: "kp-actions" });
     if (data.tiers[state.len + 1]) {

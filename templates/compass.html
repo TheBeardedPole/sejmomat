@@ -68,6 +68,12 @@
   .kp-table th:first-child, .kp-table td:first-child { text-align: left; }
   .kp-table .Y { color: var(--y); font-weight: 700; } .kp-table .N { color: var(--n); font-weight: 700; } .kp-table .A { color: var(--a); font-weight: 700; }
   .kp-table .x { color: var(--x); }
+  .kp-why details { border-bottom: 1px solid var(--line); padding: 6px 0; }
+  .kp-why summary { cursor: pointer; font-weight: 600; }
+  .kp-why .kp-you { font-weight: 400; font-size: .85rem; margin-left: 8px; }
+  .kp-why .kp-you.Y { color: var(--y); } .kp-why .kp-you.N { color: var(--n); } .kp-why .kp-you.A { color: var(--a); }
+  .kp-why-g p { margin: 8px 0 2px; }
+  .kp-why-g ul { margin: 0 0 4px; padding-left: 20px; font-size: .92rem; }
   .kp-table-wrap { overflow-x: auto; }
   .kp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
   .kp-status { margin: 4px 0; font-size: .9rem; }
@@ -133,7 +139,9 @@
     "mpsTitle": _("Posłowie, którzy głosowali najbardziej jak Ty"), "townTitle": _("Posłowie z Twojego okręgu"),
     "townPlaceholder": _("Wpisz miejscowość, np. Grudziądz"), "townNone": _("Nie znamy tej miejscowości. Wpisz miasto powiatowe albo siedzibę powiatu."),
     "townFound": _("{town}: okręg nr {num} ({name})"),
-    "answersTitle": _("Twoje odpowiedzi i głosy klubów"), "question": _("Pytanie"), "yourAnswer": _("Ty"),
+    "answersTitle": _("Twoje odpowiedzi i głosy klubów"),
+    "whyTitle": _("Dlaczego kluby głosowały tak, a nie inaczej"),
+    "whyNote": _("Napisane przez AI na podstawie głosowań i wystąpień w Sejmie, bez ludzkiej weryfikacji. Cytaty pochodzą z debat; „(wnioskowane)” oznacza powód bez cytatu z debaty."), "question": _("Pytanie"), "yourAnswer": _("Ty"),
     "more": _("Wydłuż do wersji: {name} ({n} pytań)"), "restart": _("Zacznij od nowa"), "share": _("Kopiuj link"),
     "copied": _("Link skopiowany."), "copyFail": _("Nie udało się skopiować. Skopiuj adres z paska przeglądarki."),
     "restartConfirm": _("Na pewno? Twoje odpowiedzi zostaną usunięte."), "fromLink": _("To wynik z udostępnionego linku."),
