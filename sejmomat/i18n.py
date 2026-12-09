@@ -1261,6 +1261,9 @@ EN = {
     "Podpis": "Signature", "Podpis, np. @twój_nick": "Signature, e.g. @your_handle", "Autor: {name}": "By {name}",
     "Wygląd grafiki": "Image style", "Jasna": "Light", "Ciemna": "Dark",
     # the Sejm compass (templates/compass.html, static/kompas.js)
+    "Kopiuj grafikę": "Copy image",
+    "Grafika skopiowana: wklej ją w poście lub wiadomości.": "Image copied: paste it into a post or a message.",
+    "Nie udało się skopiować grafiki. Pobierz ją przyciskiem obok.": "Couldn't copy the image. Download it with the button beside.",
     "Arcywróg": "Arch-enemy",
     "Arcywrogini": "Arch-enemy",
     "Twój arcywróg: {mp} ({club}), zgodność {pct}.": "Your arch-enemy: {mp} ({club}), {pct} agreement.",

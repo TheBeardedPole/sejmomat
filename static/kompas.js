@@ -246,7 +246,8 @@
     // drawn ahead: a share sheet opened after a long wait loses the tap that allowed it
     let filePromise = null;
     const getFile = () => filePromise ??= blobFile().catch(() => null);
-    if (navigator.share) getFile();
+    const canCopyImage = !!(navigator.clipboard?.write && window.ClipboardItem);
+    if (navigator.share || canCopyImage) getFile();
     const text = () => best && foe ? fmt(foe.f ? L.shareTextF : L.shareTextM, { mp: best.n, club: clubName(best.c), foe: foe.n, foeClub: clubName(foe.c) }) : L.shareTextPlain;
     if (navigator.share) {
       const nat = h("button", { type: "button", className: "btn", textContent: L.shareNative });
@@ -263,7 +264,21 @@
       };
       shareRow.append(nat);
     }
-    const png = h("button", { type: "button", className: navigator.share ? "btn2" : "btn", textContent: L.download });
+    // the image straight to the clipboard, to paste into a post or a message (the drawing passed as a promise,
+    // so the click's permission holds while it finishes)
+    if (canCopyImage) {
+      const ci = h("button", { type: "button", className: navigator.share ? "btn2" : "btn", textContent: L.copyImage });
+      ci.onclick = async () => {
+        status.textContent = L.drawing;
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": getFile().then((f) => { if (!f) throw new Error("no image"); return f; }) })]);
+          status.textContent = L.imageCopied;
+          window.smTrack?.("kompas_share", { method: "image_copy", length: state.len });
+        } catch { status.textContent = L.imageCopyFail; }
+      };
+      shareRow.append(ci);
+    }
+    const png = h("button", { type: "button", className: navigator.share || canCopyImage ? "btn2" : "btn", textContent: L.download });
     png.onclick = async () => {
       status.textContent = L.drawing;
       const b = await drawImage(result);
@@ -526,7 +541,7 @@
       d.fillStyle = "#ffffff"; d.textAlign = "center"; d.fillText(label, cx, ty); d.textAlign = "left";
     };
     marker(r.foe, r.foe ? foeWord(r.foe) : "", v("--n"), false, true);
-    marker(r.best, L.you, C.accent, true, false);
+    marker(r.best, L.imgYou, C.accent, true, false);   // the image speaks as the reader ("Ja"), the page to them ("Ty")
     // the MP beside the reader, and the closest clubs
     const y0 = G.H + 24;
     d.fillStyle = C.surface; d.strokeStyle = C.line; d.lineWidth = 2;
