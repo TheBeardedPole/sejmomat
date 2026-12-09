@@ -93,13 +93,19 @@
 <p>{{ _("Miejsce w sali: siadasz obok posła, z którym zgadzasz się najczęściej, spośród posłów, którzy głosowali przy co najmniej 80% Twoich odpowiedzi (i co najmniej 5). Kolor fotela pokazuje zgodność każdego posła, od najniższej do najwyższej w sali; posłowie z mniej niż 3 wspólnymi pytaniami są ledwo widoczni. Arcywróg (lub arcywrogini) to poseł z tej samej grupy, z którym zgadzasz się najrzadziej. Plan sali to aktualny plan Kancelarii Sejmu.") }}</p>
 <p>{{ _("Część pytań dotyczy poprawek, także do ustaw budżetowych: przy nich „Tak” oznacza głos za poprawką. Poprawki do budżetu na 2027 rok mają też osobny zestaw, który nie jest częścią wersji krótkiej, średniej ani pełnej.") }}</p>
 <p>{{ _("Każde pytanie ma wyjaśnienie napisane przez AI (model Claude) na podstawie opisu głosowania, projektu lub poprawki: co zmieniało głosowanie i co oznacza „Tak”. Nikt go nie sprawdzał, a wynik głosowania i stanowiska klubów pochodzą z danych Sejmu.") }}</p>
+<p>{{ _("Wersja „Dla bezrobotnych” obejmuje każde głosowanie nad całą ustawą (przy kilku głosowaniach nad tym samym projektem: ostatnie), każdą poprawkę i wniosek mniejszości do ustaw budżetowych, także poprawki Senatu, jeśli mamy ich treść, głosowania nad wetem Prezydenta (bez tych, których ustawa wróciła później jako nowy projekt i była głosowana ponownie), wybór premiera i rządu oraz wotum zaufania i nieufności. Pomija uchwały, wnioski o odrzucenie w pierwszym czytaniu i głosowania proceduralne. Pytania pochodzą wprost z tytułów ustaw i wniosków.") }}</p>
 <p>{{ _("Odpowiedzi zostają tylko w Twojej przeglądarce. Link do udostępnienia zawiera same odpowiedzi, więc nic nie trafia na nasz serwer.") }}</p>
 {% endcall %}
 <noscript><p>{{ _("Kompas działa w przeglądarce. Włącz JavaScript, by z niego skorzystać.") }}</p></noscript>
 
-<div id="kompas" class="kp js-only" data-src="{{ site_root }}dane/kompas.json" data-sala="{{ site_root }}dane/sala.json" data-root="{{ root }}"
+<div id="kompas" class="kp js-only" data-src="{{ site_root }}dane/kompas.json" data-src-long="{{ site_root }}dane/kompas-bezrobotni.json" data-sala="{{ site_root }}dane/sala.json" data-root="{{ root }}"
   data-labels="{{ {
     "pick": _("Wybierz długość"), "resume": _("Wróć do swoich odpowiedzi"),
+    "len8": _("Dla bezrobotnych"), "longTitle": _("Dla bezrobotnych: wszystkie ważne głosowania"),
+    "longIntro": _("Każda ustawa tej kadencji, każda poprawka do budżetów, weta, wybór premiera i rządu, wotum zaufania i nieufności, razem {n}. Pytania pochodzą wprost z tytułów ustaw i treści poprawek. Możesz przerwać w dowolnym momencie i wrócić później."),
+    "lenHours": _("ok. {h} godz."), "loadingLong": _("Wczytuję wszystkie głosowania…"),
+    "amendText": _("Treść poprawki"),
+    "flipSenate": _("Sejm głosował nad jej odrzuceniem: głos „za” odrzuceniem liczymy jako „Nie”."), "senateAmend": _("Poprawka Senatu"),
     "len1": _("Krótki"), "len2": _("Średni"), "len3": _("Pełny"), "len9": _("Poprawki do budżetu 2027"),
     "budgetTitle": _("Poprawki do budżetu na 2027 rok"),
     "budgetIntro": _("Osobny zestaw: 30 poprawek, które kluby zgłosiły do budżetu na 2027 rok. Zobacz, kto w Sejmie dzieli pieniądze państwa tak jak Ty."),
@@ -111,7 +117,7 @@
     "imgFoeM": _("MÓJ ARCYWRÓG"), "imgFoeF": _("MOJA ARCYWROGINI"),
     "tipAgree": _("zgodności"), "tipFew": _("Za mało wspólnych pytań, by policzyć zgodność."),
     "tipRank": _("{rank}. miejsce z {of} posłów"), "tipLink": _("Zobacz profil posła"),
-    "lenN": _("{n} pytań"), "lenTime": _("ok. {m} min"),
+    "lenN": _("{n} pytań"), "lenN2": _("{n} pytania"), "lenTime": _("ok. {m} min"),
     "of": _("Pytanie {i} z {n}"), "yes": _("Tak"), "no": _("Nie"), "abstain": _("Wstrzymuję się"), "skip": _("Pomiń"),
     "important": _("Ważne dla mnie"), "back": _("Wstecz"), "finish": _("Zobacz wynik"),
     "vote": _("Głosowanie z {date}"), "seeVote": _("Zobacz głosowanie"), "aiSummary": _("O czym jest projekt"), "aiBadge": _("STRESZCZENIE AI"),

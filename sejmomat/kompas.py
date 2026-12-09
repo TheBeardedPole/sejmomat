@@ -18,13 +18,16 @@ from the club votes, the bills' summaries and quotes from the debates), shown wi
 - MPs: every sitting MP's own position per question, "-" when they did not vote.
 """
 import json
+import re
 from collections import Counter
 
 
 from .config import DATA
+from .refs import prints_in_title
 
 TIER_SIZES = {1: 30, 2: 60, 3: 100}
 COHESION = 0.6
+LONG = 8     # "dla bezrobotnych": every substantive vote (long_set), in its own file
 BUDGET = 9   # the length number of the separate set of budget amendments (tier 9 in data/kompas.json: only there)
 FLIP = {"Y": "N", "N": "Y", "A": "A"}
 
@@ -76,7 +79,172 @@ def line(counts):
     return k if counts[k] / t >= COHESION else "-"
 
 
+def _question(v, qid, tier, q, short, by=None, note=None, ai=None, explain=None):
+    """A question for the page and the vote's positions in the law's terms ({mp: Y/N/A})."""
+    flip = flipped(v)
+    pos = {}
+    for club, groups in v["ballots"].items():
+        for k, ids in groups.items():
+            if k not in "YNA":
+                continue
+            kk = FLIP[k] if flip else k
+            for mp in ids:
+                pos[mp] = kk
+    # an amendment is asked about itself: the bill's summary would describe something else
+    amend = bool(v.get("amendments")) or (v.get("topic") or "").lower().startswith(("poprawk", "wniosek mniejszości", "wnioski mniejszości"))
+    summary = (ai.get(v.get("bill")) or {}).get("summary") if ai and v.get("bill") and not amend else None
+    return {
+        "id": qid, "tier": tier, "q": q, "short": short,
+        "flip": flip, "date": v["date"][:10], "outcome": v.get("outcome"),
+        "yes": v["yes"], "no": v["no"], "abstain": v["abstain"],
+        "ai": summary, "amend": amend, "by": by, "note": note, "explain": explain,
+        "budget": "budżetow" in (v.get("title") or ""),
+    }, pos
+
+
+def _vid(v):
+    return f"{v['sitting']}-{v['votingNumber']}"
+
+
+def _law(v, bills):
+    """The law a vote is about, from its bill's title (else the vote's agenda item): "o …", "– Kodeks …"."""
+    title = ((bills.get(v.get("bill")) or {}).get("title") or v.get("agenda") or v.get("title") or "").strip().rstrip(".")
+    m = re.search(r"projek\w*\s+ustawy\s+(.*?)(?:\s*\(druk.*)?$", title, re.I | re.S)
+    return re.sub(r"\s+", " ", m[1] if m else title).strip()
+
+
+def _short(law):
+    from .agenda import subject
+    t = subject("zmiana ustawy " + law[len("o zmianie ustawy "):]) if law.startswith("o zmianie ustawy ") else law
+    t = t.lstrip("–- ")
+    t = t[:1].upper() + t[1:]
+    return t if len(t) <= 90 else t[:88].rsplit(" ", 1)[0] + "…"
+
+
+AMEND_TEXT_MAX = 900
+GOVERNMENT = re.compile(r"wyboru .*na Prezesa Rady Ministrów|wyboru członków Rady Ministrów", re.I)
+
+
+def _root_num(v):
+    try:
+        return int(re.match(r"\d+", str(v.get("bill") or ""))[0])
+    except (TypeError, ValueError):
+        return 0
+
+
+def _item_text(v, a):
+    """An amendment's text read straight from its print when the parser found none (the minority motions to
+    the 2025 budget, the Senate's budget resolutions): item "N)" up to "N+1)", without the notes and names
+    after it."""
+    from .model import print_text
+    src = a.get("source") or (prints_in_title(v.get("title")) or [None])[0]
+    text = print_text(src) if src else None
+    if not text:
+        return ""
+    for marker in ("wnioski mniejszości:", "następujące poprawki"):
+        if a["kind"] != "amendment" and marker in text:
+            text = text[text.index(marker):]
+            break
+    n = a["number"]
+    m = re.search(rf"(?ms)^\s*{n}\)\s+(.*?)(?=^\s*{n + 1}\)\s|\Z)", text)
+    if not m:
+        return ""
+    t = re.sub(r"\s+", " ", m[1]).strip()
+    t = re.split(r"\s(?:Wnios\w* nr [\d, i]+ należy|Poprawk\w* nr [\d, i]+ należy|Pos[łe]\w* [A-ZŁŚŻ]|do załącznika nr|do części tekstowej)", t)[0]
+    return t.strip()
+
+
+def long_set(ctx):
+    """The "dla bezrobotnych" set, every substantive vote of the term in date order: the vote on the whole of
+    each law (the latest when a bill had more than one; resolutions left out), every amendment, minority motion
+    and Senate amendment to a budget law (a Senate one only when its text is kept), and the votes overriding a veto, unless the same law was voted on
+    again later. Questions come from the data alone (the law's title, the amendment's text), no new AI text."""
+    bills = ctx["bill_by_root"]
+    votes = sorted(ctx["by_id"].values(), key=lambda v: (v["date"], v["votingNumber"]))
+    whole, out = {}, []
+    for v in votes:
+        kind = (v.get("motion") or ("",))[0]
+        title = v.get("title") or ""
+        if kind == "final" and re.search(r"projek\w*\s+ustaw", title, re.I) and not re.search(r"projek\w*\s+uchwał", title, re.I):
+            whole[v.get("bill") or title] = v   # a later vote on the same bill (a repeated vote) replaces it
+    finals = sorted(whole.values(), key=lambda v: (v["date"], v["votingNumber"]))
+    final_ids = {_vid(v) for v in finals}
+    for v in votes:
+        kind = (v.get("motion") or ("",))[0]
+        title = v.get("title") or ""
+        if _vid(v) in final_ids:
+            law = _law(v, bills)
+            out.append((v, f"Czy uchwalić ustawę {law}?", _short(law), None, None, None))
+        elif kind == "veto":
+            # left out when the same law came back as a new bill, filed after the veto, and was voted on again
+            # (passed anew, or vetoed and overridden again): its later vote stands for it
+            # the vetoed law by its own full title ("… oraz niektórych innych ustaw" included): amendments of a code
+            # often share the short one
+            m = re.search(r"ustawy z dnia .*?\d{4} r\.\s+(.*?)\s*\(druk", title)
+            law = re.sub(r"\s+", " ", m[1]).strip() if m else _law(v, bills)
+            veto_print = min([int(re.match(r"\d+", n)[0]) for n in prints_in_title(title)] or [0])
+            later = [f for f in votes if (f["date"], f["votingNumber"]) > (v["date"], v["votingNumber"])
+                     and (_vid(f) in final_ids or (f.get("motion") or ("",))[0] == "veto")
+                     and _law(f, bills) == law and _root_num(f) > veto_print]
+            if not later:
+                out.append((v, f"Czy uchwalić ponownie ustawę {law}, mimo weta Prezydenta?", _short(law), None, None, v["motion"][1]))
+        elif kind in ("confidence", "no_confidence") or GOVERNMENT.search(v.get("topic") or ""):
+            # the government: the Prime Minister and the cabinet elected, confidence and no-confidence motions,
+            # asked in the Sejm's own words
+            if kind == "no_confidence":
+                what = re.sub(r"\s*\(druk.*$", "", re.sub(r"^Pkt\.\s*\d+\s*", "", title)).strip().rstrip(".")
+                what = re.sub(r"^Wniosek o wyrażenie ", "", what)
+                if "oraz wybór" in (v.get("topic") or ""):   # constructive: the motion names the new Prime Minister
+                    what = re.sub(r"^.*?wyrażenie ", "", v["topic"]).rstrip(".")
+                q = f"Czy wyrazić {what}?" if not what.startswith("wotum nieufności Radzie") else f"Czy przyjąć wniosek o wyrażenie {what}?"
+                m = re.search(r"([A-ZĄĆĘŁŃÓŚŹŻ][\w-]+ [A-ZĄĆĘŁŃÓŚŹŻ][\w-]+)$", what)   # the minister's name
+                short = f"Wotum nieufności: {m[1]}" if m and not what.startswith("wotum nieufności Radzie") else "Wotum nieufności dla rządu"
+            else:
+                topic = (v.get("topic") or "").strip().rstrip(".")
+                q = f"Czy przyjąć {topic[:1].lower()}{topic[1:]}?"
+                short = ("Wotum zaufania dla rządu" if kind == "confidence"
+                         else "Skład Rady Ministrów" if "członków" in topic else "Wybór Prezesa Rady Ministrów")
+            out.append((v, re.sub(r"\bPan(a|i)? ", "", q), short, None, None, (v.get("motion") or (None, None))[1]))
+        elif v.get("amendments") and re.search(r"ustawy budżetowej", title, re.I):
+            year = (re.search(r"na rok (\d{4})", title) or [None, ""])[1]
+            nums = ", ".join(str(a["number"]) for a in v["amendments"])
+            many = len(v["amendments"]) > 1
+            if v.get("senate"):
+                what = f"poprawk{'i' if many else 'ę'} Senatu nr {nums}"
+            elif all(a["kind"] == "minority" for a in v["amendments"]):
+                what = f"wnios{'ki' if many else 'ek'} mniejszości nr {nums}"
+            else:
+                what = f"poprawk{'i' if many else 'ę'} nr {nums}"
+            text = " ".join(re.sub(r"\s+", " ", (a.get("item") or {}).get("text") or "") or _item_text(v, a) for a in v["amendments"]).strip()
+            if len(text) > AMEND_TEXT_MAX:
+                text = text[:AMEND_TEXT_MAX].rsplit(" ", 1)[0] + "…"
+            if v.get("senate") and not text:   # the Senate's resolution not kept as text: nothing to ask about
+                continue
+            by = None if v.get("senate") else (v.get("proposer") or {}).get("label")   # the page names the Senate itself
+            if by and by.startswith("("):   # "(nieustalony)": no proposer named
+                by = None
+            name = re.sub(r"^poprawkę", "poprawka", re.sub(r"^wniosek", "wniosek", what))
+            out.append((v, f"Czy przyjąć {what} do budżetu na rok {year}?", f"Budżet {year}: {name}", by, text or None, None))
+    return out
+
+
+def _assemble(active, qs, ballots):
+    # Sitting clubs, largest first; independents are matched as MPs, not as a club.
+    from .social import club_short
+    members = Counter(m.get("club") for m in active.values() if m.get("club") and m.get("club") != "niez.")
+    clubs = []
+    for club, size in members.most_common():
+        ids = [i for i, m in active.items() if m.get("club") == club]
+        pos = "".join(line(Counter(b[i] for i in ids if i in b)) for b in ballots)
+        clubs.append({"id": club, "name": club_short(club), "size": size, "pos": pos})
+    mps = [{"i": i, "n": m["firstLastName"], "c": m.get("club") or "niez.", "d": m.get("districtNum"), "f": female(m["firstLastName"]),
+            "pos": "".join(b.get(i, "-") for b in ballots)}
+           for i, m in sorted(active.items(), key=lambda x: (x[1].get("lastName") or "", x[1]["firstLastName"]))]
+    return clubs, mps
+
+
 def build(ctx, places=None, district_names=None):
+    """(the page's data, the same with the "dla bezrobotnych" set added) or None."""
     doc = load()
     questions, budget = doc.get("questions") or [], doc.get("budget") or []
     if not questions:
@@ -93,45 +261,33 @@ def build(ctx, places=None, district_names=None):
         v = by_id.get((int(s), int(n)))
         if not v:
             raise SystemExit(f"kompas: no vote {q['id']} (data/kompas.json)")
-        flip = flipped(v)
-        pos = {}
-        for club, groups in v["ballots"].items():
-            for k, ids in groups.items():
-                if k not in "YNA":
-                    continue
-                kk = FLIP[k] if flip else k
-                for mp in ids:
-                    pos[mp] = kk
+        item, pos = _question(v, q["id"], q["tier"], q["q"], q["short"], q.get("by"), q.get("note"), ai, explain.get(q["id"]))
+        item["stances"] = why.get(q["id"])
+        qs.append(item)
         ballots.append(pos)
-        # an amendment is asked about itself: the bill's summary would describe something else
-        amend = (v.get("topic") or "").lower().startswith(("poprawk", "wniosek mniejszości", "wnioski mniejszości"))
-        summary = (ai.get(v.get("bill")) or {}).get("summary") if v.get("bill") and not amend else None
-        qs.append({
-            "id": q["id"], "tier": q["tier"], "q": q["q"], "short": q["short"],
-            "flip": flip, "date": v["date"][:10], "outcome": v.get("outcome"),
-            "yes": v["yes"], "no": v["no"], "abstain": v["abstain"],
-            "ai": summary, "amend": amend, "by": q.get("by"), "note": q.get("note"),
-            "explain": explain.get(q["id"]),
-            "stances": why.get(q["id"]),
-            "budget": "budżetow" in (v.get("title") or ""),
-        })
-
-    # Sitting clubs, largest first; independents are matched as MPs, not as a club.
-    from .social import club_short
-    members = Counter(m.get("club") for m in active.values() if m.get("club") and m.get("club") != "niez.")
-    clubs = []
-    for club, size in members.most_common():
-        ids = [i for i, m in active.items() if m.get("club") == club]
-        pos = "".join(line(Counter(b[i] for i in ids if i in b)) for b in ballots)
-        clubs.append({"id": club, "name": club_short(club), "size": size, "pos": pos})
-
-    mps = [{"i": i, "n": m["firstLastName"], "c": m.get("club") or "niez.", "d": m.get("districtNum"), "f": female(m["firstLastName"]),
-            "pos": "".join(b.get(i, "-") for b in ballots)}
-           for i, m in sorted(active.items(), key=lambda x: (x[1].get("lastName") or "", x[1]["firstLastName"]))]
 
     tiers = dict(TIER_SIZES)
     if budget:
         tiers[BUDGET] = len(budget)   # the budget set: its own length, not nested in the others
-    return {"tiers": tiers, "budget": budget, "questions": qs, "clubs": clubs, "mps": mps,
+    clubs, mps = _assemble(active, qs, ballots)
+    main = {"tiers": tiers, "budget": budget, "questions": qs, "clubs": clubs, "mps": mps,
             "places": places or {}, "districts": district_names or {}}
 
+    # the long set: a separate file (dane/kompas-bezrobotni.json), loaded only when picked; a superset of the
+    # main one, so answers carry over (a vote in both is the same question)
+    have = {q["id"] for q in qs}
+    big_qs, big_ballots, ids = list(qs), list(ballots), []
+    for v, q, short, by, text, note in long_set(ctx):
+        qid = _vid(v)
+        ids.append(qid)
+        if qid in have:
+            continue
+        item, pos = _question(v, qid, LONG, q, short, by, note, ai, None)
+        if text:
+            item["text"] = text
+        big_qs.append(item)
+        big_ballots.append(pos)
+    clubs, mps = _assemble(active, big_qs, big_ballots)
+    big = {**main, "tiers": {**tiers, LONG: len(ids)}, "long": ids, "questions": big_qs, "clubs": clubs, "mps": mps}
+    main["tiers"] = {**tiers, LONG: len(ids)}   # the start screen offers it before its file is loaded
+    return main, big
