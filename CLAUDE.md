@@ -519,7 +519,7 @@ Live on sejmomat.pl:
   "Wyjaśnienie pytania" (badge AI) from `data/ai/kompas.json` (question id -> text; `kompas.explanations()`), written by
   Claude Sonnet subagents from the vote's title, the bill's AI summary or print, the amendment's text and, for the two
   veto overrides, the President's motion in `data/vetoes.json`: what the vote would change, what "Tak" means (a motion to
-  reject, a veto), the authors' reasons; no result. The bill's own AI summary still follows where there is one. A new
+  reject, a veto), the authors' reasons; no result. The bill's own AI summary is shown only for a question without an explanation (the two overlapped). A new
   question in `data/kompas.json` needs its explanation added there too (the fold is just missing without it).
 - **The chamber as a vote** (`static/chamber.js`, styles `.chamber-*` in `static/style.css`, 4 December 2026): the seating
   plan (`dane/sala.json`) with each seat coloured by vote, a tooltip on hover, a click menu (za / przeciw / wstrz. /

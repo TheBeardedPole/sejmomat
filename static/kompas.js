@@ -138,14 +138,13 @@
       h("a", { href: `${SITE}glosowanie/${q.id}.html`, target: "_blank", rel: "noopener", textContent: L.seeVote }),
     ]));
     if (q.note) card.append(h("p", { className: "kp-note", textContent: q.note }));   // the owner's note on a question (data/kompas.json)
-    // the AI explanation of this vote (data/ai/kompas.json), then the bill's AI summary where there is one
+    // the AI explanation of this vote (data/ai/kompas.json); the bill's AI summary only where there is none (they overlap)
     if (q.explain) {
       card.append(h("details", { className: "kp-ai" }, [
         h("summary", {}, [L.aiExplain, h("span", { className: "badge", textContent: L.aiExplainBadge })]),
         h("p", { textContent: q.explain }), h("p", { className: "muted", textContent: L.aiExplainNote }),
       ]));
-    }
-    if (q.ai) {
+    } else if (q.ai) {
       card.append(h("details", { className: "kp-ai" }, [
         h("summary", {}, [L.aiSummary, h("span", { className: "badge", textContent: L.aiBadge })]),
         h("p", { textContent: q.ai }), h("p", { className: "muted", textContent: L.aiNote }),
