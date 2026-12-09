@@ -1429,8 +1429,9 @@ def run():
     district_names = {r["mp"]["districtNum"]: r["mp"].get("districtName") or "" for r in ctx["mp_rows"] if r["mp"].get("districtNum")}
     compass = kompas.build(ctx, places.by_district(), district_names)
     if compass:
-        compass["term"] = TERM   # for the MP photo on the image to share
-        (SITE / "dane" / "kompas.json").write_text(json.dumps(compass, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        for name, doc in zip(("kompas.json", "kompas-bezrobotni.json"), compass):
+            doc["term"] = TERM   # for the MP photo on the image to share
+            (SITE / "dane" / name).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # Interests on the home page: recent events and suggested MPs per topic (sejmomat/interests.py, static/home.js).
     committee_list = json.loads((DATA / "committees.json").read_text(encoding="utf-8")) if (DATA / "committees.json").exists() else []

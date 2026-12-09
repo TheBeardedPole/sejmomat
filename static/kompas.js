@@ -1,7 +1,8 @@
 // Kompas sejmowy (kompas.html): real votes of the term as questions about the law ("Tak" = for it), the
 // reader's answers matched with the sitting clubs and MPs, and a map on two axes (coalition–opposition from
 // the data, progressive–conservative from editorial labels). Data: dane/kompas.json (sejmomat/kompas.py).
-// Three nested lengths: tier 1 = the first 30 questions, 2 = 60, 3 = 100. Answers are kept in this
+// Three nested lengths: tier 1 = the first 30 questions, 2 = 60, 3 = 100; 9 = the 2027 budget amendments;
+// 8 = "dla bezrobotnych", every substantive vote (dane/kompas-bezrobotni.json, loaded when picked). Answers are kept in this
 // browser (localStorage "sejmomat-kompas") and can be shared as a link (#k=<length><one letter a question>);
 // nothing is sent to the server.
 (() => {
@@ -27,7 +28,7 @@
   const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
   const clubVar = (c) => `var(--c-${{ "Polska2050-TD": "Polska2050", "niez.": "other" }[c] || c}, var(--c-other))`;
   const LETTER = { Y: L.yes, N: L.no, A: L.abstain, S: L.skip };
-  const LEN_NAMES = { 1: L.len1, 2: L.len2, 3: L.len3, 9: L.len9 };
+  const LEN_NAMES = { 1: L.len1, 2: L.len2, 3: L.len3, 8: L.len8, 9: L.len9 };
 
   let data, state, fromLink = false;
   const blank = () => ({ len: null, answers: {}, imp: {}, i: 0, done: false });
@@ -37,7 +38,11 @@
   };
   // a length's questions: the nested versions (1-3) take every tier up to theirs; the budget set (BUDGET) is its own list
   const BUDGET = 9;
+  // "dla bezrobotnych" (LONG): every substantive vote of the term, from its own, larger file (data-src-long),
+  // a superset of the main one, loaded only when that set is picked, resumed or opened from a link
+  const LONG = 8;
   const questionsFor = (len) => (len === BUDGET ? data.budget.map((id) => data.questions[idx.get(id)])
+    : len === LONG ? data.long.map((id) => data.questions[idx.get(id)])
     : data.questions.filter((q) => q.tier <= len));
   const set = () => questionsFor(state.len);
   const answered = (qs) => qs.filter((q) => "YNA".includes(state.answers[q.id] || "-"));
@@ -95,24 +100,29 @@
     body.append(h("h2", { textContent: L.pick }));
     const grid = h("div", { className: "kp-lengths" });
     const card = (t, n, note) => {
+      const m = Math.max(2, Math.round(n * 0.4));
       const b = h("button", { type: "button", className: "kp-length" }, [
         h("b", { textContent: LEN_NAMES[t] }),
-        h("span", { textContent: `${fmt(L.lenN, { n })} · ${fmt(L.lenTime, { m: Math.max(2, Math.round(n * 0.4)) })}` }),
+        h("span", { textContent: `${fmt(L.lenN, { n })} · ${m >= 120 ? fmt(L.lenHours, { h: Math.round(m / 60) }) : fmt(L.lenTime, { m })}` }),
       ]);
       // a length picked here is a fresh start; earlier answers are kept only by "resume" and by extending a result
-      b.onclick = () => { adopt(); state = { ...blank(), len: Number(t) }; save(); ask(); };
+      b.onclick = () => ready(Number(t)).then(() => { adopt(); state = { ...blank(), len: Number(t) }; save(); ask(); });
       if (note) b.append(h("span", { textContent: note }));
       return b;
     };
-    for (const [t, n] of Object.entries(data.tiers)) if (Number(t) !== BUDGET) grid.append(card(t, n));
+    for (const [t, n] of Object.entries(data.tiers)) if (Number(t) <= 3) grid.append(card(t, n));
     body.append(grid);
     if (data.tiers[BUDGET]) {
       body.append(h("h3", { textContent: L.budgetTitle }), h("p", { className: "muted", textContent: L.budgetIntro }),
         h("div", { className: "kp-lengths" }, card(BUDGET, data.tiers[BUDGET])));
     }
+    if (data.tiers[LONG] && root.dataset.srcLong) {
+      body.append(h("h3", { textContent: L.longTitle }), h("p", { className: "muted", textContent: fmt(L.longIntro, { n: data.tiers[LONG] }) }),
+        h("div", { className: "kp-lengths" }, card(LONG, data.tiers[LONG])));
+    }
     if (any && state.len) {
       const r = h("button", { type: "button", className: "btn2 kp-resume", textContent: L.resume });
-      r.onclick = () => (state.done ? results() : ask());
+      r.onclick = () => ready(state.len).then(() => (state.done ? results() : ask()));
       body.append(r);
     }
   };
@@ -133,11 +143,13 @@
     card.append(h("p", { className: "kp-short", textContent: q.short }), h("h2", { className: "kp-q", textContent: q.q }));
     const [y, m, d] = q.date.split("-");
     card.append(h("p", { className: "kp-meta" }, [
-      ...(q.amend ? [h("b", { textContent: q.by ? fmt(q.budget ? L.budgetBy : L.amendBy, { by: q.by }) : (q.budget ? L.budgetAmend : L.amend) }), ` (${L.amendYes}) · `] : []),
-      `${fmt(L.vote, { date: `${Number(d)}.${m}.${y}` })}${q.flip ? ` · ${L.flipNote}` : ""} · `,
+      ...(q.amend ? [h("b", { textContent: q.flip ? L.senateAmend : q.by ? fmt(q.budget ? L.budgetBy : L.amendBy, { by: q.by }) : (q.budget ? L.budgetAmend : L.amend) }), ` (${L.amendYes}) · `] : []),
+      `${fmt(L.vote, { date: `${Number(d)}.${m}.${y}` })}${q.flip ? ` · ${q.amend ? L.flipSenate : L.flipNote}` : ""} · `,
       h("a", { href: `${SITE}glosowanie/${q.id}.html`, target: "_blank", rel: "noopener", textContent: L.seeVote }),
     ]));
     if (q.note) card.append(h("p", { className: "kp-note", textContent: q.note }));   // the owner's note on a question (data/kompas.json)
+    // the amendment's own text (the long set's budget amendments), from the Sejm's print, not AI
+    if (q.text) card.append(h("details", { className: "kp-ai" }, [h("summary", {}, L.amendText), h("p", { textContent: q.text })]));
     // the AI explanation of this vote (data/ai/kompas.json); the bill's AI summary only where there is none (they overlap)
     if (q.explain) {
       card.append(h("details", { className: "kp-ai" }, [
@@ -363,7 +375,7 @@
 
     // actions
     const act = h("div", { className: "kp-actions" });
-    if (data.tiers[state.len + 1]) {
+    if (state.len < 3 && data.tiers[state.len + 1]) {
       const next = state.len + 1;
       const more = h("button", { type: "button", className: "btn", textContent: fmt(L.more, { name: LEN_NAMES[next], n: data.tiers[next] }) });
       more.onclick = () => { adopt(); state.len = next; state.done = false; state.i = firstOpen(); save(); ask(); };
@@ -612,13 +624,34 @@
   addEventListener("hashchange", () => { if (/^#k=/.test(location.hash)) location.reload(); });
 
   // ---- start ----
-  fetch(root.dataset.src).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => {
+  const use = (d) => {
     data = d;
     data.tiers = Object.fromEntries(Object.entries(d.tiers).map(([k, v]) => [Number(k), v]));
+    idx.clear();
     data.questions.forEach((q, k) => idx.set(q.id, k));
+  };
+  const load = (src) => fetch(src).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  // the data a length needs: the long set's file once, the rest is in the main one (the long file holds it too)
+  let longFile = null;
+  const ready = (len) => {
+    if (len !== LONG || data.long) return Promise.resolve();
+    status.textContent = L.loadingLong;
+    return (longFile ??= load(root.dataset.srcLong)).then((d) => { use(d); status.textContent = ""; })
+      .catch((e) => { longFile = null; status.textContent = L.error; throw e; });
+  };
+  load(root.dataset.src).then((d) => {
+    use(d);
     const m = location.hash.match(/^#k=([1-9][YNASyna-]*)$/);
-    const linked = m && decode(m[1]);
-    if (linked) { state = linked; fromLink = true; results(); return; }
+    if (m) {
+      return ready(Number(m[1][0])).then(() => {
+        const linked = decode(m[1]);
+        if (linked) { state = linked; fromLink = true; results(); return true; }
+        return false;
+      });
+    }
+    return false;
+  }).then((shown) => {
+    if (shown) return;
     try { state = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { state = blank(); }
     if (state.len && !data.tiers[state.len]) state = blank();
     start();
