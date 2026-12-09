@@ -1304,7 +1304,7 @@ EN = {
     "{pct} zgodności": "{pct} agreement",
     "NAJBLIŻSZE KLUBY": "CLOSEST CLUBS",
     "Sprawdź swoje miejsce:": "Find your seat:",
-    "{n} odpowiedzi, wersja „{name}”. Tylko głosowania w tym Sejmie, nie poglądy w ogóle.": "{n} answers, “{name}” version. Only votes in this Sejm, not views in general.",
+    "{n} odpowiedzi, wersja „{name}”. Na podstawie głosowań w Sejmie.": "{n} answers, “{name}” version. Based on votes in the Sejm.",
     "Kompas sejmowy": "Sejm compass",
     "Każde pytanie to jedno głosowanie w Sejmie, opisane jako pytanie o samą ustawę: „Tak” oznacza poparcie ustawy. Gdy Sejm głosował nad wnioskiem o odrzucenie projektu, głos „za” wnioskiem liczymy jako sprzeciw wobec ustawy.": "Each question is one vote in the Sejm, asked about the law itself: “Yes” means support for the law. Where the Sejm voted on a motion to reject the bill, a vote for the motion counts as opposing the law.",
     "Stanowisko klubu to głos co najmniej 60% jego obecnych posłów, którzy wtedy głosowali. Kluby powstałe w trakcie kadencji oceniamy więc po wcześniejszych głosach ich posłów. Gdy klub był podzielony, to pytanie się nie liczy.": "A club's position is the vote of at least 60% of its current MPs who voted then, so clubs formed during the term are judged by their MPs' earlier votes. Where a club was divided, the question does not count.",
