@@ -544,6 +544,9 @@
     if (!p) return null;
     const css = getComputedStyle(root), v = (k) => css.getPropertyValue(k).trim();
     const C = { bg: v("--bg"), surface: v("--surface"), text: v("--text"), muted: v("--muted"), line: v("--line"), accent: v("--accent"), onAccent: v("--on-accent") };
+    // "dla bezrobotnych" earns a gold edition: dark and gold whatever the site's theme, a frame, a gold footer
+    const gold = state.len === LONG;
+    if (gold) Object.assign(C, { bg: "#15110a", surface: "#211a0e", text: "#f7e9c4", muted: "#cdb67e", line: "#4d3f1e", accent: "#e6c35c", onAccent: "#1a1408" });
     const club = (c) => v(`--c-${{ "Polska2050-TD": "Polska2050", "niez.": "other" }[c] || c}`) || v("--c-other") || "#a3a3a3";
     const W = 1200, PAD = 56, FOOT = 132, TOP = 170;
     const G = geom(p, W, PAD, TOP + 30, 20), seat = 15;
@@ -622,7 +625,12 @@
     d.fillStyle = C.muted; d.font = font(400, 19);
     d.fillText(fitText(d, fmt(L.imgBasis, { n: r.count, name: LEN_NAMES[state.len] }), W - 2 * PAD), PAD, y0 + CARD + FOE + 30);
     // footer
-    d.fillStyle = "#1d5fc4"; d.fillRect(0, H - FOOT, W, FOOT);
+    if (gold) {
+      const gf = d.createLinearGradient(0, H - FOOT, W, H);
+      gf.addColorStop(0, "#9a6f12"); gf.addColorStop(0.45, "#f3d27a"); gf.addColorStop(0.6, "#e2b84e"); gf.addColorStop(1, "#9a6f12");
+      d.fillStyle = gf;
+    } else d.fillStyle = "#1d5fc4";
+    d.fillRect(0, H - FOOT, W, FOOT);
     const mid = H - FOOT / 2 + 16;
     // the call and the address shrink together until they leave room for the logo
     const lh = 40, lw = logo ? Math.round(logo.width * lh / logo.height) : 0;
@@ -633,10 +641,18 @@
       d.font = font(700, Math.round(46 * k)); addrW = d.measureText(addr).width;
       if (leadW + addrW <= W - 2 * PAD - lw - 32) break;
     }
-    d.fillStyle = "#ffffff";
+    d.fillStyle = gold ? "#1a1408" : "#ffffff";
     d.font = font(400, Math.round(34 * k)); d.fillText(lead, PAD, mid);
     d.font = font(700, Math.round(46 * k)); d.fillText(addr, PAD + leadW, mid);
-    if (logo) d.drawImage(logo, W - PAD - lw, H - FOOT / 2 - lh / 2, lw, lh);
+    if (logo && gold) {
+      // the white wordmark turned dark for the gold footer
+      const t = Object.assign(document.createElement("canvas"), { width: lw, height: lh }), td = t.getContext("2d");
+      td.drawImage(logo, 0, 0, lw, lh); td.globalCompositeOperation = "source-in"; td.fillStyle = "#1a1408"; td.fillRect(0, 0, lw, lh);
+      d.drawImage(t, W - PAD - lw, H - FOOT / 2 - lh / 2);
+    } else if (logo) d.drawImage(logo, W - PAD - lw, H - FOOT / 2 - lh / 2, lw, lh);
+    if (gold) {
+      d.strokeStyle = "#d4af37"; d.lineWidth = 8; d.strokeRect(4, 4, W - 8, H - 8);
+    }
     return new Promise((res) => c.toBlob(res, "image/png"));
   };
 
