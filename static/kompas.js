@@ -27,7 +27,7 @@
   const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
   const clubVar = (c) => `var(--c-${{ "Polska2050-TD": "Polska2050", "niez.": "other" }[c] || c}, var(--c-other))`;
   const LETTER = { Y: L.yes, N: L.no, A: L.abstain, S: L.skip };
-  const LEN_NAMES = { 1: L.len1, 2: L.len2, 3: L.len3 };
+  const LEN_NAMES = { 1: L.len1, 2: L.len2, 3: L.len3, 9: L.len9 };
 
   let data, state, fromLink = false;
   const blank = () => ({ len: null, answers: {}, imp: {}, i: 0, done: false });
@@ -35,7 +35,11 @@
     if (fromLink) return;
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage unavailable: answers last for this visit */ }
   };
-  const set = () => data.questions.filter((q) => q.tier <= state.len);
+  // a length's questions: the nested versions (1-3) take every tier up to theirs; the budget set (BUDGET) is its own list
+  const BUDGET = 9;
+  const questionsFor = (len) => (len === BUDGET ? data.budget.map((id) => data.questions[idx.get(id)])
+    : data.questions.filter((q) => q.tier <= len));
+  const set = () => questionsFor(state.len);
   const answered = (qs) => qs.filter((q) => "YNA".includes(state.answers[q.id] || "-"));
 
   // ---- share links: #k=<len><letter per question of that length>, lower case = important ----
@@ -47,7 +51,7 @@
     const len = Number(s[0]);
     if (!data.tiers[len]) return null;
     const st = { ...blank(), len, done: true };
-    data.questions.filter((q) => q.tier <= len).forEach((q, k) => {
+    questionsFor(len).forEach((q, k) => {
       const c = s[k + 1];
       if (!c || !"YNASyna".includes(c)) return;
       st.answers[q.id] = c.toUpperCase();
@@ -90,16 +94,22 @@
     const any = Object.keys(state.answers).length;
     body.append(h("h2", { textContent: L.pick }));
     const grid = h("div", { className: "kp-lengths" });
-    for (const [t, n] of Object.entries(data.tiers)) {
+    const card = (t, n, note) => {
       const b = h("button", { type: "button", className: "kp-length" }, [
         h("b", { textContent: LEN_NAMES[t] }),
         h("span", { textContent: `${fmt(L.lenN, { n })} · ${fmt(L.lenTime, { m: Math.max(2, Math.round(n * 0.4)) })}` }),
       ]);
       // a length picked here is a fresh start; earlier answers are kept only by "resume" and by extending a result
       b.onclick = () => { adopt(); state = { ...blank(), len: Number(t) }; save(); ask(); };
-      grid.append(b);
-    }
+      if (note) b.append(h("span", { textContent: note }));
+      return b;
+    };
+    for (const [t, n] of Object.entries(data.tiers)) if (Number(t) !== BUDGET) grid.append(card(t, n));
     body.append(grid);
+    if (data.tiers[BUDGET]) {
+      body.append(h("h3", { textContent: L.budgetTitle }), h("p", { className: "muted", textContent: L.budgetIntro }),
+        h("div", { className: "kp-lengths" }, card(BUDGET, data.tiers[BUDGET])));
+    }
     if (any && state.len) {
       const r = h("button", { type: "button", className: "btn2 kp-resume", textContent: L.resume });
       r.onclick = () => (state.done ? results() : ask());
@@ -123,6 +133,7 @@
     card.append(h("p", { className: "kp-short", textContent: q.short }), h("h2", { className: "kp-q", textContent: q.q }));
     const [y, m, d] = q.date.split("-");
     card.append(h("p", { className: "kp-meta" }, [
+      ...(q.amend ? [h("b", { textContent: q.by ? fmt(q.budget ? L.budgetBy : L.amendBy, { by: q.by }) : (q.budget ? L.budgetAmend : L.amend) }), ` (${L.amendYes}) · `] : []),
       `${fmt(L.vote, { date: `${Number(d)}.${m}.${y}` })}${q.flip ? ` · ${L.flipNote}` : ""} · `,
       h("a", { href: `${SITE}glosowanie/${q.id}.html`, target: "_blank", rel: "noopener", textContent: L.seeVote }),
     ]));
@@ -190,6 +201,9 @@
     const need = Math.max(5, Math.ceil(done.length * 0.8));   // the top list: MPs who voted on most of the reader's questions
     const mpScores = scored.filter((m) => m.cnt >= need).sort((a, b) => b.pct - a.pct || b.cnt - a.cnt);
     const best = mpScores[0] || [...scored].sort((a, b) => b.pct - a.pct || b.cnt - a.cnt)[0];
+    // the nemesis: the MP who voted least like the reader, from the same pool (ties: more questions in common)
+    const pool = mpScores.length ? mpScores : scored;
+    const foe = [...pool].sort((a, b) => a.pct - b.pct || b.cnt - a.cnt).find((m) => m !== best);
     const info = new Map(data.mps.map((m) => [m.i, m]));
     const scores = new Map(scored.map((m) => [m.i, m.pct]));
 
@@ -201,11 +215,15 @@
       if (clubs[0]) line.push(document.createTextNode(" "), ...rich(L.clubLine, { club: clubs[0].name, pct: `${Math.round(clubs[0].pct * 100)}%` }));
       body.append(h("p", { className: "kp-seat" }, line));
     }
+    if (foe) {
+      body.append(h("p", { className: "kp-seat kp-foe" }, rich(fromLink ? L.foeLineLink : L.foeLine,
+        { mp: foe.n, club: clubName(foe.c), pct: `${Math.round(foe.pct * 100)}%` })));
+    }
     const hallBox = h("div", { className: "kp-hall" });
     body.append(hallBox, h("p", { className: "muted kp-note", textContent: L.hallNote }));
     loadPlan().then((p) => {
       if (!p) { hallBox.remove(); return; }
-      hallBox.replaceChildren(hallSvg(p, scores, info, best));
+      hallBox.replaceChildren(hallSvg(p, scores, info, best, foe));
       // a narrow screen scrolls the plan: start with the reader's seat in view
       const you = hallBox.querySelector(".you rect");
       if (you && hallBox.scrollWidth > hallBox.clientWidth) {
@@ -216,13 +234,13 @@
 
     // sharing, right under the seat
     const shareRow = h("div", { className: "kp-actions kp-share" });
-    const result = { best, clubs, scores, info, count: done.length };
+    const result = { best, foe, clubs, scores, info, count: done.length };
     const blobFile = async () => { const b = await drawImage(result); return b && new File([b], "kompas-sejmowy.png", { type: "image/png" }); };
     // drawn ahead: a share sheet opened after a long wait loses the tap that allowed it
     let filePromise = null;
     const getFile = () => filePromise ??= blobFile().catch(() => null);
     if (navigator.share) getFile();
-    const text = () => best ? fmt(L.shareText, { mp: best.n, club: clubName(best.c) }) : L.shareTextPlain;
+    const text = () => best && foe ? fmt(L.shareText, { mp: best.n, club: clubName(best.c), foe: foe.n, foeClub: clubName(foe.c) }) : L.shareTextPlain;
     if (navigator.share) {
       const nat = h("button", { type: "button", className: "btn", textContent: L.shareNative });
       nat.onclick = async () => {
@@ -364,7 +382,7 @@
   };
   const seatOf = (p, mp) => p.seats.find((s) => Number(s[2]) === mp);
   const SEAT = 13;
-  const hallSvg = (p, scores, info, best) => {
+  const hallSvg = (p, scores, info, best, foe) => {
     const W = 1000, G = geom(p, W, 16, 40, 16), shade = shader(scores);
     const g = svg("svg", { viewBox: `0 0 ${W} ${G.H}`, class: "kp-hall-plan", role: "img", "aria-label": L.hallTitle });
     for (const [x, y, id] of p.seats) {
@@ -377,16 +395,21 @@
       r.append(svg("title", {}, document.createTextNode(`${m.n} · ${clubName(m.c)}${pct === undefined ? "" : ` · ${Math.round(pct * 100)}%`}`)));
       g.append(svg("a", { href: `${SITE}posel/${mp}.html` }, [r]));
     }
-    const s = best && seatOf(p, best.i);
-    if (s) {
+    // a marked seat: a ring and a label on a pill, above the seat (the nemesis's below, so the two never meet)
+    const mark = (m, label, colour, cls, above) => {
+      const s = m && seatOf(p, m.i);
+      if (!s) return;
       const cx = G.X(s[0]), cy = G.Y(s[1]);
-      const up = cy > 44, ty = up ? cy - 22 : cy + 34;
-      g.append(svg("g", { class: "you" }, [
-        svg("rect", { x: cx - SEAT / 2 - 5, y: cy - SEAT / 2 - 5, width: SEAT + 10, height: SEAT + 10, rx: 6, fill: "none", stroke: "var(--accent)", "stroke-width": 4 }),
-        svg("rect", { x: cx - 19, y: ty - 15, width: 38, height: 21, rx: 10.5, fill: "var(--accent)" }),
-        svg("text", { x: cx, y: ty, "text-anchor": "middle" }, document.createTextNode(L.you)),
+      const up = above ? cy > 44 : cy > G.H - 30, ty = up ? cy - 22 : cy + 34;
+      const w = label.length * 8 + 18;
+      g.append(svg("g", { class: cls }, [
+        svg("rect", { x: cx - SEAT / 2 - 5, y: cy - SEAT / 2 - 5, width: SEAT + 10, height: SEAT + 10, rx: 6, fill: "none", stroke: colour, "stroke-width": 4, ...(cls === "foe" ? { "stroke-dasharray": "4 3" } : {}) }),
+        svg("rect", { x: cx - w / 2, y: ty - 15, width: w, height: 21, rx: 10.5, fill: colour }),
+        svg("text", { x: cx, y: ty, "text-anchor": "middle" }, document.createTextNode(label)),
       ]));
-    }
+    };
+    mark(foe, L.foe, "var(--n)", "foe", false);
+    mark(best, L.you, "var(--accent)", "you", true);
     return g;
   };
   const clubName = (c) => (data.clubs.find((k) => k.id === c) || { name: c === "niez." ? L.independent : c }).name;
@@ -426,7 +449,7 @@
     const club = (c) => v(`--c-${{ "Polska2050-TD": "Polska2050", "niez.": "other" }[c] || c}`) || v("--c-other") || "#a3a3a3";
     const W = 1200, PAD = 56, FOOT = 132, TOP = 170;
     const G = geom(p, W, PAD, TOP + 30, 20), seat = 15;
-    const CARD = 230, H = G.H + 24 + CARD + 40 + FOOT;
+    const CARD = 230, FOE = r.foe ? 56 : 0, H = G.H + 24 + CARD + FOE + 40 + FOOT;
     const term = data.term || 10;
     const [photo, logo] = await Promise.all([
       r.best ? loadImg(`https://api.sejm.gov.pl/sejm/term${term}/MP/${r.best.i}/photo-mini`, true) : null,
@@ -446,16 +469,19 @@
       if (!m) { d.strokeStyle = C.line; d.lineWidth = 1; d.stroke(); continue; }
       d.globalAlpha = shade(mp); d.fillStyle = club(m.c); d.fill(); d.globalAlpha = 1;
     }
-    const s = r.best && seatOf(p, r.best.i);
-    if (s) {
+    const marker = (m, label, colour, above, dashed) => {
+      const s = m && seatOf(p, m.i);
+      if (!s) return;
       const cx = G.X(s[0]), cy = G.Y(s[1]);
-      d.strokeStyle = C.accent; d.lineWidth = 5;
-      d.beginPath(); d.roundRect(cx - seat / 2 - 6, cy - seat / 2 - 6, seat + 12, seat + 12, 7); d.stroke();
+      d.strokeStyle = colour; d.lineWidth = 5; d.setLineDash(dashed ? [6, 4] : []);
+      d.beginPath(); d.roundRect(cx - seat / 2 - 6, cy - seat / 2 - 6, seat + 12, seat + 12, 7); d.stroke(); d.setLineDash([]);
       d.font = font(800, 24);
-      const tw = d.measureText(L.you).width + 28, ty = cy - 30;
-      d.fillStyle = C.accent; d.beginPath(); d.roundRect(cx - tw / 2, ty - 26, tw, 36, 18); d.fill();
-      d.fillStyle = C.onAccent; d.textAlign = "center"; d.fillText(L.you, cx, ty); d.textAlign = "left";
-    }
+      const tw = d.measureText(label).width + 28, ty = above ? cy - 30 : cy + 52;
+      d.fillStyle = colour; d.beginPath(); d.roundRect(cx - tw / 2, ty - 26, tw, 36, 18); d.fill();
+      d.fillStyle = "#ffffff"; d.textAlign = "center"; d.fillText(label, cx, ty); d.textAlign = "left";
+    };
+    marker(r.foe, L.foe, v("--n"), false, true);
+    marker(r.best, L.you, C.accent, true, false);
     // the MP beside the reader, and the closest clubs
     const y0 = G.H + 24;
     d.fillStyle = C.surface; d.strokeStyle = C.line; d.lineWidth = 2;
@@ -484,8 +510,18 @@
       d.fillStyle = C.line; d.beginPath(); d.roundRect(bx, y + 10, bw, 10, 5); d.fill();
       d.fillStyle = club(k.id); d.beginPath(); d.roundRect(bx, y + 10, Math.max(10, bw * k.pct), 10, 5); d.fill();
     });
+    if (r.foe) {
+      const fy = y0 + CARD + 16;
+      d.fillStyle = C.surface; d.strokeStyle = C.line; d.lineWidth = 2;
+      d.beginPath(); d.roundRect(PAD, fy, W - 2 * PAD, 44, 12); d.fill(); d.stroke();
+      d.fillStyle = v("--n"); d.beginPath(); d.arc(PAD + 24, fy + 22, 7, 0, 7); d.fill();
+      d.fillStyle = C.muted; d.font = font(700, 18); d.fillText(L.imgFoe, PAD + 42, fy + 29);
+      const lx = PAD + 50 + d.measureText(L.imgFoe).width;
+      d.fillStyle = C.text; d.font = font(700, 22);
+      d.fillText(fitText(d, `${r.foe.n} (${clubName(r.foe.c)}) · ${fmt(L.imgAgree, { pct: `${Math.round(r.foe.pct * 100)}%` })}`, W - PAD - 16 - lx), lx, fy + 30);
+    }
     d.fillStyle = C.muted; d.font = font(400, 19);
-    d.fillText(fitText(d, fmt(L.imgBasis, { n: r.count, name: LEN_NAMES[state.len] }), W - 2 * PAD), PAD, y0 + CARD + 30);
+    d.fillText(fitText(d, fmt(L.imgBasis, { n: r.count, name: LEN_NAMES[state.len] }), W - 2 * PAD), PAD, y0 + CARD + FOE + 30);
     // footer
     d.fillStyle = "#1d5fc4"; d.fillRect(0, H - FOOT, W, FOOT);
     const mid = H - FOOT / 2 + 16;

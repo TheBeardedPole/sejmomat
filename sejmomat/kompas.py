@@ -23,12 +23,14 @@ from .config import DATA
 
 TIER_SIZES = {1: 30, 2: 60, 3: 100}
 COHESION = 0.6
+BUDGET = 9   # the length number of the separate set of budget amendments (tier 9 in data/kompas.json: only there)
 FLIP = {"Y": "N", "N": "Y", "A": "A"}
 
 
 def load():
+    """data/kompas.json: {"questions": [...], "budget": [ids of the budget set, in its order]}."""
     path = DATA / "kompas.json"
-    return json.loads(path.read_text(encoding="utf-8"))["questions"] if path.exists() else []
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
 def flipped(v):
@@ -50,7 +52,8 @@ def line(counts):
 
 
 def build(ctx, places=None, district_names=None):
-    questions = load()
+    doc = load()
+    questions, budget = doc.get("questions") or [], doc.get("budget") or []
     if not questions:
         return None
     by_id = ctx["by_id"]
@@ -73,12 +76,15 @@ def build(ctx, places=None, district_names=None):
                 for mp in ids:
                     pos[mp] = kk
         ballots.append(pos)
-        summary = (ai.get(v.get("bill")) or {}).get("summary") if v.get("bill") else None
+        # an amendment is asked about itself: the bill's summary would describe something else
+        amend = (v.get("topic") or "").lower().startswith(("poprawk", "wniosek mniejszości", "wnioski mniejszości"))
+        summary = (ai.get(v.get("bill")) or {}).get("summary") if v.get("bill") and not amend else None
         qs.append({
             "id": q["id"], "tier": q["tier"], "q": q["q"], "short": q["short"],
             "flip": flip, "date": v["date"][:10], "outcome": v.get("outcome"),
             "yes": v["yes"], "no": v["no"], "abstain": v["abstain"],
-            "ai": summary,
+            "ai": summary, "amend": amend, "by": q.get("by"),
+            "budget": "budżetow" in (v.get("title") or ""),
         })
 
     # Sitting clubs, largest first; independents are matched as MPs, not as a club.
@@ -94,6 +100,9 @@ def build(ctx, places=None, district_names=None):
             "pos": "".join(b.get(i, "-") for b in ballots)}
            for i, m in sorted(active.items(), key=lambda x: (x[1].get("lastName") or "", x[1]["firstLastName"]))]
 
-    return {"tiers": TIER_SIZES, "questions": qs, "clubs": clubs, "mps": mps,
+    tiers = dict(TIER_SIZES)
+    if budget:
+        tiers[BUDGET] = len(budget)   # the budget set: its own length, not nested in the others
+    return {"tiers": tiers, "budget": budget, "questions": qs, "clubs": clubs, "mps": mps,
             "places": places or {}, "districts": district_names or {}}
 

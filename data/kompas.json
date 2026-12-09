@@ -1,5 +1,5 @@
 {
- "_about": "Kompas sejmowy (kompas.html, sejmomat/kompas.py): głosowania w kolejności pytań. tier 1 = wersja krótka (30), 2 = do średniej (60), 3 = do pełnej (100); każda dłuższa wersja zawiera krótsze. Pytanie dotyczy samej ustawy: „tak” = poparcie ustawy; przy wniosku o odrzucenie build odwraca stanowiska. soc: P = poparcie ustawy liczy się jako postępowe, K = jako konserwatywne; econ: L = jako gospodarczo lewicowe, R = jako gospodarczo prawicowe; puste = poza daną osią (oznaczenia redakcyjne, szkic AI do akceptacji właściciela). Zestaw tymczasowy z 8 grudnia 2026, do zastąpienia wyborem właściciela.",
+ "_about": "Kompas sejmowy (kompas.html, sejmomat/kompas.py): głosowania w kolejności pytań. tier 1 = wersja krótka (30), 2 = do średniej (60), 3 = do pełnej (100); każda dłuższa wersja zawiera krótsze. tier 9 = tylko w osobnym zestawie poprawek budżetowych; jego kolejność to lista \"budget\" (może też zawierać pytania z wersji głównych). Pytanie o ustawę: „tak” = poparcie ustawy; przy wniosku o odrzucenie build odwraca stanowiska. Pytanie o poprawkę: „tak” = za poprawką; \"by\" = kto ją zgłosił. Pola soc/econ (dawne osie redakcyjne) nie są używane. Zestaw tymczasowy z 9 grudnia 2026, do zatwierdzenia przez właściciela.",
  "questions": [
   {
    "id": "67-4",
@@ -80,14 +80,6 @@
    "econ": "L",
    "short": "Podatek od nadzwyczajnych zysków paliwowych",
    "q": "Czy wprowadzić czasowy podatek od nadzwyczajnych zysków firm paliwowych w 2026 roku?"
-  },
-  {
-   "id": "71-129",
-   "tier": 1,
-   "soc": null,
-   "econ": null,
-   "short": "Budżet 2027",
-   "q": "Czy popierasz budżet państwa na 2027 rok przygotowany przez rząd?"
   },
   {
    "id": "67-10",
@@ -242,20 +234,21 @@
    "q": "Czy zapisać w ustawie prawa ucznia i powołać rzeczników praw uczniowskich?"
   },
   {
+   "id": "71-9",
+   "tier": 1,
+   "soc": null,
+   "econ": null,
+   "short": "Kancelaria Prezydenta na wsparcie ON",
+   "q": "Czy zabrać 100 mln zł z budżetu Kancelarii Prezydenta i przeznaczyć je na wsparcie osób z niepełnosprawnościami (budżet na 2027 r.)?",
+   "by": "Lewica"
+  },
+  {
    "id": "16-12",
    "tier": 2,
    "soc": null,
    "econ": null,
    "short": "Nowa ustawa o Trybunale",
    "q": "Czy uchwalić nową ustawę o Trybunale Konstytucyjnym, która ma zakończyć spór o jego skład?"
-  },
-  {
-   "id": "50-5",
-   "tier": 2,
-   "soc": null,
-   "econ": null,
-   "short": "Skutki uchwał neo-KRS",
-   "q": "Czy uregulować skutki uchwał KRS z lat 2018-2025 (w tym powołań sędziów), jak proponuje rząd?"
   },
   {
    "id": "54-27",
@@ -304,14 +297,6 @@
    "econ": null,
    "short": "Sprzeciw wobec paktu migracyjnego",
    "q": "Czy przyjąć obywatelską ustawę, która ma chronić Polskę przed unijnym paktem migracyjnym?"
-  },
-  {
-   "id": "43-44",
-   "tier": 2,
-   "soc": null,
-   "econ": null,
-   "short": "Zmiany w ustawie o cudzoziemcach",
-   "q": "Czy zmienić sposób składania wniosków cudzoziemców o pobyt w Polsce, jak proponuje rząd?"
   },
   {
    "id": "49-34",
@@ -394,14 +379,6 @@
    "q": "Czy przedłużyć mrożenie cen prądu, gazu i ciepła na cały 2025 rok?"
   },
   {
-   "id": "68-89",
-   "tier": 2,
-   "soc": null,
-   "econ": null,
-   "short": "Ustawa o sankcjach",
-   "q": "Czy zebrać zasady sankcji unijnych i krajowych w jednej ustawie?"
-  },
-  {
    "id": "66-106",
    "tier": 2,
    "soc": null,
@@ -482,36 +459,31 @@
    "q": "Czy uczynić patostreaming przestępstwem?"
   },
   {
-   "id": "47-99",
-   "tier": 3,
+   "id": "71-5",
+   "tier": 2,
    "soc": null,
    "econ": null,
-   "short": "Budżet 2026",
-   "q": "Czy popierasz budżet państwa na 2026 rok?"
+   "short": "Budżet Trybunału Konstytucyjnego",
+   "q": "Czy wpisać do budżetu na 2027 r. Trybunał Konstytucyjny z 78 mln zł na jego działanie (w projekcie rządu go nie było)?",
+   "by": "PiS"
   },
   {
-   "id": "24-153",
-   "tier": 3,
+   "id": "71-121",
+   "tier": 2,
    "soc": null,
    "econ": null,
-   "short": "Budżet 2025",
-   "q": "Czy popierasz budżet państwa na 2025 rok?"
+   "short": "Asystencja osobista",
+   "q": "Czy przesunąć 8,6 mln zł z rezerwy na przygotowanie asystencji osobistej dla osób z niepełnosprawnościami (budżet na 2027 r.)?",
+   "by": "Razem"
   },
   {
-   "id": "55-39",
-   "tier": 3,
+   "id": "71-20",
+   "tier": 2,
    "soc": null,
    "econ": null,
-   "short": "Szczelniejszy system SENT",
-   "q": "Czy rozszerzyć system SENT monitorowania przewozu towarów, by walczyć z oszustwami podatkowymi?"
-  },
-  {
-   "id": "44-39",
-   "tier": 3,
-   "soc": null,
-   "econ": null,
-   "short": "Zwolnienie dla zagranicznych funduszy",
-   "q": "Czy doprecyzować zwolnienie z CIT dla zagranicznych funduszy inwestycyjnych i emerytalnych, jak proponuje rząd?"
+   "short": "Pomoc dla cudzoziemców",
+   "q": "Czy obciąć o 175 mln zł wydatki na pomoc dla cudzoziemców i przeznaczyć je na zmniejszenie deficytu (budżet na 2027 r.)?",
+   "by": "Konfederacja"
   },
   {
    "id": "37-45",
@@ -522,68 +494,12 @@
    "q": "Czy przyjąć rządową deregulację w podatku CIT, dotyczącą jawności i sprawozdań podatkowych dużych firm?"
   },
   {
-   "id": "67-50",
-   "tier": 3,
-   "soc": null,
-   "econ": null,
-   "short": "Zmiany w PIT i CIT",
-   "q": "Czy przyjąć rządową nowelizację podatków PIT, CIT i ryczałtu z 2026 roku?"
-  },
-  {
-   "id": "57-107",
-   "tier": 3,
-   "soc": null,
-   "econ": null,
-   "short": "Przedawnienie podatków",
-   "q": "Czy zmienić zasady przedawnienia zobowiązań podatkowych, jak proponuje rząd?"
-  },
-  {
-   "id": "30-20",
-   "tier": 3,
-   "soc": null,
-   "econ": null,
-   "short": "Niższy VAT na gaz",
-   "q": "Czy obniżyć VAT na gaz do 8% w 2025 roku?"
-  },
-  {
-   "id": "30-21",
-   "tier": 3,
-   "soc": null,
-   "econ": null,
-   "short": "Niższy VAT na prąd",
-   "q": "Czy obniżyć VAT na prąd w 2025 roku?"
-  },
-  {
-   "id": "44-75",
-   "tier": 3,
-   "soc": null,
-   "econ": null,
-   "short": "Wyższa akcyza na alkohol",
-   "q": "Czy podnieść akcyzę na alkohol w latach 2026-2027?"
-  },
-  {
    "id": "43-40",
    "tier": 3,
    "soc": null,
    "econ": "L",
    "short": "Portal cen mieszkań",
    "q": "Czy deweloperzy mają podawać ceny mieszkań w publicznym portalu?"
-  },
-  {
-   "id": "39-76",
-   "tier": 3,
-   "soc": null,
-   "econ": null,
-   "short": "Środki ochrony roślin",
-   "q": "Czy przyjąć rządowe zmiany w ewidencji środków ochrony roślin (przepisy UE)?"
-  },
-  {
-   "id": "43-27",
-   "tier": 3,
-   "soc": null,
-   "econ": null,
-   "short": "Ustawa o zdrowiu zwierząt",
-   "q": "Czy przyjąć nową ustawę o zdrowiu zwierząt, wdrażającą prawo UE o chorobach zwierząt?"
   },
   {
    "id": "37-78",
@@ -600,30 +516,6 @@
    "econ": null,
    "short": "Cło węglowe CBAM",
    "q": "Czy wdrożyć unijne cło węglowe (CBAM) na import?"
-  },
-  {
-   "id": "39-80",
-   "tier": 3,
-   "soc": null,
-   "econ": null,
-   "short": "Podział spółek energetycznych",
-   "q": "Czy ułatwić podział spółek energetycznych?"
-  },
-  {
-   "id": "38-34",
-   "tier": 3,
-   "soc": null,
-   "econ": null,
-   "short": "Zapasy ropy i gazu",
-   "q": "Czy zmienić zasady utrzymywania strategicznych zapasów ropy i gazu, jak proponuje rząd?"
-  },
-  {
-   "id": "68-92",
-   "tier": 3,
-   "soc": null,
-   "econ": null,
-   "short": "Elektroodpady",
-   "q": "Czy przyjąć unijne zasady odpowiedzialności producentów za zużyty sprzęt elektroniczny?"
   },
   {
    "id": "42-27",
@@ -648,46 +540,6 @@
    "econ": null,
    "short": "Asesorzy w sprawach rodzinnych",
    "q": "Czy asesorzy sądowi mają orzekać w sprawach rodzinnych i nieletnich?"
-  },
-  {
-   "id": "52-69",
-   "tier": 3,
-   "soc": null,
-   "econ": "R",
-   "short": "Mniej obowiązków funduszy",
-   "q": "Czy znieść część obowiązków niepublicznych funduszy inwestycyjnych zamkniętych?"
-  },
-  {
-   "id": "40-77",
-   "tier": 3,
-   "soc": null,
-   "econ": "R",
-   "short": "Dostęp do danych z ZUS",
-   "q": "Czy banki i inne instytucje mają móc za zgodą przedsiębiorcy sprawdzać jego dane w ZUS?"
-  },
-  {
-   "id": "59-16",
-   "tier": 3,
-   "soc": null,
-   "econ": null,
-   "short": "Zmiany w ustawie o narkomanii",
-   "q": "Czy przyjąć rządowe zmiany w ustawie o przeciwdziałaniu narkomanii?"
-  },
-  {
-   "id": "40-97",
-   "tier": 3,
-   "soc": "P",
-   "econ": null,
-   "short": "Język wilamowski",
-   "q": "Czy uznać wilamowski za język regionalny?"
-  },
-  {
-   "id": "55-34",
-   "tier": 3,
-   "soc": null,
-   "econ": null,
-   "short": "Egzaminy z języka polskiego",
-   "q": "Czy zmienić organizację egzaminów z języka polskiego jako obcego?"
   },
   {
    "id": "51-58",
@@ -722,14 +574,6 @@
    "q": "Czy wdrożyć unijne zasady przejrzystości reklamy politycznej?"
   },
   {
-   "id": "26-18",
-   "tier": 3,
-   "soc": "P",
-   "econ": null,
-   "short": "Badania myśliwych",
-   "q": "Czy myśliwi mają przechodzić regularne badania lekarskie i psychologiczne?"
-  },
-  {
    "id": "46-59",
    "tier": 3,
    "soc": "P",
@@ -762,22 +606,6 @@
    "q": "Czy utrzymać do 2032 roku dotychczasowy odpis na fundusz socjalny pracowników uczelni?"
   },
   {
-   "id": "70-23",
-   "tier": 3,
-   "soc": null,
-   "econ": null,
-   "short": "Komisje wyborcze",
-   "q": "Czy zmienić zasady zgłaszania członków komisji wyborczych?"
-  },
-  {
-   "id": "69-64",
-   "tier": 3,
-   "soc": null,
-   "econ": null,
-   "short": "CIT dla portów",
-   "q": "Czy zmienić zwolnienie portów morskich z CIT, by spełniało unijne zasady pomocy publicznej?"
-  },
-  {
    "id": "64-37",
    "tier": 3,
    "soc": null,
@@ -786,20 +614,324 @@
    "q": "Czy wzmocnić prawa konsumenta wobec ekościemy (dyrektywa UE)?"
   },
   {
-   "id": "68-41",
+   "id": "71-13",
    "tier": 3,
    "soc": null,
    "econ": null,
-   "short": "Pranie pieniędzy",
-   "q": "Czy zaostrzyć przepisy o praniu pieniędzy i finansowaniu terroryzmu?"
+   "short": "Kancelaria Sejmu na GOPR i TOPR",
+   "q": "Czy zabrać 5 mln zł z budżetu Kancelarii Sejmu na pensje ratowników górskich GOPR i TOPR (budżet na 2027 r.)?",
+   "by": "Polska 2050"
   },
   {
-   "id": "66-121",
+   "id": "71-3",
    "tier": 3,
    "soc": null,
    "econ": null,
-   "short": "Zmiany w PESEL",
-   "q": "Czy przyjąć rządowe zmiany w ewidencji ludności (PESEL)?"
+   "short": "Płace w budżetówce +9%",
+   "q": "Czy w 2027 r. podnieść płace w sferze budżetowej o 9%, a pensje osób na najwyższych stanowiskach państwowych zamrozić?",
+   "by": "Razem"
+  },
+  {
+   "id": "71-6",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "20 mld zł dla NFZ",
+   "q": "Czy zaplanować o 16 mld zł wyższe wpływy z podatków, dołożyć 4 mld zł z rezerw i dać NFZ 20 mld zł dotacji na leczenie (budżet na 2027 r.)?",
+   "by": "Razem"
+  },
+  {
+   "id": "71-36",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Budownictwo społeczne",
+   "q": "Czy przesunąć 600 mln zł z rezerw na budownictwo społeczne i komunalne (budżet na 2027 r.)?",
+   "by": "Razem"
+  },
+  {
+   "id": "71-119",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Operatorzy numeru 112",
+   "q": "Czy dać operatorom numerów alarmowych 15% podwyżki i dodatek 1200 zł miesięcznie za pracę całodobową (budżet na 2027 r.)?",
+   "by": "Razem"
+  },
+  {
+   "id": "71-15",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Pieniądze na płace w sądach",
+   "q": "Czy cofnąć dodane przez komisję 500 mln zł na wynagrodzenia w sądach i oddać je do rezerwy rządu, jak w projekcie budżetu na 2027 r.?",
+   "by": "KO"
+  },
+  {
+   "id": "24-19",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "IPN na inspekcję pracy",
+   "q": "Czy zabrać 15 mln zł Instytutowi Pamięci Narodowej i dać je Państwowej Inspekcji Pracy na płace (budżet na 2025 r.)?"
+  },
+  {
+   "id": "3-10",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Pieniądze dla KRRiT",
+   "q": "Czy dać Krajowej Radzie Radiofonii i Telewizji 49 mln zł więcej z rezerwy rządu (budżet na 2024 r., w czasie sporu o media publiczne)?",
+   "by": "PiS"
+  },
+  {
+   "id": "3-13",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Leczenie niepłodności bez in vitro",
+   "q": "Czy przeznaczyć 500 mln zł z rezerwy na „klasyczne” leczenie niepłodności małżeństw, czyli bez in vitro (budżet na 2024 r.)?",
+   "by": "PiS"
+  },
+  {
+   "id": "71-38",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Płace w prokuraturze",
+   "q": "Czy dać 200 mln zł z rezerwy na podwyżki dla urzędników i asystentów w prokuraturze (budżet na 2027 r.)?",
+   "by": "PiS"
+  },
+  {
+   "id": "71-7",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Podwyżki na uczelniach",
+   "q": "Czy zaplanować 600 mln zł wyższe wpływy z VAT i przeznaczyć je na podwyżki dla pracowników uczelni (budżet na 2027 r.)?",
+   "by": "PiS"
+  },
+  {
+   "id": "71-35",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Fabryka substancji czynnych leków",
+   "q": "Czy przesunąć 1,8 mld zł z rezerw na budowę fabryki substancji czynnych leków i linii produkcyjnych (budżet na 2027 r.)?",
+   "by": "Razem"
+  },
+  {
+   "id": "71-12",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Pomoc dla UNRWA",
+   "q": "Czy zabrać po 2 mln zł z budżetów Kancelarii Prezydenta i Sejmu na agencję ONZ pomagającą uchodźcom palestyńskim (UNRWA) (budżet na 2027 r.)?",
+   "by": "Razem"
+  },
+  {
+   "id": "71-64",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Stadion Rakowa Częstochowa",
+   "q": "Czy dać z budżetu 10 mln zł na przygotowanie budowy nowego stadionu Rakowa Częstochowa (budżet na 2027 r.)?",
+   "by": "PiS"
+  },
+  {
+   "id": "71-37",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Instytuty PAN",
+   "q": "Czy dać instytutom Polskiej Akademii Nauk 250 mln zł więcej kosztem rezerwy na projekty unijne (budżet na 2027 r.)?",
+   "by": "PiS"
+  },
+  {
+   "id": "71-31",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Młodzieżowe drużyny OSP",
+   "q": "Czy przesunąć 40 mln zł z rezerwy ogólnej rządu na młodzieżowe drużyny ochotniczych straży pożarnych (budżet na 2027 r.)?",
+   "by": "Rozwój Plus"
+  },
+  {
+   "id": "3-11",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Pieniądze dla Sądu Najwyższego",
+   "q": "Czy dać Sądowi Najwyższemu 26 mln zł więcej z rezerwy rządu (budżet na 2024 r.)?",
+   "by": "PiS"
+  },
+  {
+   "id": "47-72",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Kultura mniejszości narodowych",
+   "q": "Czy dać 5 mln zł więcej na kulturę i media mniejszości narodowych i etnicznych (budżet na 2026 r.)?",
+   "by": "PiS"
+  },
+  {
+   "id": "71-50",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Metro w Krakowie",
+   "q": "Czy dać 30 mln zł z rezerwy na przygotowanie budowy metra w Krakowie (budżet na 2027 r.)?",
+   "by": "PiS"
+  },
+  {
+   "id": "71-118",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Stypendia doktoranckie",
+   "q": "Czy przesunąć 297 mln zł z rezerwy na stypendia doktoranckie (budżet na 2027 r.)?",
+   "by": "Razem"
+  },
+  {
+   "id": "66-139",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Alkohol przez internet",
+   "q": "Czy sklepy z koncesją mają móc sprzedawać alkohol przez internet?"
+  },
+  {
+   "id": "67-37",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Progi PIT z inflacją",
+   "q": "Czy progi podatkowe w PIT mają co roku rosnąć razem z inflacją?"
+  },
+  {
+   "id": "58-38",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Frankowicze: wstrzymanie rat",
+   "q": "Czy kredytobiorca, który pozwie bank o kredyt frankowy, ma na swój wniosek przestać spłacać raty do końca procesu?"
+  },
+  {
+   "id": "57-28",
+   "tier": 3,
+   "soc": null,
+   "econ": null,
+   "short": "Blokowanie stron z kryptoaktywami",
+   "q": "Czy blokowanie stron z kryptoaktywami ma być dozwolone tylko wtedy, gdy łagodniejsze środki nie wystarczą?"
+  },
+  {
+   "id": "71-4",
+   "tier": 9,
+   "short": "Płace w budżetówce +6%",
+   "q": "Czy w 2027 r. podnieść płace w sferze budżetowej o 6%, a pensje osób na najwyższych stanowiskach państwowych zamrozić?",
+   "by": "PiS"
+  },
+  {
+   "id": "71-8",
+   "tier": 9,
+   "short": "Stypendia doktorantów z VAT",
+   "q": "Czy zaplanować 200 mln zł wyższe wpływy z VAT i przeznaczyć je na wyższe stypendia dla doktorantów?",
+   "by": "PiS"
+  },
+  {
+   "id": "71-10",
+   "tier": 9,
+   "short": "Stołówki akademickie",
+   "q": "Czy zabrać 75 mln zł z budżetów Kancelarii Prezydenta, Sejmu, IPN i premiera na 10 stołówek akademickich z tanimi posiłkami?",
+   "by": "Razem"
+  },
+  {
+   "id": "71-11",
+   "tier": 9,
+   "short": "Więcej pieniędzy dla IPN",
+   "q": "Czy zabrać 44 mln zł kancelariom Prezydenta, Sejmu i Senatu, Sądowi Najwyższemu i inspekcji pracy i dać je IPN?",
+   "by": "PSL"
+  },
+  {
+   "id": "71-14",
+   "tier": 9,
+   "short": "KRRiT na turystykę",
+   "q": "Czy zabrać 5 mln zł Krajowej Radzie Radiofonii i Telewizji i dać je Polskiej Organizacji Turystycznej?",
+   "by": "PSL"
+  },
+  {
+   "id": "71-17",
+   "tier": 9,
+   "short": "Rada do Spraw Uchodźców",
+   "q": "Czy zlikwidować wydatki na Radę do Spraw Uchodźców (1,9 mln zł) i przeznaczyć je na zmniejszenie deficytu?",
+   "by": "Konfederacja"
+  },
+  {
+   "id": "71-21",
+   "tier": 9,
+   "short": "Urząd do Spraw Cudzoziemców",
+   "q": "Czy obciąć o 106 mln zł wydatki Urzędu do Spraw Cudzoziemców i przeznaczyć je na zmniejszenie deficytu?",
+   "by": "Konfederacja"
+  },
+  {
+   "id": "71-23",
+   "tier": 9,
+   "short": "Integracja Romów",
+   "q": "Czy obciąć 10,4 mln zł na organizacje romskie i integrację Romów i przeznaczyć je na zmniejszenie deficytu?",
+   "by": "Konfederacja"
+  },
+  {
+   "id": "71-116",
+   "tier": 9,
+   "short": "Fundusz Solidarnościowy",
+   "q": "Czy przesunąć 487 mln zł z rezerwy do Funduszu Solidarnościowego na programy wsparcia osób z niepełnosprawnościami?",
+   "by": "Razem"
+  },
+  {
+   "id": "71-126",
+   "tier": 9,
+   "short": "Dodatek stażowy w AMW",
+   "q": "Czy pracownicy cywilni Agencji Mienia Wojskowego mają dostać dodatek stażowy, jak żołnierze?",
+   "by": "PSL"
+  },
+  {
+   "id": "71-128",
+   "tier": 9,
+   "short": "Fundusz Pracy na aktywizację",
+   "q": "Czy zwiększyć wydatki Funduszu Pracy na aktywizację bezrobotnych?",
+   "by": "PiS"
   }
+ ],
+ "budget": [
+  "71-3",
+  "71-4",
+  "71-6",
+  "71-7",
+  "71-8",
+  "71-118",
+  "71-9",
+  "71-116",
+  "71-121",
+  "71-119",
+  "71-36",
+  "71-35",
+  "71-10",
+  "71-11",
+  "71-12",
+  "71-13",
+  "71-14",
+  "71-15",
+  "71-5",
+  "71-38",
+  "71-37",
+  "71-17",
+  "71-20",
+  "71-21",
+  "71-23",
+  "71-31",
+  "71-50",
+  "71-64",
+  "71-126",
+  "71-128"
  ]
 }
