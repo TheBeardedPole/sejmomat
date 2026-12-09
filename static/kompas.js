@@ -146,7 +146,7 @@
     }
     const ans = h("div", { className: "kp-answers" });
     for (const a of ["Y", "N", "A", "S"]) {
-      const b = h("button", { type: "button", className: a === "S" ? "btn2" : "btn", textContent: LETTER[a] });
+      const b = h("button", { type: "button", className: a === "S" ? "btn2" : `btn kp-${a}`, textContent: LETTER[a] });
       if (state.answers[q.id] === a) b.classList.add("on");
       b.onclick = () => {
         state.answers[q.id] = a;

@@ -28,7 +28,12 @@
   .kp-ai .badge { font-size: .7rem; font-weight: 700; letter-spacing: .05em; padding: 1px 6px; border-radius: 4px; background: var(--accent-bg); color: var(--accent); margin-left: 4px; }
   .kp-answers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 8px; }
   .kp-answers button { min-height: 52px; font-weight: 600; }
-  .kp-answers .on { outline: 3px solid var(--accent); outline-offset: 1px; }
+  /* the answers in the colours of a vote: za green, przeciw red, wstrzymuję się orange (white text, AA contrast) */
+  .kp-answers .kp-Y { background: #1f7a4d; border-color: #1f7a4d; color: #fff; }
+  .kp-answers .kp-N { background: #b3261e; border-color: #b3261e; color: #fff; }
+  .kp-answers .kp-A { background: #b35900; border-color: #b35900; color: #fff; }
+  .kp-answers .kp-Y:hover, .kp-answers .kp-N:hover, .kp-answers .kp-A:hover { filter: brightness(1.12); }
+  .kp-answers .on { outline: 3px solid var(--text); outline-offset: 2px; }
   @media (max-width: 560px) { .kp-answers { grid-template-columns: 1fr 1fr; } }
   .kp-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
   .kp-imp { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
