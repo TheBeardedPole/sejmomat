@@ -134,6 +134,16 @@
     return k < 0 ? qs.length - 1 : k;
   };
 
+  // each club group folded too: only "clubs: their line" shows until opened (the page's CSS styles .kp-why-g; the
+  // summary's look is set here so the change needs no rebuild)
+  const stanceGroups = (q) => q.stances.map((g) => h("details", { className: "kp-why-g" }, [
+    h("summary", { style: "cursor:pointer;color:var(--text);font-weight:400;margin:6px 0" }, [h("b", { textContent: g.who }), `: ${g.pos}`]),
+    h("ul", {}, g.why.map((t) => h("li", { textContent: t }))),
+  ]));
+  const stancesBox = (q, cls) => h("details", { className: cls }, [
+    h("summary", {}, [L.whyTitle, h("span", { className: "badge", textContent: L.aiExplainBadge })]),
+    ...stanceGroups(q), h("p", { className: "muted", textContent: L.whyNote }),
+  ]);
   const ask = () => {
     const qs = set();
     state.i = Math.max(0, Math.min(state.i, qs.length - 1));
@@ -164,6 +174,8 @@
         h("p", { textContent: q.ai }), h("p", { className: "muted", textContent: L.aiNote }),
       ]));
     }
+    // how the clubs voted and why (data/ai/kompas_stances.json), folded so the reader opens it only if they want to
+    if (q.stances && q.stances.length) card.append(stancesBox(q, "kp-ai kp-why-card"));
     const ans = h("div", { className: "kp-answers" });
     for (const a of ["Y", "N", "A", "S"]) {
       const b = h("button", { type: "button", className: a === "S" ? "btn2" : `btn kp-${a}`, textContent: LETTER[a] });
@@ -384,10 +396,7 @@
         const u = state.answers[q.id];
         list.append(h("details", {}, [
           h("summary", {}, [q.short, u && u !== "S" ? h("span", { className: `kp-you ${u}`, textContent: `${L.you}: ${LETTER[u]}` }) : ""]),
-          ...q.stances.map((g) => h("div", { className: "kp-why-g" }, [
-            h("p", {}, [h("b", { textContent: g.who }), `: ${g.pos}`]),
-            h("ul", {}, g.why.map((t) => h("li", { textContent: t }))),
-          ])),
+          ...stanceGroups(q),
         ]));
       }
       body.append(list);
