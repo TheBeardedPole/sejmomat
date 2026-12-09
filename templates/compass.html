@@ -46,8 +46,18 @@
   .kp-hall-plan a:hover rect, .kp-hall-plan a:focus-visible rect { stroke: var(--text); stroke-width: 2; }
   .kp-hall-plan .you text { font: 800 13px system-ui, sans-serif; fill: var(--on-accent); }
   .kp-hall-plan .foe text { font: 800 13px system-ui, sans-serif; fill: #fff; }
+  .kp-hall-plan .you, .kp-hall-plan .foe { pointer-events: none; }   /* the marks let hover and taps through to the seat */
   .kp-seat { font-size: 1.1rem; margin: 6px 0; }
   .kp-own { padding: 12px 14px; background: var(--accent-bg); border-radius: 10px; }
+  .kp-tip { position: fixed; z-index: 50; display: flex; flex-direction: column; gap: 2px; max-width: 16rem; padding: .5em .75em;
+    background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .18); font-size: .85rem; line-height: 1.35; pointer-events: none; }
+  .kp-tip.open { pointer-events: auto; }
+  .kp-tip[hidden] { display: none; }
+  .kp-tip strong { font-size: 1.05rem; }
+  .kp-tip a { margin-top: 4px; font-weight: 600; }
+  .kp-tip-mark { align-self: flex-start; font-size: .72rem; font-weight: 800; padding: 0 .5em; border-radius: 999px; color: #fff; }
+  .kp-tip-mark.you { background: var(--accent); color: var(--on-accent); } .kp-tip-mark.foe { background: var(--n); }
   .kp-mps { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 4px; }
   .kp-mps li { display: flex; gap: 8px; align-items: baseline; }
   .kp-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--club, var(--c-other)); flex: none; }
@@ -87,8 +97,10 @@
     "budgetIntro": _("Osobny zestaw: 30 poprawek, które kluby zgłosiły do budżetu na 2027 rok. Zobacz, kto w Sejmie dzieli pieniądze państwa tak jak Ty."),
     "amend": _("Poprawka"), "budgetAmend": _("Poprawka do budżetu"), "amendBy": _("Poprawka klubu {by}"), "budgetBy": _("Poprawka do budżetu klubu {by}"),
     "amendYes": _("„Tak” = za poprawką"),
-    "foe": _("Nemezis"), "foeLine": _("Twoja nemezis: {mp} ({club}), zgodność {pct}."), "foeLineLink": _("Nemezis: {mp} ({club}), zgodność {pct}."),
-    "imgFoe": _("MOJA NEMEZIS"),
+    "foe": _("Nemezis"), "foeLineF": _("Twoja nemezis: {mp} ({club}), zgodność {pct}."), "foeLineM": _("Twój nemezis: {mp} ({club}), zgodność {pct}."), "foeLineLink": _("Nemezis: {mp} ({club}), zgodność {pct}."),
+    "imgFoeF": _("MOJA NEMEZIS"), "imgFoeM": _("MÓJ NEMEZIS"),
+    "tipAgree": _("zgodności"), "tipFew": _("Za mało wspólnych pytań, by policzyć zgodność."),
+    "tipRank": _("{rank}. miejsce z {of} posłów"), "tipLink": _("Zobacz profil posła"),
     "lenN": _("{n} pytań"), "lenTime": _("ok. {m} min"),
     "of": _("Pytanie {i} z {n}"), "yes": _("Tak"), "no": _("Nie"), "abstain": _("Wstrzymuję się"), "skip": _("Pomiń"),
     "important": _("Ważne dla mnie"), "back": _("Wstecz"), "finish": _("Zobacz wynik"),
@@ -100,11 +112,12 @@
     "hallTitle": _("Twoje miejsce w sali"), "hallTitleLink": _("Miejsce w sali z tego wyniku"),
     "seatLine": _("Siedzisz obok: {mp} ({club}), zgodność {pct}."), "seatLineLink": _("Miejsce obok: {mp} ({club}), zgodność {pct}."),
     "clubLine": _("Najbliżej do klubu {club} ({pct})."),
-    "hallNote": _("Ramka to Twoje miejsce, przerywana czerwona ramka to Twoja nemezis: poseł, który głosował najrzadziej tak jak Ty. Im mocniejszy kolor fotela, tym częściej poseł głosował tak jak Ty."),
+    "hallNote": _("Ramka to Twoje miejsce, przerywana czerwona ramka to Twoja nemezis lub Twój nemezis: poseł, który głosował najrzadziej tak jak Ty. Im mocniejszy kolor fotela, tym częściej poseł głosował tak jak Ty."),
     "scopeNote": _("Kompas dotyczy tylko głosowań w tym Sejmie: pokazuje, kto głosował tak jak Ty nad tymi ustawami, a nie, kto podziela Twoje poglądy polityczne w ogóle."),
     "tryOwn": _("Sprawdź, gdzie Ty usiądziesz"), "shareNative": _("Udostępnij wynik"), "download": _("Pobierz grafikę"),
     "drawing": _("Rysuję grafikę…"), "shareFail": _("Nie udało się przygotować grafiki."),
-    "shareText": _("W Sejmie siedzę obok: {mp} ({club}). Moja nemezis: {foe} ({foeClub}). Sprawdź, gdzie Ty usiądziesz:"),
+    "shareTextF": _("W Sejmie siedzę obok: {mp} ({club}). Moja nemezis: {foe} ({foeClub}). Sprawdź, gdzie Ty usiądziesz:"),
+    "shareTextM": _("W Sejmie siedzę obok: {mp} ({club}). Mój nemezis: {foe} ({foeClub}). Sprawdź, gdzie Ty usiądziesz:"),
     "shareTextPlain": _("Kompas sejmowy: sprawdź, z kim w Sejmie głosujesz tak samo:"),
     "imgKicker": _("KOMPAS SEJMOWY · SEJMOMAT"), "imgTitle": _("Moje miejsce w Sejmie"), "imgBeside": _("SIEDZĘ OBOK"),
     "imgAgree": _("{pct} zgodności"), "imgClubs": _("NAJBLIŻSZE KLUBY"), "imgCta": _("Sprawdź swoje miejsce:"),

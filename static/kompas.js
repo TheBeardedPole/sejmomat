@@ -206,6 +206,13 @@
     const foe = [...pool].sort((a, b) => a.pct - b.pct || b.cnt - a.cnt).find((m) => m !== best);
     const info = new Map(data.mps.map((m) => [m.i, m]));
     const scores = new Map(scored.map((m) => [m.i, m.pct]));
+    // for the seat card: agreement, questions in common and place among the MPs scored (1 = most like the reader)
+    // ranked within the same pool as the seat and the nemesis (MPs who voted on most of the reader's questions),
+    // so the reader's neighbour is first and the nemesis last; others get their agreement without a place
+    const ranked = [...pool].sort((a, b) => b.pct - a.pct || b.cnt - a.cnt).filter((m) => m !== foe);
+    if (foe) ranked.push(foe);   // among MPs tied at the bottom the nemesis is the one with most questions in common: last
+    const place = new Map(ranked.map((m, k) => [m.i, k + 1]));
+    const detail = new Map(scored.map((m) => [m.i, { pct: m.pct, cnt: m.cnt, rank: place.get(m.i), of: ranked.length }]));
 
     // the hall: the reader's seat beside the MP who voted most like them
     body.append(h("h3", { textContent: fromLink ? L.hallTitleLink : L.hallTitle }));
@@ -216,14 +223,14 @@
       body.append(h("p", { className: "kp-seat" }, line));
     }
     if (foe) {
-      body.append(h("p", { className: "kp-seat kp-foe" }, rich(fromLink ? L.foeLineLink : L.foeLine,
+      body.append(h("p", { className: "kp-seat kp-foe" }, rich(fromLink ? L.foeLineLink : foe.f ? L.foeLineF : L.foeLineM,
         { mp: foe.n, club: clubName(foe.c), pct: `${Math.round(foe.pct * 100)}%` })));
     }
     const hallBox = h("div", { className: "kp-hall" });
     body.append(hallBox, h("p", { className: "muted kp-note", textContent: L.hallNote }));
     loadPlan().then((p) => {
       if (!p) { hallBox.remove(); return; }
-      hallBox.replaceChildren(hallSvg(p, scores, info, best, foe));
+      hallBox.replaceChildren(hallSvg(p, scores, info, best, foe, detail));
       // a narrow screen scrolls the plan: start with the reader's seat in view
       const you = hallBox.querySelector(".you rect");
       if (you && hallBox.scrollWidth > hallBox.clientWidth) {
@@ -240,7 +247,7 @@
     let filePromise = null;
     const getFile = () => filePromise ??= blobFile().catch(() => null);
     if (navigator.share) getFile();
-    const text = () => best && foe ? fmt(L.shareText, { mp: best.n, club: clubName(best.c), foe: foe.n, foeClub: clubName(foe.c) }) : L.shareTextPlain;
+    const text = () => best && foe ? fmt(foe.f ? L.shareTextF : L.shareTextM, { mp: best.n, club: clubName(best.c), foe: foe.n, foeClub: clubName(foe.c) }) : L.shareTextPlain;
     if (navigator.share) {
       const nat = h("button", { type: "button", className: "btn", textContent: L.shareNative });
       nat.onclick = async () => {
@@ -382,7 +389,33 @@
   };
   const seatOf = (p, mp) => p.seats.find((s) => Number(s[2]) === mp);
   const SEAT = 13;
-  const hallSvg = (p, scores, info, best, foe) => {
+  // the seat card: on hover or keyboard focus a card by the seat; a tap on a phone opens it with a link to the MP
+  // (a second tap on the same seat follows the link). One card for the page, fixed, so the plan's scrolling cannot clip it.
+  const tip = h("div", { className: "kp-tip", hidden: true });
+  tip.setAttribute("role", "tooltip");
+  document.body.append(tip);
+  let tipFor = null, lastPointer = "mouse";
+  const hideTip = () => { tip.hidden = true; tip.classList.remove("open"); tipFor = null; };
+  addEventListener("scroll", hideTip, { passive: true });
+  document.addEventListener("pointerdown", (e) => { lastPointer = e.pointerType; if (!tip.contains(e.target) && !e.target.closest?.(".kp-hall-plan a")) hideTip(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
+  const showTip = (a, m, d, mark, withLink) => {
+    const rows = [h("b", { textContent: m.n }), h("span", { className: "muted", textContent: clubName(m.c) })];
+    if (mark) rows.unshift(h("span", { className: `kp-tip-mark ${mark[0]}`, textContent: mark[1] }));
+    rows.push(d ? h("span", {}, [h("strong", { textContent: `${Math.round(d.pct * 100)}%` }), ` ${L.tipAgree} · ${fmt(L.basis, { n: d.cnt })}`])
+      : h("span", { className: "muted", textContent: L.tipFew }));
+    if (d && d.rank) rows.push(h("span", { className: "muted", textContent: fmt(L.tipRank, { rank: d.rank, of: d.of }) }));
+    if (withLink) rows.push(h("a", { href: a.getAttribute("href"), textContent: L.tipLink }));
+    tip.replaceChildren(...rows);
+    tip.classList.toggle("open", withLink);
+    tip.hidden = false;
+    const r = a.getBoundingClientRect(), w = tip.offsetWidth, hgt = tip.offsetHeight;
+    const left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+    const top = r.top - hgt - 10 < 8 ? r.bottom + 10 : r.top - hgt - 10;
+    Object.assign(tip.style, { left: `${left}px`, top: `${top}px` });
+    tipFor = a;
+  };
+  const hallSvg = (p, scores, info, best, foe, detail = new Map()) => {
     const W = 1000, G = geom(p, W, 16, 40, 16), shade = shader(scores);
     const g = svg("svg", { viewBox: `0 0 ${W} ${G.H}`, class: "kp-hall-plan", role: "img", "aria-label": L.hallTitle });
     for (const [x, y, id] of p.seats) {
@@ -391,9 +424,19 @@
       if (!m) { r.setAttribute("class", "free"); g.append(r); continue; }
       r.style.fill = clubVar(m.c);
       r.style.fillOpacity = shade(mp);
-      const pct = scores.get(mp);
-      r.append(svg("title", {}, document.createTextNode(`${m.n} · ${clubName(m.c)}${pct === undefined ? "" : ` · ${Math.round(pct * 100)}%`}`)));
-      g.append(svg("a", { href: `${SITE}posel/${mp}.html` }, [r]));
+      const a = svg("a", { href: `${SITE}posel/${mp}.html`, "aria-label": m.n }, [r]);
+      const mark = best && mp === best.i ? ["you", L.you] : foe && mp === foe.i ? ["foe", L.foe] : null;
+      const show = (link) => showTip(a, m, detail.get(mp), mark, link);
+      a.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") show(false); });
+      a.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !tip.classList.contains("open")) hideTip(); });
+      a.addEventListener("focus", () => show(false));
+      a.addEventListener("blur", () => { if (!tip.classList.contains("open")) hideTip(); });
+      a.addEventListener("click", (e) => {
+        if (lastPointer === "mouse" || (tipFor === a && tip.classList.contains("open"))) return;   // a mouse, or the second tap: follow the link
+        e.preventDefault();
+        show(true);
+      });
+      g.append(a);
     }
     // a marked seat: a ring and a label on a pill, above the seat (the nemesis's below, so the two never meet)
     const mark = (m, label, colour, cls, above) => {
@@ -515,8 +558,9 @@
       d.fillStyle = C.surface; d.strokeStyle = C.line; d.lineWidth = 2;
       d.beginPath(); d.roundRect(PAD, fy, W - 2 * PAD, 44, 12); d.fill(); d.stroke();
       d.fillStyle = v("--n"); d.beginPath(); d.arc(PAD + 24, fy + 22, 7, 0, 7); d.fill();
-      d.fillStyle = C.muted; d.font = font(700, 18); d.fillText(L.imgFoe, PAD + 42, fy + 29);
-      const lx = PAD + 50 + d.measureText(L.imgFoe).width;
+      d.fillStyle = C.muted; const foeHead = r.foe.f ? L.imgFoeF : L.imgFoeM;
+      d.font = font(700, 18); d.fillText(foeHead, PAD + 42, fy + 29);
+      const lx = PAD + 50 + d.measureText(foeHead).width;
       d.fillStyle = C.text; d.font = font(700, 22);
       d.fillText(fitText(d, `${r.foe.n} (${clubName(r.foe.c)}) · ${fmt(L.imgAgree, { pct: `${Math.round(r.foe.pct * 100)}%` })}`, W - PAD - 16 - lx), lx, fy + 30);
     }

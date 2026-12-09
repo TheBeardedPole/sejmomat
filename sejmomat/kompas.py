@@ -33,6 +33,16 @@ def load():
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
+# Polish first names: a woman's ends in -a, a man's almost never (these few do). The API gives no gender;
+# checked on the 460 sitting MPs of 9 December 2026, all right. Used only for "Mój/Moja nemezis".
+MALE_IN_A = {"Kuba", "Barnaba", "Bonawentura", "Kosma", "Jarema"}
+
+
+def female(name):
+    first = (name or "").split()[0] if name else ""
+    return first.endswith("a") and first not in MALE_IN_A
+
+
 def flipped(v):
     """True when "za" in this vote is a vote against the law (a motion to reject it, or the
     rejection of a Senate amendment)."""
@@ -96,7 +106,7 @@ def build(ctx, places=None, district_names=None):
         pos = "".join(line(Counter(b[i] for i in ids if i in b)) for b in ballots)
         clubs.append({"id": club, "name": club_short(club), "size": size, "pos": pos})
 
-    mps = [{"i": i, "n": m["firstLastName"], "c": m.get("club") or "niez.", "d": m.get("districtNum"),
+    mps = [{"i": i, "n": m["firstLastName"], "c": m.get("club") or "niez.", "d": m.get("districtNum"), "f": female(m["firstLastName"]),
             "pos": "".join(b.get(i, "-") for b in ballots)}
            for i, m in sorted(active.items(), key=lambda x: (x[1].get("lastName") or "", x[1]["firstLastName"]))]
 
