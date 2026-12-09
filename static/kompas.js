@@ -223,7 +223,7 @@
       body.append(h("p", { className: "kp-seat" }, line));
     }
     if (foe) {
-      body.append(h("p", { className: "kp-seat kp-foe" }, rich(fromLink ? L.foeLineLink : foe.f ? L.foeLineF : L.foeLineM,
+      body.append(h("p", { className: "kp-seat kp-foe" }, rich(fromLink ? (foe.f ? L.foeLineLinkF : L.foeLineLinkM) : foe.f ? L.foeLineF : L.foeLineM,
         { mp: foe.n, club: clubName(foe.c), pct: `${Math.round(foe.pct * 100)}%` })));
     }
     const hallBox = h("div", { className: "kp-hall" });
@@ -425,7 +425,7 @@
       r.style.fill = clubVar(m.c);
       r.style.fillOpacity = shade(mp);
       const a = svg("a", { href: `${SITE}posel/${mp}.html`, "aria-label": m.n }, [r]);
-      const mark = best && mp === best.i ? ["you", L.you] : foe && mp === foe.i ? ["foe", L.foe] : null;
+      const mark = best && mp === best.i ? ["you", L.you] : foe && mp === foe.i ? ["foe", foeWord(foe)] : null;
       const show = (link) => showTip(a, m, detail.get(mp), mark, link);
       a.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") show(false); });
       a.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !tip.classList.contains("open")) hideTip(); });
@@ -451,10 +451,12 @@
         svg("text", { x: cx, y: ty, "text-anchor": "middle" }, document.createTextNode(label)),
       ]));
     };
-    mark(foe, L.foe, "var(--n)", "foe", false);
+    mark(foe, foe ? foeWord(foe) : "", "var(--n)", "foe", false);
     mark(best, L.you, "var(--accent)", "you", true);
     return g;
   };
+  // the MP who voted least like the reader: arcywróg or arcywrogini by the MP's first name (the build's "f")
+  const foeWord = (m) => (m.f ? L.foeF : L.foeM);
   const clubName = (c) => (data.clubs.find((k) => k.id === c) || { name: c === "niez." ? L.independent : c }).name;
   // text with its {fields} in bold
   const rich = (tpl, vars) => tpl.split(/(\{\w+\})/).filter(Boolean).map((part) => {
@@ -523,7 +525,7 @@
       d.fillStyle = colour; d.beginPath(); d.roundRect(cx - tw / 2, ty - 26, tw, 36, 18); d.fill();
       d.fillStyle = "#ffffff"; d.textAlign = "center"; d.fillText(label, cx, ty); d.textAlign = "left";
     };
-    marker(r.foe, L.foe, v("--n"), false, true);
+    marker(r.foe, r.foe ? foeWord(r.foe) : "", v("--n"), false, true);
     marker(r.best, L.you, C.accent, true, false);
     // the MP beside the reader, and the closest clubs
     const y0 = G.H + 24;

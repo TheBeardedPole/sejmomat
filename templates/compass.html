@@ -83,7 +83,7 @@
 <p>{{ _("Każde pytanie to jedno głosowanie w Sejmie, opisane jako pytanie o samą ustawę: „Tak” oznacza poparcie ustawy. Gdy Sejm głosował nad wnioskiem o odrzucenie projektu, głos „za” wnioskiem liczymy jako sprzeciw wobec ustawy.") }}</p>
 <p>{{ _("Stanowisko klubu to głos co najmniej 60% jego obecnych posłów, którzy wtedy głosowali. Kluby powstałe w trakcie kadencji oceniamy więc po wcześniejszych głosach ich posłów. Gdy klub był podzielony, to pytanie się nie liczy.") }}</p>
 <p>{{ _("Zgodność: ta sama odpowiedź to pełny punkt, „wstrzymuję się” wobec „tak” lub „nie” to pół punktu. Pytania oznaczone jako ważne liczą się podwójnie. Pominięte pytania się nie liczą.") }}</p>
-<p>{{ _("Miejsce w sali: siadasz obok posła, z którym zgadzasz się najczęściej, spośród posłów, którzy głosowali przy co najmniej 80% Twoich odpowiedzi (i co najmniej 5). Kolor fotela pokazuje zgodność każdego posła, od najniższej do najwyższej w sali; posłowie z mniej niż 3 wspólnymi pytaniami są ledwo widoczni. Nemezis to poseł z tej samej grupy, z którym zgadzasz się najrzadziej. Plan sali to aktualny plan Kancelarii Sejmu.") }}</p>
+<p>{{ _("Miejsce w sali: siadasz obok posła, z którym zgadzasz się najczęściej, spośród posłów, którzy głosowali przy co najmniej 80% Twoich odpowiedzi (i co najmniej 5). Kolor fotela pokazuje zgodność każdego posła, od najniższej do najwyższej w sali; posłowie z mniej niż 3 wspólnymi pytaniami są ledwo widoczni. Arcywróg (lub arcywrogini) to poseł z tej samej grupy, z którym zgadzasz się najrzadziej. Plan sali to aktualny plan Kancelarii Sejmu.") }}</p>
 <p>{{ _("Część pytań dotyczy poprawek, także do ustaw budżetowych: przy nich „Tak” oznacza głos za poprawką. Poprawki do budżetu na 2027 rok mają też osobny zestaw, który nie jest częścią wersji krótkiej, średniej ani pełnej.") }}</p>
 <p>{{ _("Odpowiedzi zostają tylko w Twojej przeglądarce. Link do udostępnienia zawiera same odpowiedzi, więc nic nie trafia na nasz serwer.") }}</p>
 {% endcall %}
@@ -97,8 +97,10 @@
     "budgetIntro": _("Osobny zestaw: 30 poprawek, które kluby zgłosiły do budżetu na 2027 rok. Zobacz, kto w Sejmie dzieli pieniądze państwa tak jak Ty."),
     "amend": _("Poprawka"), "budgetAmend": _("Poprawka do budżetu"), "amendBy": _("Poprawka klubu {by}"), "budgetBy": _("Poprawka do budżetu klubu {by}"),
     "amendYes": _("„Tak” = za poprawką"),
-    "foe": _("Nemezis"), "foeLineF": _("Twoja nemezis: {mp} ({club}), zgodność {pct}."), "foeLineM": _("Twój nemezis: {mp} ({club}), zgodność {pct}."), "foeLineLink": _("Nemezis: {mp} ({club}), zgodność {pct}."),
-    "imgFoeF": _("MOJA NEMEZIS"), "imgFoeM": _("MÓJ NEMEZIS"),
+    "foeM": _("Arcywróg"), "foeF": _("Arcywrogini"),
+    "foeLineM": _("Twój arcywróg: {mp} ({club}), zgodność {pct}."), "foeLineF": _("Twoja arcywrogini: {mp} ({club}), zgodność {pct}."),
+    "foeLineLinkM": _("Arcywróg: {mp} ({club}), zgodność {pct}."), "foeLineLinkF": _("Arcywrogini: {mp} ({club}), zgodność {pct}."),
+    "imgFoeM": _("MÓJ ARCYWRÓG"), "imgFoeF": _("MOJA ARCYWROGINI"),
     "tipAgree": _("zgodności"), "tipFew": _("Za mało wspólnych pytań, by policzyć zgodność."),
     "tipRank": _("{rank}. miejsce z {of} posłów"), "tipLink": _("Zobacz profil posła"),
     "lenN": _("{n} pytań"), "lenTime": _("ok. {m} min"),
@@ -112,12 +114,12 @@
     "hallTitle": _("Twoje miejsce w sali"), "hallTitleLink": _("Miejsce w sali z tego wyniku"),
     "seatLine": _("Siedzisz obok: {mp} ({club}), zgodność {pct}."), "seatLineLink": _("Miejsce obok: {mp} ({club}), zgodność {pct}."),
     "clubLine": _("Najbliżej do klubu {club} ({pct})."),
-    "hallNote": _("Ramka to Twoje miejsce, przerywana czerwona ramka to Twoja nemezis lub Twój nemezis: poseł, który głosował najrzadziej tak jak Ty. Im mocniejszy kolor fotela, tym częściej poseł głosował tak jak Ty."),
+    "hallNote": _("Ramka to Twoje miejsce, przerywana czerwona ramka to Twój arcywróg lub Twoja arcywrogini: poseł, który głosował najrzadziej tak jak Ty. Im mocniejszy kolor fotela, tym częściej poseł głosował tak jak Ty."),
     "scopeNote": _("Kompas dotyczy tylko głosowań w tym Sejmie: pokazuje, kto głosował tak jak Ty nad tymi ustawami, a nie, kto podziela Twoje poglądy polityczne w ogóle."),
     "tryOwn": _("Sprawdź, gdzie Ty usiądziesz"), "shareNative": _("Udostępnij wynik"), "download": _("Pobierz grafikę"),
     "drawing": _("Rysuję grafikę…"), "shareFail": _("Nie udało się przygotować grafiki."),
-    "shareTextF": _("W Sejmie siedzę obok: {mp} ({club}). Moja nemezis: {foe} ({foeClub}). Sprawdź, gdzie Ty usiądziesz:"),
-    "shareTextM": _("W Sejmie siedzę obok: {mp} ({club}). Mój nemezis: {foe} ({foeClub}). Sprawdź, gdzie Ty usiądziesz:"),
+    "shareTextM": _("W Sejmie siedzę obok: {mp} ({club}). Mój arcywróg: {foe} ({foeClub}). Sprawdź, gdzie Ty usiądziesz:"),
+    "shareTextF": _("W Sejmie siedzę obok: {mp} ({club}). Moja arcywrogini: {foe} ({foeClub}). Sprawdź, gdzie Ty usiądziesz:"),
     "shareTextPlain": _("Kompas sejmowy: sprawdź, z kim w Sejmie głosujesz tak samo:"),
     "imgKicker": _("KOMPAS SEJMOWY · SEJMOMAT"), "imgTitle": _("Moje miejsce w Sejmie"), "imgBeside": _("SIEDZĘ OBOK"),
     "imgAgree": _("{pct} zgodności"), "imgClubs": _("NAJBLIŻSZE KLUBY"), "imgCta": _("Sprawdź swoje miejsce:"),
