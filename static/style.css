@@ -1010,3 +1010,10 @@ details.how .how-body p:last-child { margin-bottom: 0; }
 .ai-request { margin: 4px 0 14px; }
 .ai-request .note { margin: 6px 0 0; }
 .ai-request .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* Kompas sejmowy (kompas.html): answers in the colours of a vote, Tak green, Nie red, Wstrzymuję się orange
+   (white text, AA contrast in both themes) */
+.kp-answers .kp-Y { background: #1f7a4d; border-color: #1f7a4d; color: #fff; }
+.kp-answers .kp-N { background: #b3261e; border-color: #b3261e; color: #fff; }
+.kp-answers .kp-A { background: #b35900; border-color: #b35900; color: #fff; }
+.kp-answers .kp-Y:hover, .kp-answers .kp-N:hover, .kp-answers .kp-A:hover { filter: brightness(1.12); }
