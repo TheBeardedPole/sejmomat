@@ -1336,6 +1336,7 @@ EN = {
     "na podstawie {n} pytań": "from {n} questions",
     "Koalicja": "Coalition",
     "Opozycja": "Opposition",
+    "Ja": "Me",
     "Ty": "You",
     "Posłowie, którzy głosowali najbardziej jak Ty": "MPs who voted most like you",
     "Posłowie z Twojego okręgu": "MPs from your district",
