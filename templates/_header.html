@@ -15,12 +15,12 @@
         ("transmisje.html", _("Harmonogram transmisji"), ("transmisje",))]),
       ("ustawy.html", _("Ustawy"), ("ustaw", "druk", "zamrazarka", "temat", "weta", "weto", "ai/", "gdyby"), []),
       ("poprawki.html", _("Poprawki"), ("poprawki", "skuteczne-poprawki"), []),
-      ("poslowie.html", _("Posłowie"), ("posel", "poslowie", "tierlista", "kompas"), [
+      ("poslowie.html", _("Posłowie"), ("posel", "poslowie", "tierlista"), [
         ("poslowie.html", _("Lista posłów"), ("poslowie",)),
         ("kluby.html", _("Kluby"), ("klub",)),
         ("interpelacje.html", _("Interpelacje"), ("interpelacje",)),
-        ("tierlista.html", _("Tier lista posłów"), ("tierlista",)),
-        ("kompas.html", _("Kompas sejmowy"), ("kompas",))]),
+        ("tierlista.html", _("Tier lista posłów"), ("tierlista",))]),
+      ("kompas.html", _("Kompas"), ("kompas",), []),
       ("komisje.html", _("Komisje"), ("komisj",), [
         ("komisje.html", _("Wszystkie komisje"), ("komisje.html", "komisja/")),
         ("komisje-zmiany.html", _("Zmiany w składach"), ("komisje-zmiany",))]),
@@ -30,7 +30,7 @@
     {#- sections still being tried out: a "Beta" tag after their name #}
     {%- set beta = ("liga.html",) %}
     <nav id="site-nav" aria-label="{{ _("Główna nawigacja") }}">
-      {#- below 1500px the nav is a drawer over the page (static/header.css, static/header.js) #}
+      {#- below 1600px the nav is a drawer over the page (static/header.css, static/header.js) #}
       <button type="button" class="nav-close" aria-label="{{ _("Zamknij menu") }}" title="{{ _("Zamknij menu") }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       <ul class="nav-list">
       {%- for href, label, prefixes, sub in sections %}

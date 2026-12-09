@@ -86,6 +86,7 @@
 <p>{{ _("Zgodność: ta sama odpowiedź to pełny punkt, „wstrzymuję się” wobec „tak” lub „nie” to pół punktu. Pytania oznaczone jako ważne liczą się podwójnie. Pominięte pytania się nie liczą.") }}</p>
 <p>{{ _("Miejsce w sali: siadasz obok posła, z którym zgadzasz się najczęściej, spośród posłów, którzy głosowali przy co najmniej 80% Twoich odpowiedzi (i co najmniej 5). Kolor fotela pokazuje zgodność każdego posła, od najniższej do najwyższej w sali; posłowie z mniej niż 3 wspólnymi pytaniami są ledwo widoczni. Arcywróg (lub arcywrogini) to poseł z tej samej grupy, z którym zgadzasz się najrzadziej. Plan sali to aktualny plan Kancelarii Sejmu.") }}</p>
 <p>{{ _("Część pytań dotyczy poprawek, także do ustaw budżetowych: przy nich „Tak” oznacza głos za poprawką. Poprawki do budżetu na 2027 rok mają też osobny zestaw, który nie jest częścią wersji krótkiej, średniej ani pełnej.") }}</p>
+<p>{{ _("Każde pytanie ma wyjaśnienie napisane przez AI (model Claude) na podstawie opisu głosowania, projektu lub poprawki: co zmieniało głosowanie i co oznacza „Tak”. Nikt go nie sprawdzał, a wynik głosowania i stanowiska klubów pochodzą z danych Sejmu.") }}</p>
 <p>{{ _("Odpowiedzi zostają tylko w Twojej przeglądarce. Link do udostępnienia zawiera same odpowiedzi, więc nic nie trafia na nasz serwer.") }}</p>
 {% endcall %}
 <noscript><p>{{ _("Kompas działa w przeglądarce. Włącz JavaScript, by z niego skorzystać.") }}</p></noscript>
@@ -109,6 +110,8 @@
     "important": _("Ważne dla mnie"), "back": _("Wstecz"), "finish": _("Zobacz wynik"),
     "vote": _("Głosowanie z {date}"), "seeVote": _("Zobacz głosowanie"), "aiSummary": _("O czym jest projekt"), "aiBadge": _("STRESZCZENIE AI"),
     "aiNote": _("Streszczenie napisane przez AI na podstawie projektu, bez ludzkiej weryfikacji."),
+    "aiExplain": _("Wyjaśnienie pytania"), "aiExplainBadge": _("AI"),
+    "aiExplainNote": _("Wyjaśnienie napisane przez AI na podstawie opisu głosowania, projektu lub poprawki, bez ludzkiej weryfikacji."),
     "flipNote": _("Sejm głosował nad wnioskiem o odrzucenie projektu."),
     "resultTitle": _("Twój wynik"), "clubsTitle": _("Z którym klubem zgadzasz się najczęściej"),
     "basis": _("na podstawie {n} pytań"), "you": _("Ty"), "imgYou": _("Ja"), "independent": _("niezrzeszony"),

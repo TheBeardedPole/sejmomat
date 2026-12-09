@@ -4,7 +4,8 @@ seat of the MP who voted most like them.
 
 data/kompas.json lists the votes in question order, each with a tier (1 = in the 30-question
 version, 2 = from 60, 3 = only in the 100), a question about the law itself ("tak" = for the law)
-and a short label. Its soc/econ fields (editorial axis tags from the earlier map version) are not
+and a short label. data/ai/kompas.json holds an AI explanation per question (written by Claude
+subagents from the vote's title, the bill's summary or print and the amendment's text). Its soc/econ fields (editorial axis tags from the earlier map version) are not
 used now. `build` writes what the page needs to dane/kompas.json:
 
 - a position per question in the law's terms: Y for the law, N against, A abstain. For a motion to
@@ -30,6 +31,12 @@ FLIP = {"Y": "N", "N": "Y", "A": "A"}
 def load():
     """data/kompas.json: {"questions": [...], "budget": [ids of the budget set, in its order]}."""
     path = DATA / "kompas.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def explanations():
+    """data/ai/kompas.json: {question id: an AI-written explanation of the vote}, shown under each question."""
+    path = DATA / "ai" / "kompas.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
@@ -69,6 +76,7 @@ def build(ctx, places=None, district_names=None):
     by_id = ctx["by_id"]
     active = {r["mp"]["id"]: r["mp"] for r in ctx["mp_rows"] if r["mp"].get("active")}
     ai = {root: b.get("ai") for root, b in ctx["bill_by_root"].items()}
+    explain = explanations()
 
     qs, ballots = [], []
     for q in questions:
@@ -94,6 +102,7 @@ def build(ctx, places=None, district_names=None):
             "flip": flip, "date": v["date"][:10], "outcome": v.get("outcome"),
             "yes": v["yes"], "no": v["no"], "abstain": v["abstain"],
             "ai": summary, "amend": amend, "by": q.get("by"), "note": q.get("note"),
+            "explain": explain.get(q["id"]),
             "budget": "budżetow" in (v.get("title") or ""),
         })
 

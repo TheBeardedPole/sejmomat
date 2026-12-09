@@ -429,7 +429,7 @@ Live on sejmomat.pl:
   monthly support against the tiers (150, 200, 550 zł) from `static/wsparcie.json`, edited by hand
   (a push publishes it in a minute).
 
-- **Feedback round of 2 November 2026:** header sticky at every width; below 1500px the
+- **Feedback round of 2 November 2026:** header sticky at every width; below 1600px (1500px until the Kompas item, 9 December 2026) the
   sections are a drawer from the right over the page (`.nav-backdrop`, `html.nav-locked`), each
   section's pages folded under its ▾; on phones the "Grafiki" pill replaces Sejmdle, which is in
   the menu. The seat card on the plan, opened by a tap, closes with its ×, a tap on the same seat,
@@ -514,6 +514,13 @@ Live on sejmomat.pl:
   from the rest of its club (other factions included; at least 2 voting each side, no quorum checks or ties): term to
   4 December 2026, NN 4.4%, RN 4.2%, Wspólne Jutro 2.1%, Zieloni 1.3%, ex-SP 0.9%, ex-SLD 0.7%, ex-Wiosna 0.3%,
   ex-Nowoczesna and ex-iPL 0. Review the file when an MP changes party or club.
+- **Kompas sejmowy in the top bar, with AI explanations** (9 December 2026): "Kompas" is a top-level header item (no longer
+  under Posłowie; the header's drawer breakpoint moved from 1500px to 1600px to fit it). Every question has a folded
+  "Wyjaśnienie pytania" (badge AI) from `data/ai/kompas.json` (question id -> text; `kompas.explanations()`), written by
+  Claude Sonnet subagents from the vote's title, the bill's AI summary or print, the amendment's text and, for the two
+  veto overrides, the President's motion in `data/vetoes.json`: what the vote would change, what "Tak" means (a motion to
+  reject, a veto), the authors' reasons; no result. The bill's own AI summary still follows where there is one. A new
+  question in `data/kompas.json` needs its explanation added there too (the fold is just missing without it).
 - **The chamber as a vote** (`static/chamber.js`, styles `.chamber-*` in `static/style.css`, 4 December 2026): the seating
   plan (`dane/sala.json`) with each seat coloured by vote, a tooltip on hover, a click menu (za / przeciw / wstrz. /
   nie gł. / back; a sheet at the bottom on phones, where the plan is 760 px wide and scrolls), a group of seats lit.
