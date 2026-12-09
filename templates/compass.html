@@ -5,7 +5,7 @@
    Everything runs in the browser (static/kompas.js, data dane/kompas.json from sejmomat/kompas.py); answers
    stay in this browser (localStorage "sejmomat-kompas") or in a share link (#k=…), nothing is sent. #}
 {% block title %}{{ _("Kompas sejmowy") }}{% endblock %}
-{% block description %}{{ _("Zagłosuj tak jak posłowie w prawdziwych głosowaniach tej kadencji i sprawdź, z którym klubem i z którymi posłami zgadzasz się najczęściej.") }}{% endblock %}
+{% block description %}{{ _("Zagłosuj tak jak posłowie w prawdziwych głosowaniach tej kadencji i sprawdź, przy kim usiądziesz w sali Sejmu.") }}{% endblock %}
 {% block content %}
 <style>
   .kp { --kp-gap: 14px; }
@@ -39,10 +39,14 @@
   .kp-bar i { display: block; height: 100%; background: var(--club, var(--accent)); }
   .kp-rank .pct { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
   .kp-rank .n { color: var(--muted); font-size: .8rem; font-weight: 400; }
-  .kp-map { width: 100%; max-width: 560px; display: block; margin: 8px auto; }
-  .kp-map text { font: 12px system-ui, sans-serif; fill: var(--muted); }
-  .kp-map .club text { font-weight: 700; fill: var(--text); }
-  .kp-map .you text { font-weight: 800; fill: var(--on-accent); }
+  .kp-hall { overflow-x: auto; margin: 8px 0 4px; }
+  .kp-hall-plan { display: block; width: 100%; min-width: 600px; height: auto; }
+  .kp-hall-plan rect.free { fill: none; stroke: var(--line); stroke-dasharray: 2 2; }
+  .kp-hall-plan a rect { stroke: color-mix(in srgb, var(--text) 12%, transparent); stroke-width: .6; }
+  .kp-hall-plan a:hover rect, .kp-hall-plan a:focus-visible rect { stroke: var(--text); stroke-width: 2; }
+  .kp-hall-plan .you text { font: 800 13px system-ui, sans-serif; fill: var(--on-accent); }
+  .kp-seat { font-size: 1.1rem; margin: 6px 0; }
+  .kp-own { padding: 12px 14px; background: var(--accent-bg); border-radius: 10px; }
   .kp-mps { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 4px; }
   .kp-mps li { display: flex; gap: 8px; align-items: baseline; }
   .kp-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--club, var(--c-other)); flex: none; }
@@ -57,26 +61,23 @@
   .kp-status { margin: 4px 0; font-size: .9rem; }
   .kp-status:empty { display: none; }
   .kp h2 { margin-top: 26px; }
-  .kp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
-  .kp-tabs [aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .kp-note { font-size: .9rem; max-width: 75ch; }
   .kp-scope { font-size: .95rem; max-width: 75ch; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-bg); border-radius: 0 8px 8px 0; }
 </style>
 {{ crumbs(root, [(root ~ "poslowie.html", _("Posłowie"))], _("Kompas sejmowy")) }}
 <h1>{{ _("Kompas sejmowy") }}</h1>
 {{ section_nav("mps", "kompas.html") }}
-<p>{{ _("Odpowiedz na pytania o prawdziwe głosowania tej kadencji. Na koniec zobaczysz, z którym klubem i z którymi posłami zgadzasz się najczęściej.") }}</p>
+<p>{{ _("Odpowiedz na pytania o prawdziwe głosowania tej kadencji. Na koniec zobaczysz swoje miejsce w sali Sejmu: obok posła, który głosował najbardziej jak Ty.") }}</p>
 {% call how(_("Jak liczymy?")) %}
 <p>{{ _("Każde pytanie to jedno głosowanie w Sejmie, opisane jako pytanie o samą ustawę: „Tak” oznacza poparcie ustawy. Gdy Sejm głosował nad wnioskiem o odrzucenie projektu, głos „za” wnioskiem liczymy jako sprzeciw wobec ustawy.") }}</p>
 <p>{{ _("Stanowisko klubu to głos co najmniej 60% jego obecnych posłów, którzy wtedy głosowali. Kluby powstałe w trakcie kadencji oceniamy więc po wcześniejszych głosach ich posłów. Gdy klub był podzielony, to pytanie się nie liczy.") }}</p>
 <p>{{ _("Zgodność: ta sama odpowiedź to pełny punkt, „wstrzymuję się” wobec „tak” lub „nie” to pół punktu. Pytania oznaczone jako ważne liczą się podwójnie. Pominięte pytania się nie liczą.") }}</p>
-<p>{{ _("Mapa z danych: osie to dwie główne składowe głosów wszystkich obecnych posłów na pytaniach wybranej długości (analiza składowych głównych). Pierwsza w tej kadencji oddziela koalicję od opozycji, więc tak ją podpisujemy; drugiej nie nadajemy nazwy, a przy mapie podajemy pytania, które najmocniej ciągną w każdą stronę. Opuszczone przez posła lub pominięte przez Ciebie pytania liczą się jak średnia.") }}</p>
-<p>{{ _("Mapa redakcyjna to klasyczny kompas: oś gospodarcza (lewicowe–prawicowe) i oś światopoglądowa (postępowe–konserwatywne). Przy części pytań redakcja zaznaczyła, czy poparcie ustawy uznaje za gospodarczo lewicowe lub prawicowe i czy za postępowe lub konserwatywne. Pozostałe pytania tych osi nie zmieniają. Oś pokazujemy, gdy dotyczą jej co najmniej 3 Twoje odpowiedzi.") }}</p>
+<p>{{ _("Miejsce w sali: siadasz obok posła, z którym zgadzasz się najczęściej, spośród posłów, którzy głosowali przy co najmniej 80% Twoich odpowiedzi (i co najmniej 5). Kolor fotela pokazuje zgodność każdego posła, od najniższej do najwyższej w sali; posłowie z mniej niż 3 wspólnymi pytaniami są ledwo widoczni. Plan sali to aktualny plan Kancelarii Sejmu.") }}</p>
 <p>{{ _("Odpowiedzi zostają tylko w Twojej przeglądarce. Link do udostępnienia zawiera same odpowiedzi, więc nic nie trafia na nasz serwer.") }}</p>
 {% endcall %}
 <noscript><p>{{ _("Kompas działa w przeglądarce. Włącz JavaScript, by z niego skorzystać.") }}</p></noscript>
 
-<div id="kompas" class="kp js-only" data-src="{{ site_root }}dane/kompas.json" data-root="{{ root }}"
+<div id="kompas" class="kp js-only" data-src="{{ site_root }}dane/kompas.json" data-sala="{{ site_root }}dane/sala.json" data-root="{{ root }}"
   data-labels="{{ {
     "pick": _("Wybierz długość"), "resume": _("Wróć do swoich odpowiedzi"),
     "len1": _("Krótki"), "len2": _("Średni"), "len3": _("Pełny"),
@@ -87,22 +88,24 @@
     "aiNote": _("Streszczenie napisane przez AI na podstawie projektu, bez ludzkiej weryfikacji."),
     "flipNote": _("Sejm głosował nad wnioskiem o odrzucenie projektu."),
     "resultTitle": _("Twój wynik"), "clubsTitle": _("Z którym klubem zgadzasz się najczęściej"),
-    "basis": _("na podstawie {n} pytań"), "mapTitle": _("Twoje miejsce na mapie"),
-    "axisCoal": _("Koalicja"), "axisOpp": _("Opozycja"), "axisProg": _("Postępowe"), "axisCons": _("Konserwatywne"),
-    "you": _("Ty"), "mapData": _("Mapa z danych"), "mapEd": _("Mapa redakcyjna"), "axisN": _("oś {n}"),
-    "dataNote": _("Osie wyznaczają same głosowania. Oś 1 to największa różnica w tym, jak głosowali posłowie na tych pytaniach: w tej kadencji to podział na koalicję i opozycję. Oś 2 to kolejna różnica; nie nadajemy jej nazwy."),
-    "axisDesc1": _("Oś 1 (pozioma, {share} różnic w głosowaniach): w prawo ciągnie „tak” dla: {plus}; w lewo: {minus}."),
-    "axisDesc2": _("Oś 2 (pionowa, {share} różnic w głosowaniach): w górę ciągnie „tak” dla: {plus}; w dół: {minus}."),
-    "scopeNote": _("Obie mapy dotyczą tylko głosowań w tym Sejmie: pokazują, gdzie jesteś wobec ustaw, nad którymi głosowali posłowie, a nie Twoje poglądy polityczne w ogóle. Środek mapy z danych to przeciętny poseł tej kadencji."),
-    "edNote": _("Klasyczny kompas: obie osie opierają się na oznaczeniach redakcji przy części pytań, nie na samych głosowaniach."), "axisEconL": _("Gospodarczo lewicowe"), "axisEconR": _("Gospodarczo prawicowe"),
-    "edNoSoc": _("Mniej niż 3 Twoje odpowiedzi dotyczą osi postępowe–konserwatywne, więc pokazujemy tylko oś gospodarczą."),
-    "edNoEcon": _("Mniej niż 3 Twoje odpowiedzi dotyczą osi gospodarczej, więc pokazujemy tylko oś postępowe–konserwatywne. Wydłuż kompas, by zobaczyć obie osie."),
-    "edNone": _("Za mało Twoich odpowiedzi dotyczy pytań oznaczonych przez redakcję. Wydłuż kompas, by zobaczyć tę mapę."),
+    "basis": _("na podstawie {n} pytań"), "you": _("Ty"), "independent": _("niezrzeszony"),
+    "hallTitle": _("Twoje miejsce w sali"), "hallTitleLink": _("Miejsce w sali z tego wyniku"),
+    "seatLine": _("Siedzisz obok: {mp} ({club}), zgodność {pct}."), "seatLineLink": _("Miejsce obok: {mp} ({club}), zgodność {pct}."),
+    "clubLine": _("Najbliżej do klubu {club} ({pct})."),
+    "hallNote": _("Ramka to Twoje miejsce. Im mocniejszy kolor fotela, tym częściej poseł głosował tak jak Ty."),
+    "scopeNote": _("Kompas dotyczy tylko głosowań w tym Sejmie: pokazuje, kto głosował tak jak Ty nad tymi ustawami, a nie, kto podziela Twoje poglądy polityczne w ogóle."),
+    "tryOwn": _("Sprawdź, gdzie Ty usiądziesz"), "shareNative": _("Udostępnij wynik"), "download": _("Pobierz grafikę"),
+    "drawing": _("Rysuję grafikę…"), "shareFail": _("Nie udało się przygotować grafiki."),
+    "shareText": _("W Sejmie siedzę obok: {mp} ({club}). Sprawdź, gdzie Ty usiądziesz:"),
+    "shareTextPlain": _("Kompas sejmowy: sprawdź, z kim w Sejmie głosujesz tak samo:"),
+    "imgKicker": _("KOMPAS SEJMOWY · SEJMOMAT"), "imgTitle": _("Moje miejsce w Sejmie"), "imgBeside": _("SIEDZĘ OBOK"),
+    "imgAgree": _("{pct} zgodności"), "imgClubs": _("NAJBLIŻSZE KLUBY"), "imgCta": _("Sprawdź swoje miejsce:"),
+    "imgBasis": _("{n} odpowiedzi, wersja „{name}”. Tylko głosowania w tym Sejmie, nie poglądy w ogóle."),
     "mpsTitle": _("Posłowie, którzy głosowali najbardziej jak Ty"), "townTitle": _("Posłowie z Twojego okręgu"),
     "townPlaceholder": _("Wpisz miejscowość, np. Grudziądz"), "townNone": _("Nie znamy tej miejscowości. Wpisz miasto powiatowe albo siedzibę powiatu."),
     "townFound": _("{town}: okręg nr {num} ({name})"),
     "answersTitle": _("Twoje odpowiedzi i głosy klubów"), "question": _("Pytanie"), "yourAnswer": _("Ty"),
-    "more": _("Wydłuż do wersji: {name} ({n} pytań)"), "restart": _("Zacznij od nowa"), "share": _("Udostępnij link"),
+    "more": _("Wydłuż do wersji: {name} ({n} pytań)"), "restart": _("Zacznij od nowa"), "share": _("Kopiuj link"),
     "copied": _("Link skopiowany."), "copyFail": _("Nie udało się skopiować. Skopiuj adres z paska przeglądarki."),
     "restartConfirm": _("Na pewno? Twoje odpowiedzi zostaną usunięte."), "fromLink": _("To wynik z udostępnionego linku."),
     "tooFew": _("Odpowiedz na co najmniej 5 pytań, by zobaczyć wynik."), "error": _("Nie udało się wczytać kompasu."),

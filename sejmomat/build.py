@@ -1429,6 +1429,7 @@ def run():
     district_names = {r["mp"]["districtNum"]: r["mp"].get("districtName") or "" for r in ctx["mp_rows"] if r["mp"].get("districtNum")}
     compass = kompas.build(ctx, places.by_district(), district_names)
     if compass:
+        compass["term"] = TERM   # for the MP photo on the image to share
         (SITE / "dane" / "kompas.json").write_text(json.dumps(compass, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # Interests on the home page: recent events and suggested MPs per topic (sejmomat/interests.py, static/home.js).
@@ -1466,6 +1467,8 @@ def run():
         # predictions and Co gdyby?, as printed on the post cards: sejmomat.pl/przewiduj, sejmomat.pl/co-gdyby
         "  RewriteRule ^przewiduj/?$ /przewiduj.html [R=302,L]\n"
         "  RewriteRule ^co-gdyby/?$ /gdyby-wszyscy-byli.html [R=302,L]\n"
+        # the compass, as on its image to share; a result's #k=… is kept by the browser through the redirect
+        "  RewriteRule ^kompas/?$ /kompas.html [R=302,L]\n"
         # the Discord server's permanent invite (made by the bot, never expires): sejmomat.pl/discord
         f"  RewriteRule ^discord/?$ {DISCORD_INVITE} [R=302,L]\n</IfModule>\n"
         "<IfModule mod_deflate.c>\n"

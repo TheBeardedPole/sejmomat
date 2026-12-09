@@ -1,10 +1,11 @@
-"""Kompas sejmowy (kompas.html, static/kompas.js): the reader answers real votes of the term
-and is matched with the clubs and sitting MPs, and placed on two axes.
+"""Kompas sejmowy (kompas.html, static/kompas.js): the reader answers real votes of the term,
+is matched with the clubs and sitting MPs, and is seated in the chamber's plan (dane/sala.json) at the
+seat of the MP who voted most like them.
 
 data/kompas.json lists the votes in question order, each with a tier (1 = in the 30-question
-version, 2 = from 60, 3 = only in the 100), a question about the law itself ("tak" =
-for the law), a short label and optional editorial directions for the editorial map: soc (P: support
-counts as progressive, K: as conservative) and econ (L: as economically left, R: as right). `build` writes what the page needs to dane/kompas.json:
+version, 2 = from 60, 3 = only in the 100), a question about the law itself ("tak" = for the law)
+and a short label. Its soc/econ fields (editorial axis tags from the earlier map version) are not
+used now. `build` writes what the page needs to dane/kompas.json:
 
 - a position per question in the law's terms: Y for the law, N against, A abstain. For a motion to
   reject (and a vote on rejecting a Senate amendment) the ballots are flipped: "za" the motion is
@@ -12,20 +13,13 @@ counts as progressive, K: as conservative) and econ (L: as economically left, R:
 - clubs: the sitting clubs, each club's line on every question from its current members' ballots
   (so a club formed mid-term is placed by how its MPs voted before), "-" where fewer than 60% of
   those who voted agreed or none voted;
-- MPs: every sitting MP's own position per question, "-" when they did not vote;
-- the coalition's and the opposition's line at the time (clubs in stats.COALITION vs the rest,
-  independents left out), kept for reference;
-- the data map, per length: the two main components of the sitting MPs' votes on that length's
-  questions (Y = 1, N = -1, A = 0, a missed vote = the question's mean), no labels of ours. The page
-  projects the reader, MPs and clubs onto them the same way (a skipped question = the mean).
+- MPs: every sitting MP's own position per question, "-" when they did not vote.
 """
 import json
 from collections import Counter
 
-import numpy as np
 
 from .config import DATA
-from .stats import COALITION
 
 TIER_SIZES = {1: 30, 2: 60, 3: 100}
 COHESION = 0.6
@@ -71,7 +65,6 @@ def build(ctx, places=None, district_names=None):
             raise SystemExit(f"kompas: no vote {q['id']} (data/kompas.json)")
         flip = flipped(v)
         pos = {}
-        side = {"coal": Counter(), "opp": Counter()}
         for club, groups in v["ballots"].items():
             for k, ids in groups.items():
                 if k not in "YNA":
@@ -79,15 +72,12 @@ def build(ctx, places=None, district_names=None):
                 kk = FLIP[k] if flip else k
                 for mp in ids:
                     pos[mp] = kk
-                if club != "niez.":
-                    side["coal" if club in COALITION else "opp"][kk] += len(ids)
         ballots.append(pos)
         summary = (ai.get(v.get("bill")) or {}).get("summary") if v.get("bill") else None
         qs.append({
-            "id": q["id"], "tier": q["tier"], "q": q["q"], "short": q["short"], "soc": q.get("soc"), "econ": q.get("econ"),
+            "id": q["id"], "tier": q["tier"], "q": q["q"], "short": q["short"],
             "flip": flip, "date": v["date"][:10], "outcome": v.get("outcome"),
             "yes": v["yes"], "no": v["no"], "abstain": v["abstain"],
-            "coal": line(side["coal"]), "opp": line(side["opp"]),
             "ai": summary,
         })
 
@@ -104,33 +94,6 @@ def build(ctx, places=None, district_names=None):
             "pos": "".join(b.get(i, "-") for b in ballots)}
            for i, m in sorted(active.items(), key=lambda x: (x[1].get("lastName") or "", x[1]["firstLastName"]))]
 
-    return {"tiers": TIER_SIZES, "pca": {t: components(mps, clubs, qs, t) for t in TIER_SIZES}, "questions": qs, "clubs": clubs, "mps": mps,
+    return {"tiers": TIER_SIZES, "questions": qs, "clubs": clubs, "mps": mps,
             "places": places or {}, "districts": district_names or {}}
 
-
-VALUE = {"Y": 1.0, "N": -1.0, "A": 0.0}
-
-
-def components(mps, clubs, qs, tier):
-    """The data map for one length: {"q": [question indexes], "mean", "axes": [[loading per question] x2],
-    "scale": [x2], "share": [share of the variance x2]}. Axis 1 (in this term the coalition against the
-    opposition, 80-86% of the variance) is turned so the largest club sits on its positive side; axis 2 so its strongest question's "tak" is positive. Scores are divided by the largest
-    MP score, so MPs fill -1..1."""
-    cols = [k for k, q in enumerate(qs) if q["tier"] <= tier]
-    m = np.array([[VALUE.get(mp["pos"][k], np.nan) for k in cols] for mp in mps])
-    mean = np.nanmean(m, axis=0)
-    m = np.where(np.isnan(m), mean, m) - mean
-    _, sv, vt = np.linalg.svd(m, full_matrices=False)
-    axes = vt[:2]
-    big = clubs[0]
-    big_vec = np.array([VALUE.get(big["pos"][k], np.nan) for k in cols])
-    big_vec = np.where(np.isnan(big_vec), mean, big_vec) - mean
-    if big_vec @ axes[0] < 0:
-        axes[0] = -axes[0]
-    if axes[1][np.argmax(np.abs(axes[1]))] < 0:
-        axes[1] = -axes[1]
-    scores = m @ axes.T
-    scale = np.abs(scores).max(axis=0)
-    var = sv ** 2
-    return {"q": cols, "mean": np.round(mean, 4).tolist(), "axes": np.round(axes, 4).tolist(),
-            "scale": np.round(scale, 4).tolist(), "share": np.round(var[:2] / var.sum(), 3).tolist()}

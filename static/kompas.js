@@ -72,21 +72,6 @@
     }
     return { pct: of ? got / of : null, cnt };
   };
-  // a point on the editorial map for any answer function q -> "Y" | "N" | "A" | other (not counted):
-  // x from the economic tags (L: "tak" pulls left, R: right), y from the social ones (P: up, K: down)
-  const point = (ans, qs) => {
-    let xs = 0, xn = 0, ys = 0, yn = 0;
-    for (const q of qs) {
-      const a = ans(q);
-      if (!"YNA".includes(a || "-")) continue;
-      const v = a === "Y" ? 1 : a === "N" ? -1 : 0;
-      if (q.econ) { xs += v * (q.econ === "R" ? 1 : -1); xn += 1; }
-      if (q.soc) { ys += v * (q.soc === "P" ? 1 : -1); yn += 1; }
-    }
-    // an axis resting on fewer than MIN_TAGGED answers would say more about those few votes than about anyone
-    return { x: xn >= MIN_TAGGED ? xs / xn : null, y: yn >= MIN_TAGGED ? ys / yn : null, xn, yn };
-  };
-  const MIN_TAGGED = 3;
 
   // ---- towns (as on the MP list: static/app.js placeIndex) ----
   const placeIndex = (places) => {
@@ -192,11 +177,88 @@
       body.append(go);
       return;
     }
+    if (fromLink) {
+      const own = h("button", { type: "button", className: "btn", textContent: L.tryOwn });
+      own.onclick = () => { fromLink = false; state = blank(); save(); history.replaceState(null, "", location.pathname); status.textContent = ""; start(); scrollTo(0, 0); };
+      body.append(h("p", { className: "kp-own" }, [own]));
+    }
     body.append(h("h2", { textContent: L.resultTitle }));
 
-    // clubs
     const clubs = data.clubs.map((c) => ({ ...c, ...match(c.pos, qs) })).filter((c) => c.pct !== null && c.cnt >= 3)
       .sort((a, b) => b.pct - a.pct || b.size - a.size);
+    const scored = data.mps.map((m) => ({ ...m, ...match(m.pos, qs) })).filter((m) => m.pct !== null && m.cnt >= 3);
+    const need = Math.max(5, Math.ceil(done.length * 0.8));   // the top list: MPs who voted on most of the reader's questions
+    const mpScores = scored.filter((m) => m.cnt >= need).sort((a, b) => b.pct - a.pct || b.cnt - a.cnt);
+    const best = mpScores[0] || [...scored].sort((a, b) => b.pct - a.pct || b.cnt - a.cnt)[0];
+    const info = new Map(data.mps.map((m) => [m.i, m]));
+    const scores = new Map(scored.map((m) => [m.i, m.pct]));
+
+    // the hall: the reader's seat beside the MP who voted most like them
+    body.append(h("h3", { textContent: fromLink ? L.hallTitleLink : L.hallTitle }));
+    if (best) {
+      const vars = { mp: best.n, club: clubName(best.c), pct: `${Math.round(best.pct * 100)}%` };
+      const line = [...rich(fromLink ? L.seatLineLink : L.seatLine, vars)];
+      if (clubs[0]) line.push(document.createTextNode(" "), ...rich(L.clubLine, { club: clubs[0].name, pct: `${Math.round(clubs[0].pct * 100)}%` }));
+      body.append(h("p", { className: "kp-seat" }, line));
+    }
+    const hallBox = h("div", { className: "kp-hall" });
+    body.append(hallBox, h("p", { className: "muted kp-note", textContent: L.hallNote }));
+    loadPlan().then((p) => {
+      if (!p) { hallBox.remove(); return; }
+      hallBox.replaceChildren(hallSvg(p, scores, info, best));
+      // a narrow screen scrolls the plan: start with the reader's seat in view
+      const you = hallBox.querySelector(".you rect");
+      if (you && hallBox.scrollWidth > hallBox.clientWidth) {
+        const b = you.getBoundingClientRect(), o = hallBox.getBoundingClientRect();
+        hallBox.scrollLeft += b.left + b.width / 2 - o.left - o.width / 2;
+      }
+    });
+
+    // sharing, right under the seat
+    const shareRow = h("div", { className: "kp-actions kp-share" });
+    const result = { best, clubs, scores, info, count: done.length };
+    const blobFile = async () => { const b = await drawImage(result); return b && new File([b], "kompas-sejmowy.png", { type: "image/png" }); };
+    // drawn ahead: a share sheet opened after a long wait loses the tap that allowed it
+    let filePromise = null;
+    const getFile = () => filePromise ??= blobFile().catch(() => null);
+    if (navigator.share) getFile();
+    const text = () => best ? fmt(L.shareText, { mp: best.n, club: clubName(best.c) }) : L.shareTextPlain;
+    if (navigator.share) {
+      const nat = h("button", { type: "button", className: "btn", textContent: L.shareNative });
+      nat.onclick = async () => {
+        status.textContent = L.drawing;
+        const url = shareUrl();
+        try {
+          const file = await getFile();
+          const withFile = file && navigator.canShare?.({ files: [file] });
+          await navigator.share(withFile ? { files: [file], text: `${text()} ${url}` } : { text: text(), url });
+          status.textContent = "";
+          window.smTrack?.("kompas_share", { method: withFile ? "native_image" : "native_link", length: state.len });
+        } catch (e) { status.textContent = e?.name === "AbortError" ? "" : L.shareFail; }
+      };
+      shareRow.append(nat);
+    }
+    const png = h("button", { type: "button", className: navigator.share ? "btn2" : "btn", textContent: L.download });
+    png.onclick = async () => {
+      status.textContent = L.drawing;
+      const b = await drawImage(result);
+      if (!b) { status.textContent = L.shareFail; return; }
+      const a = h("a", { href: URL.createObjectURL(b), download: "kompas-sejmowy.png" });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      status.textContent = "";
+      window.smTrack?.("kompas_share", { method: "image", length: state.len });
+    };
+    const copy = h("button", { type: "button", className: "btn2", textContent: L.share });
+    copy.onclick = async () => {
+      const url = shareUrl();
+      try { await navigator.clipboard.writeText(url); status.textContent = L.copied; } catch { history.replaceState(null, "", url); status.textContent = L.copyFail; }
+      window.smTrack?.("kompas_share", { method: "link", length: state.len });
+    };
+    shareRow.append(png, copy);
+    body.append(shareRow, h("p", { className: "kp-scope", textContent: L.scopeNote }));
+
+    // clubs
     body.append(h("h3", { textContent: L.clubsTitle }));
     const rank = h("ol", { className: "kp-rank" });
     for (const c of clubs) {
@@ -210,28 +272,7 @@
     }
     body.append(rank, h("p", { className: "muted", textContent: L.clubsNote }));
 
-    // two maps: from the data (main components of the MPs' votes) and editorial (coalition axis, tags)
-    body.append(h("h3", { textContent: L.mapTitle }));
-    const tabs = h("div", { className: "kp-tabs", role: "tablist" });
-    const mapBox = h("div");
-    const views = { data: () => dataMap(qs), ed: () => editorialMap(qs) };
-    const show = (k) => {
-      mapView = k;
-      for (const b of tabs.children) b.setAttribute("aria-selected", String(b.dataset.k === k));
-      mapBox.replaceChildren(views[k]());
-    };
-    for (const [k, label] of [["data", L.mapData], ["ed", L.mapEd]]) {
-      const b = h("button", { type: "button", className: "btn2", textContent: label });
-      b.dataset.k = k; b.setAttribute("role", "tab"); b.onclick = () => show(k);
-      tabs.append(b);
-    }
-    body.append(tabs, mapBox, h("p", { className: "kp-scope", textContent: L.scopeNote }));
-    show(mapView);
-
     // MPs
-    const need = Math.max(5, Math.ceil(done.length * 0.8));   // the top list: MPs who voted on most of the reader's questions
-    const mpScores = data.mps.map((m) => ({ ...m, ...match(m.pos, qs) })).filter((m) => m.pct !== null && m.cnt >= need);
-    mpScores.sort((a, b) => b.pct - a.pct || b.cnt - a.cnt);
     body.append(h("h3", { textContent: L.mpsTitle }), mpList(mpScores.slice(0, 5)));
 
     // by town
@@ -282,17 +323,12 @@
       more.onclick = () => { adopt(); state.len = next; state.done = false; state.i = firstOpen(); save(); ask(); };
       act.append(more);
     }
-    const share = h("button", { type: "button", className: "btn2", textContent: L.share });
-    share.onclick = async () => {
-      const url = `${location.origin}${location.pathname}#k=${encode()}`;
-      try { await navigator.clipboard.writeText(url); status.textContent = L.copied; } catch { history.replaceState(null, "", url); status.textContent = L.copyFail; }
-    };
     const again = h("button", { type: "button", className: "btn2", textContent: L.restart });
     again.onclick = () => {
       if (!fromLink && !confirm(L.restartConfirm)) return;
       fromLink = false; state = blank(); save(); history.replaceState(null, "", location.pathname); status.textContent = ""; start();
     };
-    act.append(share, again);
+    act.append(again);
     body.append(act);
   };
   // a result opened from a link becomes the reader's own once they carry on with it
@@ -301,130 +337,172 @@
   const mpList = (rows) => h("ul", { className: "kp-mps" }, rows.map((m) => {
     const dot = h("span", { className: "kp-dot" });
     dot.style.setProperty("--club", clubVar(m.c));
-    const club = (data.clubs.find((c) => c.id === m.c) || { name: m.c === "niez." ? "niezrzeszony" : m.c }).name;
+    const club = clubName(m.c);
     return h("li", {}, [dot, h("a", { href: `${SITE}posel/${m.i}.html`, textContent: m.n }),
       h("span", { className: "muted", textContent: `${club} · ${Math.round(m.pct * 100)}% · ${fmt(L.basis, { n: m.cnt })}` })]);
   }));
 
-  let mapView = "data";
-  // A map: points from pt(answer function) -> {x, y} (y null on a one-axis map), axis end labels, notes.
-  // Axis names sit outside the frame; the reader's star and the axis names are obstacles for the club labels,
-  // which move up or down (or to the other side of their dot) until they overlap nothing and stay inside.
-  const draw = (pt, ends, two, notes = []) => {
-    const PX = 64, PY = 34, S = 312;
-    const W = S + 2 * PX, H = two ? S + 2 * PY + 22 : 230;
-    const clip = (v) => Math.max(-1, Math.min(1, v));
-    const X = (x) => PX + ((clip(x) + 1) / 2) * S;
-    const Y = (y) => (two ? PY + ((1 - clip(y)) / 2) * S : 100);
-    const g = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "kp-map", role: "img", "aria-label": L.mapTitle });
-    const text = (x, y, anchor, t) => svg("text", { x, y, "text-anchor": anchor }, document.createTextNode(t));
-    const width = (t) => t.length * 7.2 + 4;
-    const boxes = [];   // {x0, y (baseline), w}
-    const free = (x0, y, w) => x0 >= 2 && x0 + w <= W - 2 && y - 11 >= 0 && y + 3 <= H &&
-      !boxes.some((b) => Math.abs(b.y - y) < 14 && x0 < b.x0 + b.w && b.x0 < x0 + w);
-    const fixed = (x, y, anchor, t) => {
-      const w = width(t), x0 = anchor === "middle" ? x - w / 2 : anchor === "end" ? x - w : x;
-      boxes.push({ x0, y, w });
-      g.append(text(x, y, anchor, t));
-    };
-    const bottom = two ? PY + S : 100;
-    g.append(svg("rect", { x: PX, y: two ? PY : 99, width: S, height: two ? S : 2, fill: "none", stroke: "var(--line)" }));
-    if (two) {
-      g.append(svg("line", { x1: PX + S / 2, y1: PY, x2: PX + S / 2, y2: PY + S, stroke: "var(--line)" }), svg("line", { x1: PX, y1: PY + S / 2, x2: PX + S, y2: PY + S / 2, stroke: "var(--line)" }));
-      if (ends.top) fixed(PX + S / 2, PY - 12, "middle", ends.top);
-      if (ends.bottom) fixed(PX + S / 2, bottom + 20, "middle", ends.bottom);
-    }
-    const sideY = two ? bottom + 40 : H - 8;
-    if (ends.left) fixed(PX, sideY, "start", `← ${ends.left}`);
-    if (ends.right) fixed(PX + S, sideY, "end", `${ends.right} →`);
-    const ok = (p) => p && p.x !== null && (!two || p.y !== null);
-    let seed = 7;   // the same jitter on every drawing of a one-axis map
-    const jitter = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280 - 0.5) * 30;
-    for (const m of data.mps) {
-      const p = pt((q) => m.pos[idx.get(q.id)]);
-      if (!ok(p)) continue;
-      const c = svg("circle", { cx: X(p.x), cy: Y(two ? p.y : 0) + (two ? 0 : jitter()), r: 2.5, fill: clubVar(m.c), opacity: 0.35 });
-      c.append(svg("title", {}, document.createTextNode(m.n)));
-      g.append(c);
-    }
-    const you = pt((q) => (state.answers[q.id] === "S" ? undefined : state.answers[q.id]));
-    const spots = data.clubs.filter((c) => c.size >= 3).map((c) => ({ c, p: pt((q) => c.pos[idx.get(q.id)]) })).filter((x) => ok(x.p))
-      .map(({ c, p }) => ({ name: c.name, id: c.id, cx: X(p.x), cy: Y(two ? p.y : 0) }));
-    const me = ok(you) ? { name: L.you, cx: X(you.x), cy: Y(two ? you.y : 0), you: true } : null;
-    for (const s of [...spots, ...(me ? [me] : [])]) boxes.push({ x0: s.cx - 9, y: s.cy + 5, w: 18 });   // the dots
-    const label = (s) => {
-      const w = width(s.name);
-      const sides = s.cx > W / 2 ? ["end", "start"] : ["start", "end"];
-      for (const dy of [0, -14, 14, -28, 28, -42, 42, -56, 56, -70, 70]) {
-        for (const side of sides) {
-          const gap = s.you ? 20 : 12;   // the reader's label sits on a pill, clear of the ring
-          const x = side === "start" ? s.cx + gap : s.cx - gap, x0 = side === "start" ? x : x - w, y = s.cy + 4 + dy;
-          if (free(x0, y, w)) { boxes.push({ x0, y, w }); const t = text(x, y, side, s.name); t.box = { x0, y, w }; return t; }
-        }
-      }
-      return null;   // nowhere free: the dot keeps its tooltip
-    };
-    for (const s of spots) {
-      const dot = svg("circle", { cx: s.cx, cy: s.cy, r: 7, fill: clubVar(s.id), stroke: "var(--surface)", "stroke-width": 2 });
-      dot.append(svg("title", {}, document.createTextNode(s.name)));
-      g.append(svg("g", { class: "club" }, [dot]));
-    }
-    if (me) {
-      // the reader: dashed lines across the map at their place, a ring in the accent, "Ty" on a filled label
-      const lines = [svg("line", { x1: PX, y1: me.cy, x2: PX + S, y2: me.cy, stroke: "var(--accent)", "stroke-dasharray": "3 4", opacity: 0.6 })];
-      if (two) lines.push(svg("line", { x1: me.cx, y1: PY, x2: me.cx, y2: PY + S, stroke: "var(--accent)", "stroke-dasharray": "3 4", opacity: 0.6 }));
-      const ring = [svg("circle", { cx: me.cx, cy: me.cy, r: 9, fill: "var(--surface)", stroke: "var(--accent)", "stroke-width": 4 }),
-        svg("circle", { cx: me.cx, cy: me.cy, r: 3, fill: "var(--accent)" })];
-      const t = label(me);
-      const tag = [];
-      if (t) {
-        t.setAttribute("fill", "var(--on-accent)");
-        tag.push(svg("rect", { x: t.box.x0 - 5, y: t.box.y - 13, width: t.box.w + 6, height: 18, rx: 9, fill: "var(--accent)" }), t);
-      }
-      g.prepend(...lines.map((l) => { l.setAttribute("class", "you-line"); return l; }));
-      g.append(svg("g", { class: "you" }, [...ring, ...tag]));
-    }
-    for (const s of spots) { const t = label(s); if (t) g.append(svg("g", { class: "club" }, [t])); }
-    return h("div", {}, [g, ...notes.map((n) => h("p", { className: "muted kp-note", textContent: n }))]);
+  // ---- the hall: the reader seated beside the MP who voted most like them ----
+  let plan;
+  const loadPlan = () => plan ??= fetch(root.dataset.sala).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  // the plan's geometry at a given width (the screen's SVG and the image share it)
+  const geom = (p, W, padX, padTop, padBottom) => {
+    const xs = p.seats.map((s) => s[0]), ys = p.seats.map((s) => s[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const unit = (W - 2 * padX) / (x1 - x0);
+    return { X: (x) => padX + (x - x0) * unit, Y: (y) => padTop + (y - y0) * unit / p.aspect, H: Math.round((y1 - y0) * unit / p.aspect + padTop + padBottom) };
   };
-
-  // Editorial map: a classic compass, economically left–right across, progressive–conservative up and down,
-  // both from editorial tags. With no answered question on one axis, only the other is drawn.
-  const editorialMap = (qs) => {
-    const you = point((q) => state.answers[q.id], qs);
-    const hasX = you.x !== null, hasY = you.y !== null;
-    if (!hasX && !hasY) return h("p", { className: "muted kp-note", textContent: L.edNone });
-    // a one-axis map lies across: the social axis is then drawn left (conservative) to right (progressive)
-    const pt = (ans) => {
-      const p = point(ans, qs);
-      return hasX && hasY ? p : { x: hasX ? p.x : p.y, y: null };
+  // a seat's strength: how often its MP voted like the reader, stretched between the lowest and highest
+  // agreement in the hall so the difference shows; an MP with too few questions in common stays faint
+  const shader = (scores) => {
+    const v = [...scores.values()];
+    const lo = Math.min(...v), hi = Math.max(...v);
+    return (mp) => {
+      const pct = scores.get(mp);
+      return pct === undefined ? 0.07 : 0.12 + 0.88 * Math.pow(Math.max(0, (pct - lo) / (hi - lo || 1)), 1.6);
     };
-    const ends = hasX ? { left: L.axisEconL, right: L.axisEconR, top: L.axisProg, bottom: L.axisCons } : { left: L.axisCons, right: L.axisProg };
-    return draw(pt, ends, hasX && hasY, [L.edNote, ...(hasX && hasY ? [] : [hasX ? L.edNoSoc : L.edNoEcon])]);
   };
+  const seatOf = (p, mp) => p.seats.find((s) => Number(s[2]) === mp);
+  const SEAT = 13;
+  const hallSvg = (p, scores, info, best) => {
+    const W = 1000, G = geom(p, W, 16, 40, 16), shade = shader(scores);
+    const g = svg("svg", { viewBox: `0 0 ${W} ${G.H}`, class: "kp-hall-plan", role: "img", "aria-label": L.hallTitle });
+    for (const [x, y, id] of p.seats) {
+      const mp = id ? Number(id) : null, m = mp && info.get(mp);
+      const r = svg("rect", { x: (G.X(x) - SEAT / 2).toFixed(1), y: (G.Y(y) - SEAT / 2).toFixed(1), width: SEAT, height: SEAT, rx: 3 });
+      if (!m) { r.setAttribute("class", "free"); g.append(r); continue; }
+      r.style.fill = clubVar(m.c);
+      r.style.fillOpacity = shade(mp);
+      const pct = scores.get(mp);
+      r.append(svg("title", {}, document.createTextNode(`${m.n} · ${clubName(m.c)}${pct === undefined ? "" : ` · ${Math.round(pct * 100)}%`}`)));
+      g.append(svg("a", { href: `${SITE}posel/${mp}.html` }, [r]));
+    }
+    const s = best && seatOf(p, best.i);
+    if (s) {
+      const cx = G.X(s[0]), cy = G.Y(s[1]);
+      const up = cy > 44, ty = up ? cy - 22 : cy + 34;
+      g.append(svg("g", { class: "you" }, [
+        svg("rect", { x: cx - SEAT / 2 - 5, y: cy - SEAT / 2 - 5, width: SEAT + 10, height: SEAT + 10, rx: 6, fill: "none", stroke: "var(--accent)", "stroke-width": 4 }),
+        svg("rect", { x: cx - 19, y: ty - 15, width: 38, height: 21, rx: 10.5, fill: "var(--accent)" }),
+        svg("text", { x: cx, y: ty, "text-anchor": "middle" }, document.createTextNode(L.you)),
+      ]));
+    }
+    return g;
+  };
+  const clubName = (c) => (data.clubs.find((k) => k.id === c) || { name: c === "niez." ? L.independent : c }).name;
+  // text with its {fields} in bold
+  const rich = (tpl, vars) => tpl.split(/(\{\w+\})/).filter(Boolean).map((part) => {
+    const k = part.match(/^\{(\w+)\}$/);
+    return k && k[1] in vars ? h("b", { textContent: vars[k[1]] }) : document.createTextNode(part);
+  });
 
-  // Data map: the two main components of the sitting MPs' votes on this length's questions (from the build).
-  const dataMap = (qs) => {
-    const c = data.pca[state.len];
-    const val = { Y: 1, N: -1, A: 0 };
-    const pt = (ans) => {
-      const s = [0, 0];
-      c.q.forEach((k, j) => {
-        const a = ans(data.questions[k]);
-        const d = a in val ? val[a] - c.mean[j] : 0;   // a skipped or missed question: the mean
-        s[0] += d * c.axes[0][j]; s[1] += d * c.axes[1][j];
-      });
-      return { x: s[0] / c.scale[0], y: s[1] / c.scale[1] };
-    };
-    // the questions that pull hardest towards each end of an axis ("tak" pulls towards the sign of its loading)
-    const pull = (a, sign) => c.q.map((k, j) => [data.questions[k].short, c.axes[a][j] * sign])
-      .sort((x, y) => y[1] - x[1]).slice(0, 3).map((x) => x[0]).join(", ");
-    const pct = (v) => `${Math.round(v * 100)}%`;
-    return draw(pt, { left: L.axisOpp, right: L.axisCoal, top: fmt(L.axisN, { n: 2 }) }, true, [
-      L.dataNote,
-      fmt(L.axisDesc1, { share: pct(c.share[0]), plus: pull(0, 1), minus: pull(0, -1) }),
-      fmt(L.axisDesc2, { share: pct(c.share[1]), plus: pull(1, 1), minus: pull(1, -1) }),
+  // ---- sharing: the link (sejmomat.pl/kompas#k=…) and an image of the seat ----
+  const shareUrl = () => {
+    const short = location.hostname.endsWith("sejmomat.pl") && document.documentElement.lang !== "en";
+    return `${location.origin}${short ? "/kompas" : location.pathname}#k=${encode()}`;
+  };
+  const loadImg = (src, cors) => new Promise((resolve) => {
+    const img = new Image();
+    if (cors) img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    setTimeout(() => resolve(null), 15000);
+    img.src = src;
+  });
+  const FAMILY = '"Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  const font = (w, size) => `${w} ${size}px ${FAMILY}`;
+  const fitText = (d, text, max) => {
+    if (d.measureText(text).width <= max) return text;
+    while (text.length > 1 && d.measureText(text + "…").width > max) text = text.slice(0, -1);
+    return text + "…";
+  };
+  // the image: the hall with the reader's seat, the MP beside it, the three closest clubs; in the site's
+  // current colours (light or dark), a footer as on the site's other images
+  const drawImage = async (r) => {
+    const p = await loadPlan();
+    if (!p) return null;
+    const css = getComputedStyle(root), v = (k) => css.getPropertyValue(k).trim();
+    const C = { bg: v("--bg"), surface: v("--surface"), text: v("--text"), muted: v("--muted"), line: v("--line"), accent: v("--accent"), onAccent: v("--on-accent") };
+    const club = (c) => v(`--c-${{ "Polska2050-TD": "Polska2050", "niez.": "other" }[c] || c}`) || v("--c-other") || "#a3a3a3";
+    const W = 1200, PAD = 56, FOOT = 132, TOP = 170;
+    const G = geom(p, W, PAD, TOP + 30, 20), seat = 15;
+    const CARD = 230, H = G.H + 24 + CARD + 40 + FOOT;
+    const term = data.term || 10;
+    const [photo, logo] = await Promise.all([
+      r.best ? loadImg(`https://api.sejm.gov.pl/sejm/term${term}/MP/${r.best.i}/photo-mini`, true) : null,
+      loadImg(`${SITE}${document.documentElement.lang === "en" ? "../" : ""}static/logo-white.png`, false),
     ]);
+    const c = Object.assign(document.createElement("canvas"), { width: W, height: H });
+    const d = c.getContext("2d");
+    d.fillStyle = C.bg; d.fillRect(0, 0, W, H);
+    d.fillStyle = C.muted; d.font = font(700, 22); d.fillText(L.imgKicker, PAD, 70);
+    d.fillStyle = C.text; d.font = font(700, 54); d.fillText(fitText(d, L.imgTitle, W - 2 * PAD), PAD, 132);
+    // the seats
+    const shade = shader(r.scores);
+    for (const [x, y, id] of p.seats) {
+      const mp = id ? Number(id) : null, m = mp && r.info.get(mp);
+      const cx = G.X(x), cy = G.Y(y);
+      d.beginPath(); d.roundRect(cx - seat / 2, cy - seat / 2, seat, seat, 3);
+      if (!m) { d.strokeStyle = C.line; d.lineWidth = 1; d.stroke(); continue; }
+      d.globalAlpha = shade(mp); d.fillStyle = club(m.c); d.fill(); d.globalAlpha = 1;
+    }
+    const s = r.best && seatOf(p, r.best.i);
+    if (s) {
+      const cx = G.X(s[0]), cy = G.Y(s[1]);
+      d.strokeStyle = C.accent; d.lineWidth = 5;
+      d.beginPath(); d.roundRect(cx - seat / 2 - 6, cy - seat / 2 - 6, seat + 12, seat + 12, 7); d.stroke();
+      d.font = font(800, 24);
+      const tw = d.measureText(L.you).width + 28, ty = cy - 30;
+      d.fillStyle = C.accent; d.beginPath(); d.roundRect(cx - tw / 2, ty - 26, tw, 36, 18); d.fill();
+      d.fillStyle = C.onAccent; d.textAlign = "center"; d.fillText(L.you, cx, ty); d.textAlign = "left";
+    }
+    // the MP beside the reader, and the closest clubs
+    const y0 = G.H + 24;
+    d.fillStyle = C.surface; d.strokeStyle = C.line; d.lineWidth = 2;
+    d.beginPath(); d.roundRect(PAD, y0, W - 2 * PAD, CARD, 16); d.fill(); d.stroke();
+    const half = PAD + (W - 2 * PAD) * 0.52;
+    if (r.best) {
+      const px = PAD + 24, py = y0 + 24, pw = 146, ph = CARD - 48;
+      d.save(); d.beginPath(); d.roundRect(px, py, pw, ph, 10); d.clip();
+      if (photo) { const k = Math.max(pw / photo.width, ph / photo.height); d.drawImage(photo, px + (pw - photo.width * k) / 2, py, photo.width * k, photo.height * k); }
+      else { d.fillStyle = C.line; d.fillRect(px, py, pw, ph); }
+      d.restore();
+      d.fillStyle = club(r.best.c); d.fillRect(px, py + ph - 7, pw, 7);
+      const tx = px + pw + 24, tw = half - tx - 16;
+      d.fillStyle = C.muted; d.font = font(700, 20); d.fillText(L.imgBeside, tx, py + 30);
+      d.fillStyle = C.text; d.font = font(700, 36);
+      const parts = r.best.n.split(" "), first = parts.slice(0, -1).join(" "), last = parts.slice(-1)[0];
+      d.fillText(fitText(d, first, tw), tx, py + 76); d.fillText(fitText(d, last, tw), tx, py + 116);
+      d.fillStyle = C.muted; d.font = font(400, 24); d.fillText(fitText(d, clubName(r.best.c), tw), tx, py + 152);
+      d.fillStyle = C.accent; d.font = font(700, 26); d.fillText(fmt(L.imgAgree, { pct: `${Math.round(r.best.pct * 100)}%` }), tx, py + ph - 4);
+    }
+    d.fillStyle = C.muted; d.font = font(700, 20); d.fillText(L.imgClubs, half + 16, y0 + 54);
+    r.clubs.slice(0, 3).forEach((k, i) => {
+      const y = y0 + 92 + i * 48, bx = half + 16, bw = W - PAD - 24 - bx;
+      d.fillStyle = C.text; d.font = font(700, 24); d.fillText(fitText(d, k.name, bw - 80), bx, y);
+      d.textAlign = "right"; d.fillText(`${Math.round(k.pct * 100)}%`, bx + bw, y); d.textAlign = "left";
+      d.fillStyle = C.line; d.beginPath(); d.roundRect(bx, y + 10, bw, 10, 5); d.fill();
+      d.fillStyle = club(k.id); d.beginPath(); d.roundRect(bx, y + 10, Math.max(10, bw * k.pct), 10, 5); d.fill();
+    });
+    d.fillStyle = C.muted; d.font = font(400, 19);
+    d.fillText(fitText(d, fmt(L.imgBasis, { n: r.count, name: LEN_NAMES[state.len] }), W - 2 * PAD), PAD, y0 + CARD + 30);
+    // footer
+    d.fillStyle = "#1d5fc4"; d.fillRect(0, H - FOOT, W, FOOT);
+    const mid = H - FOOT / 2 + 16;
+    // the call and the address shrink together until they leave room for the logo
+    const lh = 40, lw = logo ? Math.round(logo.width * lh / logo.height) : 0;
+    const lead = `${L.imgCta} `, addr = document.documentElement.lang === "en" ? "sejmomat.pl" : "sejmomat.pl/kompas";
+    let k = 1, leadW, addrW;
+    for (; k > 0.5; k -= 0.04) {
+      d.font = font(400, Math.round(34 * k)); leadW = d.measureText(lead).width;
+      d.font = font(700, Math.round(46 * k)); addrW = d.measureText(addr).width;
+      if (leadW + addrW <= W - 2 * PAD - lw - 32) break;
+    }
+    d.fillStyle = "#ffffff";
+    d.font = font(400, Math.round(34 * k)); d.fillText(lead, PAD, mid);
+    d.font = font(700, Math.round(46 * k)); d.fillText(addr, PAD + leadW, mid);
+    if (logo) d.drawImage(logo, W - PAD - lw, H - FOOT / 2 - lh / 2, lw, lh);
+    return new Promise((res) => c.toBlob(res, "image/png"));
   };
 
   // a share link opened in a tab already on this page: read it like a fresh visit
