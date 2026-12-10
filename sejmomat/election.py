@@ -62,7 +62,8 @@ def elected(data):
 
 
 def _fold(s):
-    return unicodedata.normalize("NFD", s.upper()).encode("ascii", "ignore").decode().replace("Ł", "L")
+    # Ł has no decomposition, so it becomes L before the accents are dropped (else it would vanish)
+    return unicodedata.normalize("NFD", s.upper().replace("Ł", "L")).encode("ascii", "ignore").decode()
 
 
 def _surnames_meet(candidate, mp):
