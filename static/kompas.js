@@ -100,8 +100,13 @@
   };
 
   // ---- the account: answers kept on the Sejmowa liga's account (Google sign-in), only once the reader asks ----
+  // Answers can reveal political views (GDPR art. 9), so saving needs explicit consent: a ticked box in the bar,
+  // sent with the saves (the server will not start keeping answers without it, and records its version and date).
+  // A consent given before signing in waits in sessionStorage for the return from Google.
+  const CONSENT = "kompas-1", CONSENT_KEY = "sejmomat-kompas-zgoda";
   const account = (() => {
     const API = root.dataset.account;
+    let consent = false;    // given on this page (or just before signing in)
     const bar = h("div", { className: "kp-account" });
     bar.hidden = true;
     root.insertBefore(bar, body);
@@ -121,22 +126,47 @@
       if (!on || fromLink) return;
       if (busy) { again = true; return; }
       busy = true;
-      try { await call("POST", { state }); me.saved = { state: { ...state }, t: state.t }; draw(); }
+      try { await call("POST", { state, consent: consent ? CONSENT : undefined }); me.saved = { state: { ...state }, t: state.t }; draw(); }
       catch { status.textContent = L.accountFail; }
       busy = false;
       if (again) { again = false; push(); }
+    };
+    // the consent box: what is kept, where, that it can show political views, how to withdraw; nothing goes out unticked
+    const askConsent = (signIn) => {
+      bar.replaceChildren();
+      const tick = h("input", { type: "checkbox" });
+      const go = h("button", { type: "button", className: "btn", textContent: signIn ? L.consentGoSignIn : L.consentGo, disabled: true });
+      tick.onchange = () => { go.disabled = !tick.checked; };
+      go.onclick = () => {
+        if (!tick.checked) return;
+        consent = true;
+        window.smTrack?.("kompas_account", { ui_action: signIn ? "sign_in" : "save" });
+        if (signIn) {
+          save();
+          try { sessionStorage.setItem(CONSENT_KEY, CONSENT); } catch { /* without it the reader confirms again after signing in */ }
+          location.href = `${API}?a=login&back=kompas`;
+        } else { on = true; push(); }
+      };
+      const no = h("button", { type: "button", className: "btn2", textContent: L.consentCancel });
+      no.onclick = draw;
+      bar.append(h("div", { className: "kp-consent" }, [
+        h("p", {}, [L.consentText, " ", h("a", { href: root.dataset.privacy, target: "_blank", rel: "noopener", textContent: L.consentPrivacy })]),
+        h("label", { className: "kp-imp" }, [tick, L.consentBox]),
+        h("div", { className: "kp-actions" }, [go, no]),
+      ]));
+      tick.focus();
     };
     const draw = () => {
       bar.replaceChildren();
       bar.hidden = !API || !me || !me.configured || fromLink;
       if (bar.hidden) return;
       if (!me.user) {
-        const go = h("a", { className: "btn2", href: `${API}?a=login&back=kompas`, textContent: L.accountSignIn });
-        go.onclick = () => { save(); window.smTrack?.("kompas_account", { ui_action: "sign_in" }); };
+        const go = h("button", { type: "button", className: "btn2", textContent: L.accountSignIn });
+        go.onclick = () => askConsent(true);
         bar.append(h("span", { textContent: L.accountPitch }), go);
       } else if (!on) {
         const keep = h("button", { type: "button", className: "btn2", textContent: L.accountSave });
-        keep.onclick = () => { on = true; push(); window.smTrack?.("kompas_account", { ui_action: "save" }); };
+        keep.onclick = () => askConsent(false);
         bar.append(h("span", { textContent: me.user.nick ? fmt(L.accountSignedNick, { nick: me.user.nick }) : L.accountSigned }), keep);
       } else {
         const off = h("button", { type: "button", className: "btn2", textContent: L.accountRemove });
@@ -155,14 +185,17 @@
         const q = new URLSearchParams(location.search), ask = q.get("konto");
         if (ask) { q.delete("konto"); history.replaceState(null, "", location.pathname + (q.toString() ? `?${q}` : "") + location.hash); }
         if (ask === "failed") status.textContent = L.accountLoginFailed;
+        let given = null;
+        try { given = sessionStorage.getItem(CONSENT_KEY); sessionStorage.removeItem(CONSENT_KEY); } catch { /* none */ }
+        consent = ask === "zapisz" && given === CONSENT;
         try { me = await call("GET"); } catch { return null; }
-        on = !!(me.user && (me.saved || ask === "zapisz"));
+        on = !!(me.user && (me.saved || consent));
         return { newer: me.saved?.state, ask: me.user ? ask : null };
       },
       sync: () => { if (on && (!me.saved || me.saved.t !== state.t)) push(); },
       draw,
       changed: () => { if (on) { clearTimeout(timer); timer = setTimeout(push, 1500); } },
-      flush: () => { if (timer && on && !fromLink) { clearTimeout(timer); timer = null; call("POST", { state }, true).catch(() => {}); } },
+      flush: () => { if (timer && on && !fromLink) { clearTimeout(timer); timer = null; call("POST", { state, consent: consent ? CONSENT : undefined }, true).catch(() => {}); } },
     };
   })();
   addEventListener("pagehide", () => account.flush());

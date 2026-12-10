@@ -81,6 +81,9 @@
   .kp-account { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0; padding: 10px 14px;
     border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: .95rem; }
   .kp-account[hidden] { display: none; }
+  .kp-consent { display: grid; gap: 8px; max-width: 75ch; }
+  .kp-consent p { margin: 0; }
+  .kp-consent .kp-actions { margin: 0; }
   .kp-status:empty { display: none; }
   .kp h2 { margin-top: 26px; }
   .kp-note { font-size: .9rem; max-width: 75ch; }
@@ -98,11 +101,11 @@
 <p>{{ _("Część pytań dotyczy poprawek, także do ustaw budżetowych: przy nich „Tak” oznacza głos za poprawką. Poprawki do budżetu na 2027 rok mają też osobny zestaw, który nie jest częścią wersji krótkiej, średniej ani pełnej.") }}</p>
 <p>{{ _("Każde pytanie ma wyjaśnienie napisane przez AI (model Claude) na podstawie opisu głosowania, projektu lub poprawki: co zmieniało głosowanie i co oznacza „Tak”. Nikt go nie sprawdzał, a wynik głosowania i stanowiska klubów pochodzą z danych Sejmu.") }}</p>
 <p>{{ _("Wersja „Dla bezrobotnych” obejmuje każde głosowanie nad całą ustawą (przy kilku głosowaniach nad tym samym projektem: ostatnie), każdą poprawkę i wniosek mniejszości do ustaw budżetowych, także poprawki Senatu, jeśli mamy ich treść, głosowania nad wetem Prezydenta (bez tych, których ustawa wróciła później jako nowy projekt i była głosowana ponownie), wybór premiera i rządu oraz wotum zaufania i nieufności. Pomija uchwały, wnioski o odrzucenie w pierwszym czytaniu i głosowania proceduralne. Pytania pochodzą wprost z tytułów ustaw i wniosków.") }}</p>
-<p>{{ _("Odpowiedzi zostają w Twojej przeglądarce. Możesz też zapisać je na koncie Google, tym samym co w Sejmowej lidze, by wrócić do nich na innym urządzeniu: wtedy trzymamy je na naszym serwerze, dopóki ich nie usuniesz. Link do udostępnienia zawiera same odpowiedzi.") }}</p>
+<p>{{ _("Odpowiedzi zostają w Twojej przeglądarce. Możesz też zapisać je na koncie Google, tym samym co w Sejmowej lidze, by wrócić do nich na innym urządzeniu: za Twoją wyraźną zgodą trzymamy je wtedy na naszym serwerze, dopóki ich nie usuniesz. Link do udostępnienia zawiera same odpowiedzi.") }}</p>
 {% endcall %}
 <noscript><p>{{ _("Kompas działa w przeglądarce. Włącz JavaScript, by z niego skorzystać.") }}</p></noscript>
 
-<div id="kompas" class="kp js-only" data-src="{{ site_root }}dane/kompas.json" data-src-long="{{ site_root }}dane/kompas-bezrobotni.json" data-sala="{{ site_root }}dane/sala.json" data-root="{{ root }}" data-account="{{ site_root }}srv/fantasy.php"
+<div id="kompas" class="kp js-only" data-src="{{ site_root }}dane/kompas.json" data-src-long="{{ site_root }}dane/kompas-bezrobotni.json" data-sala="{{ site_root }}dane/sala.json" data-root="{{ root }}" data-account="{{ site_root }}srv/fantasy.php" data-privacy="{{ root }}prywatnosc.html"
   data-labels="{{ {
     "pick": _("Wybierz długość"), "resume": _("Wróć do swoich odpowiedzi"),
     "len8": _("Dla bezrobotnych"), "longTitle": _("Dla bezrobotnych: wszystkie ważne głosowania"),
@@ -165,6 +168,10 @@
     "accountRemoved": _("Odpowiedzi usunięte z konta. W tej przeglądarce zostały."),
     "accountFail": _("Nie udało się zapisać odpowiedzi na koncie."),
     "accountLoginFailed": _("Logowanie się nie udało. Odpowiedzi zostały w tej przeglądarce."),
+    "consentText": _("Zapiszemy Twoje odpowiedzi i oznaczenia „Ważne dla mnie” na serwerze Sejmomatu, powiązane z Twoim kontem w Sejmowej lidze (logowanie Google, bez imienia i adresu e-mail). Odpowiedzi mogą pokazywać Twoje poglądy polityczne. Zgodę wycofasz w każdej chwili przyciskiem „Usuń z konta”: usuniemy je wtedy z serwera."),
+    "consentPrivacy": _("Polityka prywatności"),
+    "consentBox": _("Zgadzam się na zapisanie moich odpowiedzi z Kompasu na serwerze Sejmomatu."),
+    "consentGo": _("Zapisz"), "consentGoSignIn": _("Dalej: logowanie Google"), "consentCancel": _("Anuluj"),
   } | tojson | forceescape }}">
   <p class="kp-status muted" role="status" aria-live="polite"></p>
   <div class="kp-body"></div>

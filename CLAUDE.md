@@ -540,6 +540,11 @@ Live on sejmomat.pl:
   with the account. Nothing is sent until the reader asks; after that every change is saved (1.5 s debounce, `keepalive` on
   leaving) and the newer copy (`state.t`) wins when the page opens; a fresh device signing in takes the account's copy.
   Share links never touch the account. "Usuń z konta" removes it there, the browser keeps its copy. Privacy page updated.
+  **Explicit consent** (answers can show political views, GDPR art. 9(2)(a)): both save buttons open a box (what is kept,
+  that it may show political views, withdrawal by "Usuń z konta") whose button stays off until ticked; the server starts
+  keeping answers only with `consent: "kompas-1"` (`KOMPAS_CONSENT`, `CONSENT` in kompas.js) and records `{v, at}` with them.
+  A consent given before signing in waits in sessionStorage `sejmomat-kompas-zgoda`. Removal withdraws it: saving again asks
+  again. A new consent text needs a new version in both places.
 - **The chamber as a vote** (`static/chamber.js`, styles `.chamber-*` in `static/style.css`, 4 December 2026): the seating
   plan (`dane/sala.json`) with each seat coloured by vote, a tooltip on hover, a click menu (za / przeciw / wstrz. /
   nie gł. / back; a sheet at the bottom on phones, where the plan is 760 px wide and scrolls), a group of seats lit.

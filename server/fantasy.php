@@ -26,7 +26,8 @@
 //   GET  ?a=unsub&u=UID&s=SIG       -> removes the address
 //   POST ?a=delete                  -> the account, its squads, address and saved Kompas, gone
 //   GET  ?a=kompas                  -> {configured, user: {nick}|null, saved: {state, t}|null}
-//   POST ?a=kompas   {state|null}   -> Kompas sejmowy's answers kept on the account (null: removed)
+//   POST ?a=kompas   {state|null, consent}  -> Kompas sejmowy's answers kept on the account (null: removed);
+//                                    the first save needs consent = KOMPAS_CONSENT (explicit consent, GDPR art. 9)
 //   GET  ?a=login&back=kompas       -> as login, but back to kompas.html (?konto=zapisz) afterwards
 //   GET  ?a=remind&key=CRON_KEY     -> the reminder mail (from a cron job)
 //   POST ?a=newsletter {key, subject, text}  -> a newsletter to those who asked for it
@@ -372,7 +373,8 @@ function back_link(?string $back, string $ok): string {
 
 // Kompas sejmowy's state (static/kompas.js) as the browser keeps it, checked field by field:
 // {len|null, answers: {"sitting-vote": Y|N|A|S}, imp: {"sitting-vote": 1}, i, done, t (ms of the last change)}
-const KOMPAS_MAX = 2000;   // answers kept (the longest set has about 1,100 questions)
+const KOMPAS_MAX = 2000;
+const KOMPAS_CONSENT = 'kompas-1';   // the consent text's version in static/kompas.js (CONSENT)   // answers kept (the longest set has about 1,100 questions)
 function clean_kompas(mixed $s): ?array {
     // len null: no set picked (a fresh start, "Zacznij od nowa"), kept so other devices start afresh too
     if (!is_array($s) || !(($s['len'] ?? null) === null || (is_int($s['len']) && $s['len'] >= 1 && $s['len'] <= 9))) return null;
@@ -785,11 +787,17 @@ case 'kompas': {
     if (!array_key_exists('state', $b)) fail(400, 'state expected');
     $state = $b['state'] === null ? null : clean_kompas($b['state']);
     if ($b['state'] !== null && $state === null) fail(400, 'Nieprawidłowe odpowiedzi.');
-    locked_update('kompas', function ($k) use ($uid, $state) {
-        if ($state === null) unset($k[$uid]);
-        else $k[$uid] = ['state' => $state, 't' => $state['t']];
-        return [$k, null];
+    // answers can show political views: kept only with the reader's explicit consent, recorded with its version and
+    // date; removing them ("Usuń z konta") withdraws it, so a later save asks again
+    $given = ($b['consent'] ?? null) === KOMPAS_CONSENT;
+    $done = locked_update('kompas', function ($k) use ($uid, $state, $given) {
+        if ($state === null) { unset($k[$uid]); return [$k, true]; }
+        $consent = $k[$uid]['consent'] ?? ($given ? ['v' => KOMPAS_CONSENT, 'at' => now()] : null);
+        if ($consent === null) return [$k, false];
+        $k[$uid] = ['state' => $state, 't' => $state['t'], 'consent' => $consent];
+        return [$k, true];
     });
+    if (!$done) fail(403, 'Brak zgody na zapisanie odpowiedzi.');
     out(['ok' => true, 't' => $state['t'] ?? null]);
 }
 
