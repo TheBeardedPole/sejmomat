@@ -23,7 +23,7 @@
   <tbody>
   {% for c in club_rows %}
   <tr>
-    <td><a href="{{ root }}klub/{{ c.slug }}.html"><strong>{{ c.id | club_label }}</strong></a>{% if not c.current %} <span class="muted">{{ _("(nie istnieje)") }}</span>{% endif %}<div class="snippet">{{ c.name }}</div></td>
+    <td><a href="{{ root }}klub/{{ c.slug }}.html"><strong>{{ c.id | club_label }}</strong></a>{% if not c.current %} <span class="muted">{{ _("(nie istnieje)") }}</span>{% endif %}{% if c.name != (c.id | club_label) %}<div class="snippet">{{ c.name }}</div>{% endif %}</td>
     <td class="num" data-v="{{ c.members | length }}">{{ c.members | length }}</td>
     <td class="num" data-v="{{ c.cohesion }}">{{ c.cohesion | pct }}</td>
     <td class="num" data-v="{{ c.split | length }}">{{ c.split | length }}</td>
