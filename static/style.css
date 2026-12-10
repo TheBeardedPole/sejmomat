@@ -160,6 +160,7 @@ code { font-size: .9em; }
 .law-change, details.law { scroll-margin-top: 12px; }
 .filters input[type="search"] { font: inherit; padding: 4px 8px; min-width: min(280px, 100%); background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
 .mp-head { display: flex; gap: 16px; align-items: flex-start; }
+img.mp-photo.deceased { filter: grayscale(1) !important; }   /* an MP who died in office; !important beats the Neon switch-on animation */
 .mp-photo { width: 96px; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); flex: none; }
 .signers { margin: 4px 0 12px; } .signers summary { cursor: pointer; color: var(--muted); }
 .names-inline { font-size: .9rem; margin: 6px 0; }

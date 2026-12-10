@@ -10,7 +10,7 @@ from functools import cache
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import absences, election, factions, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
+from . import absences, election, factions, mandates, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
 from .facts import facts
 from .stats import compute as compute_voting_stats
 from .config import DATA, ROOT, SITE, SITE_URL, STATIC, TEMPLATES, TERM, GA_ID
@@ -190,6 +190,8 @@ def build_context():
 
     # the 2023 election: votes, place on the list (sejmomat/election.py, data/election_2023.json)
     elections = election.figures(mps.values())
+    # seats taken up during the term: whose, and why it fell vacant (sejmomat/mandates.py)
+    seat_changes = mandates.figures(mps.values())
     mp_rows = []
     for mp_id, st in stats.items():
         m = mps.get(mp_id, {"id": mp_id, "firstLastName": f"Poseł #{mp_id}", "club": "?"})
@@ -208,6 +210,7 @@ def build_context():
                          for s, c in sorted(st["sittings"].items(), reverse=True)],
             "switches": sum(1 for h in history.get(mp_id, [])[1:] if not h.get("rename")),
             "election": elections.get(mp_id),
+            "mandate": seat_changes.get(mp_id, {}),
         })
     mp_rows.sort(key=lambda r: r["mp"]["firstLastName"].split()[-1])
 
@@ -1120,6 +1123,7 @@ def _env(lang):
     )
     t = translator(lang)
     env.filters["date_pl"] = date_fmt(lang)
+    env.filters["lower_first"] = lambda s: s[:1].lower() + s[1:] if s else s   # "Zmarł" mid-sentence
     env.filters["pct"] = pct_fmt(lang)
     env.filters["date_range"] = date_range_fmt(lang)
     env.filters["plural"] = plural_fmt(lang)

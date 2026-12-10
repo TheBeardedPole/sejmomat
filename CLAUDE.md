@@ -517,6 +517,17 @@ Live on sejmomat.pl:
   from the rest of its club (other factions included; at least 2 voting each side, no quorum checks or ties): term to
   4 December 2026, NN 4.4%, RN 4.2%, Wspólne Jutro 2.1%, Zieloni 1.3%, ex-SP 0.9%, ex-SLD 0.7%, ex-Wiosna 0.3%,
   ex-Nowoczesna and ex-iPL 0. Review the file when an MP changes party or club.
+- **Seats taken up during the term** (branch `mandaty`, 11 December 2026; `sejmomat/mandates.py`, tests
+  `tests/test_mandates.py`): `fetch_people` now keeps the API's `oathDate`, `mandateExpiryDate`, `inactiveCause` and
+  `waiverDesc` (the reason in the Sejm's words, already gendered: "Zmarła", "Wybrany na posła do Parlamentu Europejskiego",
+  "Utrata prawa wybieralności"). The API does not say who replaced whom: a successor is paired with an MP of their own
+  constituency and 2023 list (`election.py`) whose mandate ended before their oath, earliest first; `SAME_DAY` settles
+  vacancies of one list on one day (Meysztowicz/Kot; Kulpa and Romanowski follow from the dates). All 39 pairs checked
+  against Polish Wikipedia. MP pages: one line in the header ("Mandat po: X (zmarł, 23 kwietnia 2026)" / "Mandat wygasł
+  …: … Na to miejsce: Y."), the election tab names the predecessor, and an MP who died in office has a grey photo
+  (`img.mp-photo.deceased`, `!important` over Neon's switch-on). `api/v1/mps/<id>.json` gains `mandate`. **Stream:** after a
+  successor's intro a "Mandat po" pop-up for `PATH_SECONDS` (`Overlay.seat`: the predecessor's photo, grey if deceased,
+  name, club, the reason, both dates), before the club path; fetched with the club history, now for every speaker.
 - **Kompas sejmowy in the top bar, with AI explanations** (9 December 2026): "Kompas" is a top-level header item (no longer
   under Posłowie; the header's drawer breakpoint moved from 1500px to 1600px to fit it). Every question has a folded
   "Wyjaśnienie pytania" (badge AI) from `data/ai/kompas.json` (question id -> text; `kompas.explanations()`), written by

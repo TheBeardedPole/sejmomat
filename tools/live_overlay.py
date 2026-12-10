@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from PIL import Image, ImageColor, ImageDraw, ImageFont
+from PIL import Image, ImageColor, ImageDraw, ImageFont, ImageOps
 
 # PIL draws rounded rectangles without anti-aliasing: the boards' corners and the pills came out
 # stair-stepped on the stream. Here, on RGBA images, a filled one is drawn as a mask at SMOOTH times
@@ -815,6 +815,32 @@ class Overlay:
             d.text((x, cy), when, font=f_when, fill=LIGHT_BLUE if r.get("now") else MUTED_TXT, anchor="lm")
             d.text((width - 24, cy), f"{r['votes']} gł.", font=f_votes, fill=MUTED_TXT, anchor="rm")
 
+    def seat(self, im, d, width, card):
+        """The body of a successor's card ("Mandat po"): the predecessor's photo (grey for one who died in
+        office), name and club, the Sejm's reason in its own words, when the seat fell vacant and when the
+        speaker took it up. card: {"mp", "name", "club", "reason", "deceased", "date", "since"}, dates ISO."""
+        months = ("sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru")
+        day = lambda iso: f"{int(iso[8:10])} {months[int(iso[5:7]) - 1]} {iso[:4]}" if iso else ""
+        x = 24
+        photo = self.photo(card["mp"]) if card.get("mp") else None
+        if photo:
+            p = self.card_photo(("seat", card["mp"]), photo).resize((96, 120), Image.LANCZOS)
+            if card.get("deceased"):
+                p = ImageOps.grayscale(p).convert("RGB")
+            im.paste(p, (24, 60))
+            x = 24 + 96 + 18
+        f_name = self.vfont(22, "SemiBold")
+        d.text((x, 72), self.fit(card["name"], f_name, width - x - 24), font=f_name, fill="white", anchor="lm")
+        if card.get("club"):
+            d.text((x, 98), club_short(card["club"], card["name"]), font=self.vfont(15, "SemiBold"),
+                   fill=club_colour(card["club"]) if card["club"] != "niez." else MUTED_TXT, anchor="lm")
+        reason = card.get("reason") or ""
+        for i, line in enumerate(self.wrap(reason[:1].upper() + reason[1:], self.vfont(17), width - x - 24, 3)):
+            d.text((x, 124 + i * 23), line, font=self.vfont(17), fill=(222, 228, 238), anchor="lm")
+        d.text((24, 206), f"mandat wygasł {day(card.get('date'))}", font=self.vfont(14), fill=MUTED_TXT, anchor="lm")
+        if card.get("since"):
+            d.text((width - 24, 206), f"objęty {day(card['since'])}", font=self.vfont(14), fill=LIGHT_BLUE, anchor="rm")
+
     def card_base(self, card):
         """The card without what moves (the number), drawn once. Kept with the card itself: an
         id is reused once its object is gone, and a new speaker's card got the last one's picture."""
@@ -824,6 +850,8 @@ class Overlay:
             return hit[1]
         # an MP's card with their constituency has a line more
         width, h = 560, 296 if card["kind"] == "mp" and card.get("district") else 268
+        if card["kind"] == "seat":   # a successor's predecessor (seat below)
+            h = 226
         if card["kind"] == "path":   # a club changer's path: a row per club (club_path below)
             h = 44 + 58 + PATH_ROW * len(card["rows"]) + 16
         if card["kind"] == "ai":
@@ -847,13 +875,15 @@ class Overlay:
         self.card_head(d, width, h, card["title"], colour)
         # the corner: a speaker's club logo on its white tile; "?!" on every other card (and an MP
         # whose club has no logo)
-        badge = self.logo_badge(card.get("club"), 36) if card["kind"] in ("mp", "cloud", "path") and card.get("club") not in (None, "niez.") else None
+        badge = self.logo_badge(card.get("club"), 36) if card["kind"] in ("mp", "cloud", "path", "seat") and card.get("club") not in (None, "niez.") else None
         if badge:
             im.alpha_composite(badge, (width - 52, 4))
         else:
             d.text((width - 50, 12), "AI" if card["kind"] == "ai" else "?!", font=self.font(20, True), fill=YELLOW)
         if card["kind"] == "path":
             self.club_path(d, width, card)
+        elif card["kind"] == "seat":
+            self.seat(im, d, width, card)
         elif card["kind"] == "promo":
             # a word about the site: a headline, a line or two, the address in yellow
             d.text((24, 60), card["headline"], font=self.font(28, True), fill="white")
@@ -1096,7 +1126,7 @@ class Overlay:
         base = self.card_base(card).copy()
         d = ImageDraw.Draw(base)
         width, h = base.size
-        if card["kind"] in ("promo", "cloud", "podium", "ai", "path"):
+        if card["kind"] in ("promo", "cloud", "podium", "ai", "path", "seat"):
             return self._shine(base, t, length)
         # the number counts up (numbers only; "99,1%" or "261:172" are shown as they are)
         value = card["value"]

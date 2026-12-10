@@ -1400,6 +1400,11 @@ EN = {
     "Mandat objęty później, w miejsce posła, który odszedł z Sejmu.": "Seat taken up later, in place of an MP who left the Sejm.",
     "Frekwencja w okręgu": "Turnout in the constituency",
     "Wyniki na stronie PKW": "Results on PKW's website",
+    # MP pages: seats taken up during the term (sejmomat/mandates.py)
+    "Mandat po": "Seat taken over from",
+    "Mandat wygasł": "Mandate ended",
+    "Na to miejsce": "Seat taken by",
+    "Mandat objęty później, po": "Seat taken up later, from",
     "Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”). Miejsce na liście to numer kandydata na karcie do głosowania; miejsce według liczby głosów porównuje go z pozostałymi kandydatami tej samej listy w okręgu. Mandaty w okręgu liczymy jak Kodeks wyborczy: listy powyżej progu (5%, 8% dla koalicji) dzielą je metodą D'Hondta, a w ramach listy dostają je kandydaci z największą liczbą głosów.": "From the National Electoral Commission's results (its “Dane w arkuszach” files). The place on the list is the candidate's number on the ballot paper; the place by votes compares them with the other candidates of the same list in the constituency. Seats in a constituency are worked out as the Electoral Code does: lists over the threshold (5%, 8% for a coalition) share them by the D'Hondt method, and within a list they go to the candidates with the most votes.",
 }
 
