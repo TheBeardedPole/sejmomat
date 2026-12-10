@@ -596,6 +596,9 @@ def build_context():
                      "simFactions": {"of": sim_factions, "names": faction_names}},
         "predict": predict,
         "mps": mps, "clubs": clubs, "sittings": sittings, "by_id": by_id,
+        # the 41 constituencies with their 2023 lists and candidates (okreg/N.html, okregi.html)
+        "districts": election.districts(mps.values(), places.by_district()),
+        "election_lists": election.lists(mps.values()),
         "mp_rows": mp_rows, "mp_by_id": {r["mp"]["id"]: r for r in mp_rows}, "top_words": top_words, "gov_roles": gov_roles, "gov_people": gov_people,
         "club_rows": club_rows, "club_slug": club_slug, "professions": profession_table(mp_rows),
         "adopted": adopted, "proposers": proposers, "mp_proposers": mp_proposers,
@@ -1164,6 +1167,9 @@ def _pages(ctx):
     yield "bills.html", "ustawy.html", {}
     yield "mps.html", "poslowie.html", {"places": places.by_district(), "population": places.population()}
     yield "clubs.html", "kluby.html", {}
+    yield "districts.html", "okregi.html", {}
+    for d in ctx["districts"]:
+        yield "district.html", f"okreg/{d['num']}.html", {"d": d}
     yield "amendments.html", "poprawki.html", {}
     yield "pending.html", "poprawki-oczekujace.html", {}
     yield "frozen.html", "zamrazarka.html", {}

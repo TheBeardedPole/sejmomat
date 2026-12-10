@@ -18,7 +18,7 @@
        width="96" height="120" fetchpriority="high" referrerpolicy="no-referrer">
   <div>
 <h1>{{ r.mp.firstLastName }}</h1>
-<p class="muted"><a href="{{ root }}klub/{{ club_slug(r.mp.club) }}.html">{{ clubs.get(r.mp.club, r.mp.club | club_label) }}</a>{% if r.mp.districtName %} · {{ _("okręg") }} {{ r.mp.districtName }}{% endif %}
+<p class="muted"><a href="{{ root }}klub/{{ club_slug(r.mp.club) }}.html">{{ clubs.get(r.mp.club, r.mp.club | club_label) }}</a>{% if r.mp.districtName %} · {% if r.election %}<a href="{{ root }}okreg/{{ r.mp.districtNum }}.html">{{ _("okręg") }} {{ r.mp.districtName }}</a>{% else %}{{ _("okręg") }} {{ r.mp.districtName }}{% endif %}{% endif %}
 {% if r.history | length > 1 %} · {{ _("w tej kadencji w klubach") }}: {{ r.history | map(attribute="club") | join(" → ") | club_label }}{% endif %}
 {% if not r.mp.active and not r.mandate.ended %} · {{ _("mandat wygasły") }}{% endif %}</p>
 <p class="muted" title="{{ _('Kadencje') }}: {{ r.terms | map('roman') | join(', ') }}">
@@ -204,7 +204,7 @@
 <section class="tab-panel" id="wybory">
 <h2 class="tab-title">{{ _("Wybory do Sejmu 15 października 2023") }}</h2>
 <p>{{ el.votes | num }} {{ el.votes | plural(_("głos"), _("głosy"), _("głosów")) }}, {{ el.shareOfList | pct }} {{ _("głosów oddanych na listę") }}
-  {{ el.committeeName }} {{ _("w okręgu nr") }} {{ r.mp.districtNum }}{% if r.mp.districtName %} ({{ r.mp.districtName }}){% endif %}.</p>
+  {{ el.committeeName }} <a href="{{ root }}okreg/{{ r.mp.districtNum }}.html">{{ _("w okręgu nr") }} {{ r.mp.districtNum }}{% if r.mp.districtName %} ({{ r.mp.districtName }}){% endif %}</a>.</p>
 <div class="grid">
   <div class="card stat"><b>{{ el.place }} {{ _("z") }} {{ el.listSize }}</b>{{ _("miejsce na liście") }}</div>
   <div class="card stat"><b>{{ el.rank }} {{ _("z") }} {{ el.listSize }}</b>{{ _("miejsce na liście według liczby głosów") }}</div>
@@ -213,6 +213,7 @@
 </div>
 <p class="muted">{% if el.electedOnNight %}{{ _("Mandat zdobyty w wyborach.") }}{% else %}{% if md.after %}{{ _("Mandat objęty później, po") }}: {{ md.after.name }}.{% else %}{{ _("Mandat objęty później, w miejsce posła, który odszedł z Sejmu.") }}{% endif %}{% endif %}
   {{ _("Frekwencja w okręgu") }}: {{ el.turnout | pct }}.</p>
+<p class="muted"><a href="{{ root }}okreg/{{ r.mp.districtNum }}.html#kandydaci">{{ _("Wszyscy kandydaci w okręgu") }}</a> →</p>
 {% call how(_("Skąd są dane?")) %}<p>{{ _("Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”). Miejsce na liście to numer kandydata na karcie do głosowania; miejsce według liczby głosów porównuje go z pozostałymi kandydatami tej samej listy w okręgu. Mandaty w okręgu liczymy jak Kodeks wyborczy: listy powyżej progu (5%, 8% dla koalicji) dzielą je metodą D'Hondta, a w ramach listy dostają je kandydaci z największą liczbą głosów.") }}
   <a href="https://sejmsenat2023.pkw.gov.pl/sejmsenat2023/pl/dane_w_arkuszach" lang="pl">{{ _("Wyniki na stronie PKW") }}</a></p>{% endcall %}
 </section>

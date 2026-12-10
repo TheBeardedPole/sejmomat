@@ -118,3 +118,94 @@ def figures(mps):
             "turnout": d["ballots"] / d["electorate"] if d["electorate"] else 0,
         }
     return out
+
+
+def display_name(surname, given):
+    """"KOWALSKA-NOWAK", "Anna Maria" -> "Anna Maria Kowalska-Nowak" (PKW writes surnames in capitals)."""
+    def word(w):
+        return "-".join(p[:1] + p[1:].lower() for p in w.split("-"))
+    return f"{given} {' '.join(word(w) for w in surname.split())}".strip()
+
+
+def clubs_now(mps):
+    """[(club, MPs)] of the given MPs by the club they sit in today, most first; those whose seat has
+    ended last, as (None, n). A list is not a club: its MPs went to several (the Nowa Lewica list to
+    Lewica and Razem, Trzecia Droga's to PSL, Polska 2050 and Centrum), so a list is linked to clubs
+    only through its MPs."""
+    now, gone = {}, 0
+    for mp in mps:
+        if mp.get("active"):
+            now[mp["club"]] = now.get(mp["club"], 0) + 1
+        else:
+            gone += 1
+    # clubs first, then the independents, then the seats that ended
+    return sorted(now.items(), key=lambda kv: (kv[0] in ("niez.", "?"), -kv[1], kv[0])) + ([(None, gone)] if gone else [])
+
+
+def lists(mps):
+    """The committees nationwide, most votes first: votes, share of the valid votes, whether over the
+    threshold, seats won, and the clubs their MPs sit in today (see clubs_now). [] without the file."""
+    data = load()
+    if not data:
+        return []
+    won = {}
+    for w in seats(data).values():
+        for key, n in w.items():
+            won[key] = won.get(key, 0) + n
+    by_list = {}
+    for mp in mps:
+        c = candidacy(data, mp)
+        if c:
+            by_list.setdefault(c[0], []).append(mp)
+    return [{"key": key, "name": data["committees"][key]["name"], "votes": votes, "share": share, "passed": ok,
+             "seats": won.get(key, 0), "clubs": clubs_now(by_list.get(key, []))}
+            for key, (votes, share, ok) in sorted(national(data).items(), key=lambda kv: -kv[1][0])]
+
+
+def districts(mps, towns=None):
+    """The constituency pages (okreg/N.html): for each of the 41, sorted by number, its seats and count,
+    its lists (votes, share, seats; most votes first) with their candidates in ballot order (votes, a seat
+    won on the night, the MP they are if they sat in this Sejm), and the MPs elected there.
+    mps: the MP records; towns: {number: [town, ...]} (sejmomat/places.py). [] without the file."""
+    data = load()
+    if not data:
+        return []
+    won_seats, won = seats(data), elected(data)
+    mps = list(mps)
+    # (constituency, committee, place) -> MP, for the candidates who sat in this Sejm
+    sat = {}
+    for mp in mps:
+        c = candidacy(data, mp)
+        if c:
+            sat[(str(mp["districtNum"]), c[0], c[1])] = mp
+    out = []
+    for num, d in data["districts"].items():
+        lists = []
+        for key, votes in sorted(d["lists"].items(), key=lambda kv: -kv[1]):
+            cands = []
+            for c in data["candidates"][num]:
+                if c[0] != key:
+                    continue
+                mp = sat.get((num, key, c[1]))
+                cands.append({"place": c[1], "votes": c[4], "mp": mp,
+                              "name": mp["firstLastName"] if mp else display_name(c[2], c[3]),
+                              "elected": (num, key, c[1]) in won})
+            ranked = sorted(cands, key=lambda c: (-c["votes"], c["place"]))
+            for i, c in enumerate(ranked):
+                c["rank"] = i + 1
+            lists.append({"key": key, "name": data["committees"][key]["name"], "votes": votes,
+                          "share": votes / d["validVotes"] if d["validVotes"] else 0,
+                          "seats": won_seats[num].get(key, 0), "candidates": cands,
+                          "clubs": clubs_now(c["mp"] for c in cands if c["mp"])})
+        members = sorted((m for m in mps if str(m.get("districtNum")) == num),
+                         key=lambda m: (not m.get("active"), m.get("lastName") or m["firstLastName"]))
+        name = next((m["districtName"] for m in members if m.get("districtName")), d["seat"])
+        out.append({
+            "num": int(num), "name": name, "voivodeship": next((m["voivodeship"] for m in members if m.get("voivodeship")), ""),
+            "seats": d["seats"], "electorate": d["electorate"], "ballots": d["ballots"],
+            "turnout": d["ballots"] / d["electorate"] if d["electorate"] else 0,
+            "validVotes": d["validVotes"], "invalidVotes": d["invalidVotes"],
+            "lists": lists, "candidates": sum(len(x["candidates"]) for x in lists),
+            "mps": members, "towns": (towns or {}).get(int(num), []),
+        })
+    return out

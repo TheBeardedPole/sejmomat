@@ -103,6 +103,14 @@
 {%- endfor %}{% endif %}{% endif %}
 {%- endmacro %}
 
+{# The clubs a 2023 election list's MPs sit in today, [(club, n)] from election.clubs_now:
+   "KO 154, Centrum 1, niez. 2, mandat wygasł 18"; each club linked to its page. #}
+{% macro clubs_now(clubs, root="") -%}
+{% for c, n in clubs -%}
+{% if c is none %}<span class="muted">{{ _("mandat wygasł") }} {{ n }}</span>{% elif c in ("niez.", "?") %}{{ c | club_label }} {{ n }}{% else %}<a href="{{ root }}klub/{{ club_slug(c) }}.html">{{ c | club_label }}</a> {{ n }}{% endif %}{{ ", " if not loop.last }}
+{%- endfor %}
+{%- endmacro %}
+
 {# Where a page sits: Sejmomat › section › … › this page. trail: [(href, label)] or
    [(href, label, lang)] for text in Polish whatever the edition (a bill's title). #}
 {% macro crumbs(root, trail=[], current=none, current_lang=none) -%}
