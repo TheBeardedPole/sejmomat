@@ -15,7 +15,7 @@
   {% set v = whole[-1] if whole else none %}
   <tr>
     <td lang="pl"><a href="{{ root }}ustawa/{{ b.root }}.html">{{ b.title }}</a><br><span class="muted">{{ b.last | date_pl }}</span></td>
-    <td style="white-space:nowrap">{{ author_label(b.author) }}</td>
+    <td style="white-space:nowrap">{{ author_label(b.author, root) }}</td>
     <td>{% if v %}<a href="{{ root }}glosowanie/{{ v.sitting }}-{{ v.votingNumber }}.html">{{ v.topic }}</a><br>{{ result_badge(v) }} {{ counts(v) }}{% else %}<span class="muted">—</span>{% endif %}</td>
   </tr>
   {% endfor %}
