@@ -9,16 +9,20 @@ and compare the addressed unit with its new wording.
 Since 2025 the ELI API publishes acts as PDF only, so the structure is parsed
 from pdftotext output.
 """
+import hashlib
 import json
+import os
+import pickle
 import re
 import difflib
 from bisect import bisect_right
 from dataclasses import dataclass, field
 from functools import cache
 from html import escape
+from pathlib import Path
 
 from .changes import word_diff_html
-from .config import ACTS
+from .config import ACTS, CACHE
 from .plaintext import FURNITURE
 
 # ---------------------------------------------------------------- act text
@@ -880,12 +884,61 @@ def changes_against(articles, text):
     return out
 
 
+# ---- a disk cache for bill_changes: the slowest part of the build (difflib over law texts), and its
+# result depends only on the bill's text, the acts it cites and this code. An entry is kept under the
+# text's hash with the code's hash, and holds a content hash of every act file it read: it is used only
+# while all of them are unchanged. In cache/ (not committed): the VPS keeps it between builds; a fresh
+# checkout (GitHub Actions) starts empty and works as before.
+_MEMO = CACHE / "build" / "bill_changes"
+
+
+@cache
+def _code_hash():
+    here = Path(__file__).parent
+    h = hashlib.sha256()
+    for name in ("acts.py", "changes.py", "plaintext.py"):
+        h.update((here / name).read_bytes())
+    return h.hexdigest()[:16]
+
+
+@cache
+def _act_hash(eli_id):
+    """A content hash of the act's files in data/acts ("-" when not fetched)."""
+    base = ACTS / eli_id.replace("/", "-")
+    h = hashlib.sha256()
+    for path in (base.with_suffix(".txt"), base.with_suffix(".json")):
+        h.update(path.read_bytes() if path.exists() else b"-")
+    return h.hexdigest()[:16]
+
+
 @cache
 def bill_changes(text):
     """[{"cite", "eli", "meta", "changes": [compare(...) + label]}] for a bill or amendment text."""
-    out = []
-    for art in amending_articles(text or ""):
+    text = text or ""
+    path = _MEMO / f"{hashlib.sha256((_code_hash() + text).encode()).hexdigest()}.pickle"
+    try:
+        entry = pickle.loads(path.read_bytes())
+        if all(_act_hash(eli) == sig for eli, sig in entry["acts"].items()):
+            return entry["out"]
+    except (OSError, EOFError, pickle.UnpicklingError, KeyError, AttributeError, TypeError):
+        pass
+    out, used = _bill_changes(text)
+    try:
+        _MEMO.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_bytes(pickle.dumps({"acts": {eli: _act_hash(eli) for eli in used}, "out": out}, pickle.HIGHEST_PROTOCOL))
+        tmp.replace(path)
+    except OSError:
+        pass   # a read-only checkout: no cache, same result
+    return out
+
+
+def _bill_changes(text):
+    """bill_changes without the cache: (result, the act ids it read)."""
+    out, used = [], set()
+    for art in amending_articles(text):
         eli = act_id(art["cite"])
+        used.add(eli)
         meta, articles = load_act(eli)
         changes = []
         for label, ctx, own in art["changes"]:
@@ -896,4 +949,4 @@ def bill_changes(text):
         if changes:
             out.append({"cite": art["cite"], "eli": eli, "meta": meta, "loaded": articles is not None,
                         "changes": changes})
-    return out
+    return out, used
