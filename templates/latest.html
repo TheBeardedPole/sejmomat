@@ -27,7 +27,7 @@
 {% for row in L.bills %}{% set v = row.v %}
 <tr{% if loop.index > SHOWN %} class="extra"{% endif %}>
   <td lang="pl">{% if row.bill %}<a href="{{ root }}ustawa/{{ row.bill.root }}.html">{{ row.bill.title }}</a>{% else %}{{ v.agenda }}{% endif %}
-    <div class="snippet">{% if row.bill and row.bill.author %}{{ author_label(row.bill.author) }} · {% endif %}<a href="{{ root }}glosowanie/{{ v.sitting }}-{{ v.votingNumber }}.html">{{ v.topic }}</a>{% if row.amendment_votes %} · {{ row.amendment_votes }} {{ row.amendment_votes | plural(_("głosowanie nad poprawkami i wnioskami"), _("głosowania nad poprawkami i wnioskami"), _("głosowań nad poprawkami i wnioskami")) }}{% endif %}</div></td>
+    <div class="snippet">{% if row.bill and row.bill.author %}{{ author_label(row.bill.author, root) }} · {% endif %}<a href="{{ root }}glosowanie/{{ v.sitting }}-{{ v.votingNumber }}.html">{{ v.topic }}</a>{% if row.amendment_votes %} · {{ row.amendment_votes }} {{ row.amendment_votes | plural(_("głosowanie nad poprawkami i wnioskami"), _("głosowania nad poprawkami i wnioskami"), _("głosowań nad poprawkami i wnioskami")) }}{% endif %}</div></td>
   <td>{{ result_badge(v) }}</td>
   <td class="num" style="white-space:nowrap">{{ counts(v) }}</td>
 </tr>
