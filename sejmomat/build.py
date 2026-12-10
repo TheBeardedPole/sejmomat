@@ -1033,7 +1033,7 @@ def build_clubs(clubs, mps, by_id, mp_rows):
             key=lambda r: r["mp"]["firstLastName"].split()[-1],
         )
         rows.append({
-            "id": club, "slug": club_slug(club), "name": clubs.get(club, club),
+            "id": club, "slug": club_slug(club), "name": clubs.get(club, social.club_label(club)),
             "votes": st["votes"], "first": st["first"], "last": st["last"],
             "cohesion": sum(st["shares"]) / len(st["shares"]) if st["shares"] else 0,
             "split": st["split"], "rebellions": st["rebellions"],

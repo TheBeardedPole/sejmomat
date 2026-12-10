@@ -73,7 +73,8 @@ def club_short(club):
 # Club ids that cannot be shown as they are (the API's id drops a Polish letter or has an underscore). The site
 # otherwise shows a club by its id; club_label puts these right wherever they stand in a
 # label ("PiS → RozwojPlus", "PiS + RozwojPlus"). Ids stay ids in addresses and data.
-CLUB_LABEL = {"RozwojPlus": "Rozwój Plus", "Konfederacja_KP": "Konfederacja KP"}
+CLUB_LABEL = {"RozwojPlus": "Rozwój Plus", "Konfederacja_KP": "Konfederacja KP", "Polska2050": "Polska 2050",
+              "Polska2050-TD": "Polska 2050-TD"}
 CLUB_LABEL_RE = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, CLUB_LABEL)) + r")(?![\w-])")
 
 

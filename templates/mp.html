@@ -3,7 +3,7 @@
 {% from "_macros.html" import how %}
 {% from "_macros.html" import crumbs %}
 {% block title %}{{ r.mp.firstLastName }} ({{ r.mp.club | club_label }}){% endblock %}
-{% block description %}{{ r.mp.firstLastName }}, {{ clubs.get(r.mp.club, r.mp.club) }}{% if r.mp.districtName %}, {{ _("okręg") }} {{ r.mp.districtName }}{% endif %}: {{ _("udział w głosowaniach") }} {{ r.turnout | pct }}, {{ r.rebel_count }} {{ r.rebel_count | plural(_("wyłamanie z linii klubu"), _("wyłamania z linii klubu"), _("wyłamań z linii klubu")) }}.{% endblock %}
+{% block description %}{{ r.mp.firstLastName }}, {{ clubs.get(r.mp.club, r.mp.club | club_label) }}{% if r.mp.districtName %}, {{ _("okręg") }} {{ r.mp.districtName }}{% endif %}: {{ _("udział w głosowaniach") }} {{ r.turnout | pct }}, {{ r.rebel_count }} {{ r.rebel_count | plural(_("wyłamanie z linii klubu"), _("wyłamania z linii klubu"), _("wyłamań z linii klubu")) }}.{% endblock %}
 {% from "_breakdown.html" import assets, attrs, sitting_cell, bar with context %}
 {% from "_speeches.html" import summary as speech_summary, cloud, styles as speech_styles, list_box with context %}
 {% from "_tabs.html" import bar as tab_bar with context %}
@@ -18,7 +18,7 @@
        width="96" height="120" fetchpriority="high" referrerpolicy="no-referrer">
   <div>
 <h1>{{ r.mp.firstLastName }}</h1>
-<p class="muted"><a href="{{ root }}klub/{{ club_slug(r.mp.club) }}.html">{{ clubs.get(r.mp.club, r.mp.club) }}</a>{% if r.mp.districtName %} · {{ _("okręg") }} {{ r.mp.districtName }}{% endif %}
+<p class="muted"><a href="{{ root }}klub/{{ club_slug(r.mp.club) }}.html">{{ clubs.get(r.mp.club, r.mp.club | club_label) }}</a>{% if r.mp.districtName %} · {{ _("okręg") }} {{ r.mp.districtName }}{% endif %}
 {% if r.history | length > 1 %} · {{ _("w tej kadencji w klubach") }}: {{ r.history | map(attribute="club") | join(" → ") | club_label }}{% endif %}
 {% if not r.mp.active %} · {{ _("mandat wygasły") }}{% endif %}</p>
 <p class="muted" title="{{ _('Kadencje') }}: {{ r.terms | map('roman') | join(', ') }}">

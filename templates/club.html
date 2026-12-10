@@ -6,7 +6,7 @@
 {% from "_speeches.html" import summary as speech_summary, cloud, styles as speech_styles with context %}
 {% from "_tabs.html" import bar as tab_bar with context %}
 {% from "_cards.html" import club as club_cards with context %}
-{% block title %}{{ c.name }} ({{ c.id | club_label }}){% endblock %}
+{% block title %}{{ c.name }}{% if c.name != c.id | club_label %} ({{ c.id | club_label }}){% endif %}{% endblock %}
 {% block description %}{{ c.name }}: {{ c.members | length }} {{ _("obecnych członków") }}, {{ _("spójność") }} {{ c.cohesion | pct }}, {{ _("skuteczność") }} {{ c.effectiveness | pct }}.{% endblock %}
 {% block main_attrs %} data-pagefind-body{% endblock %}
 {% block content %}
