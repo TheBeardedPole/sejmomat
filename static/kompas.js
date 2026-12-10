@@ -31,6 +31,9 @@
   const clubVar = (c) => `var(--c-${{ "Polska2050-TD": "Polska2050", "niez.": "other" }[c] || c}, var(--c-other))`;
   const LETTER = { Y: L.yes, N: L.no, A: L.abstain, S: L.skip };
   const LEN_NAMES = { 1: L.len1, 2: L.len2, 3: L.len3, 8: L.len8, 9: L.len9 };
+  // a sitting's own set (tools/kompas_sitting.py): its length number is the sitting's, 10 and above
+  const SITTING = (len) => len >= 10;
+  const lenName = (len) => LEN_NAMES[len] || fmt(L.sittingName, { n: len });
 
   let data, state, fromLink = false;
   const blank = () => ({ len: null, answers: {}, imp: {}, i: 0, done: false });
@@ -45,8 +48,11 @@
   const LONG = 8;
   const questionsFor = (len) => (len === BUDGET ? data.budget.map((id) => data.questions[idx.get(id)])
     : len === LONG ? data.long.map((id) => data.questions[idx.get(id)])
+    : SITTING(len) ? (data.sittings || []).find((d) => d.sitting === len).ids.map((id) => data.questions[idx.get(id)])
     : data.questions.filter((q) => q.tier <= len));
   const set = () => questionsFor(state.len);
+  // answers needed for a result: 5, or every question of a smaller set (a sitting's)
+  const least = (qs) => Math.min(5, qs.length);
   const answered = (qs) => qs.filter((q) => "YNA".includes(state.answers[q.id] || "-"));
 
   // ---- share links: #k=<len><letter per question of that length>, lower case = important ----
@@ -55,11 +61,12 @@
     return state.imp[q.id] && a !== "-" ? a.toLowerCase() : a;
   }).join("");
   const decode = (s) => {
-    const len = Number(s[0]);
+    const lead = s.match(/^\d+/)[0];
+    const len = Number(lead);
     if (!data.tiers[len]) return null;
     const st = { ...blank(), len, done: true };
     questionsFor(len).forEach((q, k) => {
-      const c = s[k + 1];
+      const c = s[k + lead.length];
       if (!c || !"YNASyna".includes(c)) return;
       st.answers[q.id] = c.toUpperCase();
       if (c !== c.toUpperCase()) st.imp[q.id] = 1;
@@ -104,7 +111,7 @@
     const card = (t, n, note) => {
       const m = Math.max(2, Math.round(n * 0.4));
       const b = h("button", { type: "button", className: "kp-length" }, [
-        h("b", { textContent: LEN_NAMES[t] }),
+        h("b", { textContent: lenName(Number(t)) }),
         h("span", { textContent: `${fmt(few(n) ? L.lenN2 : L.lenN, { n })} · ${m >= 120 ? fmt(L.lenHours, { h: Math.round(m / 60) }) : fmt(L.lenTime, { m })}` }),
       ]);
       // a length picked here is a fresh start; earlier answers are kept only by "resume" and by extending a result
@@ -114,6 +121,12 @@
     };
     for (const [t, n] of Object.entries(data.tiers)) if (Number(t) <= 3) grid.append(card(t, n));
     body.append(grid);
+    const sets = data.sittings || [];
+    if (sets.length) {
+      body.append(h("h3", { textContent: L.sittingsTitle }), h("p", { className: "muted", textContent: L.sittingsIntro }),
+        h("div", { className: "kp-lengths" }, sets.map((d) => card(d.sitting, d.ids.length,
+          d.dates.length ? d.dates.map((x) => x.slice(8, 10) + "." + x.slice(5, 7)).join(", ") + "." + d.dates[0].slice(0, 4) : null))));
+    }
     if (data.tiers[BUDGET]) {
       body.append(h("h3", { textContent: L.budgetTitle }), h("p", { className: "muted", textContent: L.budgetIntro }),
         h("div", { className: "kp-lengths" }, card(BUDGET, data.tiers[BUDGET])));
@@ -197,7 +210,7 @@
       back.onclick = () => { state.i -= 1; save(); ask(); };
       nav.append(back);
     }
-    if (answered(qs).length >= 5) {
+    if (answered(qs).length >= least(qs)) {
       const fin = h("button", { type: "button", className: "btn2", textContent: L.finish });
       fin.onclick = () => { state.done = true; save(); results(); };
       nav.append(fin);
@@ -213,8 +226,8 @@
     const done = answered(qs);
     body.replaceChildren();
     if (fromLink) status.textContent = L.fromLink;
-    if (done.length < 5) {
-      body.append(h("p", { textContent: L.tooFew }));
+    if (done.length < least(qs)) {
+      body.append(h("p", { textContent: qs.length < 5 ? L.tooFewAll : L.tooFew }));
       const go = h("button", { type: "button", className: "btn", textContent: L.back });
       go.onclick = () => { state.done = false; state.i = firstOpen(); ask(); };
       body.append(go);
@@ -230,7 +243,7 @@
     const clubs = data.clubs.map((c) => ({ ...c, ...match(c.pos, qs) })).filter((c) => c.pct !== null && c.cnt >= 3)
       .sort((a, b) => b.pct - a.pct || b.size - a.size);
     const scored = data.mps.map((m) => ({ ...m, ...match(m.pos, qs) })).filter((m) => m.pct !== null && m.cnt >= 3);
-    const need = Math.max(5, Math.ceil(done.length * 0.8));   // the top list: MPs who voted on most of the reader's questions
+    const need = Math.max(least(qs), Math.ceil(done.length * 0.8));   // the top list: MPs who voted on most of the reader's questions
     const mpScores = scored.filter((m) => m.cnt >= need).sort((a, b) => b.pct - a.pct || b.cnt - a.cnt);
     const best = mpScores[0] || [...scored].sort((a, b) => b.pct - a.pct || b.cnt - a.cnt)[0];
     // the nemesis: the MP who voted least like the reader, from the same pool (ties: more questions in common)
@@ -632,7 +645,7 @@
       d.fillText(fitText(d, `${r.foe.n} (${clubName(r.foe.c)}) · ${fmt(L.imgAgree, { pct: `${Math.round(r.foe.pct * 100)}%` })}`, W - PAD - 16 - lx), lx, fy + 30);
     }
     d.fillStyle = C.muted; d.font = font(400, 19);
-    d.fillText(fitText(d, fmt(L.imgBasis, { n: r.count, name: LEN_NAMES[state.len] }), W - 2 * PAD), PAD, y0 + CARD + FOE + 30);
+    d.fillText(fitText(d, fmt(L.imgBasis, { n: r.count, name: lenName(state.len) }), W - 2 * PAD), PAD, y0 + CARD + FOE + 30);
     // footer
     if (gold) {
       const gf = d.createLinearGradient(0, H - FOOT, W, H);
@@ -686,9 +699,9 @@
   };
   load(root.dataset.src).then((d) => {
     use(d);
-    const m = location.hash.match(/^#k=([1-9][YNASyna-]*)$/);
+    const m = location.hash.match(/^#k=([1-9]\d*[YNASyna-]*)$/);
     if (m) {
-      return ready(Number(m[1][0])).then(() => {
+      return ready(parseInt(m[1], 10)).then(() => {
         const linked = decode(m[1]);
         if (linked) { state = linked; fromLink = true; results(); return true; }
         return false;

@@ -45,6 +45,16 @@ def stances():
     return {k: v for k, v in data.items() if not k.startswith("_")}
 
 
+def sittings():
+    """data/kompas_sittings/<N>.json (tools/kompas_sitting.py): a question set per sitting, newest first."""
+    out = []
+    for path in (DATA / "kompas_sittings").glob("*.json"):
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        if doc.get("questions"):
+            out.append(doc)
+    return sorted(out, key=lambda d: -d["sitting"])
+
+
 def explanations():
     """data/ai/kompas.json: {question id: an AI-written explanation of the vote}, shown under each question."""
     path = DATA / "ai" / "kompas.json"
@@ -266,16 +276,37 @@ def build(ctx, places=None, district_names=None):
         qs.append(item)
         ballots.append(pos)
 
+    # a set per sitting: its length number is the sitting's (10 and above, so never one of the lengths 1-9);
+    # a vote already asked in the main set keeps that question
+    have = {q["id"] for q in qs}
+    sets = []
+    for doc in sittings():
+        ids = []
+        for q in doc["questions"]:
+            ids.append(q["id"])
+            if q["id"] in have:
+                continue
+            s, n = q["id"].split("-")
+            v = by_id.get((int(s), int(n)))
+            if not v:
+                raise SystemExit(f"kompas: no vote {q['id']} (data/kompas_sittings/{doc['sitting']}.json)")
+            item, pos = _question(v, q["id"], doc["sitting"], q["q"], q["short"], None, None, ai, q.get("explain"))
+            item["stances"] = (doc.get("stances") or {}).get(q["id"])
+            have.add(q["id"])
+            qs.append(item)
+            ballots.append(pos)
+        sets.append({"sitting": doc["sitting"], "dates": doc.get("dates") or [], "ids": ids})
+
     tiers = dict(TIER_SIZES)
+    tiers.update({d["sitting"]: len(d["ids"]) for d in sets})
     if budget:
         tiers[BUDGET] = len(budget)   # the budget set: its own length, not nested in the others
     clubs, mps = _assemble(active, qs, ballots)
-    main = {"tiers": tiers, "budget": budget, "questions": qs, "clubs": clubs, "mps": mps,
+    main = {"tiers": tiers, "budget": budget, "sittings": sets, "questions": qs, "clubs": clubs, "mps": mps,
             "places": places or {}, "districts": district_names or {}}
 
     # the long set: a separate file (dane/kompas-bezrobotni.json), loaded only when picked; a superset of the
     # main one, so answers carry over (a vote in both is the same question)
-    have = {q["id"] for q in qs}
     big_qs, big_ballots, ids = list(qs), list(ballots), []
     for v, q, short, by, text, note in long_set(ctx):
         qid = _vid(v)

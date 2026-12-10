@@ -533,6 +533,16 @@ Live on sejmomat.pl:
   `dane/kompas-bezrobotni.json` (1.3 MB, a superset of `dane/kompas.json`, so answers carry over), loaded only when
   picked (`data-src-long`). Checked in Chromium: the reader's answers and every club's cell against the raw ballots,
   flipped questions included; a share link of all 1,082.
+- **Kompas after each sitting** (branch `kompas-posiedzenia`, 10 December 2026): `tools/kompas_sitting.py <N>` writes
+  `data/kompas_sittings/<N>.json` from what sejmomat.pl publishes (no build needed, runs on the VPS): the sitting's contested
+  whole-law votes (final on a law, veto, reject_bill; 30+ each side; one per bill), questions worded by Sonnet ("Tak" = for
+  the law), club stances with the votes as the source of truth (positions and counts from the ballots, quotes only from MPs
+  who voted with their club and spoke the same way, a second pass drops reasons that contradict the position). The build
+  adds each file as a set whose length number is the sitting's (`#k=70YN…`; 10 and up never clash with 1-9); a vote already
+  in the main set keeps its question. Sets under 5 questions need every answer. The bot (`kompas_loop`, every 30 min) drafts
+  a set from noon the day after the sitting's last day (Sejm API `proceedings/N` dates, fetched with curl: the API resets
+  urllib's connections) and posts it to #zatwierdzanie-ai; "Opublikuj" commits the file. `/kompas <N>` by hand. The JS and
+  the set reach readers only after a rebuild (update.yml), not the quick publish. Sitting 70: 7 questions, ~2 min of Sonnet.
 - **The chamber as a vote** (`static/chamber.js`, styles `.chamber-*` in `static/style.css`, 4 December 2026): the seating
   plan (`dane/sala.json`) with each seat coloured by vote, a tooltip on hover, a click menu (za / przeciw / wstrz. /
   nie gł. / back; a sheet at the bottom on phones, where the plan is 760 px wide and scrolls), a group of seats lit.

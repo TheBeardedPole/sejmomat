@@ -13,6 +13,11 @@
   writes the summary with `claude -p`; it comes back for review (Opublikuj / Opublikuj + przebuduj /
   Popraw… / Odrzuć). Publishing adds it to data/ai/bills.json, commits and pushes; the site shows it
   after the next build, the stream at once. Only the owner's clicks count.
+- Kompas after each sitting: from noon on the day after a sitting's last day (the Sejm's planned dates,
+  and its votes on sejmomat.pl), tools/kompas_sitting.py writes the sitting's question set (Sonnet;
+  positions from the votes) and posts it to #zatwierdzanie-ai with a preview file (Opublikuj /
+  Opublikuj + przebuduj / Napisz od nowa / Odrzuć). Publishing commits data/kompas_sittings/<N>.json;
+  the set shows on /kompas after the next build. The owner's /kompas <posiedzenie> does one by hand.
 
 Light on the stream's VPS: the service runs at Nice=15 with CPU and memory caps, and summaries
 approved while the stream is live wait until it ends (HOLD_WHILE_LIVE).
@@ -22,6 +27,7 @@ Environment (/etc/sejmomat-discord.env): DISCORD_TOKEN, SEJMOMAT_AI_KEY; optiona
 "Opublikuj + przebuduj"), SEJMOMAT_GIT_SSH (deploy key used to push), CLAUDE_BIN.
 """
 import asyncio
+import io
 import json
 import logging
 import os
@@ -58,6 +64,8 @@ HOLD_WHILE_LIVE = True
 LIVE_ANNOUNCE_GAP = 2 * 3600 # no second "on air" ping within this after the last
 FANTASY_EVERY = 900
 REMIND_BEFORE = 24 * 3600    # the league's reminder before squads lock
+KOMPAS_EVERY = 1800         # seconds between checks for a finished sitting
+KOMPAS_FROM_HOUR = 12       # on the day after the sitting's last day (transcripts and the build are in by then)
 INDICATOR = {True: "🔴 NA ŻYWO", False: "⚫ transmisja offline"}
 
 log = logging.getLogger("sejmomat-discord")
@@ -159,6 +167,41 @@ def block_print(druk):
     return commit_change(path, change, f"No AI summary requests for print {druk}")
 
 
+def kompas_draft(n):
+    return STATE.parent / f"kompas-{n}.json"
+
+
+def run_kompas(n):
+    """tools/kompas_sitting.py for sitting n: (the set, its preview in Markdown)."""
+    kompas_draft(n).parent.mkdir(parents=True, exist_ok=True)
+    env = {**os.environ, "SEJMOMAT_ROOT": str(ROOT), "SEJMOMAT_AI_WORKERS": "2"}
+    run = subprocess.run([sys.executable, str(ROOT / "tools" / "kompas_sitting.py"), str(n), "--out", str(kompas_draft(n))],
+                         capture_output=True, text=True, env=env, timeout=3600)
+    if run.returncode != 0:
+        raise RuntimeError(f"kompas_sitting.py: {run.stderr.strip()[-400:]}")
+    return json.loads(kompas_draft(n).read_text(encoding="utf-8")), run.stdout
+
+
+def publish_kompas(n):
+    doc = json.loads(kompas_draft(n).read_text(encoding="utf-8"))
+    path = ROOT / "data" / "kompas_sittings" / f"{n}.json"
+
+    def change(p):
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return commit_change(path, change, f"Kompas: question set of sitting {n}, approved on Discord")
+
+
+def sitting_dates(n):
+    """The sitting's days from the Sejm's API. Fetched with curl: the API drops most of Python's connections
+    (urllib, December 2026) and answers curl's."""
+    run = subprocess.run(["curl", "-sf", "--max-time", "30", "--retry", "2", "-A", "sejmomat-discord/1.0",
+                          f"https://api.sejm.gov.pl/sejm/term10/proceedings/{n}"], capture_output=True, text=True, timeout=120)
+    if run.returncode != 0:
+        raise OSError(f"curl exited {run.returncode}")
+    return (json.loads(run.stdout) or {}).get("dates") or []
+
+
 def rebuild():
     http_json(f"https://api.github.com/repos/{REPO}/actions/workflows/update.yml/dispatches",
               {"ref": "main", "inputs": {"fetch": "false"}},
@@ -220,6 +263,24 @@ def review_buttons(druk, r, done=False):
     return v
 
 
+def kompas_embed(n, doc, note=None):
+    lines = [f"**{q['short']}**: {q['q']}" for q in doc["questions"]]
+    e = discord.Embed(title=f"Kompas: posiedzenie {n}", description="\n".join(lines)[:4000], color=0xE6C35C)
+    rows = sum(len(v) for v in (doc.get("stances") or {}).values())
+    e.set_footer(text=note or f"{len(lines)} pytań, {rows} stanowisk klubów; całość w załączniku")
+    return e
+
+
+def kompas_buttons(n, done=False):
+    v = discord.ui.View(timeout=None)
+    v.add_item(discord.ui.Button(label="Opublikuj", style=discord.ButtonStyle.success, custom_id=f"kp:pub:{n}", disabled=done))
+    if os.environ.get("GITHUB_TOKEN"):
+        v.add_item(discord.ui.Button(label="Opublikuj + przebuduj", style=discord.ButtonStyle.primary, custom_id=f"kp:pubr:{n}", disabled=done))
+    v.add_item(discord.ui.Button(label="Napisz od nowa", style=discord.ButtonStyle.secondary, custom_id=f"kp:redo:{n}", disabled=done))
+    v.add_item(discord.ui.Button(label="Odrzuć", style=discord.ButtonStyle.secondary, custom_id=f"kp:rej:{n}", disabled=done))
+    return v
+
+
 class EditModal(discord.ui.Modal, title="Popraw streszczenie"):
     def __init__(self, bot, druk):
         super().__init__(timeout=1800)
@@ -251,6 +312,7 @@ class Bot(discord.Client):
         self.state = load_state()
         self.state.setdefault("requests", {})
         self.state.setdefault("live", {"live": False})
+        self.state.setdefault("kompas", {"sets": {}})
         self.owner_id = int(os.environ["DISCORD_OWNER_ID"]) if os.environ.get("DISCORD_OWNER_ID") else None
         self.busy = asyncio.Lock()   # one `claude -p` or git run at a time
         self.eligible, self.eligible_at = set(), 0
@@ -275,6 +337,16 @@ class Bot(discord.Client):
         async def generuj(interaction: discord.Interaction, druk: app_commands.Range[int, 1, 999999]):
             await self.owner_generate(interaction, str(druk))
 
+        @self.tree.command(name="kompas", description="Napisz zestaw pytań kompasu z posiedzenia (tylko właściciel)", guild=guild)
+        @app_commands.describe(posiedzenie="Numer posiedzenia, np. 72")
+        @app_commands.default_permissions(administrator=True)
+        async def kompas(interaction: discord.Interaction, posiedzenie: app_commands.Range[int, 10, 999]):
+            if interaction.user.id != self.owner_id:
+                await interaction.response.send_message("Ta komenda jest dla właściciela serwera.", ephemeral=True)
+                return
+            await interaction.response.send_message(f"Piszę zestaw z posiedzenia {posiedzenie}; pojawi się w #zatwierdzanie-ai (kilka minut).", ephemeral=True)
+            asyncio.create_task(self.kompas_make(posiedzenie))
+
         await self.tree.sync(guild=guild)
 
     async def on_ready(self):
@@ -282,7 +354,7 @@ class Bot(discord.Client):
             app = await self.application_info()
             self.owner_id = app.owner.id
         log.info("ready as %s, owner %s", self.user, self.owner_id)
-        for loop in (self.live_loop, self.queue_loop, self.fantasy_loop):
+        for loop in (self.live_loop, self.queue_loop, self.fantasy_loop, self.kompas_loop):
             if not loop.is_running():
                 loop.start()
         await self.pin_howto()
@@ -316,6 +388,12 @@ class Bot(discord.Client):
                     await interaction.response.send_message("Te przyciski są dla właściciela serwera.", ephemeral=True)
                     return
                 await self.ai_action(interaction, action, druk)
+            elif cid.startswith("kp:"):
+                _, action, n = cid.split(":", 2)
+                if interaction.user.id != self.owner_id:
+                    await interaction.response.send_message("Te przyciski są dla właściciela serwera.", ephemeral=True)
+                    return
+                await self.kompas_action(interaction, action, int(n))
         except Exception as e:   # noqa: BLE001 - report every failure where it was clicked
             log.exception("interaction %s", cid)
             msg = f"⚠️ {type(e).__name__}: {str(e)[:300]}"
@@ -683,6 +761,93 @@ class Bot(discord.Client):
         lines += ["", f"{SITE}/fantasy"]
         await channel.send("\n".join(lines)[:1990], allowed_mentions=discord.AllowedMentions.none())
 
+    # --- Kompas: a question set after each sitting
+
+    async def kompas_make(self, n):
+        sets = self.state["kompas"]["sets"]
+        ch = self.channel("zatwierdzanie-ai")
+        sets[str(n)] = {"state": "generating"}
+        save_state(self.state)
+        try:
+            async with self.busy:
+                doc, preview = await asyncio.to_thread(run_kompas, n)
+        except Exception as e:   # noqa: BLE001 - reported in the channel, the owner can retry with /kompas
+            log.exception("kompas %s", n)
+            sets[str(n)] = {"state": "error"}
+            save_state(self.state)
+            await ch.send(f"⚠️ Kompas, posiedzenie {n}: {type(e).__name__}: {str(e)[:300]}. Ponów: `/kompas {n}`.")
+            return
+        if not doc["questions"]:
+            sets[str(n)] = {"state": "empty"}
+            save_state(self.state)
+            await ch.send(f"Kompas, posiedzenie {n}: żadnego spornego głosowania nad całą ustawą, zestawu nie będzie.")
+            return
+        file = discord.File(io.BytesIO(preview.encode("utf-8")), filename=f"kompas-{n}.md")
+        msg = await ch.send(embed=kompas_embed(n, doc), view=kompas_buttons(n), file=file)
+        sets[str(n)] = {"state": "review", "msg": msg.id}
+        save_state(self.state)
+
+    async def kompas_action(self, interaction, action, n):
+        rec = self.state["kompas"]["sets"].get(str(n))
+        if rec is None or not kompas_draft(n).exists():
+            await interaction.response.send_message("Nie znam tego zestawu (stan bota mógł zginąć). Napisz go od nowa: /kompas.", ephemeral=True)
+            return
+        await interaction.response.defer()
+        doc = json.loads(kompas_draft(n).read_text(encoding="utf-8"))
+        if action in ("pub", "pubr"):
+            async with self.busy:
+                sha = await asyncio.to_thread(publish_kompas, n)
+                note = f"opublikowany, commit {sha}"
+                if action == "pubr":
+                    await asyncio.to_thread(rebuild)
+                    note += ", przebudowa strony ruszyła (~10 min)"
+                else:
+                    note += "; na stronie po najbliższej przebudowie"
+            rec["state"] = "published"
+        elif action == "rej":
+            rec["state"], note = "rejected", "odrzucony"
+        elif action == "redo":
+            rec["state"], note = "redone", "napisany od nowa niżej"
+        else:
+            return
+        save_state(self.state)
+        await interaction.message.edit(embed=kompas_embed(n, doc, note), view=kompas_buttons(n, done=True))
+        if action == "redo":
+            await self.kompas_make(n)
+
+    @tasks.loop(seconds=KOMPAS_EVERY)
+    async def kompas_loop(self):
+        k = self.state["kompas"]
+        try:
+            published = {s["sitting"] for s in await asyncio.to_thread(http_json, f"{SITE}/api/v1/sittings.json")}
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            log.warning("kompas: %s", e)
+            return
+        if "seen" not in k:   # the first run: only sittings after those already on the site
+            k["seen"] = max(published, default=0)
+            save_state(self.state)
+            return
+        if HOLD_WHILE_LIVE and self.state["live"].get("live"):
+            return
+        now = datetime.now(WARSAW)
+        for n in sorted(x for x in published if x > k["seen"]):
+            try:
+                dates = await asyncio.to_thread(sitting_dates, n)
+            except (urllib.error.URLError, OSError, ValueError) as e:
+                log.warning("kompas: dates of %s: %s", n, e)
+                return
+            if not dates:
+                return
+            ready = datetime.combine(date.fromisoformat(max(dates)) + timedelta(days=1), datetime.min.time(), WARSAW) \
+                + timedelta(hours=KOMPAS_FROM_HOUR)
+            if now < ready:
+                return
+            k["seen"] = n
+            save_state(self.state)
+            if str(n) not in k["sets"]:
+                await self.kompas_make(n)
+
+    @kompas_loop.before_loop
     @live_loop.before_loop
     @queue_loop.before_loop
     @fantasy_loop.before_loop
