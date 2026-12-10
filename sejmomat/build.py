@@ -10,7 +10,7 @@ from functools import cache
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import absences, factions, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
+from . import absences, election, factions, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
 from .facts import facts
 from .stats import compute as compute_voting_stats
 from .config import DATA, ROOT, SITE, SITE_URL, STATIC, TEMPLATES, TERM, GA_ID
@@ -188,6 +188,8 @@ def build_context():
         for mp in (v["proposer"] or {}).get("mps", []):
             signed[mp].append(v)
 
+    # the 2023 election: votes, place on the list (sejmomat/election.py, data/election_2023.json)
+    elections = election.figures(mps.values())
     mp_rows = []
     for mp_id, st in stats.items():
         m = mps.get(mp_id, {"id": mp_id, "firstLastName": f"Poseł #{mp_id}", "club": "?"})
@@ -205,6 +207,7 @@ def build_context():
                           "total": c["Y"] + c["N"] + c["A"] + c["X"]}
                          for s, c in sorted(st["sittings"].items(), reverse=True)],
             "switches": sum(1 for h in history.get(mp_id, [])[1:] if not h.get("rename")),
+            "election": elections.get(mp_id),
         })
     mp_rows.sort(key=lambda r: r["mp"]["firstLastName"].split()[-1])
 
@@ -1120,6 +1123,8 @@ def _env(lang):
     env.filters["pct"] = pct_fmt(lang)
     env.filters["date_range"] = date_range_fmt(lang)
     env.filters["plural"] = plural_fmt(lang)
+    # 45171 -> "45 171" (a non-breaking space, as Polish writes it), "45,171" in English
+    env.filters["num"] = lambda n: f"{n:,}".replace(",", "\u00a0" if lang == "pl" else ",")
     env.filters["groupby_consecutive"] = groupby_consecutive
     env.filters["agenda_json"] = agenda_json
     env.filters["tag_slug"] = tag_slug

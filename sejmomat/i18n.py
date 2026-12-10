@@ -482,7 +482,7 @@ EN = {
         "full vote: amendment text, committee recommendation, changes to the law, club results, club line, line-breakers, named votes",
     "projekty (wg druku otwierającego proces), zmiany w obowiązującym prawie, skuteczność zgłaszających, głosowania":
         "bills (by the print opening the process), changes to existing law, proposers' success, votes",
-    "posłowie: udział, wyłamania, podpisane wnioski, historia przynależności klubowej": "MPs: turnout, line-breaking, signed motions, club history",
+    "posłowie: udział, wyłamania, podpisane wnioski, historia przynależności klubowej, wynik w wyborach 2023": "MPs: turnout, line-breaking, signed motions, club history, 2023 election result",
     "kluby: członkowie, spójność, skuteczność, zgodność z innymi klubami": "clubs: members, cohesion, effectiveness, agreement with other clubs",
     "druk: metadane i sparsowane poprawki / wnioski mniejszości / poprawki Senatu": "print: metadata and parsed amendments / minority motions / Senate amendments",
     "skuteczność zgłaszających (kluby, posłowie) i lista przyjętych poprawek": "proposers' success (clubs, MPs) and adopted amendments",
@@ -1387,6 +1387,24 @@ EN = {
     "Odpowiedz na co najmniej 5 pytań, by zobaczyć wynik.": "Answer at least 5 questions to see the result.",
     "Nie udało się wczytać kompasu.": "The compass could not be loaded.",
     "Tylko pytania, przy których klub głosował zgodnie.": "Only questions on which the club voted together.",
+    # MP pages, "Wybory 2023" (sejmomat/election.py)
+    "Wybory 2023": "2023 election",
+    "Wybory do Sejmu 15 października 2023": "Sejm election of 15 October 2023",
+    "miejsce": "place",
+    "na liście": "on the list of",
+    "w okręgu nr": "in constituency no.",
+    "głosów oddanych na listę": "of the votes cast for the list of",
+    "miejsce na liście": "place on the list",
+    "miejsce na liście według liczby głosów": "place on the list by votes",
+    "głosów ważnych w okręgu": "of the valid votes in the constituency",
+    "mandat listy w okręgu": "seat won by the list in the constituency",
+    "mandaty listy w okręgu": "seats won by the list in the constituency",
+    "mandatów listy w okręgu": "seats won by the list in the constituency",
+    "Mandat zdobyty w wyborach.": "Seat won in the election.",
+    "Mandat objęty później, w miejsce posła, który odszedł z Sejmu.": "Seat taken up later, in place of an MP who left the Sejm.",
+    "Frekwencja w okręgu": "Turnout in the constituency",
+    "Wyniki na stronie PKW": "Results on PKW's website",
+    "Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”). Miejsce na liście to numer kandydata na karcie do głosowania; miejsce według liczby głosów porównuje go z pozostałymi kandydatami tej samej listy w okręgu. Mandaty w okręgu liczymy jak Kodeks wyborczy: listy powyżej progu (5%, 8% dla koalicji) dzielą je metodą D'Hondta, a w ramach listy dostają je kandydaci z największą liczbą głosów.": "From the National Electoral Commission's results (its “Dane w arkuszach” files). The place on the list is the candidate's number on the ballot paper; the place by votes compares them with the other candidates of the same list in the constituency. Seats in a constituency are worked out as the Electoral Code does: lists over the threshold (5%, 8% for a coalition) share them by the D'Hondt method, and within a list they go to the candidates with the most votes.",
 }
 
 

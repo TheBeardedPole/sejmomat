@@ -24,6 +24,11 @@
 <p class="muted" title="{{ _('Kadencje') }}: {{ r.terms | map('roman') | join(', ') }}">
   {% if r.terms | length == 1 %}{{ _("Pierwsza kadencja w Sejmie") }}{% else %}{{ (r.terms | length) | ordinal | cap }} {{ _("kadencja w Sejmie") }} ({{ r.terms | map("roman") | join(", ") }}){% endif %}
   <span class="note">· {{ _("liczone od III kadencji (1997); API Sejmu nie ma danych o wcześniejszych") }}</span></p>
+{%- set el = r.election %}
+{%- if el %}
+<p class="muted">{{ _("Wybory 2023") }}: <a href="#wybory">{{ el.votes | num }} {{ el.votes | plural(_("głos"), _("głosy"), _("głosów")) }}</a>,
+  {{ _("miejsce") }} {{ el.place }} {{ _("na liście") }} {{ el.committeeName }}</p>
+{%- endif %}
   </div>
 </div>
 
@@ -57,7 +62,8 @@
   + ([("poprawki", _("Poprawki i wnioski"), r.signed | length)] if r.signed else [])
   + ([("kluby", _("Kluby"), r.history | length)] if r.history | length > 1 else [])
   + ([("komisje", _("Komisje"), r.committees | length)] if r.committees else [])
-  + [("interpelacje", _("Interpelacje"), r.questions | length)] %}
+  + [("interpelacje", _("Interpelacje"), r.questions | length)]
+  + ([("wybory", _("Wybory 2023"), none)] if el else []) %}
 {{ tab_bar(tabs) }}
 <div class="tab-panels">
 
@@ -183,6 +189,24 @@
 {% endfor %}
 </tbody></table></div>
 <p class="note">{{ _("Obecny skład komisji według Sejmu.") }}</p>
+</section>
+{% endif %}
+
+{% if el %}
+<section class="tab-panel" id="wybory">
+<h2 class="tab-title">{{ _("Wybory do Sejmu 15 października 2023") }}</h2>
+<p>{{ el.votes | num }} {{ el.votes | plural(_("głos"), _("głosy"), _("głosów")) }}, {{ el.shareOfList | pct }} {{ _("głosów oddanych na listę") }}
+  {{ el.committeeName }} {{ _("w okręgu nr") }} {{ r.mp.districtNum }}{% if r.mp.districtName %} ({{ r.mp.districtName }}){% endif %}.</p>
+<div class="grid">
+  <div class="card stat"><b>{{ el.place }} {{ _("z") }} {{ el.listSize }}</b>{{ _("miejsce na liście") }}</div>
+  <div class="card stat"><b>{{ el.rank }} {{ _("z") }} {{ el.listSize }}</b>{{ _("miejsce na liście według liczby głosów") }}</div>
+  <div class="card stat"><b>{{ el.shareOfDistrict | pct }}</b>{{ _("głosów ważnych w okręgu") }}</div>
+  <div class="card stat"><b>{{ el.listSeats }}</b>{{ el.listSeats | plural(_("mandat listy w okręgu"), _("mandaty listy w okręgu"), _("mandatów listy w okręgu")) }}</div>
+</div>
+<p class="muted">{% if el.electedOnNight %}{{ _("Mandat zdobyty w wyborach.") }}{% else %}{{ _("Mandat objęty później, w miejsce posła, który odszedł z Sejmu.") }}{% endif %}
+  {{ _("Frekwencja w okręgu") }}: {{ el.turnout | pct }}.</p>
+{% call how(_("Skąd są dane?")) %}<p>{{ _("Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”). Miejsce na liście to numer kandydata na karcie do głosowania; miejsce według liczby głosów porównuje go z pozostałymi kandydatami tej samej listy w okręgu. Mandaty w okręgu liczymy jak Kodeks wyborczy: listy powyżej progu (5%, 8% dla koalicji) dzielą je metodą D'Hondta, a w ramach listy dostają je kandydaci z największą liczbą głosów.") }}
+  <a href="https://sejmsenat2023.pkw.gov.pl/sejmsenat2023/pl/dane_w_arkuszach" lang="pl">{{ _("Wyniki na stronie PKW") }}</a></p>{% endcall %}
 </section>
 {% endif %}
 
