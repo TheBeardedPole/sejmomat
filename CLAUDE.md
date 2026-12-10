@@ -435,9 +435,9 @@ Live on sejmomat.pl:
   the menu. The seat card on the plan, opened by a tap, closes with its ×, a tap on the same seat,
   between seats or elsewhere, or Escape. **Towns:** `data/districts.json` (cities with powiat
   rights and powiat seats per constituency, from Polish Wikipedia by `tools/districts.py`, all
-  314 powiats) through `sejmomat/places.py`: the MP list's search and the plan's search find a
+  314 powiats; each town's population from its article's infobox, `--population`) through `sejmomat/places.py`: the MP list's search and the plan's search find a
   constituency's MPs by any of its towns (from 4 letters) and name it ("Grudziądz: okręg nr 5
-  (Toruń)"). **Sejmdle:** `sejmdle/` is a catalog of the games (pictures are inline SVG in
+  (Toruń)"), the exact name first, then the biggest town (also in the Kompas's "Posłowie z Twojego okręgu"). **Sejmdle:** `sejmdle/` is a catalog of the games (pictures are inline SVG in
   `games/sejmdle/index.html`); each game has its own page `sejmdle/<page>.html`, written by the
   build from `games/sejmdle/game.html` (`sejmomat/sejmdle.py`, also run by the quick publish), with "Wróć do listy gier" and its
   archive. Old links (`sejmdle/#kim`, `?dzien=…#game`) redirect; shared results link the game's page.

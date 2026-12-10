@@ -1085,7 +1085,9 @@ if (typeof document !== "undefined") (() => {
       rects.forEach((r) => r.classList.toggle("match", hits.includes(r)));
       // the town the query names, or else those it begins (as on the MP list)
       const whole = q.length >= 4 ? towns.filter((t) => t.full === q) : [];
-      const named = (whole.length ? whole : q.length >= 4 ? towns.filter((t) => t.full.startsWith(q)) : []).slice(0, 3);
+      const people = (t) => plan.population?.[t.name] || 0;   // the biggest town first
+      const named = (whole.length ? whole : q.length >= 4 ? towns.filter((t) => t.full.startsWith(q))
+        .sort((a, b) => people(b) - people(a) || a.name.localeCompare(b.name, "pl")) : []).slice(0, 3);
       found.textContent = q.length >= 2 ? [
         ...named.map((t) => L.salaPlace.replace("{place}", t.name).replace("{n}", t.num).replace("{name}", districtName[t.num] || "")),
         hits.length ? plural(hits.length, L.salaFound).replace("{n}", hits.length) : L.salaNotFound].filter(Boolean).join(" · ") : "";

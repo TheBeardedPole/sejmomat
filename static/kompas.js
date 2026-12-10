@@ -89,13 +89,18 @@
   };
 
   // ---- towns (as on the MP list: static/app.js placeIndex) ----
-  const placeIndex = (places) => {
+  // the town named exactly first, then those whose name begins with it (Biała Podlaska before
+  // Bielsko-Biała), then the bigger towns ("Opol": Opole before Opole Lubelskie)
+  const placeIndex = (places, population) => {
     const entries = Object.entries(places || {}).flatMap(([num, names]) => names.map((name) => ({ num: Number(num), name, words: fold(name).split(/[\s-]+/), full: fold(name) })));
+    const people = (e) => (population || {})[e.name] || 0;
     return (q) => {
       q = fold(q.trim());
       if (q.length < 4) return [];
       const whole = entries.filter((e) => e.full === q || e.words.includes(q));
-      return whole.length ? whole : entries.filter((e) => e.full.startsWith(q) || e.words.some((w) => w.startsWith(q)));
+      const hits = whole.length ? whole : entries.filter((e) => e.full.startsWith(q) || e.words.some((w) => w.startsWith(q)));
+      return hits.sort((a, b) => (a.full !== q) - (b.full !== q) || !a.full.startsWith(q) - !b.full.startsWith(q) ||
+        people(b) - people(a) || a.name.localeCompare(b.name, "pl"));
     };
   };
 
@@ -457,7 +462,7 @@
     const town = h("input", { type: "search", className: "kp-town", placeholder: L.townPlaceholder });
     town.setAttribute("aria-label", L.townTitle);
     const townOut = h("div");
-    const find = placeIndex(data.places);
+    const find = placeIndex(data.places, data.population);
     town.oninput = () => {
       const hits = find(town.value);
       townOut.replaceChildren();
