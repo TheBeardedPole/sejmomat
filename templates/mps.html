@@ -13,7 +13,7 @@
 {% set districts = mp_rows | map(attribute="mp") | selectattr("districtName") | map(attribute="districtName") | unique | sort %}
 {#- a town finds the MPs of its constituency (sejmomat/places.py, static/app.js) #}
 {% set district_names = {} %}{% for r in mp_rows if r.mp.districtNum %}{% set _x = district_names.update({r.mp.districtNum: r.mp.districtName}) %}{% endfor %}
-<div class="filters" id="mp-filters" data-places="{{ places | tojson | forceescape }}" data-district-names="{{ district_names | tojson | forceescape }}"
+<div class="filters" id="mp-filters" data-places="{{ places | tojson | forceescape }}" data-population="{{ population | tojson | forceescape }}" data-district-names="{{ district_names | tojson | forceescape }}"
      data-place-label="{{ _('{place}: okręg nr {n} ({name})') }}">
   <input type="search" id="mp-search" name="q" placeholder="{{ _('Szukaj posła, miejscowości, klubu…') }}" aria-label="{{ _('Szukaj') }}">
   <select id="mp-club" name="klub" aria-label="{{ _('Klub') }}">

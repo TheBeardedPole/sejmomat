@@ -300,6 +300,7 @@ def hall(ctx, committees, spec=None, today=None):
                 for r in ctx["mp_rows"] if r["mp"]["id"] in mps},
         # the towns and the voivodeship of each constituency, for the search (sejmomat/places.py)
         "places": places.by_district(),
+        "population": places.population(),   # the bigger of the towns found first (Opole before Opole Lubelskie)
         "fields": professions.ORDER,
         "education": professions.EDUCATION,
         # degree and field of study only once most MPs' schools are known (a few would mislead)

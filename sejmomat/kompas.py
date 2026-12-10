@@ -243,7 +243,7 @@ def _assemble(active, qs, ballots):
     return clubs, mps
 
 
-def build(ctx, places=None, district_names=None):
+def build(ctx, places=None, district_names=None, population=None):
     """(the page's data, the same with the "dla bezrobotnych" set added) or None."""
     doc = load()
     questions, budget = doc.get("questions") or [], doc.get("budget") or []
@@ -271,7 +271,7 @@ def build(ctx, places=None, district_names=None):
         tiers[BUDGET] = len(budget)   # the budget set: its own length, not nested in the others
     clubs, mps = _assemble(active, qs, ballots)
     main = {"tiers": tiers, "budget": budget, "questions": qs, "clubs": clubs, "mps": mps,
-            "places": places or {}, "districts": district_names or {}}
+            "places": places or {}, "population": population or {}, "districts": district_names or {}}
 
     # the long set: a separate file (dane/kompas-bezrobotni.json), loaded only when picked; a superset of the
     # main one, so answers carry over (a vote in both is the same question)

@@ -138,8 +138,9 @@ if (amendTable) {
 
 // Towns by constituency (sejmomat/places.py): which constituencies a typed word names, from
 // its first 4 letters on ("toru" for Toruń, "sacz" for Nowy Sącz), and the places it names.
-const placeIndex = (places, fold) => {
+const placeIndex = (places, fold, population) => {
   const entries = Object.entries(places || {}).flatMap(([num, names]) => names.map((name) => ({ num, name, words: fold(name).split(/[\s-]+/), full: fold(name) })));
+  const people = (e) => (population || {})[e.name] || 0;
   return {
     // a whole town's name ("szczecin") is that town only, not the ones it begins (Szczecinek)
     districts: (w) => {
@@ -147,11 +148,12 @@ const placeIndex = (places, fold) => {
       const whole = entries.filter((e) => e.words.includes(w));
       return new Set((whole.length ? whole : entries.filter((e) => e.words.some((x) => x.startsWith(w)))).map((e) => e.num));
     },
-    // the town the whole query names, or else those it begins
+    // the town the whole query names, or else those it begins, the biggest first
     named: (q) => {
       if (q.length < 4) return [];
       const whole = entries.filter((e) => e.full === q);
-      return whole.length ? whole : entries.filter((e) => e.full.startsWith(q));
+      return whole.length ? whole : entries.filter((e) => e.full.startsWith(q))
+        .sort((a, b) => people(b) - people(a) || a.name.localeCompare(b.name, "pl"));
     },
   };
 };
@@ -166,7 +168,7 @@ if (mpTable) {
   const rows = [...mpTable.tBodies[0].rows];
   const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
   for (const tr of rows) tr._text = fold(tr.dataset.text);
-  const places = placeIndex(JSON.parse(form.dataset.places || "{}"), fold);
+  const places = placeIndex(JSON.parse(form.dataset.places || "{}"), fold, JSON.parse(form.dataset.population || "{}"));
   const districtNames = JSON.parse(form.dataset.districtNames || "{}");
   const placeNote = document.getElementById("mp-place");
   const value = (name) => {

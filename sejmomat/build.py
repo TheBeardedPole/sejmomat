@@ -1153,7 +1153,7 @@ def _pages(ctx):
     yield "index.html", "index.html", {}
     yield "sittings.html", "posiedzenia.html", {}
     yield "bills.html", "ustawy.html", {}
-    yield "mps.html", "poslowie.html", {"places": places.by_district()}
+    yield "mps.html", "poslowie.html", {"places": places.by_district(), "population": places.population()}
     yield "clubs.html", "kluby.html", {}
     yield "amendments.html", "poprawki.html", {}
     yield "pending.html", "poprawki-oczekujace.html", {}
@@ -1428,7 +1428,7 @@ def run():
     # Kompas sejmowy (kompas.html, static/kompas.js, sejmomat/kompas.py): questions, clubs' and MPs' positions.
     from . import kompas
     district_names = {r["mp"]["districtNum"]: r["mp"].get("districtName") or "" for r in ctx["mp_rows"] if r["mp"].get("districtNum")}
-    compass = kompas.build(ctx, places.by_district(), district_names)
+    compass = kompas.build(ctx, places.by_district(), district_names, places.population())
     if compass:
         for name, doc in zip(("kompas.json", "kompas-bezrobotni.json"), compass):
             doc["term"] = TERM   # for the MP photo on the image to share
