@@ -2420,5 +2420,20 @@
   "insufficient": false,
   "model": "Claude Sonnet 5.5",
   "date": "2026-12-06"
+ },
+ "1889": {
+  "summary": "Projekt złożyli posłowie (przedstawiciele wnioskodawców: Piotr Adamowicz i Joanna Frydrych). Zmienia ustawę z 2015 r. o działaczach opozycji antykomunistycznej i osobach represjonowanych z powodów politycznych: doprecyzowuje definicje działacza i osoby represjonowanej, wprowadza nową procedurę oświadczeń lustracyjnych i rozszerza uprawnienia, także na wdowy i wdowców. Autorzy wskazują, że dziesięć lat stosowania ustawy pokazało luki i wątpliwości interpretacyjne, a środowiska opozycji postulowały szersze wsparcie.",
+  "points": [
+   "Działaczem opozycji będzie osoba, która w latach 1956 do 4 czerwca 1989 łącznie co najmniej 12 miesięcy prowadziła zorganizowaną działalność niepodległościową lub na rzecz praw człowieka, zagrożoną represjami. Autorzy wskazują, że ma to rozwiać wątpliwości co do młodzieży poniżej 17 lat, która nie mogła ponosić odpowiedzialności karnej.",
+   "Osobą represjonowaną będzie ten, kto doznał represji (m.in. więzienie, internowanie, relegowanie z uczelni, utrata pracy, zakaz publikacji) za działalność lub za udział w wystąpieniu wolnościowym w okresie od 1 stycznia 1956 r. do 31 lipca 1990 r. Autorzy argumentują, że dziś niektóre represje liczą się tylko przy jednej z tych form aktywności.",
+   "Osoba, której Prezes IPN prawomocnie odmówił potwierdzenia spełnienia warunków, będzie mogła złożyć oświadczenie o braku współpracy z organami bezpieczeństwa PRL. Jego prawdziwość zbada prokurator oddziałowego biura lustracyjnego IPN w ciągu 9 miesięcy, a przy uznaniu oświadczenia za nieprawdziwe możliwy będzie wniosek o postępowanie lustracyjne. Przepis obejmie też osoby odrzucone przed wejściem ustawy w życie.",
+   "W badaniu oświadczenia i w postępowaniu lustracyjnym nie będzie można dopuszczać zeznań świadków, którzy byli funkcjonariuszami organów bezpieczeństwa państwa. Autorzy uznają takie dowody za mało wiarygodne i wskazują, że przy przyznawaniu przywilejów kryteria mogą być ostrzejsze.",
+   "Wdowy i wdowcy po działaczach i osobach represjonowanych dostaną status, dodatek kompensacyjny i ryczałt energetyczny (dla pobierających emeryturę lub rentę), możliwość pomocy pieniężnej oraz 51% ulgi na przejazdy publicznym transportem zbiorowym. Autorzy zwracają uwagę, że podobne uprawnienia mają dziś tylko rodziny osób walczących w latach 1939 do 1956.",
+   "Wprowadzone zostanie świadczenie solidarnościowe w kwocie 3603,35 zł miesięcznie, waloryzowane jak emerytury, wypłacane przez ZUS z budżetu państwa osobom w wieku co najmniej 60 lat (kobiety) lub 65 lat (mężczyźni), które nie mają emerytury ani renty i nie pracują. Ponadto: legitymacja w mObywatelu, znak nagrobny, publiczna lista osób z potwierdzonym statusem, zwolnienie świadczeń z PIT, zaliczanie okresów do stażu przy zasiłku dla bezrobotnych oraz uprawnienia dla dziennikarzy podziemnych do rekompensaty z emerytur pomostowych."
+  ],
+  "who": "Projekt dotyczy najbardziej działaczy opozycji antykomunistycznej, osób represjonowanych z powodów politycznych w latach 1956 do 1990 oraz ich wdów i wdowców.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-10"
  }
 }
