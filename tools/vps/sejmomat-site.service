@@ -1,0 +1,22 @@
+[Unit]
+Description=Sejmomat: fetch, build and upload the site (kept out of the stream's way)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=sejmomat
+WorkingDirectory=/opt/sejmomat-site
+EnvironmentFile=/etc/sejmomat-site.env
+# one run at a time (the timer, or a manual "systemctl start sejmomat-site")
+ExecStart=/usr/bin/flock -n /var/lib/sejmomat/site.lock /opt/sejmomat-site/tools/vps/site.sh
+# The live stream (sejmomat-live, Nice=-5) comes first: the idle policy gives this job only CPU
+# time nothing else wants, two cores at most; its memory is capped well below the machine's
+# (a full build needs ~2.2 GB); its disk reads and writes go last.
+CPUSchedulingPolicy=idle
+Nice=19
+CPUQuota=200%
+MemoryHigh=3G
+MemoryMax=4G
+IOSchedulingClass=idle
+TimeoutStartSec=3h
