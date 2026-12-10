@@ -3,6 +3,8 @@
 // canvas in club colours; hover shows the MP, a click opens their page, a
 // club in the legend is highlighted on every map. And the chart of margins.
 (() => {
+  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (window.CLUB_LABEL, from templates/base.html)
+  const clubLabel = (c) => (window.CLUB_LABEL || {})[c] || c;
   const page = document.getElementById("stats");
   if (!page) return;
   const L = JSON.parse(page.dataset.labels);
@@ -67,9 +69,9 @@
         const x = ps.reduce((t, p) => t + p.px, 0) / ps.length, y = ps.reduce((t, p) => t + p.py, 0) / ps.length;
         ctx.lineWidth = 4;
         ctx.strokeStyle = getComputedStyle(document.body).backgroundColor;
-        ctx.strokeText(club, x, y);
+        ctx.strokeText(clubLabel(club), x, y);
         ctx.fillStyle = ink();
-        ctx.fillText(club, x, y);
+        ctx.fillText(clubLabel(club), x, y);
       }
     }
   };
@@ -91,7 +93,7 @@
       const hit = near(m, e);
       if (!hit) { tip.hidden = true; m.canvas.style.cursor = ""; return; }
       m.canvas.parentElement.append(tip);
-      tip.textContent = `${hit.p.name} · ${hit.p.club}`;
+      tip.textContent = `${hit.p.name} · ${clubLabel(hit.p.club)}`;
       tip.hidden = false;
       tip.style.left = `${Math.min(hit.x + 12, m.canvas.clientWidth - tip.offsetWidth)}px`;
       tip.style.top = `${hit.y + 12}px`;
@@ -126,7 +128,7 @@
       return b;
     };
     box.replaceChildren(button(null, L.all), ...[...count].sort((a, b) => b[1] - a[1])
-      .map(([club, n]) => button(club, `${club === "niez." ? L.other : club} ${n}`)));
+      .map(([club, n]) => button(club, `${club === "niez." ? L.other : clubLabel(club)} ${n}`)));
   };
 
   // the margins: one bar per margin, the line at zero between passed and failed

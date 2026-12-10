@@ -49,7 +49,7 @@
   {% for r, function in c.members %}
   <tr>
     <td data-v="{{ r.mp.firstLastName.split()[-1] }}"><a href="{{ root }}posel/{{ r.mp.id }}.html">{{ r.mp.firstLastName }}</a></td>
-    <td>{% if r.mp.club in club_ids %}<a href="{{ root }}klub/{{ club_slug(r.mp.club) }}.html">{{ r.mp.club }}</a>{% else %}{{ r.mp.club }}{% endif %}</td>
+    <td>{% if r.mp.club in club_ids %}<a href="{{ root }}klub/{{ club_slug(r.mp.club) }}.html">{{ r.mp.club | club_label }}</a>{% else %}{{ r.mp.club }}{% endif %}</td>
     <td data-v="{{ loop.index }}">{% if function %}<span lang="pl">{{ function }}</span>{% endif %}</td>
     {% set since = c.joined.get(r.mp.id) %}<td data-v="{{ since or '' }}" style="white-space:nowrap">{% if since %}{{ since | date_pl }}{% endif %}</td>
   </tr>
@@ -71,7 +71,7 @@
   {% for r, start, end in c.former %}
   <tr>
     <td data-v="{{ r.mp.firstLastName.split()[-1] }}"><a href="{{ root }}posel/{{ r.mp.id }}.html">{{ r.mp.firstLastName }}</a></td>
-    <td>{{ r.mp.club }}</td>
+    <td>{{ r.mp.club | club_label }}</td>
     <td data-v="{{ start or '' }}" style="white-space:nowrap">{% if start %}{{ start | date_pl }}{% endif %}</td>
     <td data-v="{{ end or '9999' }}" style="white-space:nowrap">{% if end %}{{ end | date_pl }}{% else %}<span class="muted">{{ _("bez uchwały") }}</span>{% endif %}</td>
   </tr>

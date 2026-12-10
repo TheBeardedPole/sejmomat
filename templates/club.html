@@ -6,13 +6,13 @@
 {% from "_speeches.html" import summary as speech_summary, cloud, styles as speech_styles with context %}
 {% from "_tabs.html" import bar as tab_bar with context %}
 {% from "_cards.html" import club as club_cards with context %}
-{% block title %}{{ c.name }} ({{ c.id }}){% endblock %}
+{% block title %}{{ c.name }} ({{ c.id | club_label }}){% endblock %}
 {% block description %}{{ c.name }}: {{ c.members | length }} {{ _("obecnych członków") }}, {{ _("spójność") }} {{ c.cohesion | pct }}, {{ _("skuteczność") }} {{ c.effectiveness | pct }}.{% endblock %}
 {% block main_attrs %} data-pagefind-body{% endblock %}
 {% block content %}
-{{ crumbs(root, [(root ~ "kluby.html", _("Kluby"))], c.id) }}
+{{ crumbs(root, [(root ~ "kluby.html", _("Kluby"))], c.id | club_label) }}
 <h1>{{ c.name }}</h1>
-<p class="muted">{{ c.id }} · {{ _("głosowania od") }} {{ c.first | date_pl }} {{ _("do") }} {{ c.last | date_pl }}{% if not c.current %} · {{ _("klub/koło już nie istnieje") }}{% endif %}</p>
+<p class="muted">{{ c.id | club_label }} · {{ _("głosowania od") }} {{ c.first | date_pl }} {{ _("do") }} {{ c.last | date_pl }}{% if not c.current %} · {{ _("klub/koło już nie istnieje") }}{% endif %}</p>
 
 <div class="grid">
   <div class="card stat"><b>{% if c.members %}<a href="#czlonkowie">{{ c.members | length }}</a>{% else %}0{% endif %}</b>{{ _("obecnych członków") }}</div>
@@ -86,7 +86,7 @@
   <tbody>
   {% for o in c.agreement %}
   <tr>
-    <td style="width:12em"><a href="{{ root }}klub/{{ club_slug(o.club) }}.html">{{ o.club }}</a></td>
+    <td style="width:12em"><a href="{{ root }}klub/{{ club_slug(o.club) }}.html">{{ o.club | club_label }}</a></td>
     <td><div class="bar"><span class="Y" style="width:{{ o.rate * 100 }}%"></span></div></td>
     <td class="num" style="width:5em">{{ o.rate | pct }}</td>
     <td class="num muted" style="width:6em">{{ o.both }} {{ _("gł.") }}</td>
@@ -129,7 +129,7 @@
     <td data-v="{{ r.mp.firstLastName.split()[-1] }}"><a href="{{ root }}posel/{{ r.mp.id }}.html">{{ r.mp.firstLastName }}</a> <span class="badge former">{{ _("były członek") }}</span></td>
     <td style="white-space:nowrap">{% for h in r.history if h.club == c.id %}{{ h["from"] | date_pl }} – {{ h.to | date_pl }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
     {% if not r.mp.active %}<td data-v="~">{{ _("mandat wygasły") }}</td>
-    {% elif r.mp.club %}<td data-v="{{ r.mp.club }}"><a href="{{ root }}klub/{{ club_slug(r.mp.club) }}.html">{{ r.mp.club }}</a></td>
+    {% elif r.mp.club %}<td data-v="{{ r.mp.club }}"><a href="{{ root }}klub/{{ club_slug(r.mp.club) }}.html">{{ r.mp.club | club_label }}</a></td>
     {% else %}<td data-v="~">—</td>{% endif %}
   </tr>
   {% endfor %}

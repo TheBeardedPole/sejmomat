@@ -1129,7 +1129,8 @@ def _env(lang):
     env.filters["ordinal"] = (lambda n: ORDINALS[n - 1] if n <= len(ORDINALS) else f"{n}.") if lang == "pl" else \
         (lambda n: ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"][n - 1] if n <= 10 else f"{n}th")
     env.filters["cap"] = lambda s: s[:1].upper() + s[1:] if s else s   # "minister zdrowia" -> "Minister zdrowia"
-    env.filters["who"] = lambda name: t(name) if name in ("Senat", "(nieustalony)") else name
+    env.filters["who"] = lambda name: t(name) if name in ("Senat", "(nieustalony)") else social.club_label(name)
+    env.filters["club_label"] = social.club_label   # "RozwojPlus" -> "Rozwój Plus", for text, not addresses
     env.globals.update(
         _=t, lang=lang, SITE_URL=SITE_URL, asset_version=asset_version(),
         sitting_name=sitting_name(lang), term_name=f"{TERM}. kadencja" if lang == "pl" else f"{TERM}th term",
@@ -1141,7 +1142,7 @@ def _env(lang):
         VOTE_LABEL=VOTE_LABEL, LINE_LABEL=LINE_LABEL, MAJORITY_LABEL=MAJORITY_LABEL, KIND_LABEL=KIND_LABEL,
         print_url=print_url, pdf_url=pdf_url, act_url=act_url, TERM=TERM,
         post_weight=social.weight, POST_LIMIT=social.LIMIT, CARD_DIR=social.CARD_DIR,
-        static_version=static_version, club_short=social.club_short, transcript_url=committees.transcript_url,
+        static_version=static_version, club_short=social.club_short, CLUB_LABEL=social.CLUB_LABEL, transcript_url=committees.transcript_url,
         QUESTIONS_SHOWN=QUESTIONS_SHOWN, GA_ID=GA_ID, POLISH_ORDINALS=ORDINALS,
     )
     return env, t

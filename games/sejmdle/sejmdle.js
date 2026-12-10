@@ -91,7 +91,7 @@ const compareMps = (guess, target, axis, day) => {
   const gi = axis.indexOf(guess.club), ti = axis.indexOf(target.club);
   return {
     club: {
-      text: guess.club,
+      text: clubShort(guess.club),
       // yellow: the neighbouring club on the left-right axis
       color: guess.club === target.club ? "green" : gi >= 0 && ti >= 0 && Math.abs(gi - ti) === 1 ? "yellow" : "grey",
       // target sits further left (←) or right (→) on the axis; unknown if either is off it
@@ -956,7 +956,7 @@ if (typeof document !== "undefined") (() => {
       const roundPoints = (rs) => Math.max(0, rs.blanks.reduce((t, b) => t + Math.max(0, points(b)), 0) - (rs.who ? 1 : 0));
       const done = (rs) => rs.blanks.every((b) => b.result);
       const pattern = (answer, hint) => [...answer].map((ch, i) => (hint >= 2 && i % 2 === 0) || (hint >= 1 && i === 0) ? ch : "_").join(" ");
-      const whoLine = (w) => `${w.name} (${w.club}), ${dateOf(w.date)} — ${w.topic}`;
+      const whoLine = (w) => `${w.name} (${clubShort(w.club)}), ${dateOf(w.date)} — ${w.topic}`;
       const check = (ri, inputs) => {
         const rs = state.rounds[ri], r = rounds[ri];
         rs.blanks.forEach((b, k) => {

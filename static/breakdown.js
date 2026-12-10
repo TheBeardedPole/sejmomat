@@ -4,6 +4,8 @@
 // and every club's line (dane/posiedzenia/N.json) and the ballots
 // (dane/glosy/N.json). "#posiedzenie-N" in the address opens that sitting.
 (() => {
+  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (window.CLUB_LABEL, from templates/base.html)
+  const clubLabel = (c) => (window.CLUB_LABEL || {})[c] || c;
   const table = document.querySelector(".by-sitting");
   if (!table) return;
   const { kind, id, votes, ballots, mps, root } = table.dataset;
@@ -66,7 +68,7 @@
         el("td", { className: "num", textContent: v.n }), voteCell(s, v), outcomeCell(v),
         el("td", { className: `v-${code}` }, [code === "X" ? flag(L.vote.X) : el("strong", { textContent: L.vote[code] })]),
         el("td", {}, [lineNode(club, line), " ",
-          el("a", { className: "muted", href: clubPage(club, s), textContent: `(${club})` }), " ", rebel ? flag(L.rebel) : null]),
+          el("a", { className: "muted", href: clubPage(club, s), textContent: `(${clubLabel(club)})` }), " ", rebel ? flag(L.rebel) : null]),
       ]));
     }
     if (!rows.length) return [el("p", { className: "muted", textContent: L.none })];

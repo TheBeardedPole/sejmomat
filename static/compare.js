@@ -6,6 +6,8 @@
 // resolution, where "for" keeps the act). The choice is kept in the address:
 // ?a=67-48&b=67-50, and &fa=1 / &fb=0 for a flip set by hand.
 (() => {
+  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (window.CLUB_LABEL, from templates/base.html)
+  const clubLabel = (c) => (window.CLUB_LABEL || {})[c] || c;
   const box = document.getElementById("compare");
   if (!box) return;
   const L = JSON.parse(box.dataset.labels);
@@ -134,7 +136,7 @@
       el("div", { className: "table-scroll" }, el("table", { id: "cmp-clubs" },
         el("thead", {}, el("tr", {}, el("th", {}, L.club), el("th", {}, L.same), el("th", {}, L.different), el("th", {}, L.missing), el("th", {}, L.sameShare))),
         el("tbody", {}, ...[...clubs].sort((x, y) => (y[1].same + y[1].different + y[1].missing) - (x[1].same + x[1].different + x[1].missing))
-          .map(([club, c]) => el("tr", {}, el("td", {}, club), el("td", { textContent: c.same }),
+          .map(([club, c]) => el("tr", {}, el("td", {}, clubLabel(club)), el("td", { textContent: c.same }),
             el("td", { className: c.different ? "v-N" : "", textContent: c.different }), el("td", { className: "v-X", textContent: c.missing }),
             el("td", { textContent: share(c) })))))),
       el("h2", {}, `${L.mps} (${rows.length})`),
@@ -143,7 +145,7 @@
           el("thead", {}, el("tr", {}, el("th", {}, L.mp), el("th", {}, L.club), el("th", {}, `${L.a} (${na})`), el("th", {}, `${L.b} (${nb})`))),
           el("tbody", {}, ...rows.map(({ mp, xa, xb }) => el("tr", {},
             el("td", {}, el("a", { href: `${ROOT}posel/${mp}.html`, textContent: xb.name })),
-            el("td", {}, xa.club === xb.club ? xb.club : `${xa.club} → ${xb.club}`),
+            el("td", {}, xa.club === xb.club ? clubLabel(xb.club) : `${clubLabel(xa.club)} → ${clubLabel(xb.club)}`),
             el("td", { className: `v-${xa.raw}` }, label(xa.raw, fa)),
             el("td", { className: `v-${xb.raw}` }, label(xb.raw, fb)))))))
         : el("p", { className: "muted" }, L.none),

@@ -5,7 +5,7 @@
 {% block title %}{{ _("Poprawki i wnioski zgłoszone przez") }}: {{ clubs.get(name, shown) }}{% endblock %}
 {% block description %}{{ _("Poprawki i wnioski zgłoszone przez") }} {{ clubs.get(name, shown) }}: {{ votes | length }} {{ _("głosowań") }}, {{ n_adopted }} {{ _("przyjęte") }}.{% endblock %}
 {% block content %}
-{{ crumbs(root, [(root ~ "poprawki.html", _("Poprawki"))] + ([(root ~ "klub/" ~ club_slug(name) ~ ".html", name)] if name in clubs else []), _("Zgłoszone poprawki")) }}
+{{ crumbs(root, [(root ~ "poprawki.html", _("Poprawki"))] + ([(root ~ "klub/" ~ club_slug(name) ~ ".html", name | club_label)] if name in clubs else []), _("Zgłoszone poprawki")) }}
 <h1>{{ _("Poprawki i wnioski zgłoszone przez") }}: {{ clubs.get(name, shown) }}</h1>
 {% set here = name %}{% include "_amend_nav.html" %}
 <div class="grid">
