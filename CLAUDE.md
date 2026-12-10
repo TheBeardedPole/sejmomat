@@ -533,6 +533,13 @@ Live on sejmomat.pl:
   `dane/kompas-bezrobotni.json` (1.3 MB, a superset of `dane/kompas.json`, so answers carry over), loaded only when
   picked (`data-src-long`). Checked in Chromium: the reader's answers and every club's cell against the raw ballots,
   flipped questions included; a share link of all 1,082.
+- **Kompas on the account** (branch `kompas-konto`, 10 December 2026): "Zapisz przez Google" on `kompas.html` signs in with
+  the Sejmowa liga's Google login (`fantasy.php?a=login&back=kompas`, back to `kompas.html?konto=zapisz`, which returns the
+  reader to their result) and keeps the answers on the account: `?a=kompas` (GET: user and saved copy; POST `{state}`,
+  checked by `clean_kompas`, or `{state: null}` to remove) in its own file `kompas.json` in the fantasy data folder, removed
+  with the account. Nothing is sent until the reader asks; after that every change is saved (1.5 s debounce, `keepalive` on
+  leaving) and the newer copy (`state.t`) wins when the page opens; a fresh device signing in takes the account's copy.
+  Share links never touch the account. "Usuń z konta" removes it there, the browser keeps its copy. Privacy page updated.
 - **The chamber as a vote** (`static/chamber.js`, styles `.chamber-*` in `static/style.css`, 4 December 2026): the seating
   plan (`dane/sala.json`) with each seat coloured by vote, a tooltip on hover, a click menu (za / przeciw / wstrz. /
   nie gł. / back; a sheet at the bottom on phones, where the plan is 760 px wide and scrolls), a group of seats lit.

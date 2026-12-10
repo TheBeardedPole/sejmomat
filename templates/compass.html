@@ -3,7 +3,8 @@
 {% from "_section_nav.html" import section_nav with context %}
 {# Kompas sejmowy: the reader answers real votes of the term and is matched with the clubs and sitting MPs.
    Everything runs in the browser (static/kompas.js, data dane/kompas.json from sejmomat/kompas.py); answers
-   stay in this browser (localStorage "sejmomat-kompas") or in a share link (#k=…), nothing is sent. #}
+   stay in this browser (localStorage "sejmomat-kompas") or in a share link (#k=…); sent only when the reader
+   keeps them on their account (Google sign-in of Sejmowa liga, data-account: /srv/fantasy.php ?a=kompas). #}
 {% block title %}{{ _("Kompas sejmowy") }}{% endblock %}
 {% block description %}{{ _("Zagłosuj tak jak posłowie w prawdziwych głosowaniach tej kadencji i sprawdź, przy kim usiądziesz w sali Sejmu.") }}{% endblock %}
 {% block content %}
@@ -77,6 +78,9 @@
   .kp-table-wrap { overflow-x: auto; }
   .kp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
   .kp-status { margin: 4px 0; font-size: .9rem; }
+  .kp-account { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0; padding: 10px 14px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: .95rem; }
+  .kp-account[hidden] { display: none; }
   .kp-status:empty { display: none; }
   .kp h2 { margin-top: 26px; }
   .kp-note { font-size: .9rem; max-width: 75ch; }
@@ -94,11 +98,11 @@
 <p>{{ _("Część pytań dotyczy poprawek, także do ustaw budżetowych: przy nich „Tak” oznacza głos za poprawką. Poprawki do budżetu na 2027 rok mają też osobny zestaw, który nie jest częścią wersji krótkiej, średniej ani pełnej.") }}</p>
 <p>{{ _("Każde pytanie ma wyjaśnienie napisane przez AI (model Claude) na podstawie opisu głosowania, projektu lub poprawki: co zmieniało głosowanie i co oznacza „Tak”. Nikt go nie sprawdzał, a wynik głosowania i stanowiska klubów pochodzą z danych Sejmu.") }}</p>
 <p>{{ _("Wersja „Dla bezrobotnych” obejmuje każde głosowanie nad całą ustawą (przy kilku głosowaniach nad tym samym projektem: ostatnie), każdą poprawkę i wniosek mniejszości do ustaw budżetowych, także poprawki Senatu, jeśli mamy ich treść, głosowania nad wetem Prezydenta (bez tych, których ustawa wróciła później jako nowy projekt i była głosowana ponownie), wybór premiera i rządu oraz wotum zaufania i nieufności. Pomija uchwały, wnioski o odrzucenie w pierwszym czytaniu i głosowania proceduralne. Pytania pochodzą wprost z tytułów ustaw i wniosków.") }}</p>
-<p>{{ _("Odpowiedzi zostają tylko w Twojej przeglądarce. Link do udostępnienia zawiera same odpowiedzi, więc nic nie trafia na nasz serwer.") }}</p>
+<p>{{ _("Odpowiedzi zostają w Twojej przeglądarce. Możesz też zapisać je na koncie Google, tym samym co w Sejmowej lidze, by wrócić do nich na innym urządzeniu: wtedy trzymamy je na naszym serwerze, dopóki ich nie usuniesz. Link do udostępnienia zawiera same odpowiedzi.") }}</p>
 {% endcall %}
 <noscript><p>{{ _("Kompas działa w przeglądarce. Włącz JavaScript, by z niego skorzystać.") }}</p></noscript>
 
-<div id="kompas" class="kp js-only" data-src="{{ site_root }}dane/kompas.json" data-src-long="{{ site_root }}dane/kompas-bezrobotni.json" data-sala="{{ site_root }}dane/sala.json" data-root="{{ root }}"
+<div id="kompas" class="kp js-only" data-src="{{ site_root }}dane/kompas.json" data-src-long="{{ site_root }}dane/kompas-bezrobotni.json" data-sala="{{ site_root }}dane/sala.json" data-root="{{ root }}" data-account="{{ site_root }}srv/fantasy.php"
   data-labels="{{ {
     "pick": _("Wybierz długość"), "resume": _("Wróć do swoich odpowiedzi"),
     "len8": _("Dla bezrobotnych"), "longTitle": _("Dla bezrobotnych: wszystkie ważne głosowania"),
@@ -153,6 +157,14 @@
     "restartConfirm": _("Na pewno? Twoje odpowiedzi zostaną usunięte."), "fromLink": _("To wynik z udostępnionego linku."),
     "tooFew": _("Odpowiedz na co najmniej 5 pytań, by zobaczyć wynik."), "error": _("Nie udało się wczytać kompasu."),
     "clubsNote": _("Tylko pytania, przy których klub głosował zgodnie."),
+    "accountPitch": _("Zapisz odpowiedzi na koncie Google, by wrócić do nich na innym urządzeniu."),
+    "accountSignIn": _("Zapisz przez Google"), "accountSave": _("Zapisz odpowiedzi na koncie"),
+    "accountSigned": _("Zalogowano kontem Sejmowej ligi."), "accountSignedNick": _("Zalogowano jako {nick}."),
+    "accountOn": _("Odpowiedzi zapisują się na Twoim koncie."), "accountOnNick": _("Odpowiedzi zapisują się na koncie {nick}."),
+    "accountRemove": _("Usuń z konta"), "accountRemoveConfirm": _("Usunąć odpowiedzi z konta? W tej przeglądarce zostaną."),
+    "accountRemoved": _("Odpowiedzi usunięte z konta. W tej przeglądarce zostały."),
+    "accountFail": _("Nie udało się zapisać odpowiedzi na koncie."),
+    "accountLoginFailed": _("Logowanie się nie udało. Odpowiedzi zostały w tej przeglądarce."),
   } | tojson | forceescape }}">
   <p class="kp-status muted" role="status" aria-live="polite"></p>
   <div class="kp-body"></div>

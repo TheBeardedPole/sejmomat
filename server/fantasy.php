@@ -24,7 +24,10 @@
 //   POST ?a=email    {email, newsletter, reminders}  (sends the confirmation link)
 //   GET  ?a=confirm&t=TOKEN         -> back to liga.html
 //   GET  ?a=unsub&u=UID&s=SIG       -> removes the address
-//   POST ?a=delete                  -> the account, its squads and address, gone
+//   POST ?a=delete                  -> the account, its squads, address and saved Kompas, gone
+//   GET  ?a=kompas                  -> {configured, user: {nick}|null, saved: {state, t}|null}
+//   POST ?a=kompas   {state|null}   -> Kompas sejmowy's answers kept on the account (null: removed)
+//   GET  ?a=login&back=kompas       -> as login, but back to kompas.html (?konto=zapisz) afterwards
 //   GET  ?a=remind&key=CRON_KEY     -> the reminder mail (from a cron job)
 //   POST ?a=newsletter {key, subject, text}  -> a newsletter to those who asked for it
 //
@@ -362,6 +365,33 @@ function unsub_link(string $uid): string {
 
 function league_link(): string { return config()['base'] . 'liga.html'; }
 
+// where a sign-in returns: the league, or Kompas sejmowy (which then saves the reader's answers)
+function back_link(?string $back, string $ok): string {
+    return $back === 'kompas' ? config()['base'] . 'kompas.html?konto=' . $ok : league_link() . ($ok === 'failed' ? '?login=failed' : '');
+}
+
+// Kompas sejmowy's state (static/kompas.js) as the browser keeps it, checked field by field:
+// {len|null, answers: {"sitting-vote": Y|N|A|S}, imp: {"sitting-vote": 1}, i, done, t (ms of the last change)}
+const KOMPAS_MAX = 2000;   // answers kept (the longest set has about 1,100 questions)
+function clean_kompas(mixed $s): ?array {
+    // len null: no set picked (a fresh start, "Zacznij od nowa"), kept so other devices start afresh too
+    if (!is_array($s) || !(($s['len'] ?? null) === null || (is_int($s['len']) && $s['len'] >= 1 && $s['len'] <= 9))) return null;
+    $id = fn($k) => is_string($k) && preg_match('/^\d{1,3}-\d{1,4}$/', $k);
+    $answers = [];
+    foreach ((array)($s['answers'] ?? []) as $k => $a) {
+        if ($id((string)$k) && in_array($a, ['Y', 'N', 'A', 'S'], true)) $answers[(string)$k] = $a;
+    }
+    $imp = [];
+    foreach ((array)($s['imp'] ?? []) as $k => $v) {
+        if ($id((string)$k) && isset($answers[(string)$k])) $imp[(string)$k] = 1;
+    }
+    if (count($answers) > KOMPAS_MAX) return null;
+    $i = is_int($s['i'] ?? null) ? max(0, min(KOMPAS_MAX, $s['i'])) : 0;
+    $t = is_int($s['t'] ?? null) || is_float($s['t'] ?? null) ? (int)$s['t'] : now() * 1000;
+    return ['len' => $s['len'] ?? null, 'answers' => $answers ?: new stdClass(), 'imp' => $imp ?: new stdClass(), 'i' => $i,
+            'done' => (bool)($s['done'] ?? false), 't' => min($t, (now() + 300) * 1000)];
+}
+
 // ---- actions
 
 header('Cache-Control: no-store');
@@ -378,6 +408,7 @@ case 'login': {
     $c = config();
     // on a test machine (config "dev_login", Google client "dev"): straight in as a test player,
     // ?sub=name for another one
+    $back = ($_GET['back'] ?? '') === 'kompas' ? 'kompas' : null;
     if (!empty($c['dev_login']) && ($c['google_id'] ?? '') === 'dev' && in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
         $uid = uid_for('dev|' . preg_replace('/[^a-z0-9]/', '', (string)($_GET['sub'] ?? 'tester')));
         locked_update('users', function ($users) use ($uid) {
@@ -385,13 +416,13 @@ case 'login': {
             return [$users, null];
         });
         start_session($uid);
-        header('Location: ' . league_link(), true, 302);
+        header('Location: ' . back_link($back, 'zapisz'), true, 302);
         exit;
     }
     if (empty($c['google_id'])) fail(503, 'Logowanie nie jest jeszcze skonfigurowane.');
     $state = b64url(random_bytes(16));
     $verifier = b64url(random_bytes(32));
-    set_cookie(LOGIN_COOKIE, seal(['state' => $state, 'v' => $verifier, 'exp' => now() + 600]), now() + 600);
+    set_cookie(LOGIN_COOKIE, seal(['state' => $state, 'v' => $verifier, 'exp' => now() + 600, 'back' => $back]), now() + 600);
     $q = http_build_query([
         'client_id' => $c['google_id'], 'redirect_uri' => $c['base'] . 'srv/fantasy.php', 'response_type' => 'code',
         'scope' => 'openid', 'state' => $state, 'code_challenge' => b64url(hash('sha256', $verifier, true)),
@@ -403,11 +434,11 @@ case 'login': {
 
 case 'callback': {
     $c = config();
-    $back = league_link();
     $login = unseal($_COOKIE[LOGIN_COOKIE] ?? '');
     set_cookie(LOGIN_COOKIE, '', 1);
+    $to = $login['back'] ?? null;
     if (isset($_GET['error']) || !$login || $login['exp'] < now() || !hash_equals($login['state'], (string)($_GET['state'] ?? ''))) {
-        header("Location: $back?login=failed", true, 302);
+        header('Location: ' . back_link($to, 'failed'), true, 302);
         exit;
     }
     // the code for a token, straight from Google over TLS: the ID token it answers with
@@ -423,7 +454,7 @@ case 'callback': {
     $claims = count($parts) === 3 ? json_decode((string)unb64url($parts[1]), true) : null;
     if (!is_array($claims) || ($claims['aud'] ?? '') !== $c['google_id'] || ($claims['exp'] ?? 0) < now()
         || !in_array($claims['iss'] ?? '', ['accounts.google.com', 'https://accounts.google.com'], true) || empty($claims['sub'])) {
-        header("Location: $back?login=failed", true, 302);
+        header('Location: ' . back_link($to, 'failed'), true, 302);
         exit;
     }
     $uid = uid_for((string)$claims['sub']);
@@ -432,7 +463,7 @@ case 'callback': {
         return [$users, null];
     });
     start_session($uid);
-    header("Location: $back", true, 302);
+    header('Location: ' . back_link($to, 'zapisz'), true, 302);
     exit;
 }
 
@@ -683,7 +714,7 @@ case 'unsub': {
 case 'delete': {
     $uid = need_uid();
     body();
-    foreach (['users', 'emails'] as $file) {
+    foreach (['users', 'emails', 'kompas'] as $file) {
         locked_update($file, function ($x) use ($uid) {
             unset($x[$uid]);
             return [$x, null];
@@ -737,6 +768,29 @@ case 'newsletter': {
         if (smtp_send($e['email'], $subject, "$text\n\n--\nNewsletter Sejmowej ligi (sejmomat.pl). Wypisz się:\n$unsub\n", $unsub)) $sent++;
     }
     out(['sent' => $sent]);
+}
+
+// Kompas sejmowy's answers on the account: kept in their own file (not in users.json, which every
+// league request rewrites), saved only once the reader asks (kompas.js sends nothing before that)
+case 'kompas': {
+    $uid = current_uid();
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        $base = ['configured' => !empty(config()['google_id'])];
+        $u = $uid === null ? null : (read_json('users')[$uid] ?? null);
+        if ($u === null) out($base + ['user' => null, 'saved' => null]);
+        out($base + ['user' => ['nick' => $u['nick'] ?? null], 'saved' => read_json('kompas')[$uid] ?? null]);
+    }
+    if ($uid === null) fail(401, 'Zaloguj się.');
+    $b = body();
+    if (!array_key_exists('state', $b)) fail(400, 'state expected');
+    $state = $b['state'] === null ? null : clean_kompas($b['state']);
+    if ($b['state'] !== null && $state === null) fail(400, 'Nieprawidłowe odpowiedzi.');
+    locked_update('kompas', function ($k) use ($uid, $state) {
+        if ($state === null) unset($k[$uid]);
+        else $k[$uid] = ['state' => $state, 't' => $state['t']];
+        return [$k, null];
+    });
+    out(['ok' => true, 't' => $state['t'] ?? null]);
 }
 
 default:

@@ -4,7 +4,9 @@
 // Three nested lengths: tier 1 = the first 30 questions, 2 = 60, 3 = 100; 9 = the 2027 budget amendments;
 // 8 = "dla bezrobotnych", every substantive vote (dane/kompas-bezrobotni.json, loaded when picked). Answers are kept in this
 // browser (localStorage "sejmomat-kompas") and can be shared as a link (#k=<length><one letter a question>);
-// nothing is sent to the server.
+// nothing is sent to the server unless the reader asks to keep them on their account (Google sign-in, the
+// Sejmowa liga's account: server/fantasy.php ?a=kompas); from then on each change is saved there too and the
+// newer copy (state.t, ms of the last change) wins when the page opens.
 (() => {
   const root = document.getElementById("kompas");
   if (!root) return;
@@ -36,7 +38,9 @@
   const blank = () => ({ len: null, answers: {}, imp: {}, i: 0, done: false });
   const save = () => {
     if (fromLink) return;
+    state.t = Date.now();
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage unavailable: answers last for this visit */ }
+    account.changed();
   };
   // a length's questions: the nested versions (1-3) take every tier up to theirs; the budget set (BUDGET) is its own list
   const BUDGET = 9;
@@ -94,6 +98,74 @@
       return whole.length ? whole : entries.filter((e) => e.full.startsWith(q) || e.words.some((w) => w.startsWith(q)));
     };
   };
+
+  // ---- the account: answers kept on the Sejmowa liga's account (Google sign-in), only once the reader asks ----
+  const account = (() => {
+    const API = root.dataset.account;
+    const bar = h("div", { className: "kp-account" });
+    bar.hidden = true;
+    root.insertBefore(bar, body);
+    let me = null;          // ?a=kompas: {configured, user, saved}
+    let on = false;         // saving to the account (the account holds a copy, or the reader just asked)
+    let timer = null, busy = false, again = false;
+    const call = async (method, payload, keepalive = false) => {
+      const r = await fetch(`${API}?a=kompas`, method === "GET" ? { credentials: "same-origin" } : {
+        method: "POST", credentials: "same-origin", keepalive, headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+      });
+      const json = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(json.error || L.accountFail);
+      return json;
+    };
+    const push = async () => {
+      clearTimeout(timer); timer = null;
+      if (!on || fromLink) return;
+      if (busy) { again = true; return; }
+      busy = true;
+      try { await call("POST", { state }); me.saved = { state: { ...state }, t: state.t }; draw(); }
+      catch { status.textContent = L.accountFail; }
+      busy = false;
+      if (again) { again = false; push(); }
+    };
+    const draw = () => {
+      bar.replaceChildren();
+      bar.hidden = !API || !me || !me.configured || fromLink;
+      if (bar.hidden) return;
+      if (!me.user) {
+        const go = h("a", { className: "btn2", href: `${API}?a=login&back=kompas`, textContent: L.accountSignIn });
+        go.onclick = () => { save(); window.smTrack?.("kompas_account", { ui_action: "sign_in" }); };
+        bar.append(h("span", { textContent: L.accountPitch }), go);
+      } else if (!on) {
+        const keep = h("button", { type: "button", className: "btn2", textContent: L.accountSave });
+        keep.onclick = () => { on = true; push(); window.smTrack?.("kompas_account", { ui_action: "save" }); };
+        bar.append(h("span", { textContent: me.user.nick ? fmt(L.accountSignedNick, { nick: me.user.nick }) : L.accountSigned }), keep);
+      } else {
+        const off = h("button", { type: "button", className: "btn2", textContent: L.accountRemove });
+        off.onclick = async () => {
+          if (!confirm(L.accountRemoveConfirm)) return;
+          try { await call("POST", { state: null }); on = false; me.saved = null; draw(); status.textContent = L.accountRemoved; }
+          catch { status.textContent = L.accountFail; }
+        };
+        bar.append(h("span", { textContent: me.user.nick ? fmt(L.accountOnNick, { nick: me.user.nick }) : L.accountOn }), off);
+      }
+    };
+    return {
+      // asked once as the page opens; resolves with the account's copy when it is newer than this browser's
+      load: async () => {
+        if (!API) return null;
+        const q = new URLSearchParams(location.search), ask = q.get("konto");
+        if (ask) { q.delete("konto"); history.replaceState(null, "", location.pathname + (q.toString() ? `?${q}` : "") + location.hash); }
+        if (ask === "failed") status.textContent = L.accountLoginFailed;
+        try { me = await call("GET"); } catch { return null; }
+        on = !!(me.user && (me.saved || ask === "zapisz"));
+        return { newer: me.saved?.state, ask: me.user ? ask : null };
+      },
+      sync: () => { if (on && (!me.saved || me.saved.t !== state.t)) push(); },
+      draw,
+      changed: () => { if (on) { clearTimeout(timer); timer = setTimeout(push, 1500); } },
+      flush: () => { if (timer && on && !fromLink) { clearTimeout(timer); timer = null; call("POST", { state }, true).catch(() => {}); } },
+    };
+  })();
+  addEventListener("pagehide", () => account.flush());
 
   // ---- views ----
   const start = () => {
@@ -676,6 +748,7 @@
     data.questions.forEach((q, k) => idx.set(q.id, k));
   };
   const load = (src) => fetch(src).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const accountReady = location.hash.match(/^#k=/) ? Promise.resolve(null) : account.load();
   // the data a length needs: the long set's file once, the rest is in the main one (the long file holds it too)
   let longFile = null;
   const ready = (len) => {
@@ -695,10 +768,34 @@
       });
     }
     return false;
-  }).then((shown) => {
-    if (shown) return;
+  }).then(async (shown) => {
+    if (shown) { account.draw(); return; }
     try { state = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { state = blank(); }
+    // the account's copy, when it is newer than this browser's (answered on another device); the page waits
+    // for the account at most 2.5 s, else it opens on this browser's answers and the account catches up
+    const acc = await Promise.race([accountReady, new Promise((r) => setTimeout(() => r("late"), 2500))]);
+    const take = (a) => {
+      const theirs = a && a.newer;
+      // after "Zapisz przez Google" this browser's answers are the ones to keep, unless it has none
+      const mine = Object.keys(state.answers || {}).length;
+      const signedIn = a && a.ask === "zapisz";
+      if (theirs && (signedIn ? !mine : (theirs.t || 0) > (state.t || 0))) {
+        state = { ...blank(), ...theirs };
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* this visit only */ }
+        return true;
+      }
+      return false;
+    };
+    if (acc !== "late") take(acc);
     if (state.len && !data.tiers[state.len]) state = blank();
     start();
+    // back from signing in: straight back to the answers or the result the reader left
+    if (acc !== "late" && acc?.ask === "zapisz" && state.len) ready(state.len).then(() => (state.done ? results() : ask()));
+    if (acc === "late") {
+      accountReady.then((a) => {
+        if (take(a) && body.querySelector(".kp-lengths")) start();   // still on the start screen: show the account's answers
+        account.draw(); account.sync();
+      });
+    } else { account.draw(); account.sync(); }
   }).catch(() => { status.textContent = L.error; });
 })();
