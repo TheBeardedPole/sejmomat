@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_macros.html" import how, crumbs, clubs_now %}
+{% from "_section_nav.html" import section_nav with context %}
+{% block title %}{{ _("Okręgi wyborcze") }}{% endblock %}
+{% block description %}{{ _("41 okręgów wyborczych do Sejmu: posłowie, listy i kandydaci w wyborach 15 października 2023.") }}{% endblock %}
+{% block content %}
+{{ crumbs(root, [(root ~ "poslowie.html", _("Posłowie"))], _("Okręgi wyborcze")) }}
+<h1>{{ _("Okręgi wyborcze") }}</h1>
+{{ section_nav("mps", "okregi.html") }}
+{%- set total = districts | sum(attribute="candidates") %}
+<p>{{ _("Sejm wybiera się w 41 okręgach; w wyborach 15 października 2023 startowało w nich") }} {{ total | num }} {{ total | plural(_("kandydat"), _("kandydatów"), _("kandydatów")) }}.
+  {{ _("Strona okręgu pokazuje jego posłów, wyniki list i wszystkich kandydatów.") }}</p>
+<div class="table-scroll">
+<table>
+  <thead><tr>
+    <th class="num" data-sort="num">{{ _("Nr") }}</th>
+    <th data-sort="text">{{ _("Okręg") }}</th>
+    <th data-sort="text">{{ _("Województwo") }}</th>
+    <th class="num" data-sort="num">{{ _("Mandaty") }}</th>
+    <th class="num" data-sort="num">{{ _("Frekwencja") }}</th>
+    <th data-sort="text">{{ _("Najwięcej głosów") }}</th>
+    <th class="num" data-sort="num">{{ _("Kandydaci") }}</th>
+  </tr></thead>
+  <tbody>
+  {% for d in districts %}
+  {%- set top = d.lists[0] %}
+  <tr>
+    <td class="num" data-v="{{ d.num }}">{{ d.num }}</td>
+    <td><a href="{{ root }}okreg/{{ d.num }}.html"><strong>{{ d.name }}</strong></a></td>
+    <td>{{ d.voivodeship }}</td>
+    <td class="num" data-v="{{ d.seats }}">{{ d.seats }}</td>
+    <td class="num" data-v="{{ d.turnout }}">{{ d.turnout | pct }}</td>
+    <td data-v="{{ top.name }}">{{ top.name }} <span class="muted">({{ top.share | pct }})</span></td>
+    <td class="num" data-v="{{ d.candidates }}">{{ d.candidates }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2 id="listy">{{ _("Listy i kluby") }}</h2>
+<p>{{ _("Lista to komitet wyborczy, nie klub: posłowie z jednej listy zasiadają dziś w różnych klubach.") }}</p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>{{ _("Lista") }}</th><th class="num">{{ _("Głosy") }}</th><th class="num">{{ _("Udział") }}</th><th class="num">{{ _("Mandaty") }}</th><th>{{ _("Posłowie z listy dziś") }}</th></tr></thead>
+  <tbody>
+  {% for l in election_lists %}
+  <tr><td>{{ l.name }}{% if not l.passed %} <span class="muted">({{ _("pod progiem") }})</span>{% endif %}</td><td class="num">{{ l.votes | num }}</td><td class="num">{{ l.share | pct }}</td>
+    <td class="num">{{ l.seats or "" }}</td><td>{{ clubs_now(l.clubs, root) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% call how(_("Skąd są dane?")) %}<p>{{ _("Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”). Frekwencja to karty wyjęte z urn wobec liczby uprawnionych do głosowania; udział listy liczymy od głosów ważnych w okręgu.") }}
+  <a href="https://sejmsenat2023.pkw.gov.pl/sejmsenat2023/pl/dane_w_arkuszach" lang="pl">{{ _("Wyniki na stronie PKW") }}</a></p>{% endcall %}
+{% endblock %}

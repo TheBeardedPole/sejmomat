@@ -63,5 +63,19 @@ class Result2023(unittest.TestCase):
         self.assertEqual(sum(f["electedOnNight"] for f in figures.values()), 460)
 
 
+    def test_districts(self):
+        mps = json.loads((DATA / "mps.json").read_text(encoding="utf-8"))
+        ds = election.districts(mps)
+        self.assertEqual([d["num"] for d in ds], list(range(1, 42)))
+        cands = [c for d in ds for l in d["lists"] for c in l["candidates"]]
+        self.assertEqual(len(cands), 6333)
+        for d in ds:
+            self.assertEqual(sum(c["elected"] for l in d["lists"] for c in l["candidates"]), d["seats"])
+        self.assertEqual(len({c["mp"]["id"] for c in cands if c["mp"]}), len([m for m in mps if m.get("numberOfVotes")]))
+
+    def test_display_name(self):
+        self.assertEqual(election.display_name("GĘSICKA-BIAŁY", "Kinga"), "Kinga Gęsicka-Biały")
+        self.assertEqual(election.display_name("CASTAÑEDA TRUJILLO", "Beata"), "Beata Castañeda Trujillo")
+
 if __name__ == "__main__":
     unittest.main()
