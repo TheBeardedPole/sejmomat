@@ -10,6 +10,8 @@
 // own) or "neon": the site's Neon style (static/neon.css) as an image: dark, a faint grid, neon
 // colours, square panels with corner brackets, glowing names, monospace labels and scanlines.
 window.SejmomatCards = (() => {
+  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (window.CLUB_LABEL, from templates/base.html)
+  const clubLabel = (c) => (window.CLUB_LABEL || {})[c] || c;
   const W = 1200, MIN_H = 675, PAD = 64, GAP = 20, FOOT = 132;
   // the palette and type of the look being drawn, set by use() at the start of each image
   const LOOKS = {
@@ -303,7 +305,7 @@ window.SejmomatCards = (() => {
   const sitting = (d, data, photo) => {
     const s = data.sitting;
     const when = s.first.slice(0, 10) === s.last.slice(0, 10) ? date(s.first) : `${date(s.first)} – ${date(s.last)}`;
-    let y = header(d, data, "OSTATNIE POSIEDZENIE SEJMU", [data.club, `${s.sitting}. posiedzenie`, when].filter(Boolean).join(" · "), photo);
+    let y = header(d, data, "OSTATNIE POSIEDZENIE SEJMU", [clubLabel(data.club), `${s.sitting}. posiedzenie`, when].filter(Boolean).join(" · "), photo);
     y = tiles(d, y, [
       [s.total, "głosowań", TEXT], [s.Y, "razy za", YES], [s.N, "razy przeciw", NO],
       [s.A, "razy wstrzymał(a) się", ABSTAIN], [s.X, s.X === s.total ? "opuszczone: wszystkie" : "opuszczonych głosowań", s.X ? ABSTAIN : TEXT],

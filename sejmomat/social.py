@@ -70,6 +70,17 @@ def club_short(club):
     return CLUB_SHORT.get(club, club)
 
 
+# Club ids that cannot be shown as they are (the API's id drops a Polish letter or has an underscore). The site
+# otherwise shows a club by its id; club_label puts these right wherever they stand in a
+# label ("PiS → RozwojPlus", "PiS + RozwojPlus"). Ids stay ids in addresses and data.
+CLUB_LABEL = {"RozwojPlus": "Rozwój Plus", "Konfederacja_KP": "Konfederacja KP"}
+CLUB_LABEL_RE = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, CLUB_LABEL)) + r")(?![\w-])")
+
+
+def club_label(text):
+    return CLUB_LABEL_RE.sub(lambda m: CLUB_LABEL[m.group(1)], text) if isinstance(text, str) else text
+
+
 def weight(text):
     """Length of a post as X counts it: a link is 23, most letters 1, emoji
     and other symbols 2. Every code point of an emoji is counted, so this is

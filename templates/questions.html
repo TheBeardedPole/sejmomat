@@ -54,7 +54,7 @@
   <thead><tr><th data-sort="text">{{ _("Klub") }}</th><th class="num" data-sort="num">{{ _("Interpelacje") }}</th><th class="num" data-sort="num">{{ _("Zapytania") }}</th></tr></thead>
   <tbody>
   {% for c, ni, nz in Q.clubs %}
-  <tr><td><a href="{{ root }}klub/{{ c.slug }}.html#interpelacje">{{ c.id }}</a> <span class="muted">{{ c.name if c.name != c.id }}</span></td>
+  <tr><td><a href="{{ root }}klub/{{ c.slug }}.html#interpelacje">{{ c.id | club_label }}</a> <span class="muted">{{ c.name if c.name != c.id }}</span></td>
     <td class="num" data-v="{{ ni }}">{{ ni }}</td><td class="num" data-v="{{ nz }}">{{ nz }}</td></tr>
   {% endfor %}
   </tbody>
@@ -66,7 +66,7 @@
   <thead><tr><th>{{ _("Poseł") }}</th><th>{{ _("Klub") }}</th><th class="num">{{ _("Interpelacje") }}</th><th class="num">{{ _("Zapytania") }}</th></tr></thead>
   <tbody>
   {% for r in Q.top %}
-  <tr><td><a href="{{ root }}posel/{{ r.mp.id }}.html#interpelacje">{{ r.mp.firstLastName }}</a></td><td>{{ r.mp.club }}</td>
+  <tr><td><a href="{{ root }}posel/{{ r.mp.id }}.html#interpelacje">{{ r.mp.firstLastName }}</a></td><td>{{ r.mp.club | club_label }}</td>
     <td class="num">{{ r.q_stats.int }}</td><td class="num">{{ r.q_stats.zap }}</td></tr>
   {% endfor %}
   </tbody>

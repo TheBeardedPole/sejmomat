@@ -36,7 +36,7 @@
   {% for p in mp_proposers %}{% if loop.index <= 60 %}{% set m = mps.get(p.name) %}
   <tr>
     <td data-v="{{ m.firstLastName.split()[-1] if m else '' }}"><a href="{{ root }}posel/{{ p.name }}.html">{{ m.firstLastName if m else p.name }}</a></td>
-    <td>{{ m.club if m else "" }}</td>
+    <td>{{ m.club | club_label if m else "" }}</td>
     <td class="num" data-v="{{ p.voted }}">{{ p.voted }}</td>
     <td class="num v-Y" data-v="{{ p.adopted }}">{{ p.adopted }}</td>
     <td class="num" data-v="{{ p.adopted / p.voted }}">{{ (p.adopted / p.voted) | pct }}</td>

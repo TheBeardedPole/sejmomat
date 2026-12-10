@@ -54,7 +54,7 @@
       {% if props %}
       <h3>{{ _("Czyje poprawki przeszły?") }} <span class="muted">({{ _("przyjęte / głosowane") }})</span></h3>
       <table class="proposers"><tbody>
-        {% for x in props %}<tr><td>{% if x.proposer in by_proposer %}<a href="{{ root }}poprawki/{{ club_slug(x.proposer) }}.html">{{ x.proposer }}</a>{% else %}{{ x.proposer }}{% endif %}</td><td class="num">{{ x.adopted }} / {{ x.voted }}</td></tr>{% endfor %}
+        {% for x in props %}<tr><td>{% if x.proposer in by_proposer %}<a href="{{ root }}poprawki/{{ club_slug(x.proposer) }}.html">{{ x.proposer | who }}</a>{% else %}{{ x.proposer | who }}{% endif %}</td><td class="num">{{ x.adopted }} / {{ x.voted }}</td></tr>{% endfor %}
       </tbody></table>
       {% endif %}
       <p class="day-actions">
