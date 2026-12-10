@@ -134,7 +134,7 @@
     "flipNote": _("Sejm głosował nad wnioskiem o odrzucenie projektu."),
     "resultTitle": _("Twój wynik"), "clubsTitle": _("Z którym klubem zgadzasz się najczęściej"),
     "basis": _("na podstawie {n} pytań"), "you": _("Ty"), "imgYou": _("Ja"), "independent": _("niezrzeszony"),
-    "hallTitle": _("Twoje miejsce w sali"), "hallTitleLink": _("Miejsce w sali z tego wyniku"),
+    "hallTitle": _("Twoje miejsce w sali"), "rostrum": _("Mównica"), "hallTitleLink": _("Miejsce w sali z tego wyniku"),
     "seatLine": _("Siedzisz obok: {mp} ({club}), zgodność {pct}."), "seatLineLink": _("Miejsce obok: {mp} ({club}), zgodność {pct}."),
     "clubLine": _("Najbliżej do klubu {club} ({pct})."),
     "hallNote": _("Ramka to Twoje miejsce, przerywana czerwona ramka to Twój arcywróg lub Twoja arcywrogini: poseł, który głosował najrzadziej tak jak Ty. Im mocniejszy kolor fotela, tym częściej poseł głosował tak jak Ty."),
@@ -176,5 +176,6 @@
   <p class="kp-status muted" role="status" aria-live="polite"></p>
   <div class="kp-body"></div>
 </div>
+<script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
 <script src="{{ site_root }}static/kompas.js?v={{ static_version('kompas.js') }}" defer></script>
 {% endblock %}

@@ -97,6 +97,7 @@
 {{ for_you("home") }}
 
 {% if not upcoming %}<script src="{{ site_root }}static/yt.js?v={{ static_version('yt.js') }}" defer></script>{% endif %}{# else with the live box #}
+<script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
 <script src="{{ site_root }}static/home.js?v={{ static_version('home.js') }}" defer></script>
 {% endblock %}
 
