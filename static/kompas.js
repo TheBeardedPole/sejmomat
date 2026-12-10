@@ -537,13 +537,8 @@
   // ---- the hall: the reader seated beside the MP who voted most like them ----
   let plan;
   const loadPlan = () => plan ??= fetch(root.dataset.sala).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  // the plan's geometry at a given width (the screen's SVG and the image share it)
-  const geom = (p, W, padX, padTop, padBottom) => {
-    const xs = p.seats.map((s) => s[0]), ys = p.seats.map((s) => s[1]);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const unit = (W - 2 * padX) / (x1 - x0);
-    return { X: (x) => padX + (x - x0) * unit, Y: (y) => padTop + (y - y0) * unit / p.aspect, H: Math.round((y1 - y0) * unit / p.aspect + padTop + padBottom) };
-  };
+  // the plan's geometry at a given width (static/hall.js; the screen's SVG and the image share it)
+  const geom = (p, W, padX, padTop, padBottom) => SejmHall.geometry(p, { width: W, padX, padTop, padBottom });
   // a seat's strength: how often its MP voted like the reader, stretched between the lowest and highest
   // agreement in the hall so the difference shows; an MP with too few questions in common stays faint
   const shader = (scores) => {
@@ -567,13 +562,13 @@
   document.addEventListener("pointerdown", (e) => { lastPointer = e.pointerType; if (!tip.contains(e.target) && !e.target.closest?.(".kp-hall-plan a")) hideTip(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
   const showTip = (a, m, d, mark, withLink) => {
-    const rows = [h("b", { textContent: m.n }), h("span", { className: "muted", textContent: clubName(m.c) })];
+    const rows = [h("strong", { textContent: m.n }), h("span", { className: "muted", textContent: clubName(m.c) })];
     if (mark) rows.unshift(h("span", { className: `kp-tip-mark ${mark[0]}`, textContent: mark[1] }));
     rows.push(d ? h("span", {}, [h("strong", { textContent: `${Math.round(d.pct * 100)}%` }), ` ${L.tipAgree} · ${fmt(L.basis, { n: d.cnt })}`])
       : h("span", { className: "muted", textContent: L.tipFew }));
     if (d && d.rank) rows.push(h("span", { className: "muted", textContent: fmt(L.tipRank, { rank: d.rank, of: d.of }) }));
     if (withLink) rows.push(h("a", { href: a.getAttribute("href"), textContent: L.tipLink }));
-    tip.replaceChildren(...rows);
+    tip.replaceChildren(SejmHall.card(Number(a.dataset.mp), rows));
     tip.classList.toggle("open", withLink);
     tip.hidden = false;
     const r = a.getBoundingClientRect(), w = tip.offsetWidth, hgt = tip.offsetHeight;
@@ -583,15 +578,19 @@
     tipFor = a;
   };
   const hallSvg = (p, scores, info, best, foe, detail = new Map()) => {
-    const W = 1000, G = geom(p, W, 16, 40, 16), shade = shader(scores);
-    const g = svg("svg", { viewBox: `0 0 ${W} ${G.H}`, class: "kp-hall-plan", role: "img", "aria-label": L.hallTitle });
-    for (const [x, y, id] of p.seats) {
-      const mp = id ? Number(id) : null, m = mp && info.get(mp);
-      const r = svg("rect", { x: (G.X(x) - SEAT / 2).toFixed(1), y: (G.Y(y) - SEAT / 2).toFixed(1), width: SEAT, height: SEAT, rx: 3 });
-      if (!m) { r.setAttribute("class", "free"); g.append(r); continue; }
+    // the seats and the rostrum (static/hall.js), 40 on top for the "Ty" label over a front seat; each MP's seat a link
+    const shade = shader(scores);
+    const { svg: g, rects, G } = SejmHall.draw(p, { padTop: 40, size: SEAT, className: "kp-hall-plan", label: L.hallTitle,
+      rostrumLabel: L.rostrum, has: (mp) => info.has(mp) });
+    for (const r of rects) {
+      if (!r.dataset.mp) continue;
+      const mp = Number(r.dataset.mp), m = info.get(mp);
       r.style.fill = clubVar(m.c);
       r.style.fillOpacity = shade(mp);
-      const a = svg("a", { href: `${SITE}posel/${mp}.html`, "aria-label": m.n }, [r]);
+      const a = svg("a", { href: `${SITE}posel/${mp}.html`, "aria-label": m.n });
+      a.dataset.mp = mp;
+      r.replaceWith(a);
+      a.append(r);
       const mark = best && mp === best.i ? ["you", L.you] : foe && mp === foe.i ? ["foe", foeWord(foe)] : null;
       const show = (link) => showTip(a, m, detail.get(mp), mark, link);
       a.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") show(false); });
@@ -603,18 +602,19 @@
         e.preventDefault();
         show(true);
       });
-      g.append(a);
     }
     // a marked seat: a ring and a label on a pill, above the seat (the nemesis's below, so the two never meet)
     const mark = (m, label, colour, cls, above) => {
       const s = m && seatOf(p, m.i);
       if (!s) return;
       const cx = G.X(s[0]), cy = G.Y(s[1]);
-      const up = above ? cy > 44 : cy > G.H - 30, ty = up ? cy - 22 : cy + 34;
       const w = label.length * 8 + 18;
+      const up = above ? cy > 44 : cy > G.H - 34 * G.rostrum.s - 30 || clearsRostrum(G, cx, cy + 34, w), ty = up ? cy - 22 : cy + 34;
       g.append(svg("g", { class: cls }, [
-        svg("rect", { x: cx - SEAT / 2 - 5, y: cy - SEAT / 2 - 5, width: SEAT + 10, height: SEAT + 10, rx: 6, fill: "none", stroke: colour, "stroke-width": 4, ...(cls === "foe" ? { "stroke-dasharray": "4 3" } : {}) }),
-        svg("rect", { x: cx - w / 2, y: ty - 15, width: w, height: 21, rx: 10.5, fill: colour }),
+        // colours inline: the plan's own rule for its seats (.sala-plan rect) would outrank attributes
+        svg("rect", { x: cx - SEAT / 2 - 5, y: cy - SEAT / 2 - 5, width: SEAT + 10, height: SEAT + 10, rx: 6,
+          style: `fill: none; stroke: ${colour}; stroke-width: 4${cls === "foe" ? "; stroke-dasharray: 4 3" : ""}` }),
+        svg("rect", { x: cx - w / 2, y: ty - 15, width: w, height: 21, rx: 10.5, style: `fill: ${colour}; stroke: none` }),
         svg("text", { x: cx, y: ty, "text-anchor": "middle" }, document.createTextNode(label)),
       ]));
     };
@@ -622,6 +622,8 @@
     mark(best, L.you, "var(--accent)", "you", true);
     return g;
   };
+  // a label at (cx, y), w wide, would cover the rostrum (static/hall.js) under the front rows' middle
+  const clearsRostrum = (G, cx, y, w) => Math.abs(cx - G.rostrum.cx) < 75 * G.rostrum.s + w / 2 && y > G.rostrum.cy - 30 * G.rostrum.s;
   // the MP who voted least like the reader: arcywróg or arcywrogini by the MP's first name (the build's "f")
   const foeWord = (m) => (m.f ? L.foeF : L.foeM);
   const clubName = (c) => (data.clubs.find((k) => k.id === c) || { name: c === "niez." ? L.independent : c }).name;
@@ -691,10 +693,11 @@
       d.strokeStyle = colour; d.lineWidth = 5; d.setLineDash(dashed ? [6, 4] : []);
       d.beginPath(); d.roundRect(cx - seat / 2 - 6, cy - seat / 2 - 6, seat + 12, seat + 12, 7); d.stroke(); d.setLineDash([]);
       d.font = font(800, 24);
-      const tw = d.measureText(label).width + 28, ty = above ? cy - 30 : cy + 52;
+      const tw = d.measureText(label).width + 28, ty = above || clearsRostrum(G, cx, cy + 52, tw) ? cy - 30 : cy + 52;
       d.fillStyle = colour; d.beginPath(); d.roundRect(cx - tw / 2, ty - 26, tw, 36, 18); d.fill();
       d.fillStyle = "#ffffff"; d.textAlign = "center"; d.fillText(label, cx, ty); d.textAlign = "left";
     };
+    SejmHall.drawRostrum(d, G, { colour: C.muted, label: L.rostrum, font: font(600, Math.round(15 * G.rostrum.s)) });
     marker(r.foe, r.foe ? foeWord(r.foe) : "", v("--n"), false, true);
     marker(r.best, L.imgYou, C.accent, true, false);   // the image speaks as the reader ("Ja"), the page to them ("Ty")
     // the MP beside the reader, and the closest clubs

@@ -822,7 +822,6 @@ if (typeof document !== "undefined") (() => {
   // kept in this browser (a setting, like the theme).
   let sala = null;
   const loadSala = () => sala ??= fetch(home.dataset.sala).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const FOTO = (home.dataset.sala || "").replace(/dane\/sala\.json$/, "static/foto/");
   const SALA_KEY = "sejmomat-sala";
   const readSala = () => {
     try {
@@ -881,41 +880,8 @@ if (typeof document !== "undefined") (() => {
     const saved = readSala();
     let view = VIEWS.some((v) => v[0] === saved.view) ? saved.view : VIEWS[0][0];
 
-    const xs = plan.seats.map((p) => p[0]), ys = plan.seats.map((p) => p[1]);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const W = 1000, pad = 16, unit = (W - 2 * pad) / (x1 - x0);
-    const H = Math.round((y1 - y0) * unit / plan.aspect + 2 * pad + 34);
-    const X = (x) => pad + (x - x0) * unit, Y = (y) => pad + (y - y0) * unit / plan.aspect;
-    const NS = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.setAttribute("class", "sala-plan");
-    svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", L.salaLabel);
-    const size = 13;
-    const rects = plan.seats.map(([x, y, mp]) => {
-      const r = document.createElementNS(NS, "rect");
-      r.setAttribute("x", (X(x) - size / 2).toFixed(1));
-      r.setAttribute("y", (Y(y) - size / 2).toFixed(1));
-      r.setAttribute("width", size);
-      r.setAttribute("height", size);
-      r.setAttribute("rx", 3);
-      if (mp && plan.mps[mp]) r.dataset.mp = mp;
-      svg.append(r);
-      return r;
-    });
-    // the rostrum, in front of the front rows' middle
-    const front = Math.max(...plan.seats.filter((p) => Math.abs(p[0] - (x0 + x1) / 2) < (x1 - x0) * 0.08).map((p) => p[1]));
-    const cx = W / 2, cy = Y(front) + 26;
-    const rost = document.createElementNS(NS, "path");
-    rost.setAttribute("d", `M ${cx - 70} ${cy + 8} Q ${cx} ${cy - 22} ${cx + 70} ${cy + 8}`);
-    rost.setAttribute("class", "sala-rostrum");
-    const rl = document.createElementNS(NS, "text");
-    rl.setAttribute("x", cx);
-    rl.setAttribute("y", cy + 26);
-    rl.setAttribute("class", "sala-rostrum-label");
-    rl.textContent = L.rostrum;
-    svg.append(rost, rl);
+    // the seats and the rostrum (static/hall.js); a seat with no MP in office is free
+    const { svg, rects } = SejmHall.draw(plan, { label: L.salaLabel, rostrumLabel: L.rostrum, has: (mp) => Boolean(plan.mps[mp]) });
 
     const MARK = 4;   // a topic score this high or more is marked (lower ones named on hover only)
     const topicScore = (mp) => Math.max(0, ...[...on].map((id) => plan.active[id]?.[mp] || 0));
@@ -1104,8 +1070,6 @@ if (typeof document !== "undefined") (() => {
       const m = plan.mps[mp];
       const tm = mine.filter((id) => plan.active[id]?.[mp]);
       const v = VIEWS.find((x) => x[0] === view);
-      const photo = el("img", { className: "sala-tip-photo", src: `${FOTO}${mp}.jpg`, alt: "", width: 55, height: 68 });
-      photo.addEventListener("error", () => { if (!photo.dataset.api) { photo.dataset.api = "1"; photo.src = home.dataset.photo.replace("{id}", mp); } else photo.remove(); });
       const lines = [el("strong", { textContent: m[0] }),
         el("span", { className: "muted", textContent: [m[1] === "niez." ? L.independent : m[2], m[3] && `${L.district} ${m[3]}`].filter(Boolean).join(" · ") })];
       if (v[2] !== undefined) lines.push(el("span", { className: "sala-tip-fig", textContent: `${v[1]}: ${v[3](m[v[2]])}${view === "rebels" ? ` (${m[7]})` : ""}` }));
@@ -1120,7 +1084,7 @@ if (typeof document !== "undefined") (() => {
       // a card opened by a tap or the search has its own close button
       const close = pin && el("button", { type: "button", className: "icon-btn sala-tip-close", ariaLabel: L.salaClose, title: L.salaClose }, iconSvg(ICON.close, 16));
       if (close) close.addEventListener("click", (e) => { e.stopPropagation(); unpin(); });
-      tip.replaceChildren(photo, el("div", { className: "sala-tip-text" }, lines), ...(close ? [close] : []));
+      tip.replaceChildren(SejmHall.card(mp, lines), ...(close ? [close] : []));
       tip.classList.toggle("pinned", pin);
       const b = r.getBoundingClientRect(), host = wrap.getBoundingClientRect();
       tip.hidden = false;

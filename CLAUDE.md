@@ -424,6 +424,9 @@ Live on sejmomat.pl:
   anything it could not place; redo it when the Sejm publishes a new plan), MPs with a score of 4 or more
   in the reader's topics marked in three strengths (`interests.scored_mps`), the rest named on hover;
   foldable, the choice kept in localStorage (`sejmomat-sala`).
+  Every plan of the real seats is drawn by `static/hall.js` (`SejmHall`: geometry, seats, the Mównica, the MP card
+  with photo): the home page, `static/chamber.js` (Co gdyby?, Przewiduj) and the Kompas (page and share image); each
+  page adds its own colours, hover and taps, and loads hall.js before its script (`data-term` for the photo fallback).
 - **Support window** (`static/app.js` showSupport): once a day after 3 minutes on the site with consent
   (time counted in `sejmomat-support`), after 3 minutes on one page without it (nothing stored); the
   monthly support against the tiers (150, 200, 550 zł) from `static/wsparcie.json`, edited by hand
