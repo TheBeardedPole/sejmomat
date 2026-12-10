@@ -35,7 +35,7 @@
 <div class="card amendment{% if it.recommendation %} rec-{{ it.recommendation }}{% endif %}" id="{{ id }}">
   <h3 style="margin-top:0"><a href="#{{ id }}">{{ _(KIND_LABEL[kind]) }} {{ _("nr") }} {{ it.number }}</a></h3>
   <p class="muted">
-    {% if it.authors %}{{ _("Zgłaszający") }}: {{ it.authors | join(", ") }}{% endif %}
+    {% if it.authors %}{{ _("Zgłaszający") }}: {{ it.authors | join(", ") | club_label }}{% endif %}
     {% if it.recommendation %} · {{ _("rekomendacja komisji") }}: <strong>{{ _(it.recommendation) }}</strong>{% endif %}
   </p>
   <div class="text" lang="pl">{{ it.text }}</div>

@@ -23,7 +23,7 @@
 {% macro amendment_summary(v) -%}
 {% set a = v.amendments[0] %}
 {% if a and a.item %}
-<span class="muted"> · {{ a.item.authors | join(", ") }}{% if a.item.recommendation %} · {{ _("komisja") }}: {{ _(a.item.recommendation) }}{% endif %}</span>
+<span class="muted"> · {{ a.item.authors | join(", ") | club_label }}{% if a.item.recommendation %} · {{ _("komisja") }}: {{ _(a.item.recommendation) }}{% endif %}</span>
 <div class="snippet">{{ a.item.text | truncate(180) }}</div>
 {% endif %}
 {%- endmacro %}

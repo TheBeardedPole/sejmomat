@@ -51,7 +51,7 @@
   <h3 style="margin-top:0">{{ _(KIND_LABEL[a.kind]) }} {{ _("nr") }} {{ a.number }}</h3>
   {% if a.item %}
     <p class="muted">
-      {% if a.item.authors %}{{ _("Zgłaszający") }}: {{ a.item.authors | join(", ") }}{% endif %}
+      {% if a.item.authors %}{{ _("Zgłaszający") }}: {{ a.item.authors | join(", ") | club_label }}{% endif %}
       {% if a.item.recommendation %} · {{ _("rekomendacja komisji") }}: <strong>{{ _(a.item.recommendation) }}</strong>{% endif %}
       {% if a.source %} · {{ print_link(a.source, root, printed, anchor(a.kind, a.number), _("druk nr") ~ " " ~ a.source) }} (<a href="{{ print_url(a.source) }}">{{ _("oficjalnie") }}</a>){% endif %}
     </p>

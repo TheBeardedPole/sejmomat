@@ -44,7 +44,7 @@
     <ol>
       {% for it in g["items"] %}{% set id = anchor(g.kind, it.number) %}
       <li>
-        <div class="head"><a href="{{ root }}druk/{{ g.print }}.html#{{ id }}">{{ _(KIND_LABEL[g.kind]) }} {{ _("nr") }} {{ it.number }}</a>{% if it.authors %} · {{ it.authors | join(", ") }}{% endif %}{% if it.recommendation %} · {{ _("rekomendacja komisji") }}: <strong>{{ _(it.recommendation) }}</strong>{% endif %}</div>
+        <div class="head"><a href="{{ root }}druk/{{ g.print }}.html#{{ id }}">{{ _(KIND_LABEL[g.kind]) }} {{ _("nr") }} {{ it.number }}</a>{% if it.authors %} · {{ it.authors | join(", ") | club_label }}{% endif %}{% if it.recommendation %} · {{ _("rekomendacja komisji") }}: <strong>{{ _(it.recommendation) }}</strong>{% endif %}</div>
         <p class="text" lang="pl">{{ it.text | truncate(400) }}</p>
       </li>
       {% endfor %}
