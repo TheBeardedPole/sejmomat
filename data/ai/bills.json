@@ -2449,5 +2449,20 @@
   "insufficient": false,
   "model": "Claude Sonnet 5.5",
   "date": "2026-12-10"
+ },
+ "3413": {
+  "summary": "Projekt złożyli posłowie (przedstawicielem wnioskodawców jest poseł Michał Pyrzyk). Zmienia on ustawę z 13 lipca 2023 r., która zliberalizowała amatorskie poszukiwania zabytków z użyciem detektorów metali. Zamiast natychmiastowego zgłoszenia w aplikacji wprowadza potwierdzenie zgłoszenia przez wojewódzkiego konserwatora zabytków i możliwość sprzeciwu. Autorzy wskazują, że obecne przepisy zagrażają zabytkom i mogą generować bardzo wysokie koszty dla budżetu państwa.",
+  "points": [
+   "Poszukiwania będzie można zacząć po potwierdzeniu zgłoszenia przez wojewódzkiego konserwatora zabytków (WKZ) albo po upływie 21 dni roboczych bez jego sprzeciwu. Sprzeciw jest możliwy, gdy teren jest objęty zakazem, wykracza poza zgodę właściciela lub poszukiwania zagrażają zabytkowi. Zgłaszający ma 7 dni na rezygnację albo żądanie decyzji, a WKZ wydaje ją w 14 dni.",
+   "Poszukiwania mogą trwać najwyżej 30 dni. Zgłoszenie musi zawierać numer działki ewidencyjnej oraz elektroniczną kopię pisemnej zgody właściciela i posiadacza nieruchomości. Z listy oświadczeń znikają oświadczenie o pełnoletności i zobowiązanie do zgłaszania znalezisk.",
+   "Zakaz poszukiwań obejmie obszar w odległości mniejszej niż 100 metrów od zabytków wpisanych do rejestru lub ujętych w ewidencji (zamiast 10 metrów). Z katalogu zakazanych obszarów znika teren ze Znakiem Dziedzictwa Europejskiego, a przepisy o miejscach pochówku zostają doprecyzowane (cmentarze i groby wojenne).",
+   "Nagrody pieniężne za zabytki archeologiczne dostaną tylko osoby, które odkryły je podczas robót lub znalazły przypadkiem, do 30-krotności przeciętnego wynagrodzenia, nie mniej niż jedna dziesiąta wartości zabytku. Nie dostaną jej osoby z wykształceniem archeologicznym ani uczestnicy badań archeologicznych. Nagrody przyznaje w drodze decyzji minister kultury.",
+   "Poszukiwacze zabytków archeologicznych o szczególnej wartości mogą dostać tylko dyplom, przyznawany przez WKZ z urzędu lub na wniosek. Zgłoszenia znalezisk i trzech lub więcej przedmiotów z 100 m2 trzeba robić przez aplikację ze współrzędnymi GPS, a WKZ ma niezwłocznie dokonać oględzin (zamiast 6 dni).",
+   "Kary: grzywna, ograniczenie wolności lub do 2 lat więzienia za poszukiwania bez zgłoszenia, a do 3 lat za poszukiwania na terenach zakazanych. Przepisy o poszukiwaniach na morzu obejmą też sprzęt do nurkowania. Minister kultury ma prowadzić rejestr poszukiwań. Wejście w życie przesunięto na 1 stycznia 2028 r., a limit wydatków na lata 2028 do 2037 wynosi 153 958 574 zł, z mechanizmem korygującym."
+  ],
+  "who": "Projekt dotyczy najbardziej osób amatorsko poszukujących zabytków z użyciem detektorów metali, wojewódzkich konserwatorów zabytków oraz właścicieli nieruchomości, na których prowadzi się poszukiwania.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-10"
  }
 }
