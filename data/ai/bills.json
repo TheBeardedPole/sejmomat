@@ -2435,5 +2435,19 @@
   "insufficient": false,
   "model": "Claude Sonnet 5.5",
   "date": "2026-12-10"
+ },
+ "3409": {
+  "summary": "Grupa posłów X kadencji Sejmu złożyła wniosek o wyrażenie wotum nieufności wobec Ministra Rolnictwa i Rozwoju Wsi Stefana Krajewskiego. W druku nie ma uzasadnienia, więc nie wiadomo, jakie zarzuty stawiają wnioskodawcy.",
+  "points": [
+   "Wniosek dotyczy wyrażenia wotum nieufności wobec jednego ministra: Ministra Rolnictwa i Rozwoju Wsi Stefana Krajewskiego.",
+   "Posłowie powołują się na art. 159 ust. 1 Konstytucji RP oraz art. 116 Regulaminu Sejmu.",
+   "Wniosek jest datowany na 26 listopada 2026 r. i skierowany do Marszałka Sejmu Włodzimierza Czarzastego.",
+   "Wnioskodawców w pracach nad wnioskiem ma reprezentować posłanka Anna Gembicka.",
+   "Pod wnioskiem podpisało się wielu posłów, a druk zawiera ich listę. Tekst nie podaje przyczyn wniosku ani terminu głosowania."
+  ],
+  "who": "Wniosek dotyczy przede wszystkim Ministra Rolnictwa i Rozwoju Wsi Stefana Krajewskiego, bo od decyzji Sejmu zależy, czy zachowa stanowisko.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-10"
  }
 }
