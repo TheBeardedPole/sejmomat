@@ -122,7 +122,7 @@
             ...["Y", "N", "A", "X"].map((k) => el("button", { type: "button", className: `v-${k}`, textContent: L[k], onclick: () => setClub(k) })),
             el("button", { type: "button", textContent: L.restoreClub, onclick: () => setClub("R") }));
           const list = el("td", { colSpan: 6 }, flip, el("div", { className: "sim-mps" }, ...mine
-            .sort(([a], [b]) => (names[a] || "").split(" ").at(-1).localeCompare((names[b] || "").split(" ").at(-1)))
+            .sort(([a], [b]) => (names[a] || "").split(" ").at(-1).localeCompare((names[b] || "").split(" ").at(-1), "pl"))
             .map(([mp, c]) => {
               const w = was.get(mp) === "X" ? why(mp) : null;
               return el("button", {

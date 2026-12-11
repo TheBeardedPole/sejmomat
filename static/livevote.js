@@ -77,7 +77,7 @@
     table.append(tbody);
 
     const rebels = rows.flatMap((r) => r.rebels.map(([b, k]) => ({ b, k, club: r.club, line: r.line })))
-      .sort((a, b) => a.club.localeCompare(b.club) || a.b.lastName.localeCompare(b.b.lastName));
+      .sort((a, b) => a.club.localeCompare(b.club, "pl") || a.b.lastName.localeCompare(b.b.lastName, "pl"));
     box.replaceChildren(
       el("div", { className: "crumbs" }, el("a", { href: `${ROOT}posiedzenie/${sitting}.html`, textContent: `${sitting}. ${L.sitting}` }),
         ` · ${L.vote} ${v.votingNumber} · ${date(v.date)}`),

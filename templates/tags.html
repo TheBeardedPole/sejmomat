@@ -14,7 +14,7 @@
 <p>{{ _("Tematy opisują w kilku słowach, czego dotyczy projekt. Nadaje je redakcja serwisu na podstawie tytułów i opisów projektów z API Sejmu.") }}</p>
 {% if tag_index %}
 <ul class="tag-index">
-  {% for t in tag_index | sort(attribute="tag") %}
+  {% for t in tag_index | sort_pl(attribute="tag") %}
   <li><a class="tag" href="{{ root }}temat/{{ t.slug }}.html" lang="pl">{{ t.tag }}</a> <span class="muted">{{ t.bills | length + t.votes | length }}</span></li>
   {% endfor %}
 </ul>

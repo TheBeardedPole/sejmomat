@@ -125,7 +125,7 @@
     }
     const total = (k) => [...clubs.values()].reduce((t, c) => t + c[k], 0);
     const share = (c) => c.same + c.different ? `${((c.same / (c.same + c.different)) * 100).toFixed(1).replace(".", ",")}%` : "—";
-    rows.sort((x, y) => x.xb.club.localeCompare(y.xb.club) || x.xb.name.split(" ").at(-1).localeCompare(y.xb.name.split(" ").at(-1)));
+    rows.sort((x, y) => x.xb.club.localeCompare(y.xb.club, "pl") || x.xb.name.split(" ").at(-1).localeCompare(y.xb.name.split(" ").at(-1), "pl"));
     result.replaceChildren(
       el("div", { className: "grid", style: "margin-top:16px" },
         el("div", { className: "card stat" }, el("b", { textContent: total("same") }), L.same),

@@ -22,6 +22,7 @@ import re
 from collections import Counter
 
 
+from .collation import polish_key
 from .config import DATA
 from .refs import prints_in_title
 
@@ -239,7 +240,7 @@ def _assemble(active, qs, ballots):
         clubs.append({"id": club, "name": club_short(club), "size": size, "pos": pos})
     mps = [{"i": i, "n": m["firstLastName"], "c": m.get("club") or "niez.", "d": m.get("districtNum"), "f": female(m["firstLastName"]),
             "pos": "".join(b.get(i, "-") for b in ballots)}
-           for i, m in sorted(active.items(), key=lambda x: (x[1].get("lastName") or "", x[1]["firstLastName"]))]
+           for i, m in sorted(active.items(), key=lambda x: (polish_key(x[1].get("lastName")), polish_key(x[1]["firstLastName"])))]
     return clubs, mps
 
 

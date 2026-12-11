@@ -10,6 +10,7 @@ from functools import cache
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from .collation import polish_key, sort_pl, surname_key
 from . import absences, election, factions, mandates, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
 from .facts import facts
 from .stats import compute as compute_voting_stats
@@ -212,7 +213,7 @@ def build_context():
             "election": elections.get(mp_id),
             "mandate": seat_changes.get(mp_id, {}),
         })
-    mp_rows.sort(key=lambda r: r["mp"]["firstLastName"].split()[-1])
+    mp_rows.sort(key=lambda r: surname_key(r["mp"]["firstLastName"]))   # Polish order: Ł after L, not after Ż
 
     sign_index = authors.name_index(mps)
     bill_rows = []
@@ -934,7 +935,7 @@ def build_committees(mp_rows, bill_of_print, bill_by_root):
                         if bill:
                             m["bill_lines"].setdefault(bill, text)
         members = sorted(((by_id[x["id"]], x["function"]) for x in c["members"] if x["id"] in by_id),
-                         key=lambda rf: (rank(rf[1]), rf[0]["mp"]["firstLastName"].split()[-1]))
+                         key=lambda rf: (rank(rf[1]), surname_key(rf[0]["mp"]["firstLastName"])))
         for r, function in members:
             r["committees"].append({"code": code, "name": c["name"], "function": function})
         held = [m for m in reversed(ms) if m["status"] == "FINISHED"]
@@ -952,8 +953,8 @@ def build_committees(mp_rows, bill_of_print, bill_by_root):
     for b in bill_by_root.values():
         b.get("committee_meetings", []).sort(key=lambda cm: (cm[1]["date"], cm[1]["start"] or ""), reverse=True)
     for r in mp_rows:
-        r["committees"].sort(key=lambda x: (rank(x["function"]), x["name"]))
-    rows.sort(key=lambda c: ({"stała": 0, "nadzwyczajna": 1, "śledcza": 2}.get(c["type"], 3), c["name"]))
+        r["committees"].sort(key=lambda x: (rank(x["function"]), polish_key(x["name"])))
+    rows.sort(key=lambda c: ({"stała": 0, "nadzwyczajna": 1, "śledcza": 2}.get(c["type"], 3), polish_key(c["name"])))
     return rows
 
 
@@ -1126,6 +1127,7 @@ def _env(lang):
     )
     t = translator(lang)
     env.filters["date_pl"] = date_fmt(lang)
+    env.filters["sort_pl"] = sort_pl   # names in Polish order (sejmomat/collation.py)
     env.filters["lower_first"] = lambda s: s[:1].lower() + s[1:] if s else s   # "Zmarł" mid-sentence
     env.filters["pct"] = pct_fmt(lang)
     env.filters["date_range"] = date_range_fmt(lang)
@@ -1436,7 +1438,7 @@ def run():
                 for r in ctx["mp_rows"] if r["mp"].get("active")]
     tier_clubs = sorted({m["c"] for m in tier_mps}, key=lambda c: (c == "niez.", -sum(m["c"] == c for m in tier_mps)))
     (SITE / "dane" / "tierlista.json").write_text(json.dumps(
-        {"term": TERM, "mps": sorted(tier_mps, key=lambda m: (m["s"], m["n"])),
+        {"term": TERM, "mps": sorted(tier_mps, key=lambda m: (polish_key(m["s"]), polish_key(m["n"]))),
          "clubs": [[c, "Niezrzeszeni" if c == "niez." else club_short(c)] for c in tier_clubs]},
         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 

@@ -10,7 +10,7 @@
   {{ _("Na stronie każdego posła: grafiki do udostępnienia z podsumowaniem kadencji i ostatniego posiedzenia.") }}</p>
 {% set club_pages = club_rows | map(attribute="id") | list %}
 {% set current_clubs = club_rows | selectattr("members") | map(attribute="id") | list %}
-{% set districts = mp_rows | map(attribute="mp") | selectattr("districtName") | map(attribute="districtName") | unique | sort %}
+{% set districts = mp_rows | map(attribute="mp") | selectattr("districtName") | map(attribute="districtName") | unique | sort_pl %}
 {#- a town finds the MPs of its constituency (sejmomat/places.py, static/app.js) #}
 {% set district_names = {} %}{% for r in mp_rows if r.mp.districtNum %}{% set _x = district_names.update({r.mp.districtNum: r.mp.districtName}) %}{% endfor %}
 <div class="filters" id="mp-filters" data-places="{{ places | tojson | forceescape }}" data-population="{{ population | tojson | forceescape }}" data-district-names="{{ district_names | tojson | forceescape }}"

@@ -36,6 +36,7 @@ import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+from .collation import polish_key
 from .config import CACHE, DATA, ROOT, TERM
 
 START = date(2026, 10, 18)   # the first day of the weekly club and minister posts
@@ -50,12 +51,6 @@ ORDER = DATA / "posts_order.json"
 OUT = Path(__file__).resolve().parent.parent / "posts"
 CLUB_DAY, MINISTER_DAY = 3, 6   # days of the series' week (0-6)
 MIN_QUESTIONS = 100   # ministers with fewer questions are not featured
-_ALPHABET = "aąbcćdeęfghijklłmnńoóprsśtuvwxyzźż"
-
-
-def polish_key(text):
-    """Sort key in Polish alphabetical order (ą after a, ł after l, …)."""
-    return [(_ALPHABET.index(ch) if ch in _ALPHABET else 100 + ord(ch)) for ch in (text or "").lower()]
 
 
 def order(mp_rows):

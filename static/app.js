@@ -1,6 +1,8 @@
 // Click a <th data-sort> to sort its table; numeric cells use data-v. The
 // header's text goes into a button so the keyboard can sort too, and
 // aria-sort tells screen readers which column the rows follow.
+// Text in Polish alphabetical order (Ł after L, not after Ż; numbers inside text by value).
+const POLISH = new Intl.Collator("pl", { numeric: true });
 document.querySelectorAll("th[data-sort]").forEach((th) => {
   const btn = Object.assign(document.createElement("button"), { type: "button", className: "sort-btn" });
   btn.append(...th.childNodes);
@@ -16,11 +18,11 @@ document.querySelectorAll("th[data-sort]").forEach((th) => {
     const key = (tr) => {
       const td = tr.children[idx];
       const v = td.dataset.v ?? td.textContent.trim();
-      return th.dataset.sort === "num" ? parseFloat(v) || 0 : v.toLowerCase();
+      return th.dataset.sort === "num" ? parseFloat(v) || 0 : v;
     };
     const rows = [...body.rows].sort((a, b) => {
       const x = key(a), y = key(b);
-      return (x > y ? 1 : x < y ? -1 : 0) * (asc ? 1 : -1);
+      return (typeof x === "number" ? x - y : POLISH.compare(x, y)) * (asc ? 1 : -1);
     });
     rows.forEach((r) => body.appendChild(r));
   });
