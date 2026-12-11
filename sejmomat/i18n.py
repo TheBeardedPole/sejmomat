@@ -1267,7 +1267,7 @@ EN = {
     "MOJA ANTYTEZA": "MY ANTITHESIS",
     "W Sejmie siedzę obok: {mp} ({club}). Moja antyteza: {foe} ({foeClub}). Sprawdź, gdzie Ty usiądziesz:": "In the Sejm I sit beside {mp} ({club}). My antithesis: {foe} ({foeClub}). Find your own seat:",
     "Ramka to Twoje miejsce, przerywana czerwona ramka to Twoja antyteza: poseł, który głosował najrzadziej tak jak Ty. Im mocniejszy kolor fotela, tym częściej poseł głosował tak jak Ty.": "The frame is your seat; the dashed red frame is your antithesis, the MP who voted least often as you did. The stronger a seat's colour, the more often that MP voted as you did.",
-    "To tylko zabawa, nie ocena posła: to osoba, która w Twoich odpowiedziach głosowała najrzadziej tak jak Ty.": "Just for fun, not a judgement of the MP: this is the person who voted least often as you did on your answers.",
+    "To tylko zabawa – arcywróg jest dla heheszków. Nie bierzcie tego na poważnie.": "Just for fun: the arch-enemy is only a joke. Don't take it seriously.",
     "Zamiast „Arcywróg” pisz „Moja antyteza”": "Say “My antithesis” instead of “Arch-enemy”",
     "Wróć do „Arcywróg”": "Back to “Arch-enemy”",
     "Arcywrogini": "Arch-enemy",

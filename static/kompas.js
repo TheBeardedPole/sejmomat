@@ -24,7 +24,7 @@
     lineLink: L.antiLineLink || "Antyteza: {mp} ({club}), zgodność {pct}.", img: L.antiImg || "MOJA ANTYTEZA",
     share: L.shareTextAnti || "W Sejmie siedzę obok: {mp} ({club}). Moja antyteza: {foe} ({foeClub}). Sprawdź, gdzie Ty usiądziesz:",
     hall: L.hallNoteAnti || "Ramka to Twoje miejsce, przerywana czerwona ramka to Twoja antyteza: poseł, który głosował najrzadziej tak jak Ty. Im mocniejszy kolor fotela, tym częściej poseł głosował tak jak Ty.",
-    note: L.foeNote || "To tylko zabawa, nie ocena posła: to osoba, która w Twoich odpowiedziach głosowała najrzadziej tak jak Ty.",
+    note: L.foeNote || "To tylko zabawa – arcywróg jest dla heheszków. Nie bierzcie tego na poważnie.",
     toAnti: L.toAnti || "Zamiast „Arcywróg” pisz „Moja antyteza”", toFoe: L.toFoe || "Wróć do „Arcywróg”",
   };
   const SITE = root.dataset.root || "";
@@ -379,8 +379,8 @@
     }
     if (foe) {
       const tpl = anti ? (fromLink ? A.lineLink : A.line) : fromLink ? (foe.f ? L.foeLineLinkF : L.foeLineLinkM) : foe.f ? L.foeLineF : L.foeLineM;
-      body.append(h("p", { className: "kp-seat kp-foe" }, rich(tpl, { mp: foe.n, club: clubName(foe.c), pct: `${Math.round(foe.pct * 100)}%` })),
-        h("p", { className: "muted kp-note kp-foe-note", textContent: A.note }));
+      body.append(h("p", { className: "kp-seat kp-foe" }, rich(tpl, { mp: foe.n, club: clubName(foe.c), pct: `${Math.round(foe.pct * 100)}%` })));
+      if (!anti) body.append(h("p", { className: "muted kp-note kp-foe-note", textContent: A.note }));   // the note is about the arcywróg
     }
     const hallBox = h("div", { className: "kp-hall" });
     body.append(hallBox, h("p", { className: "muted kp-note", textContent: anti ? A.hall : L.hallNote }));
