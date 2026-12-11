@@ -14,6 +14,19 @@
   const body = root.querySelector(".kp-body");
   const status = root.querySelector(".kp-status");
   const KEY = "sejmomat-kompas";
+  // "Moja antyteza" in place of "Arcywróg" / "Arcywrogini", the reader's choice at the end of the result, kept in
+  // this browser. The labels come from the page (compass.html); the Polish ones stand in until it is rebuilt.
+  const ANTI_KEY = "sejmomat-kompas-antyteza";
+  let anti = false;
+  try { anti = localStorage.getItem(ANTI_KEY) === "1"; } catch { /* the default */ }
+  const A = {
+    word: L.antiWord || "Antyteza", line: L.antiLine || "Moja antyteza: {mp} ({club}), zgodność {pct}.",
+    lineLink: L.antiLineLink || "Antyteza: {mp} ({club}), zgodność {pct}.", img: L.antiImg || "MOJA ANTYTEZA",
+    share: L.shareTextAnti || "W Sejmie siedzę obok: {mp} ({club}). Moja antyteza: {foe} ({foeClub}). Sprawdź, gdzie Ty usiądziesz:",
+    hall: L.hallNoteAnti || "Ramka to Twoje miejsce, przerywana czerwona ramka to Twoja antyteza: poseł, który głosował najrzadziej tak jak Ty. Im mocniejszy kolor fotela, tym częściej poseł głosował tak jak Ty.",
+    note: L.foeNote || "To tylko zabawa, nie ocena posła: to osoba, która w Twoich odpowiedziach głosowała najrzadziej tak jak Ty.",
+    toAnti: L.toAnti || "Zamiast „Arcywróg” pisz „Moja antyteza”", toFoe: L.toFoe || "Wróć do „Arcywróg”",
+  };
   const SITE = root.dataset.root || "";
   const h = (tag, props = {}, children = []) => {
     const node = Object.assign(document.createElement(tag), props);
@@ -365,11 +378,12 @@
       body.append(h("p", { className: "kp-seat" }, line));
     }
     if (foe) {
-      body.append(h("p", { className: "kp-seat kp-foe" }, rich(fromLink ? (foe.f ? L.foeLineLinkF : L.foeLineLinkM) : foe.f ? L.foeLineF : L.foeLineM,
-        { mp: foe.n, club: clubName(foe.c), pct: `${Math.round(foe.pct * 100)}%` })));
+      const tpl = anti ? (fromLink ? A.lineLink : A.line) : fromLink ? (foe.f ? L.foeLineLinkF : L.foeLineLinkM) : foe.f ? L.foeLineF : L.foeLineM;
+      body.append(h("p", { className: "kp-seat kp-foe" }, rich(tpl, { mp: foe.n, club: clubName(foe.c), pct: `${Math.round(foe.pct * 100)}%` })),
+        h("p", { className: "muted kp-note kp-foe-note", textContent: A.note }));
     }
     const hallBox = h("div", { className: "kp-hall" });
-    body.append(hallBox, h("p", { className: "muted kp-note", textContent: L.hallNote }));
+    body.append(hallBox, h("p", { className: "muted kp-note", textContent: anti ? A.hall : L.hallNote }));
     loadPlan().then((p) => {
       if (!p) { hallBox.remove(); return; }
       hallBox.replaceChildren(hallSvg(p, scores, info, best, foe, detail));
@@ -390,7 +404,7 @@
     const getFile = () => filePromise ??= blobFile().catch(() => null);
     const canCopyImage = !!(navigator.clipboard?.write && window.ClipboardItem);
     if (navigator.share || canCopyImage) getFile();
-    const text = () => best && foe ? fmt(foe.f ? L.shareTextF : L.shareTextM, { mp: best.n, club: clubName(best.c), foe: foe.n, foeClub: clubName(foe.c) }) : L.shareTextPlain;
+    const text = () => best && foe ? fmt(anti ? A.share : foe.f ? L.shareTextF : L.shareTextM, { mp: best.n, club: clubName(best.c), foe: foe.n, foeClub: clubName(foe.c) }) : L.shareTextPlain;
     if (navigator.share) {
       const nat = h("button", { type: "button", className: "btn", textContent: L.shareNative });
       nat.onclick = async () => {
@@ -526,6 +540,19 @@
       fromLink = false; state = blank(); save(); history.replaceState(null, "", location.pathname); status.textContent = ""; start();
     };
     act.append(again);
+    // "Arcywróg" or "Moja antyteza": the whole result (and the image) switches, the reader stays where they are
+    if (foe) {
+      const sw = h("button", { type: "button", className: "btn2", textContent: anti ? A.toFoe : A.toAnti });
+      sw.onclick = () => {
+        anti = !anti;
+        try { localStorage.setItem(ANTI_KEY, anti ? "1" : "0"); } catch { /* this visit only */ }
+        const y = scrollY;
+        results();
+        scrollTo(0, y);
+        window.smTrack?.("kompas_foe_word", { ui_value: anti ? "antyteza" : "arcywrog" });
+      };
+      act.append(sw);
+    }
     body.append(act);
   };
   // a result opened from a link becomes the reader's own once they carry on with it
@@ -630,7 +657,7 @@
   // a label at (cx, y), w wide, would cover the rostrum (static/hall.js) under the front rows' middle
   const clearsRostrum = (G, cx, y, w) => Math.abs(cx - G.rostrum.cx) < 75 * G.rostrum.s + w / 2 && y > G.rostrum.cy - 30 * G.rostrum.s;
   // the MP who voted least like the reader: arcywróg or arcywrogini by the MP's first name (the build's "f")
-  const foeWord = (m) => (m.f ? L.foeF : L.foeM);
+  const foeWord = (m) => (anti ? A.word : m.f ? L.foeF : L.foeM);
   const clubName = (c) => (data.clubs.find((k) => k.id === c) || { name: c === "niez." ? L.independent : c }).name;
   // text with its {fields} in bold
   const rich = (tpl, vars) => tpl.split(/(\{\w+\})/).filter(Boolean).map((part) => {
@@ -674,7 +701,9 @@
     const CARD = 230, FOE = r.foe ? 56 : 0, H = G.H + 24 + CARD + FOE + 40 + FOOT;
     const term = data.term || 10;
     const [photo, logo] = await Promise.all([
-      r.best ? loadImg(`https://api.sejm.gov.pl/sejm/term${term}/MP/${r.best.i}/photo-mini`, true) : null,
+      // the site's copy of the photo (static/foto, also while the Sejm's API is down), else the API's
+      r.best ? loadImg(`${SITE}${document.documentElement.lang === "en" ? "../" : ""}static/foto/oryginalne/${r.best.i}.jpg`, false)
+        .then((img) => img || loadImg(`https://api.sejm.gov.pl/sejm/term${term}/MP/${r.best.i}/photo-mini`, true)) : null,
       loadImg(`${SITE}${document.documentElement.lang === "en" ? "../" : ""}static/logo-white.png`, false),
     ]);
     const c = Object.assign(document.createElement("canvas"), { width: W, height: H });
@@ -738,7 +767,7 @@
       d.fillStyle = C.surface; d.strokeStyle = C.line; d.lineWidth = 2;
       d.beginPath(); d.roundRect(PAD, fy, W - 2 * PAD, 44, 12); d.fill(); d.stroke();
       d.fillStyle = v("--n"); d.beginPath(); d.arc(PAD + 24, fy + 22, 7, 0, 7); d.fill();
-      d.fillStyle = C.muted; const foeHead = r.foe.f ? L.imgFoeF : L.imgFoeM;
+      d.fillStyle = C.muted; const foeHead = anti ? A.img : r.foe.f ? L.imgFoeF : L.imgFoeM;
       d.font = font(700, 18); d.fillText(foeHead, PAD + 42, fy + 29);
       const lx = PAD + 50 + d.measureText(foeHead).width;
       d.fillStyle = C.text; d.font = font(700, 22);

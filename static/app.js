@@ -372,6 +372,23 @@ const ROOT = (document.querySelector(".brand")?.getAttribute("href") || "index.h
 const COFFEE_URL = "https://buycoffee.to/sejmomat?tab=subs";
 // ROOT is the language root ("" or "en/" level); the games live at the site root.
 const SITE_ROOT = LANG === "en" ? `${ROOT}../` : ROOT;
+
+// ---- a notice across the site, e.g. while the Sejm's API is down: static/komunikat.json, edited by hand (a push
+// publishes it in a minute, no rebuild): {"pl": "…", "en": "…", "until": "YYYY-MM-DD"}, shown at the top of every
+// page to the end of "until"; empty texts show nothing
+(async () => {
+  try {
+    const r = await fetch(`${SITE_ROOT}static/komunikat.json`, { cache: "no-cache" });
+    if (!r.ok) return;
+    const n = await r.json();
+    const text = n[LANG] || n.pl;
+    const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw" }).format(new Date());
+    if (!text || (n.until && today > n.until)) return;
+    const box = Object.assign(document.createElement("p"), { className: "site-notice", textContent: text });
+    box.setAttribute("role", "status");
+    document.querySelector("main.wrap")?.prepend(box);
+  } catch { /* no notice */ }
+})();
 const T = {
   pl: {
     privacy: "Prywatność", consentSettings: "Ustawienia zgody", stats: "Statystyki", contents: "Spis treści", articles: "Artykuły",

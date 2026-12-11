@@ -182,7 +182,8 @@
     mps: async () => {
       const rows = await mpsReady();
       const [fa, a] = mpField(L.first), [fb, b] = mpField(L.second);
-      const side = (m) => ({ ...m, sub: short(m.club), photo: dialog.dataset.photo.replace("{id}", m.id) });
+      const side = (m) => ({ ...m, sub: short(m.club), photo: dialog.dataset.photo.replace("{id}", m.id),
+        photoApi: dialog.dataset.photoApi?.replace("{id}", m.id) });
       const go = () => {
         const ma = a.value.trim() && findMp(rows, a.value), mb = b.value.trim() && findMp(rows, b.value);
         if ((a.value.trim() && !ma) || (b.value.trim() && !mb)) return clear(L.noMp);

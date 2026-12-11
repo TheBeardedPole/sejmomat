@@ -1021,3 +1021,7 @@ details.how .how-body p:last-child { margin-bottom: 0; }
 .kp-answers .kp-N { background: #b3261e; border-color: #b3261e; color: #fff; }
 .kp-answers .kp-A { background: #b35900; border-color: #b35900; color: #fff; }
 .kp-answers .kp-Y:hover, .kp-answers .kp-N:hover, .kp-answers .kp-A:hover { filter: brightness(1.12); }
+
+/* the notice across the site (static/komunikat.json, static/app.js) */
+.site-notice { margin: 12px 0 4px; padding: 10px 14px; border-left: 4px solid var(--a); border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--a) 12%, var(--bg, transparent)); color: var(--text); font-size: .95rem; line-height: 1.45; max-width: 75ch; }

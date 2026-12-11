@@ -54,8 +54,8 @@
                      "nextPlenary": _("Najbliższe posiedzenie Sejmu"),
                      "schedule": _("Harmonogram transmisji"), "check": _("Sprawdź transmisje Sejmu"),
                      "none": _("Nie mamy obecnie potwierdzonego terminu następnej transmisji."),
-                     "error": _("Nie udało się sprawdzić statusu transmisji."),
-                     "errorNote": _("Nie pokazujemy statusu, którego nie możemy potwierdzić."),
+                     "error": _("API Sejmu nie odpowiada."),
+                     "errorNote": _("Bez niego nie sprawdzimy, czy trwa transmisja. Spróbujemy ponownie za 2 minuty."),
                      "retry": _("Spróbuj ponownie"), "unfold": _("Szczegóły"), "fold": _("Zwiń")} | tojson | forceescape }}">
     <p class="k wg-kicker">{{ icon_tv() }}{{ _("Transmisja") }}</p>
     <p class="wg-sub js-only">{{ _("Sprawdzamy, czy trwa transmisja…") }}</p>

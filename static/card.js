@@ -111,6 +111,8 @@ window.SejmomatCards = (() => {
     img.onerror = () => resolve(null);
     img.src = src;
   });
+  // an MP's photo: the site's copy (static/foto/oryginalne), else the Sejm's API (an MP without a copy)
+  const photoOf = async (m) => (await loadPhoto(m.photo)) || (m.photoApi && m.photoApi !== m.photo ? loadPhoto(m.photoApi) : null);
   const loadPhoto = (src) => new Promise((resolve) => {
     if (!src) return resolve(null);
     const img = new Image();
@@ -356,7 +358,7 @@ window.SejmomatCards = (() => {
   const mp = async (data, kind, look = "") => {
     await use(look);
     const [canvas, d] = blank();
-    const [photo, logo] = await Promise.all([loadPhoto(data.photo), loadLogo(data.logo)]);
+    const [photo, logo] = await Promise.all([photoOf(data), loadLogo(data.logo)]);
     const y = (kind === "sitting" ? sitting : term)(d, data, photo);
     return footer(canvas, y, logo);
   };
@@ -433,7 +435,7 @@ window.SejmomatCards = (() => {
   const compareMps = async (a, b, logoSrc, look = "") => {
     await use(look);
     const [canvas, d] = blank();
-    const [pa, pb, logo] = await Promise.all([loadPhoto(a.photo), loadPhoto(b.photo), loadLogo(logoSrc)]);
+    const [pa, pb, logo] = await Promise.all([photoOf(a), photoOf(b), loadLogo(logoSrc)]);
     let y = pair(d, "PORÓWNANIE POSŁÓW · X KADENCJA", a, b, [pa, pb]);
     y = versus(d, y, [
       ["udział w głosowaniach", a.turnout, b.turnout, pct],

@@ -1,0 +1,5 @@
+{
+ "pl": "API Sejmu nie działa od rana 11 grudnia. Dane na Sejmomacie są z nocy z 10 na 11 grudnia. Zaktualizujemy je, gdy API wróci. Zdjęcia posłów pokazujemy z naszego serwera.",
+ "en": "The Sejm's API has been down since the morning of 11 December. Sejmomat's data is from the night of 10 to 11 December. We will update it once the API is back. MPs' photos are served from our own server.",
+ "until": "2026-12-18"
+}

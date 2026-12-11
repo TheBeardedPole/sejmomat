@@ -13,9 +13,11 @@
 {% block content %}
 {{ crumbs(root, [(root ~ "poslowie.html", _("Posłowie"))], r.mp.firstLastName) }}
 <div class="mp-head">
-  {# photo served by the Sejm's API, not copied to this site #}
-  <img class="mp-photo{% if (r.mandate.ended or {}).deceased %} deceased{% endif %}" src="https://api.sejm.gov.pl/sejm/term{{ TERM }}/MP/{{ r.mp.id }}/photo" alt="{{ r.mp.firstLastName }}"
-       width="96" height="120" fetchpriority="high" referrerpolicy="no-referrer">
+  {# the site's copy of the Sejm's photo (static/foto/oryginalne, tools/photos.py), so it shows while the API is down;
+     an MP without one (most who left before the copies were made) gets the API's #}
+  <img class="mp-photo{% if (r.mandate.ended or {}).deceased %} deceased{% endif %}" src="{{ site_root }}static/foto/oryginalne/{{ r.mp.id }}.jpg" alt="{{ r.mp.firstLastName }}"
+       width="96" height="120" fetchpriority="high" referrerpolicy="no-referrer"
+       onerror="this.onerror=null;this.src='https://api.sejm.gov.pl/sejm/term{{ TERM }}/MP/{{ r.mp.id }}/photo'">
   <div>
 <h1>{{ r.mp.firstLastName }}</h1>
 <p class="muted"><a href="{{ root }}klub/{{ club_slug(r.mp.club) }}.html">{{ clubs.get(r.mp.club, r.mp.club | club_label) }}</a>{% if r.mp.districtName %} · {% if r.election %}<a href="{{ root }}okreg/{{ r.mp.districtNum }}.html">{{ _("okręg") }} {{ r.mp.districtName }}</a>{% else %}{{ _("okręg") }} {{ r.mp.districtName }}{% endif %}{% endif %}

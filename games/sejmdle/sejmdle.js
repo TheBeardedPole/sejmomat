@@ -372,7 +372,10 @@ if (typeof document !== "undefined") (() => {
   const PAGES = { posel: "zgadnij-posla", przeszlo: "czy-przeszlo", kim: "kim-jestem", prezydium: "prezydium",
     siatka: "siatka", uzupelnij: "uzupelnij-slowo", twarze: "twarze-w-minute" };
   const GAME = meta("sejmdle-game", "");
-  const PHOTO = (id) => `https://api.sejm.gov.pl/sejm/term10/MP/${id}/photo`;
+  // the site's copy of the photo (static/foto/oryginalne; the game's pages are one folder down), so it shows
+  // while the Sejm's API is down; an MP without one gets the API's (photoFallback, as the img's onerror)
+  const PHOTO = (id) => `../static/foto/oryginalne/${id}.jpg`;
+  const photoFallback = (id) => function () { this.onerror = null; this.src = `https://api.sejm.gov.pl/sejm/term10/MP/${id}/photo`; };
   // One set of puzzles a day, the same for everyone, picked from the date
   // plus this round number (raise ROUND to deal everyone a fresh set). Every
   // day since FIRST_DAY can be played from the archive (?dzien=YYYY-MM-DD);
@@ -510,7 +513,7 @@ if (typeof document !== "undefined") (() => {
   const mpLink = (mp) => h("a", { href: `${SITE}posel/${mp.id}.html`, textContent: mp.name });
   const voteLink = (v, text) => h("a", { href: `${SITE}glosowanie/${v.s}-${v.n}.html`, textContent: text });
   const mpCard = (mp) => h("div", { className: "card reveal" }, [
-    h("img", { className: "photo", src: PHOTO(mp.id), alt: mp.name, referrerPolicy: "no-referrer" }),
+    h("img", { className: "photo", src: PHOTO(mp.id), alt: mp.name, referrerPolicy: "no-referrer", onerror: photoFallback(mp.id) }),
     h("div", {}, [
       h("p", {}, [h("strong", {}, [mpLink(mp)])]),
       h("p", { className: "muted", textContent: `${mp.clubName} · okręg ${mp.district} (${mp.voivodeship})` }),
@@ -733,7 +736,7 @@ if (typeof document !== "undefined") (() => {
         ? h("ul", { className: "committees" }, committees.map((c) => h("li", { textContent: c })))
         : "Nie zasiadam w żadnej komisji sejmowej.")],
       ["Klub", () => mp.clubName],
-      ["Zdjęcie", () => h("img", { className: "photo", src: PHOTO(mp.id), alt: "Zdjęcie posła", referrerPolicy: "no-referrer" })],
+      ["Zdjęcie", () => h("img", { className: "photo", src: PHOTO(mp.id), alt: "Zdjęcie posła", referrerPolicy: "no-referrer", onerror: photoFallback(mp.id) })],
     ].filter(keep);
     const max = HINTS.length + 1;
     const saved = load("kim");
@@ -830,7 +833,7 @@ if (typeof document !== "undefined") (() => {
           ...s.cats.map((c) => h("span", { className: "slot-cond" }, [c.label, c.detail ? h("small", { textContent: c.detail }) : null]))] : [];
         if (mp) {
           return h("div", { className: "slot filled" }, [...conditions,
-            h("img", { className: "thumb", src: PHOTO(mp.id), alt: "", referrerPolicy: "no-referrer" }),
+            h("img", { className: "thumb", src: PHOTO(mp.id), alt: "", referrerPolicy: "no-referrer", onerror: photoFallback(mp.id) }),
             h("span", { className: "slot-name" }, [over ? mpLink(mp) : mp.name]),
             h("span", { className: `pts ${rarityTier(points[i])}`, textContent: points[i],
               title: `Punkty popularności: ${votes(mp)} głosów w wyborach` })]);

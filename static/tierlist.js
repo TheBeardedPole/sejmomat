@@ -30,7 +30,9 @@
     return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.25 ? "#1d1d1f" : "#ffffff";
   };
   let data, byId, state, selected = null, fromLink = false;
-  const photo = (id) => `https://api.sejm.gov.pl/sejm/term${data.term}/MP/${id}/photo-mini`;
+  // the site's copy of each sitting MP's photo (static/foto, tools/photos.py): same-origin, so the PNG can be drawn
+  // with it, and it shows while the Sejm's API is down
+  const photo = (id) => `${root.dataset.root || ""}${document.documentElement.lang === "en" ? "../" : ""}static/foto/${id}.jpg`;
   const clubName = (c) => (data.clubs.find((x) => x[0] === c) || [c, c])[1];
   const clubVar = (c) => `var(--c-${{ "Polska2050-TD": "Polska2050", "niez.": "other" }[c] || c}, var(--c-other))`;
   const today = new Date();
