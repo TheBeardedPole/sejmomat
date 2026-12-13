@@ -31,8 +31,13 @@
     if (!r.ok) throw new Error(r.status);
     return r.json();
   };
-  const listOf = (s) => lists.get(s) || lists.set(s, get(`${API}/${s}`).then((vs) => vs.sort((a, b) => a.votingNumber - b.votingNumber))).get(s);
-  const voteOf = (s, n) => full.get(`${s}-${n}`) || full.set(`${s}-${n}`, get(`${API}/${s}/${n}`)).get(`${s}-${n}`);
+  // a failed load is forgotten, so the next try fetches again
+  const keep = (map, key, make) => {
+    if (!map.has(key)) map.set(key, make().catch((e) => { map.delete(key); throw e; }));
+    return map.get(key);
+  };
+  const listOf = (s) => keep(lists, s, () => get(`${API}/${s}`).then((vs) => vs.sort((a, b) => a.votingNumber - b.votingNumber)));
+  const voteOf = (s, n) => keep(full, `${s}-${n}`, () => get(`${API}/${s}/${n}`));
 
   const q = new URLSearchParams(location.search);
   const parse = (x) => (x || "").match(/^(\d+)-(\d+)$/)?.slice(1).map(Number);

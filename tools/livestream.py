@@ -932,6 +932,13 @@ def holding(overlay, title, at, until, out):
             proc.kill()
 
 
+def speaker_stats(m):
+    """The figures on a speaker's card, [label, value] (also tools/cards_pdf.py, so its preview matches)."""
+    pct = lambda x: f"{(x or 0) * 100:.1f}%".replace(".", ",")   # noqa: E731
+    return [["frekwencja", pct(m.get("turnout"))], ["wyłamania", pct(m.get("brokeLineRate"))],
+            ["interpelacje", str(m.get("questions", 0))], ["zmiany klubu", str(m.get("clubSwitches", 0))]]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--at", help='replay from this Warsaw time, e.g. "2026-10-22 17:40"')
@@ -1191,9 +1198,7 @@ def main():
         return {"kind": "mp", "mp": m["id"], "name": m["name"], "club": m.get("club") or "niez.", "title": "Na mównicy",
                 "district": district_of(m["id"]), "role": gov_roles.get(str(m["id"])),
                 "value": m.get("speeches") or 0, "unit": "wystąpień w kadencji",
-                "stats": [["frekwencja", f"{m.get('turnout', 0) * 100:.1f}%".replace(".", ",")],
-                          ["wyłamania", f"{(m.get('brokeLineRate') or 0) * 100:.1f}%".replace(".", ",")], ["interpelacje", str(m.get("questions", 0))],
-                          ["zmiany klubu", str(m.get("clubSwitches", 0))]]}
+                "stats": speaker_stats(m)}
 
     # a past day (--transcript): who spoke when, from the transcript, instead of reading the screen
     transcript = load_transcript(start.date().isoformat()) if args.transcript else []

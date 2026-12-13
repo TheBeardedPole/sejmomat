@@ -194,6 +194,8 @@ tbody tr:hover { background: var(--accent-bg); box-shadow: inset 3px 0 var(--mag
 .tab-bar a { font-family: var(--nx-mono); font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; }
 .tab-bar a[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); text-shadow: var(--text-glow); box-shadow: 0 8px 12px -10px var(--accent); }
 .stat b, .wg-stats .st b { font-family: var(--nx-mono); font-weight: 700; color: var(--accent); text-shadow: var(--text-glow); font-variant-numeric: tabular-nums; }
+/* a figure toned as a vote (za, przeciw, wstrzymał się, nie głosował) keeps its colour */
+.stat b.v-Y { color: var(--y); } .stat b.v-N { color: var(--n); } .stat b.v-A { color: var(--a); } .stat b.v-X { color: var(--x); }
 
 /* ---------- the home page's last / now / next ---------- */
 .wg { border-color: var(--line); background: var(--line); }

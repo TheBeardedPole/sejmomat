@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_section_nav.html" import section_nav with context %}
 {% from "_macros.html" import how %}
 {% from "_macros.html" import result_badge, counts, crumbs %}
 {% set S = voting_stats %}
@@ -50,6 +51,7 @@
                    "between": _("koalicja i opozycja głosowały tak samo"), "margin": _("przewaga"), "count": _("głosowań"),
                    "outside": _("Poza wykresem: {a} głosowań przyjętych z zapasem ponad 40 głosów i {b} upadłych, którym zabrakło ponad 40.")} | tojson | forceescape }}">
 <h1>{{ _("Statystyki głosowań") }}</h1>
+{{ section_nav("bills", "statystyki.html") }}
 <p>{{ _("Każda kropka to poseł, kolor to jego klub; im bliżej siebie, tym podobniej głosują.") }}</p>
 {% call how(_("Jak powstaje mapa?")) %}<p>{{ _("Linie łączą każdego posła z pięcioma, z którymi najczęściej głosuje tak samo, i przyciągają ich do siebie, więc grupy, które głosują podobnie, zbijają się w skupiska. Kliknięcie klubu w legendzie wyróżnia go na wszystkich mapach.") }}</p>{% endcall %}
 

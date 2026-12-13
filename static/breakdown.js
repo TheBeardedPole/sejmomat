@@ -29,8 +29,10 @@
   let names = null;
   const load = (s) => {
     if (!loaded.has(s)) {
+      // a failed load is forgotten, so the next try fetches again
       loaded.set(s, Promise.all([json(votes.replace("{s}", s)), json(ballots.replace("{s}", s)),
-        kind === "club" ? (names ??= json(mps)) : {}]));
+        kind === "club" ? (names ??= json(mps).catch((e) => { names = null; throw e; })) : {}])
+        .catch((e) => { loaded.delete(s); throw e; }));
     }
     return loaded.get(s);
   };

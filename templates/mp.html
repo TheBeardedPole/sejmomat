@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% set share_preset = ("mp", r.mp.firstLastName) %}
 {% from "_macros.html" import how %}
-{% from "_macros.html" import crumbs %}
+{% from "_macros.html" import crumbs, club_link %}
 {% block title %}{{ r.mp.firstLastName }} ({{ r.mp.club | club_label }}){% endblock %}
 {% block description %}{{ r.mp.firstLastName }}, {{ clubs.get(r.mp.club, r.mp.club | club_label) }}{% if r.mp.districtName %}, {{ _("okręg") }} {{ r.mp.districtName }}{% endif %}: {{ _("udział w głosowaniach") }} {{ r.turnout | pct }}, {{ r.rebel_count }} {{ r.rebel_count | plural(_("wyłamanie z linii klubu"), _("wyłamania z linii klubu"), _("wyłamań z linii klubu")) }}.{% endblock %}
 {% from "_breakdown.html" import assets, attrs, sitting_cell, bar with context %}
@@ -20,7 +20,7 @@
        onerror="this.onerror=null;this.src='https://api.sejm.gov.pl/sejm/term{{ TERM }}/MP/{{ r.mp.id }}/photo'">
   <div>
 <h1>{{ r.mp.firstLastName }}</h1>
-<p class="muted"><a href="{{ root }}klub/{{ club_slug(r.mp.club) }}.html">{{ clubs.get(r.mp.club, r.mp.club | club_label) }}</a>{% if r.mp.districtName %} · {% if r.election %}<a href="{{ root }}okreg/{{ r.mp.districtNum }}.html">{{ _("okręg") }} {{ r.mp.districtName }}</a>{% else %}{{ _("okręg") }} {{ r.mp.districtName }}{% endif %}{% endif %}
+<p class="muted">{{ club_link(r.mp.club, root, clubs.get(r.mp.club, r.mp.club | club_label)) }}{% if r.mp.districtName %} · {% if r.election %}<a href="{{ root }}okreg/{{ r.mp.districtNum }}.html">{{ _("okręg") }} {{ r.mp.districtName }}</a>{% else %}{{ _("okręg") }} {{ r.mp.districtName }}{% endif %}{% endif %}
 {% if r.history | length > 1 %} · {{ _("w tej kadencji w klubach") }}: {{ r.history | map(attribute="club") | join(" → ") | club_label }}{% endif %}
 {% if not r.mp.active and not r.mandate.ended %} · {{ _("mandat wygasły") }}{% endif %}</p>
 <p class="muted" title="{{ _('Kadencje') }}: {{ r.terms | map('roman') | join(', ') }}">
@@ -119,7 +119,7 @@
   <thead><tr><th>{{ _("Klub") }}</th><th>{{ _("Od") }}</th><th>{{ _("Do") }}</th><th class="num">{{ _("Głosowania") }}</th></tr></thead>
   <tbody>
   {% for h in r.history %}
-  <tr><td><a href="{{ root }}klub/{{ club_slug(h.club) }}.html">{{ h.club | club_label }}</a> <span class="muted">{{ clubs.get(h.club, "") }}</span>{% if h.rename %} <span class="muted">({{ _("zmiana nazwy lub formuły klubu") }})</span>{% endif %}</td>
+  <tr><td>{{ club_link(h.club, root) }} <span class="muted">{{ clubs.get(h.club, "") }}</span>{% if h.rename %} <span class="muted">({{ _("zmiana nazwy lub formuły klubu") }})</span>{% endif %}</td>
   <td style="white-space:nowrap">{{ h["from"] | date_pl }}</td><td style="white-space:nowrap">{{ h.to | date_pl }}</td><td class="num">{{ h.votes }}</td></tr>
   {% endfor %}
   </tbody>
