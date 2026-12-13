@@ -4,27 +4,28 @@ put in a dozen fields by the first profession named, by the words in it, in the 
 rule that matches wins: "inżynier rolnik" is farming before engineering). The profession as stated
 is always shown beside the field."""
 import re
+from .i18n import N_
 
 # (field, words that put a profession in it), in order
 FIELDS = [
-    ("Polityka", r"parlamentarzyst|polityk|poseł|posłank|senator|działacz\w*\s+(?:\w+\s+)?polityczn"),
-    ("Prawo", r"prawnik|prawniczk|adwokat|radc\w*\s+prawn|sędzi|prokurator|notariusz|komornik|aplikant|legislator|administratywist|prawo|syndyk|nadzorc\w*\s+sądow"),
-    ("Zdrowie", r"lekar|pielęgniar|farmaceut|ratownik\s+medyczn|fizjoterapeut|stomatolog|dentyst|weteryn|położn|diagnost|psychiatr|chirurg|medyk"),
-    ("Nauka", r"nauczyciel\w*\s+akademick|profesor|naukow|adiunkt|badacz|pracownik\s+naukow"),
-    ("Edukacja", r"nauczyciel|pedagog|wychowaw|katechet|logoped|oligofrenopedagog|dyrektor\s+szkoły"),
-    ("Rolnictwo", r"rolni|zootechnik|ogrodni|sadowni|leśni|hodowc|agronom|weterynaryjn"),
-    ("Gospodarka i biznes", r"ekonomist|przedsiębior|menedżer|menadżer|manager|doradc\w*\s+podatkow|księgow|bankow|finans|handl|kontroling|"
+    (N_("Polityka"), r"parlamentarzyst|polityk|poseł|posłank|senator|działacz\w*\s+(?:\w+\s+)?polityczn"),
+    (N_("Prawo"), r"prawnik|prawniczk|adwokat|radc\w*\s+prawn|sędzi|prokurator|notariusz|komornik|aplikant|legislator|administratywist|prawo|syndyk|nadzorc\w*\s+sądow"),
+    (N_("Zdrowie"), r"lekar|pielęgniar|farmaceut|ratownik\s+medyczn|fizjoterapeut|stomatolog|dentyst|weteryn|położn|diagnost|psychiatr|chirurg|medyk"),
+    (N_("Nauka"), r"nauczyciel\w*\s+akademick|profesor|naukow|adiunkt|badacz|pracownik\s+naukow"),
+    (N_("Edukacja"), r"nauczyciel|pedagog|wychowaw|katechet|logoped|oligofrenopedagog|dyrektor\s+szkoły"),
+    (N_("Rolnictwo"), r"rolni|zootechnik|ogrodni|sadowni|leśni|hodowc|agronom|weterynaryjn"),
+    (N_("Gospodarka i biznes"), r"ekonomist|przedsiębior|menedżer|menadżer|manager|doradc\w*\s+podatkow|księgow|bankow|finans|handl|kontroling|"
                             r"rewident|marketing|analityk|kupiec|biznes|właściciel|prezes|przedsiębiorstw|logisty|ubezpiecze|specjalist\w*\s+(?:ds|do\s+spraw)|zarządza|konsultant|sprzedaw"),
-    ("Administracja i samorząd", r"urzędni|administracj|administracyjn|administratyw|samorząd|wójt|burmistrz|prezydent|starost|dyplomat|sekretarz|wojewod"),
-    ("Inżynieria i technika", r"inżynier|informatyk|programist|technolog|technik|mechanik|elektr|architekt|geodet|budowl|energetyk|automatyk|mechatronik|chemik|fizyk|matematyk"),
-    ("Nauki społeczne i humanistyczne", r"politolog|socjolog|historyk|filolog|psycholog|filozof|kulturoznaw|europeist|stosunk|teolog|polonist|"
+    (N_("Administracja i samorząd"), r"urzędni|administracj|administracyjn|administratyw|samorząd|wójt|burmistrz|prezydent|starost|dyplomat|sekretarz|wojewod"),
+    (N_("Inżynieria i technika"), r"inżynier|informatyk|programist|technolog|technik|mechanik|elektr|architekt|geodet|budowl|energetyk|automatyk|mechatronik|chemik|fizyk|matematyk"),
+    (N_("Nauki społeczne i humanistyczne"), r"politolog|socjolog|historyk|filolog|psycholog|filozof|kulturoznaw|europeist|stosunk|teolog|polonist|"
                                         r"archeolog|geograf|anglist|germanist|rusycyst|bibliotek|filoloż|teatrolo|archiwist|muzealn|pedagog\w*\s+społ|pracownik\s+socjaln|ekolog|biolog"),
-    ("Media i kultura", r"dziennikar|aktor|muzyk|artyst|reżyser|wydawc|redaktor|publicyst|piosenkar|plastyk|fotograf|scenograf|pisarz|kompozytor"),
-    ("Służby mundurowe", r"żołnierz|oficer|policjant|strażak|funkcjonariusz|wojskow|komandos|pilot|celnik|straż"),
-    ("Sport", r"sportow|trener|piłkar|lekkoatlet|olimpij"),
+    (N_("Media i kultura"), r"dziennikar|aktor|muzyk|artyst|reżyser|wydawc|redaktor|publicyst|piosenkar|plastyk|fotograf|scenograf|pisarz|kompozytor"),
+    (N_("Służby mundurowe"), r"żołnierz|oficer|policjant|strażak|funkcjonariusz|wojskow|komandos|pilot|celnik|straż"),
+    (N_("Sport"), r"sportow|trener|piłkar|lekkoatlet|olimpij"),
 ]
 _RULES = [(name, re.compile(words, re.I)) for name, words in FIELDS]
-OTHER, UNKNOWN = "Inne", "Brak danych"
+OTHER, UNKNOWN = N_("Inne"), N_("Brak danych")
 ORDER = [name for name, _ in FIELDS] + [OTHER, UNKNOWN]
 
 
@@ -43,8 +44,8 @@ def field(profession):
 
 # education levels as the Sejm's API gives them, highest first (the plan's colours and the tables'
 # order); anything else after them
-EDUCATION = ["wyższe", "średnie policealne/pomaturalne", "średnie zawodowe", "średnie ogólne", "zasadnicze zawodowe",
-             "gimnazjalne", "podstawowe"]
+EDUCATION = [N_("wyższe"), N_("średnie policealne/pomaturalne"), N_("średnie zawodowe"), N_("średnie ogólne"), N_("zasadnicze zawodowe"),
+             N_("gimnazjalne"), N_("podstawowe")]
 
 
 def education(level):
@@ -54,7 +55,7 @@ def education(level):
 
 
 # age groups for the tables (lower bound, label)
-AGE_GROUPS = [(0, "poniżej 30"), (30, "30–39"), (40, "40–49"), (50, "50–59"), (60, "60–69"), (70, "70 i więcej")]
+AGE_GROUPS = [(0, N_("poniżej 30")), (30, N_("30–39")), (40, N_("40–49")), (50, N_("50–59")), (60, N_("60–69")), (70, N_("70 i więcej"))]
 
 
 def age(birth, today):

@@ -14,50 +14,50 @@ from . import absences, election, factions, mandates, agenda, analysis, authors,
 from .facts import facts
 from .stats import compute as compute_voting_stats
 from .config import DATA, ROOT, SITE, SITE_URL, STATIC, TEMPLATES, TERM, GA_ID
-from .i18n import LANGS, date_fmt, date_range_fmt, pct_fmt, plural_fmt, translator, ORDINALS
+from .i18n import N_, LANGS, date_fmt, date_range_fmt, pct_fmt, plural_fmt, translator, ORDINALS
 from .acts import bill_changes
 from .api_out import write_api
 from .model import anchor, law_source, load, print_meta, print_paragraphs, print_text, print_too_big, source_items
 
-VOTE_LABEL = {"Y": "za", "N": "przeciw", "A": "wstrzymał(a) się", "X": "nie głosował(a)"}
-LINE_LABEL = {"Y": "za", "N": "przeciw", "A": "wstrzymanie się"}
+VOTE_LABEL = {"Y": N_("za"), "N": N_("przeciw"), "A": N_("wstrzymał(a) się"), "X": N_("nie głosował(a)")}
+LINE_LABEL = {"Y": N_("za"), "N": N_("przeciw"), "A": N_("wstrzymanie się")}
 MAJORITY_LABEL = {
-    "SIMPLE_MAJORITY": "zwykła większość",
-    "ABSOLUTE_MAJORITY": "bezwzględna większość",
-    "ABSOLUTE_STATUTORY_MAJORITY": "bezwzględna większość ustawowej liczby posłów",
-    "MAJORITY_THREE_FIFTHS": "większość 3/5",
-    "STATUTORY_MAJORITY": "większość ustawowej liczby posłów",
+    "SIMPLE_MAJORITY": N_("zwykła większość"),
+    "ABSOLUTE_MAJORITY": N_("bezwzględna większość"),
+    "ABSOLUTE_STATUTORY_MAJORITY": N_("bezwzględna większość ustawowej liczby posłów"),
+    "MAJORITY_THREE_FIFTHS": N_("większość 3/5"),
+    "STATUTORY_MAJORITY": N_("większość ustawowej liczby posłów"),
 }
-KIND_LABEL = {"amendment": "Poprawka", "minority": "Wniosek mniejszości", "senate": "Poprawka Senatu"}
+KIND_LABEL = {"amendment": N_("Poprawka"), "minority": N_("Wniosek mniejszości"), "senate": N_("Poprawka Senatu")}
 
 
 # Votes on motions where "for" does not mean "for the bill": an explanation
 # and outcome wording per kind. Patterns are matched against the lowercased topic.
 MOTIONS = [
     ("veto", r"ponown\w* uchwaleni|wniosku o ponowne rozpatrzenie ustawy",
-     "Głosowanie nad ponownym uchwaleniem ustawy, której Prezydent odmówił podpisania: „za” oznacza odrzucenie weta i przyjęcie ustawy w dotychczasowym brzmieniu. Potrzebna jest większość 3/5 głosów przy obecności co najmniej połowy posłów. W przeciwnym razie ustawa upada.",
-     ("Weto odrzucone: ustawa uchwalona ponownie", "Weto utrzymane: ustawa upada")),
+     N_("Głosowanie nad ponownym uchwaleniem ustawy, której Prezydent odmówił podpisania: „za” oznacza odrzucenie weta i przyjęcie ustawy w dotychczasowym brzmieniu. Potrzebna jest większość 3/5 głosów przy obecności co najmniej połowy posłów. W przeciwnym razie ustawa upada."),
+     (N_("Weto odrzucone: ustawa uchwalona ponownie"), N_("Weto utrzymane: ustawa upada"))),
     ("reject_info", r"odrzuceni\w* (informacji|sprawozdania|dokumentu)",
-     "Głosowanie nad wnioskiem o odrzucenie informacji lub sprawozdania: „za” oznacza odrzucenie dokumentu, „przeciw” jego przyjęcie do wiadomości.",
-     ("Wniosek przyjęty: dokument odrzucony", "Wniosek odrzucony: dokument nie został odrzucony")),
+     N_("Głosowanie nad wnioskiem o odrzucenie informacji lub sprawozdania: „za” oznacza odrzucenie dokumentu, „przeciw” jego przyjęcie do wiadomości."),
+     (N_("Wniosek przyjęty: dokument odrzucony"), N_("Wniosek odrzucony: dokument nie został odrzucony"))),
     ("reject_bill", r"odrzuceni\w*|wniosek o odrzucenie",
-     "Głosowanie nad wnioskiem o odrzucenie projektu: „za” oznacza odrzucenie projektu i koniec prac nad nim, „przeciw”, że projekt trafia do dalszych prac.",
-     ("Wniosek przyjęty: projekt odrzucony", "Wniosek odrzucony: projekt trafia do dalszych prac")),
+     N_("Głosowanie nad wnioskiem o odrzucenie projektu: „za” oznacza odrzucenie projektu i koniec prac nad nim, „przeciw”, że projekt trafia do dalszych prac."),
+     (N_("Wniosek przyjęty: projekt odrzucony"), N_("Wniosek odrzucony: projekt trafia do dalszych prac"))),
     ("no_confidence", r"wotum nieufności",
-     "Głosowanie nad wotum nieufności: „za” oznacza poparcie dla odwołania. Konstruktywne wotum nieufności wobec rządu wymaga większości ustawowej liczby posłów (231 głosów).",
-     ("Wotum nieufności uchwalone", "Wotum nieufności nieuchwalone")),
+     N_("Głosowanie nad wotum nieufności: „za” oznacza poparcie dla odwołania. Konstruktywne wotum nieufności wobec rządu wymaga większości ustawowej liczby posłów (231 głosów)."),
+     (N_("Wotum nieufności uchwalone"), N_("Wotum nieufności nieuchwalone"))),
     ("confidence", r"wotum zaufania",
-     "Głosowanie nad wotum zaufania: „za” oznacza poparcie dla rządu.",
-     ("Wotum zaufania udzielone", "Wotum zaufania nieudzielone")),
+     N_("Głosowanie nad wotum zaufania: „za” oznacza poparcie dla rządu."),
+     (N_("Wotum zaufania udzielone"), N_("Wotum zaufania nieudzielone"))),
     ("skip_committee", r"bez (kierowania|odsyłania)|niezwłoczne przystąpienie|przejście do drugiego czytania",
-     "Głosowanie nad wnioskiem o przyspieszenie prac: „za” oznacza, że projekt od razu przechodzi do kolejnego etapu bez prac w komisji.",
-     ("Wniosek przyjęty: bez kierowania do komisji", "Wniosek odrzucony")),
+     N_("Głosowanie nad wnioskiem o przyspieszenie prac: „za” oznacza, że projekt od razu przechodzi do kolejnego etapu bez prac w komisji."),
+     (N_("Wniosek przyjęty: bez kierowania do komisji"), N_("Wniosek odrzucony"))),
     ("adjourn", r"wniosek o (przerwę|odroczenie posiedzenia|zamknięcie posiedzenia)",
-     "Wniosek formalny o przerwę, odroczenie lub zamknięcie posiedzenia: „za” oznacza przerwanie obrad.",
-     ("Wniosek przyjęty", "Wniosek odrzucony")),
+     N_("Wniosek formalny o przerwę, odroczenie lub zamknięcie posiedzenia: „za” oznacza przerwanie obrad."),
+     (N_("Wniosek przyjęty"), N_("Wniosek odrzucony"))),
     ("final", r"całością projektu",
-     "Głosowanie nad całością projektu: „za” oznacza uchwalenie ustawy lub uchwały w całości. Uchwalona ustawa trafia następnie do Senatu.",
-     ("Projekt przyjęty", "Projekt odrzucony")),
+     N_("Głosowanie nad całością projektu: „za” oznacza uchwalenie ustawy lub uchwały w całości. Uchwalona ustawa trafia następnie do Senatu."),
+     (N_("Projekt przyjęty"), N_("Projekt odrzucony"))),
 ]
 
 
@@ -71,7 +71,7 @@ def motion(v):
         return ("reject_senate",
                 "Senat zaproponował odrzucenie ustawy. „Za” oznacza odrzucenie uchwały Senatu, a więc przyjęcie ustawy; "
                 "potrzebna jest bezwzględna większość. W przeciwnym razie ustawa upada.",
-                ("Uchwała Senatu odrzucona: ustawa przyjęta", "Uchwała Senatu utrzymana: ustawa odrzucona"))
+                (N_("Uchwała Senatu odrzucona: ustawa przyjęta"), N_("Uchwała Senatu utrzymana: ustawa odrzucona")))
     for kind, pattern, note, outcomes in MOTIONS:
         if re.search(pattern, topic):
             return kind, note, outcomes
@@ -85,17 +85,17 @@ def outcome(v):
     if v["senate"] and v["amendments"]:
         # The Sejm votes on *rejecting* a Senate amendment, which needs an
         # absolute majority; otherwise the amendment stands.
-        return ("Poprawka Senatu odrzucona", "rejected") if v["passed"] else ("Poprawka Senatu przyjęta", "adopted")
+        return (N_("Poprawka Senatu odrzucona"), "rejected") if v["passed"] else (N_("Poprawka Senatu przyjęta"), "adopted")
     if v["amendments"]:
         minority = all(a["kind"] == "minority" for a in v["amendments"])
         plural = len(v["amendments"]) > 1
-        noun, yes, no = {
-            (False, False): ("Poprawka", "przyjęta", "odrzucona"),
-            (False, True): ("Poprawki", "przyjęte", "odrzucone"),
-            (True, False): ("Wniosek mniejszości", "przyjęty", "odrzucony"),
-            (True, True): ("Wnioski mniejszości", "przyjęte", "odrzucone"),
+        yes, no = {
+            (False, False): (N_("Poprawka przyjęta"), N_("Poprawka odrzucona")),
+            (False, True): (N_("Poprawki przyjęte"), N_("Poprawki odrzucone")),
+            (True, False): (N_("Wniosek mniejszości przyjęty"), N_("Wniosek mniejszości odrzucony")),
+            (True, True): (N_("Wnioski mniejszości przyjęte"), N_("Wnioski mniejszości odrzucone")),
         }[(minority, plural)]
-        return (f"{noun} {yes}", "adopted") if v["passed"] else (f"{noun} {no}", "rejected")
+        return (yes, "adopted") if v["passed"] else (no, "rejected")
     return ("Przyjęto", "adopted") if v["passed"] else ("Odrzucono", "rejected")
 
 
@@ -670,10 +670,10 @@ def proposer(v, mp_ids):
     (minority motions), using each MP's club at the time of the vote.
     """
     if v["senate"]:
-        return {"label": "Senat", "clubs": {"Senat"}, "mps": []}
+        return {"label": N_("Senat"), "clubs": {"Senat"}, "mps": []}
     authors = [x for a in v["amendments"] if a["item"] for x in a["item"]["authors"]]
     if not authors:
-        return {"label": "(nieustalony)", "clubs": {"(nieustalony)"}, "mps": []}
+        return {"label": N_("(nieustalony)"), "clubs": {"(nieustalony)"}, "mps": []}
     clubs, mps, other = set(), [], []
     for piece in re.split(r",\s*", ", ".join(authors)):
         club = None
@@ -902,7 +902,7 @@ def build_questions(mp_rows, club_rows, club_at):
     }
 
 
-COMMITTEE_TYPE = {"STANDING": "stała", "EXTRAORDINARY": "nadzwyczajna", "INVESTIGATIVE": "śledcza"}
+COMMITTEE_TYPE = {"STANDING": N_("stała"), "EXTRAORDINARY": N_("nadzwyczajna"), "INVESTIGATIVE": N_("śledcza")}
 
 
 def build_committees(mp_rows, bill_of_print, bill_by_root):
@@ -1144,7 +1144,7 @@ def _env(lang):
     env.filters["who"] = lambda name: t(name) if name in ("Senat", "(nieustalony)") else social.club_label(name)
     env.filters["club_label"] = social.club_label   # "RozwojPlus" -> "Rozwój Plus", for text, not addresses
     env.globals.update(
-        _=t, lang=lang, SITE_URL=SITE_URL, asset_version=asset_version(),
+        _=t, N_=N_, lang=lang, SITE_URL=SITE_URL, asset_version=asset_version(),
         sitting_name=sitting_name(lang), term_name=f"{TERM}. kadencja" if lang == "pl" else f"{TERM}th term",
         anchor=anchor, club_slug=club_slug, source_items=source_items, print_paragraphs=print_paragraphs, print_too_big=print_too_big, consultation_url=consultation_url,
         field_names=lambda tr: {n: tr(n) for n in professions.ORDER},

@@ -14,6 +14,7 @@ Three document shapes are handled:
 import re
 from dataclasses import dataclass, field
 
+from .i18n import N_
 from .plaintext import FURNITURE_RE
 
 
@@ -37,6 +38,7 @@ _PAGE_NUM_RE = re.compile(r"^\s*[–—-]?\s*\d+\s*[–—-]?\s*$")
 # "l)"/"I)" for "1)" are common misreads in poor PDF text layers.
 _ITEM_RE = re.compile(r"^(\s*)([\dlIO]{1,3})\s?\)\s*(.*)$")
 _SINGLE_RE = re.compile(r"następując(?:ą|y)\s+(?:poprawkę|wniosek)", re.I)
+RECOMMENDATIONS = (N_("przyjąć"), N_("odrzucić"))   # a committee's recommendation, as reports word it (_REC_RE)
 _REC_RE = re.compile(r"[–—-]\s*(przyjąć|odrzucić)\s*\.?\s*$")
 _AUTHOR_BODY = (
     r"(?:pos(?:eł|ł|l)\w*|KKP|KK|Koło|Klub\w*|klub\w*|koło|Komisj\w*|Prezydium|Rada|Rząd)\b.*"

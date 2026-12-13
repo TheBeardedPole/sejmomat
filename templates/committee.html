@@ -12,7 +12,7 @@
 {{ styles() }}{{ m_styles() }}
 {{ crumbs(root, [(root ~ "komisje.html", _("Komisje"))], c.name | truncate(70), "pl") }}
 <h1 lang="pl">{{ c.name }}</h1>
-<p class="muted">{{ _("Komisja " ~ c.type) }} · {{ c.code }}</p>
+<p class="muted">{{ _({"stała": N_("Komisja stała"), "nadzwyczajna": N_("Komisja nadzwyczajna"), "śledcza": N_("Komisja śledcza")}[c.type]) }} · {{ c.code }}</p>
 <div class="grid">
   <div class="card stat"><b><a href="#czlonkowie">{{ c.members | length }}</a></b>{{ _("członków") }}</div>
   <div class="card stat"><b><a href="#posiedzenia">{{ c.held | length }}</a></b>{{ _("posiedzeń w tej kadencji") }}</div>

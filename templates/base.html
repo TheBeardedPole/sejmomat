@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% set page_title %}{% block title %}{{ _("Głosowania w Sejmie: pokazane jak należy.") }}{% endblock %}{% endset %}
-{% set page_desc %}{% filter striptags | trim | truncate(300) %}{% block description %}{{ _("Domyślny opis") }}{% endblock %}{% endfilter %}{% endset %}
+{% set page_desc %}{% filter striptags | trim | truncate(300) %}{% block description %}{{ _("Każde głosowanie w Sejmie powiązane z poprawką, której dotyczy: pełna treść, zgłaszający, rekomendacja komisji i wynik w podziale na kluby.") }}{% endblock %}{% endfilter %}{% endset %}
 <title>{{ page_title | trim }} · Sejmomat</title>
 <meta name="description" content="{{ page_desc }}">
 {% if SITE_URL %}

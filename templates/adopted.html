@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% from "_macros.html" import crumbs %}
 {% block title %}{{ _("Skuteczne poprawki") }}: {{ _("Poprawki przyjęte przez Sejm") }}{% endblock %}
-{% block description %}{{ _("Skuteczne poprawki — opis") }}{% endblock %}
+{% block description %}{{ _("Wszystkie poprawki, wnioski mniejszości i poprawki Senatu, które Sejm przyjął w tej kadencji, i kto je zgłosił.") }}{% endblock %}
 {% block content %}
 {{ crumbs(root, [(root ~ "poprawki.html", _("Poprawki"))], _("Przyjęte poprawki")) }}
 <h1>{{ _("Poprawki przyjęte przez Sejm") }}</h1>
 {% set here = "adopted" %}{% include "_amend_nav.html" %}
-<p>{{ _("Skuteczne poprawki — opis") }}</p>
+<p>{{ _("Wszystkie poprawki, wnioski mniejszości i poprawki Senatu, które Sejm przyjął w tej kadencji, i kto je zgłosił.") }}</p>
 
 <h2>{{ _("Skuteczność zgłaszających") }}</h2>
 <div class="table-scroll">
