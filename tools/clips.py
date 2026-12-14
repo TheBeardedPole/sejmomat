@@ -34,6 +34,7 @@ coalition and the opposition voted apart.
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -58,6 +59,10 @@ VOTE_BEFORE = timedelta(seconds=50)    # one vote in the compilation: the Marsha
 VOTE_AFTER = timedelta(seconds=15)     #   and the result on screen
 CLOSE = 20                             # a vote decided by this many or fewer goes into the compilation
 MAX_VOTES = 14                         # votes in the compilation at most
+# the videos' picture height: 1080 (YouTube encodes a 1080p upload better than a 720p one). The archive
+# has 720p at most, so an older day is scaled up; the recent store (about two days) has a 1080p picture.
+# SEJMOMAT_CLIPS_HEIGHT=720 for the old size.
+HEIGHT = 720 if os.environ.get("SEJMOMAT_CLIPS_HEIGHT", "").strip() == "720" else 1080
 SPLIT = 0.5                            # controversial: coalition and opposition "for" shares this far apart,
 NARROW = 30                            #   or decided by this many votes or fewer (both sides 60+)
 
@@ -155,11 +160,11 @@ def render(at, seconds, out):
     """The stream tool over a stretch of the archive, to a file."""
     out.parent.mkdir(parents=True, exist_ok=True)
     cmd = [sys.executable, str(ROOT / "tools" / "livestream.py"), "--at", at.strftime("%Y-%m-%d %H:%M:%S"),
-           "--seconds", str(int(seconds)), "--out", str(out), "--fast"]
+           "--seconds", str(int(seconds)), "--out", str(out), "--fast", "--quality", str(HEIGHT)]
     if (ROOT / "data" / "speeches" / f"{at:%Y-%m-%d}.json").exists():
         cmd.append("--transcript")   # else speakers are read from the picture's caption, as live
-    print(f"→ {out.name}: {at:%Y-%m-%d %H:%M:%S}, {seconds / 60:.0f} min", flush=True)
-    subprocess.run(cmd, check=True)
+    print(f"→ {out.name}: {at:%Y-%m-%d %H:%M:%S}, {seconds / 60:.0f} min, {HEIGHT}p", flush=True)
+    subprocess.run(cmd, check=True, env={**os.environ, "SEJMOMAT_HEIGHT": str(HEIGHT)})
 
 
 def join(parts, out):
@@ -358,11 +363,11 @@ def cut(src, start, seconds, out):
                     "-movflags", "+faststart", str(out)], check=True)
 
 
-def write_meta(folder, file, order, title, description, playlist):
+def write_meta(folder, file, order, title, description, playlist, kind):
     meta = folder / f"{Path(file).stem}.meta.json"
     old = json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else {}
     meta.write_text(json.dumps({"file": Path(file).name, "order": order, "title": title, "description": description,
-                                "playlist": playlist, "tags": ["Sejm", "Sejm RP", "posiedzenie Sejmu", "Sejmomat"],
+                                "playlist": playlist, "kind": kind, "tags": ["Sejm", "Sejm RP", "posiedzenie Sejmu", "Sejmomat"],
                                 "video_id": old.get("video_id")}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
@@ -417,7 +422,7 @@ def make_bill(final, deb, clubs, folder, order, playlist, with_clubs):
             f"Debata {datetime.fromisoformat(day):%d.%m.%Y}: {pl(len(statements), 'wystąpienie', 'wystąpienia', 'wystąpień')}"
             + (f", stanowiska klubów i kół: {len(rnd)}." if rnd else "."), "",
             *chapters(marks), *FOOTER]
-    write_meta(folder, video, order, title, "\n".join(text), playlist)
+    write_meta(folder, video, order, title, "\n".join(text), playlist, "debate")
     print(f"  {video.name}: {len(rnd)} stanowisk klubów")
     order += 1
 
@@ -435,7 +440,7 @@ def make_bill(final, deb, clubs, folder, order, playlist, with_clubs):
             title = youtube_title(f"{who} ({label}) {about(subj)}", f" ({datetime.fromisoformat(day):%d.%m.%Y})")
             text = [f"Stanowisko: {label}" + ("" if c["club"] == "niez." else f" ({who})") + ".", "",
                     agenda_title(final), "", *results, *FOOTER]
-            write_meta(folder, clip, order, title, "\n".join(text), playlist)
+            write_meta(folder, clip, order, title, "\n".join(text), playlist, "club")
             order += 1
     return order
 
@@ -477,7 +482,7 @@ def make_votes(chosen, votes, sitting, folder, order, playlist):
             f"różnicą najwyżej {CLOSE} głosów.", "",
             *[f"• {agenda_title(v)} – {'przyjęto' if v['yes'] > v['no'] else 'odrzucono'} ({describe(v)})" for v in pick],
             "", *chapters(marks), *FOOTER]
-    write_meta(folder, video, order, title, "\n".join(text), playlist)
+    write_meta(folder, video, order, title, "\n".join(text), playlist, "votes")
     print(f"  {video.name}: {pl(len(pick), 'głosowanie', 'głosowania', 'głosowań')}")
     return order + 1
 
@@ -533,13 +538,13 @@ def main():
     p.add_argument("--no-votes", action="store_true", help="no key-votes compilation")
     p.add_argument("--all", action="store_true", help="every bill, not only the controversial ones")
     u = sub.add_parser("upload")
-    u.add_argument("folder")
+    u.add_argument("folders", nargs="+", help="one or more; debates go up first, then the votes, then the clubs")
     u.add_argument("--privacy", default="private", choices=("private", "unlisted", "public"))
     u.add_argument("--dry-run", action="store_true", help="show what would go up, send nothing")
     args = ap.parse_args()
     if args.cmd == "upload":
-        from yt_upload import upload_folder
-        return upload_folder(Path(args.folder), args.privacy, args.dry_run)
+        from yt_upload import upload_folders
+        return upload_folders([Path(f) for f in args.folders], args.privacy, args.dry_run)
     votes = load_votes.cache = load_votes()
     if args.cmd == "sitting":
         return sitting_cmd(args, votes)

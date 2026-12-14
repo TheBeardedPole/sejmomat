@@ -100,28 +100,35 @@ def send(yt, path, meta, privacy):
     raise SystemExit(f"YouTube: upload of {path.name} ended without a video id")
 
 
-def upload_folder(folder, privacy="private", dry_run=False):
-    metas = sorted(folder.glob("*.meta.json"), key=lambda f: json.loads(f.read_text(encoding="utf-8"))["order"])
-    todo = [(f, json.loads(f.read_text(encoding="utf-8"))) for f in metas]
-    todo = [(f, m) for f, m in todo if not m.get("video_id")]
+KINDS = {"debate": 0, "votes": 1, "club": 2}   # what goes up first when the quota will not cover all
+
+
+def upload_folders(folders, privacy="private", dry_run=False):
+    """The folders' videos, the debates of every folder first (in the folders' order), then the
+    vote compilations, then the clubs' statements: a day's quota goes to the main videos."""
+    metas = [(k, f, json.loads(f.read_text(encoding="utf-8"))) for k, folder in enumerate(folders)
+             for f in folder.glob("*.meta.json")]
+    metas.sort(key=lambda t: (KINDS.get(t[2].get("kind"), 0), t[0], t[2]["order"]))
+    todo = [(f, m) for _, f, m in metas if not m.get("video_id")]
     if not todo:
         print("Nothing left to upload.")
         return
     for f, m in todo:
-        video = folder / m["file"]
+        video = f.parent / m["file"]
         print(f"{m['order']:>2}. {m['title']}  ({video.stat().st_size / 1e6:.0f} MB)" if video.exists()
               else f"{m['order']:>2}. {m['title']}  (FILE MISSING: {video.name})")
     if dry_run:
-        print(f"\n{len(todo)} to upload, {privacy}, playlist \"{todo[0][1]['playlist']}\". Nothing sent (--dry-run).")
+        lists = sorted({m["playlist"] for _, m in todo})
+        print(f"\n{len(todo)} to upload, {privacy}, playlists: {'; '.join(lists)}. Nothing sent (--dry-run).")
         return
     if not live_chat.configured():
         sys.exit("No YouTube login: set SEJMOMAT_YT_CLIENT_ID, _CLIENT_SECRET, _REFRESH_TOKEN "
                  "(python tools/live_chat.py auth prints them).")
     yt = live_chat.Chat()
     try:
-        pl = playlist(yt, folder, todo[0][1]["playlist"], privacy)
         for f, m in todo:
-            video = folder / m["file"]
+            pl = playlist(yt, f.parent, m["playlist"], privacy)
+            video = f.parent / m["file"]
             if not video.exists():
                 print(f"skipped, no file: {video.name}")
                 continue
@@ -133,16 +140,16 @@ def upload_folder(folder, privacy="private", dry_run=False):
                  {"snippet": {"playlistId": pl, "resourceId": {"kind": "youtube#video", "videoId": vid}}})
             print(f"  https://youtu.be/{vid}")
     except QuotaExceeded as e:
-        left = sum(1 for f in metas if not json.loads(f.read_text(encoding="utf-8")).get("video_id"))
+        left = sum(1 for _, f, _ in metas if not json.loads(f.read_text(encoding="utf-8")).get("video_id"))
         print(f"\nYouTube's daily quota is used up ({e}); {left} left. Run the same command tomorrow.")
 
 
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("folder")
+    ap.add_argument("folders", nargs="+")
     ap.add_argument("--privacy", default=os.environ.get("SEJMOMAT_CLIPS_PRIVACY", "private"),
                     choices=("private", "unlisted", "public"))
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
-    upload_folder(Path(a.folder), a.privacy, a.dry_run)
+    upload_folders([Path(f) for f in a.folders], a.privacy, a.dry_run)
