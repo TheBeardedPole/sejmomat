@@ -1465,6 +1465,14 @@ msgstr "The level of education the MP gave"
 msgid "Wykształcenie"
 msgstr "Education"
 
+#: templates/_for_you.html templates/stats.html
+msgid "rok"
+msgstr "year"
+
+#: templates/_for_you.html templates/stats.html
+msgid "lata"
+msgstr "years"
+
 #: templates/_for_you.html templates/stats.html templates/tierlist.html
 msgid "lat"
 msgstr "years"
@@ -6222,14 +6230,6 @@ msgstr "MPs' age"
 #: templates/stats.html
 msgid "Przeciętny poseł ma"
 msgstr "The typical MP is"
-
-#: templates/stats.html
-msgid "rok"
-msgstr "year"
-
-#: templates/stats.html
-msgid "lata"
-msgstr "years"
 
 #: templates/stats.html
 msgid "(mediana); najmłodszy"
