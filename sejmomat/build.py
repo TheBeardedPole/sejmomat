@@ -1478,6 +1478,10 @@ def run():
         # an additional report, sejmomat.pl/3242-A (a #poprawka-5 after it is kept by the browser
         # through the redirect)
         "<IfModule mod_rewrite.c>\n  RewriteEngine On\n"
+        # one address: www.sejmomat.pl -> sejmomat.pl, path and query kept (the browser keeps a #k=…).
+        # The league's login cookie belongs to one host only, so on www a signed-in reader looked signed out.
+        "  RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]\n"
+        "  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]\n"
         "  RewriteRule ^([0-9]{1,5}(-[A-Z])?)/?$ /druk/$1.html [R=302,L]\n"
         # the fantasy game's address said on the stream: sejmomat.pl/fantasy -> liga.html
         "  RewriteRule ^fantasy/?$ /liga.html [R=302,L]\n"
