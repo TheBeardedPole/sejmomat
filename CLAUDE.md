@@ -24,6 +24,11 @@ it and where things stand. Keep it free of personal data.
   exported for Node) to check puzzles against `api/v1/games.json`, and
   headless Chromium (puppeteer-core) against the local `site/` for pages,
   comparing what a page shows with figures computed from the build.
+- **Clubs** (names, short names, colours, the coalition, which ids have no club): `sejmomat/clubs.py`. After
+  changing it run `python -m sejmomat.clubs`, which rewrites `static/clubs.js` (window.SM_CLUBS, also for Node)
+  and the `--c-<id>` colours block in `static/style.css`; commit both (`tests/test_clubs.py` checks). Club links in
+  templates go through `club_link` (`_macros.html`). The stream keeps its own Lewica red and Razem purple
+  (`tools/live_overlay.py` STREAM_COLOURS).
 - **Data fetches:** `python -m sejmomat fetch` (CI does it on sitting
   days). Large one-off downloads are run locally, not in CI, and the
   resulting `data/` is committed.

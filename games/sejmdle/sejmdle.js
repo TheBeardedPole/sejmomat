@@ -186,9 +186,12 @@ const whoPuzzle = (data, day, count = 5) => {
 const CLUB_SHORT = { Polska2050: "Polska 2050", "PSL-TD": "PSL", RozwojPlus: "Rozwój Plus",
   Demokracja: "Demokracja Bezpośrednia (Kukiz)", Konfederacja_KP: "Konfederacja Korony Polskiej" };
 const clubShort = (club) => CLUB_SHORT[club] || (club === "niez." ? "Niezrzeszeni" : club);
-// Clubs of the governing coalition. Every other club or group is the
-// opposition; MPs outside any club go with the side they vote with (below).
-const COALITION = ["KO", "Lewica", "Polska2050", "Centrum", "PSL-TD"];
+// Clubs of the governing coalition, from static/clubs.js (sejmomat/clubs.py; loaded before this script, required
+// under Node). Every other club or group is the opposition; MPs outside any club go with the side they vote with
+// (below). COALITION_NAMES: as the rules name them, without a club's earlier id (Polska2050-TD).
+const CLUBS = typeof SM_CLUBS !== "undefined" ? SM_CLUBS : require("../../static/clubs.js");
+const COALITION = CLUBS.COALITION;
+const COALITION_NAMES = COALITION.filter((c) => !CLUBS.SAME_COLOUR[c]).map(clubShort).join(", ");
 // Independents have no club line to follow, so they are counted with the
 // side they vote with: in each contested final vote (data.finals) the
 // coalition's choice is what most of its MPs voted; an independent who made
@@ -251,7 +254,7 @@ const categories = (data) => {
   const inClub = (m) => Boolean(m.club) && m.club !== "niez.";
   const leans = independentLeans(data);
   const side = (m) => (COALITION.includes(m.club) ? "coalition" : inClub(m) ? "opposition" : leans.get(m.id) || null);
-  add("block", "koalicja", "Koalicja rządząca", `${COALITION.map(clubShort).join(", ")} i niezrzeszeni głosujący z koalicją`,
+  add("block", "koalicja", "Koalicja rządząca", `${COALITION_NAMES} i niezrzeszeni głosujący z koalicją`,
     (m) => side(m) === "coalition");
   add("block", "opozycja", "Opozycja", "pozostałe kluby i koła oraz niezrzeszeni głosujący z opozycją",
     (m) => side(m) === "opposition");
@@ -874,7 +877,7 @@ if (typeof document !== "undefined") (() => {
           ["Skąd punkty? Z głosów, które posłowie zdobyli w wyborach do Sejmu w 2023 r. — nie z odpowiedzi innych graczy. Porównujemy tylko posłów pasujących do danego miejsca: ten z najmniejszą liczbą głosów dostaje około 1 punktu, ten z największą około 99."],
           [`Możesz się pomylić ${maxMistakes} razy. Zła odpowiedź nie zajmuje miejsca, ale zabiera jedną pomyłkę.`],
           ["Regiony to grupy sąsiednich województw (makroregiony GUS), np. Polska północna to pomorskie, kujawsko-pomorskie i warmińsko-mazurskie. Skład regionu zobaczysz po kliknięciu miejsca."],
-          [`Koalicja rządząca to kluby: ${COALITION.map(clubShort).join(", ")}. Opozycja to pozostałe kluby i koła. Posłowie niezrzeszeni liczą się do strony, z którą głosują: z koalicją, jeśli w spornych głosowaniach nad całymi ustawami co najmniej ${Math.round(LEAN_SHARE * 100)}% ich głosów było takich jak większości koalicji, z opozycją — jeśli najwyżej ${Math.round((1 - LEAN_SHARE) * 100)}%.`],
+          [`Koalicja rządząca to kluby: ${COALITION_NAMES}. Opozycja to pozostałe kluby i koła. Posłowie niezrzeszeni liczą się do strony, z którą głosują: z koalicją, jeśli w spornych głosowaniach nad całymi ustawami co najmniej ${Math.round(LEAN_SHARE * 100)}% ich głosów było takich jak większości koalicji, z opozycją — jeśli najwyżej ${Math.round((1 - LEAN_SHARE) * 100)}%.`],
           ["Nie znasz posłów z nazwiska? Przełącz „Poziom” na łatwy: przycisk „Lista posłów” otworzy listę wszystkich posłów pogrupowanych klubami."],
         ], "Liczba głosów to tylko przybliżenie rozpoznawalności: zależy też od wielkości okręgu i miejsca na liście."),
         marks(over ? "Pomyłki:" : `Pomyłki (${state.wrong.length} z ${maxMistakes}):`,

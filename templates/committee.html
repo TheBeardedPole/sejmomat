@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import how %}
+{% from "_macros.html" import how, club_link %}
 {% from "_macros.html" import crumbs %}
 {% from "_tabs.html" import bar as tab_bar with context %}
 {% from "_committees.html" import styles, meeting with context %}
@@ -41,7 +41,6 @@
 </section>
 
 <section class="tab-panel" id="czlonkowie">
-{% set club_ids = club_rows | map(attribute="id") | list %}
 <h2 class="tab-title">{{ _("Członkowie") }}</h2>
 <div class="table-scroll"><table>
   <thead><tr><th data-sort="text">{{ _("Poseł") }}</th><th data-sort="text">{{ _("Klub") }}</th><th data-sort="text">{{ _("Funkcja") }}</th><th data-sort="text">{{ _("W komisji od") }}</th></tr></thead>
@@ -49,7 +48,7 @@
   {% for r, function in c.members %}
   <tr>
     <td data-v="{{ r.mp.firstLastName.split()[-1] }}"><a href="{{ root }}posel/{{ r.mp.id }}.html">{{ r.mp.firstLastName }}</a></td>
-    <td>{% if r.mp.club in club_ids %}<a href="{{ root }}klub/{{ club_slug(r.mp.club) }}.html">{{ r.mp.club | club_label }}</a>{% else %}{{ r.mp.club }}{% endif %}</td>
+    <td>{{ club_link(r.mp.club, root) }}</td>
     <td data-v="{{ loop.index }}">{% if function %}<span lang="pl">{{ function }}</span>{% endif %}</td>
     {% set since = c.joined.get(r.mp.id) %}<td data-v="{{ since or '' }}" style="white-space:nowrap">{% if since %}{{ since | date_pl }}{% endif %}</td>
   </tr>

@@ -63,7 +63,8 @@ import live_plan  # noqa: E402
 import live_ai  # noqa: E402
 import live_board  # noqa: E402
 from sejmomat.facts import spread  # noqa: E402
-from sejmomat.social import club_short, short_title, shorten  # noqa: E402
+from sejmomat.clubs import short as club_short  # noqa: E402
+from sejmomat.social import short_title, shorten  # noqa: E402
 
 API = "https://api.sejm.gov.pl/sejm/term10"
 WARSAW = ZoneInfo("Europe/Warsaw")

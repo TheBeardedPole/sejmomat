@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_section_nav.html" import section_nav with context %}
-{% from "_macros.html" import crumbs %}
+{% from "_macros.html" import crumbs, club_link %}
 {% block title %}{{ _("Posłowie") }}{% endblock %}
 {% block content %}
 {{ crumbs(root, [], _("Posłowie")) }}
@@ -8,7 +8,6 @@
 {{ section_nav("mps", "poslowie.html") }}
 <p class="muted"><a href="{{ root }}metodologia.html">{{ _("Definicje wskaźników") }}</a>.
   {{ _("Na stronie każdego posła: grafiki do udostępnienia z podsumowaniem kadencji i ostatniego posiedzenia.") }}</p>
-{% set club_pages = club_rows | map(attribute="id") | list %}
 {% set current_clubs = club_rows | selectattr("members") | map(attribute="id") | list %}
 {% set districts = mp_rows | map(attribute="mp") | selectattr("districtName") | map(attribute="districtName") | unique | sort %}
 {#- a town finds the MPs of its constituency (sejmomat/places.py, static/app.js) #}
@@ -53,7 +52,7 @@
   <tr data-club="{{ r.mp.club if member else ('-' if r.mp.active else '') }}" data-district="{{ r.mp.districtName or '' }}" data-num="{{ r.mp.districtNum or '' }}" data-active="{{ 1 if r.mp.active else 0 }}" data-switch="{{ 1 if r.switches else 0 }}"
       data-text="{{ r.mp.firstLastName }} {{ r.mp.districtName or '' }} {{ r.mp.voivodeship or '' }} {{ r.mp.club or '' }} {{ clubs.get(r.mp.club, '') }}">
     <td data-v="{{ r.mp.firstLastName.split()[-1] }}"><a href="{{ root }}posel/{{ r.mp.id }}.html">{{ r.mp.firstLastName }}</a>{% if not r.mp.active %} <span class="muted">{{ _("(wygasły)") }}</span>{% endif %}</td>
-    <td>{% if r.mp.club in club_pages %}<a href="{{ root }}klub/{{ club_slug(r.mp.club) }}.html">{{ r.mp.club | club_label }}</a>{% else %}{{ r.mp.club }}{% endif %}</td>
+    <td>{{ club_link(r.mp.club, root) }}</td>
     <td class="num" data-v="{{ r.turnout }}">{{ r.turnout | pct }}</td>
     <td class="num" data-v="{{ r.rebel_count }}">{{ r.rebel_count }}</td>
     <td class="num" data-v="{{ r.rebel_rate }}">{{ r.rebel_rate | pct }}</td>

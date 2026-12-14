@@ -26,7 +26,7 @@ from datetime import date, timedelta
 
 from . import places, professions, schools
 from .config import DATA, TERM
-from .social import club_short
+from .clubs import short as club_short
 from .i18n import N_
 
 PATH = DATA / "interests.json"

@@ -1,9 +1,8 @@
 {% extends "base.html" %}
-{% from "_macros.html" import how, nil %}
+{% from "_macros.html" import how, nil, club_link %}
 {% from "_section_nav.html" import section_nav with context %}
 {% from "_macros.html" import tag_chips, crumbs %}
 {% set bills = frozen.bills %}
-{% set club_pages = club_rows | map(attribute="id") | list %}
 {% set PLACES = [
   ("referral", "marshal", _("Nieskierowane do pierwszego czytania")),
   ("reading1_plenary", "marshal", _("Czekają na pierwsze czytanie na sali")),
@@ -57,7 +56,7 @@
   <thead><tr><th>{{ _("Klub") }}</th><th>{{ _("u Marszałka") }}</th><th>{{ _("w komisjach") }}</th><th>{{ _("bez ruchu ponad pół roku") }}</th><th>{{ _("Razem") }}</th></tr></thead>
   <tbody>
   {% for club, group in frozen.by_club %}
-  <tr><td>{% if club in club_pages %}<a href="{{ root }}klub/{{ club_slug(club) }}.html">{{ club | club_label }}</a>{% else %}{{ club }}{% endif %}</td>
+  <tr><td>{{ club_link(club, root) }}</td>
     <td>{{ group | selectattr("holder", "equalto", "marshal") | list | length }}</td>
     <td>{{ group | selectattr("holder", "equalto", "committee") | list | length }}</td>
     <td>{{ group | selectattr("stalled") | list | length }}</td>
@@ -123,7 +122,7 @@
       {% if b.description %}<br><span class="desc" lang="pl">{{ b.description | replace("projekt dotyczy ", "") | truncate(220) }}</span>{% endif %}
       <br><span class="muted">{{ _("druk nr") }} {{ b.number }} · {{ _("ostatni krok") }}: {{ b.since | date_pl }}</span></td>
     <td>{% for place, holder, label in PLACES if place == b.place %}{{ label }}{% endfor %}</td>
-    <td>{{ SPONSOR_LABEL[b.sponsor] }}{% if b.club %} · {% if b.club in club_pages %}<a href="{{ root }}klub/{{ club_slug(b.club) }}.html">{{ b.club | club_label }}</a>{% else %}{{ b.club }}{% endif %}{% endif %}</td>
+    <td>{{ SPONSOR_LABEL[b.sponsor] }}{% if b.club %} · {{ club_link(b.club, root) }}{% endif %}</td>
     <td lang="pl">{% for code, name in b.committees %}{% if code in committee_names %}<a href="{{ root }}komisja/{{ code }}.html" title="{{ name }}">{{ code }}</a>{% else %}{{ code }}{% endif %}{{ ", " if not loop.last }}{% endfor %}</td>
     <td data-v="{{ b.submitted }}" style="white-space:nowrap">{{ b.submitted | date_pl }}</td>
   </tr>

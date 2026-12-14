@@ -31,7 +31,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .analysis import MIN_CLUB_VOTERS, NO_CLUB
+from .analysis import MIN_CLUB_VOTERS
+from .clubs import NO_CLUB, label as club_label, short as club_short
 from .config import DATA, SITE_URL
 from .i18n import MONTHS
 
@@ -46,10 +47,6 @@ CARD_DIR = "dane/podsumowania"   # the images, within the site
 ALT_LIMIT = 1000                 # the tighter of the services' limits on an image's description (X)
 WARSAW = ZoneInfo("Europe/Warsaw")
 
-# Club names short enough for a post (the games have their own, longer list:
-# CLUB_SHORT in games/sejmdle/sejmdle.js).
-CLUB_SHORT = {"Polska2050": "Polska 2050", "Polska2050-TD": "Polska 2050", "PSL-TD": "PSL", "RozwojPlus": "Rozwój Plus",
-              "Konfederacja_KP": "Konfederacja KP", "niez.": "niezrzeszeni", "(nieustalony)": "autor nieustalony"}
 LAW_RE = re.compile(r"projek\w*\s+ustawy", re.I)
 RESOLUTION_RE = re.compile(r"projek\w*\s+uchwały", re.I)
 # A law is "contested" when at least this share of the votes cast was not for it.
@@ -64,22 +61,6 @@ BILL_DIR = "dane/podsumowania/glosowania"
 BILL_SETTLED_AFTER = timedelta(minutes=30)
 BILL_AMEND_ROWS = 6
 POST_GAP = 20
-
-
-def club_short(club):
-    return CLUB_SHORT.get(club, club)
-
-
-# Club ids that cannot be shown as they are (the API's id drops a Polish letter or has an underscore). The site
-# otherwise shows a club by its id; club_label puts these right wherever they stand in a
-# label ("PiS → RozwojPlus", "PiS + RozwojPlus"). Ids stay ids in addresses and data.
-CLUB_LABEL = {"RozwojPlus": "Rozwój Plus", "Konfederacja_KP": "Konfederacja KP", "Polska2050": "Polska 2050",
-              "Polska2050-TD": "Polska 2050-TD"}
-CLUB_LABEL_RE = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, CLUB_LABEL)) + r")(?![\w-])")
-
-
-def club_label(text):
-    return CLUB_LABEL_RE.sub(lambda m: CLUB_LABEL[m.group(1)], text) if isinstance(text, str) else text
 
 
 def weight(text):

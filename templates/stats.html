@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_section_nav.html" import section_nav with context %}
-{% from "_macros.html" import how %}
+{% from "_macros.html" import how, club_link %}
 {% from "_macros.html" import result_badge, counts, crumbs, nil %}
 {% set S = voting_stats %}
 {% block title %}{{ _("Statystyki głosowań") }}{% endblock %}
@@ -8,20 +8,11 @@
 {% block content %}
 {{ crumbs(root, [], _("Statystyki")) }}
 <style>
-  /* club colours (static/stats.js reads them): light values, then dark */
-  .stats-page {
-    --c-KO: #eb6834; --c-PiS: #2a78d6; --c-RozwojPlus: #1baf7a; --c-Polska2050: #eda100; --c-PSL-TD: #008300; --c-Lewica: #c2185b;
-    --c-Konfederacja: #4a3aa7; --c-Centrum: #9e7bd8; --c-Razem: #b03a8a; --c-Demokracja: #4f8fb0; --c-Republikanie: #1f4fa0;
-    --c-Konfederacja_KP: #7f6fd1; --c-Kukiz15: #6e6e6e; --c-other: #a3a3a3; --heat: 29, 95, 196; --edge: 120, 120, 130;
-  }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stats-page {
-    --c-KO: #f07a45; --c-PiS: #4a90e8; --c-RozwojPlus: #22c08a; --c-Polska2050: #f2b01c; --c-PSL-TD: #2aa52a; --c-Lewica: #e0457f;
-    --c-Konfederacja: #8f84ee; --c-Centrum: #b39af0; --c-Razem: #d063aa; --c-Demokracja: #79acc4; --c-Republikanie: #5a86d8;
-    --c-Konfederacja_KP: #a99cf0; --c-Kukiz15: #9a9a9a; --c-other: #7d7d7d; --heat: 125, 184, 255; --edge: 170, 170, 180; } }
-  :root[data-theme="dark"] .stats-page {
-    --c-KO: #f07a45; --c-PiS: #4a90e8; --c-RozwojPlus: #22c08a; --c-Polska2050: #f2b01c; --c-PSL-TD: #2aa52a; --c-Lewica: #e0457f;
-    --c-Konfederacja: #8f84ee; --c-Centrum: #b39af0; --c-Razem: #d063aa; --c-Demokracja: #79acc4; --c-Republikanie: #5a86d8;
-    --c-Konfederacja_KP: #a99cf0; --c-Kukiz15: #9a9a9a; --c-other: #7d7d7d; --heat: 125, 184, 255; --edge: 170, 170, 180; }
+  /* the heat of the agreement tables and the map's edges, light then dark; club colours come from static/style.css
+     (sejmomat/clubs.py) */
+  .stats-page { --heat: 29, 95, 196; --edge: 120, 120, 130; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stats-page { --heat: 125, 184, 255; --edge: 170, 170, 180; } }
+  :root[data-theme="dark"] .stats-page { --heat: 125, 184, 255; --edge: 170, 170, 180; }
   .stats-map { position: relative; }
   .stats-map canvas { display: block; width: 100%; aspect-ratio: 16 / 10; max-width: 100%; touch-action: manipulation; }
   .stats-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
@@ -124,7 +115,7 @@
 {% call how(_("Jak liczymy?")) %}<p>{{ _("Zawód to ten, który poseł podał Sejmowi (np. „prawnik”, „nauczyciel akademicki”). Grupujemy według pierwszego wymienionego zawodu; liczymy posłów sprawujących dziś mandat, według ich obecnego klubu.") }}</p>{% endcall %}
 <div class="table-scroll"><table class="heat">
   <thead><tr><th>{{ _("Zawód") }}</th><th class="num">{{ _("Łącznie") }}</th>
-    {% for c in P.clubs %}<th class="num">{% if c and c != "niez." %}<a href="{{ root }}klub/{{ club_slug(c) }}.html">{{ c | club_label }}</a>{% else %}{{ _("niezrzeszeni") }}{% endif %}</th>{% endfor %}</tr></thead>
+    {% for c in P.clubs %}<th class="num">{% if c and c != "niez." %}{{ club_link(c, root) }}{% else %}{{ _("niezrzeszeni") }}{% endif %}</th>{% endfor %}</tr></thead>
   <tbody>
   {% for r in P.rows %}
   <tr><td>{{ _(r.field) }}</td><td class="num"><strong>{{ r.total }}</strong></td>
@@ -143,7 +134,7 @@
 {% call how(_("Jak liczymy?")) %}<p>{{ _("Poziom wykształcenia to ten, który poseł podał Sejmowi. Stopień i kierunek odczytujemy z „Ukończonej szkoły” na stronie posła: liczy się najwyższy stopień (lekarz i magister inżynier jako magister), a kierunek to kierunek tych studiów; studia podyplomowe nie są stopniem. Liczymy posłów sprawujących dziś mandat, według ich obecnego klubu.") }}</p>{% endcall %}
 <div class="table-scroll"><table class="heat">
   <thead><tr><th>{{ _("Wykształcenie") }}</th><th class="num">{{ _("Łącznie") }}</th>
-    {% for c in P.clubs %}<th class="num">{% if c and c != "niez." %}<a href="{{ root }}klub/{{ club_slug(c) }}.html">{{ c | club_label }}</a>{% else %}{{ _("niezrzeszeni") }}{% endif %}</th>{% endfor %}</tr></thead>
+    {% for c in P.clubs %}<th class="num">{% if c and c != "niez." %}{{ club_link(c, root) }}{% else %}{{ _("niezrzeszeni") }}{% endif %}</th>{% endfor %}</tr></thead>
   <tbody>
   {% for r in P.education %}
   <tr><td>{{ _(r.level) }}</td><td class="num"><strong>{{ r.total }}</strong></td>
@@ -161,7 +152,7 @@
 {% endif %}
 <div class="table-scroll"><table class="heat">
   <thead><tr><th>{{ title }}</th><th class="num">{{ _("Łącznie") }}</th>
-    {% for c in P.clubs %}<th class="num">{% if c and c != "niez." %}<a href="{{ root }}klub/{{ club_slug(c) }}.html">{{ c | club_label }}</a>{% else %}{{ _("niezrzeszeni") }}{% endif %}</th>{% endfor %}</tr></thead>
+    {% for c in P.clubs %}<th class="num">{% if c and c != "niez." %}{{ club_link(c, root) }}{% else %}{{ _("niezrzeszeni") }}{% endif %}</th>{% endfor %}</tr></thead>
   <tbody>
   {% for r in rows %}
   <tr><td>{{ _(r.level) }}</td><td class="num"><strong>{{ r.total }}</strong></td>
@@ -179,7 +170,7 @@
 {% call how(_("Jak liczymy?")) %}<p>{{ _("Wiek w pełnych latach na dziś, z daty urodzenia podanej przez Sejm. Mediana to wiek posła w środku listy od najmłodszego do najstarszego. Liczymy posłów sprawujących dziś mandat, według ich obecnego klubu.") }}</p>{% endcall %}
 <div class="table-scroll"><table class="heat">
   <thead><tr><th>{{ _("Wiek") }}</th><th class="num">{{ _("Łącznie") }}</th>
-    {% for c in P.clubs %}<th class="num">{% if c and c != "niez." %}<a href="{{ root }}klub/{{ club_slug(c) }}.html">{{ c | club_label }}</a>{% else %}{{ _("niezrzeszeni") }}{% endif %}</th>{% endfor %}</tr></thead>
+    {% for c in P.clubs %}<th class="num">{% if c and c != "niez." %}{{ club_link(c, root) }}{% else %}{{ _("niezrzeszeni") }}{% endif %}</th>{% endfor %}</tr></thead>
   <tbody>
   {% for r in P.ages %}
   <tr><td>{{ _(r.group) }}</td><td class="num"><strong>{{ r.total }}</strong></td>

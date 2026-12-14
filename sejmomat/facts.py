@@ -19,7 +19,7 @@ from itertools import zip_longest
 from datetime import date
 
 from .card import pct
-from .social import club_short
+from .clubs import short as club_short
 from .i18n import N_
 
 TOP_EVERY = 4   # a Top 5 after this many other cards
@@ -370,7 +370,7 @@ def antitheses(ctx, mps, n=8, min_share=0.5):
     the share where they chose the same; MPs in office who voted in at least `min_share` of the
     votes they could; each MP in one pair at most, the most opposed first."""
     import numpy as np
-    from .stats import COALITION
+    from .clubs import COALITION
     rows = [r for r in mps if r["eligible"] and r["turnout"] >= min_share]
     index = {r["mp"]["id"]: i for i, r in enumerate(rows)}
     votes = list(ctx["by_id"].values())
@@ -465,7 +465,7 @@ def comparisons(ctx, mps):
     A card: {"kind": "compare", "sides": [{"name", "club", "tag", "mp"?, "sub"}] * 2,
     "rows": [{"label", "a", "b", "show": [a, b], "better": "more" | "less" | "none"}], "headline", "sub"}.
     Breaks of the club line are "none": more of them is neither better nor worse."""
-    from .stats import COALITION
+    from .clubs import COALITION
     tag = lambda club: N_("Koalicja") if club in COALITION else N_("Opozycja")   # noqa: E731
     out = []
     clubs = {c["id"]: c for c in ctx["club_rows"] if c["current"] and len(c["members"]) >= 5}

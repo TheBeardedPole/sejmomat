@@ -19,6 +19,9 @@ from pathlib import Path
 
 from PIL import Image, ImageColor, ImageDraw, ImageFont, ImageOps
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from sejmomat import clubs  # noqa: E402
+
 # PIL draws rounded rectangles without anti-aliasing: the boards' corners and the pills came out
 # stair-stepped on the stream. Here, on RGBA images, a filled one is drawn as a mask at SMOOTH times
 # the size, scaled down, and the fill blended in by it: inside exactly as before (replaced), only
@@ -92,16 +95,13 @@ CMP_ROWS, CMP_STEP = 214, 50          # its rows: the first label's height in th
 BOX_MIN, BOX_MAX = 460, 820   # the caption box in the bottom left: its width, as its text needs
 STILL = 1.7          # seconds into its turn after which a card stops moving
 CARD_SCALE = 0.7     # cards are drawn at full size, then shrunk, so they stay out of the way
-# club colours as on the stats page (the brighter, dark-background set)
-# Lewica red and Razem purple (4 December 2026: the two pinks were hard to tell apart on the chamber scene)
-CLUBS = {"KO": "#f07a45", "PiS": "#4a90e8", "RozwojPlus": "#22c08a", "Polska2050": "#f2b01c", "Polska2050-TD": "#f2b01c",
-         "PSL-TD": "#2aa52a", "Lewica": "#dc2f3c", "Konfederacja": "#8f84ee", "Centrum": "#b39af0", "Razem": "#a23bd0",
-         "Demokracja": "#79acc4", "Republikanie": "#5a86d8", "Konfederacja_KP": "#a99cf0", "Kukiz15": "#9a9a9a"}
-
-
-# the governing coalition (as in sejmomat/stats.py); every other club is in opposition,
-# independents are neither
-COALITION = {"KO", "Lewica", "Polska2050", "Polska2050-TD", "Centrum", "PSL-TD"}
+# club colours: the site's dark-theme set (sejmomat/clubs.py), but Lewica red and Razem purple (4 December 2026: the
+# two pinks were hard to tell apart on the chamber scene)
+STREAM_COLOURS = {"Lewica": "#dc2f3c", "Razem": "#a23bd0"}
+CLUBS = {c: STREAM_COLOURS.get(c, v) for c, v in clubs.COLOURS["dark"].items() if c != "other"}
+CLUBS.update({c: CLUBS[to] for c, to in clubs.SAME_COLOUR.items() if to in CLUBS})
+# the governing coalition; every other club is in opposition, independents are neither
+COALITION = clubs.COALITION
 
 
 def side(club):

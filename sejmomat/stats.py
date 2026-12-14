@@ -15,12 +15,11 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
+from .clubs import COALITION   # for the agreement between coalition and opposition
+
 MIN_SHARE = 0.25     # an MP on a period's map voted in at least this share of its votes
 EDGES = 5            # links drawn from each MP to those they agree with most
 CLOSE = 15           # closest votes listed
-# Clubs of the governing coalition (as in games/sejmdle/sejmdle.js), for the
-# agreement between coalition and opposition.
-COALITION = {"KO", "Lewica", "Polska2050", "Polska2050-TD", "Centrum", "PSL-TD"}
 CODES = ("Y", "N", "A")
 
 

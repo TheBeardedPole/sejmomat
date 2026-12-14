@@ -1,0 +1,166 @@
+"""Clubs: one place for how the site names, colours and groups them.
+
+Python imports from here. The browser gets the same tables from two files this module writes:
+static/clubs.js (window.SM_CLUBS, and module.exports for Node) and the club colours block in
+static/style.css (--c-<id> variables, between the "clubs.py" markers). Both are committed, since the
+quick publish uploads static/ without building; after changing a table here run
+
+    python -m sejmomat.clubs
+
+and commit what it writes (tests/test_clubs.py fails while they are out of date).
+
+Ids are the Sejm API's ("KO", "PSL-TD", "Konfederacja_KP", "niez." for independents, "?" for an MP whose
+club is unknown); they stay ids in addresses and data, and are shown through label() or short().
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+STATIC = ROOT / "static"
+
+INDEPENDENT = "niez."
+# MPs outside any club: no club line to follow or break, and no club page
+NO_CLUB = frozenset({INDEPENDENT, "?"})
+
+# The governing coalition since December 2023. Every other club is in opposition; independents are neither.
+# Polska2050-TD is the club's earlier id (renamed Polska2050), kept for votes cast under it.
+COALITION = ("KO", "Lewica", "Polska2050", "Centrum", "PSL-TD", "Polska2050-TD")   # in the order texts name them
+
+# Ids that cannot be shown as they are (the API's id drops a Polish letter or has an underscore). Every
+# other club is shown by its id. label() puts these right wherever they stand in a text
+# ("PiS → RozwojPlus", "PiS + RozwojPlus").
+LABEL = {"RozwojPlus": "Rozwój Plus", "Konfederacja_KP": "Konfederacja KP", "Polska2050": "Polska 2050",
+         "Polska2050-TD": "Polska 2050-TD"}
+_LABEL_RE = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, LABEL)) + r")(?![\w-])")
+
+# Names short enough for a post or an image (Sejmdle has its own, longer list: CLUB_SHORT in
+# games/sejmdle/sejmdle.js).
+SHORT = {"Polska2050": "Polska 2050", "Polska2050-TD": "Polska 2050", "PSL-TD": "PSL", "RozwojPlus": "Rozwój Plus",
+         "Konfederacja_KP": "Konfederacja KP", INDEPENDENT: "niezrzeszeni", "(nieustalony)": "autor nieustalony"}
+
+# Club colours: the light theme's, then the dark theme's (brighter, for a dark background). "other" is any
+# club not listed, independents included.
+COLOURS = {
+    "light": {"KO": "#eb6834", "PiS": "#2a78d6", "RozwojPlus": "#1baf7a", "Polska2050": "#eda100", "PSL-TD": "#008300",
+              "Lewica": "#c2185b", "Konfederacja": "#4a3aa7", "Centrum": "#9e7bd8", "Razem": "#b03a8a",
+              "Demokracja": "#4f8fb0", "Republikanie": "#1f4fa0", "Konfederacja_KP": "#7f6fd1", "Kukiz15": "#6e6e6e",
+              "other": "#a3a3a3"},
+    "dark": {"KO": "#f07a45", "PiS": "#4a90e8", "RozwojPlus": "#22c08a", "Polska2050": "#f2b01c", "PSL-TD": "#2aa52a",
+             "Lewica": "#e0457f", "Konfederacja": "#8f84ee", "Centrum": "#b39af0", "Razem": "#d063aa",
+             "Demokracja": "#79acc4", "Republikanie": "#5a86d8", "Konfederacja_KP": "#a99cf0", "Kukiz15": "#9a9a9a",
+             "other": "#7d7d7d"},
+}
+# Ids that take another club's colour: a club's earlier id, and the provisional ids of the first sitting day
+# (model.merge_opening_ids).
+SAME_COLOUR = {"Polska2050-TD": "Polska2050", "PSL": "PSL-TD", "Nowa_Lewica": "Lewica"}
+
+
+def label(text):
+    """A club id, or a text with club ids in it, as readers see it: "RozwojPlus" -> "Rozwój Plus"."""
+    return _LABEL_RE.sub(lambda m: LABEL[m.group(1)], text) if isinstance(text, str) else text
+
+
+def short(club):
+    return SHORT.get(club, club)
+
+
+def slug(club):
+    """A club's page name, klub/<slug>.html."""
+    return re.sub(r"[^\w-]", "", club) or "klub"
+
+
+def side(club):
+    """"coalition", "opposition", or None for independents and an unknown club."""
+    if not club or club in NO_CLUB:
+        return None
+    return "coalition" if club in COALITION else "opposition"
+
+
+def colour_key(club):
+    """The id whose colour a club takes: its own, a club it continues, or "other"."""
+    club = SAME_COLOUR.get(club, club)
+    return club if club in COLOURS["light"] else "other"
+
+
+def colour(club, theme="light"):
+    return COLOURS[theme][colour_key(club)]
+
+
+# ---- the browser's copies (static/clubs.js, the block in static/style.css)
+
+CSS_START = "/* clubs: written by python -m sejmomat.clubs from sejmomat/clubs.py; edit it there */"
+CSS_END = "/* clubs: end */"
+
+
+def _vars(theme):
+    own = [f"--c-{c}: {v};" for c, v in COLOURS[theme].items()]
+    same = [f"--c-{c}: var(--c-{to});" for c, to in SAME_COLOUR.items()] if theme == "light" else []
+    lines, line = [], "  "
+    for part in own + same:
+        if len(line) + len(part) > 118:
+            lines.append(line.rstrip())
+            line = "  "
+        line += part + " "
+    lines.append(line.rstrip())
+    return "\n".join(lines)
+
+
+def css():
+    """The --c-<id> variables, light then dark (by the reader's system, unless they chose a theme). The ids
+    in SAME_COLOUR point at their club's variable, so they follow it in either theme."""
+    dark = _vars("dark")
+    return "\n".join([
+        CSS_START,
+        ":root {", _vars("light"), "}",
+        '@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {', dark, "} }",
+        ':root[data-theme="dark"] {', dark, "}",
+        CSS_END,
+    ])
+
+
+def js():
+    data = {"INDEPENDENT": INDEPENDENT, "NO_CLUB": sorted(NO_CLUB), "COALITION": list(COALITION),
+            "LABEL": LABEL, "SHORT": SHORT, "COLOURS": COLOURS, "SAME_COLOUR": SAME_COLOUR}
+    body = json.dumps(data, ensure_ascii=False, indent=2)
+    return f"""// Clubs: names, colours and sides, as sejmomat/clubs.py has them. Written by python -m sejmomat.clubs:
+// edit sejmomat/clubs.py, not this file. window.SM_CLUBS in the browser, module.exports in Node.
+(function (root) {{
+  const C = {body};
+  // a club id as readers see it: "RozwojPlus" -> "Rozwój Plus"
+  C.label = (club) => C.LABEL[club] || club;
+  C.short = (club) => C.SHORT[club] || club;
+  C.isClub = (club) => !!club && !C.NO_CLUB.includes(club);
+  // "coalition", "opposition", or null for independents and an unknown club
+  C.side = (club) => !C.isClub(club) ? null : C.COALITION.includes(club) ? "coalition" : "opposition";
+  // the id whose colour a club takes ("other" if none), and its CSS variable
+  C.colourKey = (club) => {{ const c = C.SAME_COLOUR[club] || club; return c in C.COLOURS.light ? c : "other"; }};
+  C.colourVar = (club) => `var(--c-${{C.colourKey(club)}})`;
+  if (typeof module !== "undefined" && module.exports) module.exports = C;
+  else root.SM_CLUBS = C;
+}})(typeof window !== "undefined" ? window : globalThis);
+"""
+
+
+def write():
+    """Write static/clubs.js and the colours block of static/style.css; returns the files changed."""
+    changed = []
+    path = STATIC / "clubs.js"
+    if not path.exists() or path.read_text(encoding="utf-8") != js():
+        path.write_text(js(), encoding="utf-8")
+        changed.append(path)
+    path = STATIC / "style.css"
+    text = path.read_text(encoding="utf-8")
+    start, end = text.index(CSS_START), text.index(CSS_END) + len(CSS_END)
+    new = text[:start] + css() + text[end:]
+    if new != text:
+        path.write_text(new, encoding="utf-8")
+        changed.append(path)
+    return changed
+
+
+if __name__ == "__main__":
+    for p in write():
+        print(f"wrote {p.relative_to(ROOT)}")
+    sys.exit(0)
