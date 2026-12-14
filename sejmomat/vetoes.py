@@ -26,10 +26,11 @@ from . import api
 from .config import DATA
 from .plaintext import reflow
 from .textract import ocr_available, ocr_pdf_text, pdf_text
+from .i18n import N_
 
 PATH = DATA / "vetoes.json"
-VETO_STAGE = "Wniosek Prezydenta (weto)"
-TK_STAGE = "Prezydent skierował ustawę do Trybunału Konstytucyjnego"
+VETO_STAGE = N_("Wniosek Prezydenta (weto)")
+TK_STAGE = N_("Prezydent skierował ustawę do Trybunału Konstytucyjnego")
 SENT_STAGE = "Ustawę przekazano Prezydentowi do podpisu"
 SEJM_STAGE = "Rozpatrywanie na forum Sejmu wniosku Prezydenta"
 COMMITTEE_STAGE = "Praca w komisjach nad wnioskiem Prezydenta"

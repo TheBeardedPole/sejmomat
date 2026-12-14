@@ -40,8 +40,11 @@ From the content audit of 28 October 2026 (Clear Writing): keep what a reader se
 - No "Kliknij…" / "Najedź…" instructions; no em dashes in new copy (colon, comma or full stop);
   numbers in sentences through `plural`; "niezrzeszony" rather than "niez." where there is room.
 - Card and ranking titles state the fact ("Najwięcej…", "Najmniej…"), the same way for every club.
-- Changing a Polish string changes its English key in `sejmomat/i18n.py` too (the build lists
-  untranslated strings).
+- English lives in the gettext catalog `locale/en/LC_MESSAGES/messages.po` (msgid: the Polish text). After
+  adding or changing Polish strings run `tools/i18n.sh`: new strings come in empty, changed ones "fuzzy" with
+  the old English; write the English and drop the flag (`locale/README.md`). A label defined in a table or
+  constant and translated later is marked `N_("…")` where it is defined; never build a msgid by joining
+  strings. `tests/test_i18n.py` fails while anything lacks English.
 
 ## State (14 October 2026)
 

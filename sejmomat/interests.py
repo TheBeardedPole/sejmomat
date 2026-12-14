@@ -27,6 +27,7 @@ from datetime import date, timedelta
 from . import places, professions, schools
 from .config import DATA, TERM
 from .social import club_short
+from .i18n import N_
 
 PATH = DATA / "interests.json"
 DAYS = 30            # events shown: the last 30 days
@@ -35,10 +36,10 @@ MP_MIN_SCORE = 3     # below this an MP is not suggested: too little to go on
 MP_PER_INTEREST = 12
 # stages worth showing on their own (the rest are steps on the way)
 STAGES = {
-    "Projekt wpłynął do Sejmu", "I czytanie na posiedzeniu Sejmu", "I czytanie w komisjach",
-    "II czytanie na posiedzeniu Sejmu", "III czytanie na posiedzeniu Sejmu", "Uchwalono", "Odrzucono",
-    "Stanowisko Senatu", "Prezydent podpisał ustawę", "Wniosek Prezydenta (weto)", "Wycofano",
-    "Prezydent skierował ustawę do Trybunału Konstytucyjnego", "nie uchwalona ponownie po wecie Prezydenta",
+    N_("Projekt wpłynął do Sejmu"), N_("I czytanie na posiedzeniu Sejmu"), N_("I czytanie w komisjach"),
+    N_("II czytanie na posiedzeniu Sejmu"), N_("III czytanie na posiedzeniu Sejmu"), N_("Uchwalono"), N_("Odrzucono"),
+    N_("Stanowisko Senatu"), N_("Prezydent podpisał ustawę"), N_("Wniosek Prezydenta (weto)"), N_("Wycofano"),
+    N_("Prezydent skierował ustawę do Trybunału Konstytucyjnego"), N_("nie uchwalona ponownie po wecie Prezydenta"),
 }
 WHOLE = ("final", "reject_bill", "reject_senate", "veto")   # votes on a bill as a whole
 # committee roles, as the API names them, and their weight
