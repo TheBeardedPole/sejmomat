@@ -1,0 +1,41 @@
+# The tests in tests/: Python (pytest) and the home page's script (node --test).
+# Among them test_i18n.py, which fails while a Polish string lacks English in the catalog.
+name: Testy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["data/**", "posts/**"]   # data updates and posts change no code
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install the font the images are drawn in
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-core
+
+      - run: pip install -r requirements.txt pytest
+
+      - name: Python tests
+        run: python -m pytest -q
+
+      - name: Script tests
+        run: node --test tests/*.test.js
