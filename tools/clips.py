@@ -441,13 +441,13 @@ def make_bill(final, deb, clubs, folder, order, playlist, with_clubs):
             b = off(c["end"]) + 3
             label = club_short(c["club"])
             if c["club"] == "niez.":
-                label = "Poseł niezrzeszony"
+                label = "bez klubu"   # an MP's form (poseł / posłanka) is not in the data: none guessed
             slug = re.sub(r"[^a-z0-9]+", "-", c["key"].lower()).strip("-")
             clip = folder / f"{name}-klub-{slug}.mp4"
             cut(video, a, b - a, clip)
             who = " i ".join(c["names"])
             title = youtube_title(f"{who} ({label}) {about(subj)}", f" ({datetime.fromisoformat(day):%d.%m.%Y})")
-            text = [f"Stanowisko: {label}" + ("" if c["club"] == "niez." else f" ({who})") + ".", "",
+            text = [(f"Wystąpienie: {who} (bez klubu)." if c["club"] == "niez." else f"Stanowisko: {label} ({who})."), "",
                     agenda_title(final), "", *results, *FOOTER]
             write_meta(folder, clip, order, title, "\n".join(text), playlist, "club")
             order += 1
