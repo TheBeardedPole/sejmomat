@@ -69,7 +69,7 @@ nie obejmuje automatycznego adresu strony ani wszystkich możliwych danych osobo
 | --- | --- | --- |
 | `ai_request` | `item_id` = numer druku | `static/ai-request.js`: po udanej odpowiedzi serwera na prośbę o streszczenie, nie po samym kliknięciu. |
 | `kompas_account` | `ui_action=sign_in/save` | `static/kompas.js`: kliknięcie potwierdzenia po zaznaczeniu zgody na zapis Kompasu; przed logowaniem albo zapisem. Nie potwierdza sukcesu tych operacji. |
-| `kompas_share` | `method=native_image/native_link/image_copy/image/link`, `length` | Po udanym natywnym share lub kopiowaniu obrazu; po uruchomieniu pobrania obrazu; dla linku także po nieudanym kopiowaniu, gdy ustawiany jest adres awaryjny. `length` to kod wariantu Kompasu `1/2/3/8/9`, nie liczba pytań. |
+| `kompas_share` | `method=native_image/native_link/image_copy/image/link`, `length` | Po udanym natywnym share lub kopiowaniu obrazu; po uruchomieniu pobrania obrazu; dla linku także po nieudanym kopiowaniu, gdy ustawiany jest adres awaryjny. `length` to kod wariantu Kompasu `1/2/3/8/9` albo numer posiedzenia (zestaw z posiedzenia, 10 i więcej), nie liczba pytań. |
 | `kompas_foe_word` | `ui_value=antyteza/arcywrog` | Zmiana sposobu nazywania przeciwieństwa w wyniku Kompasu. |
 | `tierlist_export` | `placed`, `tiers`, `theme` | `static/tierlist.js`: po utworzeniu PNG i uruchomieniu pobrania. `placed` = liczba umieszczonych posłów, `tiers` = liczba rzędów. |
 | `tierlist_share` | `placed` | Kliknięcie udostępnienia linku, po próbie kopiowania; rejestrowane również w ścieżce błędu. |
