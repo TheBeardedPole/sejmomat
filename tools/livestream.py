@@ -1710,17 +1710,23 @@ def main():
                     return (seen, st) if (clock - seen).total_seconds() <= BOARD_FRESH else None
         return None
 
-    def speaking_time(clock, who):
-        """(seconds left, seconds given) for the card's timer, if the board's speaker is `who` (an MP's
-        id or a name) and its clock was read: the reading counted down to the picture's moment."""
+    def speaking_time(clock, who, since):
+        """(seconds spoken, seconds given or None) for the card's clock: counted from `since` (when the
+        speaker began, by the caption or the transcript); when the board's speaker is `who` (an MP's id
+        or a name) and its clock was read with the time given, from the board instead (its countdown,
+        carried on to the picture's moment, taken from the time given)."""
+        spoken = max(0.0, (clock - since).total_seconds())
         got = board_reading(clock)
         if not got:
-            return None
+            return spoken, None
         seen, st = got
         b = st.get("speaker")
         if not b or st.get("clock") is None or who not in (b.get("mp"), b.get("name")):
-            return None
-        return st["clock"] - (clock - seen).total_seconds(), st.get("allot")
+            return spoken, None
+        allot = st.get("allot")
+        if not allot:
+            return spoken, None
+        return max(0.0, allot - (st["clock"] - (clock - seen).total_seconds())), allot
 
     def board_slot(st, plan_slot, naive, late):
         """The timetable's slot for the item the board names (the plan's own when it agrees; of several
@@ -2427,7 +2433,7 @@ def main():
                              "role": sp.get("role") if (sp.get("gov") or not sp.get("custom")) else None,
                              "mp": sp.get("mp") if not sp.get("custom") else None, "facts": card_facts(sp, sp_at),
                              "band": card_band(now_slot, over, clock), "chair": card_chair()}
-                card_time = speaking_time(clock, sp.get("mp") if not sp.get("custom") else sp["name"])
+                card_time = speaking_time(clock, sp.get("mp") if not sp.get("custom") else sp["name"], sp_at)
             if speaking and sp.get("custom"):
                 # named by hand from the chat ("!mowca minister X"), or from the board: as written, no figures
                 item, chip, note = (sp["name"], sp.get("club"), None) if sp.get("gov") else (f"Na mównicy · {sp['name']}", None, None)

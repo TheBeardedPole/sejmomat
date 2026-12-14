@@ -584,26 +584,28 @@ class Overlay:
         self._base = (key, im)
         return im
 
-    def timer(self, im, left, total=None):
-        """The speaking time, in the card's right-hand column: ZOSTAŁO 4:42 with a bar of the time used
-        and "z 5:00"; over the time, PONAD CZAS +0:24 in red. left: seconds (negative: over); total:
-        the time the speaker was given, if known. Drawn every second on a copy of the card, which
+    def timer(self, im, spoken, total=None):
+        """The speech's clock, in the card's right-hand column: CZAS WYSTĄPIENIA 2:18, counting up from
+        when the speaker began (always known, so the column is never empty). With the time they were
+        given (from the board in the hall): a bar of it used and "z 5:00"; past it, PONAD CZAS in red.
+        spoken: seconds; total: seconds given, if known. Drawn every second on a copy of the card, which
         itself stays cached."""
-        if left is None or not getattr(self, "_timer_box", None):
+        if spoken is None or not getattr(self, "_timer_box", None):
             return
         d = ImageDraw.Draw(im)
         x0, y0, x1, y1 = self._timer_box
         cx, mid = (x0 + x1) / 2, (y0 + y1) / 2
-        over = left < 0
-        s = abs(int(round(left)))
-        text = f"{'+' if over else ''}{s // 60}:{s % 60:02d}"
-        d.text((cx, mid - 40), "PONAD CZAS" if over else "ZOSTAŁO", font=self.vfont(12, "Bold"),
+        over = bool(total) and spoken > total
+        s = max(0, int(spoken))
+        text = f"{s // 3600}:{s // 60 % 60:02d}:{s % 60:02d}" if s >= 3600 else f"{s // 60}:{s % 60:02d}"
+        d.text((cx, mid - 40), "PONAD CZAS" if over else "CZAS WYSTĄPIENIA", font=self.vfont(12, "Bold"),
                fill=OVER_RED if over else MUTED_TXT, anchor="mm")
-        d.text((cx, mid - 2), text, font=self.vfont(42, "Bold"), fill=OVER_RED if over else "white", anchor="mm")
+        d.text((cx, mid - 2), text, font=self.vfont(42 if s < 3600 else 34, "Bold"),
+               fill=OVER_RED if over else "white", anchor="mm")
         if total:
             bx0, bx1, by = x0 + 22, x1 - 22, mid + 32
             d.rounded_rectangle((bx0, by, bx1, by + 6), 3, fill=(255, 255, 255, 45))
-            share = 1.0 if over else max(0.0, min(1.0, left / total))
+            share = 1.0 if over else max(0.0, min(1.0, spoken / total))
             if share > 0:
                 d.rounded_rectangle((bx0, by, bx0 + max(6, round((bx1 - bx0) * share)), by + 6), 3,
                                     fill=(OVER_RED if over else TIMER_BLUE) + (255,))
@@ -1797,7 +1799,7 @@ class Overlay:
     def frame(self, item, topic, vote, panel=None, card=None, chip=None, note=None, clock=None, chair=None, mini=None, role=None,
               lineup=None, speaker=None, timer=None, point=None):
         """One frame: the bar (or, with `speaker`, the speaker card: speaker_base), then the amendment
-        panel or the card. timer: (seconds left, seconds given) for the card's clock. Returns RGBA bytes.
+        panel or the card. timer: (seconds spoken, seconds given or None) for the card's clock. Returns RGBA bytes.
         Most frames are the same as the one before (nothing moves): those are not redrawn."""
         which = None if card is None else next((k for k, c in self._stills.items() if c[1] is card), False)
         if speaker:
