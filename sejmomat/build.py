@@ -11,7 +11,7 @@ from functools import cache
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from . import absences, election, factions, mandates, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
-from .clubs import LABEL as CLUB_LABEL, NO_CLUB, label as club_label, short as club_short, slug as club_slug
+from .clubs import NO_CLUB, label as club_label, short as club_short, slug as club_slug
 from .facts import facts
 from .stats import compute as compute_voting_stats
 from .config import DATA, ROOT, SITE, SITE_URL, STATIC, TEMPLATES, TERM, GA_ID
@@ -1152,7 +1152,7 @@ def _env(lang):
         VOTE_LABEL=VOTE_LABEL, LINE_LABEL=LINE_LABEL, MAJORITY_LABEL=MAJORITY_LABEL, KIND_LABEL=KIND_LABEL,
         print_url=print_url, pdf_url=pdf_url, act_url=act_url, TERM=TERM,
         post_weight=social.weight, POST_LIMIT=social.LIMIT, CARD_DIR=social.CARD_DIR,
-        static_version=static_version, club_short=club_short, CLUB_LABEL=CLUB_LABEL, transcript_url=committees.transcript_url,
+        static_version=static_version, club_short=club_short, transcript_url=committees.transcript_url,
         QUESTIONS_SHOWN=QUESTIONS_SHOWN, GA_ID=GA_ID, POLISH_ORDINALS=ORDINALS,
     )
     return env, t

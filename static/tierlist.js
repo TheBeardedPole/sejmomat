@@ -34,7 +34,7 @@
   // with it, and it shows while the Sejm's API is down
   const photo = (id) => `${root.dataset.root || ""}${document.documentElement.lang === "en" ? "../" : ""}static/foto/${id}.jpg`;
   const clubName = (c) => (data.clubs.find((x) => x[0] === c) || [c, c])[1];
-  const clubVar = (c) => `var(--c-${{ "Polska2050-TD": "Polska2050", "niez.": "other" }[c] || c}, var(--c-other))`;
+  const clubVar = SM_CLUBS.colourVar;   // a club's colour (static/clubs.js), "other" for independents
   const today = new Date();
   const age = (b) => {
     if (!b) return null;
@@ -315,14 +315,12 @@
   root.addEventListener("contextmenu", (e) => { if (e.target.closest(".tl-mp")) e.preventDefault(); });   // long press on a phone
 
   // ---- the image ----
-  // the image's two looks: the site's light and dark themes (static/style.css), club colours as in .sala/.tl
+  // the image's two looks: the site's light and dark themes (static/style.css), club colours from static/clubs.js
   const PALETTES = {
     light: { bg: "#fbfaf8", surface: "#ffffff", line: "#e4e2dd", text: "#1d1d1f", muted: "#6b6b70", foot: "#1d5fc4", footMuted: "#d3e2f8",
-      clubs: { KO: "#eb6834", PiS: "#2a78d6", RozwojPlus: "#1baf7a", Polska2050: "#eda100", "PSL-TD": "#008300", Lewica: "#c2185b", Konfederacja: "#4a3aa7",
-        Centrum: "#9e7bd8", Razem: "#b03a8a", Demokracja: "#4f8fb0", Republikanie: "#1f4fa0", Konfederacja_KP: "#7f6fd1", Kukiz15: "#6e6e6e", other: "#a3a3a3" } },
+      clubs: SM_CLUBS.COLOURS.light },
     dark: { bg: "#141416", surface: "#1c1c1f", line: "#2e2e33", text: "#ececee", muted: "#9a9aa2", foot: "#1d5fc4", footMuted: "#d3e2f8",
-      clubs: { KO: "#f07a45", PiS: "#4a90e8", RozwojPlus: "#22c08a", Polska2050: "#f2b01c", "PSL-TD": "#2aa52a", Lewica: "#e0457f", Konfederacja: "#8f84ee",
-        Centrum: "#b39af0", Razem: "#d063aa", Demokracja: "#79acc4", Republikanie: "#5a86d8", Konfederacja_KP: "#a99cf0", Kukiz15: "#9a9a9a", other: "#7d7d7d" } },
+      clubs: SM_CLUBS.COLOURS.dark },
   };
   const W = 1200, PAD = 48, FOOT = 132, LABEL_W = 150, TILE_W = 88, TILE_H = 118, GAPX = 8;
   const FAMILY = '"Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
@@ -404,7 +402,7 @@
           d.drawImage(img, x + (TILE_W - img.width * s) / 2, ty, img.width * s, img.height * s);
         } else { d.fillStyle = P.line; d.fillRect(x, ty, TILE_W, ph); }
         d.restore();
-        d.fillStyle = P.clubs[{ "Polska2050-TD": "Polska2050", "niez.": "other" }[m.c] || m.c] || P.clubs.other;
+        d.fillStyle = P.clubs[SM_CLUBS.colourKey(m.c)];
         d.fillRect(x, ty + ph - 5, TILE_W, 5);
         d.fillStyle = P.text; d.font = font("regular", 15);
         d.textAlign = "center";

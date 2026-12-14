@@ -11,7 +11,7 @@
   const base = box.dataset.site, root = box.dataset.root;
   const CLUB = JSON.parse(box.dataset.clubs || "{}");
   const FACT = JSON.parse(box.dataset.factions || '{"of": {}, "names": {}}');
-  const COALITION = new Set(["KO", "Lewica", "Polska2050", "Polska2050-TD", "Centrum", "PSL-TD"]);
+  const COALITION = new Set(SM_CLUBS.COALITION);
   const KEY = "sejmomat-przewidywania";
   const CODES = "YNAX?";
   const el = (tag, props = {}, ...kids) => {

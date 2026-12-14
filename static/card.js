@@ -10,8 +10,8 @@
 // own) or "neon": the site's Neon style (static/neon.css) as an image: dark, a faint grid, neon
 // colours, square panels with corner brackets, glowing names, monospace labels and scanlines.
 window.SejmomatCards = (() => {
-  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (window.CLUB_LABEL, from templates/base.html)
-  const clubLabel = (c) => (window.CLUB_LABEL || {})[c] || c;
+  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (static/clubs.js, from sejmomat/clubs.py)
+  const clubLabel = SM_CLUBS.label;
   const W = 1200, MIN_H = 675, PAD = 64, GAP = 20, FOOT = 132;
   // the palette and type of the look being drawn, set by use() at the start of each image
   const LOOKS = {

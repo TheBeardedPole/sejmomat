@@ -6,8 +6,8 @@
 // resolution, where "for" keeps the act). The choice is kept in the address:
 // ?a=67-48&b=67-50, and &fa=1 / &fb=0 for a flip set by hand.
 (() => {
-  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (window.CLUB_LABEL, from templates/base.html)
-  const clubLabel = (c) => (window.CLUB_LABEL || {})[c] || c;
+  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (static/clubs.js, from sejmomat/clubs.py)
+  const clubLabel = SM_CLUBS.label;
   const box = document.getElementById("compare");
   if (!box) return;
   const L = JSON.parse(box.dataset.labels);

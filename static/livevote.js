@@ -6,8 +6,8 @@
 // three voted; independents have none. Once the site is rebuilt, the regular
 // page exists and is linked.
 (() => {
-  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (window.CLUB_LABEL, from templates/base.html)
-  const clubLabel = (c) => (window.CLUB_LABEL || {})[c] || c;
+  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (static/clubs.js, from sejmomat/clubs.py)
+  const clubLabel = SM_CLUBS.label;
   const box = document.getElementById("live-vote");
   if (!box) return;
   const L = JSON.parse(box.dataset.labels), M = JSON.parse(box.dataset.majorities), slugs = JSON.parse(box.dataset.clubs);
@@ -20,7 +20,7 @@
     return e;
   };
   const CODE = { YES: "Y", NO: "N", ABSTAIN: "A" };   // anything else: did not vote
-  const MIN_CLUB_VOTERS = 3, NO_CLUB = new Set(["niez.", "?"]);
+  const MIN_CLUB_VOTERS = 3, NO_CLUB = new Set(SM_CLUBS.NO_CLUB);
   const passed = (v) => v.majorityType === "SIMPLE_MAJORITY" ? v.yes > v.no : v.yes >= (v.majorityVotes || 0);
   const date = (iso) => new Intl.DateTimeFormat(document.documentElement.lang === "en" ? "en-GB" : "pl",
     { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));

@@ -4,8 +4,8 @@
 // and every club's line (dane/posiedzenia/N.json) and the ballots
 // (dane/glosy/N.json). "#posiedzenie-N" in the address opens that sitting.
 (() => {
-  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (window.CLUB_LABEL, from templates/base.html)
-  const clubLabel = (c) => (window.CLUB_LABEL || {})[c] || c;
+  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (static/clubs.js, from sejmomat/clubs.py)
+  const clubLabel = SM_CLUBS.label;
   const table = document.querySelector(".by-sitting");
   if (!table) return;
   const { kind, id, votes, ballots, mps, root } = table.dataset;
@@ -14,7 +14,7 @@
   const current = table.dataset.current !== undefined ? new Set(table.dataset.current.split(",").filter(Boolean).map(Number)) : null;
   const EN = document.documentElement.lang === "en";
   const CODES = ["Y", "N", "A", "X"];
-  const NO_LINE = new Set(["niez.", "?"]); // MPs outside any club have no line to follow
+  const NO_LINE = new Set(SM_CLUBS.NO_CLUB); // MPs outside any club have no line to follow
 
   const el = (tag, props = {}, children = []) => {
     const node = Object.assign(document.createElement(tag), props);
