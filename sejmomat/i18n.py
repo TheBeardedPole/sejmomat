@@ -32,16 +32,28 @@ MONTHS = {
 }
 
 @lru_cache(maxsize=None)
-def catalog(lang):
-    """{msgid: text} of a language's catalog: its translated entries, not those marked fuzzy (the Polish text
-    changed since; tools/i18n.sh marks them) or left empty. {} without the file."""
+def _entries(lang):
+    """The usable entries of a language's catalog as (msgid, text, files using it): translated, not marked
+    fuzzy (the Polish text changed since; tools/i18n.sh marks them) or left empty. () without the file."""
     path = LOCALE / lang / "LC_MESSAGES" / "messages.po"
     if not path.exists():
-        return {}
+        return ()
     from babel.messages.pofile import read_po   # only here: the stream and the quick publish need no Babel
     with open(path, "rb") as f:
         po = read_po(f)
-    return {m.id: m.string for m in po if m.id and isinstance(m.id, str) and m.string and not m.fuzzy}
+    return tuple((m.id, m.string, frozenset(loc for loc, _ in m.locations))
+                 for m in po if m.id and isinstance(m.id, str) and m.string and not m.fuzzy)
+
+
+def catalog(lang):
+    """{msgid: text} of a language's catalog."""
+    return {k: v for k, v, _ in _entries(lang)}
+
+
+def script_catalog(lang):
+    """{msgid: text} of the strings browser scripts translate themselves (gettext("…") in static/*.js), for
+    window.SM_T on every page of the language (templates/base.html). {} for Polish."""
+    return {k: v for k, v, files in _entries(lang) if any(f.startswith("static/") for f in files)}
 
 
 def translator(lang):

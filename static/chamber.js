@@ -46,7 +46,7 @@
     const menu = Object.assign(document.createElement("div"), { className: "chamber-menu", hidden: true });
     menu.setAttribute("role", "dialog");
     // the plan's size, small / medium / large, chosen above it and kept for every page that shows it
-    const SIZE_KEY = "sejmomat-plan-rozmiar", S = L.sizes || { label: "Plan sali:", S: "mały", M: "średni", L: "duży" };
+    const SIZE_KEY = "sejmomat-plan-rozmiar", S = L.sizes;
     let size0 = "M";
     try { size0 = ["S", "M", "L"].includes(localStorage.getItem(SIZE_KEY)) ? localStorage.getItem(SIZE_KEY) : "M"; } catch (e) { /* none */ }
     const sizes = document.createElement("div");

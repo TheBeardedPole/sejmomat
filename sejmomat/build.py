@@ -14,7 +14,7 @@ from . import absences, election, factions, mandates, agenda, analysis, authors,
 from .facts import facts
 from .stats import compute as compute_voting_stats
 from .config import DATA, ROOT, SITE, SITE_URL, STATIC, TEMPLATES, TERM, GA_ID
-from .i18n import N_, LANGS, date_fmt, date_range_fmt, pct_fmt, plural_fmt, translator, ORDINALS
+from .i18n import N_, LANGS, script_catalog, date_fmt, date_range_fmt, pct_fmt, plural_fmt, translator, ORDINALS
 from .acts import bill_changes
 from .api_out import write_api
 from .model import anchor, law_source, load, print_meta, print_paragraphs, print_text, print_too_big, source_items
@@ -1144,7 +1144,7 @@ def _env(lang):
     env.filters["who"] = lambda name: t(name) if name in ("Senat", "(nieustalony)") else social.club_label(name)
     env.filters["club_label"] = social.club_label   # "RozwojPlus" -> "Rozwój Plus", for text, not addresses
     env.globals.update(
-        _=t, N_=N_, lang=lang, SITE_URL=SITE_URL, asset_version=asset_version(),
+        _=t, N_=N_, script_t=script_catalog(lang) if lang != "pl" else {}, lang=lang, SITE_URL=SITE_URL, asset_version=asset_version(),
         sitting_name=sitting_name(lang), term_name=f"{TERM}. kadencja" if lang == "pl" else f"{TERM}th term",
         anchor=anchor, club_slug=club_slug, source_items=source_items, print_paragraphs=print_paragraphs, print_too_big=print_too_big, consultation_url=consultation_url,
         field_names=lambda tr: {n: tr(n) for n in professions.ORDER},

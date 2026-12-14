@@ -3,24 +3,21 @@
 // requests) and sends the request. The owner approves each one on Discord (tools/discord/bot.py).
 // The browser remembers what it asked for, so the button stays "zgłoszone" on a return visit.
 (function () {
+  window.gettext ||= (s) => s;   // pages built before templates/base.html defined it: Polish until the rebuild
   const KEY = "sejmomat-ai-prosby";
   const asked = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
   const remember = (druk) => {
     try { localStorage.setItem(KEY, JSON.stringify([...new Set([...asked(), druk])].slice(-200))); } catch (e) { /* private mode */ }
   };
-  const pl = document.documentElement.lang !== "en";
-  const T = pl ? {
-    working: "Wysyłam…", done: "Zgłoszone", thanks: "Dziękujemy. Prośba czeka na sprawdzenie.",
-    count: (n) => n > 1 ? ` Prosi o nie ${n} ${n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "osoby" : "osób"}.` : "",
-    states: { review: "Streszczenie jest w przygotowaniu.", published: "Streszczenie jest gotowe i pojawi się po najbliższej aktualizacji strony.",
-              rejected: "Tym razem bez streszczenia.", blocked: "Ten druk nie dostanie streszczenia." },
-    failed: "Nie udało się wysłać prośby. Spróbuj później.",
-  } : {
-    working: "Sending…", done: "Requested", thanks: "Thank you. The request is waiting to be checked.",
-    count: (n) => n > 1 ? ` ${n} people asked for it.` : "",
-    states: { review: "The summary is being prepared.", published: "The summary is ready and appears with the next site update.",
-              rejected: "No summary this time.", blocked: "This print will not get a summary." },
-    failed: "The request could not be sent. Please try later.",
+  // Polish as written, English from the catalog (gettext, templates/base.html)
+  const T = {
+    working: gettext("Wysyłam…"), done: gettext("Zgłoszone"), thanks: gettext("Dziękujemy. Prośba czeka na sprawdzenie."),
+    count: (n) => n > 1 ? " " + gettext(n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)
+      ? "Prosi o nie {n} osoby." : "Prosi o nie {n} osób.").replace("{n}", n) : "",
+    states: { review: gettext("Streszczenie jest w przygotowaniu."),
+              published: gettext("Streszczenie jest gotowe i pojawi się po najbliższej aktualizacji strony."),
+              rejected: gettext("Tym razem bez streszczenia."), blocked: gettext("Ten druk nie dostanie streszczenia.") },
+    failed: gettext("Nie udało się wysłać prośby. Spróbuj później."),
   };
 
   async function sha256(text) {

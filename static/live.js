@@ -148,7 +148,7 @@
     const earlier = shown.slice(-7, -1).reverse();
     if (earlier.length) {
       panel.append(el("h3", {}, L.earlier), el("ul", { className: "live-earlier" }, ...earlier.map((x) => el("li", { lang: "pl" },
-        el("a", { href: votePage(x), textContent: `${L.no_ || "nr"} ${x.votingNumber}` }),
+        el("a", { href: votePage(x), textContent: `${L.no_} ${x.votingNumber}` }),
         ` · ${hhmm(x.date)} · ${pointOf(x) ? `${L.item} ${pointOf(x)} · ` : ""}`, topicNode(x, agenda[pointOf(x)]), " ", badge(x)))));
     }
     panel.append(el("p", { className: "live-note" }, synced ? L.synced : L.delay));

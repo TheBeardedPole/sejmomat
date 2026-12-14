@@ -11,9 +11,13 @@ its `msgstr` the English. The Polish pages need no catalog.
   defined, `N_("Komisja stała")` (`sejmomat/i18n.py`; also a template global). `N_` changes nothing: it
   only lets the extraction find the string. Write each phrase whole: `_("Komisja " ~ kind)` cannot be
   found or translated.
+- Browser scripts (`static/*.js`): `gettext("Zgadzam się")`, the Polish written whole, as in
+  templates (no `+` of variables, no template literals; a placeholder such as `{n}` is replaced after).
+  `templates/base.html` gives every page `window.gettext` and, on English pages, the English of these
+  strings only (`i18n.script_catalog`: entries used in `static/`, about 3 KB). Labels a page script
+  gets from its template (`data-labels`) stay there: they are translated in the template.
 - Not here (Polish only by design): Sejmdle, the images to share, social media posts, the stream's
-  overlays, Neon's boot screen. Browser scripts still get their English from `data-labels` in their
-  template.
+  overlays, Neon's boot screen.
 
 ## Updating the catalog
 
