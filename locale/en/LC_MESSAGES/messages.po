@@ -3962,11 +3962,11 @@ msgid "mandatów"
 msgstr "seats"
 
 #: templates/district.html
-msgid "w miejsce"
+msgid "mandat po:"
 msgstr "in place of"
 
 #: templates/district.html
-msgid "na to miejsce"
+msgid "następca:"
 msgstr "seat taken by"
 
 #: templates/district.html

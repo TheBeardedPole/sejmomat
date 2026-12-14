@@ -6,10 +6,10 @@
 {#- why an MP's seat ended and who took it, or whose seat they took (sejmomat/mandates.py) #}
 {% macro seat_note(id) -%}
 {%- set md = seat_changes.get(id, {}) %}
-{%- if md.after %} <span class="muted">({{ _("w miejsce") }} <a href="{{ root }}posel/{{ md.after.id }}.html">{{ md.after.name }}</a>, {{ md.after.since | date_pl }})</span>
+{%- if md.after %} <span class="muted">({{ _("mandat po:") }} <a href="{{ root }}posel/{{ md.after.id }}.html">{{ md.after.name }}</a>, {{ md.after.since | date_pl }})</span>
 {%- endif %}
 {%- if md.ended %} <span class="muted">({{ _("mandat wygasł") }} {{ md.ended.date | date_pl }}: <span lang="pl">{{ md.ended.reason | lower_first }}</span>
-  {%- if md.ended.by %}; {{ _("na to miejsce") }} <a href="{{ root }}posel/{{ md.ended.by.id }}.html">{{ md.ended.by.name }}</a>{% endif %})</span>
+  {%- if md.ended.by %}; {{ _("następca:") }} <a href="{{ root }}posel/{{ md.ended.by.id }}.html">{{ md.ended.by.name }}</a>{% endif %})</span>
 {%- endif %}
 {%- endmacro %}
 {% block content %}
