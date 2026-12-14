@@ -1,0 +1,629 @@
+{
+ "sitting": 70,
+ "dates": [
+  "2026-12-03"
+ ],
+ "model": "Claude Sonnet 5.5",
+ "date": "2026-12-14",
+ "questions": [
+  {
+   "id": "70-21",
+   "q": "Czy liczbę posłów wybieranych w każdym okręgu powinien ustalać minister w rozporządzeniu na wniosek PKW, zamiast zapisywać ją w ustawie?",
+   "short": "Mandaty w okręgach z rozporządzenia",
+   "explain": "Ustawa przenosi ustalanie liczby posłów w okręgach z Kodeksu wyborczego do rozporządzenia ministra spraw wewnętrznych, zgodnego z wnioskiem Państwowej Komisji Wyborczej. Granice okręgów nadal określałaby ustawa, a zmiany liczby mandatów byłyby zakazane tuż przed wyborami. \"Tak\" oznacza poparcie dla tego rozwiązania. Autorzy argumentują, że zmiana ustawy trwa długo i liczba posłów w okręgach nie zawsze odpowiada liczbie mieszkańców."
+  },
+  {
+   "id": "70-23",
+   "q": "Czy zmienić zasady zgłaszania członków komisji wyborczych i dać komitetom szersze uprawnienia, podobne do tych z lat 2011-2018?",
+   "short": "Nowe zasady komisji wyborczych",
+   "explain": "Ustawa pozwala komitetowi zgłosić po jednym kandydacie do terytorialnych komisji na obszarze swojego działania i do obwodowych komisji w okręgach, gdzie zarejestrował listę lub kandydata. Gdy chętnych jest więcej niż miejsc, o składzie decyduje publiczne losowanie. Wprowadza też porządkujące poprawki, m.in. nową nazwę powiatu jeleniogórskiego (karkonoski). \"Tak\" oznacza poparcie tych zmian, które według autorów mają ograniczyć ryzyko powstawania tzw. komitetów-widm."
+  },
+  {
+   "id": "70-25",
+   "q": "Czy znieść limit dwóch kadencji dla wójtów, burmistrzów i prezydentów miast?",
+   "short": "Koniec dwukadencyjności w samorządach",
+   "explain": "Ustawa usuwa przepis, który pozwala tylko dwa razy wybrać tę samą osobę na wójta, burmistrza lub prezydenta miasta w danej gminie. \"Tak\" oznacza, że można byłoby ubiegać się o kolejne kadencje bez ograniczeń. Autorzy uważają, że limit narusza konstytucyjne prawo do kandydowania, i wskazują, że wyborcy sami potrafią zmieniać włodarzy."
+  },
+  {
+   "id": "70-39",
+   "q": "Czy wprowadzić elektroniczne świadectwa zgodności nowych pojazdów, które urzędy będą pobierać przy rejestracji z centralnej ewidencji?",
+   "short": "Elektroniczne świadectwa zgodności pojazdów",
+   "explain": "Ustawa określa, jak producenci mają wystawiać elektroniczne świadectwa potwierdzające, że nowy pojazd odpowiada zatwierdzonemu typowi, i jak trafiają one do urzędów, także w wymianie z innymi państwami UE. \"Tak\" oznacza poparcie dla tych zasad. Autorzy wskazują, że przepisy unijne będą wymagać wersji elektronicznej po 29 listopada 2026 r."
+  },
+  {
+   "id": "70-41",
+   "q": "Czy zobowiązać lotniska z unijnej sieci transportowej do zasilania samolotów prądem na postoju, pod groźbą kar finansowych?",
+   "short": "Prąd dla samolotów na lotniskach",
+   "explain": "Ustawa wdraża unijne przepisy, dzięki którym samoloty na postoju mają korzystać z zewnętrznego zasilania zamiast włączonych silników. Obowiązki wchodzą etapami od 2030 r., większe lotniska muszą też dostarczać klimatyzowane powietrze, a za niespełnienie wymogu zasilania grozi 10 000 zł kary za stanowisko. \"Tak\" oznacza poparcie tych przepisów, które według autorów zmniejszą emisję zanieczyszczeń i hałas."
+  },
+  {
+   "id": "70-49",
+   "q": "Czy rozszerzyć możliwość kończenia spraw karnych przez porozumienie, bez pełnego procesu, w tym przez umorzenie po ugodzie z pokrzywdzonym?",
+   "short": "Więcej porozumień w sprawach karnych",
+   "explain": "Ustawa pozwala umarzać niektóre drobniejsze sprawy po wykonaniu ugody oraz dobrowolnie poddać się karze przy przestępstwach zagrożonych karą do 15 lat więzienia, także w trakcie rozprawy. W zamian za porozumienie oskarżony może liczyć na łagodniejszą karę. \"Tak\" oznacza poparcie tych zmian, które według autorów przyspieszą postępowania, obniżą koszty i pozwolą szybciej naprawić szkodę pokrzywdzonym."
+  },
+  {
+   "id": "70-87",
+   "q": "Czy zaostrzyć zasady polowań i dać mieszkańcom i ochronie przyrody więcej do powiedzenia (obywatelski projekt)?",
+   "short": "Zmiany w prawie łowieckim",
+   "explain": "Obywatelski projekt zmienia Prawo łowieckie, by zwiększyć bezpieczeństwo polowań, udział społeczeństwa w decyzjach o gospodarce łowieckiej i kontrolę organów ochrony przyrody. Autorzy wskazują, że obecny model opiera się na silnej pozycji Polskiego Związku Łowieckiego i ma ograniczoną kontrolę zewnętrzną. Głosowano nad wnioskiem o odrzucenie projektu: Tak oznacza, że projekt ma iść dalej."
+  }
+ ],
+ "stances": {
+  "70-21": [
+   {
+    "who": "KO",
+    "pos": "Za",
+    "why": [
+     "Uznaje projekt za wykonanie konstytucji: „Już wcześniej państwu mówiłem, że realizujemy tą ustawą konstytucyjną zasadę wynikającą z art. 96.” (Mariusz Witczak)",
+     "Ocenia zmianę jako potrzebną: „Reasumując, powiem, że to dobra, konieczna i oczekiwana zmiana.” (Tomasz Szymański)"
+    ]
+   },
+   {
+    "who": "PiS",
+    "pos": "Przeciw",
+    "why": [
+     "Chce odrzucenia projektu: „składam w imieniu naszego klubu wniosek o odrzucenie tego projektu w drugim czytaniu.” (Barbara Bartuś)",
+     "Woli zachować obecne zasady: „Więc ja bym była za tym, abyśmy na ten czas jeszcze pozostawili tę formułę, która obowiązuje obecnie.” (Lidia Czechak)"
+    ]
+   },
+   {
+    "who": "Rozwój Plus",
+    "pos": "Podzielony (za 14, przeciw 11, wstrz. 8)",
+    "why": [
+     "Klub się podzielił (14 za, 11 przeciw, 8 wstrzymujących się), bo nie wprowadził dyscypliny: „Nie będzie w naszym klubie żadnej dyscypliny, jeżeli chodzi o głosowanie nad tym projektem, natomiast jesteśmy umiarkowanie życzliwi wobec tego rozwiązania.” (Łukasz Schreiber)",
+     "Część posłów widziała argumenty merytoryczne za zmianą: „Gdybyśmy patrzyli na te kwestie tylko i wyłącznie merytorycznie i demograficznie, byłbym zwolennikiem tego, żeby tę ustawę poprzeć.” (Łukasz Kmita)"
+    ]
+   },
+   {
+    "who": "PSL",
+    "pos": "Za (za 31, przeciw 1)",
+    "why": [
+     "Klub poparł nowelizację przy jednym głosie przeciw: „W tym stanie rzeczy Klub Parlamentarny Polskie Stronnictwo Ludowe będzie głosować za przyjęciem tej nowelizacji.” (Michał Pyrzyk)"
+    ]
+   },
+   {
+    "who": "Lewica",
+    "pos": "Za",
+    "why": [
+     "Stawia na sprawiedliwą reprezentację: „My jako Lewica będziemy wspierać tę ustawę. Uważamy, że sprawiedliwy wybór przedstawicieli do parlamentu należy się każdemu, bez względu na to, jakie są kalkulacje partii politycznych.” (Arkadiusz Sikora)",
+     "Podkreśla równość głosów: „Osobiście popieram ten projekt ustawy, dlatego że jednak równość głosu każdego wyborcy ma swoją wagę” (Tadeusz Tomaszewski)"
+    ]
+   },
+   {
+    "who": "Konfederacja",
+    "pos": "Przeciw",
+    "why": [
+     "Nie ufa temu rozwiązaniu, choć dostrzega problem: „My jako Konfederacja patrzymy ze sceptycyzmem na tę ustawę i nie będziemy jej popierać, choć oczywiście widzimy konieczność urealnienia tychże norm przedstawicielstwa.” (Witold Tumanowicz)"
+    ]
+   },
+   {
+    "who": "Centrum",
+    "pos": "Wstrzymał się (wstrz. 9, za 6)",
+    "why": [
+     "Większość klubu się wstrzymała (9 głosów), a 6 posłów było za, co wskazuje na różne oceny projektu (wnioskowane).",
+     "Zastrzeżenia dotyczyły ryzyka manipulacji: „Moim zdaniem dopóki nie wypracujemy odpornego na potencjalne manipulacje mechanizmu, lepiej jest zachować obecną kontrolę parlamentu nad liczbą mandatów w poszczególnych okręgach.” (Marcin Skonieczka)"
+    ]
+   },
+   {
+    "who": "Polska 2050",
+    "pos": "Za",
+    "why": [
+     "Popiera projekt mimo zastrzeżeń: „Oczywiście jako Polska w 2050 poprzemy ten projekt ustawy, mimo że nie jest doskonały.” (Bartosz Romowicz)"
+    ]
+   },
+   {
+    "who": "Razem",
+    "pos": "Za",
+    "why": [
+     "Chce, by liczba mandatów lepiej odpowiadała liczbie mieszkańców, co wzmacnia równość głosów (wnioskowane)."
+    ]
+   },
+   {
+    "who": "Demokracja",
+    "pos": "Przeciw",
+    "why": [
+     "Uważa, że projekt omija najważniejszy problem: „Ten projekt ustawy należy odrzucić, prawdę mówiąc, tak jak i drugi projekt ustawy, w którym nie rozwiązujecie głównego problemu związanego z pewnością wyniku wyborczego.” (Jarosław Sachajko)"
+    ]
+   },
+   {
+    "who": "Konfederacja KP",
+    "pos": "Przeciw",
+    "why": [
+     "Obawia się osłabienia biedniejszych regionów: „To będzie absolutną stratą dla zrównoważonego rozwoju kraju. Mając mniejszą reprezentację poselską, biedniejsze okręgi nie będą miały siły przebicia, szczególnie w takiej sytuacji jak teraz.” (Sławomir Zawiślak)"
+    ]
+   }
+  ],
+  "70-23": [
+   {
+    "who": "KO",
+    "pos": "Za",
+    "why": [
+     "Chce pilnie usunąć patologie w przepisach: „Sprawa wydaje się oczywista i powinniśmy jak najszybciej naprawić Kodeks wyborczy w tej materii, bowiem mamy tutaj do czynienia z przepisami, które mają charakter momentami patologiczny.” (Mariusz Witczak)",
+     "Popiera przyjęcie zmian: „Dlatego klub Koalicji Obywatelskiej wnosi o przyjęcie tej nowelizacji przez Sejm i przegłosowanie proponowanych rozwiązań.” (Elżbieta Anna Polak)"
+    ]
+   },
+   {
+    "who": "PiS",
+    "pos": "Przeciw",
+    "why": [
+     "Chce odrzucenia projektu: „Dlatego, podsumowując, składam w imieniu Klubu Parlamentarnego Prawo i Sprawiedliwość wniosek o odrzucenie projektu ustawy w drugim czytaniu.” (Barbara Bartuś)"
+    ]
+   },
+   {
+    "who": "Rozwój Plus",
+    "pos": "Za (za 31, przeciw 2)",
+    "why": [
+     "Niemal cały klub (31 za, 2 przeciw) uznał, że szersze prawo zgłaszania członków komisji wzmacnia udział komitetów w pilnowaniu wyborów (wnioskowane).",
+     "Poparcie może też wynikać z chęci ograniczenia zgłoszeń od tzw. komitetów-widm (wnioskowane)."
+    ]
+   },
+   {
+    "who": "PSL",
+    "pos": "Za",
+    "why": [
+     "Stawia na uporządkowanie zasad: „Tutaj nie ma dwóch zdań. Trzeba to po prostu uporządkować, trzeba to wszystko przedstawić w sposób taki, powiedziałby, transparentny, rzetelny.” (Mirosław Adam Orliński)",
+     "Zapowiada poparcie: „Klub Parlamentarny Polskie Stronnictwo Ludowe będzie w związku z tym głosował za uchwaleniem tej nowelizacji.” (Michał Pyrzyk)"
+    ]
+   },
+   {
+    "who": "Lewica",
+    "pos": "Za",
+    "why": [
+     "Popiera zmiany w przepisach wyborczych: „Lewica będzie wspierać te projekty ustaw i będziemy głosowali za.” (Arkadiusz Sikora)"
+    ]
+   },
+   {
+    "who": "Konfederacja",
+    "pos": "Wstrzymał się",
+    "why": [
+     "Popiera kierunek, ale nie na tyle, by głosować za: „Kierunkowo, co do tychże zmian, Konfederacja jest za, dlatego nie będziemy głosować przeciwko ustawie.” (Witold Tumanowicz)"
+    ]
+   },
+   {
+    "who": "Centrum",
+    "pos": "Za",
+    "why": [
+     "Widzi szansę na koniec nadużyć: „Dlatego wraz z przyjęciem tego projektu jest szansa, że to - chciałoby się powiedzieć - pewne nadużycie się skończy. Jak najbardziej popieram te zmiany.” (Klaudia Jachira)",
+     "Popiera kierunek zmian: „Dlatego w pełni popieramy proponowany kierunek zmian i będziemy głosowali za przyjęciem tej ustawy.” (Marcin Skonieczka)"
+    ]
+   },
+   {
+    "who": "Polska 2050",
+    "pos": "Za (za 12, przeciw 1)",
+    "why": [
+     "Popiera projekt przy jednym głosie przeciw: „Oczywiście poprzemy ten projekt ustawy. Prosimy: panie prezydencie, tym razem bez weta.” (Bartosz Romowicz)"
+    ]
+   },
+   {
+    "who": "Razem",
+    "pos": "Za",
+    "why": [
+     "Liczy na uczciwszy skład komisji i ograniczenie nadużyć ze strony komitetów-widm (wnioskowane)."
+    ]
+   },
+   {
+    "who": "Demokracja",
+    "pos": "Przeciw",
+    "why": [
+     "Odrzuca projekt w całości: „Na koniec zgłaszam wniosek o odrzucenie obydwu projektów.” (Jarosław Sachajko)"
+    ]
+   },
+   {
+    "who": "Konfederacja KP",
+    "pos": "Przeciw",
+    "why": [
+     "Obawia się, że nowe zasady zgłaszania i losowania członków komisji mogą ograniczyć udział mniejszych środowisk w kontroli wyborów (wnioskowane)."
+    ]
+   }
+  ],
+  "70-25": [
+   {
+    "who": "KO",
+    "pos": "Za (za 151, przeciw 1)",
+    "why": [
+     "Jest za rezygnacją z limitu: „Klub Parlamentarny Koalicja Obywatelska popiera przedmiotową ustawę. Jesteśmy zwolennikami rezygnacji z limitu kadencji.” (Mariusz Witczak)",
+     "Ufa wyborcom: „Czy nie prościej byłoby zaufać mieszkańcom, którzy potrafią sami ocenić i docenić swoich włodarzy?” (Iwona Karolewska)"
+    ]
+   },
+   {
+    "who": "PiS",
+    "pos": "Przeciw",
+    "why": [
+     "Konsekwentnie sprzeciwia się zniesieniu limitu: „Dlatego, będąc konsekwentną, w imieniu Prawa i Sprawiedliwości składam wniosek o odrzucenie tego projektu ustawy.” (Barbara Bartuś)",
+     "Widzi w tym forsowanie interesu PSL: „Trudno oprzeć się wrażeniu, że życzenie PSL ma zostać dopchnięte kolanem.” (Wioletta Maria Kulpa)"
+    ]
+   },
+   {
+    "who": "Rozwój Plus",
+    "pos": "Przeciw",
+    "why": [
+     "Nie godzi się na brak jakichkolwiek limitów: „Teraz państwo mówicie: Ta 5-letnia kadencja jest okej, ale znieśmy wszelkie limity. Z tym zgodzić się ani ja, ani Klub Parlamentarny Rozwój Plus po prostu nie możemy.” (Łukasz Schreiber)",
+     "Zarzuca PSL działanie we własnym interesie: „To właśnie Polskie Stronnictwo Ludowe od dawna naciska na zmianę tych przepisów. Dzisiaj próbuje przedstawić swój partyjny interes jako walkę o prawa obywateli.” (Anna Baluch)"
+    ]
+   },
+   {
+    "who": "PSL",
+    "pos": "Za",
+    "why": [
+     "Uważa, że decydować powinni mieszkańcy: „Bo to mieszkańcy decydują, i to w ich rękach jest głos, kogo popierają, a kogo wyrzucają.” (Mirosław Adam Orliński)",
+     "Uznaje zmianę za ważną dla samorządów: „Oczywiście posłanki i posłowie Klubu Parlamentarnego Polskie Stronnictwo Ludowe będą głosować za tym przedłożeniem jako bardzo istotnym, potrzebnym lokalnym społecznościom, Polsce lokalnej.” (Michał Pyrzyk)"
+    ]
+   },
+   {
+    "who": "Lewica",
+    "pos": "Za (za 13, przeciw 6, wstrz. 1)",
+    "why": [
+     "Posłowie głosowali według własnego uznania (13 za, 6 przeciw, 1 wstrzymujący się): „Parlamentarzyści Lewicy będą głosować zgodnie ze swoim uznaniem, natomiast ja jako samorządowiec będę głosował za przyjęciem senackiego projektu.” (Piotr Kowal)"
+    ]
+   },
+   {
+    "who": "Konfederacja",
+    "pos": "Podzielony (przeciw 8, za 5, wstrz. 4)",
+    "why": [
+     "Klub był wyraźnie podzielony: 8 posłów przeciw, 5 za i 4 wstrzymujących się.",
+     "Część posłów mogła bronić limitu jako zapory przed lokalnymi układami, a część uznać, że o kolejnych kadencjach powinni decydować wyborcy (wnioskowane)."
+    ]
+   },
+   {
+    "who": "Centrum",
+    "pos": "Za (za 13, przeciw 2)",
+    "why": [
+     "Chce cofnąć wcześniejszą reformę (13 za, 2 przeciw): „I teraz kolejna rzecz, zniesienie tej błędnej dwukadencyjności wprowadzonej przez naszych poprzedników. To jest kolejna zła reforma, którą należy cofnąć.” (Marcin Skonieczka)",
+     "Popiera projekt jako klub: „Dlatego Klub Parlamentarny Centrum popiera projekt ustawy.” (Aleksandra Leo)"
+    ]
+   },
+   {
+    "who": "Polska 2050",
+    "pos": "Za (za 8, przeciw 3, wstrz. 2)",
+    "why": [
+     "Większość poparła zniesienie limitu (8 za, 3 przeciw, 2 wstrzymujące się): „Uważam, że dwukadencyjność jest zła i trzeba ją znieść.” (Bartosz Romowicz)"
+    ]
+   },
+   {
+    "who": "Razem",
+    "pos": "Przeciw",
+    "why": [
+     "Chce utrzymania limitu: „My mówimy głosem Polaków, głosem tej większości, która chce utrzymania dwukadencyjności” (Maciej Konieczny)",
+     "Wytyka brak walki z propagandą samorządową: „Gdzie jest likwidacja finansowania propagandy samorządowej przez samorządowców? Nie ma. Ale nad likwidacją dwukadencyjności drugi raz głosujecie.” (Marcelina Zawisza)"
+    ]
+   },
+   {
+    "who": "Demokracja",
+    "pos": "Przeciw",
+    "why": [
+     "Chce odrzucenia projektu od razu: „W związku z powyższym składam wniosek o odrzucenie projektu w pierwszym czytaniu.” (Jarosław Sachajko)"
+    ]
+   },
+   {
+    "who": "Konfederacja KP",
+    "pos": "Przeciw",
+    "why": [
+     "Nie popiera zniesienia limitu: „W związku z tym nie poprzemy tego projektu.” (Sławomir Zawiślak)"
+    ]
+   }
+  ],
+  "70-39": [
+   {
+    "who": "KO",
+    "pos": "Za",
+    "why": [
+     "Popiera cyfryzację dokumentów: „Kierunek zmian polegający na cyfryzacji dokumentów i usprawnieniu procesu rejestracji pojazdów należy ocenić jako potrzebny i uzasadniony.” (Paweł Papke)",
+     "Łączy to z bezpieczeństwem: „Projekt w ostatecznym kształcie zasługuje na poparcie, ponieważ łączy sprawną cyfryzację rejestracji pojazdów z ochroną bezpieczeństwa na drogach.” (Małgorzata Pępek)"
+    ]
+   },
+   {
+    "who": "PiS",
+    "pos": "Przeciw (przeciw 133, za 1)",
+    "why": [
+     "Niemal cały klub (133 przeciw, 1 za) odrzucił rządową ustawę w tym kształcie, mając zastrzeżenia do jej rozwiązań (wnioskowane).",
+     "Sprzeciw wpisuje się też w opozycyjną postawę wobec projektów koalicji (wnioskowane)."
+    ]
+   },
+   {
+    "who": "Rozwój Plus",
+    "pos": "Za",
+    "why": [
+     "Dobrze ocenia cel zmian: „Pozytywnie oceniamy cel ustawy i sam kierunek proponowanych zmian.” (Grzegorz Macko)"
+    ]
+   },
+   {
+    "who": "PSL",
+    "pos": "Za",
+    "why": [
+     "Zapowiada poparcie ustawy: „Pragnę oświadczyć, że klub Polskie Stronnictwo Ludowe zagłosuje za przyjęciem tej ustawy.” (Marek Sawicki)"
+    ]
+   },
+   {
+    "who": "Lewica",
+    "pos": "Za",
+    "why": [
+     "Uważa projekt za dobry: „W związku z tym, że projekt jest po prostu dobry, klub parlamentarny Lewicy będzie popierał projekt i będzie głosował za uchwaleniem ustawy.” (Piotr Kowal)"
+    ]
+   },
+   {
+    "who": "Konfederacja",
+    "pos": "Przeciw",
+    "why": [
+     "Wady całej ustawy homologacyjnej przeważają nad korzyściami: „Kiedy jednak zestawimy te korzyści z drugą stroną medalu, okazuje się, że wady systemowe samej ustawy homologacyjnej już same w sobie nie pozwalają na jej poparcie.” (Bartłomiej Pejo)"
+    ]
+   },
+   {
+    "who": "Centrum",
+    "pos": "Za",
+    "why": [
+     "Popiera proponowane rozwiązanie: „Klub Parlamentarny Centrum będzie popierał to rozwiązanie i głosował za przyjęciem projektu ustawy.” (Mirosław Suchoń)"
+    ]
+   },
+   {
+    "who": "Polska 2050",
+    "pos": "Za",
+    "why": [
+     "Dobrze ocenia kierunek zmian: „Klub Parlamentarny Polska 2050 pozytywnie ocenia kierunek proponowanych zmian i będzie popierał dalsze procedowanie nad ustawą.” (Piotr Paweł Strach)"
+    ]
+   },
+   {
+    "who": "Razem",
+    "pos": "Za",
+    "why": [
+     "Uznaje cyfryzację świadectw za usprawnienie pracy urzędów i dostosowanie do wymogów unijnych (wnioskowane)."
+    ]
+   },
+   {
+    "who": "Konfederacja KP",
+    "pos": "Przeciw",
+    "why": [
+     "Sprzeciwia się wdrażaniu kolejnych wymogów unijnych i gromadzeniu danych w centralnej ewidencji (wnioskowane)."
+    ]
+   }
+  ],
+  "70-41": [
+   {
+    "who": "KO",
+    "pos": "Za",
+    "why": [
+     "Uważa wymogi za wykonalne, także na oddalonych stanowiskach, dzięki infrastrukturze lub „poprzez zapewnienie zewnętrznego źródła zasilania, nieopartego na generacji silnika spalinowego.” (Maciej Lasek)"
+    ]
+   },
+   {
+    "who": "PiS",
+    "pos": "Przeciw",
+    "why": [
+     "Chce odrzucenia projektu: „W imieniu Klubu Parlamentarnego Prawo i Sprawiedliwość wnoszę o odrzucenie tego projektu ustawy.” (Jerzy Polaczek)"
+    ]
+   },
+   {
+    "who": "Rozwój Plus",
+    "pos": "Przeciw",
+    "why": [
+     "Uznaje przepisy za niewykonalne: „Natomiast głównym zarzutem do projektu tej ustawy jest po prostu to, że jest to aberracja, a to, co państwo proponujecie, jest niewykonalne.” (Grzegorz Puda)",
+     "Nie widzi potrzeby takiej regulacji: „Dzisiaj nie widzę kompletnie żadnego uzasadnienia, kompletnie żadnego sensu tego” (Marcin Gwóźdź)"
+    ]
+   },
+   {
+    "who": "PSL",
+    "pos": "Za",
+    "why": [
+     "Popiera wdrożenie unijnych przepisów, które mają zmniejszyć emisje i hałas przy lotniskach (wnioskowane)."
+    ]
+   },
+   {
+    "who": "Lewica",
+    "pos": "Za",
+    "why": [
+     "Popiera ustawę jako klub: „Klub parlamentarny Lewicy będzie głosował za przyjęciem ustawy.” (Piotr Kowal)"
+    ]
+   },
+   {
+    "who": "Konfederacja",
+    "pos": "Przeciw",
+    "why": [
+     "Jednoznacznie odrzuca ustawę: „Konfederacja będzie głosować przeciwko tej ustawie.” (Witold Tumanowicz)",
+     "Nie chce nakładać na lotniska kosztownych obowiązków i kar wynikających z unijnej polityki klimatycznej (wnioskowane)."
+    ]
+   },
+   {
+    "who": "Centrum",
+    "pos": "Za",
+    "why": [
+     "Popiera zasilanie samolotów z zewnętrznych źródeł jako sposób na mniejsze zanieczyszczenie i hałas (wnioskowane)."
+    ]
+   },
+   {
+    "who": "Polska 2050",
+    "pos": "Za",
+    "why": [
+     "Widzi w projekcie unowocześnienie lotnisk: „Projekt stanowi kolejny krok w kierunku modernizacji polskiej infrastruktury” (Łukasz Osmalak)"
+    ]
+   },
+   {
+    "who": "Razem",
+    "pos": "Za",
+    "why": [
+     "Popiera ograniczanie emisji i hałasu z lotnisk, także za pomocą obowiązków i kar (wnioskowane)."
+    ]
+   },
+   {
+    "who": "Demokracja",
+    "pos": "Przeciw",
+    "why": [
+     "Uważa regulację za nieracjonalną prawnie i ekonomicznie: „To, co przedstawiliście dzisiaj, to jest jakiś legislacyjno-ekonomiczny absurd.” (Jarosław Sachajko)"
+    ]
+   },
+   {
+    "who": "Konfederacja KP",
+    "pos": "Przeciw",
+    "why": [
+     "Sprzeciwia się unijnym wymogom klimatycznym, które oznaczają dla lotnisk dodatkowe koszty i groźbę kar (wnioskowane)."
+    ]
+   }
+  ],
+  "70-49": [
+   {
+    "who": "KO",
+    "pos": "Za",
+    "why": [
+     "Chce naprawić przepisy i szerzej stosować porozumienia: „Naszym zadaniem jest naprawić stan prawny, który został popsuty w poprzednich latach, a jednocześnie wprowadzić nowe narzędzia, które pozwolą w sposób bezpieczny, ale także szerszy stosować te instytucje.” (Arkadiusz Myrcha)",
+     "Stawia na szybsze kończenie jasnych spraw: „W sprawach, w których okoliczności popełnienia czynu są jasne, strony powinny mieć realną możliwość szybkiego zakończenia sprawy w drodze porozumienia.” (Maciej Tomczykiewicz)"
+    ]
+   },
+   {
+    "who": "PiS",
+    "pos": "Przeciw (przeciw 137, wstrz. 3)",
+    "why": [
+     "Uznaje projekt za szkodliwy (137 przeciw, 3 wstrzymujące się): „Na to nie ma zgody, dlatego będziemy głosować przeciwko temu złemu projektowi.” (Marcin Warchoł)"
+    ]
+   },
+   {
+    "who": "Rozwój Plus",
+    "pos": "Wstrzymał się (wstrz. 32, za 1)",
+    "why": [
+     "Dopuszcza tryb porozumienia, ale uważa, że zmiany idą za daleko: „Nie jestem nastawiony do tego projektu tak skrajnie negatywnie jak koledzy z Prawa i Sprawiedliwości, bo uważam, że ten konsensualny tryb może mieć swoje zastosowanie, natomiast rzeczywiście ten projekt idzie zbyt daleko.” (Paweł Jabłoński)"
+    ]
+   },
+   {
+    "who": "PSL",
+    "pos": "Za",
+    "why": [
+     "Popiera rządowe zmiany: „Biorąc pod uwagę powyższe, Klub Parlamentarny Polskie Stronnictwo Ludowe będzie popierać to rządowe przedłożenie.” (Michał Pyrzyk)"
+    ]
+   },
+   {
+    "who": "Lewica",
+    "pos": "Za",
+    "why": [
+     "Podtrzymuje poparcie dla tych rozwiązań: „Z uwagi na powyższe klub Lewicy nadal popiera niniejsze rozwiązania.” (Katarzyna Ueberhan)"
+    ]
+   },
+   {
+    "who": "Konfederacja",
+    "pos": "Wstrzymał się",
+    "why": [
+     "Nie opowiada się ani za, ani przeciw: „Konfederacja wstrzyma się od głosu w przypadku tego projektu.” (Witold Tumanowicz)",
+     "Może dostrzegać korzyść w szybszych postępowaniach, ale mieć obawy przed zbyt łagodnym traktowaniem sprawców (wnioskowane)."
+    ]
+   },
+   {
+    "who": "Centrum",
+    "pos": "Za",
+    "why": [
+     "Popiera projekt i dalsze prace: „W imieniu Klubu Parlamentarnego Centrum popieram projekt i skierowanie go do dalszych prac.” (Aleksandra Leo)"
+    ]
+   },
+   {
+    "who": "Polska 2050",
+    "pos": "Za",
+    "why": [
+     "Zapowiada poparcie zmian: „Polska 2050 będzie popierać ten projekt.” (Paweł Śliz)"
+    ]
+   },
+   {
+    "who": "Razem",
+    "pos": "Za",
+    "why": [
+     "Liczy na szybsze postępowania i szybsze naprawienie szkody pokrzywdzonym (wnioskowane)."
+    ]
+   },
+   {
+    "who": "Demokracja",
+    "pos": "Przeciw",
+    "why": [
+     "Obawia się, że porozumienia bez pełnego procesu pozwolą sprawcom uzyskać zbyt łagodne kary (wnioskowane)."
+    ]
+   },
+   {
+    "who": "Konfederacja KP",
+    "pos": "Wstrzymał się",
+    "why": [
+     "Wstrzymanie się sugeruje, że widzi zarówno korzyść w odciążeniu sądów, jak i ryzyko dla rzetelnego procesu (wnioskowane)."
+    ]
+   }
+  ],
+  "70-87": [
+   {
+    "who": "KO",
+    "pos": "Za (za 131, przeciw 8, wstrz. 4)",
+    "why": [
+     "Większość (131 za, 8 przeciw, 4 wstrzymujące się) uznała, że projekt wart jest dalszych prac: „Projekt zapewne wymaga doprecyzowania, legislacyjnych szlifów, ale co do idei, jak uważam, założenia projektu są bardzo słuszne.” (Karolina Pawliczak)"
+    ]
+   },
+   {
+    "who": "PiS",
+    "pos": "Przeciw (przeciw 134, za 7)",
+    "why": [
+     "Chce odrzucenia projektu, choć 7 posłów głosowało za dalszymi pracami: „wnoszę o odrzucenie w całości w pierwszym czytaniu obywatelskiego projektu ustawy o zmianie ustawy - Prawo łowieckie oraz niektórych innych ustaw.” (Rafał Romanowski)",
+     "Obawia się osłabienia modelu łowiectwa: „Nie oznacza to jednak, że właściwą drogą jest tworzenie przepisów, które nadmiernie ograniczą działalność myśliwych i doprowadzą do osłabienia polskiego modelu gospodarki łowieckiej.” (Władysław Kurowski)"
+    ]
+   },
+   {
+    "who": "Rozwój Plus",
+    "pos": "Przeciw",
+    "why": [
+     "Sprzeciwia się projektowi i „przedstawia wniosek o odrzucenie projektu w pierwszym czytaniu.” (Michał Cieślak)"
+    ]
+   },
+   {
+    "who": "PSL",
+    "pos": "Przeciw",
+    "why": [
+     "Uważa, że projekt może zaszkodzić: „Jednak obecny projekt nie tylko nie osiąga założonych celów, lecz także w niektórych kwestiach może przynieść skutki odwrotne do zamierzonych.” (Stefan Krajewski)",
+     "Obawia się skutków gospodarczych: „Ta ustawa de facto likwiduje nie tyle łowiectwo, bo to nie jest ustawa o łowiectwie, ale też dużą część polskiej gospodarki.” (Urszula Pasławska)"
+    ]
+   },
+   {
+    "who": "Lewica",
+    "pos": "Za",
+    "why": [
+     "Staje po stronie podpisów obywateli: „Pod tą ustawą podpisało się 200 tys. obywatelek i obywateli, ale ta ustawa ma więcej zwolenników, bo większość społeczeństwa nie chce żyć w polskiej republice myśliwskiej.” (Daria Gosek-Popiołek)"
+    ]
+   },
+   {
+    "who": "Konfederacja",
+    "pos": "Przeciw",
+    "why": [
+     "Uznaje projekt za ideologiczny i szkodliwy: „Ta ustawa to lewicowe szaleństwo, odrealnione i szkodliwe.” (Witold Tumanowicz)",
+     "Krytykuje jakość prawną: „Ustawa, nad którą debatujemy, jest takim gniotem prawnym, iż jedyne, co można z nią zrobić, to wyrzucić do kosza.” (Andrzej Tomasz Zapałowski)"
+    ]
+   },
+   {
+    "who": "Centrum",
+    "pos": "Za",
+    "why": [
+     "Chce debaty o reformie łowiectwa: „Tak jak powiedziałam, nie zgadzam się, że ten projekt powinien być wyrzucony do kosza, i apeluję do państw: nie bójcie się debaty nad kompleksową reformą Prawa łowieckiego.” (Paulina Hennig-Kloska)",
+     "Docenia poparcie obywateli: „Dziękuję za to ogromne wsparcie i za każdy z tych 204 tys. podpisów. Na tym polega prawdziwa demokracja.” (Klaudia Jachira)"
+    ]
+   },
+   {
+    "who": "Polska 2050",
+    "pos": "Podzielony (za 6, przeciw 5, wstrz. 3)",
+    "why": [
+     "Klub się podzielił: 6 posłów za dalszymi pracami, 5 przeciw, 3 wstrzymało się.",
+     "Zwolennicy dalszych prac chcieli projekt poprawić mimo obaw rolników: „Wiem, że ta ustawa wymaga poprawy, doskonale rozumiem obawy rolników, ale to nie znaczy, że można ją wyrzucić do kosza.” (Bożenna Hołownia)"
+    ]
+   },
+   {
+    "who": "Razem",
+    "pos": "Za",
+    "why": [
+     "Chce dalszych prac nad projektem: „Koło Poselskie Razem popiera skierowanie projektu do dalszych prac.” (Marta Stożek)"
+    ]
+   },
+   {
+    "who": "Demokracja",
+    "pos": "Przeciw",
+    "why": [
+     "Chce odrzucenia projektu na starcie: „Składam wniosek o odrzucenie tego projektu w pierwszym czytaniu.” (Jarosław Sachajko)"
+    ]
+   },
+   {
+    "who": "Konfederacja KP",
+    "pos": "Przeciw",
+    "why": [
+     "Uważa projekt za ideologiczny: „Tak, widać, że ten projekt jest mocno oparty na zideologizowanym spojrzeniu na problematykę, której dotyczy.” (Włodzimierz Skalik)",
+     "Dlatego żąda jego odrzucenia: „Wnoszę w imieniu koła Konfederacji Korony Polskiej o odrzucenie projektu w pierwszym czytaniu.” (Roman Fritz)"
+    ]
+   }
+  ]
+ },
+ "_about": "Kompas: zestaw pytań z jednego posiedzenia (tools/kompas_sitting.py). Pytania i wyjaśnienia napisał model językowy; stanowiska klubów i liczby głosów wynikają z głosowań, powody sprawdzone drugim przebiegiem."
+}
