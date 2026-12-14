@@ -367,6 +367,7 @@ revealTarget();
 // They are added here rather than in the page template on purpose: the site
 // is ~18,000 static HTML files, and anything in the shared template forces
 // every one of them to be re-uploaded. Changing this file uploads one file.
+window.gettext ||= (s) => s;   // pages built before templates/base.html defined it: Polish until the rebuild
 const LANG = document.documentElement.lang === "en" ? "en" : "pl";
 const ROOT = (document.querySelector(".brand")?.getAttribute("href") || "index.html").replace(/index\.html$/, "");
 const COFFEE_URL = "https://buycoffee.to/sejmomat?tab=subs";
@@ -389,46 +390,25 @@ const SITE_ROOT = LANG === "en" ? `${ROOT}../` : ROOT;
     document.querySelector("main.wrap")?.prepend(box);
   } catch { /* no notice */ }
 })();
+// The interface's own words: Polish as written, English from the catalog (gettext, templates/base.html)
 const T = {
-  pl: {
-    privacy: "Prywatność", consentSettings: "Ustawienia zgody", stats: "Statystyki", contents: "Spis treści", articles: "Artykuły",
-    consentText: "Ta strona Cię nie śledzi. Za Twoją zgodą zapisze w przeglądarce, ile czasu dziś tu spędzasz, " +
-      "wyłącznie po to, by najwyżej raz dziennie przypomnieć o możliwości wsparcia projektu, i sama włączy odtwarzacz " +
-      "YouTube, gdy nadajemy na żywo (Google otrzymuje wtedy Twój adres IP).",
-    consentTextGa: "Za Twoją zgodą strona użyje Google Analytics (pliki cookie Google), by liczyć odwiedziny i sprawdzać, jakie funkcjonalności " +
-      "są popularne i gdzie są potencjalne problemy, oraz sama włączy odtwarzacz YouTube, gdy nadajemy na żywo. Bez zgody nic z tego się nie dzieje.",
-    pitchGa: "Projekt jest darmowy i bez reklam. Jeśli chcesz, możesz postawić autorowi kawę.",
-    essential: "Tylko niezbędne", agree: "Zgadzam się",
-    support: "Wesprzyj", close: "Zamknij", useful: "Sejmomat się przydaje?",
-    pitch: "Projekt jest darmowy, bez reklam i śledzenia. Jeśli chcesz, możesz postawić autorowi kawę.",
-    buy: "Postaw kawę", later: "Nie teraz",
-    fundTitle: "Wesprzyj Sejmomat", fundGoal: "Cel",
-    fundText: "Sejmomat jest i będzie darmowy, ale żeby się rozwijać potrzebuje funduszy.",
-    fundNow: "Teraz: {x} zł miesięcznie", fundMonthly: "zł miesięcznie", fundGo: "Wesprzyj na buycoffee.to", fundLater: "Może później",
-    fundTiers: [[150, "pełne samodzielne finansowanie serwisu"], [200, "lepszy serwer: wyższa jakość transmisji"],
-      [550, "fact-checking na żywo i nakładki z posiedzeń komisji"]],
-    skip: "Przejdź do treści", loading: "Wczytywanie…", namesFailed: "Nie udało się wczytać listy posłów.", retry: "Spróbuj ponownie",
-  },
-  en: {
-    privacy: "Privacy", consentSettings: "Consent settings", stats: "Statistics", contents: "Contents", articles: "Articles",
-    consentText: "This site does not track you. With your consent it will keep in your browser how long you spend here each day, " +
-      "used only to mention at most once a day that you can support the project, and start the YouTube player by itself when we are " +
-      "live (Google then receives your IP address).",
-    consentTextGa: "With your consent the site will use Google Analytics (Google cookies) to count visits and see which features are popular " +
-      "and where problems might be, and start the YouTube player by itself when we are live. Without consent none of this happens.",
-    pitchGa: "The project is free, with no ads. If you like, you can buy the author a coffee.",
-    essential: "Only essential", agree: "I agree",
-    support: "Support", close: "Close", useful: "Finding Sejmomat useful?",
-    pitch: "The project is free, with no ads or tracking. If you like, you can buy the author a coffee.",
-    buy: "Buy a coffee", later: "Not now",
-    fundTitle: "Support Sejmomat", fundGoal: "Goal",
-    fundText: "Sejmomat is and will stay free, but to grow it needs funding.",
-    fundNow: "Now: {x} zł a month", fundMonthly: "zł a month", fundGo: "Support on buycoffee.to", fundLater: "Maybe later",
-    fundTiers: [[150, "the site funds itself in full"], [200, "a better server: higher-quality streaming"],
-      [550, "live fact-checking and committee overlays"]],
-    skip: "Skip to content", loading: "Loading…", namesFailed: "Could not load the list of MPs.", retry: "Try again",
-  },
-}[LANG];
+  privacy: gettext("Prywatność"), consentSettings: gettext("Ustawienia zgody"), stats: gettext("Statystyki"),
+  contents: gettext("Spis treści"), articles: gettext("Artykuły"),
+  consentText: gettext("Ta strona Cię nie śledzi. Za Twoją zgodą zapisze w przeglądarce, ile czasu dziś tu spędzasz, " +
+    "wyłącznie po to, by najwyżej raz dziennie przypomnieć o możliwości wsparcia projektu, i sama włączy odtwarzacz " +
+    "YouTube, gdy nadajemy na żywo (Google otrzymuje wtedy Twój adres IP)."),
+  consentTextGa: gettext("Za Twoją zgodą strona użyje Google Analytics (pliki cookie Google), by liczyć odwiedziny i sprawdzać, jakie funkcjonalności " +
+    "są popularne i gdzie są potencjalne problemy, oraz sama włączy odtwarzacz YouTube, gdy nadajemy na żywo. Bez zgody nic z tego się nie dzieje."),
+  essential: gettext("Tylko niezbędne"), agree: gettext("Zgadzam się"),
+  support: gettext("Wesprzyj"), close: gettext("Zamknij"),
+  fundTitle: gettext("Wesprzyj Sejmomat"), fundGoal: gettext("Cel"),
+  fundText: gettext("Sejmomat jest i będzie darmowy, ale żeby się rozwijać potrzebuje funduszy."),
+  fundNow: gettext("Teraz: {x} zł miesięcznie"), fundGo: gettext("Wesprzyj na buycoffee.to"), fundLater: gettext("Może później"),
+  fundTiers: [[150, gettext("pełne samodzielne finansowanie serwisu")], [200, gettext("lepszy serwer: wyższa jakość transmisji")],
+    [550, gettext("fact-checking na żywo i nakładki z posiedzeń komisji")]],
+  skip: gettext("Przejdź do treści"), loading: gettext("Wczytywanie…"),
+  namesFailed: gettext("Nie udało się wczytać listy posłów."), retry: gettext("Spróbuj ponownie"),
+};
 const h = (tag, props = {}, children = []) => {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children);
@@ -453,7 +433,7 @@ const GA_ID = document.querySelector('meta[name="sejmomat-ga"]')?.content || "";
 // 3 and 4 (were 1 and 2): consent also starts Sejmomat's YouTube player (static/yt.js), so it is asked again;
 // 5 (was 4): analytics also measure which features are used and where pages fail (static/analytics.js)
 const CONSENT_VERSION = GA_ID ? 5 : 3;
-if (GA_ID) Object.assign(T, { consentText: T.consentTextGa, pitch: T.pitchGa });
+if (GA_ID) T.consentText = T.consentTextGa;
 const CONSENT_KEY = "sejmomat-consent";
 const SUPPORT_KEY = "sejmomat-support";
 const readConsent = () => {

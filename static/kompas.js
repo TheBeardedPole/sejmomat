@@ -20,12 +20,8 @@
   let anti = false;
   try { anti = localStorage.getItem(ANTI_KEY) === "1"; } catch { /* the default */ }
   const A = {
-    word: L.antiWord || "Antyteza", line: L.antiLine || "Moja antyteza: {mp} ({club}), zgodność {pct}.",
-    lineLink: L.antiLineLink || "Antyteza: {mp} ({club}), zgodność {pct}.", img: L.antiImg || "MOJA ANTYTEZA",
-    share: L.shareTextAnti || "W Sejmie siedzę obok: {mp} ({club}). Moja antyteza: {foe} ({foeClub}). Sprawdź, gdzie Ty usiądziesz:",
-    hall: L.hallNoteAnti || "Ramka to Twoje miejsce, przerywana czerwona ramka to Twoja antyteza: poseł, który głosował najrzadziej tak jak Ty. Im mocniejszy kolor fotela, tym częściej poseł głosował tak jak Ty.",
-    note: L.foeNote || "To tylko zabawa – arcywróg jest dla heheszków. Nie bierzcie tego na poważnie.",
-    toAnti: L.toAnti || "Zamiast „Arcywróg” pisz „Moja antyteza”", toFoe: L.toFoe || "Wróć do „Arcywróg”",
+    word: L.antiWord, line: L.antiLine, lineLink: L.antiLineLink, img: L.antiImg, share: L.shareTextAnti,
+    hall: L.hallNoteAnti, note: L.foeNote, toAnti: L.toAnti, toFoe: L.toFoe,
   };
   const SITE = root.dataset.root || "";
   const h = (tag, props = {}, children = []) => {

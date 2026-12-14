@@ -517,6 +517,158 @@ msgstr "Military and uniformed services"
 msgid "Inny kierunek"
 msgstr "Other field"
 
+#: static/ai-request.js
+msgid "Wysyłam…"
+msgstr "Sending…"
+
+# | msgid "głosowane"
+#: static/ai-request.js
+msgid "Zgłoszone"
+msgstr "Requested"
+
+#: static/ai-request.js
+msgid "Dziękujemy. Prośba czeka na sprawdzenie."
+msgstr "Thank you. The request is waiting to be checked."
+
+#: static/ai-request.js
+#, python-brace-format
+msgid "Prosi o nie {n} osób."
+msgstr "{n} people asked for it."
+
+# | msgid "Streszczenia ustaw (AI)"
+#: static/ai-request.js
+msgid "Streszczenie jest w przygotowaniu."
+msgstr "The summary is being prepared."
+
+#: static/ai-request.js
+msgid "Streszczenie jest gotowe i pojawi się po najbliższej aktualizacji strony."
+msgstr "The summary is ready and appears with the next site update."
+
+# | msgid "Wszystkie streszczenia"
+#: static/ai-request.js
+msgid "Tym razem bez streszczenia."
+msgstr "No summary this time."
+
+#: static/ai-request.js
+msgid "Ten druk nie dostanie streszczenia."
+msgstr "This print will not get a summary."
+
+# | msgid "Nie udało się wczytać gry. Spróbuj za chwilę."
+#: static/ai-request.js
+msgid "Nie udało się wysłać prośby. Spróbuj później."
+msgstr "The request could not be sent. Please try later."
+
+#: static/app.js
+msgid "Ustawienia zgody"
+msgstr "Consent settings"
+
+#: static/app.js templates/_header.html templates/stats.html
+msgid "Statystyki"
+msgstr "Statistics"
+
+#: static/app.js templates/privacy.html
+msgid "Prywatność"
+msgstr "Privacy"
+
+#: static/app.js
+msgid "Spis treści"
+msgstr "Contents"
+
+#: static/app.js
+msgid "Artykuły"
+msgstr "Articles"
+
+#: static/app.js
+msgid "Ta strona Cię nie śledzi. Za Twoją zgodą zapisze w przeglądarce, ile czasu dziś tu spędzasz, wyłącznie po to, by najwyżej raz dziennie przypomnieć o możliwości wsparcia projektu, i sama włączy odtwarzacz YouTube, gdy nadajemy na żywo (Google otrzymuje wtedy Twój adres IP)."
+msgstr "This site does not track you. With your consent it will keep in your browser how long you spend here each day, used only to mention at most once a day that you can support the project, and start the YouTube player by itself when we are live (Google then receives your IP address)."
+
+#: static/app.js
+msgid "Za Twoją zgodą strona użyje Google Analytics (pliki cookie Google), by liczyć odwiedziny i sprawdzać, jakie funkcjonalności są popularne i gdzie są potencjalne problemy, oraz sama włączy odtwarzacz YouTube, gdy nadajemy na żywo. Bez zgody nic z tego się nie dzieje."
+msgstr "With your consent the site will use Google Analytics (Google cookies) to count visits and see which features are popular and where problems might be, and start the YouTube player by itself when we are live. Without consent none of this happens."
+
+#: static/app.js
+msgid "Tylko niezbędne"
+msgstr "Only essential"
+
+# | msgid "Skład zamyka się"
+#: static/app.js
+msgid "Zgadzam się"
+msgstr "I agree"
+
+# | msgid "Wesprzyj projekt"
+#: static/app.js
+msgid "Wesprzyj"
+msgstr "Support"
+
+#: static/app.js templates/_cards.html templates/_for_you.html
+#: templates/absences.html templates/league.html templates/mp.html
+#: templates/predict.html
+msgid "Zamknij"
+msgstr "Close"
+
+# | msgid "Wesprzyj projekt"
+#: static/app.js
+msgid "Wesprzyj Sejmomat"
+msgstr "Support Sejmomat"
+
+#: static/app.js
+msgid "Cel"
+msgstr "Goal"
+
+#: static/app.js
+msgid "Sejmomat jest i będzie darmowy, ale żeby się rozwijać potrzebuje funduszy."
+msgstr "Sejmomat is and will stay free, but to grow it needs funding."
+
+#: static/app.js
+#, python-brace-format
+msgid "Teraz: {x} zł miesięcznie"
+msgstr "Now: {x} zł a month"
+
+# | msgid "Wesprzyj projekt"
+#: static/app.js
+msgid "Wesprzyj na buycoffee.to"
+msgstr "Support on buycoffee.to"
+
+# | msgid "mandat objęty później"
+#: static/app.js
+msgid "Może później"
+msgstr "Maybe later"
+
+#: static/app.js
+msgid "pełne samodzielne finansowanie serwisu"
+msgstr "the site funds itself in full"
+
+#: static/app.js
+msgid "lepszy serwer: wyższa jakość transmisji"
+msgstr "a better server: higher-quality streaming"
+
+#: static/app.js
+msgid "fact-checking na żywo i nakładki z posiedzeń komisji"
+msgstr "live fact-checking and committee overlays"
+
+#: static/app.js
+msgid "Przejdź do treści"
+msgstr "Skip to content"
+
+#: static/app.js templates/_breakdown.html templates/_speeches.html
+#: templates/league.html
+msgid "Wczytywanie…"
+msgstr "Loading…"
+
+#: static/app.js templates/_for_you.html templates/_speeches.html
+#: templates/index.html templates/schedule.html
+msgid "Spróbuj ponownie"
+msgstr "Try again"
+
+#: static/app.js templates/tierlist.html
+msgid "Nie udało się wczytać listy posłów."
+msgstr "Could not load the list of MPs."
+
+#: static/hall.js templates/_for_you.html templates/compass.html
+#: templates/league.html
+msgid "Mównica"
+msgstr "Rostrum"
+
 #: templates/_ai.html
 msgid "Streszczenie projektu (AI)"
 msgstr "Summary of the bill (AI)"
@@ -632,10 +784,6 @@ msgstr "Club line"
 #: templates/_breakdown.html
 msgid "Posłowie klubu na tym posiedzeniu"
 msgstr "The club's MPs at this sitting"
-
-#: templates/_breakdown.html templates/_speeches.html templates/league.html
-msgid "Wczytywanie…"
-msgstr "Loading…"
 
 #: templates/_breakdown.html
 msgid "Nie udało się wczytać głosowań. Kliknij ponownie, aby spróbować jeszcze raz."
@@ -753,11 +901,6 @@ msgstr "The images are in Polish."
 #: templates/league.html
 msgid "niezrzeszony"
 msgstr "independent"
-
-#: templates/_cards.html templates/_for_you.html templates/absences.html
-#: templates/league.html templates/mp.html templates/predict.html
-msgid "Zamknij"
-msgstr "Close"
 
 #: templates/_cards.html
 msgid "Rodzaj grafiki"
@@ -1060,11 +1203,6 @@ msgstr "What is happening in the Sejm"
 #: templates/_for_you.html
 msgid "Nie udało się wczytać wydarzeń."
 msgstr "Could not load the events."
-
-#: templates/_for_you.html templates/_speeches.html templates/index.html
-#: templates/schedule.html
-msgid "Spróbuj ponownie"
-msgstr "Try again"
 
 #: templates/_for_you.html
 msgid "Etap prac"
@@ -1402,10 +1540,6 @@ msgstr "No one by that name in the chamber."
 msgid "Sala posiedzeń Sejmu: posłowie pracujący nad Twoimi tematami zaznaczeni"
 msgstr "The Sejm's chamber: MPs who work on your topics marked"
 
-#: templates/_for_you.html templates/compass.html templates/league.html
-msgid "Mównica"
-msgstr "Rostrum"
-
 #: templates/_for_you.html
 #, python-brace-format
 msgid "Nad Twoimi tematami pracuje {n} poseł"
@@ -1515,10 +1649,6 @@ msgstr "All committees"
 #: templates/committee_changes.html
 msgid "Zmiany w składach"
 msgstr "Membership changes"
-
-#: templates/_header.html templates/stats.html
-msgid "Statystyki"
-msgstr "Statistics"
 
 #: templates/_header.html
 msgid "Główna nawigacja"
@@ -5659,10 +5789,6 @@ msgid "Tekst tego druku nie został jeszcze pobrany. Zobacz"
 msgstr "This print's text has not been downloaded yet — see"
 
 #: templates/privacy.html
-msgid "Prywatność"
-msgstr "Privacy"
-
-#: templates/privacy.html
 msgid "Sejmomat nie śledzi i nie wyświetla reklam; plik cookie ma tylko zalogowany gracz Sejmowej ligi. Co zapisuje dostawca hostingu, co trafia do pamięci przeglądarki i skąd pochodzą dane o posłach."
 msgstr "Sejmomat has no tracking or ads; only a signed-in Sejmowa liga player gets a cookie. What the hosting provider logs, what is kept in your browser, and where the data about MPs comes from."
 
@@ -6354,10 +6480,6 @@ msgstr "Share link"
 #: templates/tierlist.html
 msgid "Wczytano listę z linku."
 msgstr "Loaded the list from the link."
-
-#: templates/tierlist.html
-msgid "Nie udało się wczytać listy posłów."
-msgstr "Could not load the list of MPs."
 
 #: templates/tierlist.html
 msgid "Zobacz więcej na"

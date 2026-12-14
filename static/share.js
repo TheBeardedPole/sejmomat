@@ -100,7 +100,7 @@
   const lookField = (go) => {
     const s = select([["", "Sejmomat"], ["neon", "Neon"]], look);
     s.addEventListener("change", () => { look = s.value; go(); });
-    return field(L.look || "Styl", s);
+    return field(L.look, s);
   };
 
   // MPs: a field with the names to pick from (the browser's own list as one types)

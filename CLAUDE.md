@@ -44,7 +44,7 @@ From the content audit of 28 October 2026 (Clear Writing): keep what a reader se
   adding or changing Polish strings run `tools/i18n.sh`: new strings come in empty, changed ones "fuzzy" with
   the old English; write the English and drop the flag (`locale/README.md`). A label defined in a table or
   constant and translated later is marked `N_("…")` where it is defined; never build a msgid by joining
-  strings. `tests/test_i18n.py` fails while anything lacks English.
+  strings. Browser scripts translate with `gettext("…")` (window.gettext, from `templates/base.html`). `tests/test_i18n.py` fails while anything lacks English.
 
 ## State (14 October 2026)
 

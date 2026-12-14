@@ -20,7 +20,8 @@ window.SejmHall = (() => {
   const me = document.currentScript;
   const STATIC = me?.src ? me.src.replace(/hall\.js(\?.*)?$/, "") : "/static/";
   const TERM = me?.dataset.term || "10";
-  const ROSTRUM = document.documentElement.lang === "en" ? "Rostrum" : "Mównica";
+  window.gettext ||= (s) => s;   // pages built before templates/base.html defined it: Polish until the rebuild
+  const ROSTRUM = gettext("Mównica");
   const node = (tag, attrs = {}) => {
     const n = document.createElementNS(NS, tag);
     for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
