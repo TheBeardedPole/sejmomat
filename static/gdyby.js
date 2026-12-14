@@ -37,7 +37,8 @@
   let plan, chamber, chamberWrap, group = "";   // the seating plan, the chamber (static/chamber.js), its toolbar's pick
   const open = new Set();               // clubs whose MPs are shown: kept open across redraws
 
-  const passed = (y, n, a) => vote.rule === "SIMPLE_MAJORITY" ? y > n : vote.rule === "ABSOLUTE_MAJORITY" ? y > n + a : y >= vote.need;
+  // the vote rule (static/votes.js, from sejmomat/votes.py) with these numbers
+  const passed = (y, n, a) => SM_VOTES.passes(y, n, a, vote.rule, vote.need);
   const tally = (map) => {
     const t = { Y: 0, N: 0, A: 0, X: 0 };
     for (const c of map.values()) t[c] += 1;
@@ -45,7 +46,7 @@
   };
   // votes still needed to turn it: each MP moving across shifts a simple or absolute majority by two
   const short = (t) => {
-    const m = vote.rule === "SIMPLE_MAJORITY" ? t.Y - t.N : vote.rule === "ABSOLUTE_MAJORITY" ? t.Y - t.N - t.A : t.Y - vote.need + 1;
+    const m = SM_VOTES.margin(t.Y, t.N, t.A, vote.rule, vote.need);
     if (vote.rule === "STATUTORY_MAJORITY") return m > 0 ? m : 1 - m;
     return m > 0 ? Math.ceil(m / 2) : Math.floor(-m / 2) + 1;
   };

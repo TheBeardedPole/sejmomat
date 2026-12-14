@@ -19,9 +19,8 @@
     e.append(...children.filter((c) => c !== null && c !== undefined && c !== ""));
     return e;
   };
-  const CODE = { YES: "Y", NO: "N", ABSTAIN: "A" };   // anything else: did not vote
   const MIN_CLUB_VOTERS = 3, NO_CLUB = new Set(SM_CLUBS.NO_CLUB);
-  const passed = (v) => v.majorityType === "SIMPLE_MAJORITY" ? v.yes > v.no : v.yes >= (v.majorityVotes || 0);
+  const passed = SM_VOTES.passed;   // the vote rule (static/votes.js, from sejmomat/votes.py)
   const date = (iso) => new Intl.DateTimeFormat(document.documentElement.lang === "en" ? "en-GB" : "pl",
     { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
   const fail = () => box.replaceChildren(el("p", { className: "muted" }, L.missing));
@@ -31,7 +30,7 @@
     const clubs = new Map();
     for (const b of v.votes || []) {
       const c = clubs.get(b.club) || { Y: [], N: [], A: [], X: [] };
-      c[CODE[b.vote] || "X"].push(b);
+      c[SM_VOTES.API_CODE[b.vote] || "X"].push(b);
       clubs.set(b.club, c);
     }
     const rows = [...clubs].map(([club, c]) => {

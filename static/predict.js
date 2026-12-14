@@ -121,7 +121,7 @@
       // the real vote: its result and the seats the prediction got right, among those predicted
       const real = actual.ballots, hit = ids.filter((mp) => state.get(mp) !== "?" && real.get(mp) === state.get(mp)).length;
       const r = PRED.results[keyOf(item)];   // as the Sejm decided, from its own counts and rule
-      const realPass = r.rule === "ABSOLUTE_MAJORITY" ? r.yes > r.no + r.abstain : r.rule === "STATUTORY_MAJORITY" ? r.yes >= r.need : r.yes > r.no;
+      const realPass = SM_VOTES.passed({ yes: r.yes, no: r.no, abstain: r.abstain, majorityType: r.rule, majorityVotes: r.need });
       kids.push(el("div", { className: "pred-check" },
         el("b", { textContent: `${L.actual}: ` }), `${realPass ? L.passed : L.failed} ${r.yes} : ${r.no} : ${r.abstain}`,
         el("span", { className: "muted", textContent: ` · ${r.date} · ${r.topic}` }), el("br"),
