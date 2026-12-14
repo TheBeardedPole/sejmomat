@@ -236,24 +236,33 @@ def mp_clubs(votes, sitting):
     return out
 
 
+DEBATE_WINDOW = timedelta(days=30)     # the debate: the fullest day on the bill this close before the latest
+
+
 def debate_point(prints, before):
-    """(day, statements) of the debate that led to a vote: on the latest day up to it with
-    MIN_SPEECHES spoken speeches on the bill's prints, the agenda point with most of them,
-    all its spoken statements in order; or None."""
-    best = None
+    """(day, statements) of the debate that led to a vote: of the days up to it with
+    MIN_SPEECHES spoken speeches on the bill's prints, the one with most of them within
+    DEBATE_WINDOW of the latest (the second reading, not the short third one on voting day,
+    nor a first reading months before); on it the agenda point with most of them, its
+    main unbroken stretch of spoken statements in order; or None."""
+    days = []
     for day in transcripts():
         if day["date"] > before:
             continue
         st = [x for x in day["statements"] if not x.get("unspoken") and x.get("start") and x.get("end")]
         hits = [x for x in st if set(x.get("prints") or []) & prints]
-        if len(hits) < MIN_SPEECHES or (best and day["date"] <= best[0]):
-            continue
-        points = {}
-        for x in hits:
-            points[x["point"]] = points.get(x["point"], 0) + 1
-        point = max(points, key=points.get)
-        best = (day["date"], main_run(sorted((x for x in st if x["point"] == point), key=lambda x: x["start"])))
-    return best
+        if len(hits) >= MIN_SPEECHES:
+            days.append((day["date"], st, hits))
+    if not days:
+        return None
+    latest = datetime.fromisoformat(max(d for d, _, _ in days))
+    date, st, hits = max((d for d in days if latest - datetime.fromisoformat(d[0]) <= DEBATE_WINDOW),
+                         key=lambda d: (len(d[2]), d[0]))
+    points = {}
+    for x in hits:
+        points[x["point"]] = points.get(x["point"], 0) + 1
+    point = max(points, key=points.get)
+    return date, main_run(sorted((x for x in st if x["point"] == point), key=lambda x: x["start"]))
 
 
 def main_run(statements):
