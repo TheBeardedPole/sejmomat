@@ -550,10 +550,11 @@ def main():
     u.add_argument("folders", nargs="+", help="one or more; debates go up first, then the votes, then the clubs")
     u.add_argument("--privacy", default="private", choices=("private", "unlisted", "public"))
     u.add_argument("--dry-run", action="store_true", help="show what would go up, send nothing")
+    u.add_argument("--force", action="store_true", help="upload even on a sitting day or the day before")
     args = ap.parse_args()
     if args.cmd == "upload":
         from yt_upload import upload_folders
-        return upload_folders([Path(f) for f in args.folders], args.privacy, args.dry_run)
+        return upload_folders([Path(f) for f in args.folders], args.privacy, args.dry_run, args.force)
     votes = load_votes.cache = load_votes()
     if args.cmd == "sitting":
         return sitting_cmd(args, votes)

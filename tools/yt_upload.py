@@ -7,6 +7,10 @@ Login: the same SEJMOMAT_YT_* as the stream's chat (tools/live_chat.py auth); it
 may take more than a day: this stops there, and the next run goes on from the first video
 without a video_id in its meta.json.
 
+Never on a sitting day or the day before (Warsaw time): the channel's upload limit runs over 24 hours
+and the stream makes its broadcast up to 12 hours ahead, so uploads keep clear of the live stream's
+days (--force overrides). The dates come from the Sejm's API (sejmomat.sitting_days).
+
 YouTube keeps videos uploaded through an API project that has not passed its audit private
 (the "YouTube API Services - Audit and Quota Extension Form"), whatever privacy is asked.
 """
@@ -101,10 +105,25 @@ def send(yt, path, meta, privacy):
     raise SystemExit(f"YouTube: upload of {path.name} ended without a video id")
 
 
-KINDS = {"debate": 0, "votes": 1, "club": 2}   # what goes up first when the quota will not cover all
+KINDS = {"debate": 0, "votes": 1, "club": 2}
 
 
-def upload_folders(folders, privacy="private", dry_run=False):
+def stream_day_near():
+    """The sitting day that keeps uploads away now (today or tomorrow, Warsaw time), or None. If the
+    dates cannot be had, a day is assumed near: better no upload than one in the stream's way."""
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    from sejmomat.sitting_days import sitting_dates
+    today = datetime.now(ZoneInfo("Europe/Warsaw")).date()
+    try:
+        dates = sitting_dates()
+    except Exception as e:
+        print(f"sitting days unknown ({e}): not uploading")
+        return today
+    return next((d for d in (today, today + timedelta(days=1)) if d in dates), None)   # what goes up first when the quota will not cover all
+
+
+def upload_folders(folders, privacy="private", dry_run=False, force=False):
     """The folders' videos, the debates of every folder first (in the folders' order), then the
     vote compilations, then the clubs' statements: a day's quota goes to the main videos."""
     metas = [(k, f, json.loads(f.read_text(encoding="utf-8"))) for k, folder in enumerate(folders)
@@ -122,6 +141,11 @@ def upload_folders(folders, privacy="private", dry_run=False):
         lists = sorted({m["playlist"] for _, m in todo})
         print(f"\n{len(todo)} to upload, {privacy}, playlists: {'; '.join(lists)}. Nothing sent (--dry-run).")
         return
+    near = None if force else stream_day_near()
+    if near:
+        print(f"\nNot uploading: the Sejm sits on {near:%d.%m.%Y}, and uploads keep clear of the live stream's days "
+              f"(the day before and the day itself). --force to upload anyway.")
+        return
     if not live_chat.configured():
         sys.exit("No YouTube login: set SEJMOMAT_YT_CLIENT_ID, _CLIENT_SECRET, _REFRESH_TOKEN "
                  "(python tools/live_chat.py auth prints them).")
@@ -133,6 +157,9 @@ def upload_folders(folders, privacy="private", dry_run=False):
             if not video.exists():
                 print(f"skipped, no file: {video.name}")
                 continue
+            if not force and stream_day_near():   # an upload run going on into the day before a sitting
+                print("\nStopping: a sitting is tomorrow or today; the rest after it.")
+                return
             print(f"→ {m['title']}", flush=True)
             vid = send(yt, video, m, privacy)
             m["video_id"] = vid
@@ -152,5 +179,6 @@ if __name__ == "__main__":
     ap.add_argument("--privacy", default=os.environ.get("SEJMOMAT_CLIPS_PRIVACY", "private"),
                     choices=("private", "unlisted", "public"))
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--force", action="store_true", help="upload even on a sitting day or the day before")
     a = ap.parse_args()
-    upload_folders([Path(f) for f in a.folders], a.privacy, a.dry_run)
+    upload_folders([Path(f) for f in a.folders], a.privacy, a.dry_run, a.force)
