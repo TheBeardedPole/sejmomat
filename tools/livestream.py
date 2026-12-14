@@ -895,8 +895,9 @@ def ffmpeg_command(src, out, snapshot, fast=False, music=None):
 
 def rtmp_out():
     """ffmpeg's output for the live link: YouTube (SEJMOMAT_RTMP), and X too when SEJMOMAT_RTMP_X is
-    set (not "off"): one encode sent to both by the tee muxer. A failure on X's side is ignored, so
-    YouTube goes on; one on YouTube's still ends ffmpeg, as before (the stream's restart handles it)."""
+    set (not "off"): one encode sent to both by the tee muxer. A failure or a stall on X's side is
+    ignored (its own queue, see below), so YouTube goes on; one on YouTube's still ends ffmpeg, as
+    before (the stream's restart handles it)."""
     url = os.environ.get("SEJMOMAT_RTMP")
     if not url:
         sys.exit("Set SEJMOMAT_RTMP to the platform's address with your stream key.")
@@ -904,8 +905,15 @@ def rtmp_out():
     if not x or x == "off":
         return ["-f", "flv", url]
     esc = lambda u: u.replace("\\", "\\\\").replace("|", "\\|").replace("[", "\\[").replace("]", "\\]")
+    # X behind its own queue (the fifo muxer): a server that stops reading (X did, after about a minute with
+    # no broadcast running, 14 December 2026) would otherwise hold the tee, and YouTube's picture with it.
+    # The queue drops X's packets when full and reconnects; YouTube never waits for X.
+    # The fifo is X's own muxer (fifo_format=flv), not tee's use_fifo: Ubuntu's ffmpeg 8.0 hands use_fifo's
+    # fifo_options to the flv muxer, which refuses them, and X then got nothing. At the end, closing a
+    # stalled X can hold ffmpeg; the stream's shutdown (wait, terminate, kill) bounds it, YouTube closed first.
+    fifo = "f=fifo:fifo_format=flv:queue_size=250:drop_pkts_on_overflow=1:attempt_recovery=1:recovery_wait_time=5"
     return ["-flags", "+global_header", "-f", "tee",
-            f"[f=flv]{esc(url)}|[f=flv:onfail=ignore]{esc(x)}"]
+            f"[f=flv]{esc(url)}|[{fifo}:onfail=ignore]{esc(x)}"]
 
 
 def holding(overlay, title, at, until, out):
