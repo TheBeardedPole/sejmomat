@@ -435,8 +435,10 @@ if (typeof document !== "undefined") (() => {
       store.set(`sejmdle:help:${game}`, "1");
       open();
     }
-    return h("p", { className: "lead" }, [title, " ",
-      h("button", { type: "button", className: "help-btn", textContent: "?", title: "Jak grać?", ariaLabel: "Jak grać?", onclick: open })]);
+    // the page's title is its h1; the game's help sits in the line under it, beside the archive
+    const slot = document.getElementById("help-slot");
+    if (slot) slot.replaceChildren(h("button", { type: "button", className: "help-btn", textContent: "Jak grać?", onclick: open }));
+    return document.createTextNode("");
   };
   // A row of markers: tries used, answers so far, points left.
   const marks = (label, states) => h("p", { className: "marks" }, [
@@ -1213,7 +1215,7 @@ if (typeof document !== "undefined") (() => {
   const shift = (day, n) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
   const nextDay = (day) => shift(day, 1);
   const dayQuery = () => (DAY === TODAY ? "" : `?dzien=${DAY}`);
-  document.getElementById("site-link")?.setAttribute("href", SITE);
+  document.querySelectorAll(".site-link").forEach((a) => a.setAttribute("href", SITE));
   // the catalog: the date, and an archive day carried on to every game's link
   if (!GAME) {
     today.textContent = `Sejmdle #${dayNumber(DAY)} · ${dateOf(DAY)}${DAY === TODAY ? "" : " · z archiwum"}`;
@@ -1230,6 +1232,7 @@ if (typeof document !== "undefined") (() => {
     today.textContent = `Sejmdle #${dayNumber(DAY)} · ${dateOf(DAY)}${DAY === TODAY ? "" : " · z archiwum"}`;
     picker.value = DAY;
     if (back) back.href = `./${dayQuery()}`;
+    document.querySelectorAll(".subnav a").forEach((a) => { a.href = `${a.getAttribute("href").split("?")[0]}${dayQuery()}`; });
   };
   const pickDay = (day) => {
     DAY = day;

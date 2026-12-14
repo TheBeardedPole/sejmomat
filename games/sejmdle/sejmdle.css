@@ -1,52 +1,70 @@
-:root { --bg: #f6f5f1; --surface: #fff; --text: #1d1d1f; --muted: #6b6b70; --line: #e2dfd8; --accent: #1d5fc4;
+/* Surfaces, lines, text and accent as on the rest of the site (static/style.css :root); the clue colours
+   (green, yellow, grey, blue, orange) are the games' own. */
+:root { --bg: #fbfaf8; --surface: #fff; --text: #1d1d1f; --muted: #6b6b70; --line: #e4e2dd; --accent: #1d5fc4;
   --green: #277a4c; --blue: #2779b8; --yellow: #c9930a; --orange: #b8541a; --grey: #6b6b70; --red: #b3261e;
   --on-fill: #fff; --yellow-ink: #8a5f00;
-  --ok-bg: #e3f3e9; --bad-bg: #fbe4e2; --shadow: 0 1px 2px rgb(0 0 0 / .06), 0 4px 14px rgb(0 0 0 / .05); }
+  --ok-bg: #dff3e6; --bad-bg: #fbe1df; --shadow: 0 1px 2px rgb(0 0 0 / .08); --float-shadow: 0 6px 24px rgb(0 0 0 / .18); }
 /* dark: the Sejmomat theme switch's choice, or the system's when none is made */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg: #121214; --surface: #1c1c20; --text: #ececee; --muted: #9a9aa2; --line: #2f2f35; --accent: #7db8ff;
+  :root:not([data-theme="light"]) { --bg: #141416; --surface: #1c1c1f; --text: #ececee; --muted: #9a9aa2; --line: #2e2e33; --accent: #7db8ff;
     --green: #3aa56c; --blue: #3b8fd0; --yellow: #d6a51f; --orange: #e0752f; --grey: #5e5e66; --red: #ff6b60;
     --on-fill: #121214; --yellow-ink: var(--yellow);
-    --ok-bg: #173a28; --bad-bg: #462220; --shadow: 0 1px 2px rgb(0 0 0 / .4); }
+    --ok-bg: #16402a; --bad-bg: #4a1d1b; --shadow: 0 1px 2px rgb(0 0 0 / .4); --float-shadow: 0 6px 24px rgb(0 0 0 / .55); }
 }
-:root[data-theme="dark"] { --bg: #121214; --surface: #1c1c20; --text: #ececee; --muted: #9a9aa2; --line: #2f2f35; --accent: #7db8ff;
+:root[data-theme="dark"] { --bg: #141416; --surface: #1c1c1f; --text: #ececee; --muted: #9a9aa2; --line: #2e2e33; --accent: #7db8ff;
     --green: #3aa56c; --blue: #3b8fd0; --yellow: #d6a51f; --orange: #e0752f; --grey: #5e5e66; --red: #ff6b60;
     --on-fill: #121214; --yellow-ink: var(--yellow);
-    --ok-bg: #173a28; --bad-bg: #462220; --shadow: 0 1px 2px rgb(0 0 0 / .4); }
+    --ok-bg: #16402a; --bad-bg: #4a1d1b; --shadow: 0 1px 2px rgb(0 0 0 / .4); --float-shadow: 0 6px 24px rgb(0 0 0 / .55); }
 /* native controls and scrollbars follow the light or dark theme */
 :root { color-scheme: light dark; }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 body { margin: 0; background: var(--bg); color: var(--text);
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-/* the games' column, below Sejmomat's header (static/header.css, put in by the build) */
-.page { margin: 0 auto; max-width: 880px; padding: 20px 16px 40px; }
-a { color: var(--accent); }
-h2 { font-size: 1.1rem; margin: 0 0 8px; }
+  font: 100%/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+/* the page's column, as the site's .wrap: breadcrumbs, the title, the games as a row of links, then the game */
+.page { margin: 0 auto; max-width: 1080px; padding: 12px 16px 48px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-size: 1.2rem; margin: 0 0 8px; }
 .muted { color: var(--muted); font-size: .9rem; }
-
-/* Header: the name as a row of tiles, coloured like the clues. */
-.page > header { text-align: center; }
-.wordmark { display: flex; justify-content: center; gap: 6px; margin: 4px 0 8px; font-size: 1.5rem; }
-.wordmark span { display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 8px;
-  font-weight: 800; color: #fff; background: var(--grey); box-shadow: var(--shadow); }
-.wordmark span:nth-child(1), .wordmark span:nth-child(4) { background: var(--green); }
-/* a shade darker than the clues' yellow, so the white letters read (3:1, large bold text: the
-   tiles stay at 18.7px and over) in both themes */
-.wordmark span:nth-child(2), .wordmark span:nth-child(6) { background: #b8860b; }
-.tagline { margin: 0 0 14px; }
+.crumbs { color: var(--muted); font-size: .9rem; margin-bottom: 8px; }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 0 6px; list-style: none; margin: 0; padding: 0; }
+.crumbs li + li::before { content: "›"; margin-right: 6px; color: var(--muted); }
+.crumbs [aria-current="page"] { color: var(--text); }
+.crumbs a { color: var(--muted); }
+.subnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
+.subnav a { padding: 3px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--accent); font-size: .92rem; }
+.subnav a:hover { border-color: var(--accent); text-decoration: none; }
+.subnav a.current { border-color: var(--accent); font-weight: 600; color: var(--text); }
+.intro { margin: 0 0 4px; max-width: 75ch; }
+.page > header { margin-bottom: 20px; }
+/* under a game's title: the day, the archive and "Jak grać?" */
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.meta .muted { font-size: .92rem; }
+#help-slot:empty { display: none; }
+/* the game itself keeps to a column a board fits in */
+main#game { max-width: 760px; }
+/* phones: the games in one row that scrolls sideways, so the game starts on the first screen */
+@media (max-width: 520px) {
+  .subnav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+  .subnav::-webkit-scrollbar { display: none; }
+  .subnav a { flex: none; }
+  .meta { gap: 8px 12px; }
+}
 
 /* The catalog (index.html): a card per game, with its picture and what it is about; each
    leads to the game's own page. */
-.catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin: 6px 0 28px; padding: 0; list-style: none; }
-.game-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 14px;
-  background: var(--surface); box-shadow: var(--shadow); color: var(--text); text-decoration: none; transition: border-color .15s, transform .15s; }
-.game-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 0 0 28px; padding: 0; list-style: none; }
+.game-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); color: var(--text); text-decoration: none; transition: border-color .15s; }
+.game-card:hover { border-color: var(--accent); text-decoration: none; }
+.game-card:hover strong { color: var(--accent); }
 .game-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .game-pic { display: block; width: 100%; height: auto; aspect-ratio: 160 / 96; padding: 12px 0 8px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .game-text { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px 16px; }
-.game-text strong { font-size: 1.1rem; }
+.game-text strong { font-size: 1.05rem; }
 .game-text span { color: var(--muted); font-size: .92rem; }
 .pic-green { fill: var(--green); } .pic-yellow { fill: var(--yellow); } .pic-grey { fill: var(--grey); } .pic-red { fill: var(--red); }
 .pic-accent { fill: var(--accent); }
@@ -56,39 +74,32 @@ h2 { font-size: 1.1rem; margin: 0 0 8px; }
 .pic-tick { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .pic-mark { fill: #fff; font: 800 20px system-ui, sans-serif; text-anchor: middle; }
 .pic-num { fill: var(--text); font: 800 22px system-ui, sans-serif; text-anchor: middle; }
-@media (prefers-reduced-motion: reduce) { .game-card { transition: none; } .game-card:hover { transform: none; } }
-
-/* A game's page: the way back to the catalog, and a smaller name. */
-.page > header .back { margin: 0 0 6px; text-align: left; }
-.back a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 99px;
-  background: var(--surface); color: var(--text); font-weight: 600; text-decoration: none; }
-.back a:hover { border-color: var(--accent); color: var(--accent); }
-.wordmark.small { font-size: 1.2rem; }
+@media (prefers-reduced-motion: reduce) { .game-card { transition: none; } }
 
 /* The archive: a day to play instead of today's. */
 .archive { font-size: .9rem; color: var(--muted); }
-.archive select { font: inherit; padding: 4px 8px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
-.page > header p { margin: 0 0 14px; }
+.archive select { font: inherit; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
 
-.lead { font-size: 1.35rem; font-weight: 700; margin: 0 0 10px; text-align: center; }
 
 /* Instructions: a "?" button next to the title and a popup. */
-.help-btn { font: inherit; font-size: .95rem; font-weight: 800; width: 1.7em; height: 1.7em; padding: 0; margin-left: 4px;
-  vertical-align: middle; border-radius: 50%; border: 2px solid var(--accent); background: none; color: var(--accent); cursor: pointer; }
-.help-btn:hover { background: var(--accent); color: var(--surface); }
+.help-btn { font: inherit; font-size: .9rem; font-weight: 600; min-height: 32px; padding: 0 12px; border-radius: 99px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--accent); cursor: pointer; }
+.help-btn::before { content: "?"; display: inline-grid; place-items: center; width: 1.3em; height: 1.3em; margin-right: 6px;
+  border-radius: 50%; background: var(--accent); color: var(--surface); font-size: .78rem; font-weight: 800; }
+.help-btn:hover { border-color: var(--accent); }
 dialog.help { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow-y: auto; padding: 20px 22px 16px;
-  border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text);
-  box-shadow: 0 12px 48px rgb(0 0 0 / .3); }
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text);
+  box-shadow: var(--float-shadow); }
 dialog.help::backdrop { background: rgb(0 0 0 / .5); }
 dialog.help h2 { font-size: 1.25rem; margin: 0 32px 10px 0; }
 dialog.help ol { margin: 0 0 8px; padding-left: 22px; }
 dialog.help li { margin: 8px 0; }
 .help-close { position: absolute; top: 10px; right: 12px; font-size: 1.5rem; line-height: 1; padding: 2px 8px;
   border: 0; background: none; color: var(--muted); cursor: pointer; }
-.help-ok { text-align: center; margin: 14px 0 0; }
+.help-ok { margin: 14px 0 0; }
 
 /* Progress markers. */
-.marks { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 12px; }
+.marks { display: flex; align-items: center; gap: 6px; margin: 0 0 12px; }
 .marks .muted { margin-right: 4px; }
 .mark { width: 16px; height: 16px; border-radius: 5px; border: 2px solid var(--line); background: none; }
 .mark.used { background: var(--grey); border-color: var(--grey); }
@@ -97,24 +108,26 @@ dialog.help li { margin: 8px 0; }
 .mark.now { border-color: var(--accent); }
 
 /* Buttons and the guess box. */
-.btn { font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 10px; border: 1px solid var(--line);
-  background: var(--surface); color: var(--text); cursor: pointer; box-shadow: var(--shadow); }
+/* as the site's: .btn.primary is its .btn (filled), a plain .btn its .btn2 (outlined) */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  font: inherit; font-weight: 600; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--accent); cursor: pointer; text-decoration: none; }
+a.btn:hover { text-decoration: none; }
 .btn:hover { border-color: var(--accent); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-fill); }
 .btn.yes { background: var(--green); border-color: var(--green); color: var(--on-fill); }
 .btn.no { background: var(--red); border-color: var(--red); color: var(--on-fill); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #0d1b2e; } :root:not([data-theme="light"]) .btn.no { color: #2a0d0b; } }
 :root[data-theme="dark"] .btn.primary { color: #0d1b2e; } :root[data-theme="dark"] .btn.no { color: #2a0d0b; }
-.btn:disabled { opacity: .5; cursor: default; }
+.btn:disabled { background: var(--line); border-color: var(--line); color: var(--muted); cursor: not-allowed; }
 .guess { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
-.guess input { flex: 1 1 220px; font: inherit; padding: 9px 12px; border-radius: 10px; border: 2px solid var(--line);
+.guess input { flex: 1 1 220px; min-height: 44px; font: inherit; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line);
   background: var(--surface); color: var(--text); }
-.guess input:focus { outline: none; border-color: var(--accent); }
-.guess.choice { justify-content: center; }
+.guess input:focus { outline: 2px solid color-mix(in srgb, var(--accent) 35%, transparent); border-color: var(--accent); }
+.guess.choice { justify-content: flex-start; }
 .guess.choice .btn { flex: 1 1 140px; max-width: 220px; padding: 12px 18px; font-size: 1.05rem; }
 
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
-  margin: 12px 0; box-shadow: var(--shadow); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 12px 0; }
 
 /* Clue grid. */
 .grid-scroll { overflow-x: auto; margin: 0 -4px; }
@@ -142,7 +155,7 @@ td.grey, .pill.grey { background: var(--grey); }
 }
 
 .amend { white-space: pre-wrap; font-family: Georgia, "Times New Roman", serif; }
-.result { font-weight: 700; padding: 10px 14px; border-radius: 10px; text-align: center; margin: 12px 0; }
+.result { font-weight: 700; padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
 .result.ok { color: var(--green); background: var(--ok-bg); }
 .result.bad { color: var(--red); background: var(--bad-bg); }
 .card > .result { text-align: left; margin-top: 0; }
@@ -154,7 +167,7 @@ ul.votes li { margin: 0; padding: 7px 0; border-top: 1px solid var(--line); }
 ul.votes li:first-child { border-top: 0; }
 .v-yes { color: var(--green); font-weight: 700; } .v-no { color: var(--red); font-weight: 700; }
 .v-abstain { color: var(--yellow-ink); font-weight: 700; } .v-absent { color: var(--grey); font-weight: 700; }
-footer { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 12px; text-align: center; }
+footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 14px; max-width: 75ch; }
 
 /* What an amendment changes in the bill. */
 details.context { margin: 12px 0; border-top: 1px solid var(--line); padding-top: 10px; font-size: .92rem; }
@@ -166,7 +179,6 @@ details.context summary { cursor: pointer; color: var(--muted); }
 .rows .r-removed { text-decoration: line-through; }
 
 @media (max-width: 520px) {
-  .wordmark { font-size: 1.2rem; gap: 4px; }
   .reveal { flex-direction: column; }
 }
 
@@ -186,22 +198,22 @@ details.context summary { cursor: pointer; color: var(--muted); }
 .card.answer.won { border-color: var(--green); }
 .card.answer.lost { border-color: var(--red); }
 .card.answer .reveal { border: 0; box-shadow: none; padding: 0; margin: 0; background: none; }
-.next { text-align: center; margin: 14px 0 0; }
+.next { margin: 14px 0 0; }
 
 /* The result to share: the text as it will be pasted, then where to send it. */
-.card.share { text-align: center; }
+.card.share { }
 .share-text { margin: 0 0 12px; font: inherit; line-height: 1.3; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
-.share-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .share-actions a.btn { text-decoration: none; }
 .share-status { margin: 8px 0 0; }
 .share-status:empty { display: none; }
-.btn.quiet { box-shadow: none; border-style: dashed; color: var(--muted); font-weight: 500; }
+.btn.quiet { border-style: dashed; color: var(--muted); font-weight: 500; }
 .axis { font-weight: 600; }
 ul.committees { margin: 0; padding-left: 20px; font-size: 1rem; font-weight: 500; }
 ul.committees li { margin: 3px 0; }
 
 /* Level switch and the easy-mode grid of MPs grouped by club. */
-.level { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0 0; flex-wrap: wrap; }
+.level { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; flex-wrap: wrap; }
 .segs { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--surface); }
 .seg { font: inherit; font-size: .88rem; font-weight: 600; padding: 5px 14px; border: 0; background: none; color: var(--muted); cursor: pointer; }
 .seg[aria-pressed="true"] { background: var(--accent); color: var(--on-fill); }
@@ -215,21 +227,21 @@ ul.committees li { margin: 3px 0; }
 
 /* The list of MPs: a popup with one column per club, scrolled sideways. */
 dialog.picker { width: min(1040px, calc(100vw - 16px)); max-height: calc(100vh - 24px); padding: 18px 18px 14px;
-  border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text);
-  box-shadow: 0 12px 48px rgb(0 0 0 / .3); overflow: hidden; }
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text);
+  box-shadow: var(--float-shadow); overflow: hidden; }
 dialog.picker[open] { display: flex; flex-direction: column; }
 dialog.picker::backdrop { background: rgb(0 0 0 / .5); }
 dialog.picker h2 { font-size: 1.25rem; margin: 0 32px 2px 0; }
 .picker-hint { margin: 0 0 10px; }
-dialog.picker input[type="search"] { font: inherit; width: 100%; padding: 9px 12px; border-radius: 10px;
-  border: 2px solid var(--line); background: var(--bg); color: var(--text); }
+dialog.picker input[type="search"] { font: inherit; width: 100%; min-height: 44px; padding: 9px 12px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text); }
 dialog.picker input[type="search"]:focus { outline: none; border-color: var(--accent); }
 .club-jump { display: flex; gap: 5px; margin: 10px 0; overflow-x: auto; padding-bottom: 2px; }
 .club-jump .chip { flex: none; }
 .club-cols { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; flex: 1 1 auto; min-height: 0;
   padding-bottom: 8px; overscroll-behavior: contain; }
 .club-col { flex: 0 0 230px; display: flex; flex-direction: column; min-height: 0; max-height: 58vh; scroll-snap-align: start;
-  border: 1px solid var(--line); border-radius: 12px; background: var(--bg); overflow: hidden; }
+  border: 1px solid var(--line); border-radius: 10px; background: var(--bg); overflow: hidden; }
 .club-col[hidden] { display: none; }
 .club-col h3 { margin: 0; padding: 9px 12px; font-size: .92rem; border-bottom: 1px solid var(--line); background: var(--surface); }
 .club-col ul { list-style: none; margin: 0; padding: 4px; overflow-y: auto; overscroll-behavior: contain; }
@@ -241,11 +253,11 @@ dialog.picker input[type="search"]:focus { outline: none; border-color: var(--ac
 @media (max-width: 520px) { .club-col { flex-basis: 76vw; max-height: 52vh; } }
 
 /* Prezydium and Siatka: slots to fill, each with its conditions. */
-.score-line { text-align: center; margin: 0 0 2px; }
-.points-source { text-align: center; margin: 0 0 10px; font-size: .82rem; }
+.score-line { margin: 0 0 2px; }
+.points-source { margin: 0 0 10px; font-size: .82rem; }
 .slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 100%; min-height: 124px;
   padding: 10px 8px; text-align: center; font: inherit; color: var(--text); background: var(--surface);
-  border: 2px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  border: 2px solid var(--line); border-radius: 10px; }
 button.slot { border-style: dashed; cursor: pointer; }
 button.slot:hover { border-color: var(--accent); }
 button.slot.active { border-style: solid; border-color: var(--accent); outline: 3px solid color-mix(in srgb, var(--accent) 30%, transparent); }
@@ -259,14 +271,14 @@ button.slot.active { border-style: solid; border-color: var(--accent); outline: 
 .pts { min-width: 2.4em; padding: 1px 8px; border-radius: 99px; color: var(--on-fill); font-size: .8rem; font-weight: 700; }
 .pts.green { background: var(--green); }
 .pts.orange { background: var(--orange); } .pts.none { background: var(--grey); }
-.picking { text-align: center; margin: 12px 0 0; }
+.picking { margin: 12px 0 0; }
 ul.answers { margin: 8px 0 0; padding-left: 20px; }
 ul.answers li { margin: 5px 0; }
 /* Prezydium: the Marshal alone in the first row, the deputies below. */
 .seats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
 .seats > :first-child { grid-column: 1 / -1; justify-self: center; width: calc((100% - 16px) / 3); }
 /* Siatka: conditions along the top and down the side. */
-table.siatka { width: 100%; max-width: 600px; margin: 12px auto; table-layout: fixed; border-collapse: separate; border-spacing: 6px; }
+table.siatka { width: 100%; max-width: 600px; margin: 12px 0; table-layout: fixed; border-collapse: separate; border-spacing: 6px; }
 table.siatka th { padding: 2px; font-size: .8rem; font-weight: 700; line-height: 1.2; text-align: center; vertical-align: middle;
   overflow-wrap: anywhere; hyphens: auto; }
 table.siatka td { padding: 0; }
@@ -283,7 +295,7 @@ table.siatka .slot { min-height: 112px; padding: 6px 4px; }
 /* "Wesprzyj": a pill fixed in the corner, as on the main site. Dialogs open above it. */
 .support-pill { position: fixed; right: 16px; bottom: 16px; z-index: 5; padding: 9px 18px; border-radius: 99px;
   background: var(--surface); border: 2px solid var(--accent); color: var(--text); font-size: .92rem; font-weight: 700;
-  text-decoration: none; box-shadow: var(--shadow); opacity: .9; }
+  text-decoration: none; box-shadow: var(--float-shadow); opacity: .9; }
 .support-pill:hover { opacity: 1; background: var(--accent); color: var(--surface); }
 body { padding-bottom: 84px; } /* so the pill never covers the last line */
 @media (max-width: 520px) { .support-pill { padding: 8px 14px; font-size: .84rem; right: 10px; bottom: 10px; } }

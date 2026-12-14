@@ -30,10 +30,15 @@
 <!-- sejmomat-header -->
 <div class="page">
 <header>
-  <p class="back"><a id="back-link" href="./">← Wróć do listy gier</a></p>
-  <h1 class="wordmark small" aria-label="Sejmdle"><span>S</span><span>E</span><span>J</span><span>M</span><span>D</span><span>L</span><span>E</span></h1>
-  <p class="muted tagline"><span id="today"></span></p>
-  <p class="archive"><label>Archiwum: <select id="day-pick" aria-label="Wybierz dzień z archiwum"></select></label></p>
+  <nav class="crumbs" aria-label="Okruszki"><ol><li><a class="site-link" href="../">Sejmomat</a></li><li><a id="back-link" href="./">Sejmdle</a></li><li aria-current="page">{{title}}</li></ol></nav>
+  <h1>{{title}}</h1>
+  <!-- the other games, as the site's sections list their pages (sejmomat/sejmdle.py) -->
+  {{subnav}}
+  <div class="meta">
+    <span class="muted" id="today"></span>
+    <label class="archive">Archiwum: <select id="day-pick" aria-label="Wybierz dzień z archiwum"></select></label>
+    <span id="help-slot"></span>
+  </div>
 </header>
 <main id="game" aria-live="polite"><p class="muted">Wczytywanie danych…</p></main>
 <datalist id="mp-names"></datalist>

@@ -469,8 +469,12 @@ Live on sejmomat.pl:
   constituency's MPs by any of its towns (from 4 letters) and name it ("Grudziądz: okręg nr 5
   (Toruń)"), the exact name first, then the biggest town (also in the Kompas's "Posłowie z Twojego okręgu"). **Sejmdle:** `sejmdle/` is a catalog of the games (pictures are inline SVG in
   `games/sejmdle/index.html`); each game has its own page `sejmdle/<page>.html`, written by the
-  build from `games/sejmdle/game.html` (`sejmomat/sejmdle.py`, also run by the quick publish), with "Wróć do listy gier" and its
+  build from `games/sejmdle/game.html` (`sejmomat/sejmdle.py`, also run by the quick publish), with its
   archive. Old links (`sejmdle/#kim`, `?dzien=…#game`) redirect; shared results link the game's page.
+  Looks like the rest of the site (December 2026): breadcrumbs, an h1, the games as a row of pills
+  (`sejmdle.subnav`, like `_section_nav.html`), the day, archive and "Jak grać?" in one line under it; the site's
+  surfaces, 1080px column, cards and buttons (`.btn.primary` = the site's `.btn`, a plain `.btn` its `.btn2`).
+  `sejmdle.css` keeps its own copy of the tokens (it does not load `style.css`); the clue colours stay the games'.
 
 - **Comparisons widened** (5 November 2026): a bill's print page ("…projekt ustawy…") shows what it
   would change in the acts in force ("Zmiany w obowiązującym prawie", `bill_changes`), so a bill before

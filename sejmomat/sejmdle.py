@@ -45,6 +45,14 @@ def header():
         alternates={"pl": "../index.html", "en": "../en/index.html"}).strip()
 
 
+def subnav(here):
+    """Links to every game, the page's own marked, as templates/_section_nav.html lists a section's pages
+    (sejmdle.js carries an archive day on to them)."""
+    links = "".join(f'<a href="{page}.html"' + (' class="current" aria-current="page"' if page == here else "")
+                    + f">{html.escape(title)}</a>" for _, page, title, _ in GAMES)
+    return f'<nav class="subnav" aria-label="Gry Sejmdle">{links}</nav>'
+
+
 def write(folder):
     """Rewrites a copy of games/sejmdle in `folder`: scripts and styles stamped with their
     version, the header put in, a page per game made from game.html (which is removed)."""
@@ -54,7 +62,7 @@ def write(folder):
     (folder / "game.html").unlink()
     pages = {"index": (folder / "index.html").read_text(encoding="utf-8")}
     for game, page, title, description in GAMES:
-        text = template
+        text = template.replace("{{subnav}}", subnav(page))
         for key, value in (("game", game), ("page", page), ("title", title), ("description", description)):
             text = text.replace("{{%s}}" % key, html.escape(value))
         pages[page] = text
