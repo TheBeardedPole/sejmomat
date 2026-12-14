@@ -1,4 +1,4 @@
-// Google Analytics with events: which features are used and where readers get stuck.
+// Google Analytics via Google Tag Manager: which features are used and where readers get stuck.
 //
 // Loaded only after consent: by static/app.js on the site's pages (it adds this script once the
 // visitor clicks "Zgadzam się"), and by Sejmdle's pages, which have no consent bar of their own and
@@ -32,12 +32,16 @@
 // them in GA's DebugView.
 (() => {
   if (window.smTrack) return;
-  const stored = (() => {
+  const readConsent = () => {
     try { return JSON.parse(localStorage.getItem("sejmomat-consent") || "null") || {}; } catch { return {}; }
-  })();
-  const GA_ID = document.querySelector('meta[name="sejmomat-ga"]')?.content || stored.ga || "";
+  };
+  const GA_ID = document.querySelector('meta[name="sejmomat-ga"]')?.content || readConsent().ga || "";
   if (!/^G-[A-Z0-9]{4,20}$/.test(GA_ID)) return;
-  const consented = () => (window.sejmomatConsented ? window.sejmomatConsented() : stored.optional === true);
+  const consented = () => {
+    if (window.sejmomatConsented) return window.sejmomatConsented();
+    const c = readConsent();
+    return c.v === 5 && c.optional === true;
+  };
   if (!consented()) return;
 
   let debug = false;
@@ -56,25 +60,49 @@
     : page === "sejmdle" ? (GAME ? `sejmdle_${GAME}` : "sejmdle") : page === "index" ? "home" : page;
 
   window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
-  window.gtag("js", new Date());
-  // only to improve the site (privacy page): no Google Signals, nothing for ads
-  window.gtag("set", { allow_google_signals: false, allow_ad_personalization_signals: false });
-  window.gtag("config", GA_ID, { content_group: PAGE_TYPE, ...(debug ? { debug_mode: true } : {}) });
+  // Initialization tags run before the first event/command: expose their settings first.
+  window.dataLayer.push({
+    sm_ga_id: GA_ID, sm_content_group: PAGE_TYPE, sm_debug: debug ? true : undefined,
+  });
+  // Only consent commands remain on the page. GA configuration and event sending live in GTM.
+  // Basic consent mode: even the container is not requested until the reader agrees.
+  const consentCommand = function () { window.dataLayer.push(arguments); };
+  const consentState = (granted) => ({
+    analytics_storage: granted ? "granted" : "denied",
+    ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+  });
+  let granted = true;
+  window[`ga-disable-${GA_ID}`] = false;
+  consentCommand("consent", "default", consentState(true));
+  window.smConsentChanged = (next) => {
+    window[`ga-disable-${GA_ID}`] = !next;
+    if (next === granted) return;
+    granted = next;
+    consentCommand("consent", "update", consentState(next));
+  };
+  // Sejmdle also observes withdrawal in another tab, even without the site's consent bar.
+  window.addEventListener("storage", (e) => {
+    if (e.key === "sejmomat-consent" || e.key === null) window.smConsentChanged(consented());
+  });
+  window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
   const tag = document.createElement("script");
   tag.async = true;
-  tag.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
+  tag.src = "https://www.googletagmanager.com/gtm.js?id=GTM-K2WGG5LR";
   document.head.append(tag);
 
   // Per page view, each event name is capped so a loop or a broken page cannot flood the property.
   const sent = {};
   const CAP = { ui_click: 60, js_error: 5, request_failed: 5, request_slow: 3, resource_error: 5, rage_click: 3, dead_click: 5 };
   const track = (name, params = {}) => {
-    if (!consented()) { window[`ga-disable-${GA_ID}`] = true; return; }
+    const allowed = consented();
+    window.smConsentChanged(allowed);
+    if (!allowed) return;
     sent[name] = (sent[name] || 0) + 1;
     if (sent[name] > (CAP[name] || 20)) return;
     if (debug) console.log("[sejmomat analytics]", name, JSON.stringify(params));
-    window.gtag("event", name, params);
+    // Clear the previous payload so GTM's nested variables never inherit another event's fields.
+    window.dataLayer.push({ sm_event_params: null });
+    window.dataLayer.push({ event: "sejmomat_event", sm_event_name: name, sm_event_params: { ...params } });
   };
   window.smTrack = track;
 

@@ -456,7 +456,9 @@ const CONSENT_VERSION = GA_ID ? 5 : 3;
 if (GA_ID) Object.assign(T, { consentText: T.consentTextGa, pitch: T.pitchGa });
 const CONSENT_KEY = "sejmomat-consent";
 const SUPPORT_KEY = "sejmomat-support";
+let memoryConsent = null;
 const readConsent = () => {
+  if (memoryConsent) return memoryConsent;
   try {
     const c = JSON.parse(localStorage.getItem(CONSENT_KEY) || "null");
     return c && c.v === CONSENT_VERSION ? c : null;
@@ -467,6 +469,9 @@ const readConsent = () => {
 const onConsent = [];
 let consentApplied = false;
 const applyConsent = (granted) => {
+  // Stop automatic GA events too, before deleting cookies; re-granting resumes the same tag.
+  if (GA_ID) window[`ga-disable-${GA_ID}`] = !granted;
+  window.smConsentChanged?.(granted);
   if (!granted || consentApplied) return;
   consentApplied = true;
   onConsent.forEach((fn) => fn());
@@ -482,16 +487,17 @@ const dropAnalyticsCookies = () => {
   }
 };
 const choose = (optional) => {
+  memoryConsent = { v: CONSENT_VERSION, optional, at: Date.now(), ...(GA_ID && optional ? { ga: GA_ID } : {}) };
   try {
     // "ga": Sejmdle's pages have no id of their own and read it here (static/analytics.js)
-    localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: CONSENT_VERSION, optional, at: Date.now(), ...(GA_ID && optional ? { ga: GA_ID } : {}) }));
+    localStorage.setItem(CONSENT_KEY, JSON.stringify(memoryConsent));
     if (!optional) localStorage.removeItem(SUPPORT_KEY);
   } catch {
     // storage unavailable: the choice lasts for this page only
   }
+  applyConsent(optional);
   if (!optional) dropAnalyticsCookies();
   consentBar.hidden = true;
-  applyConsent(optional);
 };
 // Class names are deliberately neutral: cookie-notice filter lists hide
 // elements by class (EasyList Cookie has a generic rule for ".consent-bar"),
@@ -506,7 +512,7 @@ const consentBar = h("div", { className: "sm-choice", hidden: true }, [
 consentBar.setAttribute("role", "region");
 consentBar.setAttribute("aria-label", T.consentSettings);
 
-// Google Analytics, only with consent and only when the site has an id: static/analytics.js
+// Google Analytics through GTM, only with consent and a GA id: static/analytics.js
 // (page views and events: which features are used, errors, slow pages), same version as this file.
 if (GA_ID) {
   onConsent.push(() => {
@@ -718,6 +724,14 @@ if (foot) {
 const consent = readConsent();
 // for static/yt.js: the reader's current consent (of this version) to the optional services
 window.sejmomatConsented = () => readConsent()?.optional === true;
+window.addEventListener("storage", (e) => {
+  if (e.key !== CONSENT_KEY && e.key !== null) return;
+  memoryConsent = null;
+  const current = readConsent();
+  applyConsent(current?.optional === true);
+  if (current?.optional !== true) dropAnalyticsCookies();
+  consentBar.hidden = !!current;
+});
 if (consent) applyConsent(consent.optional);
 else consentBar.hidden = false;
 
