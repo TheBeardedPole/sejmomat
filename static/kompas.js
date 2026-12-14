@@ -358,7 +358,7 @@
     }
     if (fromLink) {
       const own = h("button", { type: "button", className: "btn", textContent: L.tryOwn });
-      own.onclick = () => { fromLink = false; state = blank(); save(); history.replaceState(null, "", location.pathname); status.textContent = ""; start(); scrollTo(0, 0); };
+      own.onclick = leaveLink;
       body.append(h("p", { className: "kp-own" }, [own]));
     }
     body.append(h("h2", { textContent: L.resultTitle }));
@@ -549,8 +549,9 @@
     }
     const again = h("button", { type: "button", className: "btn2", textContent: L.restart });
     again.onclick = () => {
-      if (!fromLink && !confirm(L.restartConfirm)) return;
-      fromLink = false; state = blank(); save(); history.replaceState(null, "", location.pathname); status.textContent = ""; start();
+      if (fromLink) { leaveLink(); return; }
+      if (!confirm(L.restartConfirm)) return;
+      state = blank(); save(); history.replaceState(null, "", location.pathname); status.textContent = ""; start();
     };
     act.append(again);
     // "Arcywróg" or "Moja antyteza": the whole result (and the image) switches, the reader stays where they are
@@ -569,6 +570,10 @@
     body.append(act);
   };
   // a result opened from a link becomes the reader's own once they carry on with it
+  // leaving someone else's result for one's own: the page opens afresh without the link, so this browser's answers
+  // (and the account's newer copy) come back as on any visit; blanking them here wiped them, and the account's too
+  // once a later visit synced the blank state up
+  const leaveLink = () => { location.replace(location.pathname + location.search); };
   const adopt = () => { if (fromLink) { fromLink = false; history.replaceState(null, "", location.pathname); status.textContent = ""; } };
 
   const mpList = (rows) => h("ul", { className: "kp-mps" }, rows.map((m) => {
