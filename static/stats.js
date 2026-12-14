@@ -3,16 +3,16 @@
 // canvas in club colours; hover shows the MP, a click opens their page, a
 // club in the legend is highlighted on every map. And the chart of margins.
 (() => {
-  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (window.CLUB_LABEL, from templates/base.html)
-  const clubLabel = (c) => (window.CLUB_LABEL || {})[c] || c;
+  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (static/clubs.js, from sejmomat/clubs.py)
+  const clubLabel = SM_CLUBS.label;
   const page = document.getElementById("stats");
   if (!page) return;
   const L = JSON.parse(page.dataset.labels);
   const ROOT = page.dataset.root;
   const css = getComputedStyle(page);
-  // former and provisional ids share their club's colour
-  const SAME = { "Polska2050-TD": "Polska2050", PSL: "PSL-TD", Nowa_Lewica: "Lewica" };
-  const colour = (club) => css.getPropertyValue(`--c-${SAME[club] || club}`).trim() || css.getPropertyValue("--c-other").trim();
+  // former and provisional ids share their club's colour (static/clubs.js)
+  const SAME = SM_CLUBS.SAME_COLOUR;
+  const colour = (club) => css.getPropertyValue(`--c-${SM_CLUBS.colourKey(club)}`).trim();
   const ink = () => getComputedStyle(document.body).color;
   const edgeRGB = css.getPropertyValue("--edge").trim();
   let focus = null;   // highlighted club

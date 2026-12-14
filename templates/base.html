@@ -24,7 +24,7 @@
 {% if GA_ID %}<meta name="sejmomat-ga" content="{{ GA_ID }}">{% endif %}
 {#- gettext("…") in the browser scripts: their English from the catalog (i18n.script_catalog), the Polish as written #}
 <script>window.SM_T={{ script_t | tojson }};window.gettext=function(s){return window.SM_T[s]||s};</script>
-<script>window.CLUB_LABEL={{ CLUB_LABEL | tojson }};document.documentElement.classList.add("js");try{var t=localStorage.getItem("sejmomat-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("sejmomat-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 {# the club tables (sejmomat/clubs.py) for the page's scripts: deferred, and first, so it runs before them #}
 <script src="{{ site_root }}static/clubs.js?v={{ static_version('clubs.js') }}" defer></script>
 <link rel="icon" href="{{ site_root }}static/favicon.svg" type="image/svg+xml">

@@ -39,7 +39,7 @@
   const few = (n) => n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14);
   const fmt = (s, vars) => Object.entries(vars).reduce((t, [k, v]) => t.replace(`{${k}}`, v), s);
   const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
-  const clubVar = (c) => `var(--c-${{ "Polska2050-TD": "Polska2050", "niez.": "other" }[c] || c}, var(--c-other))`;
+  const clubVar = SM_CLUBS.colourVar;   // a club's colour (static/clubs.js), "other" for independents
   const LETTER = { Y: L.yes, N: L.no, A: L.abstain, S: L.skip };
   const LEN_NAMES = { 1: L.len1, 2: L.len2, 3: L.len3, 8: L.len8, 9: L.len9 };
   // a sitting's own set (tools/kompas_sitting.py): its length number is the sitting's, 10 and above
@@ -709,7 +709,7 @@
     // "dla bezrobotnych" earns a gold edition: dark and gold whatever the site's theme, a frame, a gold footer
     const gold = state.len === LONG;
     if (gold) Object.assign(C, { bg: "#15110a", surface: "#211a0e", text: "#f7e9c4", muted: "#cdb67e", line: "#4d3f1e", accent: "#e6c35c", onAccent: "#1a1408" });
-    const club = (c) => v(`--c-${{ "Polska2050-TD": "Polska2050", "niez.": "other" }[c] || c}`) || v("--c-other") || "#a3a3a3";
+    const club = (c) => v(`--c-${SM_CLUBS.colourKey(c)}`) || v("--c-other") || "#a3a3a3";
     const W = 1200, PAD = 56, FOOT = 132, TOP = 170;
     const G = geom(p, W, PAD, TOP + 30, 20), seat = 15;
     const CARD = 230, FOE = r.foe ? 56 : 0, H = G.H + 24 + CARD + FOE + 40 + FOOT;

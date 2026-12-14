@@ -842,7 +842,6 @@ if (typeof document !== "undefined") (() => {
     loadSala().then((plan) => { if (plan) drawHall(box, plan); else box.remove(); });
     return box;
   };
-  const SAME_CLUB = { "Polska2050-TD": "Polska2050", "niez.": "other" };  // "niez." is no valid property name
   const iconSvg = svg;   // the icon helper, by a name the plan's own svg does not hide
   const fold = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
   const drawHall = (box, plan) => {
@@ -932,7 +931,7 @@ if (typeof document !== "undefined") (() => {
         } else if (view === "clubs") {
           const c = figure(mp, 1);
           r.setAttribute("class", "club");
-          r.style.fill = `var(--c-${SAME_CLUB[c] || c}, var(--c-other))`;
+          r.style.fill = SM_CLUBS.colourVar(c);
         } else {
           r.setAttribute("class", `q q${stepOf(view, figure(mp, v[2]))}`);
         }
@@ -952,7 +951,7 @@ if (typeof document !== "undefined") (() => {
         // by size, largest first: the same order for every club, whoever they are
         legend.replaceChildren(...Object.entries(sizes).sort((a, b) => b[1] - a[1]).map(([c, k]) => {
           const sw = el("span", { className: "sala-sw" });
-          sw.style.background = `var(--c-${SAME_CLUB[c] || c}, var(--c-other))`;
+          sw.style.background = SM_CLUBS.colourVar(c);
           return el("span", { className: "sala-key" }, sw, `${c === "niez." ? L.independents : plan.mps[Object.keys(plan.mps).find((m) => plan.mps[m][1] === c)][2]} ${k}`);
         }));
       } else if (view === "professions") {

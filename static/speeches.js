@@ -12,8 +12,8 @@
 // The video streams from the Sejm's own server; browsers without built-in
 // HLS get hls.js, loaded only on the first play.
 (() => {
-  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (window.CLUB_LABEL, from templates/base.html)
-  const clubLabel = (c) => (window.CLUB_LABEL || {})[c] || c;
+  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (static/clubs.js, from sejmomat/clubs.py)
+  const clubLabel = SM_CLUBS.label;
   const box = document.querySelector(".speeches");
   if (!box) return;
   const L = JSON.parse(box.dataset.labels);
@@ -31,7 +31,7 @@
     .format(new Date(`${iso}T12:00:00`));
   const duration = (s) => (s >= 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s} s`);
   // as club_slug() in sejmomat/build.py
-  const NO_CLUB = new Set(["niez.", "?"]);
+  const NO_CLUB = new Set(SM_CLUBS.NO_CLUB);
   const clubPage = (club) => `${root}klub/${club.replace(/[^\p{L}\p{N}_-]/gu, "") || "klub"}.html#wystapienia`;
 
   // full texts: a separate file for an MP, in the list itself for a bill
