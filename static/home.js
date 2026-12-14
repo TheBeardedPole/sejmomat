@@ -854,7 +854,7 @@ if (typeof document !== "undefined") (() => {
       ["terms", L.salaTerms, 8, String],
       ...(plan.fields ? [["professions", L.salaProfessions]] : []),
       ...(plan.education ? [["education", L.salaEducation]] : []),
-      ...(plan.education ? [["age", L.salaAge, 13, (x) => `${x} ${L.salaYears}`]] : []),
+      ...(plan.education ? [["age", L.salaAge, 13, (x) => `${x} ${plural(x, L.salaYears)}`]] : []),
     ];
     // education levels (sejmomat/professions.py EDUCATION, highest first): higher education in the
     // accent, the secondary ones in steps, anything not given grey
@@ -1078,8 +1078,10 @@ if (typeof document !== "undefined") (() => {
       if (view === "professions") lines.push(el("span", { className: "sala-tip-fig", textContent: `${L.salaProfession}: ${m[10] || L.salaNoProfession}` }));
       if (view === "education") {
         lines.push(el("span", { className: "sala-tip-fig", textContent: `${L.salaEducation}: ${eduName(m[12])}` }));
-        if (m[14] >= 0) lines.push(el("span", { className: "sala-tip-fig", textContent: [L.salaDegrees?.[plan.degrees[m[14]]] || plan.degrees[m[14]],
-          m[15] >= 0 ? (L.salaStudy?.[plan.study_fields[m[15]]] || plan.study_fields[m[15]]) : null].filter(Boolean).join(" · ") }));
+        // degree and field of study: dane/sala.json lists them only once most MPs' schools are known
+        // (sejmomat/interests.py), though each MP's row has its indexes either way
+        if (plan.degrees && m[14] >= 0) lines.push(el("span", { className: "sala-tip-fig", textContent: [L.salaDegrees?.[plan.degrees[m[14]]] || plan.degrees[m[14]],
+          plan.study_fields && m[15] >= 0 ? (L.salaStudy?.[plan.study_fields[m[15]]] || plan.study_fields[m[15]]) : null].filter(Boolean).join(" · ") }));
       }
       if (tm.length) lines.push(el("span", { className: "sala-tip-topics", textContent: `${L.salaWorks}: ${tm.map(nameOf).join(", ")}` }));
       if (pin) lines.push(link(pageOf(mp), `${L.profile} →`));
