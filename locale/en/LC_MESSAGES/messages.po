@@ -1530,6 +1530,11 @@ msgstr "Find an MP or a town"
 msgid "{place}: okręg nr {n} ({name})"
 msgstr "{place}: constituency no. {n} ({name})"
 
+#: templates/_for_you.html templates/mps.html
+#, python-brace-format
+msgid "województwo {name}"
+msgstr "{name} voivodeship"
+
 #: templates/_for_you.html
 #, python-brace-format
 msgid "{n} poseł"

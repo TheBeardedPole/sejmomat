@@ -1041,7 +1041,8 @@ if (typeof document !== "undefined") (() => {
     const found = el("span", { className: "muted small", ariaLive: "polite" });
     const towns = Object.entries(plan.places || {}).flatMap(([num, names]) => names.map((name) => ({ num: Number(num), name, full: fold(name), words: fold(name).split(/[\s-]+/) })));
     const districtName = Object.fromEntries(Object.values(plan.mps).map((m) => [m[9], m[3]]));
-    const placeText = (num) => fold(`${districtName[num] || ""} ${plan.voivodeships?.[num] || ""}`);
+    // the constituency's and voivodeship's words, matched from their start: "opol" is opolskie, not małopolskie
+    const placeWords = (num) => fold(`${districtName[num] || ""} ${plan.voivodeships?.[num] || ""}`).split(/[\s-]+/).filter(Boolean);
     search.addEventListener("input", () => {
       const q = fold(search.value.trim());
       // a whole town's name ("szczecin") is that town only, not the ones it begins (Szczecinek)
@@ -1051,17 +1052,21 @@ if (typeof document !== "undefined") (() => {
         return whole.length ? whole : towns.filter((t) => t.words.some((x) => x.startsWith(w)));
       };
       const words = q.split(/\s+/).filter(Boolean).map((w) => [w, new Set(townsFor(w).map((t) => t.num))]);
-      const fits = (m) => words.every(([w, nums]) => fold(m[0]).includes(w) || nums.has(m[9]) || (w.length >= 4 && placeText(m[9]).includes(w)));
+      const fits = (m) => words.every(([w, nums]) => fold(m[0]).includes(w) || nums.has(m[9]) || (w.length >= 4 && placeWords(m[9]).some((x) => x.startsWith(w))));
       const hits = q.length >= 2 ? rects.filter((r) => r.dataset.mp && fits(plan.mps[r.dataset.mp])) : [];
       svg.classList.toggle("searching", hits.length > 0);
       rects.forEach((r) => r.classList.toggle("match", hits.includes(r)));
       // the town the query names, or else those it begins (as on the MP list)
       const whole = q.length >= 4 ? towns.filter((t) => t.full === q) : [];
       const people = (t) => plan.population?.[t.name] || 0;   // the biggest town first
+      // a voivodeship the query names (from a word's start), said in the note, as its MPs are among those found
+      const voivs = [...new Set(Object.values(plan.voivodeships || {}))].filter((v) =>
+        words.some(([w]) => w.length >= 4 && fold(v).split(/[\s-]+/).some((x) => x.startsWith(w)))).sort((a, b) => a.localeCompare(b, "pl"));
       const named = (whole.length ? whole : q.length >= 4 ? towns.filter((t) => t.full.startsWith(q))
         .sort((a, b) => people(b) - people(a) || a.name.localeCompare(b.name, "pl")) : []).slice(0, 3);
       found.textContent = q.length >= 2 ? [
         ...named.map((t) => L.salaPlace.replace("{place}", t.name).replace("{n}", t.num).replace("{name}", districtName[t.num] || "")),
+        ...(L.salaVoiv ? voivs.map((v) => L.salaVoiv.replace("{name}", v)) : []),   // a page built before the label: none
         hits.length ? plural(hits.length, L.salaFound).replace("{n}", hits.length) : L.salaNotFound].filter(Boolean).join(" · ") : "";
       if (hits.length === 1) show(hits[0], true);
       else if (pinned) unpin();

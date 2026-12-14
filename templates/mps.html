@@ -13,7 +13,7 @@
 {#- a town finds the MPs of its constituency (sejmomat/places.py, static/app.js) #}
 {% set district_names = {} %}{% for r in mp_rows if r.mp.districtNum %}{% set _x = district_names.update({r.mp.districtNum: r.mp.districtName}) %}{% endfor %}
 <div class="filters" id="mp-filters" data-places="{{ places | tojson | forceescape }}" data-population="{{ population | tojson | forceescape }}" data-district-names="{{ district_names | tojson | forceescape }}"
-     data-place-label="{{ _('{place}: okręg nr {n} ({name})') }}">
+     data-place-label="{{ _('{place}: okręg nr {n} ({name})') }}" data-voiv-label="{{ _('województwo {name}') }}">
   <input type="search" id="mp-search" name="q" placeholder="{{ _('Szukaj posła, miejscowości, klubu…') }}" aria-label="{{ _('Szukaj') }}">
   <select id="mp-club" name="klub" aria-label="{{ _('Klub') }}">
     <option value="">{{ _("Wszystkie kluby") }}</option>
@@ -50,7 +50,7 @@
   {% for r in mp_rows %}
   {% set member = r.mp.active and r.mp.club in current_clubs %}
   <tr data-club="{{ r.mp.club if member else ('-' if r.mp.active else '') }}" data-district="{{ r.mp.districtName or '' }}" data-num="{{ r.mp.districtNum or '' }}" data-active="{{ 1 if r.mp.active else 0 }}" data-switch="{{ 1 if r.switches else 0 }}"
-      data-text="{{ r.mp.firstLastName }} {{ r.mp.districtName or '' }} {{ r.mp.voivodeship or '' }} {{ r.mp.club or '' }} {{ clubs.get(r.mp.club, '') }}">
+      data-text="{{ r.mp.firstLastName }} {{ r.mp.club or '' }} {{ clubs.get(r.mp.club, '') }}" data-place="{{ r.mp.districtName or '' }}" data-voiv="{{ r.mp.voivodeship or '' }}">
     <td data-v="{{ r.mp.firstLastName.split()[-1] }}"><a href="{{ root }}posel/{{ r.mp.id }}.html">{{ r.mp.firstLastName }}</a>{% if not r.mp.active %} <span class="muted">{{ _("(wygasły)") }}</span>{% endif %}</td>
     <td>{{ club_link(r.mp.club, root) }}</td>
     <td class="num" data-v="{{ r.turnout }}">{{ r.turnout | pct }}</td>
