@@ -3,6 +3,15 @@
 {% from "_tabs.html" import bar as tab_bar with context %}
 {% block title %}{{ _("Okręg nr") }} {{ d.num }} ({{ d.name }}){% endblock %}
 {% block description %}{{ _("Okręg wyborczy nr") }} {{ d.num }} ({{ d.name }}): {{ d.seats }} {{ d.seats | plural(_("mandat"), _("mandaty"), _("mandatów")) }}, {{ _("posłowie, wyniki list i kandydaci w wyborach 2023.") }}{% endblock %}
+{#- why an MP's seat ended and who took it, or whose seat they took (sejmomat/mandates.py) #}
+{% macro seat_note(id) -%}
+{%- set md = seat_changes.get(id, {}) %}
+{%- if md.after %} <span class="muted">({{ _("w miejsce") }} <a href="{{ root }}posel/{{ md.after.id }}.html">{{ md.after.name }}</a>, {{ md.after.since | date_pl }})</span>
+{%- endif %}
+{%- if md.ended %} <span class="muted">({{ _("mandat wygasł") }} {{ md.ended.date | date_pl }}: <span lang="pl">{{ md.ended.reason | lower_first }}</span>
+  {%- if md.ended.by %}; {{ _("na to miejsce") }} <a href="{{ root }}posel/{{ md.ended.by.id }}.html">{{ md.ended.by.name }}</a>{% endif %})</span>
+{%- endif %}
+{%- endmacro %}
 {% block content %}
 {{ crumbs(root, [(root ~ "poslowie.html", _("Posłowie")), (root ~ "okregi.html", _("Okręgi wyborcze"))], d.name) }}
 <h1>{{ _("Okręg nr") }} {{ d.num }}: {{ d.name }}</h1>
@@ -31,8 +40,9 @@
   {% for m in d.mps %}
   {%- set lc = by_mp.get(m.id) %}
   <tr>
-    <td><a href="{{ root }}posel/{{ m.id }}.html">{{ m.firstLastName }}</a>{% if not m.active %} <span class="muted">{{ _("(wygasły)") }}</span>{% endif %}
-      {%- if lc and not lc[1].elected %} <span class="muted">({{ _("mandat objęty później") }})</span>{% endif %}</td>
+    <td><a href="{{ root }}posel/{{ m.id }}.html">{{ m.firstLastName }}</a>
+      {%- if seat_changes.get(m.id) %}{{ seat_note(m.id) }}
+      {%- else %}{% if not m.active %} <span class="muted">{{ _("(wygasły)") }}</span>{% endif %}{% if lc and not lc[1].elected %} <span class="muted">({{ _("mandat objęty później") }})</span>{% endif %}{% endif %}</td>
     <td>{% if m.club in ("niez.", "?") %}{{ m.club | club_label }}{% else %}<a href="{{ root }}klub/{{ club_slug(m.club) }}.html">{{ m.club | club_label }}</a>{% endif %}</td>
     <td>{% if lc %}{{ lc[0].name }}, {{ _("miejsce") }} {{ lc[1].place }}{% endif %}</td>
     <td class="num">{% if lc %}{{ lc[1].votes | num }}{% endif %}</td>
@@ -72,7 +82,7 @@
     {% for c in l.candidates %}
     <tr><td class="num">{{ c.place }}</td>
       <td>{% if c.elected %}<strong>{% endif %}{% if c.mp %}<a href="{{ root }}posel/{{ c.mp.id }}.html">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}{% if c.elected %}</strong>{% endif %}
-        {%- if c.mp and not c.elected %} <span class="muted">({{ _("mandat objęty później") }})</span>{% endif %}</td>
+        {%- if c.mp and seat_changes.get(c.mp.id) %}{{ seat_note(c.mp.id) }}{% elif c.mp and not c.elected %} <span class="muted">({{ _("mandat objęty później") }})</span>{% endif %}</td>
       <td class="num">{{ c.votes | num }}</td><td class="num">{{ c.rank }}</td></tr>
     {% endfor %}
     </tbody>

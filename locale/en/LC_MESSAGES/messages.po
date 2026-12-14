@@ -1327,6 +1327,14 @@ msgstr "The level of education the MP gave"
 msgid "Wykształcenie"
 msgstr "Education"
 
+#: templates/_for_you.html templates/stats.html
+msgid "rok"
+msgstr "year"
+
+#: templates/_for_you.html templates/stats.html
+msgid "lata"
+msgstr "years"
+
 #: templates/_for_you.html templates/stats.html templates/tierlist.html
 msgid "lat"
 msgstr "years"
@@ -1659,7 +1667,7 @@ msgid "nie odnaleziono przepisu w projekcie"
 msgstr "provision not found in the bill"
 
 # constituency pages (templates/district.html, districts.html)
-#: templates/_macros.html
+#: templates/_macros.html templates/district.html
 msgid "mandat wygasł"
 msgstr "seat ended"
 
@@ -3954,6 +3962,14 @@ msgid "mandatów"
 msgstr "seats"
 
 #: templates/district.html
+msgid "w miejsce"
+msgstr "in place of"
+
+#: templates/district.html
+msgid "na to miejsce"
+msgstr "seat taken by"
+
+#: templates/district.html
 msgid "województwo"
 msgstr "voivodeship"
 
@@ -4029,13 +4045,13 @@ msgstr "2023 list"
 msgid "Głosy"
 msgstr "Votes"
 
-#: templates/district.html templates/mps.html
-msgid "(wygasły)"
-msgstr "(former)"
-
 #: templates/district.html
 msgid "mandat objęty później"
 msgstr "seat taken up later"
+
+#: templates/district.html templates/mps.html
+msgid "(wygasły)"
+msgstr "(former)"
 
 #: templates/district.html templates/mp.html
 msgid "miejsce"
@@ -6096,14 +6112,6 @@ msgstr "MPs' age"
 #: templates/stats.html
 msgid "Przeciętny poseł ma"
 msgstr "The typical MP is"
-
-#: templates/stats.html
-msgid "rok"
-msgstr "year"
-
-#: templates/stats.html
-msgid "lata"
-msgstr "years"
 
 #: templates/stats.html
 msgid "(mediana); najmłodszy"
