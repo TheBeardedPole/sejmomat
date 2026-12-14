@@ -167,7 +167,12 @@ if (mpTable) {
   const count = document.getElementById("mp-count");
   const rows = [...mpTable.tBodies[0].rows];
   const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
-  for (const tr of rows) tr._text = fold(tr.dataset.text);
+  // names and clubs match anywhere; the constituency and voivodeship from a word's start ("opol": not małopolskie)
+  for (const tr of rows) {
+    tr._text = fold(tr.dataset.text);
+    tr._place = fold(`${tr.dataset.place || ""} ${tr.dataset.voiv || ""}`).split(/[\s-]+/).filter(Boolean);
+  }
+  const voivodeships = [...new Set(rows.map((tr) => tr.dataset.voiv).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pl"));
   const places = placeIndex(JSON.parse(form.dataset.places || "{}"), fold, JSON.parse(form.dataset.population || "{}"));
   const districtNames = JSON.parse(form.dataset.districtNames || "{}");
   const placeNote = document.getElementById("mp-place");
@@ -182,7 +187,7 @@ if (mpTable) {
     let shown = 0;
     for (const tr of rows) {
       const d = tr.dataset;
-      const hide = (words.length && !words.every(([w, nums]) => tr._text.includes(w) || nums.has(d.num))) || (club && d.club !== club) ||
+      const hide = (words.length && !words.every(([w, nums]) => tr._text.includes(w) || tr._place.some((x) => x.startsWith(w)) || nums.has(d.num))) || (club && d.club !== club) ||
         (district && d.district !== district) || (active && d.active !== active) || (moved && d.switch !== "1");
       tr.hidden = Boolean(hide);
       if (!hide) shown++;
@@ -190,10 +195,21 @@ if (mpTable) {
     count.textContent = `${shown} / ${rows.length}`;
     // the town typed, and its constituency: "Grudziądz: okręg nr 5 (Toruń)"
     const named = places.named(q).slice(0, 3);
+    // a voivodeship the query names (from a word's start), said too, as its MPs are among those shown
+    const voivs = voivodeships.filter((v) => words.some(([w]) => w.length >= 4 && fold(v).split(/[\s-]+/).some((x) => x.startsWith(w))));
     if (placeNote) {
-      placeNote.hidden = !named.length;
-      placeNote.textContent = named.map((e) => form.dataset.placeLabel.replace("{place}", e.name).replace("{n}", e.num)
-        .replace("{name}", districtNames[e.num] || "")).join(" · ");
+      placeNote.hidden = !named.length && !voivs.length;
+      // "Opole: okręg nr 21 (Opole)", the constituency linked to its page
+      const town = (e) => {
+        const [before, after = ""] = form.dataset.placeLabel.replace("{n}", e.num).replace("{name}", districtNames[e.num] || "").split("{place}");
+        const sep = after.match(/^[\s:,]*/)[0];
+        const a = document.createElement("a");
+        a.href = `${form.dataset.root || ""}okreg/${e.num}.html`;
+        a.textContent = after.slice(sep.length);
+        return [before + e.name + sep, a];
+      };
+      const parts = [...named.map(town), ...voivs.map((v) => [form.dataset.voivLabel.replace("{name}", v)])];
+      placeNote.replaceChildren(...parts.flatMap((p, i) => (i ? [" · ", ...p] : p)));
     }
     const params = new URLSearchParams();
     for (const el of fields) if (value(el.name)) params.set(el.name, value(el.name));
