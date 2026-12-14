@@ -73,7 +73,7 @@
   <li>{{ _("Wybierz głosowanie z listy albo użyj linku „symuluj” przy głosowaniu w tabelach niżej.") }}</li>
   <li>{{ _("Dodaj nieobecnych jednym przyciskiem: „Nieobecni głosują jak ich kluby” dodaje wszystkich, „Tylko nieobecni przegranej strony” tylko tych z klubów, które przegrały, a „Obecni na sali głosują jak kluby” posłów, którzy byli na sali i nie głosowali. Każdy z nich głosuje tak jak większość jego klubu.") }}</li>
   <li>{{ _("Rozwiń klub, żeby zobaczyć jego posłów. Każdy poseł to przycisk: kolejne wybranie zmienia jego głos na za, przeciw, wstrzymał się, nie głosował.") }}</li>
-  <li>{{ _("Na planie sali każde miejsce to poseł w kolorze jego głosu. Najedź na miejsce, żeby zobaczyć, kto to; kliknij, żeby zmienić głos. Nad planem możesz zaznaczyć cały klub albo frakcję i przestawić ją jednym przyciskiem.") }}</li>
+  <li>{{ _("Na planie sali każde miejsce to poseł w kolorze jego głosu. Miejsce podaje nazwisko posła i zmienia jego głos. Nad planem możesz zaznaczyć cały klub albo frakcję i przestawić ją jednym przyciskiem.") }}</li>
   <li>{{ _("Wynik nad tabelą liczy się na bieżąco: obok zobaczysz prawdziwy wynik i ile głosów brakuje do zmiany. Liczby z plusem i minusem w tabeli to różnica względem prawdziwego głosowania. „Przywróć” wraca do prawdziwych głosów.") }}</li>
 </ol>
 <p>{{ _("Kolory: zielony za, czerwony przeciw, żółty wstrzymał się, szary nie głosował. Pogrubiony poseł ma zmieniony głos. Kropka po nazwisku: był na sali i nie głosował. Przekreślony: nie mógł głosować (pomijamy go).") }}</p>
@@ -88,7 +88,7 @@
      "why": {"absent": _("nieobecny"), "hall": _("na sali, bez głosu"), "left": _("opuścił salę"), "cannot": _("nie mógł głosować")},
      "wholeClub": _("Cały klub:"), "restoreClub": _("przywróć"), "faction": _("frakcja"),
      "pickGroup": _("Zaznacz klub albo frakcję"), "close": _("Zamknij"), "sizes": {"label": _("Plan sali:"), "S": _("mały"), "M": _("średni"), "L": _("duży")}, "extraSeats": _("Głosowali, a nie zasiadają już w Sejmie:"),
-     "chamberHint": _("Kliknij miejsce, żeby zmienić głos posła."),
+     "chamberHint": _("Każde miejsce na planie zmienia głos swojego posła."),
      "rules": {"SIMPLE_MAJORITY": _("większość zwykła"), "ABSOLUTE_MAJORITY": _("większość bezwzględna"), "STATUTORY_MAJORITY": _("większość ustawowa")}} | tojson }}'>
   <label class="sim-pick">{{ _("Głosowanie") }} <select id="sim-vote"></select></label>
   <div id="sim-out"><p class="muted">{{ _("Wczytuję głosy…") }}</p></div>

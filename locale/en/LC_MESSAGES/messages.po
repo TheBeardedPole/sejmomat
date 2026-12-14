@@ -638,8 +638,8 @@ msgid "Wczytywanie…"
 msgstr "Loading…"
 
 #: templates/_breakdown.html
-msgid "Nie udało się wczytać głosowań. Kliknij ponownie, aby spróbować jeszcze raz."
-msgstr "The votes could not be loaded. Click again to retry."
+msgid "Nie udało się wczytać głosowań; spróbujemy znowu przy następnym otwarciu wiersza."
+msgstr "The votes could not be loaded; they will be tried again when the row is next opened."
 
 #: templates/_breakdown.html
 msgid "Brak głosowań."
@@ -1327,6 +1327,14 @@ msgstr "The level of education the MP gave"
 msgid "Wykształcenie"
 msgstr "Education"
 
+#: templates/_for_you.html templates/stats.html
+msgid "rok"
+msgstr "year"
+
+#: templates/_for_you.html templates/stats.html
+msgid "lata"
+msgstr "years"
+
 #: templates/_for_you.html templates/stats.html templates/tierlist.html
 msgid "lat"
 msgstr "years"
@@ -1429,8 +1437,8 @@ msgid "pracuje nad Twoimi tematami (im ciemniej, tym więcej)"
 msgstr "works on your topics (the darker, the more)"
 
 #: templates/_for_you.html
-msgid "pozostali: najedź lub dotknij, by zobaczyć"
-msgstr "others: hover or tap to see"
+msgid "pozostali: nazwisko po wskazaniu miejsca"
+msgstr "others: named when you point to a seat"
 
 #: templates/_for_you.html
 msgid "układ miejsc według planu sali Kancelarii Sejmu"
@@ -1565,6 +1573,10 @@ msgstr "Classic"
 #: templates/_header.html
 msgid "Menu"
 msgstr "Menu"
+
+#: templates/_macros.html
+msgid "brak"
+msgstr "none"
 
 #: templates/_macros.html
 msgid "Wynik niezgodny z rekomendacją komisji"
@@ -2171,8 +2183,8 @@ msgid "Rozwiń klub, żeby zobaczyć jego posłów. Każdy poseł to przycisk: k
 msgstr "Open a club to see its MPs. Each MP is a button: choosing it again changes their vote to for, against, abstained, did not vote."
 
 #: templates/absences.html
-msgid "Na planie sali każde miejsce to poseł w kolorze jego głosu. Najedź na miejsce, żeby zobaczyć, kto to; kliknij, żeby zmienić głos. Nad planem możesz zaznaczyć cały klub albo frakcję i przestawić ją jednym przyciskiem."
-msgstr "On the seating plan each seat is an MP in the colour of their vote. Hover over a seat to see who it is; click to change the vote. Above the plan you can pick a whole club or a faction and switch it with one button."
+msgid "Na planie sali każde miejsce to poseł w kolorze jego głosu. Miejsce podaje nazwisko posła i zmienia jego głos. Nad planem możesz zaznaczyć cały klub albo frakcję i przestawić ją jednym przyciskiem."
+msgstr "On the seating plan each seat is an MP in the colour of their vote. A seat gives the MP's name and changes their vote. Above the plan you can pick a whole club or a faction and switch it with one button."
 
 #: templates/absences.html
 msgid "Wynik nad tabelą liczy się na bieżąco: obok zobaczysz prawdziwy wynik i ile głosów brakuje do zmiany. Liczby z plusem i minusem w tabeli to różnica względem prawdziwego głosowania. „Przywróć” wraca do prawdziwych głosów."
@@ -2288,8 +2300,8 @@ msgid "duży"
 msgstr "large"
 
 #: templates/absences.html
-msgid "Kliknij miejsce, żeby zmienić głos posła."
-msgstr "Click a seat to change the MP's vote."
+msgid "Każde miejsce na planie zmienia głos swojego posła."
+msgstr "Each seat on the plan changes its MP's vote."
 
 #: templates/absences.html
 msgid "większość zwykła"
@@ -5045,8 +5057,8 @@ msgid "Porównaj z innym głosowaniem"
 msgstr "Compare with another vote"
 
 #: templates/live_vote.html templates/voting.html
-msgid "Kliknij klub, aby zobaczyć głosy imienne."
-msgstr "Click a club to see how each MP voted."
+msgid "Wiersz klubu rozwija głosy imienne jego posłów."
+msgstr "Each club's row opens how its MPs voted."
 
 #: templates/live_vote.html
 msgid "Głosowanie wczytane z API Sejmu; pełna strona (z poprawkami i drukami) pojawi się przy następnej aktualizacji serwisu."
@@ -5310,11 +5322,6 @@ msgstr "All candidates in the constituency"
 msgid "Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”). Miejsce na liście to numer kandydata na karcie do głosowania; miejsce według liczby głosów porównuje go z pozostałymi kandydatami tej samej listy w okręgu. Mandaty w okręgu liczymy jak Kodeks wyborczy: listy powyżej progu (5%, 8% dla koalicji) dzielą je metodą D'Hondta, a w ramach listy dostają je kandydaci z największą liczbą głosów."
 msgstr "From the National Electoral Commission's results (its “Dane w arkuszach” files). The place on the list is the candidate's number on the ballot paper; the place by votes compares them with the other candidates of the same list in the constituency. Seats in a constituency are worked out as the Electoral Code does: lists over the threshold (5%, 8% for a coalition) share them by the D'Hondt method, and within a list they go to the candidates with the most votes."
 
-# MPs
-#: templates/mps.html
-msgid "Kliknij nagłówek kolumny, aby posortować."
-msgstr "Click a column header to sort."
-
 #: templates/mps.html
 msgid "Definicje wskaźników"
 msgstr "How the figures are defined"
@@ -5521,8 +5528,8 @@ msgid "Wszyscy za"
 msgstr "Everyone for"
 
 #: templates/predict.html
-msgid "Kliknij miejsce, żeby ustawić głos posła."
-msgstr "Click a seat to set the MP's vote."
+msgid "Każde miejsce na planie ustawia głos swojego posła."
+msgstr "Each seat on the plan sets its MP's vote."
 
 #: templates/predict.html
 msgid "Większość:"
@@ -6096,14 +6103,6 @@ msgstr "MPs' age"
 #: templates/stats.html
 msgid "Przeciętny poseł ma"
 msgstr "The typical MP is"
-
-#: templates/stats.html
-msgid "rok"
-msgstr "year"
-
-#: templates/stats.html
-msgid "lata"
-msgstr "years"
 
 #: templates/stats.html
 msgid "(mediana); najmłodszy"
@@ -7033,4 +7032,17 @@ msgstr "independent MPs"
 
 #~ msgid "Ułóż posłów w swoje kategorie i pobierz grafikę albo link do udostępnienia."
 #~ msgstr "Sort MPs into your own categories and download the image or a link to share."
+
+#~ msgid "Nie udało się wczytać głosowań. Kliknij ponownie, aby spróbować jeszcze raz."
+#~ msgstr "The votes could not be loaded. Click again to retry."
+
+#~ msgid "pozostali: najedź lub dotknij, by zobaczyć"
+#~ msgstr "others: hover or tap to see"
+
+#~ msgid "Kliknij klub, aby zobaczyć głosy imienne."
+#~ msgstr "Click a club to see how each MP voted."
+
+# MPs
+#~ msgid "Kliknij nagłówek kolumny, aby posortować."
+#~ msgstr "Click a column header to sort."
 

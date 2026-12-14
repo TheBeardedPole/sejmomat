@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_section_nav.html" import section_nav with context %}
 {% from "_macros.html" import how %}
-{% from "_macros.html" import result_badge, counts, crumbs %}
+{% from "_macros.html" import result_badge, counts, crumbs, nil %}
 {% set S = voting_stats %}
 {% block title %}{{ _("Statystyki głosowań") }}{% endblock %}
 {% block description %}{{ _("Mapa Sejmu według tego, jak głosują posłowie: kto z kim głosuje, jak spójne są kluby i które głosowania rozstrzygnęło kilka głosów.") }}{% endblock %}
@@ -81,7 +81,7 @@
   {% for c in clubs_seen | sort %}
   <tr><th scope="row">{{ c | club_label }}</th>
     {% for p in S.panels %}{% set v = p.cohesion.get(c) %}
-    <td class="v"{% if v is not none %} style="background: rgba(var(--heat), {{ '%.2f' | format([0, (v - 0.85) / 0.15] | max * 0.5) }})"{% endif %}>{% if v is not none %}{{ v | pct }}{% else %}<span class="muted">—</span>{% endif %}</td>
+    <td class="v"{% if v is not none %} style="background: rgba(var(--heat), {{ '%.2f' | format([0, (v - 0.85) / 0.15] | max * 0.5) }})"{% endif %}>{% if v is not none %}{{ v | pct }}{% else %}{{ nil() }}{% endif %}</td>
     {% endfor %}</tr>
   {% endfor %}
   </tbody>
@@ -96,7 +96,7 @@
   {% for a in S.clubs %}
   <tr><th scope="row">{{ a | club_label }}</th>
     {% for b in S.clubs %}{% set v = 1 if a == b else S.agreement.get(a, {}).get(b) %}
-    <td class="v"{% if v is not none and a != b %} style="background: rgba(var(--heat), {{ '%.2f' | format(v * 0.5) }})"{% endif %}>{% if a == b %}<span class="muted">—</span>{% elif v is not none %}{{ v | pct }}{% else %}<span class="muted">·</span>{% endif %}</td>
+    <td class="v"{% if v is not none and a != b %} style="background: rgba(var(--heat), {{ '%.2f' | format(v * 0.5) }})"{% endif %}>{% if a == b %}{{ nil() }}{% elif v is not none %}{{ v | pct }}{% else %}{{ nil() }}{% endif %}</td>
     {% endfor %}</tr>
   {% endfor %}
   </tbody>

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import how %}
+{% from "_macros.html" import how, nil %}
 {% from "_section_nav.html" import section_nav with context %}
 {% from "_macros.html" import tag_chips, crumbs %}
 {% set bills = frozen.bills %}
@@ -78,7 +78,7 @@
   <tr><td><a href="{{ root }}komisja/{{ c.code }}.html" lang="pl">{{ c.name }}</a></td>
     <td data-v="{{ c.held }}">{{ c.held or "" }}</td><td data-v="{{ c.held_long }}">{{ c.held_long or "" }}</td>
     <td data-v="{{ c.longest }}">{{ c.longest or "" }}</td><td data-v="{{ c.meetings }}">{{ c.meetings }}</td>
-    <td data-v="{{ c.since_last or 0 }}" title="{{ c.last | date_pl if c.last }}">{% if c.since_last is not none and c.since_last > 60 %}<strong>{{ c.since_last }}</strong>{% else %}{{ c.since_last if c.since_last is not none else "—" }}{% endif %}</td>
+    <td data-v="{{ c.since_last or 0 }}" title="{{ c.last | date_pl if c.last }}">{% if c.since_last is not none and c.since_last > 60 %}<strong>{{ c.since_last }}</strong>{% else %}{% if c.since_last is not none %}{{ c.since_last }}{% else %}{{ nil() }}{% endif %}{% endif %}</td>
     <td data-v="{{ c.gap }}" title="{% if c.gap_from %}{{ c.gap_from | date_pl }} – {{ c.gap_to | date_pl }}{% endif %}">{{ c.gap or "" }}{% if c.gap_from %} <span class="muted">({{ c.gap_from[:7] }} – {{ c.gap_to[:7] }})</span>{% endif %}</td></tr>
   {% endfor %}
   </tbody>

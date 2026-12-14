@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import how %}
+{% from "_macros.html" import how, nil %}
 {% from "_section_nav.html" import section_nav with context %}
 {% from "_macros.html" import crumbs %}
 {% from "_questions.html" import styles %}
@@ -39,7 +39,7 @@
     <td lang="pl">{{ t.name | cap }}</td>
     <td class="num" data-v="{{ t.received }}">{{ t.received }}</td>
     <td class="num" data-v="{{ t.answered / t.received }}">{{ (t.answered / t.received) | pct }}</td>
-    <td class="num" data-v="{{ t.median if t.median is not none else 999 }}">{{ t.median if t.median is not none else "—" }}</td>
+    <td class="num" data-v="{{ t.median if t.median is not none else 999 }}">{% if t.median is not none %}{{ t.median }}{% else %}{{ nil() }}{% endif %}</td>
     <td class="num" data-v="{{ t.late / t.received }}">{{ t.late }}{% if t.late %} <span class="muted">({{ (t.late / t.received) | pct }})</span>{% endif %}</td>
     <td class="num" data-v="{{ t.prolonged }}">{{ t.prolonged }}</td>
     <td class="num" data-v="{{ t.overdue }}">{% if t.overdue %}<strong class="v-N">{{ t.overdue }}</strong>{% else %}0{% endif %}</td>
