@@ -67,7 +67,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from sejmomat.build import motion, outcome  # noqa: E402  (a vote's result worded as on its page)
+from sejmomat.votes import motion, outcome, passed  # noqa: E402  (a vote's result worded as on its page)
 from sejmomat.model import SENATE_RE, agenda_label  # noqa: E402
 from sejmomat.social import shorten, short_title  # noqa: E402
 
@@ -239,10 +239,6 @@ def configured():
 
 # ---- the messages
 
-def passed(v):
-    return v["yes"] > v["no"] if v.get("majorityType") == "SIMPLE_MAJORITY" else v["yes"] >= (v.get("majorityVotes") or 0)
-
-
 def decisive(v):
     return bool(v.get("yes") or v.get("no"))   # not a quorum check
 
@@ -264,7 +260,7 @@ def pace(v):
 
 
 def for_site(v):
-    """The fields the site's own outcome wording (build.motion, build.outcome) reads."""
+    """The fields the site's own outcome wording (votes.motion, votes.outcome) reads."""
     return {**v, "senate": senate(v), "amendments": [{"kind": "amendment"}] if amendment(v) else [], "passed": passed(v)}
 
 

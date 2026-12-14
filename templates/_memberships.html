@@ -45,7 +45,7 @@
 {% macro head(ev) -%}
 <div class="mchange-head">
   <span class="when">{{ ev.date | date_pl }}</span>
-  <span class="meta">{{ print_link(ev.print, root, printed, none, _("druk nr") ~ " " ~ ev.print) }}{% if ev.vote %} · <a href="{{ root }}glosowanie/{{ ev.vote[0] }}-{{ ev.vote[1] }}.html">{{ _("głosowanie") }}</a>{% endif %}</span>
+  <span class="meta">{{ print_link(ev.print, root, printed, none, _("druk nr") ~ " " ~ ev.print) }}{% if ev.vote %} · <a href="{{ vote_url(ev.vote, root) }}">{{ _("głosowanie") }}</a>{% endif %}</span>
 </div>
 {%- endmacro %}
 

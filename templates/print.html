@@ -43,7 +43,7 @@
   {% if it.law %}<p class="note"><strong>{{ _("Zmiany w obowiązującym prawie") }}</strong></p>{{ law_changes(it.law) }}{% endif %}
     {% for n in it.notes %}<p class="note">{{ _("Uwaga") }}: <span lang="pl">{{ n }}</span></p>{% endfor %}
   {% for v in decided.get((num, id), []) %}
-  <p class="note">{{ _("Głosowanie") }}: <a href="{{ root }}glosowanie/{{ v.sitting }}-{{ v.votingNumber }}.html">{{ sitting_name(v.sitting) }}, {{ _("nr") }} {{ v.votingNumber }}</a> · {{ result_badge(v) }} {{ counts(v) }}</p>
+  <p class="note">{{ _("Głosowanie") }}: <a href="{{ vote_url(v, root) }}">{{ sitting_name(v.sitting) }}, {{ _("nr") }} {{ v.votingNumber }}</a> · {{ result_badge(v) }} {{ counts(v) }}</p>
   {% else %}
   {% if num in pending_prints %}<p class="note"><span class="badge warn">{{ _("Czeka na głosowanie") }}</span></p>
   {% else %}<p class="note">{{ _("Nie głosowano osobno (np. głosowana łącznie z inną poprawką lub bezprzedmiotowa).") }}</p>{% endif %}
@@ -59,7 +59,7 @@
   <summary><strong>{{ _("Głosowania powołujące się na ten druk") }} ({{ citing | length }})</strong></summary>
   <table><tbody>
   {% for v in citing %}
-  <tr><td class="num" style="white-space:nowrap"><a href="{{ root }}glosowanie/{{ v.sitting }}-{{ v.votingNumber }}.html">{{ v.sitting }}/{{ v.votingNumber }}</a></td>
+  <tr><td class="num" style="white-space:nowrap"><a href="{{ vote_url(v, root) }}">{{ v.sitting }}/{{ v.votingNumber }}</a></td>
   <td>{{ v.topic }}</td><td>{{ result_badge(v) }}</td></tr>
   {% endfor %}
   </tbody></table>

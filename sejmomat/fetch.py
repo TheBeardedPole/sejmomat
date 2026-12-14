@@ -10,8 +10,8 @@ from .acts import CITE_RE, act_id, clean_bill_lines
 from .config import ACTS, CACHE, DATA, REFRESH_LAST_SITTINGS, TERM
 from .refs import is_amendment_topic, prints_in_title
 from .textract import docx_paragraphs, docx_text, ocr_available, ocr_pdf_text, pdf_text
+from .votes import API_CODE
 
-VOTE_CODES = {"YES": "Y", "NO": "N", "ABSTAIN": "A", "ABSENT": "X"}
 WORKERS = 6
 
 
@@ -30,7 +30,7 @@ def _compact_voting(d):
     """
     ballots = {}
     for b in d.get("votes") or []:
-        code = VOTE_CODES.get(b.get("vote"))
+        code = API_CODE.get(b.get("vote"))
         if code is None:  # ON_LIST votings (elections) have no yes/no ballots
             continue
         ballots.setdefault(b.get("club") or "?", {}).setdefault(code, []).append(b["MP"])

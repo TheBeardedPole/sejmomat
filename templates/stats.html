@@ -102,7 +102,7 @@
   <tbody>
   {% for v in S.close %}
   <tr><td style="white-space:nowrap">{{ v.date | date_pl }}</td>
-    <td><a href="{{ root }}glosowanie/{{ v.sitting }}-{{ v.votingNumber }}.html">{{ v.topic }}</a><br><span class="muted" lang="pl">{{ v.agenda | truncate(110) }}</span></td>
+    <td><a href="{{ vote_url(v, root) }}">{{ v.topic }}</a><br><span class="muted" lang="pl">{{ v.agenda | truncate(110) }}</span></td>
     <td style="white-space:nowrap">{{ result_badge(v) }} {{ counts(v) }}</td></tr>
   {% endfor %}
   </tbody>

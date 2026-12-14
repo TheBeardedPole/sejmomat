@@ -107,7 +107,7 @@
   <tbody>
   {% for c in close %}{% set v = c.vote %}
   <tr data-bill="{{ 1 if ('całości' in (v.topic or '') or 'odrzuc' in (v.topic or '')) else 0 }}">
-    <td data-v="{{ v.date }}"><a href="{{ root }}glosowanie/{{ v.sitting }}-{{ v.votingNumber }}.html">{{ v.date[:10] | date_pl }}</a></td>
+    <td data-v="{{ v.date }}"><a href="{{ vote_url(v, root) }}">{{ v.date[:10] | date_pl }}</a></td>
     <td lang="pl">{{ v.agenda or v.title }}{% if v.topic %} <span class="muted">· {{ v.topic | trim(".") }}</span>{% endif %}</td>
     <td class="res">{{ v.outcome or "" }}<br><span class="muted">{{ v.yes }} : {{ v.no }} : {{ v.abstain }}</span></td>
     <td class="num">{{ c.swaps }}</td>
@@ -134,7 +134,7 @@
   <tbody>
   {% for d in items %}{% set v = d.vote %}
   <tr>
-    <td data-v="{{ v.date }}"><a href="{{ root }}glosowanie/{{ v.sitting }}-{{ v.votingNumber }}.html">{{ v.date[:10] | date_pl }}</a></td>
+    <td data-v="{{ v.date }}"><a href="{{ vote_url(v, root) }}">{{ v.date[:10] | date_pl }}</a></td>
     <td lang="pl">{{ v.agenda or v.title }}{% if v.topic %} <span class="muted">· {{ v.topic | trim(".") }}</span>{% endif %}
       <div class="who"><span class="muted">{{ who_label }}:</span>
         {% for club, n in d.clubs | dictsort(by="value", reverse=true) %}{{ _("niezrzeszeni") if club == "niez." else club_short(club) }} {{ n }}{{ ", " if not loop.last }}{% endfor %}
@@ -193,7 +193,7 @@
   <tr><td>{{ club_short(f.club) }}</td>
     <td><b>{{ f.name }}</b> <a class="muted" href="{{ f.source }}" rel="noopener">{{ _("źródło") }}</a><br><span class="muted">{{ f.about }}</span>
       {% if f.examples %}<details><summary>{{ _("Ostatnie głosowania inaczej niż reszta") }}</summary><ul>
-      {% for e in f.examples %}<li><a href="{{ root }}glosowanie/{{ e.sitting }}-{{ e.votingNumber }}.html">{{ e.date }} · {{ e.title }}</a>
+      {% for e in f.examples %}<li><a href="{{ vote_url(e, root) }}">{{ e.date }} · {{ e.title }}</a>
         <span class="muted">· {{ e.topic }} · {{ f.name }}: {{ {"Y": _("za"), "N": _("przeciw"), "A": _("wstrz.")}[e.faction] }}, {{ _("reszta") }}: {{ {"Y": _("za"), "N": _("przeciw"), "A": _("wstrz.")}[e.rest] }}</span></li>
       {% endfor %}</ul></details>{% endif %}
       {% if f.notes %}<details><summary>{{ _("Uwagi") }}</summary><ul>{% for mp, note in f.notes | dictsort %}<li><a href="{{ root }}posel/{{ mp }}.html">{{ mp_by_id[mp | int].mp.firstLastName if (mp | int) in mp_by_id else "#" ~ mp }}</a>: {{ note }}</li>{% endfor %}</ul></details>{% endif %}</td>

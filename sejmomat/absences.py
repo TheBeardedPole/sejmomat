@@ -39,6 +39,8 @@ from pathlib import Path
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 
+from .votes import margin, passes as passed   # the vote's rule, with any numbers (fractions too)
+
 NEAR = timedelta(minutes=10)
 BLOCK_GAP = timedelta(minutes=30)   # votes further apart than this are separate voting blocks
 LEFT_AFTER = 5                      # missing at least this many of a block's last votes after voting in it: left the hall
@@ -50,15 +52,6 @@ def counts(v):
     return v.get("ballots") and v["majorityType"] in RULES and v["yes"] + v["no"] + v["abstain"] > 0 \
         and "kworum" not in (v.get("topic") or "").lower()
 NO_CLUB = {"niez."}
-
-
-def passed(y, n, a, kind, need):
-    """Whether a vote passes with these numbers under its rule (see the module's note)."""
-    if kind == "SIMPLE_MAJORITY":
-        return y > n
-    if kind == "ABSOLUTE_MAJORITY":
-        return y > n + a
-    return y >= need
 
 
 def _against(choice, actual, kind):
@@ -79,15 +72,6 @@ def cannot_vote(path=CANNOT_FILE):
         return {r["mp"]: r["from"] for r in json.loads(Path(path).read_text(encoding="utf-8"))}
     except (OSError, ValueError, KeyError):
         return {}
-
-
-def margin(y, n, a, kind, need):
-    """How far a result is from turning, in votes: positive passes, zero or less fails."""
-    if kind == "SIMPLE_MAJORITY":
-        return y - n
-    if kind == "ABSOLUTE_MAJORITY":
-        return y - n - a
-    return y - need + 1
 
 
 def swaps(v):

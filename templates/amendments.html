@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import crumbs %}
+{% from "_macros.html" import crumbs, result_badge %}
 {% set n_adopted = all_amendments | selectattr("outcome_class", "equalto", "adopted") | list | length %}
 {% block title %}{{ _("Poprawki") }}: {{ _("wszystkie głosowane poprawki i wnioski") }}{% endblock %}
 {% block description %}{{ _("Wszystkie poprawki, wnioski mniejszości i poprawki Senatu, nad którymi Sejm głosował w tej kadencji, przyjęte i odrzucone, ze zgłaszającym i rekomendacją komisji.") }}{% endblock %}
@@ -35,11 +35,11 @@
 <tr data-proposer="{{ v.proposer.clubs | sort | join('|') }}" data-outcome="{{ v.outcome_class }}" data-against="{{ 1 if v.against_rec else 0 }}">
   <td style="white-space:nowrap">{{ v.date | date_pl }}</td>
   <td>
-    <a href="{{ root }}glosowanie/{{ v.sitting }}-{{ v.votingNumber }}.html">{{ v.topic }}</a> · <span class="muted">{{ v.proposer.label | who }}</span>
+    <a href="{{ vote_url(v, root) }}">{{ v.topic }}</a> · <span class="muted">{{ v.proposer.label | who }}</span>
     <div class="snippet" lang="pl">{{ v.agenda | truncate(100) }}</div>
     {% if a.item %}<div class="snippet" lang="pl">{{ a.item.text | truncate(140) }}</div>{% endif %}
   </td>
-  <td><span class="badge {{ v.outcome_class }}">{{ _(v.outcome) }}</span></td>
+  <td>{{ result_badge(v) }}</td>
   <td class="num" style="white-space:nowrap"><span class="v-Y">{{ v.yes }}</span> / <span class="v-N">{{ v.no }}</span></td>
 </tr>
 {% endfor %}

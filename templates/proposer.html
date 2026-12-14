@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import crumbs %}
+{% from "_macros.html" import crumbs, result_badge %}
 {% set shown = name | who %}
 {% set n_adopted = votes | selectattr("outcome_class", "equalto", "adopted") | list | length %}
 {% block title %}{{ _("Poprawki i wnioski zgłoszone przez") }}: {{ clubs.get(name, shown) }}{% endblock %}
@@ -32,12 +32,12 @@
 <tr data-outcome="{{ v.outcome_class }}" data-against="{{ 1 if v.against_rec else 0 }}">
   <td style="white-space:nowrap">{{ v.date | date_pl }}</td>
   <td>
-    <a href="{{ root }}glosowanie/{{ v.sitting }}-{{ v.votingNumber }}.html">{{ v.topic }}</a>{% if a.item and a.item.recommendation %} · <span class="muted">{{ _("komisja") }}: {{ _(a.item.recommendation) }}</span>{% endif %}
+    <a href="{{ vote_url(v, root) }}">{{ v.topic }}</a>{% if a.item and a.item.recommendation %} · <span class="muted">{{ _("komisja") }}: {{ _(a.item.recommendation) }}</span>{% endif %}
     {% if v.against_rec %} <span class="badge warn">{{ _("wbrew komisji") }}</span>{% endif %}
     <div class="snippet" lang="pl">{% if v.bill and v.bill in bill_by_root %}<a href="{{ root }}ustawa/{{ v.bill }}.html">{{ v.agenda | truncate(110) }}</a>{% else %}{{ v.agenda | truncate(110) }}{% endif %}</div>
     {% if a.item %}<div class="snippet" lang="pl">{{ a.item.text | truncate(220) }}</div>{% endif %}
   </td>
-  <td><span class="badge {{ v.outcome_class }}">{{ _(v.outcome) }}</span></td>
+  <td>{{ result_badge(v) }}</td>
   <td class="num" style="white-space:nowrap"><span class="v-Y">{{ v.yes }}</span> / <span class="v-N">{{ v.no }}</span></td>
 </tr>
 {% endfor %}

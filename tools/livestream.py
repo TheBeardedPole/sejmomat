@@ -65,6 +65,7 @@ import live_board  # noqa: E402
 from sejmomat.facts import spread  # noqa: E402
 from sejmomat.clubs import short as club_short  # noqa: E402
 from sejmomat.social import short_title, shorten  # noqa: E402
+from sejmomat.votes import API_CODE, passed  # noqa: E402
 
 API = "https://api.sejm.gov.pl/sejm/term10"
 WARSAW = ZoneInfo("Europe/Warsaw")
@@ -383,10 +384,6 @@ def sitting_number(title):
 def load_tags():
     path = ROOT / "data" / "tags.json"
     return json.loads(path.read_text(encoding="utf-8")).get("bills", {}) if path.exists() else {}
-
-
-def passed(v):
-    return v["yes"] > v["no"] if v.get("majorityType") == "SIMPLE_MAJORITY" else v["yes"] >= (v.get("majorityVotes") or 0)
 
 
 # Procedural votes under a name that says what they do (the Sejm's own is the motion's legal
@@ -1120,7 +1117,6 @@ def main():
     ballot_clubs = {}   # vote number -> {MP id: club}, as the vote records it
     want_ballots = set()   # votes the break would show seat by seat (a replay's latest is not the day's)
     lock = threading.Lock()
-    VOTE_CODE = {"YES": "Y", "NO": "N", "ABSTAIN": "A", "ABSENT": "X"}
 
     def poll():
         # new votes every 20 s, in the background; the ballots MP by MP (the list has only totals)
@@ -1141,7 +1137,7 @@ def main():
                 one = get_or_none(f"votings/{n}/{num}")
                 if one and one.get("votes"):
                     ballot_clubs[num] = {x["MP"]: x.get("club") or "niez." for x in one["votes"]}
-                    ballots[num] = {x["MP"]: VOTE_CODE.get(x.get("vote"), "X") for x in one["votes"]}
+                    ballots[num] = {x["MP"]: API_CODE.get(x.get("vote"), "X") for x in one["votes"]}
             time.sleep(1)
     threading.Thread(target=poll, daemon=True).start()
 
