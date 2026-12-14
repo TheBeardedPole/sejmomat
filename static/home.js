@@ -798,7 +798,14 @@ if (typeof document !== "undefined") (() => {
       const line = `${plural(bills[0].n, L.billsShort).replace("{n}", bills[0].n)} · ${nameOf(bills[0].topic)}`;
       lines.push([ICON.bill, line, line]);
     }
-    const where = [m.club && m.club !== "niez." ? m.clubName || m.club : L.independent, m.districtNum && `${L.district} ${m.districtNum}`].filter(Boolean).join(" · ");
+    // "KO · okręg Koszalin": the club and the constituency linked to their pages (klub/X.html, okreg/N.html);
+    // independents have no page
+    const club = m.club && m.club !== "niez."
+      ? link(`${ROOT}klub/${m.club.replace(/[^\p{L}\p{N}_-]/gu, "") || "klub"}.html`, m.clubName || m.club)
+      : L.independent;
+    const where = m.districtNum
+      ? [club, " · ", link(`${ROOT}okreg/${m.districtNum}.html`, `${L.district} ${m.district || m.districtNum}`)]
+      : [club];
     const photo = el("img", { className: "mp-thumb", src: home.dataset.photo.replace("{id}", r.id), alt: "", loading: "lazy",
       width: 56, height: 70, decoding: "async" });
     photo.addEventListener("error", () => photo.remove(), { once: true });
@@ -806,7 +813,7 @@ if (typeof document !== "undefined") (() => {
     return el("li", { className: "card mp-card" },
       el("div", { className: "mp-card-head" }, photo, el("div", {},
         el("h3", {}, link(`${ROOT}posel/${r.id}.html`, m.name)),
-        el("p", { className: "muted small", textContent: where }))),
+        el("p", { className: "muted small" }, where))),
       topicTags(r.topics),
       el("ul", { className: "mp-facts" }, lines.map(([icon, text, full]) =>
         el("li", { title: full }, svg(icon, 15), el("span", { textContent: text })))),
