@@ -2,9 +2,10 @@
 @Sejmomat channel, in their order, into one playlist per folder (made if missing).
 
 Login: the same SEJMOMAT_YT_* as the stream's chat (tools/live_chat.py auth); its scope
-(youtube.force-ssl) covers uploads. An upload costs about 1,600 of the 10,000 daily quota
-units, so a sitting's videos may take more than a day: on "quotaExceeded" this stops, and
-the next run goes on from the first video without a video_id in its meta.json.
+(youtube.force-ssl) covers uploads. The channel may upload only so many videos a day (10 on
+14 December 2026, "uploadLimitExceeded", before the API quota ran out), so a sitting's videos
+may take more than a day: this stops there, and the next run goes on from the first video
+without a video_id in its meta.json.
 
 YouTube keeps videos uploaded through an API project that has not passed its audit private
 (the "YouTube API Services - Audit and Quota Extension Form"), whatever privacy is asked.

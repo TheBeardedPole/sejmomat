@@ -340,8 +340,12 @@ Live on sejmomat.pl:
   sittings 70 and 71 (budget: all 10 clubs and koła in order). Each video gets `<name>.meta.json` (order, title,
   description, playlist). `upload clips/posiedzenie-N [--dry-run] [--privacy private|unlisted|public]`
   (`tools/yt_upload.py`, the chat's SEJMOMAT_YT_* login; resumable upload, a playlist per sitting kept in
-  `playlist.json`) sends them in order and writes each video_id back; on quotaExceeded it stops and the next
-  run goes on (an upload costs about 1,600 of the 10,000 daily units). Until the API project passes YouTube's
+  `playlist.json`) sends them in order and writes each video_id back; on quotaExceeded or uploadLimitExceeded it
+  stops and the next run goes on. 14 December 2026: the channel's own daily upload limit came first (10 uploads,
+  uploadLimitExceeded), not the API quota, so the chat's quota on sitting days is not touched. Run from the VPS
+  (it has the login): `/root/skroty` holds a copy of the checkout with this branch's tools (`repo/`, renders on
+  its Polish address; MP photos from `~/.cache/sejmomat-live/photos`, the Sejm's photo API answers in ~9 s there)
+  and the clips folders copied from the PC. Until the API project passes YouTube's
   audit (the "Audit and Quota Extension Form"), API uploads stay private whatever is asked.
 
 - **Header** (`templates/_header.html`, `static/header.css`, `static/header.js`): one row
