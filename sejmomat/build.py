@@ -1434,7 +1434,7 @@ def run():
                  "c": r["mp"].get("club") or "niez.", "d": r["mp"].get("districtNum"), "dn": r["mp"].get("districtName") or "",
                  "w": r["mp"].get("voivodeship") or "", "b": (r["mp"].get("birthDate") or "")[:10], "t": len(r.get("terms") or [TERM])}
                 for r in ctx["mp_rows"] if r["mp"].get("active")]
-    tier_clubs = sorted({m["c"] for m in tier_mps}, key=lambda c: (c == "niez.", -sum(m["c"] == c for m in tier_mps)))
+    tier_clubs = sorted({m["c"] for m in tier_mps}, key=lambda c: (c == "niez.", -sum(m["c"] == c for m in tier_mps), c))
     (SITE / "dane" / "tierlista.json").write_text(json.dumps(
         {"term": TERM, "mps": sorted(tier_mps, key=lambda m: (m["s"], m["n"])),
          "clubs": [[c, "Niezrzeszeni" if c == "niez." else club_short(c)] for c in tier_clubs]},

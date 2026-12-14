@@ -349,7 +349,7 @@
         const f = formOf(mp, posIndex);
         const b = el("button", { type: "button", className: "liga-row", disabled: !!why },
           el("span", { className: "liga-row-name" }, el("strong", { textContent: nameOf(mp) }), el("span", { className: "muted small", textContent: clubName(club) })),
-          el("span", { className: "num small", textContent: f !== undefined ? String(f).replace(".", L.decimal) : "–" }),
+          el("span", { className: "num small", textContent: f !== undefined ? String(f).replace(".", L.decimal) : "—" }),
           el("span", { className: "num", textContent: mln(cost) }),
           why ? el("span", { className: "liga-why small", textContent: why }) : null);
         b.addEventListener("click", () => {
@@ -456,7 +456,7 @@
           el("tbody", {}, b.rows.map((r) => el("tr", { className: r.me ? "me" : "" },
             el("td", { className: "num", textContent: r.rank }),
             el("td", {}, r.id ? playerButton(r) : r.nick),
-            el("td", { className: "num", textContent: r.last ?? "–" }), el("td", { className: "num", textContent: r.total }))))))].filter(Boolean));
+            el("td", { className: "num", textContent: r.last ?? "—" }), el("td", { className: "num", textContent: r.total }))))))].filter(Boolean));
     } catch {
       board.replaceChildren(board.firstChild, el("p", { className: "muted", textContent: L.failed }));
     }

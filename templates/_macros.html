@@ -7,6 +7,8 @@
 {%- endmacro %}
 
 {# Tags (data/tags.json) as small labels linking to their topic pages. #}
+{#- an empty table cell: a grey dash on screen, "brak" for screen readers #}
+{% macro nil() -%}<span class="muted" aria-hidden="true">—</span><span class="visually-hidden">{{ _("brak") }}</span>{%- endmacro %}
 {% macro tag_chips(tags, root) -%}
 {% if tags %}<span class="tags">{% for t in tags %}<a class="tag" href="{{ root }}temat/{{ t | tag_slug }}.html" lang="pl">{{ t }}</a>{% endfor %}</span>{% endif %}
 {%- endmacro %}

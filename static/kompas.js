@@ -509,7 +509,7 @@
     table.append(h("thead", {}, h("tr", {}, [h("th", { textContent: L.question }), h("th", { textContent: L.yourAnswer }),
       ...shown.map((c) => h("th", { textContent: c.name }))])));
     const tb = h("tbody");
-    const cell = (a) => h("td", { className: "YNA".includes(a || "-") ? a : "x", textContent: "YNA".includes(a || "-") ? LETTER[a] : "–" });
+    const cell = (a) => h("td", { className: "YNA".includes(a || "-") ? a : "x", textContent: "YNA".includes(a || "-") ? LETTER[a] : "—" });
     for (const q of qs) {
       const u = state.answers[q.id];
       tb.append(h("tr", {}, [

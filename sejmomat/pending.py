@@ -170,5 +170,5 @@ def committees(bills, sittings, names, today=None):
                     "meetings": len(days), "last": days[-1] if days else None,
                     "since_last": _days(days[-1], today) if days else None,
                     "gap": gap, "gap_from": gap_from, "gap_to": gap_to})
-    out.sort(key=lambda c: (-c["held"], -(c["since_last"] or 0)))
+    out.sort(key=lambda c: (-c["held"], -(c["since_last"] or 0), c["code"]))   # code last: ties in a fixed order, whatever the hash seed
     return out

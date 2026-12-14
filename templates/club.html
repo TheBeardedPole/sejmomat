@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set share_preset = ("club", c.id) if c.cards else none %}
-{% from "_macros.html" import how %}
+{% from "_macros.html" import how, nil %}
 {% from "_macros.html" import result_badge, counts, crumbs, club_link %}
 {% from "_breakdown.html" import assets, attrs, sitting_cell with context %}
 {% from "_speeches.html" import summary as speech_summary, cloud, styles as speech_styles with context %}
@@ -130,7 +130,7 @@
     <td style="white-space:nowrap">{% for h in r.history if h.club == c.id %}{{ h["from"] | date_pl }} – {{ h.to | date_pl }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
     {% if not r.mp.active %}<td data-v="~">{{ _("mandat wygasły") }}</td>
     {% elif r.mp.club %}<td data-v="{{ r.mp.club }}">{{ club_link(r.mp.club, root) }}</td>
-    {% else %}<td data-v="~">—</td>{% endif %}
+    {% else %}<td data-v="~">{{ nil() }}</td>{% endif %}
   </tr>
   {% endfor %}
   </tbody>
