@@ -644,9 +644,13 @@ Waiting on the owner:
   variable `PAUSE_SCHEDULED_UNTIL`.
 - **Analytics** (GA4 `G-134T088FZ4`, repository variable `GA_MEASUREMENT_ID`, on since 18 October 2026):
   the build adds `<meta name="sejmomat-ga">`; after "Zgadzam się" `static/app.js` loads
-  `static/analytics.js` (page views plus events, listed at the top of that file: features used,
+  `static/analytics.js`, which loads GTM `GTM-K2WGG5LR`. GA configuration and event sending
+  live in GTM; the page supplies consent, page context and `sejmomat_event` data-layer messages.
+  Importable configuration and deployment notes: `analytics/gtm-container.json` and
+  `analytics/README.md`; event audit: `analytics/EVENTS.md`.
+  Page views plus events (listed at the top of the script) cover features used,
   searches, Sejmdle games, and pain points: script errors, failed or slow requests, broken images,
-  rage and dead clicks, 404s, page speed). Consent version 5 (bumped from 4 on 16 November 2026 when
+  rage and dead clicks, 404s, page speed. Consent version 5 (bumped from 4 on 16 November 2026 when
   events were added: everyone is asked again). Sejmdle loads the same script and sends only if the
   reader agreed on the site (the consent record keeps the GA id, `ga`). "Tylko niezbędne" removes the
   `_ga` cookies and stops events. `analytics.js` is in `asset_version()`, so changing it needs a
@@ -658,8 +662,9 @@ Waiting on the owner:
   `perf_rating`, `percent`; metrics: `results_count`, `duration_ms`, `lcp_ms`, `cls_x1000`, `inp_ms`,
   `ttfb_ms`, `load_ms` (milliseconds). Page type is GA's content group (`content_group`).
   The privacy page promises: used only to improve the site, aggregate reports only, not sold or
-  shared beyond Google, no ads or profiling (`analytics.js` turns off Google Signals and ad
-  personalisation), kept 14 months: GA Admin → Data collection and modification → Data retention
+  shared beyond Google, no ads or profiling (GTM disables Google Signals, ad personalisation and
+  user-provided data collection; the page denies all advertising consent), kept 14 months:
+  GA Admin → Data collection and modification → Data retention
   must be set to 14 months (GA's default is 2), and Google Signals left off.
 
 Known gaps in the speeches:
