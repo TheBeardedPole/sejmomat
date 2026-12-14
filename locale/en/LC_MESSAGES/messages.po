@@ -1801,7 +1801,7 @@ msgid "nie odnaleziono przepisu w projekcie"
 msgstr "provision not found in the bill"
 
 # constituency pages (templates/district.html, districts.html)
-#: templates/_macros.html
+#: templates/_macros.html templates/district.html
 msgid "mandat wygasł"
 msgstr "seat ended"
 
@@ -4117,6 +4117,14 @@ msgid "mandatów"
 msgstr "seats"
 
 #: templates/district.html
+msgid "mandat po:"
+msgstr "in place of"
+
+#: templates/district.html
+msgid "następca:"
+msgstr "seat taken by"
+
+#: templates/district.html
 msgid "województwo"
 msgstr "voivodeship"
 
@@ -4192,13 +4200,13 @@ msgstr "2023 list"
 msgid "Głosy"
 msgstr "Votes"
 
-#: templates/district.html templates/mps.html
-msgid "(wygasły)"
-msgstr "(former)"
-
 #: templates/district.html
 msgid "mandat objęty później"
 msgstr "seat taken up later"
+
+#: templates/district.html templates/mps.html
+msgid "(wygasły)"
+msgstr "(former)"
 
 #: templates/district.html templates/mp.html
 msgid "miejsce"
