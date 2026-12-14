@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_speeches.html" import styles as speech_styles, list_box with context %}
-{% from "_macros.html" import tag_chips, vote_row, print_link, law_changes, author_label, mp_link, crumbs, osr_sections, how %}
+{% from "_macros.html" import tag_chips, vote_row, print_link, law_changes, author_label, mp_link, crumbs, club_link, osr_sections, how %}
 {% from "_tabs.html" import bar as tab_bar with context %}
 {% from "_ai.html" import ai_summary, ai_request with context %}
 {% block title %}{{ b.title | truncate(110) }}{% endblock %}
@@ -11,9 +11,9 @@
 <h1 lang="pl">{{ b.title }}</h1>
 {% if b.tags %}<p>{{ tag_chips(b.tags, root) }}</p>{% endif %}
 {% if b.author %}
-<p><strong>{{ _("Autor projektu") }}:</strong> {{ author_label(b.author) }}
+<p><strong>{{ _("Autor projektu") }}:</strong> {{ author_label(b.author, root) }}
 {% if b.author.clubs %}<span class="muted">· {{ b.author.mps | length }} {{ b.author.mps | length | plural(_("podpis posła"), _("podpisy posłów"), _("podpisów posłów")) }}:
-  {% for club, n in b.author.clubs %}<a href="{{ root }}klub/{{ club_slug(club) }}.html">{{ club }}</a> {{ n }}{{ ", " if not loop.last }}{% endfor %}</span>{% endif %}</p>
+  {% for club, n in b.author.clubs %}{{ club_link(club, root) }} {{ n }}{{ ", " if not loop.last }}{% endfor %}</span>{% endif %}</p>
 {% if b.author.mps %}
 <details class="signers"><summary>{{ _("Posłowie podpisani pod projektem") }} ({{ b.author.mps | length }})</summary>
   <p class="names-inline">{% for id in b.author.mps %}{{ mp_link(mps, id, root) }}{{ ", " if not loop.last }}{% endfor %}</p>
@@ -98,7 +98,7 @@
 {{ speech_styles() }}
 <p>{{ _("Kto zabierał głos w debatach nad projektem") }}:
   {% set club_pages = club_rows | map(attribute="id") | list %}
-  {% for club, n in sp.by_club %}{% if club in club_pages %}<a href="{{ root }}klub/{{ club_slug(club) }}.html#wystapienia">{{ club }}</a>{% else %}{{ club }}{% endif %} {{ n }}{{ ", " if not loop.last or sp.others }}{% endfor %}{% if sp.others %}{{ _("osoby spoza Sejmu (rząd, goście)") }} {{ sp.others }}{% endif %}.</p>
+  {% for club, n in sp.by_club %}{% if club in club_pages %}<a href="{{ root }}klub/{{ club_slug(club) }}.html#wystapienia">{{ club | club_label }}</a>{% else %}{{ club }}{% endif %} {{ n }}{{ ", " if not loop.last or sp.others }}{% endfor %}{% if sp.others %}{{ _("osoby spoza Sejmu (rząd, goście)") }} {{ sp.others }}{% endif %}.</p>
 {{ list_box("bill", site_root ~ "dane/debaty/" ~ b.root ~ ".json") }}
 </section>
 {% endif %}

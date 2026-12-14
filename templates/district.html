@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% from "_macros.html" import how, crumbs, clubs_now %}
+{% from "_tabs.html" import bar as tab_bar with context %}
+{% block title %}{{ _("Okręg nr") }} {{ d.num }} ({{ d.name }}){% endblock %}
+{% block description %}{{ _("Okręg wyborczy nr") }} {{ d.num }} ({{ d.name }}): {{ d.seats }} {{ d.seats | plural(_("mandat"), _("mandaty"), _("mandatów")) }}, {{ _("posłowie, wyniki list i kandydaci w wyborach 2023.") }}{% endblock %}
+{% block content %}
+{{ crumbs(root, [(root ~ "poslowie.html", _("Posłowie")), (root ~ "okregi.html", _("Okręgi wyborcze"))], d.name) }}
+<h1>{{ _("Okręg nr") }} {{ d.num }}: {{ d.name }}</h1>
+<p class="muted">{% if d.voivodeship %}{{ _("województwo") }} {{ d.voivodeship }} · {% endif %}{{ d.seats }} {{ d.seats | plural(_("mandat"), _("mandaty"), _("mandatów")) }}
+  {%- if d.towns %} · {{ d.towns | length }} {{ (d.towns | length) | plural(_("miasto i siedziba powiatu"), _("miasta i siedziby powiatów"), _("miast i siedzib powiatów")) }}{% endif %}</p>
+
+{%- set active = d.mps | selectattr("active") | list %}
+<div class="grid">
+  <div class="card stat"><b>{{ d.turnout | pct }}</b>{{ _("frekwencja w wyborach 2023") }}</div>
+  <div class="card stat"><b>{{ d.electorate | num }}</b>{{ _("uprawnionych do głosowania") }}</div>
+  <div class="card stat"><b><a href="#kandydaci">{{ d.candidates }}</a></b>{{ d.candidates | plural(_("kandydat na"), _("kandydatów na"), _("kandydatów na")) }} {{ d.lists | length }} {{ (d.lists | length) | plural(_("liście"), _("listach"), _("listach")) }}</div>
+  <div class="card stat"><b><a href="#poslowie">{{ active | length }}</a></b>{{ (active | length) | plural(_("poseł zasiada dziś w Sejmie"), _("posłów zasiada dziś w Sejmie"), _("posłów zasiada dziś w Sejmie")) }}</div>
+</div>
+
+{{ tab_bar([("poslowie", _("Posłowie"), d.mps | length), ("listy", _("Wyniki list"), d.lists | length), ("kandydaci", _("Kandydaci"), d.candidates)]
+   + ([("miejscowosci", _("Miejscowości"), d.towns | length)] if d.towns else [])) }}
+<div class="tab-panels">
+
+<section class="tab-panel" id="poslowie">
+<h2 class="tab-title">{{ _("Posłowie z okręgu") }}</h2>
+<p>{{ _("Posłowie tej kadencji wybrani w okręgu, także ci, którzy objęli mandat później lub już go nie mają.") }}</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>{{ _("Poseł") }}</th><th>{{ _("Klub") }}</th><th>{{ _("Lista w 2023") }}</th><th class="num">{{ _("Głosy") }}</th></tr></thead>
+  <tbody>
+  {%- set by_mp = {} %}{% for l in d.lists %}{% for c in l.candidates if c.mp %}{% set _x = by_mp.update({c.mp.id: (l, c)}) %}{% endfor %}{% endfor %}
+  {% for m in d.mps %}
+  {%- set lc = by_mp.get(m.id) %}
+  <tr>
+    <td><a href="{{ root }}posel/{{ m.id }}.html">{{ m.firstLastName }}</a>{% if not m.active %} <span class="muted">{{ _("(wygasły)") }}</span>{% endif %}
+      {%- if lc and not lc[1].elected %} <span class="muted">({{ _("mandat objęty później") }})</span>{% endif %}</td>
+    <td>{% if m.club in ("niez.", "?") %}{{ m.club | club_label }}{% else %}<a href="{{ root }}klub/{{ club_slug(m.club) }}.html">{{ m.club | club_label }}</a>{% endif %}</td>
+    <td>{% if lc %}{{ lc[0].name }}, {{ _("miejsce") }} {{ lc[1].place }}{% endif %}</td>
+    <td class="num">{% if lc %}{{ lc[1].votes | num }}{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+</section>
+
+<section class="tab-panel" id="listy">
+<h2 class="tab-title">{{ _("Wyniki list") }}</h2>
+<p>{{ d.validVotes | num }} {{ d.validVotes | plural(_("głos ważny"), _("głosy ważne"), _("głosów ważnych")) }}; {{ d.seats }} {{ d.seats | plural(_("mandat"), _("mandaty"), _("mandatów")) }} {{ _("podzieliły listy, które przekroczyły próg w całym kraju.") }}</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>{{ _("Lista") }}</th><th class="num">{{ _("Głosy") }}</th><th class="num">{{ _("Udział") }}</th><th class="num">{{ _("Mandaty") }}</th><th>{{ _("Posłowie z listy dziś") }}</th></tr></thead>
+  <tbody>
+  {% for l in d.lists %}
+  <tr><td>{{ l.name }}</td><td class="num">{{ l.votes | num }}</td><td class="num">{{ l.share | pct }}</td><td class="num">{{ l.seats or "" }}</td><td>{{ clubs_now(l.clubs, root) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<p class="muted">{{ _("Lista to komitet wyborczy, nie klub: jej posłowie mogli trafić do różnych klubów albo je zmienić. Ostatnia kolumna pokazuje, gdzie zasiadają dziś.") }}</p>
+{% call how(_("Jak liczymy?")) %}<p>{{ _("Mandaty dzielimy jak Kodeks wyborczy: listy, które w całym kraju przekroczyły próg (5%, 8% dla koalicji), dzielą mandaty okręgu metodą D'Hondta, a w ramach listy dostają je kandydaci z największą liczbą głosów. Udział listy liczymy od głosów ważnych w okręgu; głosów nieważnych było") }} {{ d.invalidVotes | num }}.</p>
+  <p>{{ _("Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”).") }} <a href="https://sejmsenat2023.pkw.gov.pl/sejmsenat2023/pl/dane_w_arkuszach" lang="pl">{{ _("Wyniki na stronie PKW") }}</a></p>{% endcall %}
+</section>
+
+<section class="tab-panel" id="kandydaci">
+<h2 class="tab-title">{{ _("Kandydaci") }}</h2>
+<p>{{ _("Każda lista w kolejności z karty do głosowania; pogrubieni zdobyli mandat w wyborach.") }}</p>
+{% for l in d.lists %}
+<details class="law"{% if l.seats %} open{% endif %} id="lista-{{ l.key | lower }}">
+  <summary><strong>{{ l.name }}</strong> <span class="muted">· {{ l.votes | num }} {{ l.votes | plural(_("głos"), _("głosy"), _("głosów")) }}
+    {%- if l.seats %} · {{ l.seats }} {{ l.seats | plural(_("mandat"), _("mandaty"), _("mandatów")) }}{% endif %}
+    · {{ l.candidates | length }} {{ (l.candidates | length) | plural(_("kandydat"), _("kandydatów"), _("kandydatów")) }}</span></summary>
+  <div class="table-scroll"><table>
+    <thead><tr><th class="num">{{ _("Nr") }}</th><th>{{ _("Kandydat") }}</th><th class="num">{{ _("Głosy") }}</th><th class="num" title="{{ _('miejsce na liście według liczby głosów') }}">{{ _("Miejsce wg głosów") }}</th></tr></thead>
+    <tbody>
+    {% for c in l.candidates %}
+    <tr><td class="num">{{ c.place }}</td>
+      <td>{% if c.elected %}<strong>{% endif %}{% if c.mp %}<a href="{{ root }}posel/{{ c.mp.id }}.html">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}{% if c.elected %}</strong>{% endif %}
+        {%- if c.mp and not c.elected %} <span class="muted">({{ _("mandat objęty później") }})</span>{% endif %}</td>
+      <td class="num">{{ c.votes | num }}</td><td class="num">{{ c.rank }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</details>
+{% endfor %}
+</section>
+
+{% if d.towns %}
+<section class="tab-panel" id="miejscowosci">
+<h2 class="tab-title">{{ _("Miejscowości") }}</h2>
+<p>{{ _("Miasta na prawach powiatu i siedziby powiatów, które leżą w okręgu.") }}</p>
+<p>{{ d.towns | join(", ") }}</p>
+</section>
+{% endif %}
+
+</div>
+{% endblock %}

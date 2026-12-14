@@ -160,6 +160,7 @@ code { font-size: .9em; }
 .law-change, details.law { scroll-margin-top: 12px; }
 .filters input[type="search"] { font: inherit; padding: 4px 8px; min-width: min(280px, 100%); background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
 .mp-head { display: flex; gap: 16px; align-items: flex-start; }
+img.mp-photo.deceased { filter: grayscale(1) !important; }   /* an MP who died in office; !important beats the Neon switch-on animation */
 .mp-photo { width: 96px; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); flex: none; }
 .signers { margin: 4px 0 12px; } .signers summary { cursor: pointer; color: var(--muted); }
 .names-inline { font-size: .9rem; margin: 6px 0; }
@@ -880,8 +881,10 @@ details.how .how-body p:last-child { margin-bottom: 0; }
 .sala-plan.searching rect:not(.match) { opacity: .22; }
 .sala-plan rect.match { stroke: var(--text); stroke-width: 2.5; }
 .sala-tip { flex-direction: row; gap: 10px; align-items: flex-start; max-width: 300px; }
-.sala-tip-photo { width: 55px; height: 68px; flex: none; border-radius: 6px; object-fit: cover; background: var(--bg); }
-.sala-tip-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+/* an MP's card on any plan of the hall (static/hall.js card): the photo beside the page's own lines */
+.hall-card { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+.hall-card-photo { width: 55px; height: 68px; flex: none; border-radius: 6px; object-fit: cover; background: var(--bg); }
+.hall-card-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .sala-tip-fig { font-weight: 600; }
 
 /* the broadcast column folded (static/home.js): a slim bar across the top of the strip, the
@@ -980,7 +983,8 @@ details.how .how-body p:last-child { margin-bottom: 0; }
 .chamber-tip, .chamber-menu { position: absolute; z-index: 5; transform: translate(-50%, calc(-100% - 10px));
   background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, .18); font-size: .85rem; line-height: 1.35; }
-.chamber-tip { padding: .4em .7em; pointer-events: none; white-space: nowrap; }
+.chamber-tip { padding: .5em .7em; pointer-events: none; white-space: nowrap; }
+.chamber-tip-vote { font-weight: 600; }
 .chamber-menu { padding: .6em .7em .7em; min-width: 15rem; }
 .chamber-menu-head { margin: 0 1.6em .5em 0; }
 .chamber-close { position: absolute; top: .2em; right: .35em; border: 0; background: none; font-size: 1.3rem; cursor: pointer; color: var(--muted); }
@@ -1017,3 +1021,7 @@ details.how .how-body p:last-child { margin-bottom: 0; }
 .kp-answers .kp-N { background: #b3261e; border-color: #b3261e; color: #fff; }
 .kp-answers .kp-A { background: #b35900; border-color: #b35900; color: #fff; }
 .kp-answers .kp-Y:hover, .kp-answers .kp-N:hover, .kp-answers .kp-A:hover { filter: brightness(1.12); }
+
+/* the notice across the site (static/komunikat.json, static/app.js) */
+.site-notice { margin: 12px 0 4px; padding: 10px 14px; border-left: 4px solid var(--a); border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--a) 12%, var(--bg, transparent)); color: var(--text); font-size: .95rem; line-height: 1.45; max-width: 75ch; }

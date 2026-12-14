@@ -20,6 +20,7 @@ from datetime import date
 
 from .card import pct
 from .social import club_short
+from .i18n import N_
 
 TOP_EVERY = 4   # a Top 5 after this many other cards
 SPREAD = 3      # no two cards about the same thing within this many of each other
@@ -391,7 +392,7 @@ def antitheses(ctx, mps, n=8, min_share=0.5):
         rate = np.where(both >= 200, same / both, np.nan)
     np.fill_diagonal(rate, np.nan)
     order = np.dstack(np.unravel_index(np.argsort(np.nan_to_num(rate, nan=2.0), axis=None), rate.shape))[0]
-    tag = lambda club: "Koalicja" if club in COALITION else "Opozycja"   # noqa: E731
+    tag = lambda club: N_("Koalicja") if club in COALITION else N_("Opozycja")   # noqa: E731
     used, out = set(), []
     for a, b in order:
         if len(out) >= n or np.isnan(rate[a, b]):
@@ -465,7 +466,7 @@ def comparisons(ctx, mps):
     "rows": [{"label", "a", "b", "show": [a, b], "better": "more" | "less" | "none"}], "headline", "sub"}.
     Breaks of the club line are "none": more of them is neither better nor worse."""
     from .stats import COALITION
-    tag = lambda club: "Koalicja" if club in COALITION else "Opozycja"   # noqa: E731
+    tag = lambda club: N_("Koalicja") if club in COALITION else N_("Opozycja")   # noqa: E731
     out = []
     clubs = {c["id"]: c for c in ctx["club_rows"] if c["current"] and len(c["members"]) >= 5}
 

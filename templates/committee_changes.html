@@ -26,7 +26,7 @@
   <input type="search" id="mchange-text" placeholder="{{ _('Szukaj posła lub komisji…') }}" aria-label="{{ _('Szukaj posła lub komisji') }}">
   <select id="mchange-club" aria-label="{{ _('Klub') }}">
     <option value="">{{ _("Wszystkie kluby") }}</option>
-    {% for club, n in club_n | dictsort(by="value", reverse=true) %}<option value="{{ club }}">{{ club }} ({{ n }})</option>{% endfor %}
+    {% for club, n in club_n | dictsort(by="value", reverse=true) %}<option value="{{ club }}">{{ club | club_label }} ({{ n }})</option>{% endfor %}
   </select>
   <span class="muted" id="mchange-count" aria-live="polite"></span>
 </div>

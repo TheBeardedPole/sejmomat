@@ -932,6 +932,13 @@ def holding(overlay, title, at, until, out):
             proc.kill()
 
 
+def speaker_stats(m):
+    """The figures on a speaker's card, [label, value] (also tools/cards_pdf.py, so its preview matches)."""
+    pct = lambda x: f"{(x or 0) * 100:.1f}%".replace(".", ",")   # noqa: E731
+    return [["frekwencja", pct(m.get("turnout"))], ["wyłamania", pct(m.get("brokeLineRate"))],
+            ["interpelacje", str(m.get("questions", 0))], ["zmiany klubu", str(m.get("clubSwitches", 0))]]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--at", help='replay from this Warsaw time, e.g. "2026-10-22 17:40"')
@@ -1191,9 +1198,7 @@ def main():
         return {"kind": "mp", "mp": m["id"], "name": m["name"], "club": m.get("club") or "niez.", "title": "Na mównicy",
                 "district": district_of(m["id"]), "role": gov_roles.get(str(m["id"])),
                 "value": m.get("speeches") or 0, "unit": "wystąpień w kadencji",
-                "stats": [["frekwencja", f"{m.get('turnout', 0) * 100:.1f}%".replace(".", ",")],
-                          ["wyłamania", f"{(m.get('brokeLineRate') or 0) * 100:.1f}%".replace(".", ",")], ["interpelacje", str(m.get("questions", 0))],
-                          ["zmiany klubu", str(m.get("clubSwitches", 0))]]}
+                "stats": speaker_stats(m)}
 
     # a past day (--transcript): who spoke when, from the transcript, instead of reading the screen
     transcript = load_transcript(start.date().isoformat()) if args.transcript else []
@@ -1845,6 +1850,8 @@ def main():
     # a club changer's path (Overlay.club_path): their club history from the site's API, fetched once in
     # the background the first time they are on the card; {mp: card, or None while fetching, or False}
     paths = {}
+    # a successor's predecessor (Overlay.seat, "Mandat po"), from the same file's "mandate"; {mp: card or False}
+    seats = {}
     path_pool = ThreadPoolExecutor(max_workers=1)
 
     def fetch_path(mp, name):
@@ -1855,6 +1862,10 @@ def main():
             else:
                 with urllib.request.urlopen(urllib.request.Request(PATH_URL.format(mp), headers={"User-Agent": "sejmomat-live"}), timeout=20) as r:
                     data = json.load(r)
+            after = (data.get("mandate") or {}).get("after")
+            seats[mp] = {"kind": "seat", "title": "Mandat po", "mp": after["id"], "name": after["name"],
+                         "club": after.get("club"), "reason": after.get("reason"), "deceased": after.get("deceased"),
+                         "date": after.get("date"), "since": after.get("since")} if after else False
             hist = data.get("clubHistory") or []
             # a club renamed (Polska2050-TD -> Polska2050) is not a change: its rows are merged into one, under
             # the later name, its dates and votes together (the owner, 4 December 2026: no "zmiana nazwy" on air)
@@ -1876,6 +1887,7 @@ def main():
         except Exception as e:
             print(f"ścieżka klubowa {mp}: nie wczytano ({e})", file=sys.stderr, flush=True)
             paths[mp] = False
+            seats.setdefault(mp, False)
 
     def club_path(mp, name):
         """The path card for an MP, or None (not fetched yet: the fetch starts; no changes; failed)."""
@@ -1883,6 +1895,11 @@ def main():
             paths[mp] = None
             path_pool.submit(fetch_path, mp, name)
         return paths[mp] or None
+
+    def seat_card(mp, name):
+        """The "Mandat po" card for an MP who took up a seat during the term, or None (same fetch as the path)."""
+        club_path(mp, name)
+        return seats.get(mp) or None
 
     def point_head(slot):
         """(tag, title) of an item for the cards: ("PUNKT 19", "O ustanowieniu…"), "WG PLANU" added when it
@@ -2473,12 +2490,20 @@ def main():
                     card_spec["extra"] = [(lab.upper(), val) for lab, val in sp["stats"]
                                           if not (lab == "zmiany klubu" and str(val) == "0")]
                 card = None
-            # then, for a club changer, their path as the next pop-up (the history fetched meanwhile)
+            # then, for an MP who took up a seat during the term, whose seat it was ("Mandat po"), and for a
+            # club changer their path, each as the next pop-up (fetched meanwhile, once per MP)
+            after = SPEAKER_SECONDS
+            if sp.get("mp"):
+                seat = seat_card(sp["mp"], sp["name"])
+                if seat:
+                    if after <= t < after + PATH_SECONDS:
+                        card = overlay.card(seat, t - after, PATH_SECONDS)
+                    after += PATH_SECONDS
             switches = next((int(v) for lab, v in sp["stats"] if lab == "zmiany klubu" and str(v).isdigit()), 0)
             if switches and sp.get("mp"):
                 path = club_path(sp["mp"], sp["name"])
-                if path and SPEAKER_SECONDS <= t < SPEAKER_SECONDS + PATH_SECONDS:
-                    card = overlay.card(path, t - SPEAKER_SECONDS, PATH_SECONDS)
+                if path and after <= t < after + PATH_SECONDS:
+                    card = overlay.card(path, t - after, PATH_SECONDS)
         lineup = lineup_now(clock) if (not recent or floor) and not panel and not mini else None
         return overlay.frame(item, topic, vote, panel, card, chip, note, clock=f"{clock:%H:%M}", chair=chair_now["text"], mini=mini, role=role,
                              lineup=lineup, speaker=card_spec, timer=card_time, point=point_spec)

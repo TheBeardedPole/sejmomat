@@ -19,39 +19,24 @@
     const seated = new Set(plan.seats.map((s) => s[2]).filter(Boolean).map(Number));
     const extra = [...voters].filter((mp) => !seated.has(mp)).sort((a, b) => a - b);
 
-    const xs = plan.seats.map((p) => p[0]), ys = plan.seats.map((p) => p[1]);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const W = 1000, pad = 16, unit = (W - 2 * pad) / (x1 - x0), size = 13;
-    const hallH = (y1 - y0) * unit / plan.aspect + 2 * pad;
-    const perRow = 40, extraRows = Math.ceil(extra.length / perRow);
-    const H = Math.round(hallH + (extra.length ? 24 + extraRows * 18 : 0));
-    const X = (x) => pad + (x - x0) * unit, Y = (y) => pad + (y - y0) * unit / plan.aspect;
-
-    const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.setAttribute("class", "sala-plan chamber-sim");
-    svg.setAttribute("role", "group");
+    // the hall and the rostrum (static/hall.js); MPs with no seat in today's plan in a row under it
+    const perRow = 40, extraRows = Math.ceil(extra.length / perRow), size = 13;
+    const { svg, rects, G } = SejmHall.draw(plan, { className: "chamber-sim", role: "group", rostrumLabel: L.rostrum,
+      has: (mp) => voters.has(mp), below: extra.length ? 24 + extraRows * 18 : 0 });
     const seats = new Map();   // mp -> rect
-    const addSeat = (cx, cy, mp) => {
+    for (const r of rects) if (r.dataset.mp) { r.setAttribute("tabindex", "0"); seats.set(Number(r.dataset.mp), r); }
+    extra.forEach((mp, i) => {
       const r = document.createElementNS(NS, "rect");
-      r.setAttribute("x", (cx - size / 2).toFixed(1));
-      r.setAttribute("y", (cy - size / 2).toFixed(1));
-      r.setAttribute("width", size);
-      r.setAttribute("height", size);
-      r.setAttribute("rx", 3);
-      if (mp && voters.has(mp)) {
-        r.dataset.mp = mp;
-        r.setAttribute("tabindex", "0");
-        seats.set(mp, r);
-      } else r.classList.add("free");
+      for (const [k, v] of Object.entries({ x: (16 + 8 + (i % perRow) * 18 - size / 2).toFixed(1),
+        y: (G.H + 24 + Math.floor(i / perRow) * 18 - size / 2).toFixed(1), width: size, height: size, rx: 3, tabindex: 0 })) r.setAttribute(k, v);
+      r.dataset.mp = mp;
+      seats.set(mp, r);
       svg.append(r);
-    };
-    for (const [x, y, mp] of plan.seats) addSeat(X(x), Y(y), mp ? Number(mp) : null);
-    extra.forEach((mp, i) => addSeat(pad + 8 + (i % perRow) * 18, hallH + 24 + Math.floor(i / perRow) * 18, mp));
+    });
     if (extra.length) {
       const t = document.createElementNS(NS, "text");
-      t.setAttribute("x", pad);
-      t.setAttribute("y", hallH + 10);
+      t.setAttribute("x", 16);
+      t.setAttribute("y", G.H + 10);
       t.setAttribute("class", "chamber-extra");
       t.textContent = L.extra || "";
       svg.append(t);
@@ -93,9 +78,10 @@
       el.style.top = `${b.top - bb.top}px`;
     };
     const showTip = (r) => {
-      const [name, sub, vote] = describe(Number(r.dataset.mp));
-      tip.replaceChildren(Object.assign(document.createElement("b"), { textContent: name }),
-        ...(sub ? [document.createElement("br"), sub] : []), ...(vote ? [document.createElement("br"), vote] : []));
+      const mp = Number(r.dataset.mp), [name, sub, vote] = describe(mp);
+      const line = (text, cls) => text && Object.assign(document.createElement("span"), { textContent: text, className: cls });
+      tip.replaceChildren(SejmHall.card(mp, [Object.assign(document.createElement("b"), { textContent: name }),
+        line(sub, "muted"), line(vote, "chamber-tip-vote")]));
       tip.hidden = false;
       place(tip, r);
     };

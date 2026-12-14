@@ -12,5 +12,6 @@
 {{ section_nav("mps", "poslowie-dla-ciebie.html") }}
 <noscript><p>{{ _("Ta strona działa w przeglądarce: tematy, które obserwujesz, zostają tylko u Ciebie. Włącz JavaScript, by ją zobaczyć.") }}</p></noscript>
 {{ for_you("mps") }}
+<script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
 <script src="{{ site_root }}static/home.js?v={{ static_version('home.js') }}" defer></script>
 {% endblock %}

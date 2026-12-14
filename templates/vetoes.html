@@ -61,7 +61,7 @@
   <thead><tr><th>{{ _("Klub") }}</th><th>{{ _("za") }}</th><th>{{ _("przeciw") }}</th><th>{{ _("wstrzymało się") }}</th><th>{{ _("nie głosowało") }}</th></tr></thead>
   <tbody>
   {% for club, t in tally | dictsort | sort(attribute="1.Y", reverse=true) %}
-  <tr><td>{% if club in club_pages %}<a href="{{ root }}klub/{{ club_slug(club) }}.html">{{ club }}</a>{% else %}{{ _("niezrzeszeni") if club == "niez." else club }}{% endif %}</td>
+  <tr><td>{% if club in club_pages %}<a href="{{ root }}klub/{{ club_slug(club) }}.html">{{ club | club_label }}</a>{% else %}{{ _("niezrzeszeni") if club == "niez." else club | club_label }}{% endif %}</td>
     <td class="v-Y">{{ t.Y }}</td><td class="v-N">{{ t.N }}</td><td>{{ t.A }}</td><td>{{ t.X }}</td></tr>
   {% endfor %}
   </tbody>

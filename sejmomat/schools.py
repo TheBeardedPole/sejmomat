@@ -11,13 +11,14 @@ import re
 import sys
 
 from .config import DATA
+from .i18n import N_
 
 PATH = DATA / "schools.json"
 
 # degrees and titles, highest first; "lekarz" (a medical degree) and "magister inżynier" count as a
 # master's degree; postgraduate studies and a secondary school's "technik" are no degree
-DEGREES = ["profesor", "doktor habilitowany", "doktor", "magister", "inżynier", "licencjat"]
-NONE = "bez stopnia"
+DEGREES = [N_("profesor"), N_("doktor habilitowany"), N_("doktor"), N_("magister"), N_("inżynier"), N_("licencjat")]
+NONE = N_("bez stopnia")
 _DEGREE = [
     ("profesor", re.compile(r"\bprof(?:esor|\.)", re.I)),
     ("doktor habilitowany", re.compile(r"doktor\s+habilitowan|\bdr\s+hab|habilitacj", re.I)),
@@ -29,21 +30,21 @@ _DEGREE = [
 
 # a field of study by the words of its studies (kierunek, else the faculty), in order: the first match
 FIELDS = [
-    ("Prawo i administracja", r"prawo|prawa|administracj|prawnicz"),
-    ("Medycyna i zdrowie", r"lekar|medy|farmac|pielęgniar|zdrowi|weteryn|stomatolog|fizjoterap"),
-    ("Ekonomia i zarządzanie", r"ekonom|zarządz|finans|rachunkow|handl|marketing|bankow|mba|biznes|logisty|turysty"),
-    ("Politologia i stosunki międzynarodowe", r"politolog|nauk\w* polityczn|stosunk\w* międzynarod|europeist|bezpieczeństw"),
-    ("Nauki techniczne", r"politechni|technicz|inżynier|mechani|elektr|budownict|informaty|automaty|transport|górnic|energety|chemi|geodez|architekt|telekomun|lotnic|morsk"),
-    ("Rolnictwo i leśnictwo", r"rolni|leśn|zootechn|ogrodni|agro|technolog\w* żywności"),
-    ("Pedagogika i nauczanie", r"pedagog|nauczan|wychowani|oligofreno|edukac"),
-    ("Nauki humanistyczne i społeczne", r"histor|filolog|polonist|filozof|teolog|kulturozn|socjolog|psycholog|dziennikar|anglist|germanist|"
+    (N_("Prawo i administracja"), r"prawo|prawa|administracj|prawnicz"),
+    (N_("Medycyna i zdrowie"), r"lekar|medy|farmac|pielęgniar|zdrowi|weteryn|stomatolog|fizjoterap"),
+    (N_("Ekonomia i zarządzanie"), r"ekonom|zarządz|finans|rachunkow|handl|marketing|bankow|mba|biznes|logisty|turysty"),
+    (N_("Politologia i stosunki międzynarodowe"), r"politolog|nauk\w* polityczn|stosunk\w* międzynarod|europeist|bezpieczeństw"),
+    (N_("Nauki techniczne"), r"politechni|technicz|inżynier|mechani|elektr|budownict|informaty|automaty|transport|górnic|energety|chemi|geodez|architekt|telekomun|lotnic|morsk"),
+    (N_("Rolnictwo i leśnictwo"), r"rolni|leśn|zootechn|ogrodni|agro|technolog\w* żywności"),
+    (N_("Pedagogika i nauczanie"), r"pedagog|nauczan|wychowani|oligofreno|edukac"),
+    (N_("Nauki humanistyczne i społeczne"), r"histor|filolog|polonist|filozof|teolog|kulturozn|socjolog|psycholog|dziennikar|anglist|germanist|"
                                         r"archeolog|etnograf|etnolog|antropolog|nauk\w* społeczn|sztuk|muzy|teatr|aktor|film|komunikac"),
-    ("Nauki ścisłe i przyrodnicze", r"matemat|fizyk|biolog|geograf|ochron\w* środowiska|ekolog|chemia"),
-    ("Służby mundurowe i wojsko", r"wojsk|policj|pożarn|obron|oficer"),
-    ("Sport", r"wychowani\w* fizyczn|sport|awf"),
+    (N_("Nauki ścisłe i przyrodnicze"), r"matemat|fizyk|biolog|geograf|ochron\w* środowiska|ekolog|chemia"),
+    (N_("Służby mundurowe i wojsko"), r"wojsk|policj|pożarn|obron|oficer"),
+    (N_("Sport"), r"wychowani\w* fizyczn|sport|awf"),
 ]
 _FIELD = [(name, re.compile(words, re.I)) for name, words in FIELDS]
-OTHER = "Inny kierunek"
+OTHER = N_("Inny kierunek")
 
 
 def schools(text):

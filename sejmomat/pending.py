@@ -20,10 +20,11 @@ from datetime import date
 
 from .model import print_meta, source_items
 from .refs import AMENDMENT, MINORITY
+from .i18n import N_
 
 STALLED_DAYS = 180   # waiting longer than this: marked as stuck
 # stages after which nothing that came before is waiting any more
-SETTLED = {"Odrzucono", "Wycofano", "Ustawę przekazano Prezydentowi do podpisu", "Prezydent podpisał ustawę"}
+SETTLED = {N_("Odrzucono"), N_("Wycofano"), "Ustawę przekazano Prezydentowi do podpisu", N_("Prezydent podpisał ustawę")}
 
 # where a bill stands, from its last stage on the top level: (place, who holds it)
 WAITING = {

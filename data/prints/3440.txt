@@ -1,0 +1,692 @@
+                                                                       Druk nr 3440
+          SEJM
+RZECZYPOSPOLITEJ POLSKIE J
+             X kadencja
+
+
+
+                                    SPRAWOZDANIE
+                        KOMISJI CYFRYZACJI, INNOWACYJNOŚCI
+                             I NOWOCZESNYCH TECHNOLOGII
+                    ORAZ KOMISJI DO SPRAW DZIECI I MŁODZIEŻY
+
+
+    o rządowym projekcie ustawy o ochronie
+    małoletnich przed dostępem do treści
+    pornograficznych w internecie (druk nr 2697)
+
+         Marszałek Sejmu, zgodnie z art. 37 ust. 1 i art. 40 ust. 1 regulaminu Sejmu
+    – po zasięgnięciu opinii Prezydium Sejmu – skierował w dniu 17 czerwca 2026 r. powyższy
+    projekt ustawy do Komisji Cyfryzacji, Innowacyjności i Nowoczesnych Technologii
+    oraz Komisji do Spraw Dzieci i Młodzieży do pierwszego czytania.
+
+
+         Komisje: Cyfryzacji, Innowacyjności i Nowoczesnych Technologii oraz do Spraw
+    Dzieci i Młodzieży po przeprowadzeniu pierwszego czytania oraz rozpatrzeniu tego projektu
+    ustawy na posiedzeniach w dniach 1 lipca i 2 grudnia 2026 r.
+
+
+         wnoszą:
+
+
+         W y s o k i S e j m uchwalić raczy załączony projekt ustawy.
+
+
+         Komisje, zgodnie z art. 43 ust. 3 regulaminu Sejmu, przedstawiają na żądanie
+    wnioskodawcy następujący wniosek mniejszości:
+ w art. 2 po pkt 6 dodać pkt 6a w brzmieniu:
+     „6a) treści pornograficzne – treści przedstawiające rzeczywiste lub symulowane
+        czynności seksualne albo narządy płciowe w celu wywołania pobudzenia
+        seksualnego, niezależnie od sposobu ich wytworzenia, w tym przy wykorzystaniu
+        sztucznej inteligencji. Za treści pornograficzne nie uznaje się treści o uzasadnionym
+        charakterze medycznym, naukowym, edukacyjnym lub artystycznym, jeżeli ich
+        dominującym celem nie jest wywołanie pobudzenia seksualnego;”.
+ – poseł D. Stefaniuk
+
+
+
+
+Warszawa, dnia 2 grudnia 2026 r.
+
+
+
+          Przewodniczący Komisji                           Przewodnicząca Komisji
+ Cyfryzacji, Innowacyjności i Nowoczesnych               do Spraw Dzieci i Młodzieży
+                 Technologii
+
+              (-) Bartłomiej Pejo                               (-) Monika Rosa
+
+
+
+                                       Sprawozdawca
+
+
+                                     (-) Adam Luboński
+
+
+
+
+              Tłoczono z polecenia Marszałka Sejmu Rzeczypospolitej Polskiej
+Liczba stron : 17     Data : 2026-12-09       Nazwa pliku : V13_2702-0.PK                                      1
+X kadencja/druk nr 2697
+
+                                                                                                        Projekt
+                                                 U S T AWA
+
+                                                     z dnia
+
+     o ochronie małoletnich przed dostępem do treści pornograficznych w internecie1), 2)
+
+
+       Art. 1. 1. Ustawa określa:
+1)     obowiązki usługodawców świadczących usługi drogą elektroniczną w zakresie ochrony
+       małoletnich przed dostępem do treści pornograficznych w internecie;
+2)     kompetencje Prezesa Urzędu Komunikacji Elektronicznej, zwanego dalej „Prezesem
+       UKE”, w zakresie ochrony małoletnich przed dostępem do treści pornograficznych
+       w internecie;
+3)     zasady i sposób prowadzenia rejestru nazw domen umożliwiających dostęp do treści
+       pornograficznych w internecie bez uprzedniego stosowania mechanizmu weryfikacji
+       wieku i bez uniemożliwienia małoletnim dostępu do tych treści, zwanego dalej
+       „rejestrem”, oraz przekazywania danych z rejestru;
+4)     zasady współpracy Prezesa UKE z Naukową i Akademicką Siecią Komputerową –
+       Państwowym          Instytutem       Badawczym,          zwaną       dalej     „NASK–PIB”,          oraz
+       z Przewodniczącym           Krajowej      Rady      Radiofonii       i Telewizji,     zwanym        dalej
+       „Przewodniczącym KRRiT”, w zakresie realizacji zadań określonych ustawą;
+5)     obowiązki dostawców świadczących usługi dostępu do internetu w zakresie nazw domen
+       umożliwiających dostęp do treści pornograficznych w internecie bez uprzedniego
+       stosowania mechanizmu weryfikacji wieku i bez uniemożliwienia małoletnim dostępu do
+       tych treści, zwanych dalej „nazwami domen”, wpisanych do rejestru;
+6)     zasady wnoszenia przez abonenta nazwy domeny sprzeciwu od wpisu nazwy domeny do
+       rejestru, zwanego dalej „sprzeciwem”, oraz zasady wnoszenia skargi w przypadku
+       nieuwzględnienia sprzeciwu;
+
+
+
+1)
+     Niniejsza ustawa została notyfikowana Komisji Europejskiej w dniu 17 czerwca 2026 r. pod numerem
+     2026/0303/PL, zgodnie z § 4 rozporządzenia Rady Ministrów z dnia 23 grudnia 2002 r. w sprawie sposobu
+     funkcjonowania krajowego systemu notyfikacji norm i aktów prawnych (Dz. U. poz. 2039 oraz z 2004 r. poz.
+     597), które wdraża postanowienia dyrektywy (UE) 2015/1535 Parlamentu Europejskiego i Rady z dnia 9
+     września 2015 r. ustanawiającej procedurę udzielania informacji w dziedzinie przepisów technicznych oraz
+     zasad dotyczących usług społeczeństwa informacyjnego (Dz. Urz. UE L 241 z 17.09.2015, str. 1).
+2)
+     Niniejszą ustawą zmienia się ustawę z dnia 29 grudnia 1992 r. o radiofonii i telewizji oraz ustawę z dnia 18
+     lipca 2002 r. o świadczeniu usług drogą elektroniczną.
+Liczba stron : 17   Data : 2026-12-09   Nazwa pliku : V13_2702-0.PK                            2
+X kadencja/druk nr 2697
+
+7)   zadania NASK–PIB w zakresie ochrony małoletnich przed dostępem do treści
+     pornograficznych w internecie;
+8)   zasady prowadzenia przez Prezesa UKE kontroli przestrzegania przepisów ustawy;
+9)   zasady odpowiedzialności usługodawców i dostawców usługi dostępu do internetu za
+     naruszenie przepisów ustawy.
+     2. Przepisy ustawy stosuje się do usługodawców świadczących usługi drogą elektroniczną
+usługobiorcom znajdującym się na terytorium Rzeczypospolitej Polskiej, niezależnie
+od miejsca prowadzenia działalności zarobkowej lub zawodowej przez tych usługodawców.
+     3. Przepisów ustawy nie stosuje się do usługodawców świadczących usługi komunikacji
+interpersonalnej w rozumieniu art. 2 pkt 78 lit. b ustawy z dnia 12 lipca 2024 r. – Prawo
+komunikacji elektronicznej (Dz. U. poz. 1221, z 2025 r. poz. 637 i 820 oraz z 2026 r. poz. 252).
+
+     Art. 2. Użyte w ustawie określenia oznaczają:
+1)   abonent nazwy domeny – abonenta nazwy domeny w rozumieniu art. 2 pkt 3b ustawy
+     z dnia 5 lipca 2018 r. o krajowym systemie cyberbezpieczeństwa (Dz. U. z 2026 r. poz.
+     20 i 252);
+2)   audiowizualna usługa medialna na żądanie – audiowizualną usługę medialną na żądanie
+     w rozumieniu art. 4 pkt 6a ustawy z dnia 29 grudnia 1992 r. o radiofonii i telewizji (Dz. U.
+     z 2022 r. poz. 1722 oraz z 2024 r. poz. 96 i 1222);
+3)   dostawca usługi dostępu do internetu            – przedsiębiorcę telekomunikacyjnego
+     w rozumieniu art. 2 pkt 40 ustawy z dnia 12 lipca 2024 r. – Prawo komunikacji
+     elektronicznej, świadczącego usługi dostępu do internetu w rozumieniu art. 2 akapit drugi
+     pkt 2 rozporządzenia Parlamentu Europejskiego i Rady (UE) 2015/2120 z dnia
+     25 listopada 2015 r. ustanawiającego środki dotyczące dostępu do otwartego internetu
+     i dotyczące opłat detalicznych za regulowane usługi łączności wewnątrzunijnej oraz
+     zmieniającego dyrektywę 2002/22/WE, a także rozporządzenie (UE) nr 531/2012 (Dz.
+     Urz. UE L 310 z 26.11.2015, str. 1, z późn. zm.);
+4)   małoletni – osobę fizyczną, która nie ukończyła 18 lat;
+5)   mechanizm weryfikacji wieku – mechanizm mający na celu ustalenie pełnoletności
+     usługobiorców;
+6)   platforma udostępniania wideo – platformę udostępniania wideo w rozumieniu art. 4
+     pkt 22a ustawy z dnia 29 grudnia 1992 r. o radiofonii i telewizji;
+7)   usługa – usługę świadczoną drogą elektroniczną w rozumieniu ustawy z dnia 18 lipca
+     2002 r. o świadczeniu usług drogą elektroniczną (Dz. U. z 2024 r. poz. 1513);
+Liczba stron : 17   Data : 2026-12-09   Nazwa pliku : V13_2702-0.PK                               3
+X kadencja/druk nr 2697
+
+8)   usługa udostępniania treści pornograficznych – usługę albo wyodrębnioną część takiej
+     usługi, jeżeli jej zasadniczym celem lub przeważającą funkcją jest publiczne
+     udostępnianie       treści   pornograficznych,   w tym     treści   zamieszczanych       przez
+     usługobiorców, z wyłączeniem przypadku, gdy udostępnianie treści pornograficznych
+     odpowiednio w ramach tej usługi albo wyodrębnionej części takiej usługi ma charakter
+     uboczny lub incydentalny wobec zasadniczego celu tej usługi albo jej wyodrębnionej
+     części;
+9)   usługobiorca – usługobiorcę w rozumieniu art. 2 pkt 7 ustawy z dnia 18 lipca 2002 r.
+     o świadczeniu usług drogą elektroniczną;
+10) usługodawca ‒ usługodawcę w rozumieniu art. 2 pkt 6 ustawy z dnia 18 lipca 2002 r.
+     o świadczeniu usług drogą elektroniczną.
+
+     Art. 3. 1. Usługodawca świadczący usługę udostępniania treści pornograficznych jest
+obowiązany stosować mechanizm weryfikacji wieku i uniemożliwiać małoletnim dostęp do
+tych treści.
+     2. Usługodawca umożliwiający, w ramach świadczonej usługi albo wyodrębnionej części
+takiej usługi, dostęp do treści pornograficznych, których udostępnianie ma charakter uboczny
+lub incydentalny wobec zasadniczego celu świadczonej usługi albo wyodrębnionej części takiej
+usługi, jest obowiązany uniemożliwiać małoletnim dostęp do treści pornograficznych.
+     3. Do przedsiębiorców telekomunikacyjnych w zakresie świadczenia usług komunikacji
+elektronicznej, o których mowa w art. 2 pkt 76 lit. a lub c lub pkt 78 lit. a ustawy z dnia 12 lipca
+2024 r. – Prawo komunikacji elektronicznej, nie stosuje się przepisów ust. 1 i 2.
+
+     Art. 4. 1. Mechanizm weryfikacji wieku nie może polegać na samodzielnej deklaracji
+wieku.
+     2. Mechanizmem weryfikacji wieku jest w szczególności wykorzystanie elektronicznego
+poświadczenia atrybutu potwierdzającego wiek, udostępnianego w ramach europejskiego
+portfela tożsamości cyfrowej w rozumieniu art. 3 pkt 42 rozporządzenia Parlamentu
+Europejskiego i Rady (UE) nr 910/2014 z dnia 23 lipca 2014 r. w sprawie identyfikacji
+elektronicznej i usług zaufania w odniesieniu do transakcji elektronicznych na rynku
+wewnętrznym oraz uchylającego dyrektywę 1999/93/WE (Dz. Urz. UE L 257 z 28.08.2014,
+str. 73, z późn. zm.).
+Liczba stron : 17   Data : 2026-12-09   Nazwa pliku : V13_2702-0.PK                           4
+X kadencja/druk nr 2697
+
+     Art. 5. Prezes UKE prowadzi rejestr w systemie teleinformatycznym, który umożliwia
+automatyczne przekazywanie nazw domen wpisanych do rejestru dostawcom usługi dostępu
+do internetu.
+
+     Art. 6. 1. W celu realizacji zadań określonych w ustawie dostęp do rejestru posiadają:
+1)   Prezes UKE;
+2)   zweryfikowani dostawcy usługi dostępu do internetu ‒ w zakresie nazw domen wpisanych
+     do rejestru.
+     2. Z inicjatywy dostawcy usługi dostępu do internetu Prezes UKE umożliwia temu
+dostawcy dostęp do rejestru po weryfikacji jego danych. Prezes UKE weryfikuje dane dostawcy
+usługi dostępu do internetu w terminie 7 dni od dnia wystąpienia o weryfikację przez tego
+dostawcę. Prezes UKE jest uprawniony do przetwarzania danych niezbędnych do weryfikacji
+danych dostawcy usługi dostępu do internetu.
+     3. W zakresie dostępu do rejestru nie stosuje się przepisów:
+1)   ustawy z dnia 6 września 2001 r. o dostępie do informacji publicznej (Dz. U. z 2022 r.
+     poz. 902 oraz z 2025 r. poz. 844);
+2)   ustawy z dnia 11 sierpnia 2021 r. o otwartych danych i ponownym wykorzystywaniu
+     informacji sektora publicznego (Dz. U. z 2023 r. poz. 1524).
+
+     Art. 7. 1. Wpisowi do rejestru podlega:
+1)   nazwa domeny, za pomocą której świadczona jest usługa udostępniania treści
+     pornograficznych;
+2)   data i godzina dokonania wpisu, jego zmiany lub wykreślenia nazwy domeny z rejestru.
+     2. Prezes UKE wpisuje nazwę domeny do rejestru:
+1)   z urzędu albo
+2)   na podstawie zgłoszenia, o którym mowa w art. 9 ust. 1, albo
+3)   na podstawie zgłoszenia, o którym mowa w art. 13.
+     3. Dane objęte wpisem do rejestru są w nim przetwarzane przez okres 5 lat od dnia
+wykreślenia z rejestru.
+     4. Prezes UKE dokonuje zmiany wpisu w rejestrze w celu sprostowania błędów pisarskich
+i innych oczywistych omyłek.
+     5. Administratorem danych przetwarzanych w rejestrze jest Prezes UKE.
+Liczba stron : 17   Data : 2026-12-09   Nazwa pliku : V13_2702-0.PK                        5
+X kadencja/druk nr 2697
+
+     Art. 8. 1. Abonent nazwy domeny, która została wpisana do rejestru, może wystąpić do
+Prezesa UKE z wnioskiem o wydanie zaświadczenia o treści wpisów w rejestrze dotyczących
+tej nazwy domeny.
+     2. Prezes UKE wydaje zaświadczenie, o którym mowa w ust. 1, w terminie 7 dni od dnia
+otrzymania wniosku o jego wydanie.
+
+     Art. 9. 1. Zgłoszenia nazwy domeny Prezesowi UKE może dokonać:
+1)   osoba fizyczna;
+2)   osoba prawna;
+3)   jednostka organizacyjna nieposiadająca osobowości prawnej.
+     2. Zgłoszenie, o którym mowa w ust. 1, zawiera:
+1)   adres strony internetowej, na której jest możliwy dostęp do treści pornograficznych bez
+     uniemożliwienia małoletnim dostępu do tych treści;
+2)   datę dostępu do strony internetowej, o której mowa w pkt 1;
+3)   dobrowolnie podane dane identyfikacyjne:
+     a)    imię i nazwisko – w przypadku osób fizycznych, o których mowa w ust. 1 pkt 1,
+     b)    nazwę (firmę) – w przypadku osób prawnych oraz jednostek organizacyjnych
+           nieposiadających osobowości prawnej, o których mowa w ust. 1 pkt 2 i 3.
+     3. Zgłoszenia, o którym mowa w ust. 1, dokonuje się za pośrednictwem publicznie
+dostępnego formularza elektronicznego. Prezes UKE udostępnia w Biuletynie Informacji
+Publicznej na stronie podmiotowej Prezesa UKE informację o adresie strony internetowej, na
+której jest zamieszczony formularz elektroniczny.
+
+     Art. 10. Prezes UKE weryfikuje:
+1)   informacje wskazujące, że nazwa domeny umożliwia małoletnim dostęp do treści
+     pornograficznych – przed dokonaniem wpisu, o którym mowa w art. 7 ust. 2 pkt 1,
+2)   zgłoszenie, o którym mowa w art. 9 ust. 1 – przed dokonaniem wpisu, o którym mowa
+     w art. 7 ust. 2 pkt 2
+– pod względem zasadności kwalifikacji treści udostępnianych przez usługodawcę jako treści
+pornograficznych oraz braku spełnienia przez usługodawcę obowiązku, o którym mowa
+w art. 3 ust. 1 albo 2.
+
+     Art. 11. 1. W przypadku        usługodawcy     umożliwiającego   dostęp    do     treści
+pornograficznych będącego podmiotem dostarczającym audiowizualną usługę medialną na
+żądanie lub dostawcą platformy udostępniania wideo, przed dokonaniem wpisu, o którym
+Liczba stron : 17   Data : 2026-12-09   Nazwa pliku : V13_2702-0.PK                        6
+X kadencja/druk nr 2697
+
+mowa w art. 7 ust. 2 pkt 1 i 2, Prezes UKE występuje do Przewodniczącego KRRiT
+o wydanie opinii w przedmiocie zasadności kwalifikacji treści udostępnianych przez
+usługodawcę jako treści pornograficznych oraz braku spełnienia przez usługodawcę
+obowiązku, o którym mowa w art. 3 ust. 1 albo 2.
+     2. Przewodniczący KRRiT wydaje opinię, o której mowa w ust. 1, w terminie 7 dni od
+dnia wystąpienia Prezesa UKE o jej wydanie. Niewydanie opinii w terminie, o którym mowa
+w zdaniu pierwszym, uznaje się za wydanie przez Przewodniczącego KRRiT opinii o braku
+zasadności kwalifikacji treści jako pornograficznych oraz o spełnieniu obowiązku, o którym
+mowa w art. 3 ust. 1 albo 2.
+     3. Opinia Przewodniczącego KRRiT, o której mowa w ust. 1, jest wiążąca dla Prezesa
+UKE.
+
+     Art. 12. 1. Przed dokonaniem wpisu, o którym mowa w art. 7 ust. 2 pkt 1 i 2, Prezes UKE
+występuje do NASK–PIB o wydanie opinii w przedmiocie zasadności kwalifikacji treści
+udostępnianych przez usługodawcę niebędącego podmiotem dostarczającym audiowizualną
+usługę medialną na żądanie lub dostawcą platformy udostępniania wideo jako treści
+pornograficznych lub braku spełnienia przez tego usługodawcę obowiązku, o którym mowa
+w art. 3 ust. 1 albo 2.
+     2. NASK–PIB wydaje opinię, o której mowa w ust. 1, w terminie 7 dni od dnia
+wystąpienia Prezesa UKE o jej wydanie. Niewydanie opinii w terminie, o którym mowa
+w zdaniu pierwszym, uznaje się za wydanie opinii o braku zasadności kwalifikacji treści jako
+pornograficznych oraz o spełnieniu obowiązku, o którym mowa w art. 3 ust. 1 albo 2.
+     3. Do zgłoszeń, o których mowa w art. 9 ust. 1, dokonanych przez NASK–PIB nie stosuje
+się przepisów ust. 1 i 2.
+
+     Art. 13. 1. W przypadku audiowizualnych usług medialnych na żądanie lub platform
+udostępniania wideo Przewodniczący KRRiT może z własnej inicjatywy zgłosić nazwę
+domeny Prezesowi UKE.
+     2. Do zgłoszeń, o których mowa w ust. 1, nie stosuje się przepisów art. 11.
+
+     Art. 14. 1. Przed dokonaniem wpisu do rejestru, o którym mowa w art. 7 ust. 2, Prezes
+UKE powiadamia abonenta nazwy domeny, za pomocą której świadczona jest usługa
+udostępniania treści pornograficznych, o zamiarze dokonania tego wpisu do rejestru wraz z
+podaniem podstawy prawnej dokonania tego wpisu, w tym o podejrzeniu, że nazwa domeny
+tego abonenta umożliwia dostęp do treści pornograficznych bez uprzedniego stosowania
+Liczba stron : 17   Data : 2026-12-09   Nazwa pliku : V13_2702-0.PK                         7
+X kadencja/druk nr 2697
+
+mechanizmu weryfikacji wieku i bez uniemożliwienia małoletnim dostępu do tych treści,
+wyznaczając mu termin niedłuższy niż 2 dni robocze od dnia dokonania tego powiadomienia
+na ustosunkowanie się do zamiaru i podstaw dokonania tego wpisu oraz przekazanie pisemnych
+wyjaśnień w tym zakresie.
+     2. Prezes UKE powiadamia abonenta nazwy domeny, za pomocą której świadczona jest
+usługa udostępniania treści pornograficznych, o zamiarze wpisu do rejestru drogą elektroniczną
+z wykorzystaniem:
+1)   danych kontaktowych abonenta nazwy domeny wskazanych w Krajowym Rejestrze
+     Sądowym albo Centralnej Ewidencji i Informacji o Działalności Gospodarczej –
+     w przypadku abonenta nazwy domeny będącego przedsiębiorcą wpisanym do Krajowego
+     Rejestru Sądowego albo Centralnej Ewidencji i Informacji o Działalności Gospodarczej;
+2)   danych kontaktowych abonenta nazwy domeny dostępnych publicznie – w przypadku
+     pozostałych abonentów nazwy domeny.
+     3. W przypadku:
+1)   braku ustosunkowania się przez abonenta nazwy domeny do zamiaru dokonania wpisu
+     do rejestru i podstaw dokonania tego wpisu oraz nieprzekazania pisemnych wyjaśnień
+     w terminie, o którym mowa w ust. 1, lub
+2)   gdy przekazane pisemne wyjaśnienia nie potwierdziły spełnienia obowiązku, o którym
+     mowa w art. 3 ust. 1, lub
+3)   gdy stwierdzono niezgodność przekazanych wyjaśnień ze stanem faktycznym
+– Prezes UKE powiadamia abonenta nazwy domeny, za pomocą której świadczona jest usługa
+udostępniania treści pornograficznych, o wpisie do rejestru, o którym mowa w art. 7 ust. 2,
+wraz z pouczeniem o przysługującym mu prawie do wniesienia sprzeciwu.
+     4. W przypadku gdy abonent nazwy domeny wyjaśni, że w wyniku otrzymanego
+powiadomienia, o którym mowa w ust. 1, usunął treści pornograficzne lub w inny sposób
+uniemożliwił małoletnim dostęp do tych treści i Prezes UKE potwierdzi to usunięcie lub
+uniemożliwienie małoletnim dostępu do treści pornograficznych w inny sposób, Prezes UKE
+nie dokonuje wpisu do rejestru, o którym mowa w art. 7 ust. 2.
+     5. Prezes UKE występuje do NASK–PIB o wydanie opinii w przedmiocie wyjaśnień,
+o których mowa w ust. 1, przekazanych przez abonenta nazwy domeny w zakresie zasadności
+kwalifikacji treści udostępnianych przez usługodawcę niebędącego podmiotem dostarczającym
+audiowizualną usługę medialną na żądanie lub dostawcą platformy udostępniania wideo jako
+treści pornograficznych oraz spełnienia przez tego usługodawcę obowiązku, o którym mowa
+Liczba stron : 17   Data : 2026-12-09   Nazwa pliku : V13_2702-0.PK                               8
+X kadencja/druk nr 2697
+
+w art. 3 ust. 1. NASK–PIB wydaje opinię w terminie 3 dni roboczych od dnia wystąpienia
+Prezesa UKE o jej wydanie.
+     6. W przypadku audiowizualnych usług medialnych na żądanie oraz platform
+udostępniania wideo Prezes UKE niezwłocznie przekazuje Przewodniczącemu KRRiT
+wyjaśnienia, o których mowa w ust. 1. Przewodniczący KRRiT wydaje opinię w przedmiocie
+spełnienia przez abonenta nazwy domeny obowiązku, o którym mowa w art. 3 ust. 1, w terminie
+3 dni roboczych od dnia otrzymania wyjaśnień od Prezesa UKE. Niewydanie opinii w terminie,
+o którym mowa w zdaniu drugim, uznaje się za wydanie przez Przewodniczącego KRRiT
+opinii o spełnieniu przez abonenta nazwy domeny obowiązku, o którym mowa w art. 3 ust. 1.
+     7. Opinia Przewodniczącego KRRiT, o której mowa w ust. 6, jest wiążąca dla Prezesa
+UKE.
+     8. Prezes UKE dokonuje powiadomienia, o którym mowa w ust. 3:
+1)   drogą elektroniczną z wykorzystaniem danych kontaktowych abonenta nazwy domeny
+     dostępnych publicznie – w przypadku braku ustosunkowania się przez abonenta nazwy
+     domeny do zamiaru dokonania wpisu do rejestru i podstaw dokonania tego wpisu
+     w terminie, o którym mowa w ust. 1;
+2)   za pomocą środków komunikacji elektronicznej, których użył abonent nazwy domeny,
+     przekazując wyjaśnienia – w przypadku nieprzyjęcia przekazanych pisemnych wyjaśnień.
+
+     Art. 15. W przypadku usługi udostępniania treści pornograficznych świadczonej przez
+usługodawcę mającego miejsce zamieszkania lub siedzibę w państwie członkowskim Unii
+Europejskiej albo Europejskiego Porozumienia o Wolnym Handlu (EFTA) – strony umowy o
+Europejskim Obszarze Gospodarczym, przed dokonaniem wpisu do rejestru, Prezes UKE
+stosuje przepisy art. 3b ust. 2–4 ustawy z dnia 18 lipca 2002 r. o świadczeniu usług drogą
+elektroniczną.
+
+     Art. 16. W przypadku usługi udostępniania treści pornograficznych będącej
+audiowizualną usługą medialną na żądanie, świadczonej przez usługodawcę mającego miejsce
+zamieszkania lub siedzibę w państwie członkowskim Unii Europejskiej albo Europejskiego
+Porozumienia o Wolnym Handlu (EFTA) – strony umowy o Europejskim Obszarze
+Gospodarczym, przed dokonaniem wpisu do rejestru, stosuje się odpowiednio przepis art. 47ja
+ust. 3 ustawy z dnia 29 grudnia 1992 r. o radiofonii i telewizji. Przepisu art. 15 nie stosuje się.
+Liczba stron : 17   Data : 2026-12-09   Nazwa pliku : V13_2702-0.PK                        9
+X kadencja/druk nr 2697
+
+     Art. 17. Dostawca usługi dostępu do internetu jest obowiązany do:
+1)   nieodpłatnego uniemożliwienia dostępu do stron internetowych wykorzystujących nazwy
+     domen wpisane do rejestru przez ich usunięcie z systemów teleinformatycznych
+     przedsiębiorców telekomunikacyjnych służących do zamiany nazw domen na adresy IP
+     niepóźniej niż w terminie 48 godzin od dokonania wpisu do rejestru;
+2)   nieodpłatnego przekierowania połączeń odwołujących się do nazw domen wpisanych
+     do rejestru do strony internetowej prowadzonej przez Prezesa UKE zawierającej
+     komunikat informujący o wpisaniu szukanej nazwy domeny do rejestru;
+3)   nieodpłatnego umożliwienia dostępu do stron internetowych wykorzystujących nazwy
+     domen wykreślone z rejestru niepóźniej niż w terminie 48 godzin od wykreślenia nazwy
+     domeny z rejestru.
+
+     Art. 18. 1. Abonent nazwy domeny wpisanej do rejestru może wnieść do Prezesa UKE
+sprzeciw.
+     2. Sprzeciw zawiera:
+1)   dane identyfikacyjne abonenta nazwy domeny wnoszącego sprzeciw:
+     a)     imię i nazwisko oraz numer identyfikacji podatkowej (NIP) – w przypadku osób
+            fizycznych wpisanych do Centralnej Ewidencji i Informacji o Działalności
+            Gospodarczej,
+     b)     imię i nazwisko oraz adres zamieszkania – w przypadku pozostałych osób
+            fizycznych,
+     c)     nazwę (firmę), adres siedziby oraz numer z właściwego rejestru – w przypadku osób
+            prawnych oraz jednostek organizacyjnych nieposiadających osobowości prawnej,
+     d)     imię i nazwisko osoby uprawnionej do reprezentowania abonenta nazwy domeny
+            wnoszącego sprzeciw wraz z upoważnieniem do reprezentowania tego abonenta –
+            jeżeli upoważnienie zostało udzielone;
+2)   uzasadnienie, w szczególności dowody potwierdzające spełnienie przez usługodawcę
+     obowiązku, o którym mowa w art. 3 ust. 1.
+     3. Sprzeciw opatruje się kwalifikowanym podpisem elektronicznym, podpisem zaufanym
+albo podpisem osobistym i wnosi się drogą elektroniczną do Prezesa UKE.
+     4. Sprzeciw niespełniający wymagań, o których mowa w ust. 2 i 3, pozostawia się bez
+rozpoznania, o czym Prezes UKE zawiadamia abonenta nazwy domeny wnoszącego sprzeciw.
+     5. Prezes UKE dokonuje zawiadomienia, o którym mowa w ust. 4, za pomocą środków
+komunikacji elektronicznej, których użył abonent nazwy domeny wnoszący sprzeciw.
+Liczba stron : 17    Data : 2026-12-09    Nazwa pliku : V13_2702-0.PK                            10
+X kadencja/druk nr 2697
+
+     6. Abonent nazwy domeny wpisanej do rejestru nie może ponownie wnieść sprzeciwu
+dotyczącego tej samej nazwy domeny w oparciu o te same okoliczności faktyczne i prawne,
+jeżeli ten sprzeciw był przedmiotem prawomocnego rozstrzygnięcia sądu administracyjnego
+w wyniku wniesienia skargi, o której mowa w art. 19 ust. 6. Ponownie wniesiony sprzeciw
+pozostawia się bez rozpoznania.
+
+     Art. 19. 1. Prezes UKE:
+1)   rozpatruje sprzeciw w terminie 14 dni od dnia jego otrzymania;
+2)   niezwłocznie informuje abonenta nazwy domeny wnoszącego sprzeciw o sposobie
+     rozpatrzenia      tego     sprzeciwu,     a w przypadku    nieuwzględnienia     sprzeciwu   –
+     o przysługującym         temu     abonentowi   prawie     do   wniesienia   skargi   do   sądu
+     administracyjnego.
+     2. W przypadku audiowizualnych usług medialnych na żądanie oraz platform
+udostępniania       wideo     Prezes     UKE   niezwłocznie     przekazuje   wniesiony    sprzeciw
+Przewodniczącemu KRRiT. Przewodniczący KRRiT wydaje opinię w zakresie zasadności
+uwzględnienia sprzeciwu w terminie 7 dni od dnia otrzymania sprzeciwu. Niewydanie opinii
+w terminie, o którym mowa w zdaniu drugim, uznaje się za wydanie opinii o uznaniu
+sprzeciwu za zasadny. Przepisy ust. 3 stosuje się odpowiednio.
+     3. Prezes UKE, rozpatrując sprzeciw:
+1)   uwzględnia sprzeciw, jeżeli abonent nazwy domeny wnoszący sprzeciw wykaże, że:
+     a)    domena, której dotyczy sprzeciw, nie zawiera treści pornograficznych,
+     b)    dostęp do treści pornograficznych udostępnianych w tej domenie jest poprzedzony
+           stosowaniem mechanizmu weryfikacji wieku i że uniemożliwia się małoletnim
+           dostęp do tych treści;
+2)   nie uwzględnia sprzeciwu, jeżeli domena, której dotyczy sprzeciw, zawiera treści
+     pornograficzne oraz dostęp do tej domeny nie jest poprzedzony stosowaniem mechanizmu
+     weryfikacji wieku i nie uniemożliwia się małoletnim dostępu do treści pornograficznych.
+     4. Prezes UKE dokonuje poinformowania, o którym mowa w ust. 1 pkt 2, za pomocą
+środków komunikacji elektronicznej, których użył abonent nazwy domeny wnoszący sprzeciw.
+     5. W przypadku uwzględnienia sprzeciwu Prezes UKE niezwłocznie wykreśla nazwę
+domeny z rejestru.
+     6. Nieuwzględnienie sprzeciwu jest inną czynnością z zakresu administracji publicznej,
+na którą abonentowi nazwy domeny wnoszącemu sprzeciw przysługuje skarga do sądu
+administracyjnego.
+Liczba stron : 17   Data : 2026-12-09   Nazwa pliku : V13_2702-0.PK                         11
+X kadencja/druk nr 2697
+
+     7. Do postępowania w sprawie rozpatrzenia sprzeciwu nie stosuje się przepisów ustawy
+z dnia 14 czerwca 1960 r. – Kodeks postępowania administracyjnego (Dz. U. z 2025 r.
+poz. 1691), z wyjątkiem przepisów art. 24 tej ustawy.
+
+     Art. 20. 1. W przypadku gdy weryfikacja, o której mowa w art. 10, oraz wydana opinia,
+o której mowa w art. 12, o ile jej wydanie jest wymagane, wykażą, że usługodawca umożliwia
+małoletnim dostęp do treści pornograficznych, których udostępnianie ma charakter uboczny
+lub incydentalny wobec zasadniczego celu świadczonej usługi albo wyodrębnionej części tej
+usługi, Prezes UKE powiadamia usługodawcę o podejrzeniu naruszenia obowiązku, o którym
+mowa w art. 3 ust. 2, oraz o grożącej administracyjnej karze pieniężnej, o której mowa w art.
+27 ust. 1, wyznaczając mu termin niedłuższy niż 7 dni roboczych od dnia dokonania tego
+powiadomienia na spełnienie obowiązku, o którym mowa w art. 3 ust. 2, oraz na przekazanie
+pisemnych wyjaśnień w tym zakresie.
+     2. Prezes UKE dokonuje powiadomienia, o którym mowa w ust. 1, drogą elektroniczną
+z wykorzystaniem danych kontaktowych usługodawcy. Przepisy art. 14 ust. 2 stosuje się
+odpowiednio do danych kontaktowych usługodawcy.
+     3. W przypadku:
+1)   nieprzekazania pisemnych wyjaśnień w terminie, o którym mowa w ust. 1, lub
+2)   gdy przekazane pisemne wyjaśnienia nie potwierdziły spełnienia obowiązku, o którym
+     mowa w art. 3 ust. 2, lub
+3)   gdy stwierdzono niezgodność przekazanych wyjaśnień ze stanem faktycznym
+– Prezes UKE powiadamia usługodawcę o odrzuceniu wyjaśnień, w przypadku ich przekazania,
+oraz o podstawach do wszczęcia postępowania w sprawie nałożenia administracyjnej kary
+pieniężnej, o której mowa w art. 27 ust. 1.
+     4. W przypadku gdy usługodawca wyjaśni, że w wyniku otrzymanego powiadomienia, o
+którym mowa w ust. 1, usunął treści pornograficzne lub w inny sposób uniemożliwił
+małoletnim dostęp do tych treści i Prezes UKE potwierdzi to usunięcie lub uniemożliwienie
+małoletnim dostępu do treści pornograficznych w inny sposób, nie podlega on administracyjnej
+karze pieniężnej, o której mowa w art. 27 ust. 1.
+     5. Do wyjaśnień, o których mowa w ust. 1, przepis art. 14 ust. 5 stosuje się odpowiednio.
+
+     Art. 21. NASK–PIB analizuje zagrożenia związane z dostępem małoletnich do treści
+pornograficznych w internecie i udostępnia komunikaty w tym zakresie na swojej stronie
+internetowej.
+Liczba stron : 17   Data : 2026-12-09   Nazwa pliku : V13_2702-0.PK                              12
+X kadencja/druk nr 2697
+
+     Art. 22. 1. Prezes UKE jest uprawniony do przeprowadzania z urzędu kontroli
+i postępowania pokontrolnego w celu weryfikacji spełniania przez usługodawcę lub dostawcę
+usługi dostępu do internetu obowiązków, o których mowa w art. 3 ust. 1 albo 2 oraz w art. 17.
+     2. Prezes UKE współpracuje z Przewodniczącym KRRiT w zakresie przeprowadzania
+kontroli i postępowania pokontrolnego, o których mowa w ust. 1, w zakresie audiowizualnych
+usług medialnych na żądanie oraz platform udostępniania wideo, z wyłączeniem, o którym
+mowa w art. 31.
+
+     Art. 23. 1. Do przeprowadzania kontroli, o której mowa w art. 22 ust. 1, stosuje się:
+1)   przepisy rozdziału 5 ustawy z dnia 6 marca 2018 r. – Prawo przedsiębiorców (Dz. U.
+     z 2025 r. poz. 1480, 1795 i 1826 oraz z 2026 r. poz. 507);
+2)   odpowiednio przepisy art. 424 ust. 1 pkt 1, ust. 2 i 3, ust. 4 pkt 1 i 2 oraz ust. 5, art. 425,
+     art. 427, art. 428 oraz art. 432 ust. 1 ustawy z dnia 12 lipca 2024 r. – Prawo komunikacji
+     elektronicznej.
+     2. Czynności kontrolne mogą być prowadzone w sposób zdalny za pomocą środków
+komunikacji elektronicznej, o ile usprawni to przeprowadzenie kontroli, o której mowa w art.
+22 ust. 1, lub przemawia za tym charakter działalności zarobkowej lub zawodowej prowadzonej
+przez usługodawcę albo dostawcę usługi dostępu do internetu, objętego kontrolą.
+
+     Art. 24. W przypadku gdy Prezes UKE poweźmie wątpliwość w zakresie zgodności
+stosowanego przez usługodawcę mechanizmu weryfikacji wieku z przepisami o ochronie
+danych osobowych, niezwłocznie zawiadamia o tym Prezesa Urzędu Ochrony Danych
+Osobowych.
+
+     Art. 25. Jeżeli w wyniku kontroli, o której mowa w art. 22 ust. 1, stwierdzono,
+że usługodawca świadczący usługę udostępniania treści pornograficznych nie spełnia
+obowiązku, o którym mowa w art. 3 ust. 1, Prezes UKE dokonuje wpisu do rejestru, o którym
+mowa w art. 7 ust. 2, z uwzględnieniem art. 15 i art. 16.
+
+     Art. 26. 1. Jeżeli w wyniku kontroli, o której mowa w art. 22 ust. 1, stwierdzono,
+że usługodawca nie spełnia obowiązku, o którym mowa w art. 3 ust. 1 albo 2, Prezes UKE
+może:
+1)   nałożyć administracyjną karę pieniężną, o której mowa w art. 27 ust. 1, niezależnie od
+     prowadzonego wobec tego usługodawcy postępowania pokontrolnego, o którym mowa
+     w art. 22 ust. 1, lub
+Liczba stron : 17   Data : 2026-12-09   Nazwa pliku : V13_2702-0.PK                        13
+X kadencja/druk nr 2697
+
+2)   wydać zalecenia pokontrolne, w których wzywa tego usługodawcę do przestrzegania tego
+     obowiązku lub udzielenia wyjaśnień oraz informuje o możliwości przedstawienia
+     stanowiska odnośnie do stwierdzonych nieprawidłowości.
+     2. Jeżeli w wyniku kontroli, o której mowa w art. 22 ust. 1, stwierdzono, że dostawca
+usługi dostępu do internetu nie spełnia obowiązków, o których mowa w art. 17, Prezes UKE
+może:
+1)   nałożyć administracyjną karę pieniężną, o której mowa w art. 27 ust. 2, niezależnie od
+     prowadzonego wobec tego dostawcy postępowania pokontrolnego, o którym mowa
+     w art. 22 ust. 1, lub
+2)   wydać zalecenia pokontrolne, w których wzywa dostawcę do przestrzegania tych
+     obowiązków lub udzielenia wyjaśnień oraz informuje o możliwości przedstawienia
+     stanowiska odnośnie do stwierdzonych nieprawidłowości.
+     3. Spełnienie obowiązków, o których mowa w art. 3 ust. 1 albo 2 oraz art. 17, lub
+udzielenie wyjaśnień oraz przedstawienie stanowiska, o których mowa w ust. 1 pkt 2 i ust. 2
+pkt 2, następuje w terminie określonym przez Prezesa UKE, niekrótszym niż 30 dni od dnia
+doręczenia zaleceń pokontrolnych, o których mowa w ust. 1 pkt 2 i ust. 2 pkt 2, usługodawcy
+albo dostawcy usługi dostępu do internetu.
+     4. W przypadku gdy usługodawca albo dostawca usługi dostępu do internetu, do którego
+odnosi się wezwanie, o którym mowa w ust. 1 pkt 2 lub ust. 2 pkt 2, wyraził na to zgodę lub
+gdy nieprawidłowości wskazane w zaleceniach pokontrolnych, o których mowa w ust. 1 pkt 2
+i ust. 2 pkt 2, powtarzały się w przeszłości, termin, o którym mowa w ust. 3, może być krótszy
+niż 30 dni od dnia doręczenia zaleceń pokontrolnych usługodawcy albo dostawcy usługi
+dostępu do internetu.
+     5. Jeżeli usługodawca albo dostawca usługi dostępu do internetu nie usunie
+nieprawidłowości wskazanych w zaleceniach pokontrolnych, o których mowa w ust. 1 pkt 2
+i ust. 2 pkt 2, w terminie, o którym mowa w ust. 3 albo 4, albo udzielone wyjaśnienia lub
+przedstawione stanowisko, o których mowa w ust. 1 pkt 2 i ust. 2 pkt 2, zostaną uznane przez
+Prezesa UKE za niewystarczające, Prezes UKE nakazuje, w drodze decyzji, usunięcie
+stwierdzonych nieprawidłowości.
+     6. W decyzji, o której mowa w ust. 5, Prezes UKE może również:
+1)   wskazać środki, jakie powinien zastosować usługodawca albo dostawca usługi dostępu do
+     internetu w celu usunięcia nieprawidłowości;
+2)   określić termin, w którym ma nastąpić usunięcie nieprawidłowości;
+Liczba stron : 17   Data : 2026-12-09   Nazwa pliku : V13_2702-0.PK                          14
+X kadencja/druk nr 2697
+
+3)   nałożyć administracyjną karę pieniężną, o której mowa w art. 27 ust. 1 albo 2, chyba że
+     na podstawie przepisu ust. 1 pkt 1 albo ust. 2 pkt 1 zostało już wszczęte postępowanie
+     w sprawie nałożenia tej administracyjnej kary pieniężnej za niespełnienie obowiązków,
+     o których mowa w art. 3 ust. 1 albo 2 lub art. 17.
+
+     Art. 27. 1. Prezes UKE nakłada administracyjną karę pieniężną na usługodawcę, który,
+będąc do tego obowiązanym, nie spełnia obowiązku, o którym mowa w art. 3 ust. 1 albo 2.
+     2. Prezes UKE nakłada administracyjną karę pieniężną na dostawcę usługi dostępu do
+internetu, który, będąc do tego obowiązanym, nie spełnia obowiązków, o których mowa
+w art. 17.
+     3. Prezes UKE może nałożyć administracyjną karę pieniężną na usługodawcę lub
+dostawcę usługi dostępu do internetu, który utrudnia albo uniemożliwia wykonywanie
+czynności kontrolnych przez Prezesa UKE, jeżeli przemawia za tym charakter lub zakres
+naruszenia.
+     4. Administracyjną karę pieniężną, o której mowa w ust. 1, Prezes UKE nakłada,
+w drodze decyzji, w wysokości od 10 000 zł do 1 000 000 zł.
+     5. Administracyjną karę pieniężną, o której mowa w ust. 2 i 3, Prezes UKE nakłada,
+w drodze decyzji, w wysokości nieprzekraczającej 250 000 zł.
+
+     Art. 28. Administracyjne kary pieniężne, o których mowa w art. 27 ust. 1–3, stanowią
+dochód budżetu państwa.
+
+     Art. 29. Administracyjne kary pieniężne, o których mowa w art. 27 ust. 1–3, podlegają
+egzekucji w trybie przepisów ustawy z dnia 17 czerwca 1966 r. o postępowaniu egzekucyjnym
+w administracji (Dz. U. z 2026 r. poz. 1311) w zakresie egzekucji obowiązków o charakterze
+pieniężnym.
+
+     Art. 30. W zakresie nieuregulowanym w ustawie oraz w ustawie z dnia 14 czerwca
+1960 r. – Kodeks postępowania administracyjnego do administracyjnych kar pieniężnych,
+o których mowa w art. 27 ust. 1–3, stosuje się odpowiednio przepisy działu III ustawy z dnia
+29 sierpnia 1997 r. – Ordynacja podatkowa (Dz. U. z 2026 r. poz. 622), z tym że uprawnienia
+organów podatkowych określone w tych przepisach przysługują Prezesowi UKE.
+
+     Art. 31. Do dostawców usług medialnych oraz dostawców platform udostępniania wideo
+wpisanych na listę, o której mowa w art. 1a ust. 7 ustawy z dnia 29 grudnia 1992 r. o radiofonii
+i telewizji, nie stosuje się przepisów art. 22–30.
+Liczba stron : 17   Data : 2026-12-09   Nazwa pliku : V13_2702-0.PK                              15
+X kadencja/druk nr 2697
+
+     Art. 32. 1. W zakresie nieuregulowanym w ustawie do kontroli i postępowania
+pokontrolnego, o których mowa w art. 22 ust. 1, oraz do postępowania w sprawie nałożenia
+administracyjnych kar pieniężnych, o których mowa w art. 27 ust. 1–3, stosuje się przepisy
+ustawy z dnia 14 czerwca 1960 r. – Kodeks postępowania administracyjnego.
+     2. Na decyzje Prezesa UKE, o których mowa w art. 26 ust. 5 oraz art. 27 ust. 4 i 5,
+przysługuje skarga do sądu administracyjnego.
+
+     Art. 33. Wykonywanie przez NASK–PIB zadań, o których mowa w art. 12, art. 14 ust. 5,
+art. 20 ust. 5 i art. 21, jest finansowane ze środków budżetu państwa w formie dotacji celowej
+udzielanej przez ministra właściwego do spraw informatyzacji.
+
+     Art. 34. 1. NASK–PIB występuje do ministra właściwego do spraw informatyzacji
+z wnioskiem o udzielenie dotacji celowej, o której mowa w art. 33.
+     2. Wniosek, o którym mowa w ust. 1, dotyczy co najmniej jednego roku kalendarzowego.
+     3. Wniosek, o którym mowa w ust. 1, zawiera oszacowanie wysokości środków
+niezbędnych do realizacji zadań, o których mowa w art. 12, art. 14 ust. 5, art. 20 ust. 5 i art. 21,
+w okresie, o którym mowa w ust. 2.
+
+     Art. 35. W ustawie z dnia 29 grudnia 1992 r. o radiofonii i telewizji (Dz. U. z 2022 r.
+poz. 1722 oraz z 2024 r. poz. 96 i 1222) wprowadza się następujące zmiany:
+1)   w art. 47e po ust. 1 dodaje się ust. 1a w brzmieniu:
+           „1a. Podmiot       dostarczający audiowizualną       usługę medialną na żądanie
+     umożliwiający dostęp do treści pornograficznych spełnia obowiązek, o którym mowa
+     w art. 3 ust. 1 albo 2 ustawy z dnia … o ochronie małoletnich przed dostępem do treści
+     pornograficznych w internecie (Dz. U. poz. …).”;
+2)   w art. 47p po ust. 1 dodaje się ust. 1a w brzmieniu:
+           „1a. Dostawca platformy udostępniania wideo umożliwiający dostęp do treści
+     pornograficznych spełnia obowiązek, o którym mowa w art. 3 ust. 1 albo 2 ustawy z dnia
+     ... o ochronie małoletnich przed dostępem do treści pornograficznych w internecie.”;
+3)   w art. 47w po wyrazach „art. 47p ust. 1” dodaje się wyrazy „i 1a”;
+4)   w art. 53c w ust. 1 wyrazy „art. 47e ust. 1, 2 i 5” zastępuje się wyrazami „art. 47e ust. 1–
+     2 i 5”;
+5)   w art. 53e w ust. 1 po wyrazach „art. 47p ust. 1” dodaje się wyrazy „i 1a”.
+Liczba stron : 17   Data : 2026-12-09   Nazwa pliku : V13_2702-0.PK                      16
+X kadencja/druk nr 2697
+
+     Art. 36. W ustawie z dnia 18 lipca 2002 r. o świadczeniu usług drogą elektroniczną
+(Dz. U. z 2024 r. poz. 1513) w art. 8 w ust. 3 po pkt 2 dodaje się pkt 2a w brzmieniu:
+     „2a) mechanizm weryfikacji wieku, w przypadku, o którym mowa w art. 3 ust. 1 ustawy
+           z dnia … o ochronie małoletnich przed dostępem do treści pornograficznych
+           w internecie (Dz. U. poz. …) albo środki podjęte celem spełnienia obowiązku
+           uniemożliwiania małoletnim dostępu do treści pornograficznych, w przypadku, o
+           którym mowa w art. 3 ust. 2 tej ustawy;”.
+
+     Art. 37. Weryfikacja wieku dokonana przy pierwszym uzyskaniu przez usługobiorcę
+dostępu do danej usługi świadczonej drogą elektroniczną przed dniem wejścia w życie
+niniejszej ustawy zachowuje ważność, o ile została dokonana zgodnie z przepisami niniejszej
+ustawy.
+
+     Art. 38. 1. Maksymalny limit wydatków z budżetu państwa z części, której dysponentem
+jest Prezes UKE, będących skutkiem finansowym wejścia w życie niniejszej ustawy, wynosi
+w:
+1)   2027 r. – 2 309 427,10 zł;
+2)   2028 r. – 1 412 566,84 zł;
+3)   2029 r. – 1 396 456,02 zł;
+4)   2030 r. – 1 418 739,35 zł;
+5)   2031 r. – 1 569 970,19 zł;
+6)   2032 r. – 2 463 475,68 zł;
+7)   2033 r. – 1 606 792,36 zł;
+8)   2034 r. – 1 631 488,91 zł;
+9)   2035 r. – 1 656 997,97 zł;
+10) 2036 r. – 1 772 945,12 zł.
+     2. W przypadku zagrożenia przekroczeniem lub przekroczenia przyjętego na dany rok
+budżetowy maksymalnego limitu wydatków, o którym mowa w ust. 1, zostanie zastosowany
+mechanizm korygujący polegający na ograniczeniu wydatków związanych z realizacją zadań
+określonych w niniejszej ustawie.
+     3. Organem właściwym do monitorowania wykorzystania limitu wydatków, o którym
+mowa w ust. 1, jest Prezes UKE.
+     4. Organem właściwym do wdrożenia mechanizmu korygującego, o którym mowa
+w ust. 2, jest Prezes UKE.
+Liczba stron : 17   Data : 2026-12-09   Nazwa pliku : V13_2702-0.PK                          17
+X kadencja/druk nr 2697
+
+     Art. 39. 1. Maksymalny limit wydatków z budżetu państwa przeznaczonych na
+wykonywanie zadań, o których mowa w art. 12, art. 14 ust. 5, art. 20 ust. 5 i art. 21 niniejszej
+ustawy, wynosi w:
+1)   2027 r. – 255 324,73 zł;
+2)   2028 r. – 459 115,22 zł;
+3)   2029 r. – 484 405,28 zł;
+4)   2030 r. – 493 468,47 zł;
+5)   2031 r. – 538 891,27 zł;
+6)   2032 r. – 518 450,34 zł;
+7)   2033 r. – 534 653,54 zł;
+8)   2034 r. – 544 696,68 zł;
+9)   2035 r. – 561 720,20 zł;
+10) 2036 r. – 602 271,94 zł.
+     2. W przypadku zagrożenia przekroczeniem lub przekroczenia przyjętego na dany rok
+budżetowy maksymalnego limitu wydatków, o którym mowa w ust. 1, zostanie zastosowany
+mechanizm korygujący polegający na ograniczeniu wydatków związanych z realizacją zadań,
+o których mowa w art. 12, art. 14 ust. 5, art. 20 ust. 5 i art. 21 niniejszej ustawy.
+     3. Organem właściwym do monitorowania wykorzystania limitu wydatków, o którym
+mowa w ust. 1, jest minister właściwy do spraw informatyzacji.
+     4. Organem właściwym do wdrożenia mechanizmu korygującego, o którym mowa
+w ust. 2, jest minister właściwy do spraw informatyzacji.
+
+     Art. 40. Ustawa wchodzi w życie po upływie 12 miesięcy od dnia ogłoszenia.
+

@@ -40,8 +40,11 @@ From the content audit of 28 October 2026 (Clear Writing): keep what a reader se
 - No "Kliknij…" / "Najedź…" instructions; no em dashes in new copy (colon, comma or full stop);
   numbers in sentences through `plural`; "niezrzeszony" rather than "niez." where there is room.
 - Card and ranking titles state the fact ("Najwięcej…", "Najmniej…"), the same way for every club.
-- Changing a Polish string changes its English key in `sejmomat/i18n.py` too (the build lists
-  untranslated strings).
+- English lives in the gettext catalog `locale/en/LC_MESSAGES/messages.po` (msgid: the Polish text). After
+  adding or changing Polish strings run `tools/i18n.sh`: new strings come in empty, changed ones "fuzzy" with
+  the old English; write the English and drop the flag (`locale/README.md`). A label defined in a table or
+  constant and translated later is marked `N_("…")` where it is defined; never build a msgid by joining
+  strings. `tests/test_i18n.py` fails while anything lacks English.
 
 ## State (14 October 2026)
 
@@ -424,6 +427,9 @@ Live on sejmomat.pl:
   anything it could not place; redo it when the Sejm publishes a new plan), MPs with a score of 4 or more
   in the reader's topics marked in three strengths (`interests.scored_mps`), the rest named on hover;
   foldable, the choice kept in localStorage (`sejmomat-sala`).
+  Every plan of the real seats is drawn by `static/hall.js` (`SejmHall`: geometry, seats, the Mównica, the MP card
+  with photo): the home page, `static/chamber.js` (Co gdyby?, Przewiduj) and the Kompas (page and share image); each
+  page adds its own colours, hover and taps, and loads hall.js before its script (`data-term` for the photo fallback).
 - **Support window** (`static/app.js` showSupport): once a day after 3 minutes on the site with consent
   (time counted in `sejmomat-support`), after 3 minutes on one page without it (nothing stored); the
   monthly support against the tiers (150, 200, 550 zł) from `static/wsparcie.json`, edited by hand
@@ -435,9 +441,9 @@ Live on sejmomat.pl:
   the menu. The seat card on the plan, opened by a tap, closes with its ×, a tap on the same seat,
   between seats or elsewhere, or Escape. **Towns:** `data/districts.json` (cities with powiat
   rights and powiat seats per constituency, from Polish Wikipedia by `tools/districts.py`, all
-  314 powiats) through `sejmomat/places.py`: the MP list's search and the plan's search find a
+  314 powiats; each town's population from its article's infobox, `--population`) through `sejmomat/places.py`: the MP list's search and the plan's search find a
   constituency's MPs by any of its towns (from 4 letters) and name it ("Grudziądz: okręg nr 5
-  (Toruń)"). **Sejmdle:** `sejmdle/` is a catalog of the games (pictures are inline SVG in
+  (Toruń)"), the exact name first, then the biggest town (also in the Kompas's "Posłowie z Twojego okręgu"). **Sejmdle:** `sejmdle/` is a catalog of the games (pictures are inline SVG in
   `games/sejmdle/index.html`); each game has its own page `sejmdle/<page>.html`, written by the
   build from `games/sejmdle/game.html` (`sejmomat/sejmdle.py`, also run by the quick publish), with "Wróć do listy gier" and its
   archive. Old links (`sejmdle/#kim`, `?dzien=…#game`) redirect; shared results link the game's page.
@@ -514,6 +520,17 @@ Live on sejmomat.pl:
   from the rest of its club (other factions included; at least 2 voting each side, no quorum checks or ties): term to
   4 December 2026, NN 4.4%, RN 4.2%, Wspólne Jutro 2.1%, Zieloni 1.3%, ex-SP 0.9%, ex-SLD 0.7%, ex-Wiosna 0.3%,
   ex-Nowoczesna and ex-iPL 0. Review the file when an MP changes party or club.
+- **Seats taken up during the term** (branch `mandaty`, 11 December 2026; `sejmomat/mandates.py`, tests
+  `tests/test_mandates.py`): `fetch_people` now keeps the API's `oathDate`, `mandateExpiryDate`, `inactiveCause` and
+  `waiverDesc` (the reason in the Sejm's words, already gendered: "Zmarła", "Wybrany na posła do Parlamentu Europejskiego",
+  "Utrata prawa wybieralności"). The API does not say who replaced whom: a successor is paired with an MP of their own
+  constituency and 2023 list (`election.py`) whose mandate ended before their oath, earliest first; `SAME_DAY` settles
+  vacancies of one list on one day (Meysztowicz/Kot; Kulpa and Romanowski follow from the dates). All 39 pairs checked
+  against Polish Wikipedia. MP pages: one line in the header ("Mandat po: X (zmarł, 23 kwietnia 2026)" / "Mandat wygasł
+  …: … Na to miejsce: Y."), the election tab names the predecessor, and an MP who died in office has a grey photo
+  (`img.mp-photo.deceased`, `!important` over Neon's switch-on). `api/v1/mps/<id>.json` gains `mandate`. **Stream:** after a
+  successor's intro a "Mandat po" pop-up for `PATH_SECONDS` (`Overlay.seat`: the predecessor's photo, grey if deceased,
+  name, club, the reason, both dates), before the club path; fetched with the club history, now for every speaker.
 - **Kompas sejmowy in the top bar, with AI explanations** (9 December 2026): "Kompas" is a top-level header item (no longer
   under Posłowie; the header's drawer breakpoint moved from 1500px to 1600px to fit it). Every question has a folded
   "Wyjaśnienie pytania" (badge AI) from `data/ai/kompas.json` (question id -> text; `kompas.explanations()`), written by
@@ -533,6 +550,18 @@ Live on sejmomat.pl:
   `dane/kompas-bezrobotni.json` (1.3 MB, a superset of `dane/kompas.json`, so answers carry over), loaded only when
   picked (`data-src-long`). Checked in Chromium: the reader's answers and every club's cell against the raw ballots,
   flipped questions included; a share link of all 1,082.
+- **Kompas on the account** (branch `kompas-konto`, 10 December 2026): "Zapisz przez Google" on `kompas.html` signs in with
+  the Sejmowa liga's Google login (`fantasy.php?a=login&back=kompas`, back to `kompas.html?konto=zapisz`, which returns the
+  reader to their result) and keeps the answers on the account: `?a=kompas` (GET: user and saved copy; POST `{state}`,
+  checked by `clean_kompas`, or `{state: null}` to remove) in its own file `kompas.json` in the fantasy data folder, removed
+  with the account. Nothing is sent until the reader asks; after that every change is saved (1.5 s debounce, `keepalive` on
+  leaving) and the newer copy (`state.t`) wins when the page opens; a fresh device signing in takes the account's copy.
+  Share links never touch the account. "Usuń z konta" removes it there, the browser keeps its copy. Privacy page updated.
+  **Explicit consent** (answers can show political views, GDPR art. 9(2)(a)): both save buttons open a box (what is kept,
+  that it may show political views, withdrawal by "Usuń z konta") whose button stays off until ticked; the server starts
+  keeping answers only with `consent: "kompas-1"` (`KOMPAS_CONSENT`, `CONSENT` in kompas.js) and records `{v, at}` with them.
+  A consent given before signing in waits in sessionStorage `sejmomat-kompas-zgoda`. Removal withdraws it: saving again asks
+  again. A new consent text needs a new version in both places.
 - **Kompas after each sitting** (branch `kompas-posiedzenia`, 10 December 2026): `tools/kompas_sitting.py <N>` writes
   `data/kompas_sittings/<N>.json` from what sejmomat.pl publishes (no build needed, runs on the VPS): the sitting's contested
   whole-law votes (final on a law, veto, reject_bill; 30+ each side; one per bill), questions worded by Sonnet ("Tak" = for
@@ -543,6 +572,7 @@ Live on sejmomat.pl:
   a set from noon the day after the sitting's last day (Sejm API `proceedings/N` dates, fetched with curl: the API resets
   urllib's connections) and posts it to #zatwierdzanie-ai; "Opublikuj" commits the file. `/kompas <N>` by hand. The JS and
   the set reach readers only after a rebuild (update.yml), not the quick publish. Sitting 70: 7 questions, ~2 min of Sonnet.
+  Saving to the account accepts these lengths too (`clean_kompas`: 1-9 or a sitting, 10-999).
 - **The chamber as a vote** (`static/chamber.js`, styles `.chamber-*` in `static/style.css`, 4 December 2026): the seating
   plan (`dane/sala.json`) with each seat coloured by vote, a tooltip on hover, a click menu (za / przeciw / wstrz. /
   nie gł. / back; a sheet at the bottom on phones, where the plan is 760 px wide and scrolls), a group of seats lit.

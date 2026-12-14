@@ -26,7 +26,7 @@
 {%- set club_names = {} %}{% for c in club_rows %}{% set _x = club_names.update({c.id: club_short(c.id)}) %}{% endfor %}
 <noscript><p>{{ _("Gra działa w przeglądarce. Włącz JavaScript, by w nią zagrać.") }}</p></noscript>
 <div id="liga" class="liga" data-api="{{ site_root }}srv/fantasy.php" data-game="{{ site_root }}api/v1/fantasy/game.json"
-  data-site-root="{{ root }}" data-photo="https://api.sejm.gov.pl/sejm/term{{ TERM }}/MP/{id}/photo-mini"
+  data-site-root="{{ root }}" data-photo="{{ site_root }}static/foto/{id}.jpg"
   data-labels="{{ {
     "decimal": "," if lang == "pl" else ".", "mln": _("mln"), "locale": "pl-PL" if lang == "pl" else "en-GB", "pts": _("pkt"),
     "failed": _("Nie udało się wczytać gry. Spróbuj za chwilę."), "loading": _("Wczytywanie…"), "independent": _("niezrzeszony"),

@@ -12,6 +12,8 @@
 // The video streams from the Sejm's own server; browsers without built-in
 // HLS get hls.js, loaded only on the first play.
 (() => {
+  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (window.CLUB_LABEL, from templates/base.html)
+  const clubLabel = (c) => (window.CLUB_LABEL || {})[c] || c;
   const box = document.querySelector(".speeches");
   if (!box) return;
   const L = JSON.parse(box.dataset.labels);
@@ -97,7 +99,7 @@
         el("p", { className: "speech-head" }, [el("strong", {}, [who]),
           // independents have no club page
           s.club ? [" ", NO_CLUB.has(s.club) ? el("span", { className: "muted", textContent: `(${s.club})` })
-            : el("a", { className: "muted", href: clubPage(s.club), textContent: `(${s.club})` })] : null,
+            : el("a", { className: "muted", href: clubPage(s.club), textContent: `(${clubLabel(s.club)})` })] : null,
           ...meta].flat()),
         el("p", { className: "speech-stage", lang: "pl" }, [`${dateText(s.date)} · ${s.topic}`]),
         body, actions, media,

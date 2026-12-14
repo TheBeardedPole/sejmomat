@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import live_overlay  # noqa: E402
 from live_overlay import H, W, Overlay  # noqa: E402
 from livestream import (CLUB_AFTER, CMP_SECONDS, FACT_EVERY, FACT_SECONDS, PROMO_EVERY, PROMOS, ROOT, SPEAKER_SECONDS,  # noqa: E402
-                        TOP_SECONDS, WARSAW, font, load_mps, plenary, source)
+                        TOP_SECONDS, WARSAW, font, load_mps, plenary, source, speaker_stats)
 
 from sejmomat.build import build_context  # noqa: E402
 from sejmomat.facts import facts  # noqa: E402
@@ -85,9 +85,7 @@ def main():
     m = next((m for m in mps.values() if m["name"].startswith("Witold Tumanowicz")), next(iter(mps.values())))
     speaker = {"kind": "mp", "mp": m["id"], "name": m["name"], "club": m.get("club") or "niez.", "title": "Na mównicy",
                "value": m.get("speeches") or 0, "unit": "wystąpień w kadencji",
-               "stats": [["frekwencja", f"{m.get('turnout', 0) * 100:.1f}%".replace(".", ",")],
-                         ["wyłamania", str(m.get("brokeLine", 0))], ["interpelacje", str(m.get("questions", 0))],
-                         ["zmiany klubu", str(m.get("clubSwitches", 0))]]}
+               "stats": speaker_stats(m)}
     # the pool of MPs is not a card: three pairs drawn from it, as the stream draws them
     import random
     from sejmomat.facts import mp_compare

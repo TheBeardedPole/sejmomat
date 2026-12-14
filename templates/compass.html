@@ -3,7 +3,8 @@
 {% from "_section_nav.html" import section_nav with context %}
 {# Kompas sejmowy: the reader answers real votes of the term and is matched with the clubs and sitting MPs.
    Everything runs in the browser (static/kompas.js, data dane/kompas.json from sejmomat/kompas.py); answers
-   stay in this browser (localStorage "sejmomat-kompas") or in a share link (#k=…), nothing is sent. #}
+   stay in this browser (localStorage "sejmomat-kompas") or in a share link (#k=…); sent only when the reader
+   keeps them on their account (Google sign-in of Sejmowa liga, data-account: /srv/fantasy.php ?a=kompas). #}
 {% block title %}{{ _("Kompas sejmowy") }}{% endblock %}
 {% block description %}{{ _("Zagłosuj tak jak posłowie w prawdziwych głosowaniach tej kadencji i sprawdź, przy kim usiądziesz w sali Sejmu.") }}{% endblock %}
 {% block content %}
@@ -77,6 +78,12 @@
   .kp-table-wrap { overflow-x: auto; }
   .kp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
   .kp-status { margin: 4px 0; font-size: .9rem; }
+  .kp-account { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0; padding: 10px 14px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: .95rem; }
+  .kp-account[hidden] { display: none; }
+  .kp-consent { display: grid; gap: 8px; max-width: 75ch; }
+  .kp-consent p { margin: 0; }
+  .kp-consent .kp-actions { margin: 0; }
   .kp-status:empty { display: none; }
   .kp h2 { margin-top: 26px; }
   .kp-note { font-size: .9rem; max-width: 75ch; }
@@ -94,11 +101,11 @@
 <p>{{ _("Część pytań dotyczy poprawek, także do ustaw budżetowych: przy nich „Tak” oznacza głos za poprawką. Poprawki do budżetu na 2027 rok mają też osobny zestaw, który nie jest częścią wersji krótkiej, średniej ani pełnej.") }}</p>
 <p>{{ _("Każde pytanie ma wyjaśnienie napisane przez AI (model Claude) na podstawie opisu głosowania, projektu lub poprawki: co zmieniało głosowanie i co oznacza „Tak”. Nikt go nie sprawdzał, a wynik głosowania i stanowiska klubów pochodzą z danych Sejmu.") }}</p>
 <p>{{ _("Wersja „Dla bezrobotnych” obejmuje każde głosowanie nad całą ustawą (przy kilku głosowaniach nad tym samym projektem: ostatnie), każdą poprawkę i wniosek mniejszości do ustaw budżetowych, także poprawki Senatu, jeśli mamy ich treść, głosowania nad wetem Prezydenta (bez tych, których ustawa wróciła później jako nowy projekt i była głosowana ponownie), wybór premiera i rządu oraz wotum zaufania i nieufności. Pomija uchwały, wnioski o odrzucenie w pierwszym czytaniu i głosowania proceduralne. Pytania pochodzą wprost z tytułów ustaw i wniosków.") }}</p>
-<p>{{ _("Odpowiedzi zostają tylko w Twojej przeglądarce. Link do udostępnienia zawiera same odpowiedzi, więc nic nie trafia na nasz serwer.") }}</p>
+<p>{{ _("Odpowiedzi zostają w Twojej przeglądarce. Możesz też zapisać je na koncie Google, tym samym co w Sejmowej lidze, by wrócić do nich na innym urządzeniu: za Twoją wyraźną zgodą trzymamy je wtedy na naszym serwerze, dopóki ich nie usuniesz. Link do udostępnienia zawiera same odpowiedzi.") }}</p>
 {% endcall %}
 <noscript><p>{{ _("Kompas działa w przeglądarce. Włącz JavaScript, by z niego skorzystać.") }}</p></noscript>
 
-<div id="kompas" class="kp js-only" data-src="{{ site_root }}dane/kompas.json" data-src-long="{{ site_root }}dane/kompas-bezrobotni.json" data-sala="{{ site_root }}dane/sala.json" data-root="{{ root }}"
+<div id="kompas" class="kp js-only" data-src="{{ site_root }}dane/kompas.json" data-src-long="{{ site_root }}dane/kompas-bezrobotni.json" data-sala="{{ site_root }}dane/sala.json" data-root="{{ root }}" data-account="{{ site_root }}srv/fantasy.php" data-privacy="{{ root }}prywatnosc.html"
   data-labels="{{ {
     "pick": _("Wybierz długość"), "resume": _("Wróć do swoich odpowiedzi"),
     "len8": _("Dla bezrobotnych"), "longTitle": _("Dla bezrobotnych: wszystkie ważne głosowania"),
@@ -114,6 +121,15 @@
     "amend": _("Poprawka"), "budgetAmend": _("Poprawka do budżetu"), "amendBy": _("Poprawka klubu {by}"), "budgetBy": _("Poprawka do budżetu klubu {by}"),
     "amendYes": _("„Tak” = za poprawką"),
     "foeM": _("Arcywróg"), "foeF": _("Arcywrogini"),
+    "antiWord": _("Antyteza"),
+    "antiLine": _("Moja antyteza: {mp} ({club}), zgodność {pct}."),
+    "antiLineLink": _("Antyteza: {mp} ({club}), zgodność {pct}."),
+    "antiImg": _("MOJA ANTYTEZA"),
+    "shareTextAnti": _("W Sejmie siedzę obok: {mp} ({club}). Moja antyteza: {foe} ({foeClub}). Sprawdź, gdzie Ty usiądziesz:"),
+    "hallNoteAnti": _("Ramka to Twoje miejsce, przerywana czerwona ramka to Twoja antyteza: poseł, który głosował najrzadziej tak jak Ty. Im mocniejszy kolor fotela, tym częściej poseł głosował tak jak Ty."),
+    "foeNote": _("To tylko zabawa – arcywróg jest dla heheszków. Nie bierzcie tego na poważnie."),
+    "toAnti": _("Zamiast „Arcywróg” pisz „Moja antyteza”"),
+    "toFoe": _("Wróć do „Arcywróg”"),
     "foeLineM": _("Twój arcywróg: {mp} ({club}), zgodność {pct}."), "foeLineF": _("Twoja arcywrogini: {mp} ({club}), zgodność {pct}."),
     "foeLineLinkM": _("Arcywróg: {mp} ({club}), zgodność {pct}."), "foeLineLinkF": _("Arcywrogini: {mp} ({club}), zgodność {pct}."),
     "imgFoeM": _("MÓJ ARCYWRÓG"), "imgFoeF": _("MOJA ARCYWROGINI"),
@@ -129,7 +145,7 @@
     "flipNote": _("Sejm głosował nad wnioskiem o odrzucenie projektu."),
     "resultTitle": _("Twój wynik"), "clubsTitle": _("Z którym klubem zgadzasz się najczęściej"),
     "basis": _("na podstawie {n} pytań"), "you": _("Ty"), "imgYou": _("Ja"), "independent": _("niezrzeszony"),
-    "hallTitle": _("Twoje miejsce w sali"), "hallTitleLink": _("Miejsce w sali z tego wyniku"),
+    "hallTitle": _("Twoje miejsce w sali"), "rostrum": _("Mównica"), "hallTitleLink": _("Miejsce w sali z tego wyniku"),
     "seatLine": _("Siedzisz obok: {mp} ({club}), zgodność {pct}."), "seatLineLink": _("Miejsce obok: {mp} ({club}), zgodność {pct}."),
     "clubLine": _("Najbliżej do klubu {club} ({pct})."),
     "hallNote": _("Ramka to Twoje miejsce, przerywana czerwona ramka to Twój arcywróg lub Twoja arcywrogini: poseł, który głosował najrzadziej tak jak Ty. Im mocniejszy kolor fotela, tym częściej poseł głosował tak jak Ty."),
@@ -155,9 +171,22 @@
     "restartConfirm": _("Na pewno? Twoje odpowiedzi zostaną usunięte."), "fromLink": _("To wynik z udostępnionego linku."),
     "tooFew": _("Odpowiedz na co najmniej 5 pytań, by zobaczyć wynik."), "tooFewAll": _("Odpowiedz na wszystkie pytania, by zobaczyć wynik."), "error": _("Nie udało się wczytać kompasu."),
     "clubsNote": _("Tylko pytania, przy których klub głosował zgodnie."),
+    "accountPitch": _("Zapisz odpowiedzi na koncie Google, by wrócić do nich na innym urządzeniu."),
+    "accountSignIn": _("Zapisz przez Google"), "accountSave": _("Zapisz odpowiedzi na koncie"),
+    "accountSigned": _("Zalogowano kontem Sejmowej ligi."), "accountSignedNick": _("Zalogowano jako {nick}."),
+    "accountOn": _("Odpowiedzi zapisują się na Twoim koncie."), "accountOnNick": _("Odpowiedzi zapisują się na koncie {nick}."),
+    "accountRemove": _("Usuń z konta"), "accountRemoveConfirm": _("Usunąć odpowiedzi z konta? W tej przeglądarce zostaną."),
+    "accountRemoved": _("Odpowiedzi usunięte z konta. W tej przeglądarce zostały."),
+    "accountFail": _("Nie udało się zapisać odpowiedzi na koncie."),
+    "accountLoginFailed": _("Logowanie się nie udało. Odpowiedzi zostały w tej przeglądarce."),
+    "consentText": _("Zapiszemy Twoje odpowiedzi i oznaczenia „Ważne dla mnie” na serwerze Sejmomatu, powiązane z Twoim kontem w Sejmowej lidze (logowanie Google, bez imienia i adresu e-mail). Odpowiedzi mogą pokazywać Twoje poglądy polityczne. Zgodę wycofasz w każdej chwili przyciskiem „Usuń z konta”: usuniemy je wtedy z serwera."),
+    "consentPrivacy": _("Polityka prywatności"),
+    "consentBox": _("Zgadzam się na zapisanie moich odpowiedzi z Kompasu na serwerze Sejmomatu."),
+    "consentGo": _("Zapisz"), "consentGoSignIn": _("Dalej: logowanie Google"), "consentCancel": _("Anuluj"),
   } | tojson | forceescape }}">
   <p class="kp-status muted" role="status" aria-live="polite"></p>
   <div class="kp-body"></div>
 </div>
+<script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
 <script src="{{ site_root }}static/kompas.js?v={{ static_version('kompas.js') }}" defer></script>
 {% endblock %}

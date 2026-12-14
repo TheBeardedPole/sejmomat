@@ -57,7 +57,7 @@
   <thead><tr><th>{{ _("Klub") }}</th><th>{{ _("u Marszałka") }}</th><th>{{ _("w komisjach") }}</th><th>{{ _("bez ruchu ponad pół roku") }}</th><th>{{ _("Razem") }}</th></tr></thead>
   <tbody>
   {% for club, group in frozen.by_club %}
-  <tr><td>{% if club in club_pages %}<a href="{{ root }}klub/{{ club_slug(club) }}.html">{{ club }}</a>{% else %}{{ club }}{% endif %}</td>
+  <tr><td>{% if club in club_pages %}<a href="{{ root }}klub/{{ club_slug(club) }}.html">{{ club | club_label }}</a>{% else %}{{ club }}{% endif %}</td>
     <td>{{ group | selectattr("holder", "equalto", "marshal") | list | length }}</td>
     <td>{{ group | selectattr("holder", "equalto", "committee") | list | length }}</td>
     <td>{{ group | selectattr("stalled") | list | length }}</td>
@@ -99,7 +99,7 @@
   {% set clubs_here = bills | selectattr("club") | map(attribute="club") | unique | sort | list %}
   {% if clubs_here %}<select id="frozen-club" aria-label="{{ _('Klub') }}">
     <option value="">{{ _("Wszystkie kluby") }}</option>
-    {% for c in clubs_here %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+    {% for c in clubs_here %}<option value="{{ c }}">{{ c | club_label }}</option>{% endfor %}
   </select>{% endif %}
   <select id="frozen-type" aria-label="{{ _('Rodzaj') }}">
     <option value="">{{ _("Ustawy i uchwały") }}</option>
@@ -123,7 +123,7 @@
       {% if b.description %}<br><span class="desc" lang="pl">{{ b.description | replace("projekt dotyczy ", "") | truncate(220) }}</span>{% endif %}
       <br><span class="muted">{{ _("druk nr") }} {{ b.number }} · {{ _("ostatni krok") }}: {{ b.since | date_pl }}</span></td>
     <td>{% for place, holder, label in PLACES if place == b.place %}{{ label }}{% endfor %}</td>
-    <td>{{ SPONSOR_LABEL[b.sponsor] }}{% if b.club %} · {% if b.club in club_pages %}<a href="{{ root }}klub/{{ club_slug(b.club) }}.html">{{ b.club }}</a>{% else %}{{ b.club }}{% endif %}{% endif %}</td>
+    <td>{{ SPONSOR_LABEL[b.sponsor] }}{% if b.club %} · {% if b.club in club_pages %}<a href="{{ root }}klub/{{ club_slug(b.club) }}.html">{{ b.club | club_label }}</a>{% else %}{{ b.club }}{% endif %}{% endif %}</td>
     <td lang="pl">{% for code, name in b.committees %}{% if code in committee_names %}<a href="{{ root }}komisja/{{ code }}.html" title="{{ name }}">{{ code }}</a>{% else %}{{ code }}{% endif %}{{ ", " if not loop.last }}{% endfor %}</td>
     <td data-v="{{ b.submitted }}" style="white-space:nowrap">{{ b.submitted | date_pl }}</td>
   </tr>

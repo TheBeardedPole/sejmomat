@@ -24,7 +24,7 @@
 {% endmacro %}
 
 {% macro mp_item(r, cls, sign) -%}
-<li class="{{ cls }}" data-club="{{ r.mp.club }}"><span class="sign" aria-hidden="true">{{ sign }}</span><a href="{{ root }}posel/{{ r.mp.id }}.html">{{ r.mp.firstLastName }}</a> <span class="club">{{ r.mp.club }}</span></li>
+<li class="{{ cls }}" data-club="{{ r.mp.club }}"><span class="sign" aria-hidden="true">{{ sign }}</span><a href="{{ root }}posel/{{ r.mp.id }}.html">{{ r.mp.firstLastName }}</a> <span class="club">{{ r.mp.club | club_label }}</span></li>
 {%- endmacro %}
 
 {# One committee's part of a motion. `heading`: show the committee's name. #}
@@ -52,7 +52,7 @@
 {# A whole motion; `code`: only that committee's part (on a committee page). #}
 {% macro motion(ev, code=none) %}
 {% set parts = ev.committees | selectattr("code", "equalto", code) | list if code else ev.committees %}
-<article class="mchange" data-text="{{ ev.date }} {% for p in parts %}{{ p.current or p.name }} {% for r in p.add + p.drop %}{{ r.mp.firstLastName }} {{ r.mp.club }} {% endfor %}{% endfor %}">
+<article class="mchange" data-text="{{ ev.date }} {% for p in parts %}{{ p.current or p.name }} {% for r in p.add + p.drop %}{{ r.mp.firstLastName }} {{ r.mp.club | club_label }} {% endfor %}{% endfor %}">
   {{ head(ev) }}
   {% for p in parts %}{{ part(p, heading=not code) }}{% endfor %}
 </article>

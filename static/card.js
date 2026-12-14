@@ -10,6 +10,8 @@
 // own) or "neon": the site's Neon style (static/neon.css) as an image: dark, a faint grid, neon
 // colours, square panels with corner brackets, glowing names, monospace labels and scanlines.
 window.SejmomatCards = (() => {
+  // club ids shown as text: "RozwojPlus" -> "Rozwój Plus" (window.CLUB_LABEL, from templates/base.html)
+  const clubLabel = (c) => (window.CLUB_LABEL || {})[c] || c;
   const W = 1200, MIN_H = 675, PAD = 64, GAP = 20, FOOT = 132;
   // the palette and type of the look being drawn, set by use() at the start of each image
   const LOOKS = {
@@ -109,6 +111,8 @@ window.SejmomatCards = (() => {
     img.onerror = () => resolve(null);
     img.src = src;
   });
+  // an MP's photo: the site's copy (static/foto/oryginalne), else the Sejm's API (an MP without a copy)
+  const photoOf = async (m) => (await loadPhoto(m.photo)) || (m.photoApi && m.photoApi !== m.photo ? loadPhoto(m.photoApi) : null);
   const loadPhoto = (src) => new Promise((resolve) => {
     if (!src) return resolve(null);
     const img = new Image();
@@ -303,7 +307,7 @@ window.SejmomatCards = (() => {
   const sitting = (d, data, photo) => {
     const s = data.sitting;
     const when = s.first.slice(0, 10) === s.last.slice(0, 10) ? date(s.first) : `${date(s.first)} – ${date(s.last)}`;
-    let y = header(d, data, "OSTATNIE POSIEDZENIE SEJMU", [data.club, `${s.sitting}. posiedzenie`, when].filter(Boolean).join(" · "), photo);
+    let y = header(d, data, "OSTATNIE POSIEDZENIE SEJMU", [clubLabel(data.club), `${s.sitting}. posiedzenie`, when].filter(Boolean).join(" · "), photo);
     y = tiles(d, y, [
       [s.total, "głosowań", TEXT], [s.Y, "razy za", YES], [s.N, "razy przeciw", NO],
       [s.A, "razy wstrzymał(a) się", ABSTAIN], [s.X, s.X === s.total ? "opuszczone: wszystkie" : "opuszczonych głosowań", s.X ? ABSTAIN : TEXT],
@@ -354,7 +358,7 @@ window.SejmomatCards = (() => {
   const mp = async (data, kind, look = "") => {
     await use(look);
     const [canvas, d] = blank();
-    const [photo, logo] = await Promise.all([loadPhoto(data.photo), loadLogo(data.logo)]);
+    const [photo, logo] = await Promise.all([photoOf(data), loadLogo(data.logo)]);
     const y = (kind === "sitting" ? sitting : term)(d, data, photo);
     return footer(canvas, y, logo);
   };
@@ -431,7 +435,7 @@ window.SejmomatCards = (() => {
   const compareMps = async (a, b, logoSrc, look = "") => {
     await use(look);
     const [canvas, d] = blank();
-    const [pa, pb, logo] = await Promise.all([loadPhoto(a.photo), loadPhoto(b.photo), loadLogo(logoSrc)]);
+    const [pa, pb, logo] = await Promise.all([photoOf(a), photoOf(b), loadLogo(logoSrc)]);
     let y = pair(d, "PORÓWNANIE POSŁÓW · X KADENCJA", a, b, [pa, pb]);
     y = versus(d, y, [
       ["udział w głosowaniach", a.turnout, b.turnout, pct],

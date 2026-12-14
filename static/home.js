@@ -798,7 +798,14 @@ if (typeof document !== "undefined") (() => {
       const line = `${plural(bills[0].n, L.billsShort).replace("{n}", bills[0].n)} · ${nameOf(bills[0].topic)}`;
       lines.push([ICON.bill, line, line]);
     }
-    const where = [m.club && m.club !== "niez." ? m.clubName || m.club : L.independent, m.districtNum && `${L.district} ${m.districtNum}`].filter(Boolean).join(" · ");
+    // "KO · okręg Koszalin": the club and the constituency linked to their pages (klub/X.html, okreg/N.html);
+    // independents have no page
+    const club = m.club && m.club !== "niez."
+      ? link(`${ROOT}klub/${m.club.replace(/[^\p{L}\p{N}_-]/gu, "") || "klub"}.html`, m.clubName || m.club)
+      : L.independent;
+    const where = m.districtNum
+      ? [club, " · ", link(`${ROOT}okreg/${m.districtNum}.html`, `${L.district} ${m.district || m.districtNum}`)]
+      : [club];
     const photo = el("img", { className: "mp-thumb", src: home.dataset.photo.replace("{id}", r.id), alt: "", loading: "lazy",
       width: 56, height: 70, decoding: "async" });
     photo.addEventListener("error", () => photo.remove(), { once: true });
@@ -806,7 +813,7 @@ if (typeof document !== "undefined") (() => {
     return el("li", { className: "card mp-card" },
       el("div", { className: "mp-card-head" }, photo, el("div", {},
         el("h3", {}, link(`${ROOT}posel/${r.id}.html`, m.name)),
-        el("p", { className: "muted small", textContent: where }))),
+        el("p", { className: "muted small" }, where))),
       topicTags(r.topics),
       el("ul", { className: "mp-facts" }, lines.map(([icon, text, full]) =>
         el("li", { title: full }, svg(icon, 15), el("span", { textContent: text })))),
@@ -822,7 +829,6 @@ if (typeof document !== "undefined") (() => {
   // kept in this browser (a setting, like the theme).
   let sala = null;
   const loadSala = () => sala ??= fetch(home.dataset.sala).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const FOTO = (home.dataset.sala || "").replace(/dane\/sala\.json$/, "static/foto/");
   const SALA_KEY = "sejmomat-sala";
   const readSala = () => {
     try {
@@ -855,7 +861,7 @@ if (typeof document !== "undefined") (() => {
       ["terms", L.salaTerms, 8, String],
       ...(plan.fields ? [["professions", L.salaProfessions]] : []),
       ...(plan.education ? [["education", L.salaEducation]] : []),
-      ...(plan.education ? [["age", L.salaAge, 13, (x) => `${x} ${L.salaYears}`]] : []),
+      ...(plan.education ? [["age", L.salaAge, 13, (x) => `${x} ${plural(x, L.salaYears)}`]] : []),
     ];
     // education levels (sejmomat/professions.py EDUCATION, highest first): higher education in the
     // accent, the secondary ones in steps, anything not given grey
@@ -881,41 +887,8 @@ if (typeof document !== "undefined") (() => {
     const saved = readSala();
     let view = VIEWS.some((v) => v[0] === saved.view) ? saved.view : VIEWS[0][0];
 
-    const xs = plan.seats.map((p) => p[0]), ys = plan.seats.map((p) => p[1]);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const W = 1000, pad = 16, unit = (W - 2 * pad) / (x1 - x0);
-    const H = Math.round((y1 - y0) * unit / plan.aspect + 2 * pad + 34);
-    const X = (x) => pad + (x - x0) * unit, Y = (y) => pad + (y - y0) * unit / plan.aspect;
-    const NS = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.setAttribute("class", "sala-plan");
-    svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", L.salaLabel);
-    const size = 13;
-    const rects = plan.seats.map(([x, y, mp]) => {
-      const r = document.createElementNS(NS, "rect");
-      r.setAttribute("x", (X(x) - size / 2).toFixed(1));
-      r.setAttribute("y", (Y(y) - size / 2).toFixed(1));
-      r.setAttribute("width", size);
-      r.setAttribute("height", size);
-      r.setAttribute("rx", 3);
-      if (mp && plan.mps[mp]) r.dataset.mp = mp;
-      svg.append(r);
-      return r;
-    });
-    // the rostrum, in front of the front rows' middle
-    const front = Math.max(...plan.seats.filter((p) => Math.abs(p[0] - (x0 + x1) / 2) < (x1 - x0) * 0.08).map((p) => p[1]));
-    const cx = W / 2, cy = Y(front) + 26;
-    const rost = document.createElementNS(NS, "path");
-    rost.setAttribute("d", `M ${cx - 70} ${cy + 8} Q ${cx} ${cy - 22} ${cx + 70} ${cy + 8}`);
-    rost.setAttribute("class", "sala-rostrum");
-    const rl = document.createElementNS(NS, "text");
-    rl.setAttribute("x", cx);
-    rl.setAttribute("y", cy + 26);
-    rl.setAttribute("class", "sala-rostrum-label");
-    rl.textContent = L.rostrum;
-    svg.append(rost, rl);
+    // the seats and the rostrum (static/hall.js); a seat with no MP in office is free
+    const { svg, rects } = SejmHall.draw(plan, { label: L.salaLabel, rostrumLabel: L.rostrum, has: (mp) => Boolean(plan.mps[mp]) });
 
     const MARK = 4;   // a topic score this high or more is marked (lower ones named on hover only)
     const topicScore = (mp) => Math.max(0, ...[...on].map((id) => plan.active[id]?.[mp] || 0));
@@ -1085,7 +1058,9 @@ if (typeof document !== "undefined") (() => {
       rects.forEach((r) => r.classList.toggle("match", hits.includes(r)));
       // the town the query names, or else those it begins (as on the MP list)
       const whole = q.length >= 4 ? towns.filter((t) => t.full === q) : [];
-      const named = (whole.length ? whole : q.length >= 4 ? towns.filter((t) => t.full.startsWith(q)) : []).slice(0, 3);
+      const people = (t) => plan.population?.[t.name] || 0;   // the biggest town first
+      const named = (whole.length ? whole : q.length >= 4 ? towns.filter((t) => t.full.startsWith(q))
+        .sort((a, b) => people(b) - people(a) || a.name.localeCompare(b.name, "pl")) : []).slice(0, 3);
       found.textContent = q.length >= 2 ? [
         ...named.map((t) => L.salaPlace.replace("{place}", t.name).replace("{n}", t.num).replace("{name}", districtName[t.num] || "")),
         hits.length ? plural(hits.length, L.salaFound).replace("{n}", hits.length) : L.salaNotFound].filter(Boolean).join(" · ") : "";
@@ -1104,23 +1079,23 @@ if (typeof document !== "undefined") (() => {
       const m = plan.mps[mp];
       const tm = mine.filter((id) => plan.active[id]?.[mp]);
       const v = VIEWS.find((x) => x[0] === view);
-      const photo = el("img", { className: "sala-tip-photo", src: `${FOTO}${mp}.jpg`, alt: "", width: 55, height: 68 });
-      photo.addEventListener("error", () => { if (!photo.dataset.api) { photo.dataset.api = "1"; photo.src = home.dataset.photo.replace("{id}", mp); } else photo.remove(); });
       const lines = [el("strong", { textContent: m[0] }),
         el("span", { className: "muted", textContent: [m[1] === "niez." ? L.independent : m[2], m[3] && `${L.district} ${m[3]}`].filter(Boolean).join(" · ") })];
       if (v[2] !== undefined) lines.push(el("span", { className: "sala-tip-fig", textContent: `${v[1]}: ${v[3](m[v[2]])}${view === "rebels" ? ` (${m[7]})` : ""}` }));
       if (view === "professions") lines.push(el("span", { className: "sala-tip-fig", textContent: `${L.salaProfession}: ${m[10] || L.salaNoProfession}` }));
       if (view === "education") {
         lines.push(el("span", { className: "sala-tip-fig", textContent: `${L.salaEducation}: ${eduName(m[12])}` }));
-        if (m[14] >= 0) lines.push(el("span", { className: "sala-tip-fig", textContent: [L.salaDegrees?.[plan.degrees[m[14]]] || plan.degrees[m[14]],
-          m[15] >= 0 ? (L.salaStudy?.[plan.study_fields[m[15]]] || plan.study_fields[m[15]]) : null].filter(Boolean).join(" · ") }));
+        // degree and field of study: dane/sala.json lists them only once most MPs' schools are known
+        // (sejmomat/interests.py), though each MP's row has its indexes either way
+        if (plan.degrees && m[14] >= 0) lines.push(el("span", { className: "sala-tip-fig", textContent: [L.salaDegrees?.[plan.degrees[m[14]]] || plan.degrees[m[14]],
+          plan.study_fields && m[15] >= 0 ? (L.salaStudy?.[plan.study_fields[m[15]]] || plan.study_fields[m[15]]) : null].filter(Boolean).join(" · ") }));
       }
       if (tm.length) lines.push(el("span", { className: "sala-tip-topics", textContent: `${L.salaWorks}: ${tm.map(nameOf).join(", ")}` }));
       if (pin) lines.push(link(pageOf(mp), `${L.profile} →`));
       // a card opened by a tap or the search has its own close button
       const close = pin && el("button", { type: "button", className: "icon-btn sala-tip-close", ariaLabel: L.salaClose, title: L.salaClose }, iconSvg(ICON.close, 16));
       if (close) close.addEventListener("click", (e) => { e.stopPropagation(); unpin(); });
-      tip.replaceChildren(photo, el("div", { className: "sala-tip-text" }, lines), ...(close ? [close] : []));
+      tip.replaceChildren(SejmHall.card(mp, lines), ...(close ? [close] : []));
       tip.classList.toggle("pinned", pin);
       const b = r.getBoundingClientRect(), host = wrap.getBoundingClientRect();
       tip.hidden = false;

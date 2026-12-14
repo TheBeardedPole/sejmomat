@@ -53,6 +53,7 @@
   <div id="pred-out"><p class="muted">{{ _("Wczytuję plan sali…") }}</p></div>
 </div>
 <script type="application/json" id="pred-data">{{ predict | tojson }}</script>
+<script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
 <script src="{{ site_root }}static/chamber.js?v={{ static_version('chamber.js') }}" defer></script>
 <script src="{{ site_root }}static/predict.js?v={{ static_version('predict.js') }}" defer></script>
 {% else %}

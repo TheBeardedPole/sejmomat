@@ -255,4 +255,11 @@ def _mp(r, full):
                                  for s, n, c, l, club in r["rebellions"]]
         out["signed"] = [{"sitting": v["sitting"], "votingNumber": v["votingNumber"], "outcome": v["outcome_class"]}
                          for v in r["signed"]]
+        # the 2023 election (sejmomat/election.py): votes, place on the list, rank on it by votes, the list's
+        # votes and seats in the constituency, shares as fractions; electedOnNight false: took the seat up later
+        # a seat taken up during the term ("after": the predecessor, reason in the Sejm's words, deceased) or a
+        # mandate that ended ("ended": reason, date, "by" the successor); sejmomat/mandates.py
+        out["mandate"] = r.get("mandate") or None
+        el = r.get("election")
+        out["election2023"] = {k: round(v, 4) if isinstance(v, float) else v for k, v in el.items()} if el else None
     return out

@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% set share_preset = ("mp", r.mp.firstLastName) %}
 {% from "_macros.html" import how %}
-{% from "_macros.html" import crumbs %}
-{% block title %}{{ r.mp.firstLastName }} ({{ r.mp.club }}){% endblock %}
-{% block description %}{{ r.mp.firstLastName }}, {{ clubs.get(r.mp.club, r.mp.club) }}{% if r.mp.districtName %}, {{ _("okręg") }} {{ r.mp.districtName }}{% endif %}: {{ _("udział w głosowaniach") }} {{ r.turnout | pct }}, {{ r.rebel_count }} {{ r.rebel_count | plural(_("wyłamanie z linii klubu"), _("wyłamania z linii klubu"), _("wyłamań z linii klubu")) }}.{% endblock %}
+{% from "_macros.html" import crumbs, club_link %}
+{% block title %}{{ r.mp.firstLastName }} ({{ r.mp.club | club_label }}){% endblock %}
+{% block description %}{{ r.mp.firstLastName }}, {{ clubs.get(r.mp.club, r.mp.club | club_label) }}{% if r.mp.districtName %}, {{ _("okręg") }} {{ r.mp.districtName }}{% endif %}: {{ _("udział w głosowaniach") }} {{ r.turnout | pct }}, {{ r.rebel_count }} {{ r.rebel_count | plural(_("wyłamanie z linii klubu"), _("wyłamania z linii klubu"), _("wyłamań z linii klubu")) }}.{% endblock %}
 {% from "_breakdown.html" import assets, attrs, sitting_cell, bar with context %}
 {% from "_speeches.html" import summary as speech_summary, cloud, styles as speech_styles, list_box with context %}
 {% from "_tabs.html" import bar as tab_bar with context %}
@@ -13,17 +13,32 @@
 {% block content %}
 {{ crumbs(root, [(root ~ "poslowie.html", _("Posłowie"))], r.mp.firstLastName) }}
 <div class="mp-head">
-  {# photo served by the Sejm's API, not copied to this site #}
-  <img class="mp-photo" src="https://api.sejm.gov.pl/sejm/term{{ TERM }}/MP/{{ r.mp.id }}/photo" alt="{{ r.mp.firstLastName }}"
-       width="96" height="120" fetchpriority="high" referrerpolicy="no-referrer">
+  {# the site's copy of the Sejm's photo (static/foto/oryginalne, tools/photos.py), so it shows while the API is down;
+     an MP without one (most who left before the copies were made) gets the API's #}
+  <img class="mp-photo{% if (r.mandate.ended or {}).deceased %} deceased{% endif %}" src="{{ site_root }}static/foto/oryginalne/{{ r.mp.id }}.jpg" alt="{{ r.mp.firstLastName }}"
+       width="96" height="120" fetchpriority="high" referrerpolicy="no-referrer"
+       onerror="this.onerror=null;this.src='https://api.sejm.gov.pl/sejm/term{{ TERM }}/MP/{{ r.mp.id }}/photo'">
   <div>
 <h1>{{ r.mp.firstLastName }}</h1>
-<p class="muted"><a href="{{ root }}klub/{{ club_slug(r.mp.club) }}.html">{{ clubs.get(r.mp.club, r.mp.club) }}</a>{% if r.mp.districtName %} · {{ _("okręg") }} {{ r.mp.districtName }}{% endif %}
-{% if r.history | length > 1 %} · {{ _("w tej kadencji w klubach") }}: {{ r.history | map(attribute="club") | join(" → ") }}{% endif %}
-{% if not r.mp.active %} · {{ _("mandat wygasły") }}{% endif %}</p>
+<p class="muted">{{ club_link(r.mp.club, root, clubs.get(r.mp.club, r.mp.club | club_label)) }}{% if r.mp.districtName %} · {% if r.election %}<a href="{{ root }}okreg/{{ r.mp.districtNum }}.html">{{ _("okręg") }} {{ r.mp.districtName }}</a>{% else %}{{ _("okręg") }} {{ r.mp.districtName }}{% endif %}{% endif %}
+{% if r.history | length > 1 %} · {{ _("w tej kadencji w klubach") }}: {{ r.history | map(attribute="club") | join(" → ") | club_label }}{% endif %}
+{% if not r.mp.active and not r.mandate.ended %} · {{ _("mandat wygasły") }}{% endif %}</p>
 <p class="muted" title="{{ _('Kadencje') }}: {{ r.terms | map('roman') | join(', ') }}">
   {% if r.terms | length == 1 %}{{ _("Pierwsza kadencja w Sejmie") }}{% else %}{{ (r.terms | length) | ordinal | cap }} {{ _("kadencja w Sejmie") }} ({{ r.terms | map("roman") | join(", ") }}){% endif %}
   <span class="note">· {{ _("liczone od III kadencji (1997); API Sejmu nie ma danych o wcześniejszych") }}</span></p>
+{%- set md = r.mandate %}
+{%- if md.after %}
+<p class="muted">{{ _("Mandat po") }}: <a href="{{ root }}posel/{{ md.after.id }}.html">{{ md.after.name }}</a>
+  (<span lang="pl">{{ md.after.reason | lower_first }}</span>, {{ md.after.date | date_pl }})</p>
+{%- elif md.ended %}
+<p class="muted">{{ _("Mandat wygasł") }} {{ md.ended.date | date_pl }}: <span lang="pl">{{ md.ended.reason | lower_first }}</span>.
+  {%- if md.ended.by %} {{ _("Na to miejsce") }}: <a href="{{ root }}posel/{{ md.ended.by.id }}.html">{{ md.ended.by.name }}</a>.{% endif %}</p>
+{%- endif %}
+{%- set el = r.election %}
+{%- if el %}
+<p class="muted">{{ _("Wybory 2023") }}: <a href="#wybory">{{ el.votes | num }} {{ el.votes | plural(_("głos"), _("głosy"), _("głosów")) }}</a>,
+  {{ _("miejsce") }} {{ el.place }} {{ _("na liście") }} {{ el.committeeName }}</p>
+{%- endif %}
   </div>
 </div>
 
@@ -57,7 +72,8 @@
   + ([("poprawki", _("Poprawki i wnioski"), r.signed | length)] if r.signed else [])
   + ([("kluby", _("Kluby"), r.history | length)] if r.history | length > 1 else [])
   + ([("komisje", _("Komisje"), r.committees | length)] if r.committees else [])
-  + [("interpelacje", _("Interpelacje"), r.questions | length)] %}
+  + [("interpelacje", _("Interpelacje"), r.questions | length)]
+  + ([("wybory", _("Wybory 2023"), none)] if el else []) %}
 {{ tab_bar(tabs) }}
 <div class="tab-panels">
 
@@ -103,7 +119,7 @@
   <thead><tr><th>{{ _("Klub") }}</th><th>{{ _("Od") }}</th><th>{{ _("Do") }}</th><th class="num">{{ _("Głosowania") }}</th></tr></thead>
   <tbody>
   {% for h in r.history %}
-  <tr><td><a href="{{ root }}klub/{{ club_slug(h.club) }}.html">{{ h.club }}</a> <span class="muted">{{ clubs.get(h.club, "") }}</span>{% if h.rename %} <span class="muted">({{ _("zmiana nazwy lub formuły klubu") }})</span>{% endif %}</td>
+  <tr><td>{{ club_link(h.club, root) }} <span class="muted">{{ clubs.get(h.club, "") }}</span>{% if h.rename %} <span class="muted">({{ _("zmiana nazwy lub formuły klubu") }})</span>{% endif %}</td>
   <td style="white-space:nowrap">{{ h["from"] | date_pl }}</td><td style="white-space:nowrap">{{ h.to | date_pl }}</td><td class="num">{{ h.votes }}</td></tr>
   {% endfor %}
   </tbody>
@@ -138,7 +154,7 @@
     <td style="white-space:nowrap">{{ v.date | date_pl }}</td>
     <td><a href="{{ root }}glosowanie/{{ s }}-{{ n }}.html">{{ v.topic or v.agenda }}</a><div class="snippet">{{ v.agenda | truncate(120) }}</div></td>
     <td class="v-{{ code }}">{{ _(VOTE_LABEL[code]) }}</td>
-    <td class="v-{{ line }}">{{ _(LINE_LABEL[line]) }} <span class="muted">({{ club }})</span></td>
+    <td class="v-{{ line }}">{{ _(LINE_LABEL[line]) }} <span class="muted">({{ club | club_label }})</span></td>
   </tr>
   {% endfor %}
   </tbody>
@@ -183,6 +199,25 @@
 {% endfor %}
 </tbody></table></div>
 <p class="note">{{ _("Obecny skład komisji według Sejmu.") }}</p>
+</section>
+{% endif %}
+
+{% if el %}
+<section class="tab-panel" id="wybory">
+<h2 class="tab-title">{{ _("Wybory do Sejmu 15 października 2023") }}</h2>
+<p>{{ el.votes | num }} {{ el.votes | plural(_("głos"), _("głosy"), _("głosów")) }}, {{ el.shareOfList | pct }} {{ _("głosów oddanych na listę") }}
+  {{ el.committeeName }} <a href="{{ root }}okreg/{{ r.mp.districtNum }}.html">{{ _("w okręgu nr") }} {{ r.mp.districtNum }}{% if r.mp.districtName %} ({{ r.mp.districtName }}){% endif %}</a>.</p>
+<div class="grid">
+  <div class="card stat"><b>{{ el.place }} {{ _("z") }} {{ el.listSize }}</b>{{ _("miejsce na liście") }}</div>
+  <div class="card stat"><b>{{ el.rank }} {{ _("z") }} {{ el.listSize }}</b>{{ _("miejsce na liście według liczby głosów") }}</div>
+  <div class="card stat"><b>{{ el.shareOfDistrict | pct }}</b>{{ _("głosów ważnych w okręgu") }}</div>
+  <div class="card stat"><b>{{ el.listSeats }}</b>{{ el.listSeats | plural(_("mandat listy w okręgu"), _("mandaty listy w okręgu"), _("mandatów listy w okręgu")) }}</div>
+</div>
+<p class="muted">{% if el.electedOnNight %}{{ _("Mandat zdobyty w wyborach.") }}{% else %}{% if md.after %}{{ _("Mandat objęty później, po") }}: {{ md.after.name }}.{% else %}{{ _("Mandat objęty później, w miejsce posła, który odszedł z Sejmu.") }}{% endif %}{% endif %}
+  {{ _("Frekwencja w okręgu") }}: {{ el.turnout | pct }}.</p>
+<p class="muted"><a href="{{ root }}okreg/{{ r.mp.districtNum }}.html#kandydaci">{{ _("Wszyscy kandydaci w okręgu") }}</a> →</p>
+{% call how(_("Skąd są dane?")) %}<p>{{ _("Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”). Miejsce na liście to numer kandydata na karcie do głosowania; miejsce według liczby głosów porównuje go z pozostałymi kandydatami tej samej listy w okręgu. Mandaty w okręgu liczymy jak Kodeks wyborczy: listy powyżej progu (5%, 8% dla koalicji) dzielą je metodą D'Hondta, a w ramach listy dostają je kandydaci z największą liczbą głosów.") }}
+  <a href="https://sejmsenat2023.pkw.gov.pl/sejmsenat2023/pl/dane_w_arkuszach" lang="pl">{{ _("Wyniki na stronie PKW") }}</a></p>{% endcall %}
 </section>
 {% endif %}
 

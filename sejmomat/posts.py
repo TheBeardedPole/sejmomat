@@ -36,7 +36,7 @@ import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from .config import CACHE, DATA, TERM
+from .config import CACHE, DATA, ROOT, TERM
 
 START = date(2026, 10, 18)   # the first day of the weekly club and minister posts
 # MPs from A to Z on X: the first day, and the last. The election must fall on a Sunday from
@@ -114,9 +114,12 @@ def queue(ids, rows, state):
 
 
 def photo(mp_id):
-    """An MP's photo from the Sejm's API, kept in cache/photos/; None if unavailable."""
+    """An MP's photo: the site's copy (static/foto/oryginalne, tools/photos.py), else the Sejm's API's,
+    kept in cache/photos/; None if unavailable."""
     from PIL import Image
-    path = CACHE / "photos" / f"{mp_id}.jpg"
+    path = ROOT / "static" / "foto" / "oryginalne" / f"{mp_id}.jpg"
+    if not path.exists():
+        path = CACHE / "photos" / f"{mp_id}.jpg"
     if not path.exists():
         try:
             req = urllib.request.Request(f"https://api.sejm.gov.pl/sejm/term{TERM}/MP/{mp_id}/photo",

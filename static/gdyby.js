@@ -23,10 +23,11 @@
     return e;
   };
   const cache = new Map();
+  // a failed load is forgotten, so the next try fetches again
   const get = (url) => cache.get(url) || cache.set(url, fetch(url).then((r) => {
     if (!r.ok) throw new Error(r.status);
     return r.json();
-  })).get(url);
+  }).catch((e) => { cache.delete(url); throw e; })).get(url);
 
   const pick = box.querySelector("#sim-vote");
   const out = box.querySelector("#sim-out");

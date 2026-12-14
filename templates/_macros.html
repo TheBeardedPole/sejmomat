@@ -23,7 +23,7 @@
 {% macro amendment_summary(v) -%}
 {% set a = v.amendments[0] %}
 {% if a and a.item %}
-<span class="muted"> · {{ a.item.authors | join(", ") }}{% if a.item.recommendation %} · {{ _("komisja") }}: {{ _(a.item.recommendation) }}{% endif %}</span>
+<span class="muted"> · {{ a.item.authors | join(", ") | club_label }}{% if a.item.recommendation %} · {{ _("komisja") }}: {{ _(a.item.recommendation) }}{% endif %}</span>
 <div class="snippet">{{ a.item.text | truncate(180) }}</div>
 {% endif %}
 {%- endmacro %}
@@ -95,8 +95,27 @@
 </div>
 {%- endmacro %}
 
-{% macro author_label(a) -%}
-{% if a %}{% set parts = a.label.split(": ", 1) %}{{ _(parts[0]) }}{% if parts | length > 1 %}: {{ parts[1] }}{% endif %}{% endif %}
+{#- A bill's author: "Rada Ministrów", "Posłowie: KO, PSL-TD" (each club linked to its page; independents and an
+    unknown club, which have none, as text). root: the page's path to the site's root. #}
+{% macro author_label(a, root="") -%}
+{% if a %}{% set parts = a.label.split(": ", 1) %}{{ _(parts[0]) }}{% if parts | length > 1 %}: {% for c in parts[1].split(", ") -%}
+{% if c in ("niez.", "?") %}{{ c | club_label }}{% else %}<a href="{{ root }}klub/{{ club_slug(c) }}.html">{{ c | club_label }}</a>{% endif %}{{ ", " if not loop.last }}
+{%- endfor %}{% endif %}{% endif %}
+{%- endmacro %}
+
+{# The clubs a 2023 election list's MPs sit in today, [(club, n)] from election.clubs_now:
+   "KO 154, Centrum 1, niez. 2, mandat wygasł 18"; each club linked to its page. #}
+{% macro clubs_now(clubs, root="") -%}
+{% for c, n in clubs -%}
+{% if c is none %}<span class="muted">{{ _("mandat wygasł") }} {{ n }}</span>{% elif c in ("niez.", "?") %}{{ c | club_label }} {{ n }}{% else %}<a href="{{ root }}klub/{{ club_slug(c) }}.html">{{ c | club_label }}</a> {{ n }}{% endif %}{{ ", " if not loop.last }}
+{%- endfor %}
+{%- endmacro %}
+
+{# A club's name linked to its page (klub/X.html); independents ("niez.") and unknown ("?") have no page, so
+   they stay text. label: the text if not the club's label (a full name); frag: "#wystapienia" and the like. #}
+{% macro club_link(c, root="", label=none, frag="") -%}
+{%- set text = label if label is not none else (c | club_label) %}
+{%- if not c or c in ("niez.", "?") %}{{ text }}{% else %}<a href="{{ root }}klub/{{ club_slug(c) }}.html{{ frag }}">{{ text }}</a>{% endif %}
 {%- endmacro %}
 
 {# Where a page sits: Sejmomat › section › … › this page. trail: [(href, label)] or

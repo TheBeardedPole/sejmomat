@@ -1,0 +1,10 @@
+[Unit]
+Description=Sejmomat: check every 10 minutes whether the site needs a fetch or a build
+
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=10min
+Persistent=false
+
+[Install]
+WantedBy=timers.target

@@ -41,7 +41,8 @@
   "subtitle": (([club_short(r.mp.club)] if r.mp.club else []) + (["okręg " ~ r.mp.districtName] if r.mp.districtName else []) + ([] if r.mp.active else ["mandat wygasły"])
     + [("pierwsza kadencja" if r.terms | length == 1 else POLISH_ORDINALS[r.terms | length - 1] ~ " kadencja" ~ (" od 1997" if r.terms[0] <= 3 else ""))]) | join(" · "),
   "logo": site_root ~ "static/logo-white.png",
-  "photo": "https://api.sejm.gov.pl/sejm/term" ~ TERM ~ "/MP/" ~ r.mp.id ~ "/photo",
+  "photo": site_root ~ "static/foto/oryginalne/" ~ r.mp.id ~ ".jpg",
+  "photoApi": "https://api.sejm.gov.pl/sejm/term" ~ TERM ~ "/MP/" ~ r.mp.id ~ "/photo",
   "term": {"turnout": r.turnout, "cast": r.cast, "eligible": r.eligible, "missed": r.eligible - r.cast,
            "rebels": r.rebel_count, "rebelRate": r.rebel_rate, "speeches": sp.spoken + sp.written, "questions": r.questions | length,
            "signed": r.signed | length, "signedAdopted": r.signed_adopted, "top": r.standing},
@@ -72,7 +73,7 @@
   data-scripts="{{ site_root }}static/card.js?v={{ static_version('card.js') }} {{ site_root }}static/share.js?v={{ static_version('share.js') }}"{% if preset_kind %} data-preset-kind="{{ preset_kind }}" data-preset="{{ preset }}"{% endif %}
   data-root="{{ root }}" data-site-root="{{ site_root }}"
   data-mps="{{ site_root }}api/v1/mps.json" data-clubs-api="{{ site_root }}api/v1/clubs.json" data-days="{{ site_root }}api/v1/summaries.json"
-  data-photo="https://api.sejm.gov.pl/sejm/term{{ TERM }}/MP/{id}/photo" data-logo="{{ site_root }}static/logo-white.png"
+  data-photo="{{ site_root }}static/foto/oryginalne/{id}.jpg" data-photo-api="https://api.sejm.gov.pl/sejm/term{{ TERM }}/MP/{id}/photo" data-logo="{{ site_root }}static/logo-white.png"
   data-clubs="{{ club_list | tojson | forceescape }}"
   data-labels="{{ {"day": _("Dzień głosowań"), "club": _("Klub"), "mp": _("Poseł"), "mps": _("Dwóch posłów"), "clubs": _("Dwa kluby"),
                    "pickDay": _("Dzień"), "pickClub": _("Klub"), "pickMp": _("Poseł lub posłanka"), "first": _("Pierwszy"), "second": _("Drugi"),

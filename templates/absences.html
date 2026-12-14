@@ -94,6 +94,7 @@
   <div id="sim-out"><p class="muted">{{ _("Wczytuję głosy…") }}</p></div>
 </div>
 <script type="application/json" id="sim-data">{{ absences.sim | tojson }}</script>
+<script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
 <script src="{{ site_root }}static/chamber.js?v={{ static_version('chamber.js') }}" defer></script>
 <script src="{{ site_root }}static/gdyby.js?v={{ static_version('gdyby.js') }}" defer></script>
 

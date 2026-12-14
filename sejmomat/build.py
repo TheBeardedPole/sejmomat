@@ -10,54 +10,54 @@ from functools import cache
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import absences, factions, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
+from . import absences, election, factions, mandates, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
 from .facts import facts
 from .stats import compute as compute_voting_stats
 from .config import DATA, ROOT, SITE, SITE_URL, STATIC, TEMPLATES, TERM, GA_ID
-from .i18n import LANGS, date_fmt, date_range_fmt, pct_fmt, plural_fmt, translator, ORDINALS
+from .i18n import N_, LANGS, date_fmt, date_range_fmt, pct_fmt, plural_fmt, translator, ORDINALS
 from .acts import bill_changes
 from .api_out import write_api
 from .model import anchor, law_source, load, print_meta, print_paragraphs, print_text, print_too_big, source_items
 
-VOTE_LABEL = {"Y": "za", "N": "przeciw", "A": "wstrzymał(a) się", "X": "nie głosował(a)"}
-LINE_LABEL = {"Y": "za", "N": "przeciw", "A": "wstrzymanie się"}
+VOTE_LABEL = {"Y": N_("za"), "N": N_("przeciw"), "A": N_("wstrzymał(a) się"), "X": N_("nie głosował(a)")}
+LINE_LABEL = {"Y": N_("za"), "N": N_("przeciw"), "A": N_("wstrzymanie się")}
 MAJORITY_LABEL = {
-    "SIMPLE_MAJORITY": "zwykła większość",
-    "ABSOLUTE_MAJORITY": "bezwzględna większość",
-    "ABSOLUTE_STATUTORY_MAJORITY": "bezwzględna większość ustawowej liczby posłów",
-    "MAJORITY_THREE_FIFTHS": "większość 3/5",
-    "STATUTORY_MAJORITY": "większość ustawowej liczby posłów",
+    "SIMPLE_MAJORITY": N_("zwykła większość"),
+    "ABSOLUTE_MAJORITY": N_("bezwzględna większość"),
+    "ABSOLUTE_STATUTORY_MAJORITY": N_("bezwzględna większość ustawowej liczby posłów"),
+    "MAJORITY_THREE_FIFTHS": N_("większość 3/5"),
+    "STATUTORY_MAJORITY": N_("większość ustawowej liczby posłów"),
 }
-KIND_LABEL = {"amendment": "Poprawka", "minority": "Wniosek mniejszości", "senate": "Poprawka Senatu"}
+KIND_LABEL = {"amendment": N_("Poprawka"), "minority": N_("Wniosek mniejszości"), "senate": N_("Poprawka Senatu")}
 
 
 # Votes on motions where "for" does not mean "for the bill": an explanation
 # and outcome wording per kind. Patterns are matched against the lowercased topic.
 MOTIONS = [
     ("veto", r"ponown\w* uchwaleni|wniosku o ponowne rozpatrzenie ustawy",
-     "Głosowanie nad ponownym uchwaleniem ustawy, której Prezydent odmówił podpisania: „za” oznacza odrzucenie weta i przyjęcie ustawy w dotychczasowym brzmieniu. Potrzebna jest większość 3/5 głosów przy obecności co najmniej połowy posłów. W przeciwnym razie ustawa upada.",
-     ("Weto odrzucone: ustawa uchwalona ponownie", "Weto utrzymane: ustawa upada")),
+     N_("Głosowanie nad ponownym uchwaleniem ustawy, której Prezydent odmówił podpisania: „za” oznacza odrzucenie weta i przyjęcie ustawy w dotychczasowym brzmieniu. Potrzebna jest większość 3/5 głosów przy obecności co najmniej połowy posłów. W przeciwnym razie ustawa upada."),
+     (N_("Weto odrzucone: ustawa uchwalona ponownie"), N_("Weto utrzymane: ustawa upada"))),
     ("reject_info", r"odrzuceni\w* (informacji|sprawozdania|dokumentu)",
-     "Głosowanie nad wnioskiem o odrzucenie informacji lub sprawozdania: „za” oznacza odrzucenie dokumentu, „przeciw” jego przyjęcie do wiadomości.",
-     ("Wniosek przyjęty: dokument odrzucony", "Wniosek odrzucony: dokument nie został odrzucony")),
+     N_("Głosowanie nad wnioskiem o odrzucenie informacji lub sprawozdania: „za” oznacza odrzucenie dokumentu, „przeciw” jego przyjęcie do wiadomości."),
+     (N_("Wniosek przyjęty: dokument odrzucony"), N_("Wniosek odrzucony: dokument nie został odrzucony"))),
     ("reject_bill", r"odrzuceni\w*|wniosek o odrzucenie",
-     "Głosowanie nad wnioskiem o odrzucenie projektu: „za” oznacza odrzucenie projektu i koniec prac nad nim, „przeciw”, że projekt trafia do dalszych prac.",
-     ("Wniosek przyjęty: projekt odrzucony", "Wniosek odrzucony: projekt trafia do dalszych prac")),
+     N_("Głosowanie nad wnioskiem o odrzucenie projektu: „za” oznacza odrzucenie projektu i koniec prac nad nim, „przeciw”, że projekt trafia do dalszych prac."),
+     (N_("Wniosek przyjęty: projekt odrzucony"), N_("Wniosek odrzucony: projekt trafia do dalszych prac"))),
     ("no_confidence", r"wotum nieufności",
-     "Głosowanie nad wotum nieufności: „za” oznacza poparcie dla odwołania. Konstruktywne wotum nieufności wobec rządu wymaga większości ustawowej liczby posłów (231 głosów).",
-     ("Wotum nieufności uchwalone", "Wotum nieufności nieuchwalone")),
+     N_("Głosowanie nad wotum nieufności: „za” oznacza poparcie dla odwołania. Konstruktywne wotum nieufności wobec rządu wymaga większości ustawowej liczby posłów (231 głosów)."),
+     (N_("Wotum nieufności uchwalone"), N_("Wotum nieufności nieuchwalone"))),
     ("confidence", r"wotum zaufania",
-     "Głosowanie nad wotum zaufania: „za” oznacza poparcie dla rządu.",
-     ("Wotum zaufania udzielone", "Wotum zaufania nieudzielone")),
+     N_("Głosowanie nad wotum zaufania: „za” oznacza poparcie dla rządu."),
+     (N_("Wotum zaufania udzielone"), N_("Wotum zaufania nieudzielone"))),
     ("skip_committee", r"bez (kierowania|odsyłania)|niezwłoczne przystąpienie|przejście do drugiego czytania",
-     "Głosowanie nad wnioskiem o przyspieszenie prac: „za” oznacza, że projekt od razu przechodzi do kolejnego etapu bez prac w komisji.",
-     ("Wniosek przyjęty: bez kierowania do komisji", "Wniosek odrzucony")),
+     N_("Głosowanie nad wnioskiem o przyspieszenie prac: „za” oznacza, że projekt od razu przechodzi do kolejnego etapu bez prac w komisji."),
+     (N_("Wniosek przyjęty: bez kierowania do komisji"), N_("Wniosek odrzucony"))),
     ("adjourn", r"wniosek o (przerwę|odroczenie posiedzenia|zamknięcie posiedzenia)",
-     "Wniosek formalny o przerwę, odroczenie lub zamknięcie posiedzenia: „za” oznacza przerwanie obrad.",
-     ("Wniosek przyjęty", "Wniosek odrzucony")),
+     N_("Wniosek formalny o przerwę, odroczenie lub zamknięcie posiedzenia: „za” oznacza przerwanie obrad."),
+     (N_("Wniosek przyjęty"), N_("Wniosek odrzucony"))),
     ("final", r"całością projektu",
-     "Głosowanie nad całością projektu: „za” oznacza uchwalenie ustawy lub uchwały w całości. Uchwalona ustawa trafia następnie do Senatu.",
-     ("Projekt przyjęty", "Projekt odrzucony")),
+     N_("Głosowanie nad całością projektu: „za” oznacza uchwalenie ustawy lub uchwały w całości. Uchwalona ustawa trafia następnie do Senatu."),
+     (N_("Projekt przyjęty"), N_("Projekt odrzucony"))),
 ]
 
 
@@ -71,7 +71,7 @@ def motion(v):
         return ("reject_senate",
                 "Senat zaproponował odrzucenie ustawy. „Za” oznacza odrzucenie uchwały Senatu, a więc przyjęcie ustawy; "
                 "potrzebna jest bezwzględna większość. W przeciwnym razie ustawa upada.",
-                ("Uchwała Senatu odrzucona: ustawa przyjęta", "Uchwała Senatu utrzymana: ustawa odrzucona"))
+                (N_("Uchwała Senatu odrzucona: ustawa przyjęta"), N_("Uchwała Senatu utrzymana: ustawa odrzucona")))
     for kind, pattern, note, outcomes in MOTIONS:
         if re.search(pattern, topic):
             return kind, note, outcomes
@@ -85,17 +85,17 @@ def outcome(v):
     if v["senate"] and v["amendments"]:
         # The Sejm votes on *rejecting* a Senate amendment, which needs an
         # absolute majority; otherwise the amendment stands.
-        return ("Poprawka Senatu odrzucona", "rejected") if v["passed"] else ("Poprawka Senatu przyjęta", "adopted")
+        return (N_("Poprawka Senatu odrzucona"), "rejected") if v["passed"] else (N_("Poprawka Senatu przyjęta"), "adopted")
     if v["amendments"]:
         minority = all(a["kind"] == "minority" for a in v["amendments"])
         plural = len(v["amendments"]) > 1
-        noun, yes, no = {
-            (False, False): ("Poprawka", "przyjęta", "odrzucona"),
-            (False, True): ("Poprawki", "przyjęte", "odrzucone"),
-            (True, False): ("Wniosek mniejszości", "przyjęty", "odrzucony"),
-            (True, True): ("Wnioski mniejszości", "przyjęte", "odrzucone"),
+        yes, no = {
+            (False, False): (N_("Poprawka przyjęta"), N_("Poprawka odrzucona")),
+            (False, True): (N_("Poprawki przyjęte"), N_("Poprawki odrzucone")),
+            (True, False): (N_("Wniosek mniejszości przyjęty"), N_("Wniosek mniejszości odrzucony")),
+            (True, True): (N_("Wnioski mniejszości przyjęte"), N_("Wnioski mniejszości odrzucone")),
         }[(minority, plural)]
-        return (f"{noun} {yes}", "adopted") if v["passed"] else (f"{noun} {no}", "rejected")
+        return (yes, "adopted") if v["passed"] else (no, "rejected")
     return ("Przyjęto", "adopted") if v["passed"] else ("Odrzucono", "rejected")
 
 
@@ -188,6 +188,10 @@ def build_context():
         for mp in (v["proposer"] or {}).get("mps", []):
             signed[mp].append(v)
 
+    # the 2023 election: votes, place on the list (sejmomat/election.py, data/election_2023.json)
+    elections = election.figures(mps.values())
+    # seats taken up during the term: whose, and why it fell vacant (sejmomat/mandates.py)
+    seat_changes = mandates.figures(mps.values())
     mp_rows = []
     for mp_id, st in stats.items():
         m = mps.get(mp_id, {"id": mp_id, "firstLastName": f"Poseł #{mp_id}", "club": "?"})
@@ -205,6 +209,8 @@ def build_context():
                           "total": c["Y"] + c["N"] + c["A"] + c["X"]}
                          for s, c in sorted(st["sittings"].items(), reverse=True)],
             "switches": sum(1 for h in history.get(mp_id, [])[1:] if not h.get("rename")),
+            "election": elections.get(mp_id),
+            "mandate": seat_changes.get(mp_id, {}),
         })
     mp_rows.sort(key=lambda r: r["mp"]["firstLastName"].split()[-1])
 
@@ -590,6 +596,9 @@ def build_context():
                      "simFactions": {"of": sim_factions, "names": faction_names}},
         "predict": predict,
         "mps": mps, "clubs": clubs, "sittings": sittings, "by_id": by_id,
+        # the 41 constituencies with their 2023 lists and candidates (okreg/N.html, okregi.html)
+        "districts": election.districts(mps.values(), places.by_district()),
+        "election_lists": election.lists(mps.values()),
         "mp_rows": mp_rows, "mp_by_id": {r["mp"]["id"]: r for r in mp_rows}, "top_words": top_words, "gov_roles": gov_roles, "gov_people": gov_people,
         "club_rows": club_rows, "club_slug": club_slug, "professions": profession_table(mp_rows),
         "adopted": adopted, "proposers": proposers, "mp_proposers": mp_proposers,
@@ -661,10 +670,10 @@ def proposer(v, mp_ids):
     (minority motions), using each MP's club at the time of the vote.
     """
     if v["senate"]:
-        return {"label": "Senat", "clubs": {"Senat"}, "mps": []}
+        return {"label": N_("Senat"), "clubs": {"Senat"}, "mps": []}
     authors = [x for a in v["amendments"] if a["item"] for x in a["item"]["authors"]]
     if not authors:
-        return {"label": "(nieustalony)", "clubs": {"(nieustalony)"}, "mps": []}
+        return {"label": N_("(nieustalony)"), "clubs": {"(nieustalony)"}, "mps": []}
     clubs, mps, other = set(), [], []
     for piece in re.split(r",\s*", ", ".join(authors)):
         club = None
@@ -893,7 +902,7 @@ def build_questions(mp_rows, club_rows, club_at):
     }
 
 
-COMMITTEE_TYPE = {"STANDING": "stała", "EXTRAORDINARY": "nadzwyczajna", "INVESTIGATIVE": "śledcza"}
+COMMITTEE_TYPE = {"STANDING": N_("stała"), "EXTRAORDINARY": N_("nadzwyczajna"), "INVESTIGATIVE": N_("śledcza")}
 
 
 def build_committees(mp_rows, bill_of_print, bill_by_root):
@@ -1033,7 +1042,7 @@ def build_clubs(clubs, mps, by_id, mp_rows):
             key=lambda r: r["mp"]["firstLastName"].split()[-1],
         )
         rows.append({
-            "id": club, "slug": club_slug(club), "name": clubs.get(club, club),
+            "id": club, "slug": club_slug(club), "name": clubs.get(club, social.club_label(club)),
             "votes": st["votes"], "first": st["first"], "last": st["last"],
             "cohesion": sum(st["shares"]) / len(st["shares"]) if st["shares"] else 0,
             "split": st["split"], "rebellions": st["rebellions"],
@@ -1117,9 +1126,12 @@ def _env(lang):
     )
     t = translator(lang)
     env.filters["date_pl"] = date_fmt(lang)
+    env.filters["lower_first"] = lambda s: s[:1].lower() + s[1:] if s else s   # "Zmarł" mid-sentence
     env.filters["pct"] = pct_fmt(lang)
     env.filters["date_range"] = date_range_fmt(lang)
     env.filters["plural"] = plural_fmt(lang)
+    # 45171 -> "45 171" (a non-breaking space, as Polish writes it), "45,171" in English
+    env.filters["num"] = lambda n: f"{n:,}".replace(",", "\u00a0" if lang == "pl" else ",")
     env.filters["groupby_consecutive"] = groupby_consecutive
     env.filters["agenda_json"] = agenda_json
     env.filters["tag_slug"] = tag_slug
@@ -1129,11 +1141,12 @@ def _env(lang):
     env.filters["ordinal"] = (lambda n: ORDINALS[n - 1] if n <= len(ORDINALS) else f"{n}.") if lang == "pl" else \
         (lambda n: ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"][n - 1] if n <= 10 else f"{n}th")
     env.filters["cap"] = lambda s: s[:1].upper() + s[1:] if s else s   # "minister zdrowia" -> "Minister zdrowia"
-    env.filters["who"] = lambda name: t(name) if name in ("Senat", "(nieustalony)") else name
+    env.filters["who"] = lambda name: t(name) if name in ("Senat", "(nieustalony)") else social.club_label(name)
+    env.filters["club_label"] = social.club_label   # "RozwojPlus" -> "Rozwój Plus", for text, not addresses
     env.globals.update(
-        _=t, lang=lang, SITE_URL=SITE_URL, asset_version=asset_version(),
+        _=t, N_=N_, lang=lang, SITE_URL=SITE_URL, asset_version=asset_version(),
         sitting_name=sitting_name(lang), term_name=f"{TERM}. kadencja" if lang == "pl" else f"{TERM}th term",
-        anchor=anchor, source_items=source_items, print_paragraphs=print_paragraphs, print_too_big=print_too_big, consultation_url=consultation_url,
+        anchor=anchor, club_slug=club_slug, source_items=source_items, print_paragraphs=print_paragraphs, print_too_big=print_too_big, consultation_url=consultation_url,
         field_names=lambda tr: {n: tr(n) for n in professions.ORDER},
         education_names=lambda tr: {n: tr(n) for n in professions.EDUCATION},
         degree_names=lambda tr: {n: tr(n) for n in schools.DEGREES + [schools.NONE]},
@@ -1141,7 +1154,7 @@ def _env(lang):
         VOTE_LABEL=VOTE_LABEL, LINE_LABEL=LINE_LABEL, MAJORITY_LABEL=MAJORITY_LABEL, KIND_LABEL=KIND_LABEL,
         print_url=print_url, pdf_url=pdf_url, act_url=act_url, TERM=TERM,
         post_weight=social.weight, POST_LIMIT=social.LIMIT, CARD_DIR=social.CARD_DIR,
-        static_version=static_version, club_short=social.club_short, transcript_url=committees.transcript_url,
+        static_version=static_version, club_short=social.club_short, CLUB_LABEL=social.CLUB_LABEL, transcript_url=committees.transcript_url,
         QUESTIONS_SHOWN=QUESTIONS_SHOWN, GA_ID=GA_ID, POLISH_ORDINALS=ORDINALS,
     )
     return env, t
@@ -1152,8 +1165,11 @@ def _pages(ctx):
     yield "index.html", "index.html", {}
     yield "sittings.html", "posiedzenia.html", {}
     yield "bills.html", "ustawy.html", {}
-    yield "mps.html", "poslowie.html", {"places": places.by_district()}
+    yield "mps.html", "poslowie.html", {"places": places.by_district(), "population": places.population()}
     yield "clubs.html", "kluby.html", {}
+    yield "districts.html", "okregi.html", {}
+    for d in ctx["districts"]:
+        yield "district.html", f"okreg/{d['num']}.html", {"d": d}
     yield "amendments.html", "poprawki.html", {}
     yield "pending.html", "poprawki-oczekujace.html", {}
     yield "frozen.html", "zamrazarka.html", {}
@@ -1409,7 +1425,7 @@ def run():
         (SITE / "dane" / "debaty" / f"{root}.json").write_text(
             json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (SITE / "dane" / "poslowie.json").write_text(json.dumps(
-        {m["id"]: m["firstLastName"] for m in ctx["mps"].values()}, ensure_ascii=False, separators=(",", ":")))
+        {m["id"]: m["firstLastName"] for m in ctx["mps"].values()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # The MP tier list (tierlista.html, static/tierlist.js): the sitting MPs with what its filters use.
     # Ages are worked out in the browser from the birth date; terms are those served since 1997 and this one.
@@ -1427,7 +1443,7 @@ def run():
     # Kompas sejmowy (kompas.html, static/kompas.js, sejmomat/kompas.py): questions, clubs' and MPs' positions.
     from . import kompas
     district_names = {r["mp"]["districtNum"]: r["mp"].get("districtName") or "" for r in ctx["mp_rows"] if r["mp"].get("districtNum")}
-    compass = kompas.build(ctx, places.by_district(), district_names)
+    compass = kompas.build(ctx, places.by_district(), district_names, places.population())
     if compass:
         for name, doc in zip(("kompas.json", "kompas-bezrobotni.json"), compass):
             doc["term"] = TERM   # for the MP photo on the image to share

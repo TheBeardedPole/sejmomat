@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% set page_title %}{% block title %}{{ _("Głosowania w Sejmie: pokazane jak należy.") }}{% endblock %}{% endset %}
-{% set page_desc %}{% filter striptags | trim | truncate(300) %}{% block description %}{{ _("Domyślny opis") }}{% endblock %}{% endfilter %}{% endset %}
+{% set page_desc %}{% filter striptags | trim | truncate(300) %}{% block description %}{{ _("Każde głosowanie w Sejmie powiązane z poprawką, której dotyczy: pełna treść, zgłaszający, rekomendacja komisji i wynik w podziale na kluby.") }}{% endblock %}{% endfilter %}{% endset %}
 <title>{{ page_title | trim }} · Sejmomat</title>
 <meta name="description" content="{{ page_desc }}">
 {% if SITE_URL %}
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#1d5fc4">
 {% if GA_ID %}<meta name="sejmomat-ga" content="{{ GA_ID }}">{% endif %}
-<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("sejmomat-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>window.CLUB_LABEL={{ CLUB_LABEL | tojson }};document.documentElement.classList.add("js");try{var t=localStorage.getItem("sejmomat-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="{{ site_root }}static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{{ site_root }}favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="{{ site_root }}static/apple-touch-icon.png">

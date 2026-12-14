@@ -2,16 +2,17 @@
 signatures on the print ("(-) Jan Kowalski")."""
 import re
 from collections import Counter
+from .i18n import N_
 
 # (title pattern, kind, label). Labels are Polish; the site translates them.
 _KINDS = [
-    (r"^Rządowy projekt", "government", "Rada Ministrów"),
-    (r"^Poselski projekt", "mps", "Posłowie"),
-    (r"^Senacki projekt", "senate", "Senat"),
-    (r"^Obywatelski projekt", "citizens", "Obywatele (inicjatywa obywatelska)"),
-    (r"^Komisyjny projekt", "committee", "Komisja sejmowa"),
-    (r"^Przedstawiony przez Prezydenta", "president", "Prezydent RP"),
-    (r"^Przedstawiony przez Prezydium Sejmu", "presidium", "Prezydium Sejmu"),
+    (r"^Rządowy projekt", "government", N_("Rada Ministrów")),
+    (r"^Poselski projekt", "mps", N_("Posłowie")),
+    (r"^Senacki projekt", "senate", N_("Senat")),
+    (r"^Obywatelski projekt", "citizens", N_("Obywatele (inicjatywa obywatelska)")),
+    (r"^Komisyjny projekt", "committee", N_("Komisja sejmowa")),
+    (r"^Przedstawiony przez Prezydenta", "president", N_("Prezydent RP")),
+    (r"^Przedstawiony przez Prezydium Sejmu", "presidium", N_("Prezydium Sejmu")),
 ]
 _SIGNATURE_RE = re.compile(
     r"\(\s*[-–—]\s*\)\s*([A-ZĄĆĘŁŃÓŚŹŻ][\wąćęłńóśźż]+(?:[ -]+[A-ZĄĆĘŁŃÓŚŹŻ][\wąćęłńóśźż-]+){1,4})"

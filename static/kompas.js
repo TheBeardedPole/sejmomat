@@ -4,7 +4,9 @@
 // Three nested lengths: tier 1 = the first 30 questions, 2 = 60, 3 = 100; 9 = the 2027 budget amendments;
 // 8 = "dla bezrobotnych", every substantive vote (dane/kompas-bezrobotni.json, loaded when picked). Answers are kept in this
 // browser (localStorage "sejmomat-kompas") and can be shared as a link (#k=<length><one letter a question>);
-// nothing is sent to the server.
+// nothing is sent to the server unless the reader asks to keep them on their account (Google sign-in, the
+// Sejmowa liga's account: server/fantasy.php ?a=kompas); from then on each change is saved there too and the
+// newer copy (state.t, ms of the last change) wins when the page opens.
 (() => {
   const root = document.getElementById("kompas");
   if (!root) return;
@@ -12,6 +14,19 @@
   const body = root.querySelector(".kp-body");
   const status = root.querySelector(".kp-status");
   const KEY = "sejmomat-kompas";
+  // "Moja antyteza" in place of "Arcywróg" / "Arcywrogini", the reader's choice at the end of the result, kept in
+  // this browser. The labels come from the page (compass.html); the Polish ones stand in until it is rebuilt.
+  const ANTI_KEY = "sejmomat-kompas-antyteza";
+  let anti = false;
+  try { anti = localStorage.getItem(ANTI_KEY) === "1"; } catch { /* the default */ }
+  const A = {
+    word: L.antiWord || "Antyteza", line: L.antiLine || "Moja antyteza: {mp} ({club}), zgodność {pct}.",
+    lineLink: L.antiLineLink || "Antyteza: {mp} ({club}), zgodność {pct}.", img: L.antiImg || "MOJA ANTYTEZA",
+    share: L.shareTextAnti || "W Sejmie siedzę obok: {mp} ({club}). Moja antyteza: {foe} ({foeClub}). Sprawdź, gdzie Ty usiądziesz:",
+    hall: L.hallNoteAnti || "Ramka to Twoje miejsce, przerywana czerwona ramka to Twoja antyteza: poseł, który głosował najrzadziej tak jak Ty. Im mocniejszy kolor fotela, tym częściej poseł głosował tak jak Ty.",
+    note: L.foeNote || "To tylko zabawa – arcywróg jest dla heheszków. Nie bierzcie tego na poważnie.",
+    toAnti: L.toAnti || "Zamiast „Arcywróg” pisz „Moja antyteza”", toFoe: L.toFoe || "Wróć do „Arcywróg”",
+  };
   const SITE = root.dataset.root || "";
   const h = (tag, props = {}, children = []) => {
     const node = Object.assign(document.createElement(tag), props);
@@ -39,7 +54,9 @@
   const blank = () => ({ len: null, answers: {}, imp: {}, i: 0, done: false });
   const save = () => {
     if (fromLink) return;
+    state.t = Date.now();
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage unavailable: answers last for this visit */ }
+    account.changed();
   };
   // a length's questions: the nested versions (1-3) take every tier up to theirs; the budget set (BUDGET) is its own list
   const BUDGET = 9;
@@ -48,7 +65,7 @@
   const LONG = 8;
   const questionsFor = (len) => (len === BUDGET ? data.budget.map((id) => data.questions[idx.get(id)])
     : len === LONG ? data.long.map((id) => data.questions[idx.get(id)])
-    : SITTING(len) ? (data.sittings || []).find((d) => d.sitting === len).ids.map((id) => data.questions[idx.get(id)])
+    : SITTING(len) ? ((data.sittings || []).find((d) => d.sitting === len)?.ids || []).map((id) => data.questions[idx.get(id)])
     : data.questions.filter((q) => q.tier <= len));
   const set = () => questionsFor(state.len);
   // answers needed for a result: 5, or every question of a smaller set (a sitting's)
@@ -92,15 +109,121 @@
   };
 
   // ---- towns (as on the MP list: static/app.js placeIndex) ----
-  const placeIndex = (places) => {
+  // the town named exactly first, then those whose name begins with it (Biała Podlaska before
+  // Bielsko-Biała), then the bigger towns ("Opol": Opole before Opole Lubelskie)
+  const placeIndex = (places, population) => {
     const entries = Object.entries(places || {}).flatMap(([num, names]) => names.map((name) => ({ num: Number(num), name, words: fold(name).split(/[\s-]+/), full: fold(name) })));
+    const people = (e) => (population || {})[e.name] || 0;
     return (q) => {
       q = fold(q.trim());
       if (q.length < 4) return [];
       const whole = entries.filter((e) => e.full === q || e.words.includes(q));
-      return whole.length ? whole : entries.filter((e) => e.full.startsWith(q) || e.words.some((w) => w.startsWith(q)));
+      const hits = whole.length ? whole : entries.filter((e) => e.full.startsWith(q) || e.words.some((w) => w.startsWith(q)));
+      return hits.sort((a, b) => (a.full !== q) - (b.full !== q) || !a.full.startsWith(q) - !b.full.startsWith(q) ||
+        people(b) - people(a) || a.name.localeCompare(b.name, "pl"));
     };
   };
+
+  // ---- the account: answers kept on the Sejmowa liga's account (Google sign-in), only once the reader asks ----
+  // Answers can reveal political views (GDPR art. 9), so saving needs explicit consent: a ticked box in the bar,
+  // sent with the saves (the server will not start keeping answers without it, and records its version and date).
+  // A consent given before signing in waits in sessionStorage for the return from Google.
+  const CONSENT = "kompas-1", CONSENT_KEY = "sejmomat-kompas-zgoda";
+  const account = (() => {
+    const API = root.dataset.account;
+    let consent = false;    // given on this page (or just before signing in)
+    const bar = h("div", { className: "kp-account" });
+    bar.hidden = true;
+    root.insertBefore(bar, body);
+    let me = null;          // ?a=kompas: {configured, user, saved}
+    let on = false;         // saving to the account (the account holds a copy, or the reader just asked)
+    let timer = null, busy = false, again = false;
+    const call = async (method, payload, keepalive = false) => {
+      const r = await fetch(`${API}?a=kompas`, method === "GET" ? { credentials: "same-origin" } : {
+        method: "POST", credentials: "same-origin", keepalive, headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+      });
+      const json = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(json.error || L.accountFail);
+      return json;
+    };
+    const push = async () => {
+      clearTimeout(timer); timer = null;
+      if (!on || fromLink) return;
+      if (busy) { again = true; return; }
+      busy = true;
+      try { await call("POST", { state, consent: consent ? CONSENT : undefined }); me.saved = { state: { ...state }, t: state.t }; draw(); }
+      catch { status.textContent = L.accountFail; }
+      busy = false;
+      if (again) { again = false; push(); }
+    };
+    // the consent box: what is kept, where, that it can show political views, how to withdraw; nothing goes out unticked
+    const askConsent = (signIn) => {
+      bar.replaceChildren();
+      const tick = h("input", { type: "checkbox" });
+      const go = h("button", { type: "button", className: "btn", textContent: signIn ? L.consentGoSignIn : L.consentGo, disabled: true });
+      tick.onchange = () => { go.disabled = !tick.checked; };
+      go.onclick = () => {
+        if (!tick.checked) return;
+        consent = true;
+        window.smTrack?.("kompas_account", { ui_action: signIn ? "sign_in" : "save" });
+        if (signIn) {
+          save();
+          try { sessionStorage.setItem(CONSENT_KEY, CONSENT); } catch { /* without it the reader confirms again after signing in */ }
+          location.href = `${API}?a=login&back=kompas`;
+        } else { on = true; push(); }
+      };
+      const no = h("button", { type: "button", className: "btn2", textContent: L.consentCancel });
+      no.onclick = draw;
+      bar.append(h("div", { className: "kp-consent" }, [
+        h("p", {}, [L.consentText, " ", h("a", { href: root.dataset.privacy, target: "_blank", rel: "noopener", textContent: L.consentPrivacy })]),
+        h("label", { className: "kp-imp" }, [tick, L.consentBox]),
+        h("div", { className: "kp-actions" }, [go, no]),
+      ]));
+      tick.focus();
+    };
+    const draw = () => {
+      bar.replaceChildren();
+      bar.hidden = !API || !me || !me.configured || fromLink;
+      if (bar.hidden) return;
+      if (!me.user) {
+        const go = h("button", { type: "button", className: "btn2", textContent: L.accountSignIn });
+        go.onclick = () => askConsent(true);
+        bar.append(h("span", { textContent: L.accountPitch }), go);
+      } else if (!on) {
+        const keep = h("button", { type: "button", className: "btn2", textContent: L.accountSave });
+        keep.onclick = () => askConsent(false);
+        bar.append(h("span", { textContent: me.user.nick ? fmt(L.accountSignedNick, { nick: me.user.nick }) : L.accountSigned }), keep);
+      } else {
+        const off = h("button", { type: "button", className: "btn2", textContent: L.accountRemove });
+        off.onclick = async () => {
+          if (!confirm(L.accountRemoveConfirm)) return;
+          try { await call("POST", { state: null }); on = false; me.saved = null; draw(); status.textContent = L.accountRemoved; }
+          catch { status.textContent = L.accountFail; }
+        };
+        bar.append(h("span", { textContent: me.user.nick ? fmt(L.accountOnNick, { nick: me.user.nick }) : L.accountOn }), off);
+      }
+    };
+    return {
+      // asked once as the page opens; resolves with the account's copy when it is newer than this browser's
+      load: async () => {
+        if (!API) return null;
+        const q = new URLSearchParams(location.search), ask = q.get("konto");
+        if (ask) { q.delete("konto"); history.replaceState(null, "", location.pathname + (q.toString() ? `?${q}` : "") + location.hash); }
+        if (ask === "failed") status.textContent = L.accountLoginFailed;
+        let given = null;
+        try { given = sessionStorage.getItem(CONSENT_KEY); sessionStorage.removeItem(CONSENT_KEY); } catch { /* none */ }
+        consent = ask === "zapisz" && given === CONSENT;
+        try { me = await call("GET"); } catch { return null; }
+        on = !!(me.user && (me.saved || consent));
+        return { newer: me.saved?.state, ask: me.user ? ask : null };
+      },
+      sync: () => { if (on && (!me.saved || me.saved.t !== state.t)) push(); },
+      draw,
+      changed: () => { if (on) { clearTimeout(timer); timer = setTimeout(push, 1500); } },
+      flush: () => { if (timer && on && !fromLink) { clearTimeout(timer); timer = null; call("POST", { state, consent: consent ? CONSENT : undefined }, true).catch(() => {}); } },
+    };
+  })();
+  addEventListener("pagehide", () => account.flush());
 
   // ---- views ----
   const start = () => {
@@ -268,11 +391,12 @@
       body.append(h("p", { className: "kp-seat" }, line));
     }
     if (foe) {
-      body.append(h("p", { className: "kp-seat kp-foe" }, rich(fromLink ? (foe.f ? L.foeLineLinkF : L.foeLineLinkM) : foe.f ? L.foeLineF : L.foeLineM,
-        { mp: foe.n, club: clubName(foe.c), pct: `${Math.round(foe.pct * 100)}%` })));
+      const tpl = anti ? (fromLink ? A.lineLink : A.line) : fromLink ? (foe.f ? L.foeLineLinkF : L.foeLineLinkM) : foe.f ? L.foeLineF : L.foeLineM;
+      body.append(h("p", { className: "kp-seat kp-foe" }, rich(tpl, { mp: foe.n, club: clubName(foe.c), pct: `${Math.round(foe.pct * 100)}%` })));
+      if (!anti) body.append(h("p", { className: "muted kp-note kp-foe-note", textContent: A.note }));   // the note is about the arcywróg
     }
     const hallBox = h("div", { className: "kp-hall" });
-    body.append(hallBox, h("p", { className: "muted kp-note", textContent: L.hallNote }));
+    body.append(hallBox, h("p", { className: "muted kp-note", textContent: anti ? A.hall : L.hallNote }));
     loadPlan().then((p) => {
       if (!p) { hallBox.remove(); return; }
       hallBox.replaceChildren(hallSvg(p, scores, info, best, foe, detail));
@@ -293,7 +417,7 @@
     const getFile = () => filePromise ??= blobFile().catch(() => null);
     const canCopyImage = !!(navigator.clipboard?.write && window.ClipboardItem);
     if (navigator.share || canCopyImage) getFile();
-    const text = () => best && foe ? fmt(foe.f ? L.shareTextF : L.shareTextM, { mp: best.n, club: clubName(best.c), foe: foe.n, foeClub: clubName(foe.c) }) : L.shareTextPlain;
+    const text = () => best && foe ? fmt(anti ? A.share : foe.f ? L.shareTextF : L.shareTextM, { mp: best.n, club: clubName(best.c), foe: foe.n, foeClub: clubName(foe.c) }) : L.shareTextPlain;
     if (navigator.share) {
       const nat = h("button", { type: "button", className: "btn", textContent: L.shareNative });
       nat.onclick = async () => {
@@ -365,7 +489,7 @@
     const town = h("input", { type: "search", className: "kp-town", placeholder: L.townPlaceholder });
     town.setAttribute("aria-label", L.townTitle);
     const townOut = h("div");
-    const find = placeIndex(data.places);
+    const find = placeIndex(data.places, data.population);
     town.oninput = () => {
       const hits = find(town.value);
       townOut.replaceChildren();
@@ -429,6 +553,19 @@
       fromLink = false; state = blank(); save(); history.replaceState(null, "", location.pathname); status.textContent = ""; start();
     };
     act.append(again);
+    // "Arcywróg" or "Moja antyteza": the whole result (and the image) switches, the reader stays where they are
+    if (foe) {
+      const sw = h("button", { type: "button", className: "btn2", textContent: anti ? A.toFoe : A.toAnti });
+      sw.onclick = () => {
+        anti = !anti;
+        try { localStorage.setItem(ANTI_KEY, anti ? "1" : "0"); } catch { /* this visit only */ }
+        const y = scrollY;
+        results();
+        scrollTo(0, y);
+        window.smTrack?.("kompas_foe_word", { ui_value: anti ? "antyteza" : "arcywrog" });
+      };
+      act.append(sw);
+    }
     body.append(act);
   };
   // a result opened from a link becomes the reader's own once they carry on with it
@@ -445,13 +582,8 @@
   // ---- the hall: the reader seated beside the MP who voted most like them ----
   let plan;
   const loadPlan = () => plan ??= fetch(root.dataset.sala).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  // the plan's geometry at a given width (the screen's SVG and the image share it)
-  const geom = (p, W, padX, padTop, padBottom) => {
-    const xs = p.seats.map((s) => s[0]), ys = p.seats.map((s) => s[1]);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const unit = (W - 2 * padX) / (x1 - x0);
-    return { X: (x) => padX + (x - x0) * unit, Y: (y) => padTop + (y - y0) * unit / p.aspect, H: Math.round((y1 - y0) * unit / p.aspect + padTop + padBottom) };
-  };
+  // the plan's geometry at a given width (static/hall.js; the screen's SVG and the image share it)
+  const geom = (p, W, padX, padTop, padBottom) => SejmHall.geometry(p, { width: W, padX, padTop, padBottom });
   // a seat's strength: how often its MP voted like the reader, stretched between the lowest and highest
   // agreement in the hall so the difference shows; an MP with too few questions in common stays faint
   const shader = (scores) => {
@@ -475,13 +607,13 @@
   document.addEventListener("pointerdown", (e) => { lastPointer = e.pointerType; if (!tip.contains(e.target) && !e.target.closest?.(".kp-hall-plan a")) hideTip(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
   const showTip = (a, m, d, mark, withLink) => {
-    const rows = [h("b", { textContent: m.n }), h("span", { className: "muted", textContent: clubName(m.c) })];
+    const rows = [h("strong", { textContent: m.n }), h("span", { className: "muted", textContent: clubName(m.c) })];
     if (mark) rows.unshift(h("span", { className: `kp-tip-mark ${mark[0]}`, textContent: mark[1] }));
     rows.push(d ? h("span", {}, [h("strong", { textContent: `${Math.round(d.pct * 100)}%` }), ` ${L.tipAgree} · ${fmt(L.basis, { n: d.cnt })}`])
       : h("span", { className: "muted", textContent: L.tipFew }));
     if (d && d.rank) rows.push(h("span", { className: "muted", textContent: fmt(L.tipRank, { rank: d.rank, of: d.of }) }));
     if (withLink) rows.push(h("a", { href: a.getAttribute("href"), textContent: L.tipLink }));
-    tip.replaceChildren(...rows);
+    tip.replaceChildren(SejmHall.card(Number(a.dataset.mp), rows));
     tip.classList.toggle("open", withLink);
     tip.hidden = false;
     const r = a.getBoundingClientRect(), w = tip.offsetWidth, hgt = tip.offsetHeight;
@@ -491,15 +623,19 @@
     tipFor = a;
   };
   const hallSvg = (p, scores, info, best, foe, detail = new Map()) => {
-    const W = 1000, G = geom(p, W, 16, 40, 16), shade = shader(scores);
-    const g = svg("svg", { viewBox: `0 0 ${W} ${G.H}`, class: "kp-hall-plan", role: "img", "aria-label": L.hallTitle });
-    for (const [x, y, id] of p.seats) {
-      const mp = id ? Number(id) : null, m = mp && info.get(mp);
-      const r = svg("rect", { x: (G.X(x) - SEAT / 2).toFixed(1), y: (G.Y(y) - SEAT / 2).toFixed(1), width: SEAT, height: SEAT, rx: 3 });
-      if (!m) { r.setAttribute("class", "free"); g.append(r); continue; }
+    // the seats and the rostrum (static/hall.js), 40 on top for the "Ty" label over a front seat; each MP's seat a link
+    const shade = shader(scores);
+    const { svg: g, rects, G } = SejmHall.draw(p, { padTop: 40, size: SEAT, className: "kp-hall-plan", label: L.hallTitle,
+      rostrumLabel: L.rostrum, has: (mp) => info.has(mp) });
+    for (const r of rects) {
+      if (!r.dataset.mp) continue;
+      const mp = Number(r.dataset.mp), m = info.get(mp);
       r.style.fill = clubVar(m.c);
       r.style.fillOpacity = shade(mp);
-      const a = svg("a", { href: `${SITE}posel/${mp}.html`, "aria-label": m.n }, [r]);
+      const a = svg("a", { href: `${SITE}posel/${mp}.html`, "aria-label": m.n });
+      a.dataset.mp = mp;
+      r.replaceWith(a);
+      a.append(r);
       const mark = best && mp === best.i ? ["you", L.you] : foe && mp === foe.i ? ["foe", foeWord(foe)] : null;
       const show = (link) => showTip(a, m, detail.get(mp), mark, link);
       a.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") show(false); });
@@ -511,18 +647,19 @@
         e.preventDefault();
         show(true);
       });
-      g.append(a);
     }
     // a marked seat: a ring and a label on a pill, above the seat (the nemesis's below, so the two never meet)
     const mark = (m, label, colour, cls, above) => {
       const s = m && seatOf(p, m.i);
       if (!s) return;
       const cx = G.X(s[0]), cy = G.Y(s[1]);
-      const up = above ? cy > 44 : cy > G.H - 30, ty = up ? cy - 22 : cy + 34;
       const w = label.length * 8 + 18;
+      const up = above ? cy > 44 : cy > G.H - 34 * G.rostrum.s - 30 || clearsRostrum(G, cx, cy + 34, w), ty = up ? cy - 22 : cy + 34;
       g.append(svg("g", { class: cls }, [
-        svg("rect", { x: cx - SEAT / 2 - 5, y: cy - SEAT / 2 - 5, width: SEAT + 10, height: SEAT + 10, rx: 6, fill: "none", stroke: colour, "stroke-width": 4, ...(cls === "foe" ? { "stroke-dasharray": "4 3" } : {}) }),
-        svg("rect", { x: cx - w / 2, y: ty - 15, width: w, height: 21, rx: 10.5, fill: colour }),
+        // colours inline: the plan's own rule for its seats (.sala-plan rect) would outrank attributes
+        svg("rect", { x: cx - SEAT / 2 - 5, y: cy - SEAT / 2 - 5, width: SEAT + 10, height: SEAT + 10, rx: 6,
+          style: `fill: none; stroke: ${colour}; stroke-width: 4${cls === "foe" ? "; stroke-dasharray: 4 3" : ""}` }),
+        svg("rect", { x: cx - w / 2, y: ty - 15, width: w, height: 21, rx: 10.5, style: `fill: ${colour}; stroke: none` }),
         svg("text", { x: cx, y: ty, "text-anchor": "middle" }, document.createTextNode(label)),
       ]));
     };
@@ -530,8 +667,10 @@
     mark(best, L.you, "var(--accent)", "you", true);
     return g;
   };
+  // a label at (cx, y), w wide, would cover the rostrum (static/hall.js) under the front rows' middle
+  const clearsRostrum = (G, cx, y, w) => Math.abs(cx - G.rostrum.cx) < 75 * G.rostrum.s + w / 2 && y > G.rostrum.cy - 30 * G.rostrum.s;
   // the MP who voted least like the reader: arcywróg or arcywrogini by the MP's first name (the build's "f")
-  const foeWord = (m) => (m.f ? L.foeF : L.foeM);
+  const foeWord = (m) => (anti ? A.word : m.f ? L.foeF : L.foeM);
   const clubName = (c) => (data.clubs.find((k) => k.id === c) || { name: c === "niez." ? L.independent : c }).name;
   // text with its {fields} in bold
   const rich = (tpl, vars) => tpl.split(/(\{\w+\})/).filter(Boolean).map((part) => {
@@ -575,7 +714,9 @@
     const CARD = 230, FOE = r.foe ? 56 : 0, H = G.H + 24 + CARD + FOE + 40 + FOOT;
     const term = data.term || 10;
     const [photo, logo] = await Promise.all([
-      r.best ? loadImg(`https://api.sejm.gov.pl/sejm/term${term}/MP/${r.best.i}/photo-mini`, true) : null,
+      // the site's copy of the photo (static/foto, also while the Sejm's API is down), else the API's
+      r.best ? loadImg(`${SITE}${document.documentElement.lang === "en" ? "../" : ""}static/foto/oryginalne/${r.best.i}.jpg`, false)
+        .then((img) => img || loadImg(`https://api.sejm.gov.pl/sejm/term${term}/MP/${r.best.i}/photo-mini`, true)) : null,
       loadImg(`${SITE}${document.documentElement.lang === "en" ? "../" : ""}static/logo-white.png`, false),
     ]);
     const c = Object.assign(document.createElement("canvas"), { width: W, height: H });
@@ -599,10 +740,11 @@
       d.strokeStyle = colour; d.lineWidth = 5; d.setLineDash(dashed ? [6, 4] : []);
       d.beginPath(); d.roundRect(cx - seat / 2 - 6, cy - seat / 2 - 6, seat + 12, seat + 12, 7); d.stroke(); d.setLineDash([]);
       d.font = font(800, 24);
-      const tw = d.measureText(label).width + 28, ty = above ? cy - 30 : cy + 52;
+      const tw = d.measureText(label).width + 28, ty = above || clearsRostrum(G, cx, cy + 52, tw) ? cy - 30 : cy + 52;
       d.fillStyle = colour; d.beginPath(); d.roundRect(cx - tw / 2, ty - 26, tw, 36, 18); d.fill();
       d.fillStyle = "#ffffff"; d.textAlign = "center"; d.fillText(label, cx, ty); d.textAlign = "left";
     };
+    SejmHall.drawRostrum(d, G, { colour: C.muted, label: L.rostrum, font: font(600, Math.round(15 * G.rostrum.s)) });
     marker(r.foe, r.foe ? foeWord(r.foe) : "", v("--n"), false, true);
     marker(r.best, L.imgYou, C.accent, true, false);   // the image speaks as the reader ("Ja"), the page to them ("Ty")
     // the MP beside the reader, and the closest clubs
@@ -638,7 +780,7 @@
       d.fillStyle = C.surface; d.strokeStyle = C.line; d.lineWidth = 2;
       d.beginPath(); d.roundRect(PAD, fy, W - 2 * PAD, 44, 12); d.fill(); d.stroke();
       d.fillStyle = v("--n"); d.beginPath(); d.arc(PAD + 24, fy + 22, 7, 0, 7); d.fill();
-      d.fillStyle = C.muted; const foeHead = r.foe.f ? L.imgFoeF : L.imgFoeM;
+      d.fillStyle = C.muted; const foeHead = anti ? A.img : r.foe.f ? L.imgFoeF : L.imgFoeM;
       d.font = font(700, 18); d.fillText(foeHead, PAD + 42, fy + 29);
       const lx = PAD + 50 + d.measureText(foeHead).width;
       d.fillStyle = C.text; d.font = font(700, 22);
@@ -689,6 +831,7 @@
     data.questions.forEach((q, k) => idx.set(q.id, k));
   };
   const load = (src) => fetch(src).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const accountReady = location.hash.match(/^#k=/) ? Promise.resolve(null) : account.load();
   // the data a length needs: the long set's file once, the rest is in the main one (the long file holds it too)
   let longFile = null;
   const ready = (len) => {
@@ -708,10 +851,35 @@
       });
     }
     return false;
-  }).then((shown) => {
-    if (shown) return;
+  }).then(async (shown) => {
+    if (shown) { account.draw(); return; }
     try { state = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { state = blank(); }
+    // the account's copy, when it is newer than this browser's (answered on another device); the page waits
+    // for the account at most 2.5 s, else it opens on this browser's answers and the account catches up
+    const acc = await Promise.race([accountReady, new Promise((r) => setTimeout(() => r("late"), 2500))]);
+    const take = (a) => {
+      const theirs = a && a.newer;
+      // after "Zapisz przez Google" this browser's answers are the ones to keep, unless it has none
+      const mine = Object.keys(state.answers || {}).length;
+      const signedIn = a && a.ask === "zapisz";
+      if (theirs && theirs.len && !data.tiers[theirs.len]) return false;   // a set this page does not have (yet)
+      if (theirs && (signedIn ? !mine : (theirs.t || 0) > (state.t || 0))) {
+        state = { ...blank(), ...theirs };
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* this visit only */ }
+        return true;
+      }
+      return false;
+    };
+    if (acc !== "late") take(acc);
     if (state.len && !data.tiers[state.len]) state = blank();
     start();
+    // back from signing in: straight back to the answers or the result the reader left
+    if (acc !== "late" && acc?.ask === "zapisz" && state.len) ready(state.len).then(() => (state.done ? results() : ask()));
+    if (acc === "late") {
+      accountReady.then((a) => {
+        if (take(a) && body.querySelector(".kp-lengths")) start();   // still on the start screen: show the account's answers
+        account.draw(); account.sync();
+      });
+    } else { account.draw(); account.sync(); }
   }).catch(() => { status.textContent = L.error; });
 })();

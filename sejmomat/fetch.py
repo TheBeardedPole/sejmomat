@@ -63,7 +63,10 @@ def fetch_people():
     mps = api.get("MP")
     _write_json(DATA / "mps.json", [
         {k: m.get(k) for k in ("id", "firstLastName", "lastName", "club", "active", "districtName", "districtNum",
-                               "voivodeship", "birthDate", "educationLevel", "profession", "numberOfVotes")}
+                               "voivodeship", "birthDate", "educationLevel", "profession", "numberOfVotes",
+                               # a mandate that ended (inactiveCause "Zgon" / "Zrzeczenie" / none, waiverDesc in the
+                               # Sejm's words) and when MPs took the oath: sejmomat/mandates.py pairs successors
+                               "oathDate", "mandateExpiryDate", "inactiveCause", "waiverDesc")}
         for m in mps
     ])
     clubs = api.get("clubs")

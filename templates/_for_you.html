@@ -5,7 +5,7 @@
 {# The reader's interests and what happened in them (static/home.js, dane/zainteresowania.json).
    Shown only with scripts; the choice stays in the browser. #}
 <div id="dla-ciebie" class="for-you" hidden data-page="{{ page }}" data-root="{{ root }}" data-src="{{ site_root }}dane/zainteresowania.json" data-sala="{{ site_root }}dane/sala.json"
-  data-photo="https://api.sejm.gov.pl/sejm/term{{ TERM }}/MP/{id}/photo-mini"
+  data-photo="{{ site_root }}static/foto/{id}.jpg"
   data-interests="{{ interest_list | tojson | forceescape }}"
   data-labels="{{ {"askTitle": _("Co Cię interesuje?"),
                    "askText": _("Wybierz tematy, które chcesz śledzić. Pokażemy Ci wydarzenia i głosowania z tych obszarów."),
@@ -64,7 +64,7 @@
                    "salaFields": field_names(_),
                    "salaEducation": _("Wykształcenie"), "salaEducationNote": _("Poziom wykształcenia podany przez posła"),
                    "salaLevels": education_names(_),
-                   "salaAge": _("Wiek"), "salaYears": _("lat"),
+                   "salaAge": _("Wiek"), "salaYears": [_("rok"), _("lata"), _("lat")],
                    "salaEduLevel": _("Poziom"), "salaEduDegree": _("Stopień"), "salaEduField": _("Kierunek"),
                    "salaStudyNote": _("Z „Ukończonej szkoły” na stronie posła: najwyższy stopień i jego kierunek"),
                    "salaDegrees": degree_names(_), "salaStudy": study_names(_),
