@@ -887,13 +887,25 @@ def ffmpeg_command(src, out, snapshot, fast=False, music=None):
     if out == "preview":
         return cmd + enc + ["-f", "matroska", "-"] + snap, True
     if out == "rtmp":
-        url = os.environ.get("SEJMOMAT_RTMP")
-        if not url:
-            sys.exit("Set SEJMOMAT_RTMP to the platform's address with your stream key.")
-        return cmd + enc + ["-f", "flv", url] + snap, False
+        return cmd + enc + rtmp_out() + snap, False
     # a file: compressed for upload (constant quality) rather than for a live link (constant rate)
     enc = [*enc[:4], "-crf", "23", *enc[6:]]
     return cmd + enc + ["-shortest", "-y", out] + snap, False
+
+
+def rtmp_out():
+    """ffmpeg's output for the live link: YouTube (SEJMOMAT_RTMP), and X too when SEJMOMAT_RTMP_X is
+    set (not "off"): one encode sent to both by the tee muxer. A failure on X's side is ignored, so
+    YouTube goes on; one on YouTube's still ends ffmpeg, as before (the stream's restart handles it)."""
+    url = os.environ.get("SEJMOMAT_RTMP")
+    if not url:
+        sys.exit("Set SEJMOMAT_RTMP to the platform's address with your stream key.")
+    x = os.environ.get("SEJMOMAT_RTMP_X", "").strip()
+    if not x or x == "off":
+        return ["-f", "flv", url]
+    esc = lambda u: u.replace("\\", "\\\\").replace("|", "\\|").replace("[", "\\[").replace("]", "\\]")
+    return ["-flags", "+global_header", "-f", "tee",
+            f"[f=flv]{esc(url)}|[f=flv:onfail=ignore]{esc(x)}"]
 
 
 def holding(overlay, title, at, until, out):
@@ -907,10 +919,7 @@ def holding(overlay, title, at, until, out):
         ["-f", "lavfi", "-i", f"anullsrc=channel_layout=stereo:sample_rate={RATE}"]
     rate = "6800k" if OUT_H == 1080 else "4500k"
     if out == "rtmp":
-        url = os.environ.get("SEJMOMAT_RTMP")
-        if not url:
-            sys.exit("Set SEJMOMAT_RTMP to the platform's address with your stream key.")
-        dest = ["-f", "flv", url]
+        dest = rtmp_out()
     else:
         dest = ["-f", "matroska", "-y", out if out != "preview" else "holding.mkv"]
     # one picture a second in, 25 out: a still screen needs no more from this script
