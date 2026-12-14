@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_section_nav.html" import section_nav with context %}
 {% from "_macros.html" import how, crumbs, tag_chips %}
 {% set rows = bills | selectattr("ai") | rejectattr("ai.insufficient") | list %}
 {% block title %}{{ _("Streszczenia ustaw (AI)") }}{% endblock %}
@@ -14,6 +15,7 @@
   #ai-filter { width: 100%; max-width: 28em; padding: 6px 10px; margin: 6px 0 4px; }
 </style>
 <h1>{{ _("Streszczenia ustaw") }} <span class="ai-badge">AI</span></h1>
+{{ section_nav("bills", "ai/index.html") }}
 <p>{{ rows | length }} {{ rows | length | plural(_("projekt ustawy"), _("projekty ustaw"), _("projektów ustaw")) }} {{ _("tej kadencji, każdy streszczony w kilku zdaniach, od ostatnio głosowanych.") }}</p>
 <p class="callout">{{ _("Te streszczenia napisał model językowy (AI), bez ludzkiej weryfikacji. Mogą coś pominąć albo uprościć. Opisują projekt w wersji złożonej w Sejmie; to, co Sejm zmienił, uchwalił albo odrzucił, pokazuje strona ustawy, wprost z danych Sejmu.") }}</p>
 {% call how(_("Jak powstały?")) %}

@@ -111,6 +111,13 @@
 {%- endfor %}
 {%- endmacro %}
 
+{# A club's name linked to its page (klub/X.html); independents ("niez.") and unknown ("?") have no page, so
+   they stay text. label: the text if not the club's label (a full name); frag: "#wystapienia" and the like. #}
+{% macro club_link(c, root="", label=none, frag="") -%}
+{%- set text = label if label is not none else (c | club_label) %}
+{%- if not c or c in ("niez.", "?") %}{{ text }}{% else %}<a href="{{ root }}klub/{{ club_slug(c) }}.html{{ frag }}">{{ text }}</a>{% endif %}
+{%- endmacro %}
+
 {# Where a page sits: Sejmomat › section › … › this page. trail: [(href, label)] or
    [(href, label, lang)] for text in Polish whatever the edition (a bill's title). #}
 {% macro crumbs(root, trail=[], current=none, current_lang=none) -%}

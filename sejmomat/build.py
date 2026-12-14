@@ -1425,7 +1425,7 @@ def run():
         (SITE / "dane" / "debaty" / f"{root}.json").write_text(
             json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (SITE / "dane" / "poslowie.json").write_text(json.dumps(
-        {m["id"]: m["firstLastName"] for m in ctx["mps"].values()}, ensure_ascii=False, separators=(",", ":")))
+        {m["id"]: m["firstLastName"] for m in ctx["mps"].values()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # The MP tier list (tierlista.html, static/tierlist.js): the sitting MPs with what its filters use.
     # Ages are worked out in the browser from the birth date; terms are those served since 1997 and this one.

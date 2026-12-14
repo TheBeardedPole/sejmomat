@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% set share_preset = ("club", c.id) if c.cards else none %}
 {% from "_macros.html" import how %}
-{% from "_macros.html" import result_badge, counts, crumbs %}
+{% from "_macros.html" import result_badge, counts, crumbs, club_link %}
 {% from "_breakdown.html" import assets, attrs, sitting_cell with context %}
 {% from "_speeches.html" import summary as speech_summary, cloud, styles as speech_styles with context %}
 {% from "_tabs.html" import bar as tab_bar with context %}
@@ -86,7 +86,7 @@
   <tbody>
   {% for o in c.agreement %}
   <tr>
-    <td style="width:12em"><a href="{{ root }}klub/{{ club_slug(o.club) }}.html">{{ o.club | club_label }}</a></td>
+    <td style="width:12em">{{ club_link(o.club, root) }}</td>
     <td><div class="bar"><span class="Y" style="width:{{ o.rate * 100 }}%"></span></div></td>
     <td class="num" style="width:5em">{{ o.rate | pct }}</td>
     <td class="num muted" style="width:6em">{{ o.both }} {{ _("gł.") }}</td>
@@ -129,7 +129,7 @@
     <td data-v="{{ r.mp.firstLastName.split()[-1] }}"><a href="{{ root }}posel/{{ r.mp.id }}.html">{{ r.mp.firstLastName }}</a> <span class="badge former">{{ _("były członek") }}</span></td>
     <td style="white-space:nowrap">{% for h in r.history if h.club == c.id %}{{ h["from"] | date_pl }} – {{ h.to | date_pl }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
     {% if not r.mp.active %}<td data-v="~">{{ _("mandat wygasły") }}</td>
-    {% elif r.mp.club %}<td data-v="{{ r.mp.club }}"><a href="{{ root }}klub/{{ club_slug(r.mp.club) }}.html">{{ r.mp.club | club_label }}</a></td>
+    {% elif r.mp.club %}<td data-v="{{ r.mp.club }}">{{ club_link(r.mp.club, root) }}</td>
     {% else %}<td data-v="~">—</td>{% endif %}
   </tr>
   {% endfor %}

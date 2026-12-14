@@ -5,7 +5,7 @@
   const button = document.querySelector(".questions-more");
   if (!button) return;
   const L = JSON.parse(button.dataset.labels);
-  const day = new Intl.DateTimeFormat(L.lang === "en" ? "en-US" : "pl", { day: "numeric", month: "long", year: "numeric" });
+  const day = new Intl.DateTimeFormat(L.lang === "en" ? "en-GB" : "pl", { day: "numeric", month: "long", year: "numeric" });
   const el = (tag, props = {}, children = []) => {
     const node = Object.assign(document.createElement(tag), props);
     node.append(...children.filter((c) => c !== null && c !== undefined));
