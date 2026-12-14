@@ -1064,10 +1064,17 @@ if (typeof document !== "undefined") (() => {
         words.some(([w]) => w.length >= 4 && fold(v).split(/[\s-]+/).some((x) => x.startsWith(w)))).sort((a, b) => a.localeCompare(b, "pl"));
       const named = (whole.length ? whole : q.length >= 4 ? towns.filter((t) => t.full.startsWith(q))
         .sort((a, b) => people(b) - people(a) || a.name.localeCompare(b.name, "pl")) : []).slice(0, 3);
-      found.textContent = q.length >= 2 ? [
-        ...named.map((t) => L.salaPlace.replace("{place}", t.name).replace("{n}", t.num).replace("{name}", districtName[t.num] || "")),
-        ...(L.salaVoiv ? voivs.map((v) => L.salaVoiv.replace("{name}", v)) : []),   // a page built before the label: none
-        hits.length ? plural(hits.length, L.salaFound).replace("{n}", hits.length) : L.salaNotFound].filter(Boolean).join(" · ") : "";
+      // "Opole: okręg nr 21 (Opole)", the constituency linked to its page
+      const townNote = (t) => {
+        const [before, after = ""] = L.salaPlace.replace("{n}", t.num).replace("{name}", districtName[t.num] || "").split("{place}");
+        const sep = after.match(/^[\s:,]*/)[0];
+        return [before + t.name + sep, el("a", { href: `${ROOT}okreg/${t.num}.html` }, after.slice(sep.length))];
+      };
+      const parts = q.length >= 2 ? [
+        ...named.map(townNote),
+        ...(L.salaVoiv ? voivs.map((v) => [L.salaVoiv.replace("{name}", v)]) : []),   // a page built before the label: none
+        [hits.length ? plural(hits.length, L.salaFound).replace("{n}", hits.length) : L.salaNotFound]] : [];
+      found.replaceChildren(...parts.flatMap((p, i) => (i ? [" · ", ...p] : p)));
       if (hits.length === 1) show(hits[0], true);
       else if (pinned) unpin();
     });

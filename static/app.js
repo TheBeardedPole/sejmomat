@@ -199,8 +199,17 @@ if (mpTable) {
     const voivs = voivodeships.filter((v) => words.some(([w]) => w.length >= 4 && fold(v).split(/[\s-]+/).some((x) => x.startsWith(w))));
     if (placeNote) {
       placeNote.hidden = !named.length && !voivs.length;
-      placeNote.textContent = [...named.map((e) => form.dataset.placeLabel.replace("{place}", e.name).replace("{n}", e.num)
-        .replace("{name}", districtNames[e.num] || "")), ...voivs.map((v) => form.dataset.voivLabel.replace("{name}", v))].join(" · ");
+      // "Opole: okręg nr 21 (Opole)", the constituency linked to its page
+      const town = (e) => {
+        const [before, after = ""] = form.dataset.placeLabel.replace("{n}", e.num).replace("{name}", districtNames[e.num] || "").split("{place}");
+        const sep = after.match(/^[\s:,]*/)[0];
+        const a = document.createElement("a");
+        a.href = `${form.dataset.root || ""}okreg/${e.num}.html`;
+        a.textContent = after.slice(sep.length);
+        return [before + e.name + sep, a];
+      };
+      const parts = [...named.map(town), ...voivs.map((v) => [form.dataset.voivLabel.replace("{name}", v)])];
+      placeNote.replaceChildren(...parts.flatMap((p, i) => (i ? [" · ", ...p] : p)));
     }
     const params = new URLSearchParams();
     for (const el of fields) if (value(el.name)) params.set(el.name, value(el.name));
