@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import how, crumbs, clubs_now %}
+{% from "_macros.html" import how, crumbs, clubs_now, club_link %}
 {% from "_tabs.html" import bar as tab_bar with context %}
 {% block title %}{{ _("Okręg nr") }} {{ d.num }} ({{ d.name }}){% endblock %}
 {% block description %}{{ _("Okręg wyborczy nr") }} {{ d.num }} ({{ d.name }}): {{ d.seats }} {{ d.seats | plural(_("mandat"), _("mandaty"), _("mandatów")) }}, {{ _("posłowie, wyniki list i kandydaci w wyborach 2023.") }}{% endblock %}
@@ -43,7 +43,7 @@
     <td><a href="{{ root }}posel/{{ m.id }}.html">{{ m.firstLastName }}</a>
       {%- if seat_changes.get(m.id) %}{{ seat_note(m.id) }}
       {%- else %}{% if not m.active %} <span class="muted">{{ _("(wygasły)") }}</span>{% endif %}{% if lc and not lc[1].elected %} <span class="muted">({{ _("mandat objęty później") }})</span>{% endif %}{% endif %}</td>
-    <td>{% if m.club in ("niez.", "?") %}{{ m.club | club_label }}{% else %}<a href="{{ root }}klub/{{ club_slug(m.club) }}.html">{{ m.club | club_label }}</a>{% endif %}</td>
+    <td>{{ club_link(m.club, root) }}</td>
     <td>{% if lc %}{{ lc[0].name }}, {{ _("miejsce") }} {{ lc[1].place }}{% endif %}</td>
     <td class="num">{% if lc %}{{ lc[1].votes | num }}{% endif %}</td>
   </tr>

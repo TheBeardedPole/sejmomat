@@ -97,8 +97,7 @@
 <h2 class="tab-title">{{ _("Wystąpienia") }} ({{ sp.count }})</h2>
 {{ speech_styles() }}
 <p>{{ _("Kto zabierał głos w debatach nad projektem") }}:
-  {% set club_pages = club_rows | map(attribute="id") | list %}
-  {% for club, n in sp.by_club %}{% if club in club_pages %}<a href="{{ root }}klub/{{ club_slug(club) }}.html#wystapienia">{{ club | club_label }}</a>{% else %}{{ club }}{% endif %} {{ n }}{{ ", " if not loop.last or sp.others }}{% endfor %}{% if sp.others %}{{ _("osoby spoza Sejmu (rząd, goście)") }} {{ sp.others }}{% endif %}.</p>
+  {% for club, n in sp.by_club %}{{ club_link(club, root, frag="#wystapienia") }} {{ n }}{{ ", " if not loop.last or sp.others }}{% endfor %}{% if sp.others %}{{ _("osoby spoza Sejmu (rząd, goście)") }} {{ sp.others }}{% endif %}.</p>
 {{ list_box("bill", site_root ~ "dane/debaty/" ~ b.root ~ ".json") }}
 </section>
 {% endif %}

@@ -11,6 +11,7 @@ from functools import cache
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from . import absences, election, factions, mandates, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
+from .clubs import LABEL as CLUB_LABEL, NO_CLUB, label as club_label, short as club_short, slug as club_slug
 from .facts import facts
 from .stats import compute as compute_voting_stats
 from .config import DATA, ROOT, SITE, SITE_URL, STATIC, TEMPLATES, TERM, GA_ID
@@ -591,7 +592,7 @@ def build_context():
         "absences": {"classes": absence_classes, "found": absence_found, "close": absence_close,
                      "sim": sorted(sim_votes.values(), key=lambda x: (x["date"], x["n"]), reverse=True),
                      # clubs as the simulator names them ("Rozwój Plus", not "RozwojPlus")
-                     "clubNames": {c: social.club_short(c) for v in all_votes for c in (v.get("ballots") or {})},
+                     "clubNames": {c: club_short(c) for v in all_votes for c in (v.get("ballots") or {})},
                      "factions": faction_rows, "factionsChecked": faction_data["checked"],
                      "simFactions": {"of": sim_factions, "names": faction_names}},
         "predict": predict,
@@ -785,10 +786,6 @@ def tag_slug(tag):
     """A tag's page name: lower case, Polish letters plain, words joined by "-"."""
     plain = tag.lower().translate(str.maketrans("ąćęłńóśźż", "acelnoszz"))
     return re.sub(r"[^a-z0-9]+", "-", plain).strip("-") or "temat"
-
-
-def club_slug(club):
-    return re.sub(r"[^\w-]", "", club) or "klub"
 
 
 ANSWER_DAYS = 21   # a minister's deadline for answering an interpellation or a written question
@@ -997,7 +994,7 @@ def build_clubs(clubs, mps, by_id, mp_rows):
     for v in sorted(by_id.values(), key=lambda v: v["date"]):
         lines = {}
         for club, c in v["clubs"].items():
-            if club in analysis.NO_CLUB:
+            if club in NO_CLUB:
                 continue
             st = stats[club]
             st["votes"] += 1
@@ -1043,7 +1040,7 @@ def build_clubs(clubs, mps, by_id, mp_rows):
             key=lambda r: r["mp"]["firstLastName"].split()[-1],
         )
         rows.append({
-            "id": club, "slug": club_slug(club), "name": clubs.get(club, social.club_label(club)),
+            "id": club, "slug": club_slug(club), "name": clubs.get(club, club_label(club)),
             "votes": st["votes"], "first": st["first"], "last": st["last"],
             "cohesion": sum(st["shares"]) / len(st["shares"]) if st["shares"] else 0,
             "split": st["split"], "rebellions": st["rebellions"],
@@ -1142,8 +1139,8 @@ def _env(lang):
     env.filters["ordinal"] = (lambda n: ORDINALS[n - 1] if n <= len(ORDINALS) else f"{n}.") if lang == "pl" else \
         (lambda n: ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"][n - 1] if n <= 10 else f"{n}th")
     env.filters["cap"] = lambda s: s[:1].upper() + s[1:] if s else s   # "minister zdrowia" -> "Minister zdrowia"
-    env.filters["who"] = lambda name: t(name) if name in ("Senat", "(nieustalony)") else social.club_label(name)
-    env.filters["club_label"] = social.club_label   # "RozwojPlus" -> "Rozwój Plus", for text, not addresses
+    env.filters["who"] = lambda name: t(name) if name in ("Senat", "(nieustalony)") else club_label(name)
+    env.filters["club_label"] = club_label   # "RozwojPlus" -> "Rozwój Plus", for text, not addresses
     env.globals.update(
         _=t, N_=N_, script_t=script_catalog(lang) if lang != "pl" else {}, lang=lang, SITE_URL=SITE_URL, asset_version=asset_version(),
         sitting_name=sitting_name(lang), term_name=f"{TERM}. kadencja" if lang == "pl" else f"{TERM}th term",
@@ -1155,7 +1152,7 @@ def _env(lang):
         VOTE_LABEL=VOTE_LABEL, LINE_LABEL=LINE_LABEL, MAJORITY_LABEL=MAJORITY_LABEL, KIND_LABEL=KIND_LABEL,
         print_url=print_url, pdf_url=pdf_url, act_url=act_url, TERM=TERM,
         post_weight=social.weight, POST_LIMIT=social.LIMIT, CARD_DIR=social.CARD_DIR,
-        static_version=static_version, club_short=social.club_short, CLUB_LABEL=social.CLUB_LABEL, transcript_url=committees.transcript_url,
+        static_version=static_version, club_short=club_short, CLUB_LABEL=CLUB_LABEL, transcript_url=committees.transcript_url,
         QUESTIONS_SHOWN=QUESTIONS_SHOWN, GA_ID=GA_ID, POLISH_ORDINALS=ORDINALS,
     )
     return env, t
@@ -1354,6 +1351,7 @@ def run():
     pages = list(_pages(ctx))
     for lang in LANGS:
         env, t = _env(lang)
+        env.globals["club_pages"] = {c["id"] for c in ctx["club_rows"]}   # clubs with a page (club_link in _macros.html)
         for template, path, extra in pages:
             full = _lang_path(lang, path)
             site_root = "../" * full.count("/")
@@ -1430,7 +1428,6 @@ def run():
 
     # The MP tier list (tierlista.html, static/tierlist.js): the sitting MPs with what its filters use.
     # Ages are worked out in the browser from the birth date; terms are those served since 1997 and this one.
-    from .social import club_short
     tier_mps = [{"i": r["mp"]["id"], "n": r["mp"]["firstLastName"], "s": r["mp"].get("lastName") or r["mp"]["firstLastName"].split()[-1],
                  "c": r["mp"].get("club") or "niez.", "d": r["mp"].get("districtNum"), "dn": r["mp"].get("districtName") or "",
                  "w": r["mp"].get("voivodeship") or "", "b": (r["mp"].get("birthDate") or "")[:10], "t": len(r.get("terms") or [TERM])}

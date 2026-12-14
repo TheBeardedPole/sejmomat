@@ -148,7 +148,7 @@ def _fit(lines, tail):
 
 def mp_post(r, place, total):
     from .card import SERIES_TAG, pct, terms_label
-    from .social import club_short
+    from .clubs import short as club_short
     mp, sp, q = r["mp"], r.get("speeches") or {}, r.get("q_stats") or {}
     who = ", ".join(x for x in (club_short(mp.get("club") or ""), mp.get("districtName") and f"okręg {mp['districtName']}") if x)
     speeches = (sp.get("spoken") or 0) + (sp.get("written") or 0)

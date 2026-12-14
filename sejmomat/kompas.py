@@ -240,7 +240,7 @@ def long_set(ctx):
 
 def _assemble(active, qs, ballots):
     # Sitting clubs, largest first; independents are matched as MPs, not as a club.
-    from .social import club_short
+    from .clubs import short as club_short
     members = Counter(m.get("club") for m in active.values() if m.get("club") and m.get("club") != "niez.")
     clubs = []
     for club, size in members.most_common():

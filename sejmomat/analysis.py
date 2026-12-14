@@ -10,8 +10,9 @@ Definitions (also explained on the site's methodology page):
 """
 from collections import Counter, defaultdict
 
+from .clubs import NO_CLUB  # noqa: F401  (independents have no line to break; imported from here too)
+
 MIN_CLUB_VOTERS = 3
-NO_CLUB = {"niez.", "?"}  # independents have no line to break
 
 CAST = ("Y", "N", "A")
 

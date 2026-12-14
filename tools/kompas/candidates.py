@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from sejmomat.model import agenda_label, bill_key, print_meta  # noqa: E402
-from sejmomat.stats import COALITION  # noqa: E402
+from sejmomat.clubs import COALITION  # noqa: E402
 
 DATA = ROOT / "data"
 OUT = Path(__file__).parent / "out"

@@ -101,7 +101,7 @@
     unknown club, which have none, as text). root: the page's path to the site's root. #}
 {% macro author_label(a, root="") -%}
 {% if a %}{% set parts = a.label.split(": ", 1) %}{{ _(parts[0]) }}{% if parts | length > 1 %}: {% for c in parts[1].split(", ") -%}
-{% if c in ("niez.", "?") %}{{ c | club_label }}{% else %}<a href="{{ root }}klub/{{ club_slug(c) }}.html">{{ c | club_label }}</a>{% endif %}{{ ", " if not loop.last }}
+{{ club_link(c, root) }}{{ ", " if not loop.last }}
 {%- endfor %}{% endif %}{% endif %}
 {%- endmacro %}
 
@@ -109,15 +109,16 @@
    "KO 154, Centrum 1, niez. 2, mandat wygasł 18"; each club linked to its page. #}
 {% macro clubs_now(clubs, root="") -%}
 {% for c, n in clubs -%}
-{% if c is none %}<span class="muted">{{ _("mandat wygasł") }} {{ n }}</span>{% elif c in ("niez.", "?") %}{{ c | club_label }} {{ n }}{% else %}<a href="{{ root }}klub/{{ club_slug(c) }}.html">{{ c | club_label }}</a> {{ n }}{% endif %}{{ ", " if not loop.last }}
+{% if c is none %}<span class="muted">{{ _("mandat wygasł") }} {{ n }}</span>{% else %}{{ club_link(c, root) }} {{ n }}{% endif %}{{ ", " if not loop.last }}
 {%- endfor %}
 {%- endmacro %}
 
-{# A club's name linked to its page (klub/X.html); independents ("niez.") and unknown ("?") have no page, so
-   they stay text. label: the text if not the club's label (a full name); frag: "#wystapienia" and the like. #}
+{# A club's name linked to its page (klub/X.html); a club with no page (independents "niez.", unknown "?", an id
+   no longer in use) stays text. club_pages: the clubs with a page (build.run). label: the text if not the club's
+   label (a full name); frag: "#wystapienia" and the like. #}
 {% macro club_link(c, root="", label=none, frag="") -%}
 {%- set text = label if label is not none else (c | club_label) %}
-{%- if not c or c in ("niez.", "?") %}{{ text }}{% else %}<a href="{{ root }}klub/{{ club_slug(c) }}.html{{ frag }}">{{ text }}</a>{% endif %}
+{%- if not c or c in ("niez.", "?") or (club_pages is defined and c not in club_pages) %}{{ text }}{% else %}<a href="{{ root }}klub/{{ club_slug(c) }}.html{{ frag }}">{{ text }}</a>{% endif %}
 {%- endmacro %}
 
 {# Where a page sits: Sejmomat › section › … › this page. trail: [(href, label)] or

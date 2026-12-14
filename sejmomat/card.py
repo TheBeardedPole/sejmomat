@@ -17,7 +17,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 from .i18n import ORDINALS, date_fmt
 from .config import SITE_URL, TERM
-from .social import BILL_AMEND_ROWS, BILL_DIR, CARD_DIR, POST_MAX_AGE, LINE_LABELS, PROPOSER_ROWS, club_short, short_title
+from .social import BILL_AMEND_ROWS, BILL_DIR, CARD_DIR, POST_MAX_AGE, LINE_LABELS, PROPOSER_ROWS, short_title
+from .clubs import short as club_short
 
 # Tried in order; the first one installed is used.
 FONTS = {

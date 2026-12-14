@@ -20,7 +20,8 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from .analysis import CAST, NO_CLUB
+from .analysis import CAST
+from .clubs import NO_CLUB
 from .config import DATA
 
 WARSAW = ZoneInfo("Europe/Warsaw")

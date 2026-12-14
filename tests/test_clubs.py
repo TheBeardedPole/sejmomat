@@ -1,0 +1,43 @@
+"""sejmomat/clubs.py and the browser's copies it writes (static/clubs.js, the colours block in static/style.css)."""
+import json
+import shutil
+import subprocess
+
+import pytest
+
+from sejmomat import clubs
+
+
+def test_browser_copies_up_to_date():
+    assert (clubs.STATIC / "clubs.js").read_text(encoding="utf-8") == clubs.js(), \
+        "static/clubs.js is out of date: run python -m sejmomat.clubs"
+    assert clubs.css() in (clubs.STATIC / "style.css").read_text(encoding="utf-8"), \
+        "the club colours in static/style.css are out of date: run python -m sejmomat.clubs"
+
+
+def test_every_colour_in_both_themes():
+    assert clubs.COLOURS["light"].keys() == clubs.COLOURS["dark"].keys()
+    assert all(to in clubs.COLOURS["light"] for to in clubs.SAME_COLOUR.values())
+
+
+def test_helpers():
+    assert clubs.label("PiS → RozwojPlus") == "PiS → Rozwój Plus"
+    assert clubs.label("Polska2050-TD") == "Polska 2050-TD"
+    assert clubs.short("PSL-TD") == "PSL" and clubs.short("KO") == "KO"
+    assert clubs.slug("niez.") == "niez" and clubs.slug("PSL-TD") == "PSL-TD"
+    assert clubs.side("KO") == "coalition" and clubs.side("PiS") == "opposition"
+    assert clubs.side("niez.") is None and clubs.side("?") is None
+    assert clubs.colour_key("Polska2050-TD") == "Polska2050" and clubs.colour_key("niez.") == "other"
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node")
+def test_js_agrees():
+    script = """
+const C = require("./static/clubs.js");
+console.log(JSON.stringify({label: C.label("RozwojPlus"), side: ["KO", "PiS", "niez.", "?"].map(C.side),
+  key: ["Polska2050-TD", "PSL", "niez.", "Razem"].map(C.colourKey), v: C.colourVar("Nowa_Lewica")}));
+"""
+    out = json.loads(subprocess.run(["node", "-e", script], cwd=clubs.ROOT, capture_output=True, text=True,
+                                    check=True).stdout)
+    assert out == {"label": "Rozwój Plus", "side": ["coalition", "opposition", None, None],
+                   "key": ["Polska2050", "PSL-TD", "other", "Razem"], "v": "var(--c-Lewica)"}
