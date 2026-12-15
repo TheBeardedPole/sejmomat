@@ -1,4 +1,5 @@
-# The tests in tests/: Python (pytest) and the home page's script (node --test).
+# The tests in tests/: Python (pytest) and the browser scripts (node --test), and the type check of
+# the scripts marked // @ts-check (tsconfig.json).
 # Among them test_i18n.py, which fails while a Polish string lacks English in the catalog.
 name: Testy
 
@@ -39,3 +40,6 @@ jobs:
 
       - name: Script tests
         run: node --test tests/*.test.js
+
+      - name: Type check of the browser scripts
+        run: npx --yes -p typescript@5 tsc -p .
