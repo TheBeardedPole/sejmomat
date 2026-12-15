@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "_macros.html" import how, crumbs, clubs_now %}
 {% from "_section_nav.html" import section_nav with context %}
+{% from "_map.html" import country_map with context %}
 {% block title %}{{ _("Okręgi wyborcze") }}{% endblock %}
 {% block description %}{{ _("41 okręgów wyborczych do Sejmu: posłowie, listy i kandydaci w wyborach 15 października 2023.") }}{% endblock %}
 {% block content %}
@@ -10,6 +11,7 @@
 {%- set total = districts | sum(attribute="candidates") %}
 <p>{{ _("Sejm wybiera się w 41 okręgach; w wyborach 15 października 2023 startowało w nich") }} {{ total | num }} {{ total | plural(_("kandydat"), _("kandydatów"), _("kandydatów")) }}.
   {{ _("Strona okręgu pokazuje jego posłów, wyniki list i wszystkich kandydatów.") }}</p>
+{{ country_map(root, map_layers, districts) }}
 <div class="table-scroll">
 <table>
   <thead><tr>
@@ -53,4 +55,5 @@
 </div>
 {% call how(_("Skąd są dane?")) %}<p>{{ _("Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”). Frekwencja to karty wyjęte z urn wobec liczby uprawnionych do głosowania; udział listy liczymy od głosów ważnych w okręgu.") }}
   <a href="https://sejmsenat2023.pkw.gov.pl/sejmsenat2023/pl/dane_w_arkuszach" lang="pl">{{ _("Wyniki na stronie PKW") }}</a></p>{% endcall %}
+{% if geo %}<script src="{{ site_root }}static/map.js?v={{ static_version('map.js') }}" defer></script>{% endif %}
 {% endblock %}

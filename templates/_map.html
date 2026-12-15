@@ -1,0 +1,81 @@
+{#- Maps of the constituencies (sejmomat/geo.py; shapes from GUGiK, data/geo/okregi.json). Drawn as inline SVG, so
+    they show without scripts and follow the reader's theme; static/map.js switches the country map's measure. -#}
+
+{#- a measure's value as text: a share, a number, or a list with its share -#}
+{% macro value_text(layer, v) -%}
+{%- if layer.kind == "pct" %}{{ v | pct }}{% elif layer.kind == "list" %}{{ v.name }} ({{ v.share | pct }}){% else %}{{ v | num }}{% endif %}
+{%- endmacro %}
+
+{#- the map of all 41 constituencies, each a link to its page, coloured by `layers` (geo.layers), the first shown;
+    Warszawa and Łódź also enlarged in the bottom left corner -#}
+{% macro country_map(root, layers, districts) -%}
+{%- set g = geo %}
+{%- if g and layers %}
+{%- set first = layers[0] %}
+{%- set names = {} %}{% for d in districts %}{% set _x = names.update({d.num: d.name}) %}{% endfor %}
+{%- macro area(n, d, path) -%}
+<a href="{{ root }}okreg/{{ n }}.html" class="dmap-area" data-num="{{ n }}" data-name="{{ _('Okręg nr') }} {{ n }} ({{ names[n | int] }})"
+   aria-label="{{ _('Okręg nr') }} {{ n }} ({{ names[n | int] }}): {{ value_text(first, first.value[n | int]) }}"
+   {%- for l in layers %} data-fill-{{ l.key }}="{{ l.fill[n | int] }}" data-value-{{ l.key }}="{{ value_text(l, l.value[n | int]) }}"{% endfor %}>
+  <path d="{{ path }}" style="fill: {{ first.fill[n | int] }}"/></a>
+{%- endmacro %}
+<figure class="dmap" data-map>
+  <div class="dmap-layers" role="group" aria-label="{{ _('Co pokazuje mapa') }}" hidden>
+    {%- for l in layers %}<button type="button" data-layer="{{ l.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ _(l.label) }}</button>{% endfor %}
+  </div>
+  <svg class="dmap-svg" viewBox="{{ g.viewBox | join(' ') }}" role="group" aria-label="{{ _('Mapa okręgów wyborczych') }}">
+    {%- for n, d in g.districts.items() %}{{ area(n, d, d.d) }}{% endfor %}
+    {%- for n, d in g.districts.items() if n not in g.insets | map(attribute="num") %}
+    <text class="dmap-num" x="{{ d.label[0] }}" y="{{ d.label[1] }}">{{ n }}</text>
+    {%- endfor %}
+    {%- for i in g.insets %}{% set d = g.districts[i.num] %}
+    <g class="dmap-inset">
+      <rect x="{{ i.x }}" y="{{ i.y }}" width="{{ i.size }}" height="{{ i.size }}" rx="8"/>
+      <g transform="{{ i.transform }}">{{ area(i.num, d, d.zoom) }}</g>
+      <text class="dmap-num" x="{{ i.x + 8 }}" y="{{ i.y + 18 }}" text-anchor="start">{{ i.num }}</text>
+    </g>
+    {%- endfor %}
+  </svg>
+  {%- for l in layers %}
+  <div class="dmap-legend" data-legend="{{ l.key }}"{% if not loop.first %} hidden{% endif %}>
+    <span class="dmap-legend-title">{{ _(l.label) }}:</span>
+    {%- for s in l.legend %}
+    <span class="dmap-key"><i style="background: {{ s.fill }}"></i>
+      {%- if l.kind == "list" %}{{ s.name }} ({{ s.count }}){% elif l.kind == "pct" %}{{ s.low | pct }}–{{ s.high | pct }}{% else %}{{ s.low | round | int | num }}–{{ s.high | round | int | num }}{% endif %}</span>
+    {%- endfor %}
+  </div>
+  {%- endfor %}
+  <p class="dmap-info muted" aria-live="polite"></p>
+  <figcaption class="note">{{ _("Granice okręgów złożone z granic powiatów (Państwowy Rejestr Granic, GUGiK). Warszawa (19) i Łódź (9) powiększone w lewym dolnym rogu.") }}</figcaption>
+</figure>
+{%- endif %}
+{%- endmacro %}
+
+{#- Poland with one constituency marked; a small constituency also gets a ring around it -#}
+{% macro locator(num, label="") -%}
+{%- set g = geo %}
+{%- set d = (g.districts if g else {}).get(num | string) %}
+{%- if d %}
+<svg class="dmap-loc" viewBox="{{ g.viewBox | join(' ') }}" role="img" aria-label="{{ label or (_('Okręg nr') ~ ' ' ~ num ~ ' ' ~ _('na mapie Polski')) }}">
+  <path class="dmap-country" d="{{ g.country }}"/>
+  <path class="dmap-here" d="{{ d.d }}"/>
+  {%- if (d.bbox[2] - d.bbox[0]) < 80 %}<circle class="dmap-ring" cx="{{ d.label[0] }}" cy="{{ d.label[1] }}" r="48"/>{% endif %}
+</svg>
+{%- endif %}
+{%- endmacro %}
+
+{#- one constituency drawn large with its powiats and cities with powiat rights, each named on hover -#}
+{% macro district_zoom(num) -%}
+{%- set g = geo %}
+{%- set d = (g.districts if g else {}).get(num | string) %}
+{%- if d %}
+{%- set b = d.bbox %}{% set pad = ((b[2] - b[0]) if (b[2] - b[0]) > (b[3] - b[1]) else (b[3] - b[1])) * 0.04 %}
+<svg class="dmap-zoom" viewBox="{{ (b[0] - pad) | round(1) }} {{ (b[1] - pad) | round(1) }} {{ (b[2] - b[0] + 2 * pad) | round(1) }} {{ (b[3] - b[1] + 2 * pad) | round(1) }}"
+     role="img" aria-label="{{ _('Powiaty i miasta okręgu') }}: {{ district_powiats(num | int) | map(attribute='name') | join(', ') }}">
+  {%- for p in district_powiats(num | int) %}
+  <path class="dmap-powiat{% if p.city %} city{% endif %}" d="{{ p.d }}"><title>{{ p.name if p.city else _("powiat") ~ " " ~ p.name }}</title></path>
+  {%- endfor %}
+  <path class="dmap-outline" d="{{ d.zoom }}"/>
+</svg>
+{%- endif %}
+{%- endmacro %}

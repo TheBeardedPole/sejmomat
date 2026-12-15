@@ -1039,7 +1039,7 @@ details.how .how-body p:last-child { margin-bottom: 0; }
 /* ---- Pill buttons of the sections below: one shape (font, border, round ends, background); each section's own
    rule sets the size and colours. The buttons that open a list are in the accent colour. */
 .sitting-filter .chip, .questions-more, .speeches .speech-open, .speech-actions button, .speech-actions a, .speech-more,
-.speech-topics .chip, .day-actions button, .day-actions a, .stats-legend button, .sim-mp, .sim-clubflip button {
+.speech-topics .chip, .day-actions button, .day-actions a, .stats-legend button, .sim-mp, .sim-clubflip button, .dmap-layers button {
   font: inherit; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); cursor: pointer; }
 .questions-more, .speeches .speech-open { font-size: .9rem; padding: 4px 14px; border-color: var(--accent); color: var(--accent);
   font-weight: 600; text-decoration: none; }
@@ -1463,3 +1463,35 @@ details.how .how-body p:last-child { margin-bottom: 0; }
 #veto-table td:nth-child(2) { min-width: 16em; }
 .veto-stats td, .veto-stats th { text-align: right; }
 .veto-stats td:first-child, .veto-stats th:first-child { text-align: left; }
+
+/* ---- Constituency maps (templates/_map.html, static/map.js, sejmomat/geo.py) */
+.dmap { margin: 12px 0 20px; max-width: 760px; }
+.dmap-layers { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.dmap-layers button { font-size: .88rem; padding: 3px 12px; color: inherit; }
+.dmap-layers button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.dmap-svg { display: block; width: 100%; height: auto; }
+.dmap-area path { stroke: var(--surface); stroke-width: 1.2; stroke-linejoin: round; transition: fill .2s; }
+.dmap-area:hover path, .dmap-area:focus-visible path, .dmap-area.on path { stroke: var(--text); stroke-width: 2.5; }
+.dmap-area:focus-visible { outline: none; }
+.dmap-inset .dmap-area path { vector-effect: non-scaling-stroke; }   /* the inset is scaled up: keep its lines as thin as the rest */
+.dmap-inset .dmap-area:hover path, .dmap-inset .dmap-area.on path { stroke-width: 2.5; }
+.dmap-inset rect { fill: var(--bg); stroke: var(--line); }
+.dmap-num { font-size: 15px; font-weight: 600; text-anchor: middle; dominant-baseline: middle; fill: var(--text);
+  paint-order: stroke; stroke: var(--surface); stroke-width: 3px; pointer-events: none; }
+.dmap-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: .9em; margin-top: 8px; }
+.dmap-legend-title { font-weight: 600; }
+.dmap-key { display: inline-flex; align-items: center; gap: 6px; }
+.dmap-key i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line); }
+.dmap-info { min-height: 1.5em; margin: 6px 0 0; }
+.dmap-head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+.dmap-loc { display: block; width: 84px; height: auto; flex: none; }
+.mp-loc { margin-left: auto; flex: none; }
+@media (max-width: 600px) { .mp-loc, .dmap-head > a { display: none; } }
+.dmap-country { fill: var(--line); }
+.dmap-here { fill: var(--accent); }
+.dmap-ring { fill: none; stroke: var(--accent); stroke-width: 6; }
+.dmap-zoom { display: block; width: 100%; max-width: 520px; max-height: 520px; margin: 8px 0 16px; }
+.dmap-powiat { fill: var(--accent-bg); stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.dmap-powiat.city { fill: color-mix(in oklab, var(--accent) 35%, var(--surface)); }
+.dmap-powiat:hover { fill: color-mix(in oklab, var(--accent) 55%, var(--surface)); }
+.dmap-outline { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; pointer-events: none; }

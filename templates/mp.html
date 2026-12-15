@@ -2,6 +2,7 @@
 {% set share_preset = ("mp", r.mp.firstLastName) %}
 {% from "_macros.html" import how %}
 {% from "_macros.html" import crumbs, club_link, result_badge %}
+{% from "_map.html" import locator with context %}
 {% block title %}{{ r.mp.firstLastName }} ({{ r.mp.club | club_label }}){% endblock %}
 {% block description %}{{ r.mp.firstLastName }}, {{ clubs.get(r.mp.club, r.mp.club | club_label) }}{% if r.mp.districtName %}, {{ _("okręg") }} {{ r.mp.districtName }}{% endif %}: {{ _("udział w głosowaniach") }} {{ r.turnout | pct }}, {{ r.rebel_count }} {{ r.rebel_count | plural(_("wyłamanie z linii klubu"), _("wyłamania z linii klubu"), _("wyłamań z linii klubu")) }}.{% endblock %}
 {% from "_breakdown.html" import assets, attrs, sitting_cell, bar with context %}
@@ -40,6 +41,9 @@
   {{ _("miejsce") }} {{ el.place }} {{ _("na liście") }} {{ el.committeeName }}</p>
 {%- endif %}
   </div>
+  {%- if geo and r.mp.districtNum %}
+  <a class="mp-loc" href="{{ root }}okreg/{{ r.mp.districtNum }}.html" title="{{ _('Okręg nr') }} {{ r.mp.districtNum }} ({{ r.mp.districtName }})">{{ locator(r.mp.districtNum) }}</a>
+  {%- endif %}
 </div>
 
 {#- opened from the home page's suggested MPs (posel/N.html?tematy=zdrowie,edukacja): this MP's

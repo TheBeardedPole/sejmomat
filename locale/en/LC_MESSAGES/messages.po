@@ -78,6 +78,22 @@ msgstr "Coalition"
 msgid "Opozycja"
 msgstr "Opposition"
 
+#: sejmomat/geo.py
+msgid "Lista z największą liczbą głosów (2023)"
+msgstr "List with the most votes (2023)"
+
+#: sejmomat/geo.py
+msgid "Frekwencja w wyborach 2023"
+msgstr "Turnout in the 2023 election"
+
+#: sejmomat/geo.py
+msgid "Liczba mandatów"
+msgstr "Number of seats"
+
+#: sejmomat/geo.py
+msgid "Uprawnionych do głosowania na jeden mandat"
+msgstr "Eligible voters per seat"
+
 # stages of a bill (the Sejm's names), shown on the home page
 #: sejmomat/interests.py
 msgid "Projekt wpłynął do Sejmu"
@@ -1948,6 +1964,34 @@ msgstr "Opinions received by the Sejm"
 #: templates/_macros.html
 msgid "stanowisko rządu"
 msgstr "the government's position"
+
+#: templates/_map.html templates/district.html templates/mp.html
+msgid "Okręg nr"
+msgstr "Constituency no."
+
+#: templates/_map.html
+msgid "Co pokazuje mapa"
+msgstr "What the map shows"
+
+#: templates/_map.html
+msgid "Mapa okręgów wyborczych"
+msgstr "Map of the constituencies"
+
+#: templates/_map.html
+msgid "Granice okręgów złożone z granic powiatów (Państwowy Rejestr Granic, GUGiK). Warszawa (19) i Łódź (9) powiększone w lewym dolnym rogu."
+msgstr "Constituency boundaries made up of county boundaries (National Register of Boundaries, GUGiK). Warsaw (19) and Łódź (9) enlarged in the bottom left corner."
+
+#: templates/_map.html
+msgid "na mapie Polski"
+msgstr "on the map of Poland"
+
+#: templates/_map.html
+msgid "Powiaty i miasta okręgu"
+msgstr "Counties and cities of the constituency"
+
+#: templates/_map.html
+msgid "powiat"
+msgstr "county"
 
 #: templates/_memberships.html
 msgid "Wybór składu komisji"
@@ -4107,10 +4151,6 @@ msgid "Zapisz"
 msgstr "Save"
 
 #: templates/district.html
-msgid "Okręg nr"
-msgstr "Constituency no."
-
-#: templates/district.html
 msgid "Okręg wyborczy nr"
 msgstr "Constituency no."
 
@@ -4153,6 +4193,10 @@ msgstr "towns and powiat seats"
 #: templates/district.html
 msgid "miast i siedzib powiatów"
 msgstr "towns and powiat seats"
+
+#: templates/district.html
+msgid "Wszystkie okręgi na mapie"
+msgstr "All constituencies on the map"
 
 #: templates/district.html
 msgid "frekwencja w wyborach 2023"
@@ -4316,6 +4360,10 @@ msgstr "place on the list by votes"
 #: templates/district.html
 msgid "Miasta na prawach powiatu i siedziby powiatów, które leżą w okręgu."
 msgstr "Cities with powiat rights and powiat seats in the constituency."
+
+#: templates/district.html
+msgid "Na mapie powiaty i, w ciemniejszym kolorze, miasta na prawach powiatu, według Państwowego Rejestru Granic (GUGiK)."
+msgstr "The map shows counties and, in a darker colour, cities with county rights, from the National Register of Boundaries (GUGiK)."
 
 #: templates/districts.html
 msgid "41 okręgów wyborczych do Sejmu: posłowie, listy i kandydaci w wyborach 15 października 2023."

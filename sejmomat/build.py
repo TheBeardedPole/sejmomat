@@ -10,7 +10,7 @@ from functools import cache
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import absences, election, factions, mandates, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
+from . import absences, election, factions, geo, mandates, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
 from .clubs import NO_CLUB, label as club_label, short as club_short, slug as club_slug
 from .votes import KIND_LABEL, LINE_LABEL, MAJORITY_LABEL, LABEL as VOTE_LABEL, against_recommendation, motion, outcome, url as vote_url
 from .facts import facts
@@ -1167,6 +1167,7 @@ def _env(lang):
         post_weight=social.weight, POST_LIMIT=social.LIMIT, CARD_DIR=social.CARD_DIR,
         static_version=static_version, vote_url=vote_url, club_short=club_short, transcript_url=committees.transcript_url,
         QUESTIONS_SHOWN=QUESTIONS_SHOWN, GA_ID=GA_ID, POLISH_ORDINALS=ORDINALS,
+        geo=geo.load(), district_powiats=geo.powiats_of,   # the constituency maps (templates/_map.html)
     )
     return env, t
 
@@ -1178,7 +1179,7 @@ def _pages(ctx):
     yield "bills.html", "ustawy.html", {}
     yield "mps.html", "poslowie.html", {"places": places.by_district(), "population": places.population()}
     yield "clubs.html", "kluby.html", {}
-    yield "districts.html", "okregi.html", {}
+    yield "districts.html", "okregi.html", {"map_layers": geo.layers(ctx["districts"])}
     for d in ctx["districts"]:
         yield "district.html", f"okreg/{d['num']}.html", {"d": d}
     yield "amendments.html", "poprawki.html", {}
