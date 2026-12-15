@@ -522,7 +522,7 @@ if (GA_ID) {
 // comes once a day after SUPPORT_AFTER_S seconds on the site that day; without consent nothing is
 // stored, and it comes after that long on one page, once a page view. It shows the monthly
 // support so far against what each tier makes possible (static/wsparcie.json, edited by hand;
-// the figure counts only in the month of its "updated" date, so it starts again from 0 each month).
+// the figure counts only in the month of its "updated" date; each new month starts from "baseline").
 const SUPPORT_AFTER_S = 180;
 const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Warsaw" });
 let supportShown = false;
@@ -535,9 +535,10 @@ const showSupport = async () => {
   } catch {
     // no figure: the tiers alone
   }
-  // the month's support: a figure from an earlier month (Warsaw time) is not this month's
+  // the month's support: a figure from an earlier month (Warsaw time) is not this month's, which
+  // starts from the baseline (support known to come every month)
   const thisMonth = String(fund.updated || "").slice(0, 7) === today().slice(0, 7);
-  const now = thisMonth ? Math.max(0, Number(fund.monthly) || 0) : 0;
+  const now = Math.max(0, Number(thisMonth ? fund.monthly : fund.baseline) || 0);
   const top = T.fundTiers[T.fundTiers.length - 1][0];
   // the tiers as steps of a bar that grows upwards (steps of one height, a milestone track, not
   // a scale: 150 and 200 would sit too close); each step fills from the tier before it to its own

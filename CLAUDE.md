@@ -460,7 +460,7 @@ Live on sejmomat.pl:
 - **Support window** (`static/app.js` showSupport): once a day after 3 minutes on the site with consent
   (time counted in `sejmomat-support`), after 3 minutes on one page without it (nothing stored); the
   monthly support against the tiers (150, 200, 550 zł) from `static/wsparcie.json`, edited by hand
-  (it counts only in the month of its `updated` date: from the 1st of the next month the window shows 0 zł)
+  (it counts only in the month of its `updated` date: from the 1st of the next month the window shows `baseline`, 20 zł)
   (a push publishes it in a minute).
 
 - **Feedback round of 2 November 2026:** header sticky at every width; below 1600px (1500px until the Kompas item, 9 December 2026) the
