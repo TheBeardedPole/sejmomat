@@ -55,11 +55,17 @@ it and where things stand. Keep it free of personal data.
 
 From the content audit of 28 October 2026 (Clear Writing): keep what a reader sees at once short.
 
-- A section opens with one sentence on what its table or chart shows, with a figure if there is one.
-- Definitions, thresholds, exceptions and sources go under the shared expander:
-  `{% call how(_("Jak liczymy?")) %}<p>…</p>{% endcall %}` (`templates/_macros.html`; also
-  "Skąd są dane?", "Co oznaczają kolumny?"), one per section. What changes how a result reads
-  (e.g. "za" meaning rejection of a Senate amendment) stays visible.
+- A section opens with one sentence on what its table or chart shows, with a figure if there is one, and any
+  rule that changes how its figures read (e.g. "za" meaning rejection of a Senate amendment).
+- A definition goes in a column header or that first sentence before it goes anywhere else.
+- Where data comes from, and method a reader does not need to read the figure, go in Metodologia
+  (`templates/method.html`: a section per data source and per feature, shared ones in the catalog, ids the same in
+  both languages). Pages carry no "Skąd są dane?" panels or source notes; the footer names the sources and links it
+  (cleared out in December 2026).
+- The shared expander, `{% call how(_("Jak liczymy?")) %}<p>…</p>{% endcall %}` (`templates/_macros.html`), only
+  for a rule that changes the result and does not fit in a sentence: at most two sentences, ending with
+  `<a href="{{ root }}metodologia.html#…">{{ _("Więcej w metodologii") }}</a>`. One per section at most.
+- Legends, warnings about the text beside them, instructions on interactive pages and AI labels stay on the page.
 - No "Kliknij…" / "Najedź…" instructions; no em dashes in new copy (colon, comma or full stop);
   numbers in sentences through `plural`; "niezrzeszony" rather than "niez." where there is room.
 - Card and ranking titles state the fact ("Najwięcej…", "Najmniej…"), the same way for every club.

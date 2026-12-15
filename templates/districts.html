@@ -53,7 +53,6 @@
   </tbody>
 </table>
 </div>
-{% call how(_("Skąd są dane?")) %}<p>{{ _("Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”). Frekwencja to karty wyjęte z urn wobec liczby uprawnionych do głosowania; udział listy liczymy od głosów ważnych w okręgu.") }}
-  <a href="https://sejmsenat2023.pkw.gov.pl/sejmsenat2023/pl/dane_w_arkuszach" lang="pl">{{ _("Wyniki na stronie PKW") }}</a></p>{% endcall %}
+
 {% if geo %}<script src="{{ site_root }}static/map.js?v={{ static_version('map.js') }}" defer></script>{% endif %}
 {% endblock %}

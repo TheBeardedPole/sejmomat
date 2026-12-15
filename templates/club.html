@@ -58,7 +58,6 @@
   </tbody>
 </table>
 </div>
-{% call how(_("Jak liczymy?")) %}<p>{{ _("Nieoddane głosy: odsetek głosów, których posłowie klubu nie oddali, choć byli uprawnieni (nieobecność lub brak udziału w głosowaniu).") }}</p>{% endcall %}
 </section>
 {% endif %}
 
@@ -78,8 +77,7 @@
 
 <section class="tab-panel" id="zgodnosc">
 <h2 class="tab-title">{{ _("Zgodność z innymi klubami") }}</h2>
-<p class="muted">{{ _("Jak często oba kluby głosowały tak samo.") }}</p>
-{% call how(_("Jak liczymy?")) %}<p>{{ _("Odsetek głosowań, w których oba kluby miały wyraźną linię i była ona taka sama. Pokazujemy pary z co najmniej 20 wspólnymi głosowaniami.") }}</p>{% endcall %}
+<p class="muted">{{ _("Odsetek głosowań, w których oba kluby miały wyraźną linię i była ona taka sama. Pokazujemy pary z co najmniej 20 wspólnymi głosowaniami.") }}</p>
 {% if c.agreement %}
 <div class="table-scroll"><table>
   <tbody>

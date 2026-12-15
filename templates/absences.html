@@ -16,13 +16,7 @@
 {{ section_nav("bills", "gdyby-wszyscy-byli.html") }}
 <p>{{ _("W tej kadencji") }} {{ away | length }} {{ away | length | plural(_("głosowanie skończyłoby się"), _("głosowania skończyłyby się"), _("głosowań skończyłoby się")) }}
   {{ _("inaczej, gdyby zagłosowali wszyscy nieobecni posłowie, a") }} {{ losers | length }} {{ _("gdyby przyszli tylko nieobecni ze strony, która przegrała.") }}</p>
-{% call how(_("Jak liczymy?")) %}
-<p>{{ _("Dane Sejmu nie mówią, dlaczego poseł nie głosował: każdy taki głos jest zapisany jako nieobecność. Rozpoznajemy to po sąsiednich głosowaniach: kto głosował zarówno w ciągu 10 minut przed danym głosowaniem, jak i w ciągu 10 minut po nim, był na sali i w tym głosowaniu nie oddał głosu (zwykle wyjmując kartę). Kto głosował wcześniej w tym samym bloku głosowań, a potem nie oddał już żadnego głosu do jego końca (co najmniej 5 głosowań), opuścił salę; liczymy go razem z nieobecnymi. Pozostali byli nieobecni. Prowadzący obrady zwykle nie głosuje, ale w danych nie wyróżnia się na tle innych posłów.") }}</p>
-<p>{{ _("Każdego niegłosującego posła dodajemy tak, jak w tym głosowaniu głosował jego klub: w proporcjach głosów za, przeciw i wstrzymujących się. Posłowie niezrzeszeni nie mają klubu: głosowanie uznajemy za rozstrzygnięte przez nieobecnych tylko wtedy, gdy wynik zmienia się niezależnie od tego, jak by zagłosowali. Wynik liczymy według większości wymaganej w tym głosowaniu (zwykłej, bezwzględnej lub ustawowej); te same reguły dają wynik Sejmu we wszystkich głosowaniach kadencji.") }}</p>
-<p>{{ _("Pomijamy posłów, którzy nie mogli głosować: od dnia po ich ostatnim głosowaniu Wojciecha Króla (areszt), Zbigniewa Ziobrę i Marcina Romanowskiego. Ich nieobecności nie liczą się też w statystykach posłów.") }}</p>
-<p>{{ _("„Przegrali przez własne nieobecności” dodaje tylko nieobecnych z klubów, które głosowały przeciw wynikowi: nieobecni zwycięzców też mogli przyjść, więc to porażka na własne życzenie. Wynik oznaczony „na granicy” zmienia się o mniej niż jeden głos, bo podzielony klub dodajemy w ułamkach.") }}</p>
-<p>{{ _("Przy posłach podajemy tylko tych, których klub głosował przeciw wynikowi, który zapadł: nieobecność posła, którego klub głosował za przyjętym projektem, nie przesądziła o niczym.") }}</p>
-{% endcall %}
+{% call how(_("Jak liczymy?")) %}<p>{{ _("Sejm zapisuje każdy brak głosu jako nieobecność. Za obecnego na sali uznajemy posła, który głosował w ciągu 10 minut przed głosowaniem i w ciągu 10 minut po nim; nieobecnych dodajemy tak, jak głosował ich klub.") }} <a href="{{ root }}metodologia.html#co-gdyby">{{ _("Więcej w metodologii") }}</a></p>{% endcall %}
 
 <div class="grid">
   <div class="card stat"><b>{{ away | length }}</b>{{ _("głosowań przesądzonych przez nieobecnych") }}</div>
@@ -34,13 +28,7 @@
 <h2 id="symulator">{{ _("Sprawdź sam") }}</h2>
 <p class="muted">{{ _("Sprawdź, jak blisko było każde z tych głosowań: dodaj nieobecnych albo zmień głos dowolnego posła, a wynik przeliczy się według większości wymaganej w tym głosowaniu.") }}</p>
 {% call how(_("Jak korzystać z symulatora?")) %}
-<ol>
-  <li>{{ _("Wybierz głosowanie z listy albo użyj linku „symuluj” przy głosowaniu w tabelach niżej.") }}</li>
-  <li>{{ _("Dodaj nieobecnych jednym przyciskiem: „Nieobecni głosują jak ich kluby” dodaje wszystkich, „Tylko nieobecni przegranej strony” tylko tych z klubów, które przegrały, a „Obecni na sali głosują jak kluby” posłów, którzy byli na sali i nie głosowali. Każdy z nich głosuje tak jak większość jego klubu.") }}</li>
-  <li>{{ _("Rozwiń klub, żeby zobaczyć jego posłów. Każdy poseł to przycisk: kolejne wybranie zmienia jego głos na za, przeciw, wstrzymał się, nie głosował.") }}</li>
-  <li>{{ _("Na planie sali każde miejsce to poseł w kolorze jego głosu. Miejsce podaje nazwisko posła i zmienia jego głos. Nad planem możesz zaznaczyć cały klub albo frakcję i przestawić ją jednym przyciskiem.") }}</li>
-  <li>{{ _("Wynik nad tabelą liczy się na bieżąco: obok zobaczysz prawdziwy wynik i ile głosów brakuje do zmiany. Liczby z plusem i minusem w tabeli to różnica względem prawdziwego głosowania. „Przywróć” wraca do prawdziwych głosów.") }}</li>
-</ol>
+<p>{{ _("Rozwiń klub, żeby zobaczyć jego posłów. Każdy poseł to przycisk: kolejne wybranie zmienia jego głos na za, przeciw, wstrzymał się, nie głosował.") }}</p>
 <p>{{ _("Kolory: zielony za, czerwony przeciw, żółty wstrzymał się, szary nie głosował. Pogrubiony poseł ma zmieniony głos. Kropka po nazwisku: był na sali i nie głosował. Przekreślony: nie mógł głosować (pomijamy go).") }}</p>
 {% endcall %}
 <div id="sim" data-site="{{ site_root }}" data-root="{{ root }}" data-clubs='{{ absences.clubNames | tojson }}'
@@ -145,12 +133,7 @@
 {% set top = facs | sort(attribute="rate", reverse=true) | first %}
 <p>{{ _("Jak często grupy posłów z jednej partii, obecnej lub dawnej, głosowały inaczej niż reszta ich klubu. Najczęściej:") }}
   {{ top.name }} ({{ club_short(top.club) }}), {{ "%.1f" | format(top.rate * 100) | replace(".", ",") }}% {{ _("jej głosowań") }}.
-  {{ _("W symulatorze każdą frakcję można przestawić osobno.") }}</p>
-{% call how(_("Jak liczymy?")) %}
-<p>{{ _("Frakcje to posłowie danej partii, także dawnej, według ich członkostwa: w Lewicy dawne SLD i Wiosna (przed połączeniem w Nową Lewicę w 2021) oraz stowarzyszenie Wspólne Jutro (posłanki, które odeszły z Razem i zostały w klubie); w KO dawna Nowoczesna, dawna Inicjatywa Polska i Zieloni; w PiS dawna Suwerenna Polska; w Konfederacji Nowa Nadzieja i Ruch Narodowy. Pozostali posłowie klubu są jego resztą.") }}</p>
-<p>{{ _("W każdym głosowaniu bierzemy wybór frakcji (za, przeciw albo wstrzymanie: to, co wybrała większość jej głosujących posłów) i wybór reszty klubu, razem z innymi frakcjami. Liczymy głosowania, w których głosowało co najmniej dwóch posłów z każdej strony, bez głosowań kworum i bez remisów wewnątrz strony. Poseł liczy się z frakcją tylko wtedy, gdy głosował jako członek tego klubu.") }}</p>
-<p>{{ _("Skąd są dane? Członkostwo w partiach sprawdziliśmy ręcznie w artykułach Wikipedii o partiach (źródło przy każdej frakcji), stan na") }} {{ absences.factionsChecked }}. {{ _("Jeśli ktoś jest przypisany błędnie, napisz do nas.") }}</p>
-{% endcall %}
+  {{ _("W symulatorze każdą frakcję można przestawić osobno.") }} <a href="{{ root }}metodologia.html#co-gdyby">{{ _("Więcej w metodologii") }}</a></p>
 <div class="table-scroll"><table class="fac-table">
   <thead><tr><th>{{ _("Klub") }}</th><th>{{ _("Frakcja") }}</th><th class="num">{{ _("posłów") }}</th><th class="num">{{ _("głosowań") }}</th><th class="num">{{ _("inaczej niż reszta klubu") }}</th></tr></thead>
   <tbody>

@@ -25,8 +25,7 @@
 {% if r.history | length > 1 %} · {{ _("w tej kadencji w klubach") }}: {{ r.history | map(attribute="club") | join(" → ") | club_label }}{% endif %}
 {% if not r.mp.active and not r.mandate.ended %} · {{ _("mandat wygasły") }}{% endif %}</p>
 <p class="muted" title="{{ _('Kadencje') }}: {{ r.terms | map('roman') | join(', ') }}">
-  {% if r.terms | length == 1 %}{{ _("Pierwsza kadencja w Sejmie") }}{% else %}{{ (r.terms | length) | ordinal | cap }} {{ _("kadencja w Sejmie") }} ({{ r.terms | map("roman") | join(", ") }}){% endif %}
-  <span class="note">· {{ _("liczone od III kadencji (1997); API Sejmu nie ma danych o wcześniejszych") }}</span></p>
+  {% if r.terms | length == 1 %}{{ _("Pierwsza kadencja w Sejmie") }}{% else %}{{ (r.terms | length) | ordinal | cap }} {{ _("kadencja w Sejmie") }} ({{ r.terms | map("roman") | join(", ") }}){% endif %} <span class="note">· {{ _("liczone od 1997") }}</span></p>
 {%- set md = r.mandate %}
 {%- if md.after %}
 <p class="muted">{{ _("Mandat po") }}: <a href="{{ root }}posel/{{ md.after.id }}.html">{{ md.after.name }}</a>
@@ -101,7 +100,6 @@
   </tbody>
 </table>
 </div>
-{% call how(_("Jak liczymy?")) %}<p>{{ _("Opuszczone głosowanie to takie, w którym poseł był uprawniony do udziału, ale nie oddał głosu.") }}</p>{% endcall %}
 </section>
 {% endif %}
 
@@ -119,7 +117,7 @@
 <section class="tab-panel" id="kluby">
 <h2 class="tab-title">{{ _("Historia przynależności klubowej") }}</h2>
 <div class="table-scroll"><table>
-  <thead><tr><th>{{ _("Klub") }}</th><th>{{ _("Od") }}</th><th>{{ _("Do") }}</th><th class="num">{{ _("Głosowania") }}</th></tr></thead>
+  <thead><tr><th>{{ _("Klub") }}</th><th>{{ _("Pierwsze głosowanie") }}</th><th>{{ _("Ostatnie głosowanie") }}</th><th class="num">{{ _("Głosowania") }}</th></tr></thead>
   <tbody>
   {% for h in r.history %}
   <tr><td>{{ club_link(h.club, root) }} <span class="muted">{{ clubs.get(h.club, "") }}</span>{% if h.rename %} <span class="muted">({{ _("zmiana nazwy lub formuły klubu") }})</span>{% endif %}</td>
@@ -127,7 +125,6 @@
   {% endfor %}
   </tbody>
 </table></div>
-{% call how(_("Jak liczymy?")) %}<p>{{ _("Na podstawie przynależności zapisanej przy każdym głosowaniu; daty to pierwsze i ostatnie głosowanie w danym klubie.") }}</p>{% endcall %}
 </section>
 {% endif %}
 
@@ -180,7 +177,6 @@
 </div>
 {% if qs.late or qs.overdue %}<p>{% if qs.late %}<span class="v-A">{{ qs.late }} {{ _("odpowiedzi po terminie") }}</span>{% endif %}{% if qs.late and qs.overdue %} · {% endif %}{% if qs.overdue %}<span class="v-N">{{ qs.overdue }} {{ _("bez odpowiedzi po terminie") }}</span>{% endif %}</p>{% endif %}
 <p class="muted"><a href="{{ root }}interpelacje.html">{{ _("Jak odpowiadają ministrowie") }} →</a></p>
-{% call how(_("Jak liczymy?")) %}<p>{{ _("Łącznie z pytaniami podpisanymi wspólnie z innymi posłami. Tytuł prowadzi do treści pytania i odpowiedzi w serwisie Sejmu.") }}</p>{% endcall %}
 {{ question_list(r.questions, site_root ~ "dane/pytania/" ~ r.mp.id ~ ".json") }}
 {% else %}
 <div class="card">
@@ -226,7 +222,7 @@
   </tbody>
 </table></div>
 {% endif %}
-{% call how(_("Skąd są dane?")) %}<p>{{ _("Obecne komisje i funkcje według Sejmu. Daty i wcześniejsze komisje z wniosków Prezydium Sejmu o zmianach w składach komisji; data prowadzi do głosowania, w którym Sejm przyjął zmianę. „Bez uchwały”: członkostwo skończyło się bez uchwały Sejmu, na przykład gdy poseł został ministrem lub wiceministrem albo wygasł jego mandat. Data „od” pusta: poseł wszedł do komisji uchwałą, której nie udało się odczytać. Funkcji w komisjach (przewodniczący, zastępca) uchwały nie podają, więc znamy tylko obecne.") }}</p>{% endcall %}
+{% if r.former_committees | rejectattr("to") | list %}<p class="muted">{{ _("„Bez uchwały”: członkostwo skończyło się bez uchwały Sejmu, na przykład gdy poseł został ministrem lub wiceministrem albo wygasł jego mandat.") }} <a href="{{ root }}metodologia.html#komisje">{{ _("Więcej w metodologii") }}</a></p>{% endif %}
 </section>
 {% endif %}
 
@@ -244,8 +240,6 @@
 <p class="muted">{% if el.electedOnNight %}{{ _("Mandat zdobyty w wyborach.") }}{% else %}{% if md.after %}{{ _("Mandat objęty później, po") }}: {{ md.after.name }}.{% else %}{{ _("Mandat objęty później, w miejsce posła, który odszedł z Sejmu.") }}{% endif %}{% endif %}
   {{ _("Frekwencja w okręgu") }}: {{ el.turnout | pct }}.</p>
 <p class="muted"><a href="{{ root }}okreg/{{ r.mp.districtNum }}.html#kandydaci">{{ _("Wszyscy kandydaci w okręgu") }}</a> →</p>
-{% call how(_("Skąd są dane?")) %}<p>{{ _("Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”). Miejsce na liście to numer kandydata na karcie do głosowania; miejsce według liczby głosów porównuje go z pozostałymi kandydatami tej samej listy w okręgu. Mandaty w okręgu liczymy jak Kodeks wyborczy: listy powyżej progu (5%, 8% dla koalicji) dzielą je metodą D'Hondta, a w ramach listy dostają je kandydaci z największą liczbą głosów.") }}
-  <a href="https://sejmsenat2023.pkw.gov.pl/sejmsenat2023/pl/dane_w_arkuszach" lang="pl">{{ _("Wyniki na stronie PKW") }}</a></p>{% endcall %}
 </section>
 {% endif %}
 

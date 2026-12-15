@@ -10,11 +10,7 @@
 {{ crumbs(root, [(root ~ "poslowie.html", _("Posłowie"))], _("Tier lista posłów")) }}
 <h1>{{ _("Tier lista posłów") }}</h1>
 {{ section_nav("mps", "tierlista.html") }}
-{% call how(_("Jak to działa?")) %}
-<p>{{ _("Przeciągnij posła do kategorii albo wybierz go, a potem kategorię. Nazwy i kolory kategorii możesz zmieniać, możesz też dodawać nowe.") }}</p>
-<p>{{ _("Filtry zawężają listę posłów do ułożenia; ci już ułożeni zostają na miejscu. Przedziałów wieku możesz dodać kilka. Kadencje liczymy od 1997 roku, wliczając obecną.") }}</p>
-<p>{{ _("Lista zostaje tylko w Twojej przeglądarce. Link do udostępnienia zawiera całą listę, więc nic nie trafia na nasz serwer.") }}</p>
-{% endcall %}
+<p class="muted">{{ _("Przeciągnij posła do kategorii albo wybierz go, a potem kategorię. Nazwy i kolory kategorii możesz zmieniać, możesz też dodawać nowe.") }} {{ _("Lista zostaje tylko w Twojej przeglądarce. Link do udostępnienia zawiera całą listę, więc nic nie trafia na nasz serwer.") }}</p>
 <noscript><p>{{ _("Tier lista działa w przeglądarce. Włącz JavaScript, by z niej skorzystać.") }}</p></noscript>
 
 <div id="tierlist" class="tl js-only" data-src="{{ site_root }}dane/tierlista.json" data-root="{{ root }}"

@@ -23,7 +23,7 @@
 
 <h2 id="uzasadnienie">{{ _("Uzasadnienie weta") }}</h2>
 {% if x.print and x.print.paragraphs %}
-{% call how(_("Skąd jest ten tekst?")) %}<p>{{ _("To uzasadnienie z wniosku Prezydenta o ponowne rozpatrzenie ustawy, druk sejmowy nr") }} {{ x.print.number }}. {{ _("Druk jest skanem, więc tekst odczytaliśmy automatycznie (OCR); mogą się w nim zdarzyć błędy odczytu. Wiążące jest brzmienie druku na stronie Sejmu.") }}</p>{% endcall %}
+<p class="note">{{ _("Tekst odczytany automatycznie ze skanu druku nr") }} {{ x.print.number }} {{ _("(OCR); mogą się w nim zdarzyć błędy, wiążący jest druk.") }}</p>
 <div class="prose" lang="pl">
 {% for p in x.print.paragraphs %}<p>{{ p }}</p>
 {% endfor %}

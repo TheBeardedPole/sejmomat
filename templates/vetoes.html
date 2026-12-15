@@ -12,8 +12,7 @@
 <p>{{ _("W tej kadencji Prezydent odmówił podpisania") }} {{ rows | length }} {{ rows | length | plural(_("ustawy"), _("ustaw"), _("ustaw")) }}:
   {% for name, n in vetoes.by_president | dictsort(by="value", reverse=true) %}{{ name }} {{ n }}{{ ", " if not loop.last }}{% endfor %}.</p>
 {% call how(_("Jak liczymy?")) %}
-<p>{{ _("Prezydent może odmówić podpisania ustawy i przekazać ją Sejmowi do ponownego rozpatrzenia (art. 122 ust. 5 Konstytucji). Sejm odrzuca weto, uchwalając ustawę ponownie większością 3/5 głosów przy obecności co najmniej połowy posłów; wtedy Prezydent musi ją podpisać. Jeśli Sejm nie głosuje albo głosów jest za mało, ustawa nie wchodzi w życie.") }}</p>
-<p>{{ _("Projekty rozpatrywane wspólnie są jedną ustawą i liczą się jako jedno weto. Prezydenta przypisujemy według daty weta: do 5 sierpnia 2025 r. Andrzej Duda, od 6 sierpnia 2025 r. Karol Nawrocki. Przebieg prac pochodzi z API Sejmu, uzasadnienia z druków sejmowych z wnioskiem Prezydenta.") }}</p>
+<p>{{ _("Prezydent może odmówić podpisania ustawy i przekazać ją Sejmowi do ponownego rozpatrzenia (art. 122 ust. 5 Konstytucji). Sejm odrzuca weto, uchwalając ustawę ponownie większością 3/5 głosów przy obecności co najmniej połowy posłów; wtedy Prezydent musi ją podpisać. Jeśli Sejm nie głosuje albo głosów jest za mało, ustawa nie wchodzi w życie.") }} <a href="{{ root }}metodologia.html#weta">{{ _("Więcej w metodologii") }}</a></p>
 {% endcall %}
 
 <div class="grid">

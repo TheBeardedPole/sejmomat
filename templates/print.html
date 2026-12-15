@@ -71,7 +71,6 @@
 {% if paras and lang != "pl" %}
 <p><a href="{{ alternates.pl }}#tekst" hreflang="pl">{{ _("Pełny tekst") }} ({{ _("po polsku") }}) →</a></p>
 {% elif paras %}
-<p class="note">{{ _("Tekst wyodrębniony automatycznie z dokumentu źródłowego; wiążący jest oficjalny druk.") }}</p>
 <div class="print-text" lang="pl">
 {% for p in paras %}<p>{{ p }}</p>
 {% endfor %}

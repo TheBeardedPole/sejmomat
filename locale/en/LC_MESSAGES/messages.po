@@ -1,5 +1,7 @@
-# English text of Sejmomat. Polish is the source language: each msgid is the Polish text a
-# template or module passes to _(). Update with tools/i18n.sh (see locale/README.md).
+# English text of Sejmomat. Polish is the source language: each msgid is the
+# Polish text a
+# template or module passes to _(). Update with tools/i18n.sh (see
+# locale/README.md).
 msgid ""
 msgstr ""
 "Project-Id-Version:  Sejmomat\n"
@@ -587,7 +589,8 @@ msgstr "The request could not be sent. Please try later."
 msgid "Ustawienia zgody"
 msgstr "Consent settings"
 
-#: static/app.js templates/_header.html templates/stats.html
+#: static/app.js templates/_header.html templates/method.html
+#: templates/stats.html
 msgid "Statystyki"
 msgstr "Statistics"
 
@@ -1438,7 +1441,7 @@ msgstr "Clubs"
 
 # speeches on MP pages
 #: templates/_for_you.html templates/bill.html templates/club.html
-#: templates/mp.html templates/sitting.html
+#: templates/method.html templates/mp.html templates/sitting.html
 msgid "Wystąpienia"
 msgstr "Speeches"
 
@@ -1447,7 +1450,8 @@ msgid "Frekwencja"
 msgstr "Turnout"
 
 #: templates/_for_you.html templates/_header.html templates/_section_nav.html
-#: templates/club.html templates/mp.html templates/questions.html
+#: templates/club.html templates/method.html templates/mp.html
+#: templates/questions.html
 msgid "Interpelacje"
 msgstr "Interpellations"
 
@@ -1671,7 +1675,7 @@ msgstr "Compass"
 
 #: templates/_header.html templates/committee.html
 #: templates/committee_changes.html templates/committees.html
-#: templates/frozen.html templates/mp.html
+#: templates/frozen.html templates/method.html templates/mp.html
 msgid "Komisje"
 msgstr "Committees"
 
@@ -1865,10 +1869,6 @@ msgid "Rekomendowane rozwiązanie i oczekiwany efekt"
 msgstr "Recommended solution and expected effect"
 
 #: templates/_macros.html
-msgid "Tekst rządu wyodrębniony automatycznie z druku; wiążący jest oficjalny druk."
-msgstr "The government's text, extracted automatically from the print; the official print is binding."
-
-#: templates/_macros.html
 msgid "Konsultacje i opinie"
 msgstr "Consultations and opinions"
 
@@ -1954,10 +1954,6 @@ msgid "Podsumowanie wyników konsultacji"
 msgstr "Summary of the consultation results"
 
 #: templates/_macros.html
-msgid "Z Oceny Skutków Regulacji, część „Informacje na temat zakresu, czasu trwania i podsumowanie wyników konsultacji”. Pełne uwagi i odpowiedzi rządu są w raporcie z konsultacji, zwykle dołączonym do druku."
-msgstr "From the Regulatory Impact Assessment, the part on the scope, length and results of consultations. The full comments and the government's replies are in the consultation report, usually attached to the print."
-
-#: templates/_macros.html
 msgid "Opinie, które wpłynęły do Sejmu"
 msgstr "Opinions received by the Sejm"
 
@@ -1978,8 +1974,8 @@ msgid "Mapa okręgów wyborczych"
 msgstr "Map of the constituencies"
 
 #: templates/_map.html
-msgid "Granice okręgów złożone z granic powiatów (Państwowy Rejestr Granic, GUGiK). Warszawa (19) i Łódź (9) powiększone w lewym dolnym rogu."
-msgstr "Constituency boundaries made up of county boundaries (National Register of Boundaries, GUGiK). Warsaw (19) and Łódź (9) enlarged in the bottom left corner."
+msgid "Warszawa (19) i Łódź (9) powiększone w lewym dolnym rogu."
+msgstr "Warsaw (19) and Łódź (9) enlarged in the bottom left corner."
 
 #: templates/_map.html
 msgid "na mapie Polski"
@@ -2105,7 +2101,7 @@ msgstr "All sittings"
 msgid "Wszyscy posłowie"
 msgstr "All MPs"
 
-#: templates/_section_nav.html templates/compass.html
+#: templates/_section_nav.html templates/compass.html templates/method.html
 msgid "Kompas sejmowy"
 msgstr "Sejm compass"
 
@@ -2121,15 +2117,16 @@ msgstr "The freezer"
 msgid "Wszystkie ustawy"
 msgstr "All bills"
 
+#: templates/_section_nav.html templates/method.html templates/veto.html
+#: templates/vetoes.html
+msgid "Weta Prezydenta"
+msgstr "Presidential vetoes"
+
 #: templates/_section_nav.html templates/tag.html templates/tags.html
 msgid "Tematy"
 msgstr "Topics"
 
-#: templates/_section_nav.html templates/veto.html templates/vetoes.html
-msgid "Weta Prezydenta"
-msgstr "Presidential vetoes"
-
-#: templates/_section_nav.html templates/pending.html
+#: templates/_section_nav.html templates/method.html templates/pending.html
 msgid "Poprawki czekające na głosowanie"
 msgstr "Amendments waiting for a vote"
 
@@ -2138,7 +2135,7 @@ msgstr "Amendments waiting for a vote"
 msgid "Statystyki głosowań"
 msgstr "Voting statistics"
 
-#: templates/_section_nav.html templates/absences.html
+#: templates/_section_nav.html templates/absences.html templates/method.html
 msgid "Co gdyby?"
 msgstr "What if?"
 
@@ -2170,7 +2167,7 @@ msgstr "h"
 msgid "Najczęstsze tematy"
 msgstr "Most frequent topics"
 
-#: templates/_speeches.html
+#: templates/_speeches.html templates/method.html
 msgid "Charakterystyczne słowa"
 msgstr "Characteristic words"
 
@@ -2181,17 +2178,6 @@ msgstr "Search the speeches"
 #: templates/_speeches.html
 msgid "Słowa używane w tych wystąpieniach znacznie częściej niż średnio na sali. Im większe, tym bardziej charakterystyczne."
 msgstr "Words used in these speeches markedly more often than in the chamber on average. The larger, the more characteristic."
-
-#: templates/_speeches.html
-msgid "Słowa w formie słownikowej: odmiany i słowa pochodne liczone są razem (słownik Morfeusz 2 / SGJP). Porównujemy, jak często padają w tych wystąpieniach i średnio na sali plenarnej."
-msgstr "Words in their dictionary form: inflected forms and derived words are counted together (Morfeusz 2 / SGJP dictionary). We compare how often they come up in these speeches and in the chamber on average."
-
-#: templates/_speeches.html templates/absences.html templates/club.html
-#: templates/compass.html templates/district.html templates/frozen.html
-#: templates/mp.html templates/questions.html templates/stats.html
-#: templates/vetoes.html
-msgid "Jak liczymy?"
-msgstr "How we count"
 
 #: templates/_speeches.html
 msgid "Nie udało się wczytać wystąpień."
@@ -2241,10 +2227,6 @@ msgstr "The video could not be played. Try the transcript on the Sejm's website.
 #: templates/_speeches.html
 msgid "Pokaż wystąpienia: treść i wideo"
 msgstr "Show the speeches: text and video"
-
-#: templates/_speeches.html
-msgid "Tekst ze stenogramów Sejmu; wideo z transmisji Sejmu, przycięte do czasu wystąpienia zapisanego w stenogramie."
-msgstr "Text from the Sejm's transcripts; video from the Sejm's broadcast, cut to the speech's time as recorded in the transcript."
 
 #: templates/_tabs.html
 msgid "Sekcje"
@@ -2307,24 +2289,19 @@ msgid "gdyby przyszli tylko nieobecni ze strony, która przegrała."
 msgstr "had only the absent MPs of the losing side come."
 
 #: templates/absences.html
-msgid "Dane Sejmu nie mówią, dlaczego poseł nie głosował: każdy taki głos jest zapisany jako nieobecność. Rozpoznajemy to po sąsiednich głosowaniach: kto głosował zarówno w ciągu 10 minut przed danym głosowaniem, jak i w ciągu 10 minut po nim, był na sali i w tym głosowaniu nie oddał głosu (zwykle wyjmując kartę). Kto głosował wcześniej w tym samym bloku głosowań, a potem nie oddał już żadnego głosu do jego końca (co najmniej 5 głosowań), opuścił salę; liczymy go razem z nieobecnymi. Pozostali byli nieobecni. Prowadzący obrady zwykle nie głosuje, ale w danych nie wyróżnia się na tle innych posłów."
-msgstr "The Sejm's data does not say why an MP did not vote: every such vote is recorded as an absence. We tell them apart by the neighbouring votes: an MP who voted both within 10 minutes before and within 10 minutes after a vote was in the chamber and did not vote in it (usually by taking out their card). An MP who voted earlier in the same block of votes and then cast no vote until its end (at least 5 votes) left the chamber; they count with the absent. The rest were absent. The presiding officer usually does not vote, but does not stand out from other MPs in the data."
+msgid "Sejm zapisuje każdy brak głosu jako nieobecność. Za obecnego na sali uznajemy posła, który głosował w ciągu 10 minut przed głosowaniem i w ciągu 10 minut po nim; nieobecnych dodajemy tak, jak głosował ich klub."
+msgstr "The Sejm records every missing vote as an absence. We count an MP as in the chamber if they voted within 10 minutes before the vote and within 10 minutes after it; absent MPs are added as their club voted."
 
-#: templates/absences.html
-msgid "Każdego niegłosującego posła dodajemy tak, jak w tym głosowaniu głosował jego klub: w proporcjach głosów za, przeciw i wstrzymujących się. Posłowie niezrzeszeni nie mają klubu: głosowanie uznajemy za rozstrzygnięte przez nieobecnych tylko wtedy, gdy wynik zmienia się niezależnie od tego, jak by zagłosowali. Wynik liczymy według większości wymaganej w tym głosowaniu (zwykłej, bezwzględnej lub ustawowej); te same reguły dają wynik Sejmu we wszystkich głosowaniach kadencji."
-msgstr "Each MP who did not vote is added as their club voted in that vote: in its shares of votes for, against and abstaining. Independent MPs have no club: a vote counts as decided by the absent only if the result changes however they would have voted. The result follows the majority the vote required (simple, absolute or statutory); the same rules give the Sejm's result in every vote of the term."
+# | msgid "Metodologia"
+#: templates/absences.html templates/committee.html
+#: templates/committee_changes.html templates/compass.html templates/mp.html
+#: templates/pending.html templates/vetoes.html
+msgid "Więcej w metodologii"
+msgstr "More in the methodology"
 
-#: templates/absences.html
-msgid "Pomijamy posłów, którzy nie mogli głosować: od dnia po ich ostatnim głosowaniu Wojciecha Króla (areszt), Zbigniewa Ziobrę i Marcina Romanowskiego. Ich nieobecności nie liczą się też w statystykach posłów."
-msgstr "MPs who could not vote are left out, from the day after their last vote: Wojciech Król (in custody), Zbigniew Ziobro and Marcin Romanowski. Their absences do not count in the MPs' figures either."
-
-#: templates/absences.html
-msgid "„Przegrali przez własne nieobecności” dodaje tylko nieobecnych z klubów, które głosowały przeciw wynikowi: nieobecni zwycięzców też mogli przyjść, więc to porażka na własne życzenie. Wynik oznaczony „na granicy” zmienia się o mniej niż jeden głos, bo podzielony klub dodajemy w ułamkach."
-msgstr "“Lost through their own absences” adds only the absent MPs of clubs that voted against the result: the winners' absent could have come too, so the defeat was self-inflicted. A result marked “borderline” changes by less than one vote, because a divided club is added in fractions."
-
-#: templates/absences.html
-msgid "Przy posłach podajemy tylko tych, których klub głosował przeciw wynikowi, który zapadł: nieobecność posła, którego klub głosował za przyjętym projektem, nie przesądziła o niczym."
-msgstr "The MPs listed are only those whose club voted against the result: the absence of an MP whose club voted for a bill that passed decided nothing."
+#: templates/absences.html templates/compass.html templates/vetoes.html
+msgid "Jak liczymy?"
+msgstr "How we count"
 
 #: templates/absences.html
 msgid "głosowań przesądzonych przez nieobecnych"
@@ -2355,24 +2332,8 @@ msgid "Jak korzystać z symulatora?"
 msgstr "How to use the simulator"
 
 #: templates/absences.html
-msgid "Wybierz głosowanie z listy albo użyj linku „symuluj” przy głosowaniu w tabelach niżej."
-msgstr "Pick a vote from the list, or use the “simulate” link next to a vote in the tables below."
-
-#: templates/absences.html
-msgid "Dodaj nieobecnych jednym przyciskiem: „Nieobecni głosują jak ich kluby” dodaje wszystkich, „Tylko nieobecni przegranej strony” tylko tych z klubów, które przegrały, a „Obecni na sali głosują jak kluby” posłów, którzy byli na sali i nie głosowali. Każdy z nich głosuje tak jak większość jego klubu."
-msgstr "Add the absent with one button: “The absent vote with their clubs” adds all of them, “Only the losing side's absent” only those of the clubs that lost, and “Those in the chamber vote with their clubs” the MPs who were in the chamber and did not vote. Each votes as most of their club did."
-
-#: templates/absences.html
 msgid "Rozwiń klub, żeby zobaczyć jego posłów. Każdy poseł to przycisk: kolejne wybranie zmienia jego głos na za, przeciw, wstrzymał się, nie głosował."
 msgstr "Open a club to see its MPs. Each MP is a button: choosing it again changes their vote to for, against, abstained, did not vote."
-
-#: templates/absences.html
-msgid "Na planie sali każde miejsce to poseł w kolorze jego głosu. Miejsce podaje nazwisko posła i zmienia jego głos. Nad planem możesz zaznaczyć cały klub albo frakcję i przestawić ją jednym przyciskiem."
-msgstr "On the seating plan each seat is an MP in the colour of their vote. A seat gives the MP's name and changes their vote. Above the plan you can pick a whole club or a faction and switch it with one button."
-
-#: templates/absences.html
-msgid "Wynik nad tabelą liczy się na bieżąco: obok zobaczysz prawdziwy wynik i ile głosów brakuje do zmiany. Liczby z plusem i minusem w tabeli to różnica względem prawdziwego głosowania. „Przywróć” wraca do prawdziwych głosów."
-msgstr "The result above the table updates as you go, beside the real result and how many votes it would take to change it. The numbers with a plus or minus in the table are the difference from the real vote. “Reset” goes back to the real votes."
 
 #: templates/absences.html
 msgid "Kolory: zielony za, czerwony przeciw, żółty wstrzymał się, szary nie głosował. Pogrubiony poseł ma zmieniony głos. Kropka po nazwisku: był na sali i nie głosował. Przekreślony: nie mógł głosować (pomijamy go)."
@@ -2620,22 +2581,6 @@ msgid "W symulatorze każdą frakcję można przestawić osobno."
 msgstr "In the simulator each faction can be switched on its own."
 
 #: templates/absences.html
-msgid "Frakcje to posłowie danej partii, także dawnej, według ich członkostwa: w Lewicy dawne SLD i Wiosna (przed połączeniem w Nową Lewicę w 2021) oraz stowarzyszenie Wspólne Jutro (posłanki, które odeszły z Razem i zostały w klubie); w KO dawna Nowoczesna, dawna Inicjatywa Polska i Zieloni; w PiS dawna Suwerenna Polska; w Konfederacji Nowa Nadzieja i Ruch Narodowy. Pozostali posłowie klubu są jego resztą."
-msgstr "Factions are the MPs of a party, past ones included, by membership: in Lewica the former SLD and Wiosna (before they merged into Nowa Lewica in 2021) and the Wspólne Jutro association (MPs who left Razem and stayed in the club); in KO the former Nowoczesna, the former Inicjatywa Polska and the Greens; in PiS the former Suwerenna Polska; in Konfederacja Nowa Nadzieja and Ruch Narodowy. The club's other MPs are its rest."
-
-#: templates/absences.html
-msgid "W każdym głosowaniu bierzemy wybór frakcji (za, przeciw albo wstrzymanie: to, co wybrała większość jej głosujących posłów) i wybór reszty klubu, razem z innymi frakcjami. Liczymy głosowania, w których głosowało co najmniej dwóch posłów z każdej strony, bez głosowań kworum i bez remisów wewnątrz strony. Poseł liczy się z frakcją tylko wtedy, gdy głosował jako członek tego klubu."
-msgstr "In each vote we take the faction's choice (for, against or abstaining: what most of its voting MPs chose) and that of the rest of the club, other factions included. Votes count where at least two MPs on each side voted, without quorum checks or ties within a side. An MP counts with a faction only while voting as a member of that club."
-
-#: templates/absences.html
-msgid "Skąd są dane? Członkostwo w partiach sprawdziliśmy ręcznie w artykułach Wikipedii o partiach (źródło przy każdej frakcji), stan na"
-msgstr "Where is the data from? Party membership was checked by hand in Wikipedia's articles on the parties (a source by each faction), as of"
-
-#: templates/absences.html
-msgid "Jeśli ktoś jest przypisany błędnie, napisz do nas."
-msgstr "If someone is assigned wrongly, let us know."
-
-#: templates/absences.html
 msgid "Frakcja"
 msgstr "Faction"
 
@@ -2702,11 +2647,6 @@ msgstr "Proposer / club"
 #: templates/adopted.html
 msgid "Zgłaszający prowadzi do wszystkich jego poprawek, także odrzuconych."
 msgstr "Each proposer links to all their amendments, rejected ones too."
-
-#: templates/adopted.html templates/amendments.html templates/bill.html
-#: templates/proposer.html
-msgid "Liczone są głosowania; jedno głosowanie może obejmować kilka łącznie głosowanych poprawek."
-msgstr "Counted per vote; one vote can cover several amendments voted jointly."
 
 #: templates/adopted.html
 msgid "Posłowie podpisani pod poprawkami i wnioskami"
@@ -2901,13 +2841,16 @@ msgstr "Data"
 msgid "API Sejmu RP"
 msgstr "Sejm API"
 
+# | msgid "Treść poprawek wyodrębniamy automatycznie z druków sejmowych;
+# wiążący
+# | jest oficjalny druk."
 #: templates/base.html
-msgid "Treść poprawek wyodrębniamy automatycznie z druków sejmowych; wiążący jest oficjalny druk."
-msgstr "Amendment texts are extracted automatically from Sejm prints; the official print is binding."
+msgid "Teksty wyodrębniamy automatycznie z druków sejmowych; wiążący jest oficjalny druk."
+msgstr "Texts are extracted automatically from Sejm prints; the official print is authoritative."
 
-#: templates/base.html templates/clubs.html templates/method.html
-msgid "Metodologia"
-msgstr "Methodology"
+#: templates/base.html
+msgid "Źródła i metoda"
+msgstr "Sources and method"
 
 #: templates/base.html
 msgid "Kod źródłowy"
@@ -2937,7 +2880,7 @@ msgstr "classic style"
 msgid "Nad poprawkami"
 msgstr "On amendments"
 
-#: templates/bill.html templates/bills.html
+#: templates/bill.html templates/bills.html templates/mp.html
 msgid "Ostatnie głosowanie"
 msgstr "Last vote"
 
@@ -3001,10 +2944,6 @@ msgstr "Work in the government, before the bill went to the Sejm"
 msgid "Rządowe Centrum Legislacji"
 msgstr "Government Legislation Centre"
 
-#: templates/bill.html
-msgid "pierwsze wersje projektu, uzgodnienia i konsultacje; RCL nie pozwala na automatyczne pobieranie danych, dlatego pokazujemy tylko odnośnik"
-msgstr "first drafts, inter-ministerial agreement and consultations; RCL does not allow automated downloads, so we only link to it"
-
 #: templates/bill.html templates/print.html
 msgid "Wszystkie głosowania"
 msgstr "All votes"
@@ -3013,9 +2952,10 @@ msgstr "All votes"
 msgid "Porównaj: wniosek o odrzucenie a głosowanie nad całością"
 msgstr "Compare: the motion to reject and the vote on the whole bill"
 
+# | msgid "Głosowania nad poprawkami"
 #: templates/bill.html
-msgid "Poprawki i wnioski według zgłaszających"
-msgstr "Amendments and motions by proposer"
+msgid "Głosowania nad poprawkami według zgłaszających"
+msgstr "Votes on amendments by proposer"
 
 #: templates/bill.html templates/print.html templates/voting.html
 msgid "Zgłaszający"
@@ -3121,10 +3061,6 @@ msgid "Posiedzenie"
 msgstr "Sitting"
 
 #: templates/club.html
-msgid "Nieoddane głosy: odsetek głosów, których posłowie klubu nie oddali, choć byli uprawnieni (nieobecność lub brak udziału w głosowaniu)."
-msgstr "Ballots not cast: the share of ballots the club's MPs did not cast although entitled to (absent, or present but not voting)."
-
-#: templates/club.html
 msgid "Wystąpienia posłów w czasie, gdy należeli do tego klubu lub koła."
 msgstr "Speeches by MPs while they belonged to this club or group."
 
@@ -3135,10 +3071,6 @@ msgstr "Speak most often"
 #: templates/club.html
 msgid "Zgodność z innymi klubami"
 msgstr "Agreement with other clubs"
-
-#: templates/club.html
-msgid "Jak często oba kluby głosowały tak samo."
-msgstr "How often both clubs voted the same way."
 
 #: templates/club.html
 msgid "Odsetek głosowań, w których oba kluby miały wyraźną linię i była ona taka sama. Pokazujemy pary z co najmniej 20 wspólnymi głosowaniami."
@@ -3227,6 +3159,10 @@ msgstr "How we count cohesion and effectiveness"
 #: templates/clubs.html
 msgid "Spójność: średni odsetek głosujących członków klubu, którzy wybrali tę samą opcję co większość klubu. Skuteczność: jak często linia klubu (za albo przeciw) pokrywała się z wynikiem głosowania."
 msgstr "Cohesion: the average share of a club's voting members who chose the same option as the club's majority. Effectiveness: how often the club's line (for or against) matched the result."
+
+#: templates/clubs.html templates/method.html
+msgid "Metodologia"
+msgstr "Methodology"
 
 #: templates/clubs.html
 msgid "Spójność"
@@ -3329,16 +3265,6 @@ msgstr "Search the agendas…"
 msgid "Szukaj w porządku obrad"
 msgstr "Search the agendas"
 
-#: templates/committee.html
-msgid "Nagrania i stenogramy pochodzą z serwisu Sejmu. Stenogram pojawia się zwykle kilka dni lub tygodni po posiedzeniu; posiedzenia zamknięte często go nie mają."
-msgstr "Recordings and transcripts are the Sejm's, in Polish. A transcript usually appears a few days or weeks after the meeting; closed meetings often have none."
-
-#: templates/committee.html templates/committee_changes.html
-#: templates/districts.html templates/frozen.html templates/mp.html
-#: templates/sitting.html templates/timetable.html
-msgid "Skąd są dane?"
-msgstr "Where the data comes from"
-
 #: templates/committee.html templates/mp.html
 msgid "Funkcja"
 msgstr "Role"
@@ -3375,9 +3301,16 @@ msgstr "From"
 msgid "bez uchwały"
 msgstr "no resolution"
 
-#: templates/committee.html
-msgid "Z wniosków Prezydium Sejmu o zmianach w składach komisji, datowanych dniem głosowania. „Bez uchwały”: członkostwo skończyło się bez uchwały Sejmu, na przykład gdy poseł został ministrem lub wiceministrem albo wygasł jego mandat. Data „od” pusta: poseł wszedł do komisji uchwałą, której nie udało się odczytać."
-msgstr "From the Presidium's motions on committee membership, dated by the vote. “No resolution”: the membership ended without a resolution of the Sejm, for instance when the MP became a minister or deputy minister or their mandate ended. No “since” date: the MP joined through a resolution that could not be read."
+# | msgid "Z wniosków Prezydium Sejmu o zmianach w składach komisji,
+# datowanych
+# | dniem głosowania. „Bez uchwały”: członkostwo skończyło się bez uchwały
+# | Sejmu, na przykład gdy poseł został ministrem lub wiceministrem albo
+# wygasł
+# | jego mandat. Data „od” pusta: poseł wszedł do komisji uchwałą, której nie
+# | udało się odczytać."
+#: templates/committee.html templates/method.html templates/mp.html
+msgid "„Bez uchwały”: członkostwo skończyło się bez uchwały Sejmu, na przykład gdy poseł został ministrem lub wiceministrem albo wygasł jego mandat."
+msgstr "“No resolution”: the membership ended without a Sejm resolution, for example when the MP became a minister or deputy minister or their mandate expired."
 
 #: templates/committee.html
 msgid "Projekty ustaw i uchwał, nad którymi głosował Sejm, omawiane na posiedzeniach komisji (według numerów druków w porządku obrad)."
@@ -3418,12 +3351,8 @@ msgid "razy"
 msgstr "times"
 
 #: templates/committee_changes.html
-msgid "Składy komisji zmienia Sejm uchwałą, na wniosek Prezydium Sejmu. Czytamy te wnioski (druki) i datujemy każdą zmianę dniem głosowania, w którym Sejm ją przyjął. Nazwiska z druków przypisujemy posłom automatycznie."
-msgstr "The Sejm changes committee membership by resolution, on a motion of the Presidium. We read these motions (prints) and date each change by the vote that adopted it. Names in the prints are matched to MPs automatically."
-
-#: templates/committee_changes.html
-msgid "Niektóre członkostwa kończą się bez uchwały: poseł, który zostaje ministrem lub wiceministrem, przestaje być członkiem komisji, tak samo poseł, którego mandat wygasł. Takich odejść tu nie ma; na stronach komisji są na liście byłych członków bez daty."
-msgstr "Some memberships end without a resolution: an MP who becomes a minister or deputy minister stops being a committee member, as does an MP whose mandate has ended. Those departures are not listed here; committee pages list them among former members, without a date."
+msgid "Odejścia bez uchwały, na przykład gdy poseł został ministrem, są tylko na stronach komisji."
+msgstr "Departures without a resolution, for example when an MP became a minister, are only on the committee pages."
 
 #: templates/committee_changes.html
 msgid "Klub przy nazwisku to obecny klub posła, nie ten z dnia zmiany; filtr klubów działa tak samo."
@@ -3576,32 +3505,8 @@ msgid "Każde pytanie to jedno głosowanie w Sejmie, opisane jako pytanie o sam�
 msgstr "Each question is one vote in the Sejm, asked about the law itself: “Yes” means support for the law. Where the Sejm voted on a motion to reject the bill, a vote for the motion counts as opposing the law."
 
 #: templates/compass.html
-msgid "Stanowisko klubu to głos co najmniej 60% jego obecnych posłów, którzy wtedy głosowali. Kluby powstałe w trakcie kadencji oceniamy więc po wcześniejszych głosach ich posłów. Gdy klub był podzielony, to pytanie się nie liczy."
-msgstr "A club's position is the vote of at least 60% of its current MPs who voted then, so clubs formed during the term are judged by their MPs' earlier votes. Where a club was divided, the question does not count."
-
-#: templates/compass.html
-msgid "Zgodność: ta sama odpowiedź to pełny punkt, „wstrzymuję się” wobec „tak” lub „nie” to pół punktu. Pytania oznaczone jako ważne liczą się podwójnie. Pominięte pytania się nie liczą."
-msgstr "Agreement: the same answer is a full point, “abstain” against “yes” or “no” half a point. Questions marked as important count double. Skipped questions do not count."
-
-#: templates/compass.html
-msgid "Miejsce w sali: siadasz obok posła, z którym zgadzasz się najczęściej, spośród posłów, którzy głosowali przy co najmniej 80% Twoich odpowiedzi (i co najmniej 5). Kolor fotela pokazuje zgodność każdego posła, od najniższej do najwyższej w sali; posłowie z mniej niż 3 wspólnymi pytaniami są ledwo widoczni. Arcywróg (lub arcywrogini) to poseł z tej samej grupy, z którym zgadzasz się najrzadziej. Plan sali to aktualny plan Kancelarii Sejmu."
-msgstr "Your seat: beside the MP you agree with most, among MPs who voted on at least 80% of the questions you answered (and at least 5). Each seat's colour shows how often its MP agreed with you, from the lowest to the highest in the chamber; MPs with fewer than 3 questions in common are barely visible. Your arch-enemy is the MP from the same group you agree with least. The plan is the Chancellery of the Sejm's current seating plan."
-
-#: templates/compass.html
-msgid "Część pytań dotyczy poprawek, także do ustaw budżetowych: przy nich „Tak” oznacza głos za poprawką. Poprawki do budżetu na 2027 rok mają też osobny zestaw, który nie jest częścią wersji krótkiej, średniej ani pełnej."
-msgstr "Some questions are about amendments, including amendments to budget acts: for these “Yes” means a vote for the amendment. The 2027 budget amendments also have a separate set, which is not part of the short, medium or full version."
-
-#: templates/compass.html
 msgid "Każde pytanie ma wyjaśnienie napisane przez AI (model Claude) na podstawie opisu głosowania, projektu lub poprawki: co zmieniało głosowanie i co oznacza „Tak”. Nikt go nie sprawdzał, a wynik głosowania i stanowiska klubów pochodzą z danych Sejmu."
 msgstr "Every question has an explanation written by AI (a Claude model) from the vote's description, the bill or the amendment: what the vote would change and what “Yes” means. No one has checked it; the vote's result and the clubs' positions come from the Sejm's data."
-
-#: templates/compass.html
-msgid "Wersja „Dla bezrobotnych” obejmuje każde głosowanie nad całą ustawą (przy kilku głosowaniach nad tym samym projektem: ostatnie), każdą poprawkę i wniosek mniejszości do ustaw budżetowych, także poprawki Senatu, jeśli mamy ich treść, głosowania nad wetem Prezydenta (bez tych, których ustawa wróciła później jako nowy projekt i była głosowana ponownie), wybór premiera i rządu oraz wotum zaufania i nieufności. Pomija uchwały, wnioski o odrzucenie w pierwszym czytaniu i głosowania proceduralne. Pytania pochodzą wprost z tytułów ustaw i wniosków."
-msgstr "The “For the unemployed” version covers every vote on a whole law (the last one where a bill was voted on more than once), every amendment and minority motion to the budget laws, Senate amendments where their text is available, the votes on the President's vetoes (except where the law came back later as a new bill and was voted on again), the election of the Prime Minister and the government, and votes of confidence and no confidence. It leaves out resolutions, motions to reject at first reading and procedural votes. The questions come straight from the titles of the laws and motions."
-
-#: templates/compass.html
-msgid "Odpowiedzi zostają w Twojej przeglądarce. Możesz też zapisać je na koncie Google, tym samym co w Sejmowej lidze, by wrócić do nich na innym urządzeniu: za Twoją wyraźną zgodą trzymamy je wtedy na naszym serwerze, dopóki ich nie usuniesz. Link do udostępnienia zawiera same odpowiedzi."
-msgstr "Your answers stay in your browser. You can also save them to a Google account, the same one as in Sejmowa liga, to come back to them on another device: with your explicit consent we then keep them on our server until you remove them. The share link holds just the answers."
 
 #: templates/compass.html
 msgid "Kompas działa w przeglądarce. Włącz JavaScript, by z niego skorzystać."
@@ -4307,19 +4212,6 @@ msgid "Lista to komitet wyborczy, nie klub: jej posłowie mogli trafić do róż
 msgstr "A list is an electoral committee, not a club: its MPs may have joined different clubs or changed club since. The last column shows where they sit today."
 
 #: templates/district.html
-#, python-format
-msgid "Mandaty dzielimy jak Kodeks wyborczy: listy, które w całym kraju przekroczyły próg (5%, 8% dla koalicji), dzielą mandaty okręgu metodą D'Hondta, a w ramach listy dostają je kandydaci z największą liczbą głosów. Udział listy liczymy od głosów ważnych w okręgu; głosów nieważnych było"
-msgstr "Seats are shared as the Electoral Code does: lists over the national threshold (5%, 8% for a coalition) share the constituency's seats by the D'Hondt method, and within a list they go to the candidates with the most votes. A list's share is of the valid votes in the constituency; invalid votes:"
-
-#: templates/district.html
-msgid "Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”)."
-msgstr "From the National Electoral Commission's results (its “Dane w arkuszach” files)."
-
-#: templates/district.html templates/districts.html templates/mp.html
-msgid "Wyniki na stronie PKW"
-msgstr "Results on PKW's website"
-
-#: templates/district.html
 msgid "Każda lista w kolejności z karty do głosowania; pogrubieni zdobyli mandat w wyborach."
 msgstr "Each list in ballot-paper order; those in bold won a seat in the election."
 
@@ -4361,9 +4253,11 @@ msgstr "place on the list by votes"
 msgid "Miasta na prawach powiatu i siedziby powiatów, które leżą w okręgu."
 msgstr "Cities with powiat rights and powiat seats in the constituency."
 
+# | msgid "Na mapie powiaty i, w ciemniejszym kolorze, miasta na prawach
+# | powiatu, według Państwowego Rejestru Granic (GUGiK)."
 #: templates/district.html
-msgid "Na mapie powiaty i, w ciemniejszym kolorze, miasta na prawach powiatu, według Państwowego Rejestru Granic (GUGiK)."
-msgstr "The map shows counties and, in a darker colour, cities with county rights, from the National Register of Boundaries (GUGiK)."
+msgid "Na mapie powiaty i, w ciemniejszym kolorze, miasta na prawach powiatu."
+msgstr "The map shows counties and, in a darker colour, cities with county rights."
 
 #: templates/districts.html
 msgid "41 okręgów wyborczych do Sejmu: posłowie, listy i kandydaci w wyborach 15 października 2023."
@@ -4400,10 +4294,6 @@ msgstr "A list is an electoral committee, not a club: MPs from one list sit in d
 #: templates/districts.html
 msgid "pod progiem"
 msgstr "below the threshold"
-
-#: templates/districts.html
-msgid "Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”). Frekwencja to karty wyjęte z urn wobec liczby uprawnionych do głosowania; udział listy liczymy od głosów ważnych w okręgu."
-msgstr "From the National Electoral Commission's results (its “Dane w arkuszach” files). Turnout is the ballots taken from the boxes against the electorate; a list's share is of the valid votes in the constituency."
 
 #: templates/events.html
 msgid "Wydarzenia w Twoich tematach"
@@ -4473,13 +4363,11 @@ msgstr "The freezer: bills that got stuck"
 msgid "projektów ustaw i uchwał czeka u Marszałka Sejmu albo w komisjach; ile dni i na co."
 msgstr "bills and draft resolutions waiting with the Marshal of the Sejm or in committee; for how long and for what."
 
+# | msgid "Projekty ustaw i uchwał, które utknęły przed drugim czytaniem: u
+# | Marszałka Sejmu albo w komisji."
 #: templates/frozen.html
-msgid "Projekty ustaw i uchwał, które utknęły przed drugim czytaniem: u Marszałka Sejmu albo w komisji."
-msgstr "Bills and resolutions stuck before the second reading: with the Marshal of the Sejm or in a committee."
-
-#: templates/frozen.html
-msgid "Projekt czeka, aż Marszałek skieruje go do pierwszego czytania albo wpisze pierwsze lub drugie czytanie do porządku obrad, albo aż komisja się nim zajmie lub przygotuje sprawozdanie. Liczy się czas od ostatniego kroku w przebiegu prac."
-msgstr "A bill waits for the Marshal to send it to a first reading or put a first or second reading on the agenda, or for a committee to take it up or report on it. Time is counted from the last step in its progress."
+msgid "Projekty ustaw i uchwał, które utknęły przed drugim czytaniem: u Marszałka Sejmu albo w komisji. Liczy się czas od ostatniego kroku w przebiegu prac; projektów odrzuconych i wycofanych nie liczymy."
+msgstr "Bills and resolutions stuck before the second reading: with the Marshal of the Sejm or in a committee. The time counts from the last step in the legislative process; rejected and withdrawn bills are not counted."
 
 #: templates/frozen.html
 msgid "czeka u Marszałka Sejmu"
@@ -4592,10 +4480,6 @@ msgstr "Submitted"
 #: templates/frozen.html
 msgid "ostatni krok"
 msgstr "last step"
-
-#: templates/frozen.html
-msgid "Z przebiegu prac nad projektami w API Sejmu. Projekty odrzucone, wycofane lub zamknięte z innego powodu nie są liczone. Linki prowadzą do przebiegu prac na stronie Sejmu albo, jeśli Sejm już nad projektem głosował, do jego strony tutaj."
-msgstr "From the bills' progress in the Sejm's API. Bills rejected, withdrawn or closed for another reason are not counted. Links lead to the bill's progress on the Sejm's website or, if the Sejm has voted on it, to its page here."
 
 #: templates/index.html templates/method.html
 msgid "Wygenerowano"
@@ -5297,6 +5181,155 @@ msgstr "Required"
 msgid "Wczytywanie głosowania z API Sejmu…"
 msgstr "Loading the vote from the Sejm's API…"
 
+# MP pages, "Wybory 2023" (sejmomat/election.py)
+#: templates/method.html templates/mp.html
+msgid "Wybory 2023"
+msgstr "2023 election"
+
+# | msgid "Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”).
+# | Frekwencja to karty wyjęte z urn wobec liczby uprawnionych do głosowania;
+# | udział listy liczymy od głosów ważnych w okręgu."
+#: templates/method.html
+msgid "Frekwencja to karty wyjęte z urn wobec liczby uprawnionych do głosowania. Udział listy liczymy od głosów ważnych w okręgu."
+msgstr "Turnout is the ballots taken from the boxes against the number of people entitled to vote. A list's share is counted from the valid votes in the constituency."
+
+# | msgid "Mandaty dzielimy jak Kodeks wyborczy: listy, które w całym kraju
+# | przekroczyły próg (5%, 8% dla koalicji), dzielą mandaty okręgu metodą
+# | D'Hondta, a w ramach listy dostają je kandydaci z największą liczbą
+# głosów.
+# | Udział listy liczymy od głosów ważnych w okręgu; głosów nieważnych było"
+#: templates/method.html
+#, python-format
+msgid "Mandaty dzielimy jak Kodeks wyborczy: listy, które w całym kraju przekroczyły próg (5%, 8% dla koalicji), dzielą mandaty okręgu metodą D'Hondta, a w ramach listy dostają je kandydaci z największą liczbą głosów."
+msgstr "Seats are allocated as in the Electoral Code: lists that passed the national threshold (5%, 8% for coalitions) share the constituency's seats by the D'Hondt method, and within a list they go to the candidates with the most votes."
+
+#: templates/method.html
+msgid "Miejsce na liście to numer kandydata na karcie do głosowania; miejsce według liczby głosów porównuje go z pozostałymi kandydatami tej samej listy w okręgu."
+msgstr "The list position is the candidate's number on the ballot paper; the rank by votes compares them with the other candidates on the same list in the constituency."
+
+#: templates/method.html
+msgid "Obecne składy komisji i funkcje w nich (przewodniczący, zastępca) podaje Sejm."
+msgstr "Committees' current members and their roles (chair, deputy chair) come from the Sejm."
+
+#: templates/method.html
+msgid "Składy komisji zmienia Sejm uchwałą, na wniosek Prezydium Sejmu. Czytamy te wnioski (druki) i datujemy każdą zmianę dniem głosowania, w którym Sejm ją przyjął. Nazwiska z druków przypisujemy posłom automatycznie."
+msgstr "The Sejm changes committee membership by resolution, on a motion of the Presidium. We read these motions (prints) and date each change by the vote that adopted it. Names in the prints are matched to MPs automatically."
+
+#: templates/method.html
+msgid "Uchwały nie podają funkcji w komisjach, więc znamy tylko obecne."
+msgstr "Resolutions do not give committee roles, so we know only the current ones."
+
+#: templates/method.html
+msgid "Takie odejścia są na stronach komisji i posłów, ale nie w zestawieniu zmian w składach."
+msgstr "Such departures are on committee and MP pages, but not in the list of membership changes."
+
+#: templates/method.html
+msgid "Data „od” pusta: poseł wszedł do komisji uchwałą, której nie udało się odczytać."
+msgstr "An empty “from” date: the MP joined the committee by a resolution we could not read."
+
+#: templates/method.html
+msgid "Nagrania i stenogramy pochodzą z serwisu Sejmu. Stenogram pojawia się zwykle kilka dni lub tygodni po posiedzeniu; posiedzenia zamknięte często go nie mają."
+msgstr "Recordings and transcripts are the Sejm's, in Polish. A transcript usually appears a few days or weeks after the meeting; closed meetings often have none."
+
+#: templates/method.html
+msgid "Tekst ze stenogramów Sejmu; wideo z transmisji Sejmu, przycięte do czasu wystąpienia zapisanego w stenogramie."
+msgstr "Text from the Sejm's transcripts; video from the Sejm's broadcast, cut to the speech's time as recorded in the transcript."
+
+#: templates/method.html
+msgid "Słowa w formie słownikowej: odmiany i słowa pochodne liczone są razem (słownik Morfeusz 2 / SGJP). Porównujemy, jak często padają w tych wystąpieniach i średnio na sali plenarnej."
+msgstr "Words in their dictionary form: inflected forms and derived words are counted together (Morfeusz 2 / SGJP dictionary). We compare how often they come up in these speeches and in the chamber on average."
+
+#: templates/method.html
+msgid "Treść pytań i odpowiedzi jest w serwisie Sejmu; tytuły prowadzą do niej."
+msgstr "The questions and answers themselves are on the Sejm's site, in Polish; the titles link to them."
+
+#: templates/method.html
+msgid "Pytania liczone według klubu posła w dniu ich złożenia; pytanie podpisane przez posłów kilku klubów liczy się dla każdego z nich."
+msgstr "Questions are counted by the MP's club on the day they were filed; a question signed by MPs of several clubs counts for each."
+
+#: templates/method.html
+msgid "Na stronie posła liczą się także pytania podpisane wspólnie z innymi posłami."
+msgstr "On an MP's page, questions signed jointly with other MPs count too."
+
+#: templates/method.html
+msgid "Dane Sejmu nie mówią, dlaczego poseł nie głosował: każdy taki głos jest zapisany jako nieobecność. Rozpoznajemy to po sąsiednich głosowaniach: kto głosował zarówno w ciągu 10 minut przed danym głosowaniem, jak i w ciągu 10 minut po nim, był na sali i w tym głosowaniu nie oddał głosu (zwykle wyjmując kartę). Kto głosował wcześniej w tym samym bloku głosowań, a potem nie oddał już żadnego głosu do jego końca (co najmniej 5 głosowań), opuścił salę; liczymy go razem z nieobecnymi. Pozostali byli nieobecni. Prowadzący obrady zwykle nie głosuje, ale w danych nie wyróżnia się na tle innych posłów."
+msgstr "The Sejm's data does not say why an MP did not vote: every such vote is recorded as an absence. We tell them apart by the neighbouring votes: an MP who voted both within 10 minutes before and within 10 minutes after a vote was in the chamber and did not vote in it (usually by taking out their card). An MP who voted earlier in the same block of votes and then cast no vote until its end (at least 5 votes) left the chamber; they count with the absent. The rest were absent. The presiding officer usually does not vote, but does not stand out from other MPs in the data."
+
+#: templates/method.html
+msgid "Każdego niegłosującego posła dodajemy tak, jak w tym głosowaniu głosował jego klub: w proporcjach głosów za, przeciw i wstrzymujących się. Posłowie niezrzeszeni nie mają klubu: głosowanie uznajemy za rozstrzygnięte przez nieobecnych tylko wtedy, gdy wynik zmienia się niezależnie od tego, jak by zagłosowali. Wynik liczymy według większości wymaganej w tym głosowaniu (zwykłej, bezwzględnej lub ustawowej); te same reguły dają wynik Sejmu we wszystkich głosowaniach kadencji."
+msgstr "Each MP who did not vote is added as their club voted in that vote: in its shares of votes for, against and abstaining. Independent MPs have no club: a vote counts as decided by the absent only if the result changes however they would have voted. The result follows the majority the vote required (simple, absolute or statutory); the same rules give the Sejm's result in every vote of the term."
+
+#: templates/method.html
+msgid "Pomijamy posłów, którzy nie mogli głosować: od dnia po ich ostatnim głosowaniu Wojciecha Króla (areszt), Zbigniewa Ziobrę i Marcina Romanowskiego. Ich nieobecności nie liczą się też w statystykach posłów."
+msgstr "MPs who could not vote are left out, from the day after their last vote: Wojciech Król (in custody), Zbigniew Ziobro and Marcin Romanowski. Their absences do not count in the MPs' figures either."
+
+#: templates/method.html
+msgid "Frakcje to posłowie danej partii, także dawnej, według ich członkostwa: w Lewicy dawne SLD i Wiosna (przed połączeniem w Nową Lewicę w 2021) oraz stowarzyszenie Wspólne Jutro (posłanki, które odeszły z Razem i zostały w klubie); w KO dawna Nowoczesna, dawna Inicjatywa Polska i Zieloni; w PiS dawna Suwerenna Polska; w Konfederacji Nowa Nadzieja i Ruch Narodowy. Pozostali posłowie klubu są jego resztą."
+msgstr "Factions are the MPs of a party, past ones included, by membership: in Lewica the former SLD and Wiosna (before they merged into Nowa Lewica in 2021) and the Wspólne Jutro association (MPs who left Razem and stayed in the club); in KO the former Nowoczesna, the former Inicjatywa Polska and the Greens; in PiS the former Suwerenna Polska; in Konfederacja Nowa Nadzieja and Ruch Narodowy. The club's other MPs are its rest."
+
+#: templates/method.html
+msgid "W każdym głosowaniu bierzemy wybór frakcji (za, przeciw albo wstrzymanie: to, co wybrała większość jej głosujących posłów) i wybór reszty klubu, razem z innymi frakcjami. Liczymy głosowania, w których głosowało co najmniej dwóch posłów z każdej strony, bez głosowań kworum i bez remisów wewnątrz strony. Poseł liczy się z frakcją tylko wtedy, gdy głosował jako członek tego klubu."
+msgstr "In each vote we take the faction's choice (for, against or abstaining: what most of its voting MPs chose) and that of the rest of the club, other factions included. Votes count where at least two MPs on each side voted, without quorum checks or ties within a side. An MP counts with a faction only while voting as a member of that club."
+
+#: templates/method.html
+msgid "Skąd są dane? Członkostwo w partiach sprawdziliśmy ręcznie w artykułach Wikipedii o partiach (źródło przy każdej frakcji), stan na"
+msgstr "Where is the data from? Party membership was checked by hand in Wikipedia's articles on the parties (a source by each faction), as of"
+
+#: templates/method.html
+msgid "Jeśli ktoś jest przypisany błędnie, napisz do nas."
+msgstr "If someone is assigned wrongly, let us know."
+
+#: templates/method.html
+msgid "Stanowisko klubu to głos co najmniej 60% jego obecnych posłów, którzy wtedy głosowali. Kluby powstałe w trakcie kadencji oceniamy więc po wcześniejszych głosach ich posłów. Gdy klub był podzielony, to pytanie się nie liczy."
+msgstr "A club's position is the vote of at least 60% of its current MPs who voted then, so clubs formed during the term are judged by their MPs' earlier votes. Where a club was divided, the question does not count."
+
+#: templates/method.html
+msgid "Zgodność: ta sama odpowiedź to pełny punkt, „wstrzymuję się” wobec „tak” lub „nie” to pół punktu. Pytania oznaczone jako ważne liczą się podwójnie. Pominięte pytania się nie liczą."
+msgstr "Agreement: the same answer is a full point, “abstain” against “yes” or “no” half a point. Questions marked as important count double. Skipped questions do not count."
+
+#: templates/method.html
+msgid "Miejsce w sali: siadasz obok posła, z którym zgadzasz się najczęściej, spośród posłów, którzy głosowali przy co najmniej 80% Twoich odpowiedzi (i co najmniej 5). Kolor fotela pokazuje zgodność każdego posła, od najniższej do najwyższej w sali; posłowie z mniej niż 3 wspólnymi pytaniami są ledwo widoczni. Arcywróg (lub arcywrogini) to poseł z tej samej grupy, z którym zgadzasz się najrzadziej. Plan sali to aktualny plan Kancelarii Sejmu."
+msgstr "Your seat: beside the MP you agree with most, among MPs who voted on at least 80% of the questions you answered (and at least 5). Each seat's colour shows how often its MP agreed with you, from the lowest to the highest in the chamber; MPs with fewer than 3 questions in common are barely visible. Your arch-enemy is the MP from the same group you agree with least. The plan is the Chancellery of the Sejm's current seating plan."
+
+#: templates/method.html
+msgid "Część pytań dotyczy poprawek, także do ustaw budżetowych: przy nich „Tak” oznacza głos za poprawką. Poprawki do budżetu na 2027 rok mają też osobny zestaw, który nie jest częścią wersji krótkiej, średniej ani pełnej."
+msgstr "Some questions are about amendments, including amendments to budget acts: for these “Yes” means a vote for the amendment. The 2027 budget amendments also have a separate set, which is not part of the short, medium or full version."
+
+#: templates/method.html
+msgid "Dane: druki Sejmu, których nie przywołało jeszcze żadne głosowanie, o ile przebieg prac nad projektem nie pokazuje, że sprawa jest już zamknięta (trzecie czytanie, głosowanie nad stanowiskiem Senatu, odrzucenie, wycofanie)."
+msgstr "Data: Sejm prints no vote has referred to yet, unless the bill's progress shows the matter is closed (third reading, vote on the Senate's position, rejection, withdrawal)."
+
+#: templates/method.html
+msgid "Projekty rozpatrywane wspólnie są jedną ustawą i liczą się jako jedno weto. Prezydenta przypisujemy według daty weta: do 5 sierpnia 2025 r. Andrzej Duda, od 6 sierpnia 2025 r. Karol Nawrocki. Przebieg prac pochodzi z API Sejmu, uzasadnienia z druków sejmowych z wnioskiem Prezydenta."
+msgstr "Bills considered jointly are one law and count as one veto. The President is assigned by the date of the veto: Andrzej Duda until 5 August 2025, Karol Nawrocki from 6 August 2025. The legislative steps come from the Sejm's API, the reasons from the Sejm prints carrying the President's motion."
+
+# | msgid "Druk jest skanem, więc tekst odczytaliśmy automatycznie (OCR); mogą
+# | się w nim zdarzyć błędy odczytu. Wiążące jest brzmienie druku na stronie
+# | Sejmu."
+#: templates/method.html
+msgid "Wnioski Prezydenta są skanami, więc tekst uzasadnienia odczytujemy automatycznie (OCR); mogą się w nim zdarzyć błędy odczytu."
+msgstr "The President's motions are scans, so the text of the reasons is read automatically (OCR); it may contain reading errors."
+
+#: templates/method.html
+msgid "Zawód to ten, który poseł podał Sejmowi (np. „prawnik”, „nauczyciel akademicki”). Grupujemy według pierwszego wymienionego zawodu; liczymy posłów sprawujących dziś mandat, według ich obecnego klubu."
+msgstr "The profession is the one the MP gave the Sejm (e.g. “prawnik”, “nauczyciel akademicki”). Grouped by the first one named; MPs in office now, by their current club."
+
+#: templates/method.html
+msgid "Poziom wykształcenia to ten, który poseł podał Sejmowi. Stopień i kierunek odczytujemy z „Ukończonej szkoły” na stronie posła: liczy się najwyższy stopień (lekarz i magister inżynier jako magister), a kierunek to kierunek tych studiów; studia podyplomowe nie są stopniem. Liczymy posłów sprawujących dziś mandat, według ich obecnego klubu."
+msgstr "The level of education is the one the MP gave the Sejm. The degree and field are read from the school the MP's page on the Sejm's site lists: the highest degree counts (a physician's and an engineer's master's as a master's), and the field is that degree's; postgraduate studies are no degree. MPs in office now, by their current club."
+
+#: templates/method.html
+msgid "Wiek w pełnych latach na dziś, z daty urodzenia podanej przez Sejm. Mediana to wiek posła w środku listy od najmłodszego do najstarszego. Liczymy posłów sprawujących dziś mandat, według ich obecnego klubu."
+msgstr "Age in full years today, from the birth date the Sejm gives. The median is the age of the MP in the middle of the list from youngest to oldest. MPs in office now, by their current club."
+
+#: templates/method.html
+msgid "Liczba to głosy, których zabrakło do przyjęcia, albo te, które zostały ponad potrzebne. Liczą się głosowania kadencji, w których głosowała większość Sejmu."
+msgstr "The figure is the votes short of passing, or the votes to spare. Counted: this term's votes in which a majority of the Sejm took part."
+
+#: templates/method.html templates/stats.html
+msgid "Na włosku"
+msgstr "By a hair"
+
 #: templates/mp.html
 msgid "wyłamania z linii klubu"
 msgstr "breaks of the club line"
@@ -5325,9 +5358,9 @@ msgstr "First term in the Sejm"
 msgid "kadencja w Sejmie"
 msgstr "term in the Sejm"
 
-#: templates/mp.html templates/mps.html
-msgid "liczone od III kadencji (1997); API Sejmu nie ma danych o wcześniejszych"
-msgstr "counted from the III term (1997); the Sejm API has no data on earlier ones"
+#: templates/mp.html
+msgid "liczone od 1997"
+msgstr "counted from 1997"
 
 # MP pages: seats taken up during the term (sejmomat/mandates.py)
 #: templates/mp.html
@@ -5341,11 +5374,6 @@ msgstr "Mandate ended"
 #: templates/mp.html
 msgid "Na to miejsce"
 msgstr "Seat taken by"
-
-# MP pages, "Wybory 2023" (sejmomat/election.py)
-#: templates/mp.html
-msgid "Wybory 2023"
-msgstr "2023 election"
 
 #: templates/mp.html
 msgid "na liście"
@@ -5394,10 +5422,6 @@ msgid "podpisanych poprawek i wniosków przeszło w głosowaniu"
 msgstr "of the signed amendments and motions passed"
 
 #: templates/mp.html
-msgid "Opuszczone głosowanie to takie, w którym poseł był uprawniony do udziału, ale nie oddał głosu."
-msgstr "A missed vote is one the MP was entitled to take part in but cast no ballot."
-
-#: templates/mp.html
 msgid "Wszystkie wystąpienia"
 msgstr "All speeches"
 
@@ -5406,9 +5430,10 @@ msgstr "All speeches"
 msgid "Historia przynależności klubowej"
 msgstr "Club membership history"
 
+# | msgid "Wybierz głosowanie"
 #: templates/mp.html
-msgid "Na podstawie przynależności zapisanej przy każdym głosowaniu; daty to pierwsze i ostatnie głosowanie w danym klubie."
-msgstr "Based on the club recorded with each vote; dates are the first and last vote cast in that club."
+msgid "Pierwsze głosowanie"
+msgstr "First vote"
 
 #: templates/mp.html
 msgid "Podpisane poprawki i wnioski"
@@ -5455,10 +5480,6 @@ msgid "Jak odpowiadają ministrowie"
 msgstr "How ministers answer"
 
 #: templates/mp.html
-msgid "Łącznie z pytaniami podpisanymi wspólnie z innymi posłami. Tytuł prowadzi do treści pytania i odpowiedzi w serwisie Sejmu."
-msgstr "Including questions co-signed with other MPs. The title links to the question and answer on the Sejm's site."
-
-#: templates/mp.html
 msgid "Brak interpelacji i zapytań poselskich w tej kadencji."
 msgstr "No interpellations or written questions this term."
 
@@ -5485,10 +5506,6 @@ msgstr "Interpellations and written questions of all MPs"
 #: templates/mp.html
 msgid "Członkostwo w komisjach: obecne i zakończone w tej kadencji."
 msgstr "Committee memberships: current, and those that ended this term."
-
-#: templates/mp.html
-msgid "Obecne komisje i funkcje według Sejmu. Daty i wcześniejsze komisje z wniosków Prezydium Sejmu o zmianach w składach komisji; data prowadzi do głosowania, w którym Sejm przyjął zmianę. „Bez uchwały”: członkostwo skończyło się bez uchwały Sejmu, na przykład gdy poseł został ministrem lub wiceministrem albo wygasł jego mandat. Data „od” pusta: poseł wszedł do komisji uchwałą, której nie udało się odczytać. Funkcji w komisjach (przewodniczący, zastępca) uchwały nie podają, więc znamy tylko obecne."
-msgstr "Current committees and functions as the Sejm lists them. Dates and earlier committees come from the Presidium's motions changing committee memberships; a date links to the vote in which the Sejm adopted the change. “Bez uchwały” (no resolution): the membership ended without a resolution of the Sejm, for example when the MP became a minister or deputy minister or their seat ended. No “from” date: the MP joined the committee by a resolution we could not read. The resolutions do not give committee functions (chair, deputy chair), so only the current ones are known."
 
 #: templates/mp.html
 msgid "Wybory do Sejmu 15 października 2023"
@@ -5542,11 +5559,6 @@ msgstr "Turnout in the constituency"
 msgid "Wszyscy kandydaci w okręgu"
 msgstr "All candidates in the constituency"
 
-#: templates/mp.html
-#, python-format
-msgid "Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”). Miejsce na liście to numer kandydata na karcie do głosowania; miejsce według liczby głosów porównuje go z pozostałymi kandydatami tej samej listy w okręgu. Mandaty w okręgu liczymy jak Kodeks wyborczy: listy powyżej progu (5%, 8% dla koalicji) dzielą je metodą D'Hondta, a w ramach listy dostają je kandydaci z największą liczbą głosów."
-msgstr "From the National Electoral Commission's results (its “Dane w arkuszach” files). The place on the list is the candidate's number on the ballot paper; the place by votes compares them with the other candidates of the same list in the constituency. Seats in a constituency are worked out as the Electoral Code does: lists over the threshold (5%, 8% for a coalition) share them by the D'Hondt method, and within a list they go to the candidates with the most votes."
-
 #: templates/mps.html
 msgid "Definicje wskaźników"
 msgstr "How the figures are defined"
@@ -5592,6 +5604,10 @@ msgid "Podpisane poprawki: przeszło"
 msgstr "Signed amendments: passed"
 
 #: templates/mps.html
+msgid "liczone od III kadencji (1997); API Sejmu nie ma danych o wcześniejszych"
+msgstr "counted from the III term (1997); the Sejm API has no data on earlier ones"
+
+#: templates/mps.html
 msgid "Zmiany klubu"
 msgstr "Club changes"
 
@@ -5635,10 +5651,6 @@ msgstr "Which amendments, and when the Sejm decides them"
 #: templates/pending.html
 msgid "Poprawki zgłoszone w drugim czytaniu, wnioski mniejszości z komisji i poprawki Senatu. Wnioski mniejszości i poprawki z drugiego czytania Sejm rozstrzyga w trzecim czytaniu, a poprawki Senatu, głosując nad stanowiskiem Senatu."
 msgstr "Amendments proposed at the second reading, committee minority motions and Senate amendments. The Sejm decides minority motions and second-reading amendments at the third reading, and Senate amendments when it votes on the Senate's position."
-
-#: templates/pending.html
-msgid "Dane: druki Sejmu, których nie przywołało jeszcze żadne głosowanie, o ile przebieg prac nad projektem nie pokazuje, że sprawa jest już zamknięta (trzecie czytanie, głosowanie nad stanowiskiem Senatu, odrzucenie, wycofanie)."
-msgstr "Data: Sejm prints no vote has referred to yet, unless the bill's progress shows the matter is closed (third reading, vote on the Senate's position, rejection, withdrawal)."
 
 #: templates/pending.html
 msgid "poprawek i wniosków czeka"
@@ -5700,18 +5712,6 @@ msgstr "Predict how the Sejm will vote: set clubs, factions and MPs on the seati
 msgid "Wybierz ustawę z porządku najbliższego posiedzenia i ustaw, jak zagłosują kluby, frakcje i posłowie. Wynik liczy się na bieżąco. Po głosowaniu w Sejmie zobaczysz, ile miejsc udało Ci się trafić."
 msgstr "Pick a bill from the next sitting's agenda and set how clubs, factions and MPs will vote. The result updates as you go. After the Sejm votes you will see how many seats you got right."
 
-#: templates/predict.html templates/tierlist.html
-msgid "Jak to działa?"
-msgstr "How does it work?"
-
-#: templates/predict.html
-msgid "Wybierz ustawę. Większość potrzebną do przyjęcia ustawiamy według rodzaju głosowania (zwykła albo trzy piąte przy wecie); możesz ją zmienić."
-msgstr "Pick a bill. The majority needed is set by the kind of vote (simple, or three fifths for a veto); you can change it."
-
-#: templates/predict.html
-msgid "Nad planem sali zaznacz klub albo frakcję i ustaw jej głos jednym przyciskiem. Pojedynczego posła zmienisz, klikając jego miejsce."
-msgstr "Above the plan, pick a club or faction and set its vote with one button. Click a seat to change a single MP."
-
 #: templates/predict.html
 msgid "Miejsca bez typu są obramowane. Wynik liczy tylko ustawione głosy."
 msgstr "Seats without a prediction are outlined. The result counts only the votes set."
@@ -5719,10 +5719,6 @@ msgstr "Seats without a prediction are outlined. The result counts only the vote
 #: templates/predict.html
 msgid "Typ zapisuje się w Twojej przeglądarce (nic nie wysyłamy). Link „Udostępnij” zawiera cały typ, więc możesz go wysłać znajomym."
 msgstr "Your prediction is kept in your browser (nothing is sent). The “Share” link holds the whole prediction, so you can send it to friends."
-
-#: templates/predict.html
-msgid "Gdy Sejm zagłosuje, pod wynikiem pojawi się porównanie: wynik prawdziwy i liczba trafionych miejsc."
-msgstr "Once the Sejm votes, a comparison appears under the result: the real result and the number of seats you got right."
 
 #: templates/predict.html
 msgid "bez typu"
@@ -5875,10 +5871,6 @@ msgid "po polsku"
 msgstr "in Polish"
 
 #: templates/print.html
-msgid "Tekst wyodrębniony automatycznie z dokumentu źródłowego; wiążący jest oficjalny druk."
-msgstr "Text extracted automatically from the source document (in Polish); the official print is authoritative."
-
-#: templates/print.html
 msgid "Dokument jest zbyt obszerny, by wyświetlić go w całości. Zobacz"
 msgstr "This document is too long to display in full — see"
 
@@ -5963,10 +5955,6 @@ msgid "Bez odpowiedzi"
 msgstr "Unanswered"
 
 #: templates/questions.html
-msgid "Pytania liczone według klubu posła w dniu ich złożenia; pytanie podpisane przez posłów kilku klubów liczy się dla każdego z nich."
-msgstr "Questions are counted by the MP's club on the day they were filed; a question signed by MPs of several clubs counts for each."
-
-#: templates/questions.html
 msgid "Zapytania"
 msgstr "Written questions"
 
@@ -5977,10 +5965,6 @@ msgstr "MPs who ask most"
 #: templates/questions.html
 msgid "Pytanie podpisane przez kilku posłów liczy się dla każdego z nich."
 msgstr "A question signed by several MPs counts for each of them."
-
-#: templates/questions.html
-msgid "Treść pytań i odpowiedzi jest w serwisie Sejmu; tytuły prowadzą do niej."
-msgstr "The questions and answers themselves are on the Sejm's site, in Polish; the titles link to them."
 
 #: templates/schedule.html
 msgid "Transmisje z Sejmu dziś i w najbliższych dniach: obrady, komisje, podkomisje, zespoły parlamentarne i konferencje, z porządkiem i salą."
@@ -6127,10 +6111,6 @@ msgid "Porządek obrad z debatą i głosowaniami nad każdym punktem."
 msgstr "The agenda, with the debate and votes on each item."
 
 #: templates/sitting.html
-msgid "Porządek obrad publikuje Sejm. „Nagranie” odtwarza debatę nad punktem z transmisji Sejmu; wystąpienia prowadzą do stenogramu na stronie Sejmu."
-msgstr "The Sejm publishes the agenda. “Recording” plays the item's debate from the Sejm's broadcast; speeches link to the transcript on the Sejm's site."
-
-#: templates/sitting.html
 msgid "Sejm opublikował dotąd porządek planowany; punkty są tu ponumerowane i ułożone tak, jak na posiedzeniu (według głosowań i stenogramów), a punkty dodane w trakcie opisane tak, jak w głosowaniach."
 msgstr "So far the Sejm has published the planned agenda; here the items are numbered and ordered as at the sitting (from the votes and transcripts), and items added during it are described as in the votes."
 
@@ -6249,25 +6229,15 @@ msgstr "The average share of a club's MPs who voted as most of their club did (a
 msgid "Jak często kluby głosują tak samo"
 msgstr "How often clubs vote alike"
 
+# | msgid "Odsetek głosowań kadencji, w których dwa kluby głosowały tak samo.
+# | Obecne kluby i koła."
 #: templates/stats.html
-msgid "Odsetek głosowań kadencji, w których dwa kluby głosowały tak samo. Obecne kluby i koła."
-msgstr "Share of this term's votes in which two clubs voted the same way. Current clubs and groups."
-
-#: templates/stats.html
-msgid "Klub głosuje tak, jak większość jego posłów (to jego linia). Liczą się głosowania, w których linie obu klubów były takie same."
-msgstr "A club votes the way most of its MPs vote (its line). Counted: votes in which both clubs' lines were the same."
-
-#: templates/stats.html
-msgid "Na włosku"
-msgstr "By a hair"
+msgid "Odsetek głosowań kadencji, w których dwa kluby głosowały tak samo, czyli większość posłów każdego z nich wybrała to samo. Obecne kluby i koła."
+msgstr "Share of the term's votes in which two clubs voted the same way, that is, a majority of each club's MPs made the same choice. Current clubs and circles."
 
 #: templates/stats.html
 msgid "Ile głosów dzieliło wynik od progu przyjęcia, od −40 do +40. Na prawo od przerywanej linii wniosek przeszedł, na lewo upadł."
 msgstr "How many votes separated the result from the threshold, from −40 to +40. Right of the dashed line the motion passed, left of it it failed."
-
-#: templates/stats.html
-msgid "Liczba to głosy, których zabrakło do przyjęcia, albo te, które zostały ponad potrzebne. Liczą się głosowania kadencji, w których głosowała większość Sejmu."
-msgstr "The figure is the votes short of passing, or the votes to spare. Counted: this term's votes in which a majority of the Sejm took part."
 
 #: templates/stats.html
 msgid "Najbliższe rozstrzygnięcia"
@@ -6280,10 +6250,6 @@ msgstr "MPs' professions"
 #: templates/stats.html
 msgid "Najliczniejsza grupa:"
 msgstr "The largest group:"
-
-#: templates/stats.html
-msgid "Zawód to ten, który poseł podał Sejmowi (np. „prawnik”, „nauczyciel akademicki”). Grupujemy według pierwszego wymienionego zawodu; liczymy posłów sprawujących dziś mandat, według ich obecnego klubu."
-msgstr "The profession is the one the MP gave the Sejm (e.g. “prawnik”, “nauczyciel akademicki”). Grouped by the first one named; MPs in office now, by their current club."
 
 #: templates/stats.html
 msgid "Łącznie"
@@ -6300,10 +6266,6 @@ msgstr "MPs' education"
 #: templates/stats.html
 msgid "Wyższe wykształcenie ma"
 msgstr "Higher education:"
-
-#: templates/stats.html
-msgid "Poziom wykształcenia to ten, który poseł podał Sejmowi. Stopień i kierunek odczytujemy z „Ukończonej szkoły” na stronie posła: liczy się najwyższy stopień (lekarz i magister inżynier jako magister), a kierunek to kierunek tych studiów; studia podyplomowe nie są stopniem. Liczymy posłów sprawujących dziś mandat, według ich obecnego klubu."
-msgstr "The level of education is the one the MP gave the Sejm. The degree and field are read from the school the MP's page on the Sejm's site lists: the highest degree counts (a physician's and an engineer's master's as a master's), and the field is that degree's; postgraduate studies are no degree. MPs in office now, by their current club."
 
 #: templates/stats.html
 msgid "Stopień naukowy i tytuł zawodowy"
@@ -6332,10 +6294,6 @@ msgstr "old (median); the youngest"
 #: templates/stats.html
 msgid "najstarszy"
 msgstr "the oldest"
-
-#: templates/stats.html
-msgid "Wiek w pełnych latach na dziś, z daty urodzenia podanej przez Sejm. Mediana to wiek posła w środku listy od najmłodszego do najstarszego. Liczymy posłów sprawujących dziś mandat, według ich obecnego klubu."
-msgstr "Age in full years today, from the birth date the Sejm gives. The median is the age of the MP in the middle of the list from youngest to oldest. MPs in office now, by their current club."
 
 #: templates/stats.html
 msgid "mediana"
@@ -6441,10 +6399,6 @@ msgstr "Make your own tier list of MPs: name the categories, drag MPs into them 
 #: templates/tierlist.html
 msgid "Przeciągnij posła do kategorii albo wybierz go, a potem kategorię. Nazwy i kolory kategorii możesz zmieniać, możesz też dodawać nowe."
 msgstr "Drag an MP into a category, or pick the MP and then the category. You can rename and recolour categories and add new ones."
-
-#: templates/tierlist.html
-msgid "Filtry zawężają listę posłów do ułożenia; ci już ułożeni zostają na miejscu. Przedziałów wieku możesz dodać kilka. Kadencje liczymy od 1997 roku, wliczając obecną."
-msgstr "Filters narrow the MPs left to sort; those already placed stay where they are. You can add several age ranges. Terms are counted from 1997, including the current one."
 
 #: templates/tierlist.html
 msgid "Lista zostaje tylko w Twojej przeglądarce. Link do udostępnienia zawiera całą listę, więc nic nie trafia na nasz serwer."
@@ -6630,10 +6584,6 @@ msgid "Harmonogram publikuje Kancelaria Sejmu przed posiedzeniem. To plan: obrad
 msgstr "The Chancellery of the Sejm publishes the timetable before the sitting. It is a plan: sittings often run late and items change places."
 
 #: templates/timetable.html
-msgid "Na transmisji Sejmomatu opóźnienie liczymy na bieżąco z godzin głosowań; na czacie odpowiada na nie komenda !opoznienie."
-msgstr "On Sejmomat's stream the delay is worked out live from the times of the votes; in the chat, the !opoznienie command gives it."
-
-#: templates/timetable.html
 msgid "Pełny porządek obrad"
 msgstr "The full agenda"
 
@@ -6742,17 +6692,15 @@ msgstr "pages"
 msgid "Uzasadnienie weta"
 msgstr "Reasons for the veto"
 
+# | msgid "Odczytane automatycznie z podpisów na druku; lista może być
+# | niepełna."
 #: templates/veto.html
-msgid "Skąd jest ten tekst?"
-msgstr "Where is this text from?"
+msgid "Tekst odczytany automatycznie ze skanu druku nr"
+msgstr "Text read automatically from the scan of print no."
 
 #: templates/veto.html
-msgid "To uzasadnienie z wniosku Prezydenta o ponowne rozpatrzenie ustawy, druk sejmowy nr"
-msgstr "These are the reasons from the President's motion to reconsider the law, Sejm print no."
-
-#: templates/veto.html
-msgid "Druk jest skanem, więc tekst odczytaliśmy automatycznie (OCR); mogą się w nim zdarzyć błędy odczytu. Wiążące jest brzmienie druku na stronie Sejmu."
-msgstr "The print is a scan, so the text was read automatically (OCR) and may contain reading errors. The print on the Sejm's website is the binding wording."
+msgid "(OCR); mogą się w nim zdarzyć błędy, wiążący jest druk."
+msgstr "(OCR); it may contain errors, the print is authoritative."
 
 #: templates/veto.html
 msgid "Uzasadnienie jest w druku nr"
@@ -6797,10 +6745,6 @@ msgstr "laws"
 #: templates/vetoes.html
 msgid "Prezydent może odmówić podpisania ustawy i przekazać ją Sejmowi do ponownego rozpatrzenia (art. 122 ust. 5 Konstytucji). Sejm odrzuca weto, uchwalając ustawę ponownie większością 3/5 głosów przy obecności co najmniej połowy posłów; wtedy Prezydent musi ją podpisać. Jeśli Sejm nie głosuje albo głosów jest za mało, ustawa nie wchodzi w życie."
 msgstr "The President may refuse to sign a law and send it back to the Sejm (Article 122(5) of the Constitution). The Sejm overrides the veto by passing the law again with a 3/5 majority, with at least half of the MPs present; the President must then sign it. If the Sejm does not vote, or the votes fall short, the law does not take effect."
-
-#: templates/vetoes.html
-msgid "Projekty rozpatrywane wspólnie są jedną ustawą i liczą się jako jedno weto. Prezydenta przypisujemy według daty weta: do 5 sierpnia 2025 r. Andrzej Duda, od 6 sierpnia 2025 r. Karol Nawrocki. Przebieg prac pochodzi z API Sejmu, uzasadnienia z druków sejmowych z wnioskiem Prezydenta."
-msgstr "Bills considered jointly are one law and count as one veto. The President is assigned by the date of the veto: Andrzej Duda until 5 August 2025, Karol Nawrocki from 6 August 2025. The legislative steps come from the Sejm's API, the reasons from the Sejm prints carrying the President's motion."
 
 #: templates/vetoes.html
 msgid "weta w tej kadencji"
@@ -7259,4 +7203,118 @@ msgstr "independent MPs"
 # MPs
 #~ msgid "Kliknij nagłówek kolumny, aby posortować."
 #~ msgstr "Click a column header to sort."
+
+#~ msgid "Tekst rządu wyodrębniony automatycznie z druku; wiążący jest oficjalny druk."
+#~ msgstr "The government's text, extracted automatically from the print; the official print is binding."
+
+#~ msgid "Z Oceny Skutków Regulacji, część „Informacje na temat zakresu, czasu trwania i podsumowanie wyników konsultacji”. Pełne uwagi i odpowiedzi rządu są w raporcie z konsultacji, zwykle dołączonym do druku."
+#~ msgstr "From the Regulatory Impact Assessment, the part on the scope, length and results of consultations. The full comments and the government's replies are in the consultation report, usually attached to the print."
+
+#~ msgid "Granice okręgów złożone z granic powiatów (Państwowy Rejestr Granic, GUGiK). Warszawa (19) i Łódź (9) powiększone w lewym dolnym rogu."
+#~ msgstr "Constituency boundaries made up of county boundaries (National Register of Boundaries, GUGiK). Warsaw (19) and Łódź (9) enlarged in the bottom left corner."
+
+#~ msgid "„Przegrali przez własne nieobecności” dodaje tylko nieobecnych z klubów, które głosowały przeciw wynikowi: nieobecni zwycięzców też mogli przyjść, więc to porażka na własne życzenie. Wynik oznaczony „na granicy” zmienia się o mniej niż jeden głos, bo podzielony klub dodajemy w ułamkach."
+#~ msgstr "“Lost through their own absences” adds only the absent MPs of clubs that voted against the result: the winners' absent could have come too, so the defeat was self-inflicted. A result marked “borderline” changes by less than one vote, because a divided club is added in fractions."
+
+#~ msgid "Przy posłach podajemy tylko tych, których klub głosował przeciw wynikowi, który zapadł: nieobecność posła, którego klub głosował za przyjętym projektem, nie przesądziła o niczym."
+#~ msgstr "The MPs listed are only those whose club voted against the result: the absence of an MP whose club voted for a bill that passed decided nothing."
+
+#~ msgid "Wybierz głosowanie z listy albo użyj linku „symuluj” przy głosowaniu w tabelach niżej."
+#~ msgstr "Pick a vote from the list, or use the “simulate” link next to a vote in the tables below."
+
+#~ msgid "Dodaj nieobecnych jednym przyciskiem: „Nieobecni głosują jak ich kluby” dodaje wszystkich, „Tylko nieobecni przegranej strony” tylko tych z klubów, które przegrały, a „Obecni na sali głosują jak kluby” posłów, którzy byli na sali i nie głosowali. Każdy z nich głosuje tak jak większość jego klubu."
+#~ msgstr "Add the absent with one button: “The absent vote with their clubs” adds all of them, “Only the losing side's absent” only those of the clubs that lost, and “Those in the chamber vote with their clubs” the MPs who were in the chamber and did not vote. Each votes as most of their club did."
+
+#~ msgid "Na planie sali każde miejsce to poseł w kolorze jego głosu. Miejsce podaje nazwisko posła i zmienia jego głos. Nad planem możesz zaznaczyć cały klub albo frakcję i przestawić ją jednym przyciskiem."
+#~ msgstr "On the seating plan each seat is an MP in the colour of their vote. A seat gives the MP's name and changes their vote. Above the plan you can pick a whole club or a faction and switch it with one button."
+
+#~ msgid "Wynik nad tabelą liczy się na bieżąco: obok zobaczysz prawdziwy wynik i ile głosów brakuje do zmiany. Liczby z plusem i minusem w tabeli to różnica względem prawdziwego głosowania. „Przywróć” wraca do prawdziwych głosów."
+#~ msgstr "The result above the table updates as you go, beside the real result and how many votes it would take to change it. The numbers with a plus or minus in the table are the difference from the real vote. “Reset” goes back to the real votes."
+
+#~ msgid "Liczone są głosowania; jedno głosowanie może obejmować kilka łącznie głosowanych poprawek."
+#~ msgstr "Counted per vote; one vote can cover several amendments voted jointly."
+
+#~ msgid "pierwsze wersje projektu, uzgodnienia i konsultacje; RCL nie pozwala na automatyczne pobieranie danych, dlatego pokazujemy tylko odnośnik"
+#~ msgstr "first drafts, inter-ministerial agreement and consultations; RCL does not allow automated downloads, so we only link to it"
+
+#~ msgid "Poprawki i wnioski według zgłaszających"
+#~ msgstr "Amendments and motions by proposer"
+
+#~ msgid "Nieoddane głosy: odsetek głosów, których posłowie klubu nie oddali, choć byli uprawnieni (nieobecność lub brak udziału w głosowaniu)."
+#~ msgstr "Ballots not cast: the share of ballots the club's MPs did not cast although entitled to (absent, or present but not voting)."
+
+#~ msgid "Jak często oba kluby głosowały tak samo."
+#~ msgstr "How often both clubs voted the same way."
+
+#~ msgid "Skąd są dane?"
+#~ msgstr "Where the data comes from"
+
+#~ msgid "Niektóre członkostwa kończą się bez uchwały: poseł, który zostaje ministrem lub wiceministrem, przestaje być członkiem komisji, tak samo poseł, którego mandat wygasł. Takich odejść tu nie ma; na stronach komisji są na liście byłych członków bez daty."
+#~ msgstr "Some memberships end without a resolution: an MP who becomes a minister or deputy minister stops being a committee member, as does an MP whose mandate has ended. Those departures are not listed here; committee pages list them among former members, without a date."
+
+#~ msgid "Wersja „Dla bezrobotnych” obejmuje każde głosowanie nad całą ustawą (przy kilku głosowaniach nad tym samym projektem: ostatnie), każdą poprawkę i wniosek mniejszości do ustaw budżetowych, także poprawki Senatu, jeśli mamy ich treść, głosowania nad wetem Prezydenta (bez tych, których ustawa wróciła później jako nowy projekt i była głosowana ponownie), wybór premiera i rządu oraz wotum zaufania i nieufności. Pomija uchwały, wnioski o odrzucenie w pierwszym czytaniu i głosowania proceduralne. Pytania pochodzą wprost z tytułów ustaw i wniosków."
+#~ msgstr "The “For the unemployed” version covers every vote on a whole law (the last one where a bill was voted on more than once), every amendment and minority motion to the budget laws, Senate amendments where their text is available, the votes on the President's vetoes (except where the law came back later as a new bill and was voted on again), the election of the Prime Minister and the government, and votes of confidence and no confidence. It leaves out resolutions, motions to reject at first reading and procedural votes. The questions come straight from the titles of the laws and motions."
+
+#~ msgid "Odpowiedzi zostają w Twojej przeglądarce. Możesz też zapisać je na koncie Google, tym samym co w Sejmowej lidze, by wrócić do nich na innym urządzeniu: za Twoją wyraźną zgodą trzymamy je wtedy na naszym serwerze, dopóki ich nie usuniesz. Link do udostępnienia zawiera same odpowiedzi."
+#~ msgstr "Your answers stay in your browser. You can also save them to a Google account, the same one as in Sejmowa liga, to come back to them on another device: with your explicit consent we then keep them on our server until you remove them. The share link holds just the answers."
+
+#~ msgid "Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”)."
+#~ msgstr "From the National Electoral Commission's results (its “Dane w arkuszach” files)."
+
+#~ msgid "Wyniki na stronie PKW"
+#~ msgstr "Results on PKW's website"
+
+#~ msgid "Projekt czeka, aż Marszałek skieruje go do pierwszego czytania albo wpisze pierwsze lub drugie czytanie do porządku obrad, albo aż komisja się nim zajmie lub przygotuje sprawozdanie. Liczy się czas od ostatniego kroku w przebiegu prac."
+#~ msgstr "A bill waits for the Marshal to send it to a first reading or put a first or second reading on the agenda, or for a committee to take it up or report on it. Time is counted from the last step in its progress."
+
+#~ msgid "Z przebiegu prac nad projektami w API Sejmu. Projekty odrzucone, wycofane lub zamknięte z innego powodu nie są liczone. Linki prowadzą do przebiegu prac na stronie Sejmu albo, jeśli Sejm już nad projektem głosował, do jego strony tutaj."
+#~ msgstr "From the bills' progress in the Sejm's API. Bills rejected, withdrawn or closed for another reason are not counted. Links lead to the bill's progress on the Sejm's website or, if the Sejm has voted on it, to its page here."
+
+#~ msgid "Opuszczone głosowanie to takie, w którym poseł był uprawniony do udziału, ale nie oddał głosu."
+#~ msgstr "A missed vote is one the MP was entitled to take part in but cast no ballot."
+
+#~ msgid "Na podstawie przynależności zapisanej przy każdym głosowaniu; daty to pierwsze i ostatnie głosowanie w danym klubie."
+#~ msgstr "Based on the club recorded with each vote; dates are the first and last vote cast in that club."
+
+#~ msgid "Łącznie z pytaniami podpisanymi wspólnie z innymi posłami. Tytuł prowadzi do treści pytania i odpowiedzi w serwisie Sejmu."
+#~ msgstr "Including questions co-signed with other MPs. The title links to the question and answer on the Sejm's site."
+
+#~ msgid "Obecne komisje i funkcje według Sejmu. Daty i wcześniejsze komisje z wniosków Prezydium Sejmu o zmianach w składach komisji; data prowadzi do głosowania, w którym Sejm przyjął zmianę. „Bez uchwały”: członkostwo skończyło się bez uchwały Sejmu, na przykład gdy poseł został ministrem lub wiceministrem albo wygasł jego mandat. Data „od” pusta: poseł wszedł do komisji uchwałą, której nie udało się odczytać. Funkcji w komisjach (przewodniczący, zastępca) uchwały nie podają, więc znamy tylko obecne."
+#~ msgstr "Current committees and functions as the Sejm lists them. Dates and earlier committees come from the Presidium's motions changing committee memberships; a date links to the vote in which the Sejm adopted the change. “Bez uchwały” (no resolution): the membership ended without a resolution of the Sejm, for example when the MP became a minister or deputy minister or their seat ended. No “from” date: the MP joined the committee by a resolution we could not read. The resolutions do not give committee functions (chair, deputy chair), so only the current ones are known."
+
+#~ msgid "Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”). Miejsce na liście to numer kandydata na karcie do głosowania; miejsce według liczby głosów porównuje go z pozostałymi kandydatami tej samej listy w okręgu. Mandaty w okręgu liczymy jak Kodeks wyborczy: listy powyżej progu (5%, 8% dla koalicji) dzielą je metodą D'Hondta, a w ramach listy dostają je kandydaci z największą liczbą głosów."
+#~ msgstr "From the National Electoral Commission's results (its “Dane w arkuszach” files). The place on the list is the candidate's number on the ballot paper; the place by votes compares them with the other candidates of the same list in the constituency. Seats in a constituency are worked out as the Electoral Code does: lists over the threshold (5%, 8% for a coalition) share them by the D'Hondt method, and within a list they go to the candidates with the most votes."
+
+#~ msgid "Jak to działa?"
+#~ msgstr "How does it work?"
+
+#~ msgid "Wybierz ustawę. Większość potrzebną do przyjęcia ustawiamy według rodzaju głosowania (zwykła albo trzy piąte przy wecie); możesz ją zmienić."
+#~ msgstr "Pick a bill. The majority needed is set by the kind of vote (simple, or three fifths for a veto); you can change it."
+
+#~ msgid "Nad planem sali zaznacz klub albo frakcję i ustaw jej głos jednym przyciskiem. Pojedynczego posła zmienisz, klikając jego miejsce."
+#~ msgstr "Above the plan, pick a club or faction and set its vote with one button. Click a seat to change a single MP."
+
+#~ msgid "Gdy Sejm zagłosuje, pod wynikiem pojawi się porównanie: wynik prawdziwy i liczba trafionych miejsc."
+#~ msgstr "Once the Sejm votes, a comparison appears under the result: the real result and the number of seats you got right."
+
+#~ msgid "Tekst wyodrębniony automatycznie z dokumentu źródłowego; wiążący jest oficjalny druk."
+#~ msgstr "Text extracted automatically from the source document (in Polish); the official print is authoritative."
+
+#~ msgid "Porządek obrad publikuje Sejm. „Nagranie” odtwarza debatę nad punktem z transmisji Sejmu; wystąpienia prowadzą do stenogramu na stronie Sejmu."
+#~ msgstr "The Sejm publishes the agenda. “Recording” plays the item's debate from the Sejm's broadcast; speeches link to the transcript on the Sejm's site."
+
+#~ msgid "Klub głosuje tak, jak większość jego posłów (to jego linia). Liczą się głosowania, w których linie obu klubów były takie same."
+#~ msgstr "A club votes the way most of its MPs vote (its line). Counted: votes in which both clubs' lines were the same."
+
+#~ msgid "Filtry zawężają listę posłów do ułożenia; ci już ułożeni zostają na miejscu. Przedziałów wieku możesz dodać kilka. Kadencje liczymy od 1997 roku, wliczając obecną."
+#~ msgstr "Filters narrow the MPs left to sort; those already placed stay where they are. You can add several age ranges. Terms are counted from 1997, including the current one."
+
+#~ msgid "Na transmisji Sejmomatu opóźnienie liczymy na bieżąco z godzin głosowań; na czacie odpowiada na nie komenda !opoznienie."
+#~ msgstr "On Sejmomat's stream the delay is worked out live from the times of the votes; in the chat, the !opoznienie command gives it."
+
+#~ msgid "Skąd jest ten tekst?"
+#~ msgstr "Where is this text from?"
+
+#~ msgid "To uzasadnienie z wniosku Prezydenta o ponowne rozpatrzenie ustawy, druk sejmowy nr"
+#~ msgstr "These are the reasons from the President's motion to reconsider the law, Sejm print no."
 

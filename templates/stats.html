@@ -49,8 +49,7 @@
 </table></div>
 
 <h2>{{ _("Jak często kluby głosują tak samo") }}</h2>
-<p class="muted">{{ _("Odsetek głosowań kadencji, w których dwa kluby głosowały tak samo. Obecne kluby i koła.") }}</p>
-{% call how(_("Jak liczymy?")) %}<p>{{ _("Klub głosuje tak, jak większość jego posłów (to jego linia). Liczą się głosowania, w których linie obu klubów były takie same.") }}</p>{% endcall %}
+<p class="muted">{{ _("Odsetek głosowań kadencji, w których dwa kluby głosowały tak samo, czyli większość posłów każdego z nich wybrała to samo. Obecne kluby i koła.") }}</p>
 <div class="table-scroll"><table class="heat">
   <thead><tr><th></th>{% for c in S.clubs %}<th class="num">{{ c | club_label }}</th>{% endfor %}</tr></thead>
   <tbody>
@@ -65,7 +64,6 @@
 
 <h2>{{ _("Na włosku") }}</h2>
 <p class="muted">{{ _("Ile głosów dzieliło wynik od progu przyjęcia, od −40 do +40. Na prawo od przerywanej linii wniosek przeszedł, na lewo upadł.") }}</p>
-{% call how(_("Jak liczymy?")) %}<p>{{ _("Liczba to głosy, których zabrakło do przyjęcia, albo te, które zostały ponad potrzebne. Liczą się głosowania kadencji, w których głosowała większość Sejmu.") }}</p>{% endcall %}
 <div class="stats-hist" id="stats-hist" data-margins="{{ S.margins | tojson | forceescape }}"></div>
 <h3>{{ _("Najbliższe rozstrzygnięcia") }}</h3>
 <div class="table-scroll"><table>
@@ -82,7 +80,6 @@
 {% if P.rows %}
 <h2 id="zawody">{{ _("Zawody posłów") }}</h2>
 <p>{{ _("Najliczniejsza grupa:") }} {{ _(P.rows[0].field) | lower }}, {{ P.rows[0].total }} {{ P.rows[0].total | plural(_("poseł"), _("posłów"), _("posłów")) }} {{ _("z") }} {{ P.count }}.</p>
-{% call how(_("Jak liczymy?")) %}<p>{{ _("Zawód to ten, który poseł podał Sejmowi (np. „prawnik”, „nauczyciel akademicki”). Grupujemy według pierwszego wymienionego zawodu; liczymy posłów sprawujących dziś mandat, według ich obecnego klubu.") }}</p>{% endcall %}
 <div class="table-scroll"><table class="heat">
   <thead><tr><th>{{ _("Zawód") }}</th><th class="num">{{ _("Łącznie") }}</th>
     {% for c in P.clubs %}<th class="num">{% if c and c != "niez." %}{{ club_link(c, root) }}{% else %}{{ _("niezrzeszeni") }}{% endif %}</th>{% endfor %}</tr></thead>
@@ -101,7 +98,6 @@
 <h2 id="wyksztalcenie">{{ _("Wykształcenie posłów") }}</h2>
 {% set higher = P.education | selectattr("level", "equalto", "wyższe") | list %}
 <p>{{ _("Wyższe wykształcenie ma") }} {{ higher[0].total if higher else 0 }} {{ _("z") }} {{ P.count }} {{ _("posłów") }}.</p>
-{% call how(_("Jak liczymy?")) %}<p>{{ _("Poziom wykształcenia to ten, który poseł podał Sejmowi. Stopień i kierunek odczytujemy z „Ukończonej szkoły” na stronie posła: liczy się najwyższy stopień (lekarz i magister inżynier jako magister), a kierunek to kierunek tych studiów; studia podyplomowe nie są stopniem. Liczymy posłów sprawujących dziś mandat, według ich obecnego klubu.") }}</p>{% endcall %}
 <div class="table-scroll"><table class="heat">
   <thead><tr><th>{{ _("Wykształcenie") }}</th><th class="num">{{ _("Łącznie") }}</th>
     {% for c in P.clubs %}<th class="num">{% if c and c != "niez." %}{{ club_link(c, root) }}{% else %}{{ _("niezrzeszeni") }}{% endif %}</th>{% endfor %}</tr></thead>
@@ -137,7 +133,6 @@
 <h2 id="wiek">{{ _("Wiek posłów") }}</h2>
 {% set med = P.age_all.median | round | int %}
 <p>{{ _("Przeciętny poseł ma") }} {{ med }} {{ med | plural(_("rok"), _("lata"), _("lat")) }} {{ _("(mediana); najmłodszy") }} {{ P.age_all.min }}, {{ _("najstarszy") }} {{ P.age_all.max }}.</p>
-{% call how(_("Jak liczymy?")) %}<p>{{ _("Wiek w pełnych latach na dziś, z daty urodzenia podanej przez Sejm. Mediana to wiek posła w środku listy od najmłodszego do najstarszego. Liczymy posłów sprawujących dziś mandat, według ich obecnego klubu.") }}</p>{% endcall %}
 <div class="table-scroll"><table class="heat">
   <thead><tr><th>{{ _("Wiek") }}</th><th class="num">{{ _("Łącznie") }}</th>
     {% for c in P.clubs %}<th class="num">{% if c and c != "niez." %}{{ club_link(c, root) }}{% else %}{{ _("niezrzeszeni") }}{% endif %}</th>{% endfor %}</tr></thead>
