@@ -21,12 +21,8 @@
   const EN = document.documentElement.lang === "en";
   const PAGE = 20;
   const PREVIEW = 300;
-  const el = (tag, props = {}, children = []) => {
-    const node = Object.assign(document.createElement(tag), props);
-    node.append(...children.filter((c) => c !== null && c !== undefined && c !== false));
-    return node;
-  };
-  const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
+  const el = SM.el;   // static/sm.js
+  const fold = SM.fold;
   const dateText = (iso) => new Intl.DateTimeFormat(EN ? "en-GB" : "pl-PL", { day: "numeric", month: "long", year: "numeric" })
     .format(new Date(`${iso}T12:00:00`));
   const duration = (s) => (s >= 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s} s`);

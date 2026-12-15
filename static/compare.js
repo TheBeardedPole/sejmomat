@@ -13,11 +13,7 @@
   const L = JSON.parse(box.dataset.labels);
   const API = box.dataset.api, ROOT = box.dataset.root;
   const result = document.getElementById("cmp-result");
-  const el = (tag, props = {}, ...children) => {
-    const e = Object.assign(document.createElement(tag), props);
-    e.append(...children.filter((c) => c !== null && c !== undefined && c !== ""));
-    return e;
-  };
+  const el = SM.el;   // static/sm.js
   const FLIP = { Y: "N", N: "Y", A: "A", X: "X" };
   const passed = SM_VOTES.passed;   // the vote rule (static/votes.js, from sejmomat/votes.py)
   const agenda = (v) => (v.title || "").replace(/^\s*Pkt\.?\s*\d+\.?\s*/, "").trim();

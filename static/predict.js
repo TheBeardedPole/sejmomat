@@ -14,11 +14,7 @@
   const COALITION = new Set(SM_CLUBS.COALITION);
   const KEY = "sejmomat-przewidywania";
   const CODES = "YNAX?";
-  const el = (tag, props = {}, ...kids) => {
-    const e = Object.assign(document.createElement(tag), props);
-    e.append(...kids.filter((k) => k !== null && k !== undefined && k !== ""));
-    return e;
-  };
+  const el = SM.el;   // static/sm.js
   const store = {
     all() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } },
     put(k, v) { try { const a = this.all(); a[k] = v; localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) { /* private mode */ } },

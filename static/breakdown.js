@@ -16,15 +16,8 @@
   const CODES = ["Y", "N", "A", "X"];
   const NO_LINE = new Set(SM_CLUBS.NO_CLUB); // MPs outside any club have no line to follow
 
-  const el = (tag, props = {}, children = []) => {
-    const node = Object.assign(document.createElement(tag), props);
-    node.append(...children.filter((c) => c !== null && c !== undefined && c !== false));
-    return node;
-  };
-  const json = (url) => fetch(url).then((r) => {
-    if (!r.ok) throw new Error(r.status);
-    return r.json();
-  });
+  const el = SM.el;   // static/sm.js
+  const json = SM.json;
   const loaded = new Map();
   let names = null;
   const load = (s) => {

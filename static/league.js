@@ -11,11 +11,7 @@
   const PHOTO = root.dataset.photo;
   const SITE = root.dataset.siteRoot;
 
-  const el = (tag, props = {}, ...children) => {
-    const node = Object.assign(document.createElement(tag), props);
-    node.append(...children.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false));
-    return node;
-  };
+  const el = SM.el;   // static/sm.js
   const fmt = (tenths) => (tenths / 10).toFixed(1).replace(".", L.decimal);
   const mln = (tenths) => `${fmt(tenths)} ${L.mln}`;
   const api = async (action, body) => {

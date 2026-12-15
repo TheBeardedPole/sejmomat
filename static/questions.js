@@ -6,11 +6,7 @@
   if (!button) return;
   const L = JSON.parse(button.dataset.labels);
   const day = new Intl.DateTimeFormat(L.lang === "en" ? "en-GB" : "pl", { day: "numeric", month: "long", year: "numeric" });
-  const el = (tag, props = {}, children = []) => {
-    const node = Object.assign(document.createElement(tag), props);
-    node.append(...children.filter((c) => c !== null && c !== undefined));
-    return node;
-  };
+  const el = SM.el;   // static/sm.js
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const badge = (cls, text) => el("span", { className: `badge ${cls}`.trim(), textContent: text });
   // as status() in the template

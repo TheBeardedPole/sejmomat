@@ -14,11 +14,7 @@
   const ROOT = box.dataset.root;
   const q = new URLSearchParams(location.search);
   const sitting = Number(q.get("posiedzenie")), number = Number(q.get("nr"));
-  const el = (tag, props = {}, ...children) => {
-    const e = Object.assign(document.createElement(tag), props);
-    e.append(...children.filter((c) => c !== null && c !== undefined && c !== ""));
-    return e;
-  };
+  const el = SM.el;   // static/sm.js
   const MIN_CLUB_VOTERS = 3, NO_CLUB = new Set(SM_CLUBS.NO_CLUB);
   const passed = SM_VOTES.passed;   // the vote rule (static/votes.js, from sejmomat/votes.py)
   const date = (iso) => new Intl.DateTimeFormat(document.documentElement.lang === "en" ? "en-GB" : "pl",

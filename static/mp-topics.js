@@ -11,17 +11,10 @@
   const ROOT = box.dataset.root;
   const MP = Number(box.dataset.mp);
   const LANG = document.documentElement.lang === "en" ? "en" : "pl";
-  const el = (tag, props = {}, ...children) => {
-    const node = Object.assign(document.createElement(tag), props);
-    node.append(...children.flat().filter((c) => c !== null && c !== undefined && c !== false));
-    return node;
-  };
+  const el = SM.el;   // static/sm.js
   const link = (href, text) => el("a", { href, textContent: text });
   const cap = (s) => s && `${s[0].toUpperCase()}${s.slice(1)}`;
-  const plural = (n, [one, few, many]) => {   // as in static/home.js
-    if (n === 1) return one;
-    return n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
-  };
+  const { count } = SM;
 
   fetch(box.dataset.src).then((r) => {
     if (!r.ok) throw new Error(r.status);
@@ -47,7 +40,7 @@
           } else if (w.k === "questions") {
             // (pages built before the plural forms have one string with both counts)
             const text = typeof L.questions === "string" ? L.questions.replace("{n}", w.n).replace("{recent}", w.recent)
-              : plural(w.n, L.questions).replace("{n}", w.n) + (w.recent ? L.recent.replace("{recent}", w.recent) : "");
+              : count(w.n, L.questions) + (w.recent ? L.recent.replace("{recent}", w.recent) : "");
             items.push([2, el("li", {}, link("#interpelacje", text), ` (${w.to.join(", ")})`)]);
           } else {
             items.push([1, el("li", {}, `${L.bills.replace("{n}", w.n).replace("{topic}", nameOf(id))} · `,

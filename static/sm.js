@@ -6,8 +6,8 @@
 (function (root) {
   "use strict";
 
-  // What `el` accepts as children (SMChild, types/globals.d.ts): nodes and text, nested in arrays to
-  // any depth. null, undefined, false and "" are left out, so `cond && el(…)` and `x || ""` can be
+  // What `el` accepts as children (SMChild, types/globals.d.ts): nodes and text, nested in arrays (or
+  // other lists: a NodeList, a Set) to any depth. null, undefined, false and "" are left out, so `cond && el(…)` and `x || ""` can be
   // passed as they are; 0 is kept.
 
   /**
@@ -33,7 +33,8 @@
     /** @type {(Node | string)[]} */
     const out = [];
     for (const c of children) {
-      if (Array.isArray(c)) out.push(...flat(c));
+      // arrays, and lists such as a NodeList or a Set (but not a node: a <select> or <form> can be iterated too)
+      if (Array.isArray(c) || (typeof c === "object" && c !== null && !("nodeType" in c) && Symbol.iterator in c)) out.push(...flat([...c]));
       else if (c !== null && c !== undefined && c !== false && c !== "") out.push(typeof c === "number" ? String(c) : c);
     }
     return out;

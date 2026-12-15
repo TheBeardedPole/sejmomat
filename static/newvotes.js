@@ -26,11 +26,7 @@
   const live = (D.dates || "").split(",").includes(today);
   const isAmendment = (v) => /poprawk|mniejszości/i.test(v.topic || "");
   const day = new Intl.DateTimeFormat(document.documentElement.lang === "en" ? "en-GB" : "pl", { day: "numeric", month: "long", year: "numeric" });
-  const el = (tag, props = {}, ...children) => {
-    const e = Object.assign(document.createElement(tag), props);
-    e.append(...children.filter((c) => c !== null && c !== undefined && c !== ""));
-    return e;
-  };
+  const el = SM.el;   // static/sm.js
   const passed = SM_VOTES.passed;   // the vote rule (static/votes.js, from sejmomat/votes.py)
   // a vote's agenda item as the page heads it (sejmomat/model.py, agenda_label)
   const agendaOf = (v) => (v.title || "").replace(/^\s*Pkt\.?\s*\d+\.?\s*/, "")
