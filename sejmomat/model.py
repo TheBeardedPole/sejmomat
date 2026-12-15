@@ -5,11 +5,12 @@ from functools import cache
 
 from . import amendments as am
 from .acts import bill_changes, changes_against, clean_act_text, parse_act
-from .analysis import club_breakdown, passed
+from .analysis import club_breakdown
 from .changes import extract
 from .config import DATA
 from .plaintext import reflow
 from .refs import AMENDMENT, MINORITY, parse_topic, prints_in_title
+from .votes import passed
 
 
 def _load(path):

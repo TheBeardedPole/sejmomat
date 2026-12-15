@@ -29,6 +29,9 @@ it and where things stand. Keep it free of personal data.
   and the `--c-<id>` colours block in `static/style.css`; commit both (`tests/test_clubs.py` checks). Club links in
   templates go through `club_link` (`_macros.html`). The stream keeps its own Lewica red and Razem purple
   (`tools/live_overlay.py` STREAM_COLOURS).
+- **Votes** (codes, labels, whether a vote passed, how its result is worded): `sejmomat/votes.py`; the browser's
+  copy of the rule is `static/votes.js` (window.SM_VOTES, also for Node), written by hand and checked against the
+  Python on every vote by `tests/test_votes.py`. Links to vote pages go through `vote_url(v, root)`.
 - **Data fetches:** `python -m sejmomat fetch` (CI does it on sitting
   days). Large one-off downloads are run locally, not in CI, and the
   resulting `data/` is committed.
@@ -306,7 +309,7 @@ Live on sejmomat.pl:
 - **Vote links in the stream's chat** (`tools/live_chat.py`, started by `livestream.py` when it
   streams to RTMP live, or a replay with `--announce`, and the YouTube login is in
   `/etc/sejmomat-live.env`; `--no-chat` turns it off): a message per vote as the picture reaches it
-  (`POST_AFTER` 6 s), worded by `build.motion`/`build.outcome` (a passed Senate-amendment vote is the
+  (`POST_AFTER` 6 s), worded by `votes.motion`/`votes.outcome` (a passed Senate-amendment vote is the
   amendment rejected), linking `glosowanie-na-zywo.html`. Amendments go into their bill's final-vote
   line; a run with no final vote (the Senate's) and a run of "skrócenie terminu" motions get one
   message each. 22 October 2026: 260 votes, 56 messages, about 1,100 of the 10,000 daily quota units
@@ -491,7 +494,7 @@ Live on sejmomat.pl:
 - **Presidential vetoes** (branch `weta`, 15 November 2026): `weta.html` (section Ustawy) lists every law the
   President refused to sign, `weto/<print>.html` gives each one's reasons, and bill pages carry a note.
   `sejmomat/vetoes.py`: the processes' stages ("Wniosek Prezydenta (weto)", "Rozpatrywanie na forum Sejmu
-  wniosku Prezydenta"), joint processes as one law, the override votes (3/5; build motion kind "veto": "za" =
+  wniosku Prezydenta"), joint processes as one law, the override votes (3/5; votes.motion kind "veto": "za" =
   the veto overridden), Duda until 5 August 2025, Nawrocki after; also the referrals to the Constitutional
   Tribunal. The reasons are in the veto prints ("Wniosek Prezydenta RP o ponowne rozpatrzenie ustawy…"),
   which are scans: `vetoes.fetch()` (run by `fetch`) OCRs each new one once into `data/vetoes.json`. Most

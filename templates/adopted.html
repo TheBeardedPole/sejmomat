@@ -60,7 +60,7 @@
 <tr data-proposer="{{ v.proposer.clubs | sort | join('|') }}" data-against="{{ 1 if v.against_rec else 0 }}">
   <td style="white-space:nowrap">{{ v.date | date_pl }}</td>
   <td>
-    <a href="{{ root }}glosowanie/{{ v.sitting }}-{{ v.votingNumber }}.html">{{ v.topic }}</a> · <span class="muted">{{ row.proposer | who }}{% if a.item and a.item.recommendation %} · {{ _("komisja") }}: {{ _(a.item.recommendation) }}{% endif %}</span>
+    <a href="{{ vote_url(v, root) }}">{{ v.topic }}</a> · <span class="muted">{{ row.proposer | who }}{% if a.item and a.item.recommendation %} · {{ _("komisja") }}: {{ _(a.item.recommendation) }}{% endif %}</span>
     {% if v.against_rec %} <span class="badge warn">{{ _("wbrew komisji") }}</span>{% endif %}
     <div class="snippet" lang="pl">{% if v.bill and v.bill in bill_by_root %}<a href="{{ root }}ustawa/{{ v.bill }}.html">{{ v.agenda | truncate(110) }}</a>{% else %}{{ v.agenda | truncate(110) }}{% endif %}</div>
     {% if a.item %}<div class="snippet" lang="pl">{{ a.item.text | truncate(220) }}</div>{% endif %}

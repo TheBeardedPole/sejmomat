@@ -54,207 +54,6 @@ msgstr "President of Poland"
 msgid "Prezydium Sejmu"
 msgstr "Presidium of the Sejm"
 
-# votes
-#: sejmomat/build.py
-msgid "wstrzymał(a) się"
-msgstr "abstained"
-
-#: sejmomat/build.py templates/_cards.html templates/_for_you.html
-#: templates/_macros.html templates/_veto.html templates/absences.html
-#: templates/club.html templates/compare.html templates/live_vote.html
-#: templates/mp.html templates/predict.html templates/summaries.html
-#: templates/vetoes.html templates/voting.html
-msgid "przeciw"
-msgstr "against"
-
-#: sejmomat/build.py templates/_cards.html templates/_for_you.html
-#: templates/_macros.html templates/_veto.html templates/absences.html
-#: templates/compare.html templates/live_vote.html templates/mp.html
-#: templates/predict.html templates/summaries.html templates/vetoes.html
-#: templates/voting.html
-msgid "za"
-msgstr "for"
-
-#: sejmomat/build.py templates/compare.html
-msgid "nie głosował(a)"
-msgstr "did not vote"
-
-#: sejmomat/build.py
-msgid "wstrzymanie się"
-msgstr "abstain"
-
-#: sejmomat/build.py
-msgid "zwykła większość"
-msgstr "simple majority"
-
-#: sejmomat/build.py
-msgid "bezwzględna większość"
-msgstr "absolute majority"
-
-#: sejmomat/build.py
-msgid "bezwzględna większość ustawowej liczby posłów"
-msgstr "absolute majority of the statutory number of MPs"
-
-#: sejmomat/build.py
-msgid "większość 3/5"
-msgstr "three-fifths majority"
-
-#: sejmomat/build.py
-msgid "większość ustawowej liczby posłów"
-msgstr "majority of the statutory number of MPs"
-
-#: sejmomat/build.py
-msgid "Wniosek mniejszości"
-msgstr "Minority motion"
-
-#: sejmomat/build.py templates/compass.html
-msgid "Poprawka Senatu"
-msgstr "Senate amendment"
-
-#: sejmomat/build.py templates/compass.html
-msgid "Poprawka"
-msgstr "Amendment"
-
-#: sejmomat/build.py
-msgid "Głosowanie nad ponownym uchwaleniem ustawy, której Prezydent odmówił podpisania: „za” oznacza odrzucenie weta i przyjęcie ustawy w dotychczasowym brzmieniu. Potrzebna jest większość 3/5 głosów przy obecności co najmniej połowy posłów. W przeciwnym razie ustawa upada."
-msgstr "Vote on passing again a law the President refused to sign: \"for\" means overriding the veto and passing the law as it stands. It needs a 3/5 majority with at least half of the MPs present. Otherwise the law falls."
-
-#: sejmomat/build.py
-msgid "Weto odrzucone: ustawa uchwalona ponownie"
-msgstr "Veto overridden: the law passed again"
-
-#: sejmomat/build.py
-msgid "Weto utrzymane: ustawa upada"
-msgstr "Veto upheld: the law falls"
-
-#: sejmomat/build.py
-msgid "Głosowanie nad wnioskiem o odrzucenie informacji lub sprawozdania: „za” oznacza odrzucenie dokumentu, „przeciw” jego przyjęcie do wiadomości."
-msgstr "Vote on a motion to reject a report or information: “for” means rejecting the document, “against” means accepting it."
-
-#: sejmomat/build.py
-msgid "Wniosek przyjęty: dokument odrzucony"
-msgstr "Motion passed: document rejected"
-
-#: sejmomat/build.py
-msgid "Wniosek odrzucony: dokument nie został odrzucony"
-msgstr "Motion failed: document not rejected"
-
-#: sejmomat/build.py
-msgid "Głosowanie nad wnioskiem o odrzucenie projektu: „za” oznacza odrzucenie projektu i koniec prac nad nim, „przeciw”, że projekt trafia do dalszych prac."
-msgstr "Vote on a motion to reject the bill: “for” means rejecting it and ending work on it, “against” means the bill proceeds."
-
-#: sejmomat/build.py
-msgid "Wniosek przyjęty: projekt odrzucony"
-msgstr "Motion passed: bill rejected"
-
-#: sejmomat/build.py
-msgid "Wniosek odrzucony: projekt trafia do dalszych prac"
-msgstr "Motion failed: the bill goes on"
-
-#: sejmomat/build.py
-msgid "Głosowanie nad wotum nieufności: „za” oznacza poparcie dla odwołania. Konstruktywne wotum nieufności wobec rządu wymaga większości ustawowej liczby posłów (231 głosów)."
-msgstr "Vote of no confidence: “for” supports the dismissal. A constructive vote of no confidence in the government needs a majority of the statutory number of MPs (231 votes)."
-
-#: sejmomat/build.py
-msgid "Wotum nieufności uchwalone"
-msgstr "No-confidence motion passed"
-
-#: sejmomat/build.py
-msgid "Wotum nieufności nieuchwalone"
-msgstr "No-confidence motion failed"
-
-#: sejmomat/build.py
-msgid "Głosowanie nad wotum zaufania: „za” oznacza poparcie dla rządu."
-msgstr "Vote of confidence: “for” means supporting the government."
-
-#: sejmomat/build.py
-msgid "Wotum zaufania udzielone"
-msgstr "Confidence granted"
-
-#: sejmomat/build.py
-msgid "Wotum zaufania nieudzielone"
-msgstr "Confidence not granted"
-
-#: sejmomat/build.py
-msgid "Głosowanie nad wnioskiem o przyspieszenie prac: „za” oznacza, że projekt od razu przechodzi do kolejnego etapu bez prac w komisji."
-msgstr "Vote on a motion to fast-track: “for” means the bill moves straight to the next stage without committee work."
-
-#: sejmomat/build.py
-msgid "Wniosek przyjęty: bez kierowania do komisji"
-msgstr "Motion passed — no committee referral"
-
-#: sejmomat/build.py
-msgid "Wniosek odrzucony"
-msgstr "Motion rejected"
-
-#: sejmomat/build.py
-msgid "Wniosek formalny o przerwę, odroczenie lub zamknięcie posiedzenia: „za” oznacza przerwanie obrad."
-msgstr "Procedural motion to pause, adjourn or close the sitting: “for” means interrupting proceedings."
-
-#: sejmomat/build.py
-msgid "Wniosek przyjęty"
-msgstr "Motion passed"
-
-#: sejmomat/build.py
-msgid "Głosowanie nad całością projektu: „za” oznacza uchwalenie ustawy lub uchwały w całości. Uchwalona ustawa trafia następnie do Senatu."
-msgstr "Final vote on the whole bill: “for” means passing the bill or resolution. A passed bill then goes to the Senate."
-
-#: sejmomat/build.py
-msgid "Projekt przyjęty"
-msgstr "Bill passed"
-
-#: sejmomat/build.py
-msgid "Projekt odrzucony"
-msgstr "Bill rejected"
-
-#: sejmomat/build.py
-msgid "Uchwała Senatu odrzucona: ustawa przyjęta"
-msgstr "Senate resolution rejected — bill stands"
-
-#: sejmomat/build.py
-msgid "Uchwała Senatu utrzymana: ustawa odrzucona"
-msgstr "Senate resolution upheld — bill falls"
-
-#: sejmomat/build.py
-msgid "Poprawka Senatu odrzucona"
-msgstr "Senate amendment rejected"
-
-#: sejmomat/build.py
-msgid "Poprawka Senatu przyjęta"
-msgstr "Senate amendment accepted"
-
-#: sejmomat/build.py
-msgid "Poprawka przyjęta"
-msgstr "Amendment adopted"
-
-#: sejmomat/build.py
-msgid "Poprawka odrzucona"
-msgstr "Amendment rejected"
-
-#: sejmomat/build.py
-msgid "Poprawki przyjęte"
-msgstr "Amendments adopted"
-
-#: sejmomat/build.py
-msgid "Poprawki odrzucone"
-msgstr "Amendments rejected"
-
-#: sejmomat/build.py
-msgid "Wniosek mniejszości przyjęty"
-msgstr "Minority motion adopted"
-
-#: sejmomat/build.py
-msgid "Wniosek mniejszości odrzucony"
-msgstr "Minority motion rejected"
-
-#: sejmomat/build.py
-msgid "Wnioski mniejszości przyjęte"
-msgstr "Minority motions adopted"
-
-#: sejmomat/build.py
-msgid "Wnioski mniejszości odrzucone"
-msgstr "Minority motions rejected"
-
 #: sejmomat/build.py
 msgid "(nieustalony)"
 msgstr "(unknown)"
@@ -304,8 +103,8 @@ msgstr "Third reading"
 msgid "Uchwalono"
 msgstr "Passed"
 
-#: sejmomat/interests.py sejmomat/pending.py templates/_cards.html
-#: templates/compare.html templates/live_vote.html
+#: sejmomat/interests.py sejmomat/pending.py sejmomat/votes.py
+#: templates/_cards.html templates/compare.html templates/live_vote.html
 msgid "Odrzucono"
 msgstr "Rejected"
 
@@ -516,6 +315,216 @@ msgstr "Military and uniformed services"
 #: sejmomat/schools.py
 msgid "Inny kierunek"
 msgstr "Other field"
+
+# votes
+#: sejmomat/votes.py
+msgid "wstrzymał(a) się"
+msgstr "abstained"
+
+#: sejmomat/votes.py templates/_cards.html templates/_for_you.html
+#: templates/_macros.html templates/_veto.html templates/absences.html
+#: templates/club.html templates/compare.html templates/live_vote.html
+#: templates/mp.html templates/predict.html templates/summaries.html
+#: templates/vetoes.html templates/voting.html
+msgid "przeciw"
+msgstr "against"
+
+#: sejmomat/votes.py templates/_cards.html templates/_for_you.html
+#: templates/_macros.html templates/_veto.html templates/absences.html
+#: templates/compare.html templates/live_vote.html templates/mp.html
+#: templates/predict.html templates/summaries.html templates/vetoes.html
+#: templates/voting.html
+msgid "za"
+msgstr "for"
+
+#: sejmomat/votes.py templates/compare.html
+msgid "nie głosował(a)"
+msgstr "did not vote"
+
+#: sejmomat/votes.py
+msgid "wstrzymanie się"
+msgstr "abstain"
+
+#: sejmomat/votes.py
+msgid "zwykła większość"
+msgstr "simple majority"
+
+#: sejmomat/votes.py
+msgid "bezwzględna większość"
+msgstr "absolute majority"
+
+#: sejmomat/votes.py
+msgid "bezwzględna większość ustawowej liczby posłów"
+msgstr "absolute majority of the statutory number of MPs"
+
+#: sejmomat/votes.py
+msgid "większość 3/5"
+msgstr "three-fifths majority"
+
+#: sejmomat/votes.py
+msgid "większość ustawowej liczby posłów"
+msgstr "majority of the statutory number of MPs"
+
+#: sejmomat/votes.py
+msgid "Wniosek mniejszości"
+msgstr "Minority motion"
+
+#: sejmomat/votes.py templates/compass.html
+msgid "Poprawka Senatu"
+msgstr "Senate amendment"
+
+#: sejmomat/votes.py templates/compass.html
+msgid "Poprawka"
+msgstr "Amendment"
+
+#: sejmomat/votes.py
+msgid "Głosowanie nad ponownym uchwaleniem ustawy, której Prezydent odmówił podpisania: „za” oznacza odrzucenie weta i przyjęcie ustawy w dotychczasowym brzmieniu. Potrzebna jest większość 3/5 głosów przy obecności co najmniej połowy posłów. W przeciwnym razie ustawa upada."
+msgstr "Vote on passing again a law the President refused to sign: \"for\" means overriding the veto and passing the law as it stands. It needs a 3/5 majority with at least half of the MPs present. Otherwise the law falls."
+
+#: sejmomat/votes.py
+msgid "Weto odrzucone: ustawa uchwalona ponownie"
+msgstr "Veto overridden: the law passed again"
+
+#: sejmomat/votes.py
+msgid "Weto utrzymane: ustawa upada"
+msgstr "Veto upheld: the law falls"
+
+#: sejmomat/votes.py
+msgid "Głosowanie nad wnioskiem o odrzucenie informacji lub sprawozdania: „za” oznacza odrzucenie dokumentu, „przeciw” jego przyjęcie do wiadomości."
+msgstr "Vote on a motion to reject a report or information: “for” means rejecting the document, “against” means accepting it."
+
+#: sejmomat/votes.py
+msgid "Wniosek przyjęty: dokument odrzucony"
+msgstr "Motion passed: document rejected"
+
+#: sejmomat/votes.py
+msgid "Wniosek odrzucony: dokument nie został odrzucony"
+msgstr "Motion failed: document not rejected"
+
+#: sejmomat/votes.py
+msgid "Głosowanie nad wnioskiem o odrzucenie projektu: „za” oznacza odrzucenie projektu i koniec prac nad nim, „przeciw”, że projekt trafia do dalszych prac."
+msgstr "Vote on a motion to reject the bill: “for” means rejecting it and ending work on it, “against” means the bill proceeds."
+
+#: sejmomat/votes.py
+msgid "Wniosek przyjęty: projekt odrzucony"
+msgstr "Motion passed: bill rejected"
+
+#: sejmomat/votes.py
+msgid "Wniosek odrzucony: projekt trafia do dalszych prac"
+msgstr "Motion failed: the bill goes on"
+
+#: sejmomat/votes.py
+msgid "Głosowanie nad wotum nieufności: „za” oznacza poparcie dla odwołania. Konstruktywne wotum nieufności wobec rządu wymaga większości ustawowej liczby posłów (231 głosów)."
+msgstr "Vote of no confidence: “for” supports the dismissal. A constructive vote of no confidence in the government needs a majority of the statutory number of MPs (231 votes)."
+
+#: sejmomat/votes.py
+msgid "Wotum nieufności uchwalone"
+msgstr "No-confidence motion passed"
+
+#: sejmomat/votes.py
+msgid "Wotum nieufności nieuchwalone"
+msgstr "No-confidence motion failed"
+
+#: sejmomat/votes.py
+msgid "Głosowanie nad wotum zaufania: „za” oznacza poparcie dla rządu."
+msgstr "Vote of confidence: “for” means supporting the government."
+
+#: sejmomat/votes.py
+msgid "Wotum zaufania udzielone"
+msgstr "Confidence granted"
+
+#: sejmomat/votes.py
+msgid "Wotum zaufania nieudzielone"
+msgstr "Confidence not granted"
+
+#: sejmomat/votes.py
+msgid "Głosowanie nad wnioskiem o przyspieszenie prac: „za” oznacza, że projekt od razu przechodzi do kolejnego etapu bez prac w komisji."
+msgstr "Vote on a motion to fast-track: “for” means the bill moves straight to the next stage without committee work."
+
+#: sejmomat/votes.py
+msgid "Wniosek przyjęty: bez kierowania do komisji"
+msgstr "Motion passed — no committee referral"
+
+#: sejmomat/votes.py
+msgid "Wniosek odrzucony"
+msgstr "Motion rejected"
+
+#: sejmomat/votes.py
+msgid "Wniosek formalny o przerwę, odroczenie lub zamknięcie posiedzenia: „za” oznacza przerwanie obrad."
+msgstr "Procedural motion to pause, adjourn or close the sitting: “for” means interrupting proceedings."
+
+#: sejmomat/votes.py
+msgid "Wniosek przyjęty"
+msgstr "Motion passed"
+
+#: sejmomat/votes.py
+msgid "Głosowanie nad całością projektu: „za” oznacza uchwalenie ustawy lub uchwały w całości. Uchwalona ustawa trafia następnie do Senatu."
+msgstr "Final vote on the whole bill: “for” means passing the bill or resolution. A passed bill then goes to the Senate."
+
+#: sejmomat/votes.py
+msgid "Projekt przyjęty"
+msgstr "Bill passed"
+
+#: sejmomat/votes.py
+msgid "Projekt odrzucony"
+msgstr "Bill rejected"
+
+#: sejmomat/votes.py
+msgid "Senat zaproponował odrzucenie ustawy. „Za” oznacza odrzucenie uchwały Senatu, a więc przyjęcie ustawy; potrzebna jest bezwzględna większość. W przeciwnym razie ustawa upada."
+msgstr "The Senate proposed rejecting the bill. “For” means rejecting the Senate's resolution, so the bill stands; this needs an absolute majority. Otherwise the bill falls."
+
+#: sejmomat/votes.py
+msgid "Uchwała Senatu odrzucona: ustawa przyjęta"
+msgstr "Senate resolution rejected — bill stands"
+
+#: sejmomat/votes.py
+msgid "Uchwała Senatu utrzymana: ustawa odrzucona"
+msgstr "Senate resolution upheld — bill falls"
+
+#: sejmomat/votes.py
+msgid "Poprawka Senatu odrzucona"
+msgstr "Senate amendment rejected"
+
+#: sejmomat/votes.py
+msgid "Poprawka Senatu przyjęta"
+msgstr "Senate amendment accepted"
+
+#: sejmomat/votes.py
+msgid "Poprawka przyjęta"
+msgstr "Amendment adopted"
+
+#: sejmomat/votes.py
+msgid "Poprawka odrzucona"
+msgstr "Amendment rejected"
+
+#: sejmomat/votes.py
+msgid "Poprawki przyjęte"
+msgstr "Amendments adopted"
+
+#: sejmomat/votes.py
+msgid "Poprawki odrzucone"
+msgstr "Amendments rejected"
+
+#: sejmomat/votes.py
+msgid "Wniosek mniejszości przyjęty"
+msgstr "Minority motion adopted"
+
+#: sejmomat/votes.py
+msgid "Wniosek mniejszości odrzucony"
+msgstr "Minority motion rejected"
+
+#: sejmomat/votes.py
+msgid "Wnioski mniejszości przyjęte"
+msgstr "Minority motions adopted"
+
+#: sejmomat/votes.py
+msgid "Wnioski mniejszości odrzucone"
+msgstr "Minority motions rejected"
+
+#: sejmomat/votes.py templates/_cards.html templates/compare.html
+#: templates/live_vote.html
+msgid "Przyjęto"
+msgstr "Passed"
 
 #: static/ai-request.js
 msgid "Wysyłam…"
@@ -905,10 +914,6 @@ msgstr "independent"
 #: templates/_cards.html
 msgid "Rodzaj grafiki"
 msgstr "Kind of image"
-
-#: templates/_cards.html templates/compare.html templates/live_vote.html
-msgid "Przyjęto"
-msgstr "Passed"
 
 #: templates/_cards.html templates/sitting.html
 msgid "Sprawy proceduralne"
@@ -7170,9 +7175,6 @@ msgstr "independent MPs"
 
 #~ msgid "Obrady Sejmu, komisje, podkomisje, zespoły parlamentarne i konferencje — dziś i w najbliższych dniach."
 #~ msgstr "Sittings of the Sejm, committees, subcommittees, parliamentary groups and conferences — today and in the coming days."
-
-#~ msgid "Senat zaproponował odrzucenie ustawy. „Za” oznacza odrzucenie uchwały Senatu, a więc przyjęcie ustawy; potrzebna jest bezwzględna większość. W przeciwnym razie ustawa upada."
-#~ msgstr "The Senate proposed rejecting the bill. “For” means rejecting the Senate's resolution — the bill stands; this needs an absolute majority. Otherwise the bill falls."
 
 #~ msgid "inaczej, gdyby zagłosowali nieobecni posłowie, a"
 #~ msgstr "differently had the absent MPs voted, and"

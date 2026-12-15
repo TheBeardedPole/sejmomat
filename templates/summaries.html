@@ -44,7 +44,7 @@
       {% if m %}
       <h3>{{ _("Najbardziej sporne głosowanie nad ustawą") }}</h3>
       <div class="contested">
-        <p><a href="{{ root }}glosowanie/{{ m.sitting }}-{{ m.votingNumber }}.html" lang="pl">{{ m.title }}</a></p>
+        <p><a href="{{ vote_url(m, root) }}" lang="pl">{{ m.title }}</a></p>
         <p><span class="v-Y">{{ m.yes }} {{ _("za") }}</span> · <span class="v-N">{{ m.no }} {{ _("przeciw") }}</span> · <span class="v-A">{{ m.abstain }} {{ _("wstrz.") }}</span></p>
         {% if m.lines.Y %}<p class="muted">{{ _("Za") }}: {{ m.lines.Y | join(", ") }}</p>{% endif %}
         {% if m.lines.N %}<p class="muted">{{ _("Przeciw") }}: {{ m.lines.N | join(", ") }}</p>{% endif %}

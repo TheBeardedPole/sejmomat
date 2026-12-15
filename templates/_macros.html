@@ -40,7 +40,7 @@
 
 {% macro vote_row(v, root, id=none) -%}
 <tr{% if id %} id="{{ id }}"{% endif %}>
-  <td class="num" style="width:3.5em"><a href="{{ root }}glosowanie/{{ v.sitting }}-{{ v.votingNumber }}.html">{{ v.votingNumber }}</a></td>
+  <td class="num" style="width:3.5em"><a href="{{ vote_url(v, root) }}">{{ v.votingNumber }}</a></td>
   <td>{{ v.topic }}{{ amendment_summary(v) }}</td>
   <td style="width:9em">{{ result_badge(v) }}</td>
   <td class="num" style="width:8em">{{ counts(v) }}</td>

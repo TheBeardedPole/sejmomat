@@ -148,7 +148,7 @@
 {% for v in c.split | reverse %}{% if loop.index <= 100 %}{% set cc = v.clubs[c.id] %}
 <tr>
   <td style="white-space:nowrap">{{ v.date | date_pl }}</td>
-  <td><a href="{{ root }}glosowanie/{{ v.sitting }}-{{ v.votingNumber }}.html">{{ v.topic or v.agenda }}</a><div class="snippet">{{ v.agenda | truncate(120) }}</div></td>
+  <td><a href="{{ vote_url(v, root) }}">{{ v.topic or v.agenda }}</a><div class="snippet">{{ v.agenda | truncate(120) }}</div></td>
   <td class="num" style="white-space:nowrap"><span class="v-Y">{{ cc.Y }}</span> / <span class="v-N">{{ cc.N }}</span> / <span class="v-A">{{ cc.A }}</span></td>
   <td>{{ result_badge(v) }}</td>
 </tr>

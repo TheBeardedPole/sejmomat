@@ -17,12 +17,6 @@ MIN_CLUB_VOTERS = 3
 CAST = ("Y", "N", "A")
 
 
-def passed(v):
-    if v.get("majorityType") == "SIMPLE_MAJORITY":
-        return v["yes"] > v["no"]
-    return v["yes"] >= (v.get("majorityVotes") or 0)
-
-
 def club_breakdown(v):
     """{club: {"Y": n, "N": n, "A": n, "X": n, "line": code|None, "share": float, "rebels": [mp]}}"""
     out = {}

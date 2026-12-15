@@ -16,6 +16,7 @@ from collections import Counter, defaultdict
 import numpy as np
 
 from .clubs import COALITION   # for the agreement between coalition and opposition
+from .votes import surplus
 
 MIN_SHARE = 0.25     # an MP on a period's map voted in at least this share of its votes
 EDGES = 5            # links drawn from each MP to those they agree with most
@@ -172,9 +173,7 @@ def compute(sittings, mps, club_rows):
                 "edges": m["edges"]}
 
     # the closest votes: margin over what was needed
-    def margin(v):
-        need = v["no"] + 1 if v.get("majorityType") == "SIMPLE_MAJORITY" else (v.get("majorityVotes") or 0)
-        return v["yes"] - need
+    margin = surplus
     # votes most MPs took part in (not quorum checks or votes nobody cast)
     real = [v for v in votes if v["yes"] + v["no"] >= 100]
     close = sorted(real, key=lambda v: (abs(margin(v) + 0.5), v["date"]))[:CLOSE]

@@ -356,7 +356,7 @@ def _close(periods, day):
 
 def load(prints_dir=DATA / "prints"):
     """Everything from the files in data/; used by the build and for checks."""
-    from . import analysis
+    from . import votes
     meta = {}
     for f in prints_dir.glob("*.json"):
         d = json.loads(f.read_text(encoding="utf-8"))
@@ -375,7 +375,7 @@ def load(prints_dir=DATA / "prints"):
             votings.append(v)
     mps = json.loads((DATA / "mps.json").read_text(encoding="utf-8"))
     listed = json.loads((DATA / "committees.json").read_text(encoding="utf-8"))
-    return build(meta, text, votings, mps, listed, analysis.passed)
+    return build(meta, text, votings, mps, listed, votes.passed)
 
 
 def for_site(events, spans, listed):
