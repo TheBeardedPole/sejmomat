@@ -794,7 +794,7 @@ if (typeof document !== "undefined") (() => {
     // "KO · okręg Koszalin": the club and the constituency linked to their pages (klub/X.html, okreg/N.html);
     // independents have no page
     const club = m.club && m.club !== "niez."
-      ? link(`${ROOT}klub/${m.club.replace(/[^\p{L}\p{N}_-]/gu, "") || "klub"}.html`, m.clubName || m.club)
+      ? link(`${ROOT}klub/${SM_CLUBS.slug(m.club)}.html`, m.clubName || m.club)
       : L.independent;
     const where = m.districtNum
       ? [club, " · ", link(`${ROOT}okreg/${m.districtNum}.html`, `${L.district} ${m.district || m.districtNum}`)]

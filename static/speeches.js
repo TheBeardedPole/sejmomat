@@ -28,7 +28,7 @@
   const duration = (s) => (s >= 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s} s`);
   // as club_slug() in sejmomat/build.py
   const NO_CLUB = new Set(SM_CLUBS.NO_CLUB);
-  const clubPage = (club) => `${root}klub/${club.replace(/[^\p{L}\p{N}_-]/gu, "") || "klub"}.html#wystapienia`;
+  const clubPage = (club) => `${root}klub/${SM_CLUBS.slug(club)}.html#wystapienia`;
 
   // full texts: a separate file for an MP, in the list itself for a bill
   let textsReady = null;
