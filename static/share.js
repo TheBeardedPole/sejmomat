@@ -134,13 +134,15 @@
     },
     club: async (preset) => {
       const list = CLUBS.filter((c) => c.cards.length);
-      const pick = select(list.map((c) => [c.id, c.current ? c.short : `${c.short} (${L.former})`]),
+      // a former club by its full name: its short one can be the club's present name (Polska 2050-TD, now Polska 2050)
+      const name = (c) => (c.current || !window.SM_CLUBS?.label ? c.short : SM_CLUBS.label(c.id));
+      const pick = select(list.map((c) => [c.id, c.current ? name(c) : `${name(c)} (${L.former})`]),
         list.some((c) => c.id === preset) ? preset : undefined);
       const which = variant();
       const go = () => {
         const c = list.find((x) => x.id === pick.value);
         const card = c && (c.cards.find(([, path]) => path.endsWith(`-${which.querySelector("select").value}.png`)) || c.cards[0]);
-        if (card) showReady(`${SITE}${card[1]}`, `sejmomat-${slug(c.short)}-${card[1].split("-").pop().replace(".png", "")}`);
+        if (card) showReady(`${SITE}${card[1]}`, `sejmomat-${slug(name(c))}-${card[1].split("-").pop().replace(".png", "")}`);
       };
       pick.addEventListener("change", go);
       which.addEventListener("change", go);
