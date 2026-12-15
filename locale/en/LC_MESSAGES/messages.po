@@ -990,12 +990,12 @@ msgid "Druki"
 msgstr "Prints"
 
 #: templates/_cards.html
-msgid "Wcześniej"
-msgstr "Earlier"
-
-#: templates/_cards.html
 msgid "Na tym posiedzeniu jeszcze nie głosowano."
 msgstr "No votes at this sitting yet."
+
+#: templates/_cards.html templates/mp.html
+msgid "Wcześniej"
+msgstr "Earlier"
 
 #: templates/_cards.html
 msgid "Wyniki z API Sejmu, z około minutowym opóźnieniem."
@@ -3172,7 +3172,7 @@ msgstr "MPs who voted as members of this club or group and no longer belong to i
 msgid "W klubie"
 msgstr "In the club"
 
-#: templates/club.html
+#: templates/club.html templates/mp.html
 msgid "Obecnie"
 msgstr "Now"
 
@@ -3339,11 +3339,11 @@ msgstr "Recordings and transcripts are the Sejm's, in Polish. A transcript usual
 msgid "Skąd są dane?"
 msgstr "Where the data comes from"
 
-#: templates/committee.html
+#: templates/committee.html templates/mp.html
 msgid "Funkcja"
 msgstr "Role"
 
-#: templates/committee.html
+#: templates/committee.html templates/mp.html
 msgid "W komisji od"
 msgstr "Member since"
 
@@ -3371,7 +3371,7 @@ msgstr "former members"
 msgid "Od"
 msgstr "From"
 
-#: templates/committee.html
+#: templates/committee.html templates/mp.html
 msgid "bez uchwały"
 msgstr "no resolution"
 
@@ -5483,8 +5483,12 @@ msgid "Interpelacje i zapytania wszystkich posłów"
 msgstr "Interpellations and written questions of all MPs"
 
 #: templates/mp.html
-msgid "Obecny skład komisji według Sejmu."
-msgstr "Current committee membership, as listed by the Sejm."
+msgid "Członkostwo w komisjach: obecne i zakończone w tej kadencji."
+msgstr "Committee memberships: current, and those that ended this term."
+
+#: templates/mp.html
+msgid "Obecne komisje i funkcje według Sejmu. Daty i wcześniejsze komisje z wniosków Prezydium Sejmu o zmianach w składach komisji; data prowadzi do głosowania, w którym Sejm przyjął zmianę. „Bez uchwały”: członkostwo skończyło się bez uchwały Sejmu, na przykład gdy poseł został ministrem lub wiceministrem albo wygasł jego mandat. Data „od” pusta: poseł wszedł do komisji uchwałą, której nie udało się odczytać. Funkcji w komisjach (przewodniczący, zastępca) uchwały nie podają, więc znamy tylko obecne."
+msgstr "Current committees and functions as the Sejm lists them. Dates and earlier committees come from the Presidium's motions changing committee memberships; a date links to the vote in which the Sejm adopted the change. “Bez uchwały” (no resolution): the membership ended without a resolution of the Sejm, for example when the MP became a minister or deputy minister or their seat ended. No “from” date: the MP joined the committee by a resolution we could not read. The resolutions do not give committee functions (chair, deputy chair), so only the current ones are known."
 
 #: templates/mp.html
 msgid "Wybory do Sejmu 15 października 2023"
