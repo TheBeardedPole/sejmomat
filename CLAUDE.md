@@ -32,6 +32,10 @@ it and where things stand. Keep it free of personal data.
 - **Votes** (codes, labels, whether a vote passed, how its result is worded): `sejmomat/votes.py`; the browser's
   copy of the rule is `static/votes.js` (window.SM_VOTES, also for Node), written by hand and checked against the
   Python on every vote by `tests/test_votes.py`. Links to vote pages go through `vote_url(v, root)`.
+- **Browser script helpers** (`static/sm.js`, window.SM, also for Node): `el` (children one by one or in arrays;
+  null, undefined, false and "" left out, 0 kept), `json`, `fold` (search text), `plural`, `fill` ("{n}" places),
+  `count`. Use them rather than a copy in the script. `// @ts-check` with JSDoc; `tsconfig.json` lists the checked
+  files and `types/globals.d.ts` the shared globals; CI runs `npx -p typescript@5 tsc -p .` (`tests/sm.test.js`).
 - **Data fetches:** `python -m sejmomat fetch` (CI does it on sitting
   days). Large one-off downloads are run locally, not in CI, and the
   resulting `data/` is committed.
