@@ -15,6 +15,7 @@ import unicodedata
 from functools import lru_cache
 
 from .config import DATA
+from .i18n import polish_key
 
 THRESHOLD = {"party": 0.05, "coalition": 0.08, "minority": 0.0}
 
@@ -198,7 +199,7 @@ def districts(mps, towns=None):
                           "seats": won_seats[num].get(key, 0), "candidates": cands,
                           "clubs": clubs_now(c["mp"] for c in cands if c["mp"])})
         members = sorted((m for m in mps if str(m.get("districtNum")) == num),
-                         key=lambda m: (not m.get("active"), m.get("lastName") or m["firstLastName"]))
+                         key=lambda m: (not m.get("active"), polish_key(m.get("lastName") or m["firstLastName"]), polish_key(m["firstLastName"])))
         name = next((m["districtName"] for m in members if m.get("districtName")), d["seat"])
         out.append({
             "num": int(num), "name": name, "voivodeship": next((m["voivodeship"] for m in members if m.get("voivodeship")), ""),

@@ -5,6 +5,7 @@ are, and `translator("en")` maps them to English through the gettext catalog loc
 (msgid: the Polish text, msgstr: its English). tools/i18n.sh brings the catalog up to date with the code
 (locale/README.md). Legal text and data from the API (topics, titles, amendment text) are never translated.
 """
+import unicodedata
 from datetime import datetime
 from functools import lru_cache
 
@@ -133,3 +134,28 @@ if __name__ == "__main__":
             print("\n".join(f"  {s}" for s in ids))
     if not empty and not fuzzy:
         print("English catalog complete")
+
+
+# ---- Polish alphabetical order
+
+_ALPHABET = "aąbcćdeęfghijklłmnńoópqrsśtuvwxyzźż"
+_RANK = {ch: 1000 + i for i, ch in enumerate(_ALPHABET)}
+
+
+def polish_key(text):
+    """Sort key in Polish alphabetical order: ą after a, ł after l, ż last; case ignored. Spaces, hyphens and
+    digits come before letters ("Jan Kowalski" before "Janina"), and a foreign letter sorts as its base letter
+    (é as e). Python compares strings by code, which put Ł, Ś and Ż after Z."""
+    out = []
+    for ch in (text or "").lower():
+        rank = _RANK.get(ch)
+        if rank is None:
+            rank = _RANK.get(unicodedata.normalize("NFD", ch)[0], ord(ch) if ord(ch) < 128 else 2000 + ord(ch))
+        out.append(rank)
+    return out
+
+
+def polish_sort(items, attribute=None):
+    """A Jinja filter: items in Polish alphabetical order, by an attribute or key if given."""
+    get = (lambda x: x) if attribute is None else (lambda x: x[attribute] if isinstance(x, dict) else getattr(x, attribute))
+    return sorted(items, key=lambda x: polish_key(str(get(x))))
