@@ -4,7 +4,7 @@ import json
 import re
 import shutil
 from collections import Counter, defaultdict
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from urllib.parse import quote
 from functools import cache
 
@@ -923,7 +923,6 @@ def build_committees(mp_rows, bill_of_print, bill_by_root):
     path = DATA / "committees.json"
     listed = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     meetings = committees.load()
-    names = {c["code"]: c["name"] for c in listed}
     by_id = {r["mp"]["id"]: r for r in mp_rows}
     for r in mp_rows:
         r["committees"] = []
@@ -1335,6 +1334,132 @@ def _write_sitemap(paths):
     (SITE / "sitemap.xml").write_text("\n".join(out), encoding="utf-8")
 
 
+def _write_json(path, data, **dumps):
+    """A data file for the browser or the API: compact and in UTF-8 unless told otherwise (indent=…,
+    separators=None for the default ", " and ": "); its folder made if need be."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, **{"ensure_ascii": False, "separators": (",", ":"), **dumps}), encoding="utf-8")
+
+
+def _write_data_files(ctx):
+    """The JSON files the site's scripts load (dane/) and the API files written outside api_out."""
+    # Fun facts for the stream's quiet moments (tools/livestream.py).
+    _write_json(SITE / "api" / "v1" / "ciekawostki.json", facts(ctx), indent=1, separators=None)
+    # Bills a reader may ask an AI summary for (server/ai-request.php accepts only these).
+    _write_json(SITE / "api" / "v1" / "ai-eligible.json", sorted(ctx["ai_eligible"], key=int), separators=None)
+    # The maps on the stats page (static/stats.js).
+    _write_json(SITE / "dane" / "statystyki.json", ctx["voting_stats"]["json"])
+    # Named votes, loaded by voting pages on demand: one file per sitting.
+    for s, votings in ctx["sittings"].items():
+        _write_json(SITE / "dane" / "glosy" / f"{s}.json", {v["votingNumber"]: v["ballots"] for v in votings})
+    # Uzupełnij słowo: one file a day, read by the game for the day being played.
+    for day, rounds in ctx["fill_gaps"].items():
+        _write_json(SITE / "api" / "v1" / "slowa" / f"{day}.json", rounds)
+    # An MP's interpellations and written questions when there are more than
+    # the page shows, loaded when asked for (static/questions.js).
+    for r in ctx["mp_rows"]:
+        if len(r["questions"]) > QUESTIONS_SHOWN:
+            _write_json(SITE / "dane" / "pytania" / f"{r['mp']['id']}.json",
+                        [{"d": i["date"], "k": i["kind"], "n": i["num"], "t": i["title"], "to": i["to"], "a": i["answered"],
+                          "days": i["days"], "l": i["late"], "o": i["overdue"], "p": i["prolonged"], "w": i["web"]}
+                         for i in r["questions"]])
+    # What was voted on at a sitting, its outcome (in both languages) and every
+    # club's line: read, with the ballots above, by the votes-by-sitting
+    # tables on MP and club pages (static/breakdown.js).
+    en = translator("en")
+    for s, votings in ctx["sittings"].items():
+        _write_json(SITE / "dane" / "posiedzenia" / f"{s}.json", [
+            {"n": v["votingNumber"], "t": v.get("topic") or "", "a": v["agenda"], "o": v["outcome_class"],
+             "l": [v["outcome"], en(v["outcome"])], "c": {club: c["line"] for club, c in v["clubs"].items()}}
+            for v in votings])
+    # Each MP's speeches with their texts, for the "Wystąpienia" list (static/speeches.js).
+    for mp, items in ctx["speeches_by_mp"].items():
+        for name, part in zip((f"{mp}.json", f"{mp}.tekst.json"), speeches.split_for_site(items)):
+            _write_json(SITE / "dane" / "wystapienia" / name, part)
+    # Each bill's debate, with the texts (a debate is a few dozen speeches at most).
+    for root, items in ctx["speeches_by_bill"].items():
+        _write_json(SITE / "dane" / "debaty" / f"{root}.json", items)
+    _write_json(SITE / "dane" / "poslowie.json", {m["id"]: m["firstLastName"] for m in ctx["mps"].values()})
+
+    # The MP tier list (tierlista.html, static/tierlist.js): the sitting MPs with what its filters use.
+    # Ages are worked out in the browser from the birth date; terms are those served since 1997 and this one.
+    tier_mps = [{"i": r["mp"]["id"], "n": r["mp"]["firstLastName"], "s": r["mp"].get("lastName") or r["mp"]["firstLastName"].split()[-1],
+                 "c": r["mp"].get("club") or "niez.", "d": r["mp"].get("districtNum"), "dn": r["mp"].get("districtName") or "",
+                 "w": r["mp"].get("voivodeship") or "", "b": (r["mp"].get("birthDate") or "")[:10], "t": len(r.get("terms") or [TERM])}
+                for r in ctx["mp_rows"] if r["mp"].get("active")]
+    tier_clubs = sorted({m["c"] for m in tier_mps}, key=lambda c: (c == "niez.", -sum(m["c"] == c for m in tier_mps), c))
+    _write_json(SITE / "dane" / "tierlista.json",
+                {"term": TERM, "mps": sorted(tier_mps, key=lambda m: (m["s"], m["n"])),
+                 "clubs": [[c, "Niezrzeszeni" if c == "niez." else club_short(c)] for c in tier_clubs]})
+
+    # Kompas sejmowy (kompas.html, static/kompas.js, sejmomat/kompas.py): questions, clubs' and MPs' positions.
+    from . import kompas
+    district_names = {r["mp"]["districtNum"]: r["mp"].get("districtName") or "" for r in ctx["mp_rows"] if r["mp"].get("districtNum")}
+    compass = kompas.build(ctx, places.by_district(), district_names, places.population())
+    if compass:
+        for name, doc in zip(("kompas.json", "kompas-bezrobotni.json"), compass):
+            doc["term"] = TERM   # for the MP photo on the image to share
+            _write_json(SITE / "dane" / name, doc)
+
+    # Interests on the home page: recent events and suggested MPs per topic (sejmomat/interests.py, static/home.js).
+    committee_list = json.loads((DATA / "committees.json").read_text(encoding="utf-8")) if (DATA / "committees.json").exists() else []
+    _write_json(SITE / "dane" / "zainteresowania.json",
+                interests.build(ctx, processes.load(), committee_list, today=ctx["generated"].date(), en=translator("en")))
+
+    sala = interests.hall(ctx, committee_list, today=ctx["generated"].date())
+    if sala:
+        _write_json(SITE / "dane" / "sala.json", sala)
+
+
+
+def _write_htaccess():
+    """The hosting's settings: Apache/LiteSpeed .htaccess files for the site, the API and each language."""
+    # Apache/LiteSpeed hosting (e.g. Hostinger): let other sites use the API,
+    # serve JSON with the right type, compress text.
+    (SITE / "api" / ".htaccess").write_text(
+        '<IfModule mod_headers.c>\n  Header set Access-Control-Allow-Origin "*"\n</IfModule>\n'
+        "AddType application/json .json\n")
+    for lang in LANGS[1:]:   # an English address that does not exist gets the English page
+        (SITE / lang / ".htaccess").write_text(f"ErrorDocument 404 /{lang}/404.html\n")
+    (SITE / ".htaccess").write_text(
+        "AddDefaultCharset UTF-8\n"
+        "ErrorDocument 404 /404.html\n"
+        # short links to a print, said on the stream: sejmomat.pl/3242 -> druk/3242.html, also
+        # an additional report, sejmomat.pl/3242-A (a #poprawka-5 after it is kept by the browser
+        # through the redirect)
+        "<IfModule mod_rewrite.c>\n  RewriteEngine On\n"
+        # one address: www.sejmomat.pl -> sejmomat.pl, path and query kept (the browser keeps a #k=…).
+        # The league's login cookie belongs to one host only, so on www a signed-in reader looked signed out.
+        "  RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]\n"
+        "  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]\n"
+        "  RewriteRule ^([0-9]{1,5}(-[A-Z])?)/?$ /druk/$1.html [R=302,L]\n"
+        # the fantasy game's address said on the stream: sejmomat.pl/fantasy -> liga.html
+        "  RewriteRule ^fantasy/?$ /liga.html [R=302,L]\n"
+        # predictions and Co gdyby?, as printed on the post cards: sejmomat.pl/przewiduj, sejmomat.pl/co-gdyby
+        "  RewriteRule ^przewiduj/?$ /przewiduj.html [R=302,L]\n"
+        "  RewriteRule ^co-gdyby/?$ /gdyby-wszyscy-byli.html [R=302,L]\n"
+        # the compass, as on its image to share; a result's #k=… is kept by the browser through the redirect
+        "  RewriteRule ^kompas/?$ /kompas.html [R=302,L]\n"
+        # the Discord server's permanent invite (made by the bot, never expires): sejmomat.pl/discord
+        f"  RewriteRule ^discord/?$ {DISCORD_INVITE} [R=302,L]\n</IfModule>\n"
+        "<IfModule mod_deflate.c>\n"
+        "  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/xml\n"
+        "</IfModule>\n"
+        # Scripts and styles change with deploys and carry site-wide features
+        # (they are not versioned in the page URLs), so browsers and the
+        # host's CDN may keep them only briefly. The host's default is 7 days.
+        "<IfModule mod_expires.c>\n  ExpiresActive On\n"
+        + "".join(f'  ExpiresByType {t} "access plus 10 minutes"\n' for t in (
+            "text/css", "application/javascript", "application/x-javascript", "text/javascript"))
+        + "</IfModule>\n"
+        # Pages are checked with the server on every visit (an unchanged page
+        # costs a short "not modified" answer). Without this, browsers guess
+        # how long to keep a page and can show an old one after a deploy.
+        '<IfModule mod_headers.c>\n  <FilesMatch "\\.html$">\n'
+        '    Header set Cache-Control "no-cache"\n  </FilesMatch>\n</IfModule>\n')
+
+
+
 def run():
     ctx = build_context()
     if SITE.exists():
@@ -1388,137 +1513,13 @@ def run():
     # which the quick publish runs too)
     sejmdle.write(SITE / "sejmdle")
 
-    # Fun facts for the stream's quiet moments (tools/livestream.py).
-    (SITE / "api" / "v1").mkdir(parents=True, exist_ok=True)
-    (SITE / "api" / "v1" / "ciekawostki.json").write_text(json.dumps(facts(ctx), ensure_ascii=False, indent=1), encoding="utf-8")
-    # Bills a reader may ask an AI summary for (server/ai-request.php accepts only these).
-    (SITE / "api" / "v1" / "ai-eligible.json").write_text(json.dumps(sorted(ctx["ai_eligible"], key=int)), encoding="utf-8")
-    # The maps on the stats page (static/stats.js).
-    (SITE / "dane").mkdir(exist_ok=True)
-    (SITE / "dane" / "statystyki.json").write_text(json.dumps(ctx["voting_stats"]["json"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    # Named votes, loaded by voting pages on demand: one file per sitting.
-    (SITE / "dane" / "glosy").mkdir(parents=True)
-    for s, votings in ctx["sittings"].items():
-        (SITE / "dane" / "glosy" / f"{s}.json").write_text(json.dumps(
-            {v["votingNumber"]: v["ballots"] for v in votings}, separators=(",", ":")))
-    # Uzupełnij słowo: one file a day, read by the game for the day being played.
-    (SITE / "api" / "v1" / "slowa").mkdir(parents=True, exist_ok=True)
-    for day, rounds in ctx["fill_gaps"].items():
-        (SITE / "api" / "v1" / "slowa" / f"{day}.json").write_text(
-            json.dumps(rounds, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    # An MP's interpellations and written questions when there are more than
-    # the page shows, loaded when asked for (static/questions.js).
-    (SITE / "dane" / "pytania").mkdir(parents=True)
-    for r in ctx["mp_rows"]:
-        if len(r["questions"]) > QUESTIONS_SHOWN:
-            (SITE / "dane" / "pytania" / f"{r['mp']['id']}.json").write_text(json.dumps(
-                [{"d": i["date"], "k": i["kind"], "n": i["num"], "t": i["title"], "to": i["to"], "a": i["answered"],
-                  "days": i["days"], "l": i["late"], "o": i["overdue"], "p": i["prolonged"], "w": i["web"]}
-                 for i in r["questions"]], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    # What was voted on at a sitting, its outcome (in both languages) and every
-    # club's line: read, with the ballots above, by the votes-by-sitting
-    # tables on MP and club pages (static/breakdown.js).
-    (SITE / "dane" / "posiedzenia").mkdir(parents=True)
-    en = translator("en")
-    for s, votings in ctx["sittings"].items():
-        (SITE / "dane" / "posiedzenia" / f"{s}.json").write_text(json.dumps([
-            {"n": v["votingNumber"], "t": v.get("topic") or "", "a": v["agenda"], "o": v["outcome_class"],
-             "l": [v["outcome"], en(v["outcome"])], "c": {club: c["line"] for club, c in v["clubs"].items()}}
-            for v in votings], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    # Each MP's speeches with their texts, for the "Wystąpienia" list (static/speeches.js).
-    (SITE / "dane" / "wystapienia").mkdir(parents=True)
-    for mp, items in ctx["speeches_by_mp"].items():
-        for name, part in zip((f"{mp}.json", f"{mp}.tekst.json"), speeches.split_for_site(items)):
-            (SITE / "dane" / "wystapienia" / name).write_text(
-                json.dumps(part, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    # Each bill's debate, with the texts (a debate is a few dozen speeches at most).
-    (SITE / "dane" / "debaty").mkdir(parents=True)
-    for root, items in ctx["speeches_by_bill"].items():
-        (SITE / "dane" / "debaty" / f"{root}.json").write_text(
-            json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (SITE / "dane" / "poslowie.json").write_text(json.dumps(
-        {m["id"]: m["firstLastName"] for m in ctx["mps"].values()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-
-    # The MP tier list (tierlista.html, static/tierlist.js): the sitting MPs with what its filters use.
-    # Ages are worked out in the browser from the birth date; terms are those served since 1997 and this one.
-    tier_mps = [{"i": r["mp"]["id"], "n": r["mp"]["firstLastName"], "s": r["mp"].get("lastName") or r["mp"]["firstLastName"].split()[-1],
-                 "c": r["mp"].get("club") or "niez.", "d": r["mp"].get("districtNum"), "dn": r["mp"].get("districtName") or "",
-                 "w": r["mp"].get("voivodeship") or "", "b": (r["mp"].get("birthDate") or "")[:10], "t": len(r.get("terms") or [TERM])}
-                for r in ctx["mp_rows"] if r["mp"].get("active")]
-    tier_clubs = sorted({m["c"] for m in tier_mps}, key=lambda c: (c == "niez.", -sum(m["c"] == c for m in tier_mps), c))
-    (SITE / "dane" / "tierlista.json").write_text(json.dumps(
-        {"term": TERM, "mps": sorted(tier_mps, key=lambda m: (m["s"], m["n"])),
-         "clubs": [[c, "Niezrzeszeni" if c == "niez." else club_short(c)] for c in tier_clubs]},
-        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-
-    # Kompas sejmowy (kompas.html, static/kompas.js, sejmomat/kompas.py): questions, clubs' and MPs' positions.
-    from . import kompas
-    district_names = {r["mp"]["districtNum"]: r["mp"].get("districtName") or "" for r in ctx["mp_rows"] if r["mp"].get("districtNum")}
-    compass = kompas.build(ctx, places.by_district(), district_names, places.population())
-    if compass:
-        for name, doc in zip(("kompas.json", "kompas-bezrobotni.json"), compass):
-            doc["term"] = TERM   # for the MP photo on the image to share
-            (SITE / "dane" / name).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-
-    # Interests on the home page: recent events and suggested MPs per topic (sejmomat/interests.py, static/home.js).
-    committee_list = json.loads((DATA / "committees.json").read_text(encoding="utf-8")) if (DATA / "committees.json").exists() else []
-    (SITE / "dane" / "zainteresowania.json").write_text(json.dumps(
-        interests.build(ctx, processes.load(), committee_list, today=ctx["generated"].date(), en=translator("en")),
-        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-
-    sala = interests.hall(ctx, committee_list, today=ctx["generated"].date())
-    if sala:
-        (SITE / "dane" / "sala.json").write_text(json.dumps(sala, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-
+    _write_data_files(ctx)
     write_api({**ctx, "print_meta": print_meta, "source_items": source_items}, ctx["generated"])
     # Sejmowa liga: the kolejka, prices and points the game's server reads (server/fantasy.php)
     from . import fantasy
     fantasy.write(ctx, SITE)
 
-    # Apache/LiteSpeed hosting (e.g. Hostinger): let other sites use the API,
-    # serve JSON with the right type, compress text.
-    (SITE / "api" / ".htaccess").write_text(
-        '<IfModule mod_headers.c>\n  Header set Access-Control-Allow-Origin "*"\n</IfModule>\n'
-        "AddType application/json .json\n")
-    for lang in LANGS[1:]:   # an English address that does not exist gets the English page
-        (SITE / lang / ".htaccess").write_text(f"ErrorDocument 404 /{lang}/404.html\n")
-    (SITE / ".htaccess").write_text(
-        "AddDefaultCharset UTF-8\n"
-        "ErrorDocument 404 /404.html\n"
-        # short links to a print, said on the stream: sejmomat.pl/3242 -> druk/3242.html, also
-        # an additional report, sejmomat.pl/3242-A (a #poprawka-5 after it is kept by the browser
-        # through the redirect)
-        "<IfModule mod_rewrite.c>\n  RewriteEngine On\n"
-        # one address: www.sejmomat.pl -> sejmomat.pl, path and query kept (the browser keeps a #k=…).
-        # The league's login cookie belongs to one host only, so on www a signed-in reader looked signed out.
-        "  RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]\n"
-        "  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]\n"
-        "  RewriteRule ^([0-9]{1,5}(-[A-Z])?)/?$ /druk/$1.html [R=302,L]\n"
-        # the fantasy game's address said on the stream: sejmomat.pl/fantasy -> liga.html
-        "  RewriteRule ^fantasy/?$ /liga.html [R=302,L]\n"
-        # predictions and Co gdyby?, as printed on the post cards: sejmomat.pl/przewiduj, sejmomat.pl/co-gdyby
-        "  RewriteRule ^przewiduj/?$ /przewiduj.html [R=302,L]\n"
-        "  RewriteRule ^co-gdyby/?$ /gdyby-wszyscy-byli.html [R=302,L]\n"
-        # the compass, as on its image to share; a result's #k=… is kept by the browser through the redirect
-        "  RewriteRule ^kompas/?$ /kompas.html [R=302,L]\n"
-        # the Discord server's permanent invite (made by the bot, never expires): sejmomat.pl/discord
-        f"  RewriteRule ^discord/?$ {DISCORD_INVITE} [R=302,L]\n</IfModule>\n"
-        "<IfModule mod_deflate.c>\n"
-        "  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/xml\n"
-        "</IfModule>\n"
-        # Scripts and styles change with deploys and carry site-wide features
-        # (they are not versioned in the page URLs), so browsers and the
-        # host's CDN may keep them only briefly. The host's default is 7 days.
-        "<IfModule mod_expires.c>\n  ExpiresActive On\n"
-        + "".join(f'  ExpiresByType {t} "access plus 10 minutes"\n' for t in (
-            "text/css", "application/javascript", "application/x-javascript", "text/javascript"))
-        + "</IfModule>\n"
-        # Pages are checked with the server on every visit (an unchanged page
-        # costs a short "not modified" answer). Without this, browsers guess
-        # how long to keep a page and can show an old one after a deploy.
-        '<IfModule mod_headers.c>\n  <FilesMatch "\\.html$">\n'
-        '    Header set Cache-Control "no-cache"\n  </FilesMatch>\n</IfModule>\n')
-
+    _write_htaccess()
     _write_sitemap([p for _, p, _ in pages])
     robots = "User-agent: *\nAllow: /\n"
     if SITE_URL:
