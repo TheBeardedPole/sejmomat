@@ -56,6 +56,13 @@ COLOURS = {
 # (model.merge_opening_ids).
 SAME_COLOUR = {"Polska2050-TD": "Polska2050", "PSL": "PSL-TD", "Nowa_Lewica": "Lewica"}
 
+# Clubs from left to right, for Sejmdle's "Zgadnij posła" (its hints say whether the MP sits to the left or
+# right; api_out writes it to api/v1/games.json as clubAxis). An editorial judgment, not data: adjust here. Clubs
+# not listed (and independents) have no position. "Demokracja" is the circle around Paweł Kukiz (Demokracja
+# Bezpośrednia, earlier Kukiz'15).
+AXIS = ("Razem", "Lewica", "Polska2050", "KO", "Centrum", "PSL-TD", "RozwojPlus", "PiS", "Demokracja", "Konfederacja",
+        "Konfederacja_KP")
+
 
 def label(text):
     """A club id, or a text with club ids in it, as readers see it: "RozwojPlus" -> "Rozwój Plus"."""

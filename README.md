@@ -106,7 +106,7 @@ files, and a template change means sending every one of them again.
 copied to `/sejmdle/` as a test bench. To host them elsewhere, copy the
 folder and point the two `<meta name="sejmomat-…">` tags in `index.html`
 at this site. The left-to-right order of clubs used by the first game is
-`CLUB_AXIS` in `sejmomat/api_out.py`.
+`AXIS` in `sejmomat/clubs.py`.
 
 "Prezydium" (seven seats, each with one or two conditions) and "Siatka" (a
 3×3 grid of row and column conditions) ask for MPs who fit, and the less
