@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "_macros.html" import how, crumbs, clubs_now, club_link %}
 {% from "_tabs.html" import bar as tab_bar with context %}
+{% from "_map.html" import locator, district_zoom with context %}
 {% block title %}{{ _("Okręg nr") }} {{ d.num }} ({{ d.name }}){% endblock %}
 {% block description %}{{ _("Okręg wyborczy nr") }} {{ d.num }} ({{ d.name }}): {{ d.seats }} {{ d.seats | plural(_("mandat"), _("mandaty"), _("mandatów")) }}, {{ _("posłowie, wyniki list i kandydaci w wyborach 2023.") }}{% endblock %}
 {#- why an MP's seat ended and who took it, or whose seat they took (sejmomat/mandates.py) #}
@@ -14,9 +15,14 @@
 {%- endmacro %}
 {% block content %}
 {{ crumbs(root, [(root ~ "poslowie.html", _("Posłowie")), (root ~ "okregi.html", _("Okręgi wyborcze"))], d.name) }}
+<div class="dmap-head">
+<div>
 <h1>{{ _("Okręg nr") }} {{ d.num }}: {{ d.name }}</h1>
 <p class="muted">{% if d.voivodeship %}{{ _("województwo") }} {{ d.voivodeship }} · {% endif %}{{ d.seats }} {{ d.seats | plural(_("mandat"), _("mandaty"), _("mandatów")) }}
   {%- if d.towns %} · {{ d.towns | length }} {{ (d.towns | length) | plural(_("miasto i siedziba powiatu"), _("miasta i siedziby powiatów"), _("miast i siedzib powiatów")) }}{% endif %}</p>
+</div>
+{% if geo %}<a href="{{ root }}okregi.html" title="{{ _('Wszystkie okręgi na mapie') }}">{{ locator(d.num) }}</a>{% endif %}
+</div>
 
 {%- set active = d.mps | selectattr("active") | list %}
 <div class="grid">
@@ -95,7 +101,9 @@
 <section class="tab-panel" id="miejscowosci">
 <h2 class="tab-title">{{ _("Miejscowości") }}</h2>
 <p>{{ _("Miasta na prawach powiatu i siedziby powiatów, które leżą w okręgu.") }}</p>
+{{ district_zoom(d.num) }}
 <p>{{ d.towns | join(", ") }}</p>
+{% if geo %}<p class="note">{{ _("Na mapie powiaty i, w ciemniejszym kolorze, miasta na prawach powiatu, według Państwowego Rejestru Granic (GUGiK).") }}</p>{% endif %}
 </section>
 {% endif %}
 

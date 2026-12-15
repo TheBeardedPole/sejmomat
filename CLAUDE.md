@@ -667,6 +667,16 @@ Live on sejmomat.pl:
   **#sejmowa-liga:** every 15 min the bot reads `api/v1/fantasy/game.json`: a new kolejka (ping 🔔 Liga), a reminder
   24 h before squads lock, and when a kolejka's points turn final its best MP per position and the top 5 of
   `fantasy.php?a=board` (results of kolejki finished before the bot first ran are skipped).
+- **Constituency maps** (branch `mapa-okregow`, 15 December 2026; `sejmomat/geo.py`, `templates/_map.html`,
+  `static/map.js`, tests `tests/test_geo.py`): `okregi.html` has a map of the 41 constituencies, each a link, coloured by
+  a measure picked above it (the list with most votes in 2023 in its club's colour, turnout, seats, eligible voters per
+  seat; numbers in quintiles, seats in equal steps), Warszawa (19) and Łódź (9) enlarged in a corner; constituency pages
+  a locator and, in "Miejscowości", the constituency with its powiats; MP pages a locator. Inline SVG, colours from the
+  page's variables, so every theme and look works without the script. Shapes: `data/geo/okregi.json` (390 KB, the pages
+  get 14 KB of it for the country), made locally by `python tools/geo.py fetch` (GUGiK's PRG powiat boundaries from its
+  WFS into `cache/geo/`, 59 MB, a minute) and `build` (each of the 380 powiats and cities matched to its constituency by
+  `data/districts.json`, stops on any unmatched; mapshaper via npx simplifies with shared borders kept and dissolves).
+  Credit "Źródło: GUGiK" (method page and under the maps). Redo if the constituencies are redrawn.
 
 Waiting on the owner:
 
