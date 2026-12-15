@@ -2332,8 +2332,24 @@ msgid "Jak korzystać z symulatora?"
 msgstr "How to use the simulator"
 
 #: templates/absences.html
+msgid "Wybierz głosowanie z listy albo użyj linku „symuluj” przy głosowaniu w tabelach niżej."
+msgstr "Pick a vote from the list, or use the “simulate” link next to a vote in the tables below."
+
+#: templates/absences.html
+msgid "Dodaj nieobecnych jednym przyciskiem: „Nieobecni głosują jak ich kluby” dodaje wszystkich, „Tylko nieobecni przegranej strony” tylko tych z klubów, które przegrały, a „Obecni na sali głosują jak kluby” posłów, którzy byli na sali i nie głosowali. Każdy z nich głosuje tak jak większość jego klubu."
+msgstr "Add the absent with one button: “The absent vote with their clubs” adds all of them, “Only the losing side's absent” only those of the clubs that lost, and “Those in the chamber vote with their clubs” the MPs who were in the chamber and did not vote. Each votes as most of their club did."
+
+#: templates/absences.html
 msgid "Rozwiń klub, żeby zobaczyć jego posłów. Każdy poseł to przycisk: kolejne wybranie zmienia jego głos na za, przeciw, wstrzymał się, nie głosował."
 msgstr "Open a club to see its MPs. Each MP is a button: choosing it again changes their vote to for, against, abstained, did not vote."
+
+#: templates/absences.html
+msgid "Na planie sali każde miejsce to poseł w kolorze jego głosu. Miejsce podaje nazwisko posła i zmienia jego głos. Nad planem możesz zaznaczyć cały klub albo frakcję i przestawić ją jednym przyciskiem."
+msgstr "On the seating plan each seat is an MP in the colour of their vote. A seat gives the MP's name and changes their vote. Above the plan you can pick a whole club or a faction and switch it with one button."
+
+#: templates/absences.html
+msgid "Wynik nad tabelą liczy się na bieżąco: obok zobaczysz prawdziwy wynik i ile głosów brakuje do zmiany. Liczby z plusem i minusem w tabeli to różnica względem prawdziwego głosowania. „Przywróć” wraca do prawdziwych głosów."
+msgstr "The result above the table updates as you go, beside the real result and how many votes it would take to change it. The numbers with a plus or minus in the table are the difference from the real vote. “Reset” goes back to the real votes."
 
 #: templates/absences.html
 msgid "Kolory: zielony za, czerwony przeciw, żółty wstrzymał się, szary nie głosował. Pogrubiony poseł ma zmieniony głos. Kropka po nazwisku: był na sali i nie głosował. Przekreślony: nie mógł głosować (pomijamy go)."
@@ -3501,6 +3517,10 @@ msgid "Odpowiedz na pytania o prawdziwe głosowania tej kadencji. Na koniec zoba
 msgstr "Answer questions about real votes of this term. At the end you will see your seat in the Sejm chamber: beside the MP who voted most like you."
 
 #: templates/compass.html
+msgid "Odpowiedzi zostają w Twojej przeglądarce. Możesz też zapisać je na koncie Google, tym samym co w Sejmowej lidze, by wrócić do nich na innym urządzeniu: za Twoją wyraźną zgodą trzymamy je wtedy na naszym serwerze, dopóki ich nie usuniesz. Link do udostępnienia zawiera same odpowiedzi."
+msgstr "Your answers stay in your browser. You can also save them to a Google account, the same one as in Sejmowa liga, to come back to them on another device: with your explicit consent we then keep them on our server until you remove them. The share link holds just the answers."
+
+#: templates/compass.html
 msgid "Każde pytanie to jedno głosowanie w Sejmie, opisane jako pytanie o samą ustawę: „Tak” oznacza poparcie ustawy. Gdy Sejm głosował nad wnioskiem o odrzucenie projektu, głos „za” wnioskiem liczymy jako sprzeciw wobec ustawy."
 msgstr "Each question is one vote in the Sejm, asked about the law itself: “Yes” means support for the law. Where the Sejm voted on a motion to reject the bill, a vote for the motion counts as opposing the law."
 
@@ -4210,6 +4230,14 @@ msgstr "List"
 #: templates/district.html
 msgid "Lista to komitet wyborczy, nie klub: jej posłowie mogli trafić do różnych klubów albo je zmienić. Ostatnia kolumna pokazuje, gdzie zasiadają dziś."
 msgstr "A list is an electoral committee, not a club: its MPs may have joined different clubs or changed club since. The last column shows where they sit today."
+
+#: templates/district.html templates/districts.html templates/mp.html
+msgid "Źródło"
+msgstr "Source"
+
+#: templates/district.html templates/districts.html templates/mp.html
+msgid "Wyniki na stronie PKW"
+msgstr "Results on PKW's website"
 
 #: templates/district.html
 msgid "Każda lista w kolejności z karty do głosowania; pogrubieni zdobyli mandat w wyborach."
@@ -5296,6 +5324,10 @@ msgid "Część pytań dotyczy poprawek, także do ustaw budżetowych: przy nich
 msgstr "Some questions are about amendments, including amendments to budget acts: for these “Yes” means a vote for the amendment. The 2027 budget amendments also have a separate set, which is not part of the short, medium or full version."
 
 #: templates/method.html
+msgid "Wersja „Dla bezrobotnych” obejmuje każde głosowanie nad całą ustawą (przy kilku głosowaniach nad tym samym projektem: ostatnie), każdą poprawkę i wniosek mniejszości do ustaw budżetowych, także poprawki Senatu, jeśli mamy ich treść, głosowania nad wetem Prezydenta (bez tych, których ustawa wróciła później jako nowy projekt i była głosowana ponownie), wybór premiera i rządu oraz wotum zaufania i nieufności. Pomija uchwały, wnioski o odrzucenie w pierwszym czytaniu i głosowania proceduralne. Pytania pochodzą wprost z tytułów ustaw i wniosków."
+msgstr "The “For the unemployed” version covers every vote on a whole law (the last one where a bill was voted on more than once), every amendment and minority motion to the budget laws, Senate amendments where their text is available, the votes on the President's vetoes (except where the law came back later as a new bill and was voted on again), the election of the Prime Minister and the government, and votes of confidence and no confidence. It leaves out resolutions, motions to reject at first reading and procedural votes. The questions come straight from the titles of the laws and motions."
+
+#: templates/method.html
 msgid "Dane: druki Sejmu, których nie przywołało jeszcze żadne głosowanie, o ile przebieg prac nad projektem nie pokazuje, że sprawa jest już zamknięta (trzecie czytanie, głosowanie nad stanowiskiem Senatu, odrzucenie, wycofanie)."
 msgstr "Data: Sejm prints no vote has referred to yet, unless the bill's progress shows the matter is closed (third reading, vote on the Senate's position, rejection, withdrawal)."
 
@@ -5713,8 +5745,24 @@ msgid "Wybierz ustawę z porządku najbliższego posiedzenia i ustaw, jak zagło
 msgstr "Pick a bill from the next sitting's agenda and set how clubs, factions and MPs will vote. The result updates as you go. After the Sejm votes you will see how many seats you got right."
 
 #: templates/predict.html
+msgid "Jak to działa?"
+msgstr "How does it work?"
+
+#: templates/predict.html
+msgid "Wybierz ustawę. Większość potrzebną do przyjęcia ustawiamy według rodzaju głosowania (zwykła albo trzy piąte przy wecie); możesz ją zmienić."
+msgstr "Pick a bill. The majority needed is set by the kind of vote (simple, or three fifths for a veto); you can change it."
+
+#: templates/predict.html
+msgid "Nad planem sali zaznacz klub albo frakcję i ustaw jej głos jednym przyciskiem. Pojedynczego posła zmienisz, klikając jego miejsce."
+msgstr "Above the plan, pick a club or faction and set its vote with one button. Click a seat to change a single MP."
+
+#: templates/predict.html
 msgid "Miejsca bez typu są obramowane. Wynik liczy tylko ustawione głosy."
 msgstr "Seats without a prediction are outlined. The result counts only the votes set."
+
+#: templates/predict.html
+msgid "Gdy Sejm zagłosuje, pod wynikiem pojawi się porównanie: wynik prawdziwy i liczba trafionych miejsc."
+msgstr "Once the Sejm votes, a comparison appears under the result: the real result and the number of seats you got right."
 
 #: templates/predict.html
 msgid "Typ zapisuje się w Twojej przeglądarce (nic nie wysyłamy). Link „Udostępnij” zawiera cały typ, więc możesz go wysłać znajomym."

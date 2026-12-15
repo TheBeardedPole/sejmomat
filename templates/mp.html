@@ -240,6 +240,7 @@
 <p class="muted">{% if el.electedOnNight %}{{ _("Mandat zdobyty w wyborach.") }}{% else %}{% if md.after %}{{ _("Mandat objęty później, po") }}: {{ md.after.name }}.{% else %}{{ _("Mandat objęty później, w miejsce posła, który odszedł z Sejmu.") }}{% endif %}{% endif %}
   {{ _("Frekwencja w okręgu") }}: {{ el.turnout | pct }}.</p>
 <p class="muted"><a href="{{ root }}okreg/{{ r.mp.districtNum }}.html#kandydaci">{{ _("Wszyscy kandydaci w okręgu") }}</a> →</p>
+<p class="note">{{ _("Źródło") }}: <a href="https://sejmsenat2023.pkw.gov.pl/sejmsenat2023/pl/dane_w_arkuszach" lang="pl">{{ _("Wyniki na stronie PKW") }}</a></p>
 </section>
 {% endif %}
 
