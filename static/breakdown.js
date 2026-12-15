@@ -31,7 +31,7 @@
   };
 
   // as club_slug() in sejmomat/build.py
-  const clubPage = (club, s) => `${root}klub/${club.replace(/[^\p{L}\p{N}_-]/gu, "") || "klub"}.html#posiedzenie-${s}`;
+  const clubPage = (club, s) => `${root}klub/${SM_CLUBS.slug(club)}.html#posiedzenie-${s}`;
   const mpPage = (mp, s) => `${root}posel/${mp}.html#posiedzenie-${s}`;
   const short = (text) => (text.length > 120 ? `${text.slice(0, 117)}…` : text);
   const voteCell = (s, v) => el("td", {}, [
