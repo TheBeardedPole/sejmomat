@@ -16,7 +16,7 @@ from .votes import KIND_LABEL, LINE_LABEL, MAJORITY_LABEL, LABEL as VOTE_LABEL, 
 from .facts import facts
 from .stats import compute as compute_voting_stats
 from .config import DATA, ROOT, SITE, SITE_URL, STATIC, TEMPLATES, TERM, GA_ID
-from .i18n import N_, LANGS, script_catalog, date_fmt, date_range_fmt, pct_fmt, plural_fmt, translator, ORDINALS
+from .i18n import N_, LANGS, polish_key, polish_sort, script_catalog, date_fmt, date_range_fmt, pct_fmt, plural_fmt, translator, ORDINALS
 from .acts import bill_changes
 from .api_out import write_api
 from .model import anchor, law_source, load, print_meta, print_paragraphs, print_text, print_too_big, source_items
@@ -216,7 +216,7 @@ def _mp_rows(mps, stats, signed, history, elections, seat_changes):
             "election": elections.get(mp_id),
             "mandate": seat_changes.get(mp_id, {}),
         })
-    mp_rows.sort(key=lambda r: r["mp"]["firstLastName"].split()[-1])
+    mp_rows.sort(key=lambda r: (polish_key(r["mp"]["firstLastName"].split()[-1]), polish_key(r["mp"]["firstLastName"])))
     return mp_rows
 
 
@@ -962,8 +962,8 @@ def build_committees(mp_rows, bill_of_print, bill_by_root):
     for b in bill_by_root.values():
         b.get("committee_meetings", []).sort(key=lambda cm: (cm[1]["date"], cm[1]["start"] or ""), reverse=True)
     for r in mp_rows:
-        r["committees"].sort(key=lambda x: (rank(x["function"]), x["name"]))
-    rows.sort(key=lambda c: ({"stała": 0, "nadzwyczajna": 1, "śledcza": 2}.get(c["type"], 3), c["name"]))
+        r["committees"].sort(key=lambda x: (rank(x["function"]), polish_key(x["name"])))
+    rows.sort(key=lambda c: ({"stała": 0, "nadzwyczajna": 1, "śledcza": 2}.get(c["type"], 3), polish_key(c["name"])))
     return rows
 
 
@@ -1145,6 +1145,7 @@ def _env(lang):
     env.filters["groupby_consecutive"] = groupby_consecutive
     env.filters["agenda_json"] = agenda_json
     env.filters["tag_slug"] = tag_slug
+    env.filters["pl_sort"] = polish_sort   # Polish alphabetical order (Jinja's sort puts Ł after Z)
     # Proposer labels are data, except these two.
     env.filters["roman"] = roman
     # "szósta kadencja" / "6th term"
@@ -1389,7 +1390,7 @@ def _write_data_files(ctx):
                 for r in ctx["mp_rows"] if r["mp"].get("active")]
     tier_clubs = sorted({m["c"] for m in tier_mps}, key=lambda c: (c == "niez.", -sum(m["c"] == c for m in tier_mps), c))
     _write_json(SITE / "dane" / "tierlista.json",
-                {"term": TERM, "mps": sorted(tier_mps, key=lambda m: (m["s"], m["n"])),
+                {"term": TERM, "mps": sorted(tier_mps, key=lambda m: (polish_key(m["s"]), polish_key(m["n"]))),
                  "clubs": [[c, "Niezrzeszeni" if c == "niez." else club_short(c)] for c in tier_clubs]})
 
     # Kompas sejmowy (kompas.html, static/kompas.js, sejmomat/kompas.py): questions, clubs' and MPs' positions.

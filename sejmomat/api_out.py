@@ -8,6 +8,7 @@ import json
 
 from . import clubs
 from .config import DATA, SITE, TERM
+from .i18n import polish_key
 
 VERSION = "v1"
 VOTE = {"Y": "yes", "N": "no", "A": "abstain", "X": "absent"}
@@ -174,7 +175,7 @@ def _committees_by_mp():
     order = {"STANDING": 0, "EXTRAORDINARY": 1, "INVESTIGATIVE": 2}
     out = {}
     committees = json.loads(path.read_text(encoding="utf-8"))
-    for c in sorted(committees, key=lambda c: (order.get(c.get("type"), 3), c.get("name") or "")):
+    for c in sorted(committees, key=lambda c: (order.get(c.get("type"), 3), polish_key(c.get("name")))):
         name = (c.get("name") or "").removeprefix("Komisja ")
         name = name[:1].upper() + name[1:]
         for m in c["members"]:

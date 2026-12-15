@@ -6,6 +6,7 @@ Kompas (dane/kompas.json, static/kompas.js) use it."""
 import json
 
 from .config import DATA
+from .i18n import polish_key
 
 
 def by_district():
@@ -14,7 +15,7 @@ def by_district():
     if not path.exists():
         return {}
     districts = json.loads(path.read_text(encoding="utf-8"))
-    return {int(num): sorted(set(d.get("cities", [])) | set(d.get("seats", []))) for num, d in districts.items()}
+    return {int(num): sorted(set(d.get("cities", [])) | set(d.get("seats", [])), key=polish_key) for num, d in districts.items()}
 
 
 def population():

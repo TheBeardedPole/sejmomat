@@ -23,6 +23,7 @@ from collections import Counter
 
 
 from .config import DATA
+from .i18n import polish_key
 from .refs import prints_in_title
 
 TIER_SIZES = {1: 30, 2: 60, 3: 100}
@@ -249,7 +250,7 @@ def _assemble(active, qs, ballots):
         clubs.append({"id": club, "name": club_short(club), "size": size, "pos": pos})
     mps = [{"i": i, "n": m["firstLastName"], "c": m.get("club") or "niez.", "d": m.get("districtNum"), "f": female(m["firstLastName"]),
             "pos": "".join(b.get(i, "-") for b in ballots)}
-           for i, m in sorted(active.items(), key=lambda x: (x[1].get("lastName") or "", x[1]["firstLastName"]))]
+           for i, m in sorted(active.items(), key=lambda x: (polish_key(x[1].get("lastName")), polish_key(x[1]["firstLastName"])))]
     return clubs, mps
 
 
