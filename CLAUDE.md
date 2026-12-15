@@ -32,6 +32,11 @@ it and where things stand. Keep it free of personal data.
 - **Votes** (codes, labels, whether a vote passed, how its result is worded): `sejmomat/votes.py`; the browser's
   copy of the rule is `static/votes.js` (window.SM_VOTES, also for Node), written by hand and checked against the
   Python on every vote by `tests/test_votes.py`. Links to vote pages go through `vote_url(v, root)`.
+- **Styles** live in `static/style.css` (header: `header.css`; the reader's look: `klasyczny.css`, `neon.css`, which
+  load after it), not in `<style>` blocks in templates: the blocks were moved there in December 2026, a section per
+  feature at the end of the file. A rule there that must hold over a look's general rule (such as `.btn2`) needs a
+  more specific selector (the tier list's `.tl .tl-small`). The small pill buttons of those sections share one rule
+  at the top of the moved part; add a new one to its selector list and set only its size and colours.
 - **Browser script helpers** (`static/sm.js`, window.SM, also for Node): `el` (children one by one or in arrays;
   null, undefined, false and "" left out, 0 kept), `json`, `fold` (search text), `plural`, `fill` ("{n}" places),
   `count`. Use them rather than a copy in the script. `// @ts-check` with JSDoc; `tsconfig.json` lists the checked

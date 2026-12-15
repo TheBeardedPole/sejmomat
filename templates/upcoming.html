@@ -7,9 +7,6 @@
 {% block title %}{% if u and u.under_way %}{{ _("Trwające posiedzenie") }}{% else %}{{ _("Nadchodzące posiedzenie") }}{% endif %}{% if u %}: {{ sitting_name(u.number) }}{% endif %}{% endblock %}
 {% block description %}{% if u %}{{ sitting_name(u.number) }}, {{ when(u.dates) | trim }}: {{ _("porządek obrad") }}, {{ u.groups | sum(attribute="items", start=[]) | length }} {{ _("punktów") }}.{% else %}{{ _("Porządek obrad następnego posiedzenia Sejmu.") }}{% endif %}{% endblock %}
 {% block content %}
-<style>
-  .planned { columns: 2 16em; padding-left: 1.2em; }
-</style>
 {{ crumbs(root, [(root ~ "posiedzenia.html", _("Posiedzenia"))], _("Nadchodzące posiedzenie")) }}
 {% if u %}
 {% set items = u.groups | sum(attribute="items", start=[]) %}

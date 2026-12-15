@@ -2,34 +2,8 @@
    click on it loads that sitting's votes (static/breakdown.js). Import
    "with context". #}
 
-{# Styles and the script; once per page, before the table. #}
+{# The script; once per page, before the table (the styles are in static/style.css). #}
 {% macro assets() %}
-<style>
-  .sitting-row { cursor: pointer; scroll-margin-top: 12px; }
-  .sitting-row .when { color: var(--muted); white-space: nowrap; }
-  /* for / against / abstained / not cast, as shares of the row: --p1..--p3 are where the first three end */
-  .sbar { height: 10px; min-width: 120px; border-radius: 3px; background: linear-gradient(90deg, var(--y) 0 var(--p1),
-    var(--n) var(--p1) var(--p2), var(--a) var(--p2) var(--p3), var(--line) var(--p3) 100%); }
-  .sitting-row:hover > td { background: var(--bg); }
-  .sitting-row:target > td { background: var(--warn-bg); }
-  .sitting-votes h3 { margin: 14px 0 6px; }
-  .sitting-votes h3:first-child { margin-top: 0; }
-  .sitting-votes table { background: var(--surface); }
-  .sitting-votes tr.missed > td { background: var(--warn-bg); }
-  .sitting-votes .who { font-size: .88rem; }
-  .sitting-votes details .who { text-align: left; margin-top: 4px; min-width: 14em; }
-  .sitting-votes summary { cursor: pointer; }
-  /* the club's MPs at the sitting, folded (static/breakdown.js): the heading is the toggle */
-  .sitting-votes .members-box { margin: 0 0 6px; }
-  .sitting-votes .members-box > summary { padding: 2px 0; }
-  .sitting-votes .members-box > summary h3 { display: inline; margin: 0; }
-  .sitting-votes .members-box[open] > summary { margin-bottom: 6px; }
-  .sitting-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
-  .sitting-filter .chip { font: inherit; font-size: .85rem; padding: 2px 10px; border: 1px solid var(--line); border-radius: 99px;
-    background: var(--surface); color: inherit; cursor: pointer; }
-  .sitting-filter .chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-  .sitting-filter .chip:disabled { opacity: .5; cursor: default; }
-</style>
 <script src="{{ site_root }}static/breakdown.js?v={{ static_version('breakdown.js') }}" defer></script>
 {% endmacro %}
 

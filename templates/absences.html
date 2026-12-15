@@ -12,41 +12,6 @@
 {% block description %}{{ _("Głosowania, których wynik byłby inny, gdyby zagłosowali posłowie nieobecni albo obecni na sali, którzy nie głosowali.") }}{% endblock %}
 {% block content %}
 {{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))], _("Co gdyby?")) }}
-<style>
-  .abs-table td:nth-child(2) { min-width: 16em; }
-  .abs-table .res { white-space: nowrap; }
-  .abs-table .who { margin-top: .35em; font-size: .9em; }
-  .abs-table details summary { cursor: pointer; }
-  .abs-table details ul { margin: .3em 0 0; padding-left: 1.1em; columns: 2 12em; }
-  .edge { display: inline-block; font-size: .78em; font-weight: 700; padding: .05em .45em; border-radius: .6em;
-          background: var(--accent-bg); color: var(--accent); border: 1px solid var(--line); }
-  #sim { margin: 1em 0 1.5em; }
-  .sim-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-weight: 600; }
-  .sim-pick select { flex: 1 1 22em; min-height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px;
-                     background: var(--surface); color: var(--text); font: inherit; font-weight: 400; max-width: 100%; }
-  .sim-pick select:focus { outline: none; border-color: var(--accent); }
-  .sim-result { font-size: 1.15em; margin: .8em 0; padding: .7em .9em; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
-  .sim-result.turned { border-color: var(--accent); background: var(--accent-bg); }
-  .sim-moves { display: flex; flex-wrap: wrap; gap: 8px; margin: .6em 0 1em; }
-  .sim-moves .btn2 { min-height: 40px; }
-  .sim-moves .sim-reset { color: var(--muted); }
-  .sim-clubs .bar { min-width: 140px; }
-  .sim-clubs td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .sim-clubs .delta { font-size: .8em; font-weight: 700; color: var(--accent); margin-left: .25em; }
-  .sim-clubs tr.changed td:first-child { box-shadow: 3px 0 0 var(--accent) inset; }
-  .sim-mps { display: flex; flex-wrap: wrap; gap: 6px; padding: .4em 0; }
-  .sim-mp { font: inherit; font-size: .85em; padding: .2em .65em; border-radius: 999px; border: 1px solid var(--line);
-            background: var(--surface); cursor: pointer; }
-  .sim-mp:hover { border-color: currentColor; }
-  .sim-mp.v-Y { color: var(--y); } .sim-mp.v-N { color: var(--n); } .sim-mp.v-A { color: var(--a); } .sim-mp.v-X { color: var(--x); }
-  .sim-mp.moved { font-weight: 700; border-color: currentColor; box-shadow: 0 0 0 1px currentColor inset; }
-  .sim-mp.was-hall::after { content: " ●"; font-size: .7em; }
-  .sim-clubflip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; margin-bottom: .3em; font-size: .85em; color: var(--muted); }
-  .sim-clubflip select { font: inherit; padding: .1em .3em; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
-  .sim-clubflip button { font: inherit; padding: .15em .7em; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
-  .sim-clubflip button.v-Y { color: var(--y); } .sim-clubflip button.v-N { color: var(--n); } .sim-clubflip button.v-A { color: var(--a); }
-  .sim-mp:disabled { opacity: .45; cursor: not-allowed; text-decoration: line-through; }
-</style>
 <h1>{{ _("Co gdyby?") }}</h1>
 {{ section_nav("bills", "gdyby-wszyscy-byli.html") }}
 <p>{{ _("W tej kadencji") }} {{ away | length }} {{ away | length | plural(_("głosowanie skończyłoby się"), _("głosowania skończyłyby się"), _("głosowań skończyłoby się")) }}

@@ -36,8 +36,7 @@
 </div>
 
 {% if v.membership %}
-{% from "_memberships.html" import styles as m_styles, part with context %}
-{{ m_styles() }}
+{% from "_memberships.html" import part with context %}
 <h2>{{ _("Zmiany w składach komisji") }}</h2>
 <p>{{ _("Sejm głosował nad wnioskiem Prezydium Sejmu") }} ({{ print_link(v.membership.print, root, printed, none, _("druk nr") ~ " " ~ v.membership.print) }}).{% if v.membership.n_add or v.membership.n_drop %} {{ _("Wejścia do komisji") }}: {{ v.membership.n_add }}, {{ _("odejścia") }}: {{ v.membership.n_drop }}.{% endif %}</p>
 <div class="card">{% for p in v.membership.committees %}{{ part(p) }}{% endfor %}</div>

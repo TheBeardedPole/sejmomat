@@ -3,7 +3,7 @@
 {% from "_macros.html" import how, nil %}
 {% from "_macros.html" import result_badge, counts, crumbs, club_link %}
 {% from "_breakdown.html" import assets, attrs, sitting_cell with context %}
-{% from "_speeches.html" import summary as speech_summary, cloud, styles as speech_styles with context %}
+{% from "_speeches.html" import summary as speech_summary, cloud with context %}
 {% from "_tabs.html" import bar as tab_bar with context %}
 {% from "_cards.html" import club as club_cards with context %}
 {% block title %}{{ c.name }}{% if c.name != (c.id | club_label) %} ({{ c.id | club_label }}){% endif %}{% endblock %}
@@ -65,7 +65,6 @@
 {% if has_speeches %}
 <section class="tab-panel" id="wystapienia">
 <h2 class="tab-title">{{ _("Wystąpienia") }} ({{ sp.spoken + sp.written }})</h2>
-{{ speech_styles() }}
 <p class="muted">{{ _("Wystąpienia posłów w czasie, gdy należeli do tego klubu lub koła.") }}</p>
 {{ speech_summary(sp) }}
 {{ cloud(sp.cloud) }}

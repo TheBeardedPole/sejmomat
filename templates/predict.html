@@ -8,19 +8,6 @@
 {% block description %}{{ _("Przewidź, jak zagłosuje Sejm: ustaw kluby, frakcje i posłów na planie sali, sprawdź wynik i porównaj go z prawdziwym głosowaniem.") }}{% endblock %}
 {% block content %}
 {{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))], _("Przewiduj głosowanie")) }}
-<style>
-  .pred-pick { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; margin: .6em 0; }
-  .pred-pick label { display: flex; flex-wrap: wrap; align-items: center; gap: .4em; max-width: 100%; min-width: 0; }
-  .pred-pick label:first-child { flex: 1 1 100%; }
-  .pred-pick label:first-child select { flex: 1 1 18em; min-width: 0; width: 100%; }
-  .pred-pick select { font: inherit; max-width: 100%; padding: .3em .5em; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
-  .pred-result { padding: .7em .9em; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: .6em 0; }
-  .pred-result.pass b.res { color: var(--y); } .pred-result.fail b.res { color: var(--n); }
-  .pred-result .bar { height: 12px; margin: .45em 0 .2em; }
-  .pred-check { padding: .7em .9em; border-radius: 12px; margin: .6em 0; background: color-mix(in srgb, var(--accent) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); }
-  .pred-actions { display: flex; flex-wrap: wrap; gap: .4em; margin: .6em 0; }
-  .pred-ai { font-size: .92em; color: var(--muted); margin: .3em 0 .2em; }
-</style>
 <h1>{{ _("Przewiduj głosowanie") }}</h1>
 {{ section_nav("bills", "przewiduj.html") }}
 <p>{{ _("Wybierz ustawę z porządku najbliższego posiedzenia i ustaw, jak zagłosują kluby, frakcje i posłowie. Wynik liczy się na bieżąco. Po głosowaniu w Sejmie zobaczysz, ile miejsc udało Ci się trafić.") }}</p>
