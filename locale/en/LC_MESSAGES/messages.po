@@ -2870,6 +2870,10 @@ msgid "Kod źródłowy"
 msgstr "Source code"
 
 #: templates/base.html
+msgid "jak głosują radni miast i sejmików"
+msgstr "how city and regional councillors vote"
+
+#: templates/base.html
 msgid "Serwer na Discordzie"
 msgstr "Discord server"
 
