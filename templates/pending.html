@@ -8,14 +8,6 @@
 {% block description %}{{ n_items }} {{ _("poprawek, wniosków mniejszości i poprawek Senatu, nad którymi Sejm jeszcze nie głosował.") }}{% endblock %}
 {% block content %}
 {{ crumbs(root, [(root ~ "poprawki.html", _("Poprawki"))], _("Czekające na głosowanie")) }}
-<style>
-  .pending-group h2 { font-size: 1.05rem; margin: 0 0 4px; }
-  .pending-group .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 0 0 8px; font-size: .9rem; }
-  .pending-group ol { margin: 0; padding-left: 0; list-style: none; }
-  .pending-group li { padding: 8px 0; border-top: 1px solid var(--line); }
-  .pending-group li .head { font-size: .88rem; color: var(--muted); }
-  .pending-group li .text { margin: 2px 0 0; font-family: Georgia, "Times New Roman", serif; }
-</style>
 <h1>{{ _("Poprawki czekające na głosowanie") }}</h1>
 {{ section_nav("bills", "poprawki-oczekujace.html") }}
 <p>{{ _("Poprawki i wnioski, nad którymi Sejm jeszcze nie głosował.") }}</p>

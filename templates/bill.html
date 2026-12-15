@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_speeches.html" import styles as speech_styles, list_box with context %}
+{% from "_speeches.html" import list_box with context %}
 {% from "_macros.html" import tag_chips, vote_row, print_link, law_changes, author_label, mp_link, crumbs, club_link, osr_sections, how %}
 {% from "_tabs.html" import bar as tab_bar with context %}
 {% from "_ai.html" import ai_summary, ai_request with context %}
@@ -95,7 +95,6 @@
 {% if b.speeches %}{% set sp = b.speeches %}
 <section class="tab-panel" id="wystapienia">
 <h2 class="tab-title">{{ _("Wystąpienia") }} ({{ sp.count }})</h2>
-{{ speech_styles() }}
 <p>{{ _("Kto zabierał głos w debatach nad projektem") }}:
   {% for club, n in sp.by_club %}{{ club_link(club, root, frag="#wystapienia") }} {{ n }}{{ ", " if not loop.last or sp.others }}{% endfor %}{% if sp.others %}{{ _("osoby spoza Sejmu (rząd, goście)") }} {{ sp.others }}{% endif %}.</p>
 {{ list_box("bill", site_root ~ "dane/debaty/" ~ b.root ~ ".json") }}
@@ -103,10 +102,10 @@
 {% endif %}
 
 {% if b.committee_meetings %}
-{% from "_committees.html" import styles as committee_styles, meeting with context %}
+{% from "_committees.html" import assets as committee_assets, meeting with context %}
 <section class="tab-panel" id="komisje">
 <h2 class="tab-title">{{ _("W komisjach") }} ({{ b.committee_meetings | length }})</h2>
-{{ committee_styles() }}
+{{ committee_assets() }}
 <p class="muted">{{ _("Posiedzenia komisji, na których omawiano projekt (według numerów druków w porządku obrad), od najnowszych.") }}</p>
 {% for code, m in b.committee_meetings %}{{ meeting(m, code, line=m.bill_lines[b.root], show_committee=true) }}{% endfor %}
 </section>

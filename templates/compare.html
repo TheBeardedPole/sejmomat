@@ -7,20 +7,6 @@
 {% block description %}{{ _("Jak posłowie i kluby głosowali w dwóch głosowaniach: kto zagłosował tak samo, a kto inaczej, np. przy wniosku o odrzucenie projektu i głosowaniu nad całością.") }}{% endblock %}
 {% block content %}
 {{ crumbs(root, [], _("Porównaj głosowania")) }}
-<style>
-  .cmp-pick { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-  .cmp-pick fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 0; background: var(--surface); }
-  .cmp-pick legend { font-weight: 700; padding: 0 4px; }
-  .cmp-pick label { display: block; font-size: .9rem; margin: 6px 0 2px; }
-  .cmp-pick input[type=number] { width: 6em; }
-  .cmp-pick select, .cmp-pick input { font: inherit; padding: 4px 6px; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 6px; max-width: 100%; }
-  .cmp-pick select { width: 100%; }
-  .cmp-pick .flip { display: flex; gap: 6px; align-items: flex-start; margin-top: 10px; font-size: .9rem; }
-  .cmp-pick .meta { font-size: .88rem; margin: 8px 0 0; }
-  .cmp-diff td .raw { color: var(--muted); font-size: .85rem; }
-  #cmp-clubs td, #cmp-clubs th { text-align: right; }
-  #cmp-clubs td:first-child, #cmp-clubs th:first-child { text-align: left; }
-</style>
 <h1>{{ _("Porównaj głosowania") }}</h1>
 <p>{{ _("Wybierz dwa głosowania: zobaczysz, kto głosował w nich tak samo, a kto inaczej.") }}</p>
 <div id="compare" data-api="https://api.sejm.gov.pl/sejm/term{{ TERM }}/votings" data-root="{{ root }}" data-latest="{{ latest_sitting }}"

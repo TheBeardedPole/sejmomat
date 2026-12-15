@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_macros.html" import how, crumbs %}
 {% from "_section_nav.html" import section_nav with context %}
-{% from "_memberships.html" import styles, motion with context %}
+{% from "_memberships.html" import motion with context %}
 {% set changes = membership_events | rejectattr("initial") | list %}
 {% set initial = membership_events | selectattr("initial") | list %}
 {% set n_in = changes | sum(attribute="n_add") %}
@@ -9,7 +9,6 @@
 {% block title %}{{ _("Zmiany w składach komisji") }}{% endblock %}
 {% block description %}{{ _("Kto wszedł do komisji sejmowych i kto z nich odszedł w tej kadencji: każda uchwała Sejmu o zmianach w składach komisji, z drukiem i głosowaniem.") }}{% endblock %}
 {% block content %}
-{{ styles() }}
 {{ crumbs(root, [(root ~ "komisje.html", _("Komisje"))], _("Zmiany w składach")) }}
 {{ section_nav("committees", "komisje-zmiany.html") }}
 <h1>{{ _("Zmiany w składach komisji") }}</h1>

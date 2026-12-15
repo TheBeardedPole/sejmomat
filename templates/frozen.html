@@ -16,12 +16,6 @@
 {% block description %}{{ bills | length }} {{ _("projektów ustaw i uchwał czeka u Marszałka Sejmu albo w komisjach; ile dni i na co.") }}{% endblock %}
 {% block content %}
 {{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))], _("Zamrażarka")) }}
-<style>
-  .frozen-stats td, .frozen-stats th { text-align: right; }
-  .frozen-stats td:first-child, .frozen-stats th:first-child { text-align: left; }
-  #frozen-table td:nth-child(2) { min-width: 18em; }
-  #frozen-table .desc { font-size: .88rem; }
-</style>
 <h1>{{ _("Zamrażarka") }}</h1>
 {{ section_nav("bills", "zamrazarka.html") }}
 <p>{{ _("Projekty ustaw i uchwał, które utknęły przed drugim czytaniem: u Marszałka Sejmu albo w komisji.") }}</p>

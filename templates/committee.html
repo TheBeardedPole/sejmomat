@@ -2,14 +2,14 @@
 {% from "_macros.html" import how, club_link %}
 {% from "_macros.html" import crumbs %}
 {% from "_tabs.html" import bar as tab_bar with context %}
-{% from "_committees.html" import styles, meeting with context %}
-{% from "_memberships.html" import styles as m_styles, motion with context %}
+{% from "_committees.html" import assets, meeting with context %}
+{% from "_memberships.html" import motion with context %}
 {% set m_changes = c.changes | rejectattr("1.initial") | list %}
 {% block title %}{{ c.name }}{% endblock %}
 {% block description %}{{ c.name }}: {{ c.members | length }} {{ c.members | length | plural(_("członek"), _("członkowie"), _("członków")) }}, {{ c.held | length }} {{ c.held | length | plural(_("posiedzenie w tej kadencji"), _("posiedzenia w tej kadencji"), _("posiedzeń w tej kadencji")) }}.{% endblock %}
 {% block main_attrs %} data-pagefind-body{% endblock %}
 {% block content %}
-{{ styles() }}{{ m_styles() }}
+{{ assets() }}
 {{ crumbs(root, [(root ~ "komisje.html", _("Komisje"))], c.name | truncate(70), "pl") }}
 <h1 lang="pl">{{ c.name }}</h1>
 <p class="muted">{{ _({"stała": N_("Komisja stała"), "nadzwyczajna": N_("Komisja nadzwyczajna"), "śledcza": N_("Komisja śledcza")}[c.type]) }} · {{ c.code }}</p>

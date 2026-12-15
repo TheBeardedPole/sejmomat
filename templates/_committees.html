@@ -1,20 +1,6 @@
 {# Committee meetings, on committee and bill pages. Import "with context". #}
-{% macro styles() %}
-<style>
-  .meeting { padding: 12px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
-  .meeting:target { background: var(--warn-bg); }
-  .meeting-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-  .meeting-head .when { font-weight: 600; }
-  .meeting .ag { margin: 4px 0 0; }
-  .meeting .ag-sub { margin: 2px 0 0; font-size: .88rem; color: var(--muted); }
-  .meeting details summary { cursor: pointer; color: var(--muted); font-size: .88rem; margin-top: 4px; }
-  .meeting-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0; font-size: .9rem; }
-  .meeting-links button { font: inherit; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; }
-  .meeting-links button:hover { text-decoration: underline; }
-  .meeting-video video { display: block; width: 100%; max-width: 640px; margin-top: 8px; border-radius: 8px; background: #000; }
-  .meeting-search { font: inherit; width: min(420px, 100%); padding: 6px 10px; margin: 8px 0; background: var(--surface);
-    color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
-</style>
+{# Its script, once per page (the styles are in static/style.css). #}
+{% macro assets() %}
 <script src="{{ site_root }}static/committees.js?v={{ static_version('committees.js') }}" defer
   data-hls="{{ site_root }}static/vendor/hls.light.min.js" data-failed="{{ _('Nie udało się odtworzyć nagrania. Otwórz je w serwisie Sejmu.') }}"></script>
 {% endmacro %}

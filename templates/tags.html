@@ -5,10 +5,6 @@
 {% block description %}{{ _("Projekty i głosowania według tematów: o czym naprawdę są, w kilku słowach.") }}{% endblock %}
 {% block content %}
 {{ crumbs(root, [], _("Tematy")) }}
-<style>
-  .tag-index { columns: 3 16em; column-gap: 24px; padding: 0; list-style: none; }
-  .tag-index li { break-inside: avoid; padding: 3px 0; }
-</style>
 <h1>{{ _("Tematy") }}</h1>
 {{ section_nav("bills", "tematy.html") }}
 <p>{{ _("Tematy opisują w kilku słowach, czego dotyczy projekt. Nadaje je redakcja serwisu na podstawie tytułów i opisów projektów z API Sejmu.") }}</p>

@@ -7,36 +7,6 @@
 {% block description %}{{ _("Mapa Sejmu według tego, jak głosują posłowie: kto z kim głosuje, jak spójne są kluby i które głosowania rozstrzygnęło kilka głosów.") }}{% endblock %}
 {% block content %}
 {{ crumbs(root, [], _("Statystyki")) }}
-<style>
-  /* the heat of the agreement tables and the map's edges, light then dark; club colours come from static/style.css
-     (sejmomat/clubs.py) */
-  .stats-page { --heat: 29, 95, 196; --edge: 120, 120, 130; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stats-page { --heat: 125, 184, 255; --edge: 170, 170, 180; } }
-  :root[data-theme="dark"] .stats-page { --heat: 125, 184, 255; --edge: 170, 170, 180; }
-  .stats-map { position: relative; }
-  .stats-map canvas { display: block; width: 100%; aspect-ratio: 16 / 10; max-width: 100%; touch-action: manipulation; }
-  .stats-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-  .stats-legend button { font: inherit; font-size: .85rem; display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px;
-    border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--text); cursor: pointer; }
-  .stats-legend button[aria-pressed="true"] { border-color: var(--text); font-weight: 600; }
-  .stats-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-  .stats-tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
-    padding: 4px 8px; font-size: .85rem; box-shadow: 0 2px 8px rgba(0,0,0,.12); white-space: nowrap; z-index: 2; }
-  .stats-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-  .stats-grid figure { margin: 0; min-width: 0; }
-  .stats-grid figcaption { font-size: .88rem; margin-bottom: 2px; }
-  .stats-grid figcaption span { display: block; }
-  .stats-grid canvas { display: block; width: 100%; aspect-ratio: 4 / 3; max-width: 100%; }
-  .heat td.v { text-align: center; font-variant-numeric: tabular-nums; min-width: 4.2em; }
-  .heat th { white-space: nowrap; }
-  .stats-hist svg { display: block; width: 100%; height: auto; max-width: 100%; }
-  .stats-hist rect.hbar { fill: var(--accent); }
-  .stats-hist rect.hit { fill: transparent; }
-  .stats-hist rect.hit:hover + rect.hbar, .stats-hist rect.hbar:hover { opacity: .75; }
-  .stats-hist text { fill: var(--muted); font-size: 11px; }
-  .stats-hist line { stroke: var(--line); }
-  .stats-hist line.zero { stroke: var(--text); stroke-dasharray: 3 3; }
-</style>
 <div class="stats-page" id="stats" data-src="{{ site_root }}dane/statystyki.json" data-root="{{ root }}"
   data-labels="{{ {"other": _("inne / niezrzeszeni"), "votes": _("głosowań"), "all": _("Wszystkie kluby"),
                    "between": _("koalicja i opozycja głosowały tak samo"), "margin": _("przewaga"), "count": _("głosowań"),

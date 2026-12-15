@@ -4,24 +4,6 @@
 {% block description %}{{ _("Najważniejsze liczby z każdego dnia głosowań w Sejmie: uchwalone ustawy, przyjęte poprawki i głosy klubów w najbardziej spornym głosowaniu, wprost z danych.") }}{% endblock %}
 {% block content %}
 {{ crumbs(root, [], _("Podsumowania dni")) }}
-<style>
-  .day h2 { margin-top: 0; }
-  .day-body { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 20px; align-items: start; }
-  @media (max-width: 760px) { .day-body { grid-template-columns: minmax(0, 1fr); } }
-  .day .shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
-  .day h3 { margin: 16px 0 6px; font-size: .95rem; }
-  .day h3:first-child { margin-top: 0; }
-  .facts { list-style: none; padding: 0; margin: 0; }
-  .facts li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--line); }
-  .facts b { font-variant-numeric: tabular-nums; }
-  .contested p { margin: 4px 0; }
-  .proposers { width: auto; }
-  .proposers td { padding: 2px 16px 2px 0; }
-  .day-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; font-size: .9rem; }
-  .day-actions button, .day-actions a { font: inherit; padding: 4px 14px; border-radius: 99px; border: 1px solid var(--line);
-    background: none; color: inherit; cursor: pointer; text-decoration: none; }
-  .day-actions button:hover, .day-actions a:hover { border-color: currentColor; }
-</style>
 <h1>{{ _("Podsumowania dni") }}</h1>
 <p class="tagline">{{ _("Najważniejsze liczby z każdego dnia głosowań w Sejmie: ile ustaw uchwalono, czyje poprawki przeszły i które głosowanie było najbardziej sporne.") }}</p>
 {% for s in summaries %}

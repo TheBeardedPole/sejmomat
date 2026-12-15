@@ -6,14 +6,6 @@
 {% block description %}{{ _("Najważniejsze projekty ustaw tej kadencji streszczone prostym językiem przez model językowy, z odnośnikami do przebiegu prac i głosowań.") }}{% endblock %}
 {% block content %}
 {{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))], _("Streszczenia AI")) }}
-<style>
-  .ai-badge { display: inline-block; font-size: .78rem; font-weight: 600; padding: 2px 8px; border-radius: 999px;
-              background: var(--warn-bg); vertical-align: middle; }
-  .ai-item { border-top: 1px solid var(--line); padding: 14px 0; }
-  .ai-item h3 { margin: 0 0 4px; font-size: 1.05rem; }
-  .ai-item ul { margin: 6px 0 4px 1.2em; padding: 0; }
-  #ai-filter { width: 100%; max-width: 28em; padding: 6px 10px; margin: 6px 0 4px; }
-</style>
 <h1>{{ _("Streszczenia ustaw") }} <span class="ai-badge">AI</span></h1>
 {{ section_nav("bills", "ai/index.html") }}
 <p>{{ rows | length }} {{ rows | length | plural(_("projekt ustawy"), _("projekty ustaw"), _("projektów ustaw")) }} {{ _("tej kadencji, każdy streszczony w kilku zdaniach, od ostatnio głosowanych.") }}</p>
