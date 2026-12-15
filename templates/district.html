@@ -70,8 +70,7 @@
   </tbody>
 </table></div>
 <p class="muted">{{ _("Lista to komitet wyborczy, nie klub: jej posłowie mogli trafić do różnych klubów albo je zmienić. Ostatnia kolumna pokazuje, gdzie zasiadają dziś.") }}</p>
-{% call how(_("Jak liczymy?")) %}<p>{{ _("Mandaty dzielimy jak Kodeks wyborczy: listy, które w całym kraju przekroczyły próg (5%, 8% dla koalicji), dzielą mandaty okręgu metodą D'Hondta, a w ramach listy dostają je kandydaci z największą liczbą głosów. Udział listy liczymy od głosów ważnych w okręgu; głosów nieważnych było") }} {{ d.invalidVotes | num }}.</p>
-  <p>{{ _("Z wyników Państwowej Komisji Wyborczej (pliki „Dane w arkuszach”).") }} <a href="https://sejmsenat2023.pkw.gov.pl/sejmsenat2023/pl/dane_w_arkuszach" lang="pl">{{ _("Wyniki na stronie PKW") }}</a></p>{% endcall %}
+<p class="note">{{ _("Źródło") }}: <a href="https://sejmsenat2023.pkw.gov.pl/sejmsenat2023/pl/dane_w_arkuszach" lang="pl">{{ _("Wyniki na stronie PKW") }}</a></p>
 </section>
 
 <section class="tab-panel" id="kandydaci">
@@ -103,7 +102,7 @@
 <p>{{ _("Miasta na prawach powiatu i siedziby powiatów, które leżą w okręgu.") }}</p>
 {{ district_zoom(d.num) }}
 <p>{{ d.towns | join(", ") }}</p>
-{% if geo %}<p class="note">{{ _("Na mapie powiaty i, w ciemniejszym kolorze, miasta na prawach powiatu, według Państwowego Rejestru Granic (GUGiK).") }}</p>{% endif %}
+{% if geo %}<p class="note">{{ _("Na mapie powiaty i, w ciemniejszym kolorze, miasta na prawach powiatu.") }}</p>{% endif %}
 </section>
 {% endif %}
 

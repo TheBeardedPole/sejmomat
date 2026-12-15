@@ -18,8 +18,7 @@
 {{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))], _("Zamrażarka")) }}
 <h1>{{ _("Zamrażarka") }}</h1>
 {{ section_nav("bills", "zamrazarka.html") }}
-<p>{{ _("Projekty ustaw i uchwał, które utknęły przed drugim czytaniem: u Marszałka Sejmu albo w komisji.") }}</p>
-{% call how(_("Jak liczymy?")) %}<p>{{ _("Projekt czeka, aż Marszałek skieruje go do pierwszego czytania albo wpisze pierwsze lub drugie czytanie do porządku obrad, albo aż komisja się nim zajmie lub przygotuje sprawozdanie. Liczy się czas od ostatniego kroku w przebiegu prac.") }}</p>{% endcall %}
+<p>{{ _("Projekty ustaw i uchwał, które utknęły przed drugim czytaniem: u Marszałka Sejmu albo w komisji. Liczy się czas od ostatniego kroku w przebiegu prac; projektów odrzuconych i wycofanych nie liczymy.") }}</p>
 
 <div class="grid">
   <div class="card stat"><b>{{ bills | selectattr("holder", "equalto", "marshal") | list | length }}</b>{{ _("czeka u Marszałka Sejmu") }}</div>
@@ -124,7 +123,6 @@
   </tbody>
 </table>
 </div>
-{% call how(_("Skąd są dane?")) %}<p>{{ _("Z przebiegu prac nad projektami w API Sejmu. Projekty odrzucone, wycofane lub zamknięte z innego powodu nie są liczone. Linki prowadzą do przebiegu prac na stronie Sejmu albo, jeśli Sejm już nad projektem głosował, do jego strony tutaj.") }}</p>{% endcall %}
 <script>
 (() => {
   const rows = [...document.querySelectorAll("#frozen-table tbody tr")];

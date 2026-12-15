@@ -16,10 +16,10 @@
   <li>{{ _("Wybierz ustawę. Większość potrzebną do przyjęcia ustawiamy według rodzaju głosowania (zwykła albo trzy piąte przy wecie); możesz ją zmienić.") }}</li>
   <li>{{ _("Nad planem sali zaznacz klub albo frakcję i ustaw jej głos jednym przyciskiem. Pojedynczego posła zmienisz, klikając jego miejsce.") }}</li>
   <li>{{ _("Miejsca bez typu są obramowane. Wynik liczy tylko ustawione głosy.") }}</li>
-  <li>{{ _("Typ zapisuje się w Twojej przeglądarce (nic nie wysyłamy). Link „Udostępnij” zawiera cały typ, więc możesz go wysłać znajomym.") }}</li>
   <li>{{ _("Gdy Sejm zagłosuje, pod wynikiem pojawi się porównanie: wynik prawdziwy i liczba trafionych miejsc.") }}</li>
 </ol>
 {% endcall %}
+<p class="muted">{{ _("Typ zapisuje się w Twojej przeglądarce (nic nie wysyłamy). Link „Udostępnij” zawiera cały typ, więc możesz go wysłać znajomym.") }}</p>
 {% if predict["items"] %}
 <div id="pred" data-site="{{ site_root }}" data-root="{{ root }}" data-clubs='{{ absences.clubNames | tojson }}'
   data-factions='{{ absences.simFactions | tojson }}'

@@ -47,7 +47,6 @@
 </table></div>
 
 <h2>{{ _("Kluby") }}</h2>
-{% call how(_("Jak liczymy?")) %}<p>{{ _("Pytania liczone według klubu posła w dniu ich złożenia; pytanie podpisane przez posłów kilku klubów liczy się dla każdego z nich.") }}</p>{% endcall %}
 <div class="table-scroll"><table>
   <thead><tr><th data-sort="text">{{ _("Klub") }}</th><th class="num" data-sort="num">{{ _("Interpelacje") }}</th><th class="num" data-sort="num">{{ _("Zapytania") }}</th></tr></thead>
   <tbody>
@@ -69,5 +68,4 @@
   {% endfor %}
   </tbody>
 </table></div>
-<p class="note">{{ _("Treść pytań i odpowiedzi jest w serwisie Sejmu; tytuły prowadzą do niej.") }}</p>
 {% endblock %}

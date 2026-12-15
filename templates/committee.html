@@ -37,7 +37,6 @@
 <div class="meetings">
 {% for m in c.held %}{{ meeting(m, c.code) }}{% endfor %}
 </div>
-{% call how(_("Skąd są dane?")) %}<p>{{ _("Nagrania i stenogramy pochodzą z serwisu Sejmu. Stenogram pojawia się zwykle kilka dni lub tygodni po posiedzeniu; posiedzenia zamknięte często go nie mają.") }}</p>{% endcall %}
 </section>
 
 <section class="tab-panel" id="czlonkowie">
@@ -78,7 +77,7 @@
   </tbody>
 </table></div>
 {% endif %}
-{% call how(_("Skąd są dane?")) %}<p>{{ _("Z wniosków Prezydium Sejmu o zmianach w składach komisji, datowanych dniem głosowania. „Bez uchwały”: członkostwo skończyło się bez uchwały Sejmu, na przykład gdy poseł został ministrem lub wiceministrem albo wygasł jego mandat. Data „od” pusta: poseł wszedł do komisji uchwałą, której nie udało się odczytać.") }}</p>{% endcall %}
+<p class="muted">{{ _("„Bez uchwały”: członkostwo skończyło się bez uchwały Sejmu, na przykład gdy poseł został ministrem lub wiceministrem albo wygasł jego mandat.") }} <a href="{{ root }}metodologia.html#komisje">{{ _("Więcej w metodologii") }}</a></p>
 </section>
 {% endif %}
 

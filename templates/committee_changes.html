@@ -13,11 +13,7 @@
 {{ section_nav("committees", "komisje-zmiany.html") }}
 <h1>{{ _("Zmiany w składach komisji") }}</h1>
 <p>{{ _("Sejm zmieniał składy komisji") }} {{ changes | length }} {{ changes | length | plural(_("raz"), _("razy"), _("razy")) }} {{ _("w tej kadencji") }}: {{ n_in }} {{ _("wejść do komisji") }}, {{ n_out }} {{ _("odejść") }}.</p>
-{% call how(_("Skąd są dane?")) %}
-<p>{{ _("Składy komisji zmienia Sejm uchwałą, na wniosek Prezydium Sejmu. Czytamy te wnioski (druki) i datujemy każdą zmianę dniem głosowania, w którym Sejm ją przyjął. Nazwiska z druków przypisujemy posłom automatycznie.") }}</p>
-<p>{{ _("Niektóre członkostwa kończą się bez uchwały: poseł, który zostaje ministrem lub wiceministrem, przestaje być członkiem komisji, tak samo poseł, którego mandat wygasł. Takich odejść tu nie ma; na stronach komisji są na liście byłych członków bez daty.") }}</p>
-<p>{{ _("Klub przy nazwisku to obecny klub posła, nie ten z dnia zmiany; filtr klubów działa tak samo.") }}</p>
-{% endcall %}
+<p class="muted">{{ _("Odejścia bez uchwały, na przykład gdy poseł został ministrem, są tylko na stronach komisji.") }} {{ _("Klub przy nazwisku to obecny klub posła, nie ten z dnia zmiany; filtr klubów działa tak samo.") }} <a href="{{ root }}metodologia.html#komisje">{{ _("Więcej w metodologii") }}</a></p>
 
 <section>
 {% set club_n = {} %}{% for ev in changes %}{% for p in ev.committees if not p.initial %}{% for r in p.add + p.drop %}{% set _x = club_n.update({r.mp.club: club_n.get(r.mp.club, 0) + 1}) %}{% endfor %}{% endfor %}{% endfor %}

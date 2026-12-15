@@ -49,10 +49,10 @@
 {% block content %}{% endblock %}
 </main>
 <footer class="wrap foot">
-  {{ _("Dane") }}: <a href="https://api.sejm.gov.pl">{{ _("API Sejmu RP") }}</a> ({{ term_name }}).
-  {{ _("Treść poprawek wyodrębniamy automatycznie z druków sejmowych; wiążący jest oficjalny druk.") }}
+  {{ _("Dane") }}: <a href="https://api.sejm.gov.pl">{{ _("API Sejmu RP") }}</a> ({{ term_name }}), PKW, GUGiK.
+  {{ _("Teksty wyodrębniamy automatycznie z druków sejmowych; wiążący jest oficjalny druk.") }}
   {% block generated %}{% endblock %}
-  <br><a href="{{ root }}metodologia.html">{{ _("Metodologia") }}</a> · <a href="{{ root }}api.html">API</a> ·
+  <br><a href="{{ root }}metodologia.html">{{ _("Źródła i metoda") }}</a> · <a href="{{ root }}api.html">API</a> ·
   <a href="https://github.com/TheBeardedPole/sejmomat">{{ _("Kod źródłowy") }}</a> (GNU GPL v3) ·
   <a href="https://samorzad.sejmomat.pl/">Samorządomat</a>: {{ _("jak głosują radni miast i sejmików") }} ·
   💬 <a href="https://sejmomat.pl/discord">{{ _("Serwer na Discordzie") }}</a> ·

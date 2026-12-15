@@ -3,11 +3,15 @@
 {% block title %}{{ _("Metodologia") }}{% endblock %}
 {% block generated %}{{ _("Wygenerowano") }} {{ generated | date_pl(true) }}.{% endblock %}
 {% block content %}
+{%- set more = [("wybory-2023", _("Wybory 2023")), ("komisje", _("Komisje")), ("wystapienia", _("Wystąpienia")),
+    ("interpelacje", _("Interpelacje")), ("co-gdyby", _("Co gdyby?")), ("kompas", _("Kompas sejmowy")),
+    ("poprawki-oczekujace", _("Poprawki czekające na głosowanie")), ("weta", _("Weta Prezydenta")),
+    ("statystyki", _("Statystyki"))] %}
 <div class="prose">
 {{ crumbs(root, [], _("Metodologia")) }}
 <h1>{{ _("Metodologia") }}</h1>
 {% if lang == "pl" %}
-<nav class="toc" aria-label="Na tej stronie"><ol><li><a href="#skad-pochodza-dane">Skąd pochodzą dane</a></li><li><a href="#powiazanie-glosowania-z-poprawka">Powiązanie głosowania z poprawką</a></li><li><a href="#podswietlanie-zmian">Podświetlanie zmian</a></li><li><a href="#poprawki-senatu">Poprawki Senatu</a></li><li><a href="#skuteczne-poprawki">Skuteczne poprawki</a></li><li><a href="#linia-klubu-i-wylamania">Linia klubu i wyłamania</a></li></ol></nav>
+<nav class="toc" aria-label="Na tej stronie"><ol><li><a href="#skad-pochodza-dane">Skąd pochodzą dane</a></li><li><a href="#powiazanie-glosowania-z-poprawka">Powiązanie głosowania z poprawką</a></li><li><a href="#podswietlanie-zmian">Podświetlanie zmian</a></li><li><a href="#poprawki-senatu">Poprawki Senatu</a></li><li><a href="#skuteczne-poprawki">Skuteczne poprawki</a></li><li><a href="#linia-klubu-i-wylamania">Linia klubu i wyłamania</a></li>{% for id, t in more %}<li><a href="#{{ id }}">{{ t }}</a></li>{% endfor %}</ol></nav>
 <h2 id="skad-pochodza-dane">Skąd pochodzą dane</h2>
 <p>Wszystkie dane pochodzą z oficjalnego <a href="https://api.sejm.gov.pl">API Sejmu RP</a>: wyniki głosowań, głosy imienne
 oraz druki sejmowe. Strona jest odświeżana automatycznie dwa razy dziennie.</p>
@@ -15,6 +19,9 @@ oraz druki sejmowe. Strona jest odświeżana automatycznie dwa razy dziennie.</p
 gdzie widać pierwsze wersje projektu, uzgodnienia międzyresortowe i konsultacje. Danych z RCL nie pobieramy ani nie pokazujemy u nas:
 serwis RCL nie zezwala na automatyczne pobieranie (plik robots.txt), a nie udostępnia ich w otwartym API.</p>
 <p>Mapy okręgów wyborczych składamy z granic powiatów z <a href="https://www.geoportal.gov.pl">Państwowego Rejestru Granic</a> (źródło: GUGiK), według przypisania powiatów i miast na prawach powiatu do okręgów w Kodeksie wyborczym.</p>
+<p>Wyniki wyborów do Sejmu z 2023 roku pochodzą od <a href="https://sejmsenat2023.pkw.gov.pl/sejmsenat2023/pl/dane_w_arkuszach">Państwowej Komisji Wyborczej</a> (pliki „Dane w arkuszach”).
+Miejscowości w okręgach i liczbę ich mieszkańców bierzemy z Wikipedii. Kadencje posła liczymy od III kadencji (1997):
+API Sejmu nie ma danych o wcześniejszych.</p>
 
 <h2 id="powiazanie-glosowania-z-poprawka">Powiązanie głosowania z poprawką</h2>
 <p>API podaje dla głosowania jedynie opis, np. „poprawka 5”, oraz numery druków, np. „druki nr 3030, 3080 i 3080-A”.
@@ -52,7 +59,7 @@ w których linia klubu (za lub przeciw) zgodziła się z wynikiem.</p>
 <p>Uwaga: linia wyznaczona z większości nie jest tym samym co formalna dyscyplina klubowa: kluby nie publikują swoich decyzji.</p>
 {% else %}
 
-<nav class="toc" aria-label="On this page"><ol><li><a href="#where-the-data-comes-from">Where the data comes from</a></li><li><a href="#linking-a-vote-to-its-amendment">Linking a vote to its amendment</a></li><li><a href="#highlighted-changes">Highlighted changes</a></li><li><a href="#senate-amendments">Senate amendments</a></li><li><a href="#adopted-amendments">Adopted amendments</a></li><li><a href="#club-line-and-breaking-it">Club line and breaking it</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><ol><li><a href="#where-the-data-comes-from">Where the data comes from</a></li><li><a href="#linking-a-vote-to-its-amendment">Linking a vote to its amendment</a></li><li><a href="#highlighted-changes">Highlighted changes</a></li><li><a href="#senate-amendments">Senate amendments</a></li><li><a href="#adopted-amendments">Adopted amendments</a></li><li><a href="#club-line-and-breaking-it">Club line and breaking it</a></li>{% for id, t in more %}<li><a href="#{{ id }}">{{ t }}</a></li>{% endfor %}</ol></nav>
 <h2 id="where-the-data-comes-from">Where the data comes from</h2>
 <p>All data comes from the official <a href="https://api.sejm.gov.pl">Sejm API</a>: vote results, individual votes and
 parliamentary prints (druki). The site is refreshed automatically twice a day. Legal texts are shown in the original Polish.</p>
@@ -60,6 +67,9 @@ parliamentary prints (druki). The site is refreshed automatically twice a day. L
 which shows the bill's first drafts, inter-ministerial agreement and consultations. We do not fetch or show RCL's data here:
 its site does not allow automated downloads (robots.txt), and it offers no open API.</p>
 <p>The constituency maps are made up of county boundaries from the <a href="https://www.geoportal.gov.pl">National Register of Boundaries</a> (source: GUGiK), following the Electoral Code's assignment of counties and cities with county rights to constituencies.</p>
+<p>The results of the 2023 Sejm election come from the <a href="https://sejmsenat2023.pkw.gov.pl/sejmsenat2023/pl/dane_w_arkuszach">National Electoral Commission (PKW)</a> (its spreadsheet files).
+The towns in each constituency and their populations come from Wikipedia. An MP's terms are counted from the third term (1997):
+the Sejm API has no data on earlier ones.</p>
 
 <h2 id="linking-a-vote-to-its-amendment">Linking a vote to its amendment</h2>
 <p>For each vote the API only gives a short description, such as “poprawka 5” (amendment 5), and print numbers, such as
@@ -96,5 +106,57 @@ is relative to votes in which the MP's club had a clear line and the MP voted.</
 which the club line (for or against) matched the outcome.</p>
 <p>Note: a line derived from the majority is not the same as formal party discipline: clubs do not publish their whips.</p>
 {% endif %}
+
+{# Sections shared by both languages: their text is in the catalog, as on the pages it came from #}
+<h2 id="wybory-2023">{{ _("Wybory 2023") }}</h2>
+<p>{{ _("Frekwencja to karty wyjęte z urn wobec liczby uprawnionych do głosowania. Udział listy liczymy od głosów ważnych w okręgu.") }}
+  {{ _("Mandaty dzielimy jak Kodeks wyborczy: listy, które w całym kraju przekroczyły próg (5%, 8% dla koalicji), dzielą mandaty okręgu metodą D'Hondta, a w ramach listy dostają je kandydaci z największą liczbą głosów.") }}</p>
+<p>{{ _("Miejsce na liście to numer kandydata na karcie do głosowania; miejsce według liczby głosów porównuje go z pozostałymi kandydatami tej samej listy w okręgu.") }}</p>
+
+<h2 id="komisje">{{ _("Komisje") }}</h2>
+<p>{{ _("Obecne składy komisji i funkcje w nich (przewodniczący, zastępca) podaje Sejm.") }}
+  {{ _("Składy komisji zmienia Sejm uchwałą, na wniosek Prezydium Sejmu. Czytamy te wnioski (druki) i datujemy każdą zmianę dniem głosowania, w którym Sejm ją przyjął. Nazwiska z druków przypisujemy posłom automatycznie.") }}
+  {{ _("Uchwały nie podają funkcji w komisjach, więc znamy tylko obecne.") }}</p>
+<p>{{ _("„Bez uchwały”: członkostwo skończyło się bez uchwały Sejmu, na przykład gdy poseł został ministrem lub wiceministrem albo wygasł jego mandat.") }}
+  {{ _("Takie odejścia są na stronach komisji i posłów, ale nie w zestawieniu zmian w składach.") }}
+  {{ _("Data „od” pusta: poseł wszedł do komisji uchwałą, której nie udało się odczytać.") }}</p>
+<p>{{ _("Nagrania i stenogramy pochodzą z serwisu Sejmu. Stenogram pojawia się zwykle kilka dni lub tygodni po posiedzeniu; posiedzenia zamknięte często go nie mają.") }}</p>
+
+<h2 id="wystapienia">{{ _("Wystąpienia") }}</h2>
+<p>{{ _("Tekst ze stenogramów Sejmu; wideo z transmisji Sejmu, przycięte do czasu wystąpienia zapisanego w stenogramie.") }}</p>
+<p>{{ _("Charakterystyczne słowa") }}: {{ _("Słowa w formie słownikowej: odmiany i słowa pochodne liczone są razem (słownik Morfeusz 2 / SGJP). Porównujemy, jak często padają w tych wystąpieniach i średnio na sali plenarnej.") }}</p>
+
+<h2 id="interpelacje">{{ _("Interpelacje") }}</h2>
+<p>{{ _("Treść pytań i odpowiedzi jest w serwisie Sejmu; tytuły prowadzą do niej.") }}
+  {{ _("Pytania liczone według klubu posła w dniu ich złożenia; pytanie podpisane przez posłów kilku klubów liczy się dla każdego z nich.") }}
+  {{ _("Na stronie posła liczą się także pytania podpisane wspólnie z innymi posłami.") }}</p>
+
+<h2 id="co-gdyby">{{ _("Co gdyby?") }}</h2>
+<p>{{ _("Dane Sejmu nie mówią, dlaczego poseł nie głosował: każdy taki głos jest zapisany jako nieobecność. Rozpoznajemy to po sąsiednich głosowaniach: kto głosował zarówno w ciągu 10 minut przed danym głosowaniem, jak i w ciągu 10 minut po nim, był na sali i w tym głosowaniu nie oddał głosu (zwykle wyjmując kartę). Kto głosował wcześniej w tym samym bloku głosowań, a potem nie oddał już żadnego głosu do jego końca (co najmniej 5 głosowań), opuścił salę; liczymy go razem z nieobecnymi. Pozostali byli nieobecni. Prowadzący obrady zwykle nie głosuje, ale w danych nie wyróżnia się na tle innych posłów.") }}</p>
+<p>{{ _("Każdego niegłosującego posła dodajemy tak, jak w tym głosowaniu głosował jego klub: w proporcjach głosów za, przeciw i wstrzymujących się. Posłowie niezrzeszeni nie mają klubu: głosowanie uznajemy za rozstrzygnięte przez nieobecnych tylko wtedy, gdy wynik zmienia się niezależnie od tego, jak by zagłosowali. Wynik liczymy według większości wymaganej w tym głosowaniu (zwykłej, bezwzględnej lub ustawowej); te same reguły dają wynik Sejmu we wszystkich głosowaniach kadencji.") }}</p>
+<p>{{ _("Pomijamy posłów, którzy nie mogli głosować: od dnia po ich ostatnim głosowaniu Wojciecha Króla (areszt), Zbigniewa Ziobrę i Marcina Romanowskiego. Ich nieobecności nie liczą się też w statystykach posłów.") }}</p>
+<p>{{ _("Frakcje to posłowie danej partii, także dawnej, według ich członkostwa: w Lewicy dawne SLD i Wiosna (przed połączeniem w Nową Lewicę w 2021) oraz stowarzyszenie Wspólne Jutro (posłanki, które odeszły z Razem i zostały w klubie); w KO dawna Nowoczesna, dawna Inicjatywa Polska i Zieloni; w PiS dawna Suwerenna Polska; w Konfederacji Nowa Nadzieja i Ruch Narodowy. Pozostali posłowie klubu są jego resztą.") }}</p>
+<p>{{ _("W każdym głosowaniu bierzemy wybór frakcji (za, przeciw albo wstrzymanie: to, co wybrała większość jej głosujących posłów) i wybór reszty klubu, razem z innymi frakcjami. Liczymy głosowania, w których głosowało co najmniej dwóch posłów z każdej strony, bez głosowań kworum i bez remisów wewnątrz strony. Poseł liczy się z frakcją tylko wtedy, gdy głosował jako członek tego klubu.") }}</p>
+<p>{{ _("Skąd są dane? Członkostwo w partiach sprawdziliśmy ręcznie w artykułach Wikipedii o partiach (źródło przy każdej frakcji), stan na") }} {{ absences.factionsChecked }}. {{ _("Jeśli ktoś jest przypisany błędnie, napisz do nas.") }}</p>
+
+<h2 id="kompas">{{ _("Kompas sejmowy") }}</h2>
+<p>{{ _("Stanowisko klubu to głos co najmniej 60% jego obecnych posłów, którzy wtedy głosowali. Kluby powstałe w trakcie kadencji oceniamy więc po wcześniejszych głosach ich posłów. Gdy klub był podzielony, to pytanie się nie liczy.") }}</p>
+<p>{{ _("Zgodność: ta sama odpowiedź to pełny punkt, „wstrzymuję się” wobec „tak” lub „nie” to pół punktu. Pytania oznaczone jako ważne liczą się podwójnie. Pominięte pytania się nie liczą.") }}</p>
+<p>{{ _("Miejsce w sali: siadasz obok posła, z którym zgadzasz się najczęściej, spośród posłów, którzy głosowali przy co najmniej 80% Twoich odpowiedzi (i co najmniej 5). Kolor fotela pokazuje zgodność każdego posła, od najniższej do najwyższej w sali; posłowie z mniej niż 3 wspólnymi pytaniami są ledwo widoczni. Arcywróg (lub arcywrogini) to poseł z tej samej grupy, z którym zgadzasz się najrzadziej. Plan sali to aktualny plan Kancelarii Sejmu.") }}</p>
+<p>{{ _("Część pytań dotyczy poprawek, także do ustaw budżetowych: przy nich „Tak” oznacza głos za poprawką. Poprawki do budżetu na 2027 rok mają też osobny zestaw, który nie jest częścią wersji krótkiej, średniej ani pełnej.") }}</p>
+<p>{{ _("Wersja „Dla bezrobotnych” obejmuje każde głosowanie nad całą ustawą (przy kilku głosowaniach nad tym samym projektem: ostatnie), każdą poprawkę i wniosek mniejszości do ustaw budżetowych, także poprawki Senatu, jeśli mamy ich treść, głosowania nad wetem Prezydenta (bez tych, których ustawa wróciła później jako nowy projekt i była głosowana ponownie), wybór premiera i rządu oraz wotum zaufania i nieufności. Pomija uchwały, wnioski o odrzucenie w pierwszym czytaniu i głosowania proceduralne. Pytania pochodzą wprost z tytułów ustaw i wniosków.") }}</p>
+
+<h2 id="poprawki-oczekujace">{{ _("Poprawki czekające na głosowanie") }}</h2>
+<p>{{ _("Dane: druki Sejmu, których nie przywołało jeszcze żadne głosowanie, o ile przebieg prac nad projektem nie pokazuje, że sprawa jest już zamknięta (trzecie czytanie, głosowanie nad stanowiskiem Senatu, odrzucenie, wycofanie).") }}</p>
+
+<h2 id="weta">{{ _("Weta Prezydenta") }}</h2>
+<p>{{ _("Projekty rozpatrywane wspólnie są jedną ustawą i liczą się jako jedno weto. Prezydenta przypisujemy według daty weta: do 5 sierpnia 2025 r. Andrzej Duda, od 6 sierpnia 2025 r. Karol Nawrocki. Przebieg prac pochodzi z API Sejmu, uzasadnienia z druków sejmowych z wnioskiem Prezydenta.") }}
+  {{ _("Wnioski Prezydenta są skanami, więc tekst uzasadnienia odczytujemy automatycznie (OCR); mogą się w nim zdarzyć błędy odczytu.") }}</p>
+
+<h2 id="statystyki">{{ _("Statystyki") }}</h2>
+<p>{{ _("Zawód to ten, który poseł podał Sejmowi (np. „prawnik”, „nauczyciel akademicki”). Grupujemy według pierwszego wymienionego zawodu; liczymy posłów sprawujących dziś mandat, według ich obecnego klubu.") }}</p>
+<p>{{ _("Poziom wykształcenia to ten, który poseł podał Sejmowi. Stopień i kierunek odczytujemy z „Ukończonej szkoły” na stronie posła: liczy się najwyższy stopień (lekarz i magister inżynier jako magister), a kierunek to kierunek tych studiów; studia podyplomowe nie są stopniem. Liczymy posłów sprawujących dziś mandat, według ich obecnego klubu.") }}</p>
+<p>{{ _("Wiek w pełnych latach na dziś, z daty urodzenia podanej przez Sejm. Mediana to wiek posła w środku listy od najmłodszego do najstarszego. Liczymy posłów sprawujących dziś mandat, według ich obecnego klubu.") }}</p>
+<p>{{ _("Na włosku") }}: {{ _("Liczba to głosy, których zabrakło do przyjęcia, albo te, które zostały ponad potrzebne. Liczą się głosowania kadencji, w których głosowała większość Sejmu.") }}</p>
 </div>
 {% endblock %}

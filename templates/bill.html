@@ -47,8 +47,7 @@
 <h2 class="tab-title">{{ _("O projekcie") }}</h2>
 {{ ai_summary(b, root, open=true) }}{% if not b.ai %}{{ ai_request(b.root, root) }}{% endif %}
 {% if b.rcl %}
-<p class="muted">{{ _("Prace w rządzie, przed skierowaniem do Sejmu") }}: <a href="{{ b.rcl.link }}" target="_blank" rel="noopener">{{ _("Rządowe Centrum Legislacji") }}, {{ b.rcl.num }}</a>
-  <span class="note">({{ _("pierwsze wersje projektu, uzgodnienia i konsultacje; RCL nie pozwala na automatyczne pobieranie danych, dlatego pokazujemy tylko odnośnik") }})</span></p>
+<p class="muted">{{ _("Prace w rządzie, przed skierowaniem do Sejmu") }}: <a href="{{ b.rcl.link }}" target="_blank" rel="noopener">{{ _("Rządowe Centrum Legislacji") }}, {{ b.rcl.num }}</a></p>
 {% endif %}
 {{ osr_sections(o, b.root, root, printed, b.opinions, b.sejm_consult) }}
 </section>
@@ -61,7 +60,7 @@
 {% set whole = b.votings | selectattr("motion") | selectattr("motion.0", "equalto", "final") | list %}
 {% if rejecting and whole %}<p><a href="{{ root }}porownaj-glosowania.html?a={{ rejecting[-1].sitting }}-{{ rejecting[-1].votingNumber }}&amp;b={{ whole[-1].sitting }}-{{ whole[-1].votingNumber }}">{{ _("Porównaj: wniosek o odrzucenie a głosowanie nad całością") }} →</a></p>{% endif %}
 {% if b.by_author %}
-<h3 id="poprawki">{{ _("Poprawki i wnioski według zgłaszających") }}</h3>
+<h3 id="poprawki">{{ _("Głosowania nad poprawkami według zgłaszających") }}</h3>
 <table>
   <thead><tr><th>{{ _("Zgłaszający") }}</th><th class="num">{{ _("przyjęte") }}</th><th class="num">{{ _("odrzucone") }}</th></tr></thead>
   <tbody>
@@ -70,7 +69,6 @@
   {% endfor %}
   </tbody>
 </table>
-<p class="note">{{ _("Liczone są głosowania; jedno głosowanie może obejmować kilka łącznie głosowanych poprawek.") }}</p>
 {% endif %}
 {% for s, group in b.votings | groupby("sitting") %}
 <section class="agenda">

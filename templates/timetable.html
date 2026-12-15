@@ -14,10 +14,7 @@
 {% if timetable_days %}
 {% set n_slots = timetable_days | sum(attribute=1, start=[]) | length %}
 <p class="tagline">{{ _("Planowany czas punktów porządku obrad: {n} pozycji w {d} dniach.").replace("{n}", n_slots | string).replace("{d}", timetable_days | length | string) }}</p>
-{% call how(_("Skąd są dane?")) %}
-<p>{{ _("Harmonogram publikuje Kancelaria Sejmu przed posiedzeniem. To plan: obrady często się przesuwają, a punkty zmieniają kolejność.") }}</p>
-<p>{{ _("Na transmisji Sejmomatu opóźnienie liczymy na bieżąco z godzin głosowań; na czacie odpowiada na nie komenda !opoznienie.") }}</p>
-{% endcall %}
+<p class="muted">{{ _("Harmonogram publikuje Kancelaria Sejmu przed posiedzeniem. To plan: obrady często się przesuwają, a punkty zmieniają kolejność.") }}</p>
 <p><a href="{{ root }}nadchodzace-posiedzenie.html">{{ _("Pełny porządek obrad") }} →</a></p>
 {% for day, slots in timetable_days %}
 <h2>{{ day | date_pl }}</h2>
