@@ -16,6 +16,10 @@ test("el: properties, and children one by one or in arrays, nested", () => {
   assert.deepEqual(texts(SM.el("ul", {}, [li(1), li(2)])), ["1", "2"]);
   assert.deepEqual(texts(SM.el("ul", {}, li(1), li(2))), ["1", "2"]);
   assert.equal(SM.el("p", {}, ["a", ["b", ["c"]]], "d").kids.join(""), "abcd");
+  // other lists too (a NodeList, a Set), but not a node that can be iterated (a <select>, a <form>)
+  assert.equal(SM.el("p", {}, new Set(["a", "b"]), (function* () { yield "c"; })()).kids.join(""), "abc");
+  const select = { nodeType: 1, *[Symbol.iterator]() { yield "option"; } };
+  assert.deepEqual(SM.el("p", {}, select).kids, [select]);
 });
 
 test("el leaves out null, undefined, false and empty text, keeps 0", () => {

@@ -17,11 +17,7 @@
   const factionOf = (mp, club) => { const f = FACT.of[mp]; return f && f[0] === club ? f[1] : null; };
   const pickedFaction = new Map();   // club -> faction key chosen in its row ("" the whole club), kept across redraws
   const CYCLE = { Y: "N", N: "A", A: "X", X: "Y" };
-  const el = (tag, props = {}, ...kids) => {
-    const e = Object.assign(document.createElement(tag), props);
-    e.append(...kids.filter((k) => k !== null && k !== undefined && k !== ""));
-    return e;
-  };
+  const el = SM.el;   // static/sm.js
   const cache = new Map();
   // a failed load is forgotten, so the next try fetches again
   const get = (url) => cache.get(url) || cache.set(url, fetch(url).then((r) => {

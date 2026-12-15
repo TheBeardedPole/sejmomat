@@ -17,11 +17,7 @@
   dialog.querySelector(".share-preview").append(img);
   const download = dialog.querySelector(".share-download"), native = dialog.querySelector(".share-native");
 
-  const el = (tag, props = {}, ...children) => {
-    const node = Object.assign(document.createElement(tag), props);
-    node.append(...children.flat().filter((c) => c !== null && c !== undefined && c !== false));
-    return node;
-  };
+  const el = SM.el;   // static/sm.js
   const json = {};
   const get = (url) => (json[url] ??= fetch(url).then((r) => {
     if (!r.ok) throw new Error(r.status);

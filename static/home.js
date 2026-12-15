@@ -52,11 +52,8 @@ const dateRange = (first, last, lang = "pl") => {
   return `${Number(first.slice(8, 10))}–${one(last)}`;
 };
 
-// the Polish form for n: plural(n, ["temat", "tematy", "tematów"]); English passes [one, other, other]
-const plural = (n, [one, few, many]) => {
-  if (n === 1) return one;
-  return n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
-};
+// the Polish form for n, and the same with the number in its {n} (static/sm.js; required under Node, for the tests)
+const { plural, count: pluralN } = typeof module !== "undefined" && module.exports ? require("./sm.js") : window.SM;
 
 // ---- broadcasts
 const PLENARY = "posiedzenie";
@@ -274,11 +271,7 @@ if (typeof module !== "undefined") {
 }
 
 if (typeof document !== "undefined") (() => {
-  const el = (tag, props = {}, ...children) => {
-    const node = Object.assign(document.createElement(tag), props);
-    node.append(...children.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false));
-    return node;
-  };
+  const el = SM.el;   // static/sm.js
   const LANG = document.documentElement.lang === "en" ? "en" : "pl";
   const link = (href, text, external = false, props = {}) => el("a", {
     href, textContent: text, ...(external ? { target: "_blank", rel: "noopener" } : {}), ...props,
@@ -408,7 +401,7 @@ if (typeof document !== "undefined") (() => {
           : link(`${box.dataset.schedule}#teraz`, L.watch, false, { className: "btn" }));
         if (s.others.length) {
           const n = s.others.length;
-          const label = n === 1 ? L.othersOne : plural(n, ["", L.others, L.othersMany]).replace("{n}", n);
+          const label = n === 1 ? L.othersOne : pluralN(n, ["", L.others, L.othersMany]);
           actions.append(el("details", { className: "wg-others" }, el("summary", { textContent: label }),
             el("ul", {}, s.others.map((o) => el("li", {}, el("span", { className: "live-dot", ariaHidden: "true" }),
               el("a", { href: `${box.dataset.schedule}#teraz`, lang: "pl", textContent: o.title }))))));
@@ -511,7 +504,7 @@ if (typeof document !== "undefined") (() => {
   const href = (url) => (/^https?:/.test(url) ? url : `${ROOT}${url}`);
   const listOf = (ids) => ids.map(nameOf).join(", ");
   const sittingN = (n) => (LANG === "en" ? `Sitting ${n}` : `${n}. posiedzenie`);
-  const votesN = (n) => plural(n, [L.votesOne, L.votesFew, L.votesMany]).replace("{n}", n);
+  const votesN = (n) => pluralN(n, [L.votesOne, L.votesFew, L.votesMany]);
   const topicTags = (ids, inherited = false) => el("span", { className: "tags" }, ids.map((id) => el("span", {
     className: `tag ${inherited ? "inh" : "on"}`, textContent: nameOf(id), ...(inherited ? { title: L.inherited } : {}),
   })));
@@ -551,7 +544,7 @@ if (typeof document !== "undefined") (() => {
     const update = () => {
       const n = picked.size;
       save.disabled = n === 0;
-      count.textContent = n === 0 ? L.count0 : n === 1 ? L.count1 : plural(n, ["", L.countFew, L.countMany]).replace("{n}", n);
+      count.textContent = n === 0 ? L.count0 : n === 1 ? L.count1 : pluralN(n, ["", L.countFew, L.countMany]);
     };
     const chips = names.map((i) => {
       const b = el("button", { type: "button", className: "toggle-chip" }, el("span", { textContent: i[LANG] }));
@@ -790,12 +783,12 @@ if (typeof document !== "undefined") (() => {
     }
     const qs = r.why.filter((w) => w.k === "questions").sort((x, y) => y.n - x.n);
     if (qs.length) {
-      const line = plural(qs[0].n, L.questionsShort).replace("{n}", qs[0].n);
+      const line = pluralN(qs[0].n, L.questionsShort);
       lines.push([ICON.question, line, `${line} (${qs[0].to.join(", ")})`]);
     }
     const bills = r.why.filter((w) => w.k === "bills").sort((x, y) => y.n - x.n);
     if (bills.length) {
-      const line = `${plural(bills[0].n, L.billsShort).replace("{n}", bills[0].n)} · ${nameOf(bills[0].topic)}`;
+      const line = `${pluralN(bills[0].n, L.billsShort)} · ${nameOf(bills[0].topic)}`;
       lines.push([ICON.bill, line, line]);
     }
     // "KO · okręg Koszalin": the club and the constituency linked to their pages (klub/X.html, okreg/N.html);
@@ -843,7 +836,7 @@ if (typeof document !== "undefined") (() => {
     return box;
   };
   const iconSvg = svg;   // the icon helper, by a name the plan's own svg does not hide
-  const fold = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
+  const fold = SM.fold;
   const drawHall = (box, plan) => {
     const mine = state?.ids?.length ? state.ids : [];
     const on = new Set(mine);
@@ -940,7 +933,7 @@ if (typeof document !== "undefined") (() => {
       eduRow.hidden = view !== "education" || EDU_MODES.length < 2;
       eduRow.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === eduMode)));
       if (view === "topics") {
-        count.textContent = n ? plural(n, L.salaCount).replace("{n}", n) : L.salaNone;
+        count.textContent = n ? pluralN(n, L.salaCount) : L.salaNone;
         legend.replaceChildren(
           el("span", { className: "sala-key" }, el("span", { className: "sala-sw sala-sw-on" }), L.salaOn),
           el("span", { className: "sala-key" }, el("span", { className: "sala-sw" }), L.salaOff));
@@ -1073,7 +1066,7 @@ if (typeof document !== "undefined") (() => {
       const parts = q.length >= 2 ? [
         ...named.map(townNote),
         ...(L.salaVoiv ? voivs.map((v) => [L.salaVoiv.replace("{name}", v)]) : []),   // a page built before the label: none
-        [hits.length ? plural(hits.length, L.salaFound).replace("{n}", hits.length) : L.salaNotFound]] : [];
+        [hits.length ? pluralN(hits.length, L.salaFound) : L.salaNotFound]] : [];
       found.replaceChildren(...parts.flatMap((p, i) => (i ? [" · ", ...p] : p)));
       if (hits.length === 1) show(hits[0], true);
       else if (pinned) unpin();

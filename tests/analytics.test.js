@@ -6,6 +6,7 @@ const vm = require("node:vm");
 const path = require("node:path");
 const analytics = fs.readFileSync(path.join(__dirname, "../static/analytics.js"), "utf8");
 const app = fs.readFileSync(path.join(__dirname, "../static/app.js"), "utf8");
+const sm = fs.readFileSync(path.join(__dirname, "../static/sm.js"), "utf8");   // window.SM, which app.js uses
 const ID = "G-134T088FZ4";
 const KEY = "sejmomat-consent";
 const granted = { v: 5, optional: true, ga: ID };
@@ -56,6 +57,7 @@ function browser({ consent = null, game = false, blockedStorage = false, url = "
   };
   globals.window = globals;
   context = vm.createContext(globals);
+  if (!game) vm.runInContext(sm, context);   // before app.js, as on every page (templates/base.html)
   vm.runInContext(game ? analytics : app, context);
   const choose = (label) => nodes.find((n) => n.textContent === label).onclick();
   return { context, scripts, cookieWrites, store,

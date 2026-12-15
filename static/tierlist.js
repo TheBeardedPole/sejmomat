@@ -8,13 +8,9 @@
   if (!root) return;
   const L = JSON.parse(root.dataset.labels);
   const $ = (sel, el = root) => el.querySelector(sel);
-  const h = (tag, props = {}, children = []) => {
-    const node = Object.assign(document.createElement(tag), props);
-    node.append(...[].concat(children).filter((c) => c !== null && c !== undefined && c !== false));
-    return node;
-  };
-  const fmt = (s, vars) => Object.entries(vars).reduce((t, [k, v]) => t.replace(`{${k}}`, v), s);
-  const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
+  const h = SM.el;   // static/sm.js
+  const fmt = SM.fill;
+  const fold = SM.fold;
   const KEY = "sejmomat-tierlista";
   const DEFAULT_TIERS = [["S", "#ff7f7f"], ["A", "#ffbf7f"], ["B", "#ffdf7f"], ["C", "#ffff7f"], ["D", "#bfff7f"], ["F", "#7fbfff"]];
   const NEW_COLOURS = ["#7fffff", "#bf7fff", "#ff7fbf", "#d4d4d4", "#9fdf9f"];

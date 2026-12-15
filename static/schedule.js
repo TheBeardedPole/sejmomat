@@ -59,11 +59,7 @@
     return { unid: v.unid, wrap, hls, video };
   };
 
-  const el = (tag, props = {}, ...children) => {
-    const node = Object.assign(document.createElement(tag), props);
-    node.append(...children.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false));
-    return node;
-  };
+  const el = SM.el;   // static/sm.js
   const external = (href, text, cls = "") => el("a", { href, target: "_blank", rel: "noopener", className: cls,
     ariaLabel: `${text} (${L.newTab})` }, `${text} ↗`);
   const hasPrint = (n) => prints.some(([a, b]) => a <= n && n <= b);

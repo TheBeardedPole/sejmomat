@@ -34,19 +34,12 @@ if (clubsTable) {
   const { ballots, mps, vote, root } = clubsTable.dataset;
   const labels = JSON.parse(clubsTable.dataset.labels);
   let data = null;
-  const json = (url) => fetch(url).then((r) => {
-    if (!r.ok) throw new Error(r.status);
-    return r.json();
-  });
+  const json = SM.json;
   // a failed load is forgotten, so the next try fetches again
   const load = () =>
     data ??= Promise.all([json(ballots), json(mps)]).catch((e) => { data = null; throw e; });
 
-  const el = (tag, props = {}, children = []) => {
-    const node = Object.assign(document.createElement(tag), props);
-    node.append(...children);
-    return node;
-  };
+  const el = SM.el;   // static/sm.js
 
   const fill = async (tr, cell) => {
     const [byVote, names] = await load();
@@ -115,7 +108,7 @@ if (amendTable) {
   const proposer = by("proposer-filter"), status = by("status-filter");
   const against = by("against-filter"), text = by("text-filter"), count = by("filter-count");
   const rows = [...amendTable.rows];
-  const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
+  const fold = SM.fold;
   const apply = () => {
     const who = proposer?.value, outcome = status?.value, q = text ? fold(text.value.trim()) : "";
     let shown = 0;
@@ -166,7 +159,7 @@ if (mpTable) {
   const fields = [...form.querySelectorAll("[name]")];
   const count = document.getElementById("mp-count");
   const rows = [...mpTable.tBodies[0].rows];
-  const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
+  const fold = SM.fold;
   // names and clubs match anywhere; the constituency and voivodeship from a word's start ("opol": not małopolskie)
   for (const tr of rows) {
     tr._text = fold(tr.dataset.text);
@@ -233,7 +226,7 @@ if (mpTable) {
 for (const input of document.querySelectorAll("input[data-filter]")) {
   const scope = input.closest("section") || document;
   const count = scope.querySelector("[data-filter-count]");
-  const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
+  const fold = SM.fold;
   input.addEventListener("input", () => {
     const items = [...scope.querySelectorAll(input.dataset.filter)];
     for (const el of items) el._text ??= fold(el.dataset.text || el.textContent);
@@ -257,7 +250,7 @@ if (mchangeForm) {
   const count = document.getElementById("mchange-count");
   const scope = mchangeForm.closest("section") || document;
   const items = [...scope.querySelectorAll(".mchange")];
-  const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
+  const fold = SM.fold;
   for (const el of items) el._text = fold(el.dataset.text || el.textContent);
   const apply = () => {
     const words = fold(text.value.trim()).split(/\s+/).filter(Boolean);
@@ -425,11 +418,7 @@ const T = {
   skip: gettext("Przejdź do treści"), loading: gettext("Wczytywanie…"),
   namesFailed: gettext("Nie udało się wczytać listy posłów."), retry: gettext("Spróbuj ponownie"),
 };
-const h = (tag, props = {}, children = []) => {
-  const node = Object.assign(document.createElement(tag), props);
-  node.append(...children);
-  return node;
-};
+const h = SM.el;   // static/sm.js
 // "Skip to content", the first stop for the keyboard; shown only when focused.
 const mainEl = document.querySelector("main");
 if (mainEl) {

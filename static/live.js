@@ -23,11 +23,7 @@
   const sittingDay = box.dataset.dates.split(",").includes(warsaw().slice(0, 10));
   if (!sittingDay && !(box.dataset.yt && window.SejmomatYT)) return;
 
-  const el = (tag, props = {}, ...children) => {
-    const e = Object.assign(document.createElement(tag), props);
-    e.append(...children.filter(Boolean));
-    return e;
-  };
+  const el = SM.el;   // static/sm.js
   const onRequest = box.dataset.onRequest === "1";
   let asked = !onRequest;   // has the reader asked for the stream (always, without data-on-request)
   let start = null;         // what starts the player once asked

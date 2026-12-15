@@ -24,11 +24,7 @@
     hall: L.hallNoteAnti, note: L.foeNote, toAnti: L.toAnti, toFoe: L.toFoe,
   };
   const SITE = root.dataset.root || "";
-  const h = (tag, props = {}, children = []) => {
-    const node = Object.assign(document.createElement(tag), props);
-    node.append(...[].concat(children).filter((c) => c !== null && c !== undefined && c !== false));
-    return node;
-  };
+  const h = SM.el;   // static/sm.js
   const svg = (tag, attrs = {}, children = []) => {
     const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
     for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
@@ -37,8 +33,8 @@
   };
   // Polish plural: 2-4 (not 12-14) "pytania", else "pytań" (questions are never 1)
   const few = (n) => n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14);
-  const fmt = (s, vars) => Object.entries(vars).reduce((t, [k, v]) => t.replace(`{${k}}`, v), s);
-  const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
+  const fmt = SM.fill;
+  const fold = SM.fold;
   const clubVar = SM_CLUBS.colourVar;   // a club's colour (static/clubs.js), "other" for independents
   const LETTER = { Y: L.yes, N: L.no, A: L.abstain, S: L.skip };
   const LEN_NAMES = { 1: L.len1, 2: L.len2, 3: L.len3, 8: L.len8, 9: L.len9 };

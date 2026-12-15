@@ -3,8 +3,8 @@
 // `module` exists only when a script is loaded by Node (the tests); the scripts check for it first.
 declare var module: { exports: unknown } | undefined;
 
-/** Children for SM.el: nodes and text, nested in arrays; null, undefined, false and "" left out. */
-type SMChild = Node | string | number | null | undefined | false | SMChild[];
+/** Children for SM.el: nodes and text, nested in arrays or other lists; null, undefined, false and "" left out. */
+type SMChild = Node | string | number | null | undefined | false | Iterable<SMChild>;
 
 /** static/sm.js */
 declare var SM: {
