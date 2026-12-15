@@ -20,6 +20,14 @@ def test_every_colour_in_both_themes():
     assert all(to in clubs.COLOURS["light"] for to in clubs.SAME_COLOUR.values())
 
 
+def test_axis():
+    # Sejmdle's left-to-right order: each club once, every one a club the site knows (it has a colour)
+    assert len(set(clubs.AXIS)) == len(clubs.AXIS)
+    assert all(c in clubs.COLOURS["light"] for c in clubs.AXIS)
+    # the coalition's clubs all have a place (not the earlier ids, which take a lasting club's colour)
+    assert all(c in clubs.AXIS for c in clubs.COALITION if c not in clubs.SAME_COLOUR)
+
+
 def test_helpers():
     assert clubs.label("PiS → RozwojPlus") == "PiS → Rozwój Plus"
     assert clubs.label("Polska2050-TD") == "Polska 2050-TD"

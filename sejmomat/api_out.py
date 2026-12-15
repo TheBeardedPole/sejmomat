@@ -6,6 +6,7 @@ legal texts are in Polish as published by the Sejm.
 """
 import json
 
+from . import clubs
 from .config import DATA, SITE, TERM
 
 VERSION = "v1"
@@ -149,12 +150,6 @@ def write_api(ctx, generated):
     })
 
 
-# Left-to-right order of clubs for the guessing game. An editorial judgment,
-# not data: adjust here. Clubs not listed (and independents) have no position.
-# Left to right, as used by the "Zgadnij posła" game. "Demokracja" is the
-# circle around Paweł Kukiz (Demokracja Bezpośrednia, earlier Kukiz'15).
-CLUB_AXIS = ["Razem", "Lewica", "Polska2050", "KO", "Centrum", "PSL-TD", "RozwojPlus", "PiS",
-             "Demokracja", "Konfederacja", "Konfederacja_KP"]
 GAME_TEXT_MAX = 700
 GAME_FINALS = 150
 
@@ -232,7 +227,7 @@ def _games(ctx):
                 merged.setdefault(VOTE[code], []).extend(ids)
         finals.append({"s": v["sitting"], "n": v["votingNumber"], "date": v["date"][:10],
                        "title": bill_title(v), "passed": v["passed"], "votes": merged})
-    return {"clubAxis": CLUB_AXIS, "mps": mps, "amendments": amendments, "finals": finals[-GAME_FINALS:]}
+    return {"clubAxis": list(clubs.AXIS), "mps": mps, "amendments": amendments, "finals": finals[-GAME_FINALS:]}
 
 
 def _mp(r, full):
