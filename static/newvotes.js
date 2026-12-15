@@ -31,7 +31,7 @@
     e.append(...children.filter((c) => c !== null && c !== undefined && c !== ""));
     return e;
   };
-  const passed = (v) => v.majorityType === "SIMPLE_MAJORITY" ? v.yes > v.no : v.yes >= (v.majorityVotes || 0);
+  const passed = SM_VOTES.passed;   // the vote rule (static/votes.js, from sejmomat/votes.py)
   // a vote's agenda item as the page heads it (sejmomat/model.py, agenda_label)
   const agendaOf = (v) => (v.title || "").replace(/^\s*Pkt\.?\s*\d+\.?\s*/, "")
     .replace(/\s*\(\s*druk\w*\s+nr[^)]*\)/g, "").replace(/\s*-\s*trzecie czytanie\s*$/, "").trim();

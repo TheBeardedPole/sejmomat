@@ -91,7 +91,7 @@
   const PRINT = (n) => `https://www.sejm.gov.pl/Sejm${box.dataset.votes.match(/term(\d+)/)[1]}.nsf/druk.xsp?nr=${n}`;
   let votes = null;
   const panel = el("aside", { className: "live-votes", ariaLive: "polite" });
-  const passed = (v) => v.majorityType === "SIMPLE_MAJORITY" ? v.yes > v.no : v.yes >= (v.majorityVotes || 0);
+  const passed = SM_VOTES.passed;   // the vote rule (static/votes.js, from sejmomat/votes.py)
   const pointOf = (v) => (v.title || "").match(/^\s*Pkt\.?\s*(\d+)/)?.[1];
   const hhmm = (iso) => iso.slice(11, 16);
   // a vote's page here (glosowanie-na-zywo.html goes on to the regular page once the site has it)

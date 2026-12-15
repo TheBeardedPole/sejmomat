@@ -18,9 +18,8 @@
     e.append(...children.filter((c) => c !== null && c !== undefined && c !== ""));
     return e;
   };
-  const CODE = { YES: "Y", NO: "N", ABSTAIN: "A" };   // anything else: did not vote
   const FLIP = { Y: "N", N: "Y", A: "A", X: "X" };
-  const passed = (v) => v.majorityType === "SIMPLE_MAJORITY" ? v.yes > v.no : v.yes >= (v.majorityVotes || 0);
+  const passed = SM_VOTES.passed;   // the vote rule (static/votes.js, from sejmomat/votes.py)
   const agenda = (v) => (v.title || "").replace(/^\s*Pkt\.?\s*\d+\.?\s*/, "").trim();
   const isRejection = (v) => /odrzuc/i.test(v.topic || "") && !/senatu/i.test(`${v.topic} ${v.title}`);
   const isFinal = (v) => /całością/i.test(v.topic || "");
@@ -114,7 +113,7 @@
     }
     const fa = a.flip.checked, fb = b.flip.checked;
     const ballots = (v, flip) => new Map((v.votes || []).map((x) => {
-      const raw = CODE[x.vote] || "X";
+      const raw = SM_VOTES.API_CODE[x.vote] || "X";
       return [x.MP, { raw, code: flip ? FLIP[raw] : raw, club: x.club, name: `${x.firstName} ${x.lastName}` }];
     }));
     const A = ballots(va, fa), B = ballots(vb, fb);
