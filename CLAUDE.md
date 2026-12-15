@@ -19,11 +19,16 @@ it and where things stand. Keep it free of personal data.
 - **Local build:** a virtualenv with `requirements.txt`, then
   `python -m sejmomat build` (about a minute; writes `site/`). Serve
   `site/` with `python -m http.server` to look at it. CI runs Python 3.12.
-- **Checking changes:** there are no committed tests. What worked: Node
-  scripts that `require()` `games/sejmdle/sejmdle.js` (its logic is
-  exported for Node) to check puzzles against `api/v1/games.json`, and
-  headless Chromium (puppeteer-core) against the local `site/` for pages,
-  comparing what a page shows with figures computed from the build.
+- **Checking changes:** `tests/` runs on every pull request (`.github/workflows/tests.yml`): `python -m pytest -q`,
+  `node --test tests/*.test.js` and the type check below. Beyond them, what worked: Node scripts that `require()`
+  `games/sejmdle/sejmdle.js` (its logic is exported for Node) to check puzzles against `api/v1/games.json`; headless
+  Chromium (puppeteer-core) against the local `site/` for pages, comparing what a page shows with figures computed
+  from the build; and for a change that should not change the site (moving code), a build before and after compared
+  file by file (`diff -rq`).
+- **The build** (`sejmomat/build.py`): `build_context()` gathers everything the pages are made from, one function per
+  stage (`_mp_rows`, `_bill_rows`, `_speech_context`, `_agendas`, `_waiting`, `_absence_context`, `_predict`, …);
+  `_pages()` lists the pages and `run()` writes them. Several stages add fields to rows made earlier (bills' tags, MPs'
+  speech figures and presence), so their order matters.
 - **Clubs** (names, short names, colours, the coalition, which ids have no club): `sejmomat/clubs.py`. After
   changing it run `python -m sejmomat.clubs`, which rewrites `static/clubs.js` (window.SM_CLUBS, also for Node)
   and the `--c-<id>` colours block in `static/style.css`; commit both (`tests/test_clubs.py` checks). Club links in

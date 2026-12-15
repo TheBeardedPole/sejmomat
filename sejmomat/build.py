@@ -48,11 +48,93 @@ def pdf_url(num, attachment):
 
 
 def build_context():
+    """Everything the pages are made from, gathered stage by stage. The stages run in this order on purpose:
+    several add fields to the rows of earlier ones (the bills' tags, the MPs' speech figures, presence)."""
     mps, clubs, sittings = load()
     stats = analysis.mp_stats(sittings)
-
     by_id = {(v["sitting"], v["votingNumber"]): v for vs in sittings.values() for v in vs}
-    mp_ids = _mp_name_index(mps)
+    bills = _annotate_votes(sittings, _mp_name_index(mps))
+    history, transfers, renames = _club_history(by_id)
+
+    # the 2023 election: votes, place on the list (sejmomat/election.py, data/election_2023.json)
+    elections = election.figures(mps.values())
+    # seats taken up during the term: whose, and why it fell vacant (sejmomat/mandates.py)
+    seat_changes = mandates.figures(mps.values())
+    mp_rows = _mp_rows(mps, stats, _signed_by(by_id), history, elections, seat_changes)
+    sign_index = authors.name_index(mps)
+    bill_rows = _bill_rows(bills, sign_index, history)
+    _add_terms(mp_rows)
+
+    club_rows = build_clubs(clubs, mps, by_id, mp_rows)
+    adopted, proposers, mp_proposers = build_adopted(by_id)
+    bill_by_root = {b["root"]: b for b in bill_rows}
+    sejm_consult = _add_bill_documents(bill_rows)
+    tags = _add_tags(bill_rows, by_id, bill_by_root)
+
+    bill_of_print = _bill_of_print(bill_by_root)
+    club_at = _club_on_day(history)
+    sp = _speech_context(mps, clubs, mp_rows, club_rows, bill_by_root, bill_of_print, club_at)
+    questions_summary = build_questions(mp_rows, club_rows, club_at)
+    mp_standing(mp_rows)
+    all_amendments = [v for v in sorted(by_id.values(), key=lambda v: (v["date"], v["votingNumber"]), reverse=True)
+                      if v["amendments"]]
+
+    latest = _latest_sitting(sittings, bill_by_root)
+    by_proposer = _by_proposer(by_id)
+    votes_by_print, decided, sources, printed = _print_index(by_id)
+    upcoming, planned, timetable_days, sitting_agendas = _agendas(mp_rows, sittings, bill_of_print, sp)
+
+    committee_rows = build_committees(mp_rows, bill_of_print, bill_by_root)
+    membership_events = build_memberships(committee_rows, mp_rows, sittings)
+    voting_stats = compute_voting_stats(sittings, mps, club_rows)
+    w = _waiting(mps, by_id, bill_rows, bill_by_root, printed, votes_by_print, sources, upcoming, committee_rows,
+                 sign_index, history)
+
+    linked = sum(1 for v in by_id.values() for a in v["amendments"] if a["item"])
+    total = sum(1 for v in by_id.values() for a in v["amendments"])
+    all_votes = sorted(by_id.values(), key=lambda v: (v["date"], v["votingNumber"]))
+    absence = _absence_context(all_votes)
+    predict = _predict(upcoming, sitting_agendas, w["ai_bills"], all_votes)
+    _add_presence(mp_rows, club_rows, all_votes, absence)
+    return {
+        "absences": {"classes": absence["classes"], "found": absence["found"], "close": absence["close"],
+                     "sim": absence["sim"],
+                     # clubs as the simulator names them ("Rozwój Plus", not "RozwojPlus")
+                     "clubNames": {c: club_short(c) for v in all_votes for c in (v.get("ballots") or {})},
+                     "factions": absence["faction_rows"], "factionsChecked": absence["faction_data"]["checked"],
+                     "simFactions": {"of": absence["sim_factions"], "names": absence["faction_names"]}},
+        "predict": predict,
+        "mps": mps, "clubs": clubs, "sittings": sittings, "by_id": by_id,
+        # the 41 constituencies with their 2023 lists and candidates (okreg/N.html, okregi.html)
+        "districts": election.districts(mps.values(), places.by_district()),
+        "election_lists": election.lists(mps.values()),
+        "seat_changes": seat_changes,   # whose seat a successor took, why a seat ended (sejmomat/mandates.py)
+        "mp_rows": mp_rows, "mp_by_id": {r["mp"]["id"]: r for r in mp_rows}, "top_words": sp["top_words"], "gov_roles": sp["gov_roles"], "gov_people": sp["gov_people"],
+        "club_rows": club_rows, "club_slug": club_slug, "professions": profession_table(mp_rows),
+        "adopted": adopted, "proposers": proposers, "mp_proposers": mp_proposers,
+        "by_proposer": by_proposer,
+        "all_amendments": all_amendments, "latest": latest, "latest_sitting": latest["sitting"], "voting_stats": voting_stats, "tag_index": tag_index(bill_rows, by_id, tags), "bill_tags": tags["bills"],
+        "transfers": [(pair, n, pair in renames) for pair, n in transfers.most_common()],
+        "bills": bill_rows, "bill_by_root": bill_by_root, "sejm_consults": sejm_consult, "speeches_by_mp": sp["by_mp"],
+        "speeches_by_bill": sp["by_bill"],
+        "coverage": (linked, total),
+        "summaries": social.summaries({"by_id": by_id, "bill_by_root": bill_by_root}),
+        "printed": set(printed), "printed_list": printed, "upcoming": upcoming, "planned": planned, "timetable_days": timetable_days, "sitting_agendas": sitting_agendas,
+        "committee_rows": committee_rows, "membership_events": membership_events, "pending_amendments": w["pending_amendments"], "pending_by_root": w["pending_by_root"],
+        "pending_prints": {g["print"] for g in w["pending_amendments"]}, "frozen": w["frozen"], "vetoes": w["veto_data"], "ai_bills": w["ai_bills"], "ai_eligible": w["ai_eligible"], "questions_summary": questions_summary, "fill_gaps": sp["fill_gaps"], "committee_names": {c["code"]: c["name"] for c in committee_rows},
+        "votes_by_print": votes_by_print, "decided": decided, "sources": sources,
+        "interest_list": [{"id": i["id"], "pl": i["pl"], "en": i["en"]} for i in interests.load()],
+        # the prints with a page here as [first, last] runs, for the schedule's links (static/schedule.js)
+        "printed_ranges": number_runs(int(p) for p in printed if str(p).isdigit()),
+        # the committees of each interest, for the schedule's "my topics" filter (static/schedule.js)
+        "interest_committees": {i["id"]: i["committees"] for i in interests.load()},
+        "generated": datetime.now(),
+    }
+
+
+def _annotate_votes(sittings, mp_ids):
+    """Each vote's outcome, motion, the proposer of its amendments and whether it went against the committee;
+    the votes of each bill (root print -> votes)."""
     bills = defaultdict(list)
     for s, votings in sittings.items():
         for v in votings:
@@ -62,8 +144,12 @@ def build_context():
             v["against_rec"] = against_recommendation(v)
             if v["bill"]:
                 bills[v["bill"]].append(v)
+    return bills
 
-    # Club membership history from the club recorded with each ballot.
+
+def _club_history(by_id):
+    """Club membership history from the club recorded with each ballot: mp -> [{"club", "from", "to", "votes",
+    "rename"}], the moves between clubs counted, and which of them were a club renamed."""
     history = defaultdict(list)  # mp -> [{"club", "from", "to", "votes"}]
     for v in sorted(by_id.values(), key=lambda v: (v["date"], v["votingNumber"])):
         for club, groups in v["ballots"].items():
@@ -96,16 +182,20 @@ def build_context():
     for h in history.values():
         for a, b in zip(h, h[1:]):
             b["rename"] = (a["club"], b["club"]) in renames
+    return history, transfers, renames
 
+
+def _signed_by(by_id):
+    """mp -> the amendment votes whose amendments they signed."""
     signed = defaultdict(list)
     for v in by_id.values():
         for mp in (v["proposer"] or {}).get("mps", []):
             signed[mp].append(v)
+    return signed
 
-    # the 2023 election: votes, place on the list (sejmomat/election.py, data/election_2023.json)
-    elections = election.figures(mps.values())
-    # seats taken up during the term: whose, and why it fell vacant (sejmomat/mandates.py)
-    seat_changes = mandates.figures(mps.values())
+
+def _mp_rows(mps, stats, signed, history, elections, seat_changes):
+    """A row per MP who has voted, by surname: turnout, breaks of the club line, clubs, sittings, election, seat."""
     mp_rows = []
     for mp_id, st in stats.items():
         m = mps.get(mp_id, {"id": mp_id, "firstLastName": f"Poseł #{mp_id}", "club": "?"})
@@ -127,8 +217,11 @@ def build_context():
             "mandate": seat_changes.get(mp_id, {}),
         })
     mp_rows.sort(key=lambda r: r["mp"]["firstLastName"].split()[-1])
+    return mp_rows
 
-    sign_index = authors.name_index(mps)
+
+def _bill_rows(bills, sign_index, history):
+    """A row per bill voted on, newest first: author, the law it changes, its votes and amendments by author."""
     bill_rows = []
     for root, votings in bills.items():
         meta = print_meta(root) or {}
@@ -151,9 +244,12 @@ def build_context():
             "by_author": sorted(by_author.items(), key=lambda kv: (-sum(kv[1].values()), kv[0])),
         })
     bill_rows.sort(key=lambda b: b["last"], reverse=True)
+    return bill_rows
 
-    # Terms served: the earlier terms where an MP of the same name and birth
-    # date sat (the API has them from the III term, 1997, on), and this one.
+
+def _add_terms(mp_rows):
+    """Terms served: the earlier terms where an MP of the same name and birth
+    date sat (the API has them from the III term, 1997, on), and this one."""
     past_path = DATA / "past_terms.json"
     past = json.loads(past_path.read_text(encoding="utf-8")) if past_path.exists() else {}
     sat = defaultdict(set)
@@ -164,9 +260,10 @@ def build_context():
         m = r["mp"]
         r["terms"] = sorted(sat.get(((m.get("firstLastName") or "").strip().lower(), (m.get("birthDate") or "")[:10]), set()) | {TERM})
 
-    club_rows = build_clubs(clubs, mps, by_id, mp_rows)
-    adopted, proposers, mp_proposers = build_adopted(by_id)
-    bill_by_root = {b["root"]: b for b in bill_rows}
+
+def _add_bill_documents(bill_rows):
+    """What the bills' documents add to their rows: the RCL number, the Sejm's consultation and its survey, the
+    OSR, the opinions received. Returns the consultations by root print."""
     # government bills: their number and page at the Government Legislation Centre
     rcl_path = DATA / "rcl.json"
     rcl = json.loads(rcl_path.read_text(encoding="utf-8")) if rcl_path.exists() else {}
@@ -188,23 +285,46 @@ def build_context():
         b["osr"] = osr.read(print_text(b["root"]))
         b["opinions"] = [(st["date"], st["name"]) for st in (stages.get(b["root"]) or {}).get("stages", [])
                          if st["name"].startswith("Opinia") or st["name"] == "Wpłynęło stanowisko rządu"]
+    return sejm_consult
 
-    # Tags (data/tags.json): what a bill is about in a few words, written by
-    # hand; a vote takes its bill's tags and any of its own ("67-50").
+
+def _add_tags(bill_rows, by_id, bill_by_root):
+    """Tags (data/tags.json): what a bill is about in a few words, written by
+    hand; a vote takes its bill's tags and any of its own ("67-50")."""
     tags = load_tags()
     for b in bill_rows:
         b["tags"] = tags["bills"].get(b["root"], [])
     for v in by_id.values():
         v["tags"] = list(dict.fromkeys(tags["votes"].get(f"{v['sitting']}-{v['votingNumber']}", [])
                                        + (bill_by_root[v["bill"]]["tags"] if v["bill"] in bill_by_root else [])))
+    return tags
 
-    # Speeches in the chamber. Figures and word clouds go into the MP, club
-    # and bill pages; the lists and texts into dane/wystapienia/ (per MP) and
-    # dane/debaty/ (per bill), loaded when asked for. Each speech on a bill
-    # links to the vote that settled the bill at that sitting.
+
+def _bill_of_print(bill_by_root):
+    """print number -> the root print of the bill it belongs to, when that bill has a page."""
     def bill_of_print(num):
         root = ((print_meta(num) or {}).get("processPrint") or [num])[0]
         return root if root in bill_by_root else None
+    return bill_of_print
+
+
+def _club_on_day(history):
+    def club_at(mp, day):
+        """The MP's club on that day, from the clubs recorded with their votes."""
+        spells = history.get(mp) or []
+        for h in spells:
+            if h["from"][:10] <= day <= h["to"][:10]:
+                return h["club"]
+        before = [h for h in spells if h["from"][:10] <= day]  # between two votes: the club of the earlier one
+        return (before[-1] if before else spells[0])["club"] if spells else None
+    return club_at
+
+
+def _speech_context(mps, clubs, mp_rows, club_rows, bill_by_root, bill_of_print, club_at):
+    """Speeches in the chamber. Figures and word clouds go into the MP, club
+    and bill pages; the lists and texts into dane/wystapienia/ (per MP) and
+    dane/debaty/ (per bill), loaded when asked for. Each speech on a bill
+    links to the vote that settled the bill at that sitting."""
     en = translator("en")
     settled_at = {}
     for root, b in bill_by_root.items():
@@ -216,15 +336,6 @@ def build_context():
                 settled_at[key] = (rank, {"s": v["sitting"], "n": v["votingNumber"], "o": v["outcome_class"],
                                           "l": [v["outcome"], en(v["outcome"])], "yes": v["yes"], "no": v["no"]})
     vote_for = lambda bill, sitting: (settled_at.get((bill, sitting)) or (None, None))[1]
-
-    def club_at(mp, day):
-        """The MP's club on that day, from the clubs recorded with their votes."""
-        spells = history.get(mp) or []
-        for h in spells:
-            if h["from"][:10] <= day <= h["to"][:10]:
-                return h["club"]
-        before = [h for h in spells if h["from"][:10] <= day]  # between two votes: the club of the earlier one
-        return (before[-1] if before else spells[0])["club"] if spells else None
 
     days = speeches.load()
     speeches_by_mp = speeches.by_mp(days, bill_of_print, vote_for)
@@ -290,12 +401,13 @@ def build_context():
         bill_by_root[root]["speeches"] = {
             "count": len(items), "others": sum(1 for x in items if not x["mp"]),
             "by_club": Counter(x["club"] for x in items if x["mp"]).most_common()}
-    questions_summary = build_questions(mp_rows, club_rows, club_at)
-    mp_standing(mp_rows)
-    all_amendments = [v for v in sorted(by_id.values(), key=lambda v: (v["date"], v["votingNumber"]), reverse=True)
-                      if v["amendments"]]
+    return {"by_mp": speeches_by_mp, "by_bill": speeches_by_bill, "by_point": speeches_by_point,
+            "videos_by_date": videos_by_date, "fill_gaps": fill_gaps, "statements_of": statements_of,
+            "gov_roles": gov_roles, "gov_people": gov_people, "top_words": top_words}
 
-    # Latest sitting: figures and the bills decided as a whole (no amendment votes).
+
+def _latest_sitting(sittings, bill_by_root):
+    """Latest sitting: figures and the bills decided as a whole (no amendment votes)."""
     last_sitting = max(sittings)
     last_votes = sittings[last_sitting]
     whole = [v for v in last_votes if v["motion"] and v["motion"][0] in ("final", "reject_bill", "reject_senate", "veto")]
@@ -312,15 +424,21 @@ def build_context():
                   for v in sorted(decided_bills.values(), key=lambda v: v["votingNumber"])],
     }
     latest["passed"] = sum(1 for b in latest["bills"] if b["v"]["motion"][0] == "final" and b["v"]["passed"])
+    return latest
 
-    # Every amendment vote (adopted or not) by proposer, newest first.
+
+def _by_proposer(by_id):
+    """Every amendment vote (adopted or not) by proposer, newest first."""
     by_proposer = defaultdict(list)
     for v in sorted(by_id.values(), key=lambda v: (v["date"], v["votingNumber"]), reverse=True):
         if v["amendments"]:
             for club in sorted(v["proposer"]["clubs"]):
                 by_proposer[club].append(v)
+    return by_proposer
 
-    # Prints: which votings cite them, and which voting decided each item.
+
+def _print_index(by_id):
+    """Prints: which votings cite them, and which voting decided each item; the prints kept in data/prints/."""
     votes_by_print, decided, sources = defaultdict(list), defaultdict(list), {}
     for v in by_id.values():
         for p in v["prints"]:
@@ -333,10 +451,13 @@ def build_context():
         (p.stem for p in (DATA / "prints").glob("*.json") if not p.stem.startswith("_") and "." not in p.stem),
         key=lambda n: (int(n.split("-")[0]), n),
     )
+    return votes_by_print, decided, sources, printed
 
-    # Agendas: the next sitting's, and every past sitting's, their items linked
-    # to bills, prints and the MPs who present them; a past sitting's items
-    # also to their speeches and votes (both numbered by agenda item).
+
+def _agendas(mp_rows, sittings, bill_of_print, sp):
+    """Agendas: the next sitting's, and every past sitting's, their items linked
+    to bills, prints and the MPs who present them; a past sitting's items
+    also to their speeches and votes (both numbered by agenda item)."""
     mp_ids = {r["mp"]["firstLastName"]: r["mp"]["id"] for r in mp_rows}
     name_re = re.compile("|".join(map(re.escape, sorted(mp_ids, key=len, reverse=True))))
 
@@ -360,7 +481,7 @@ def build_context():
         if s not in sittings:
             continue   # no votes yet: the sitting has no page
         # numbered as the votes and speeches were, when the published agenda is the planned one
-        a = agenda.renumber(a, sittings[s], statements_of[s])
+        a = agenda.renumber(a, sittings[s], sp["statements_of"][s])
         link_items(a)
         votes_at = defaultdict(list)
         for v in sittings[s]:
@@ -370,8 +491,8 @@ def build_context():
         for g in a["groups"]:
             for item in g["items"]:
                 item["votes"] = votes_at.get(item["n"], [])
-                item["speakers"] = speeches_by_point.get((s, item["n"]), [])
-                item["clips"] = speeches.item_clips(item["speakers"], videos_by_date)
+                item["speakers"] = sp["by_point"].get((s, item["n"]), [])
+                item["clips"] = speeches.item_clips(item["speakers"], sp["videos_by_date"])
                 # each speech's clip as "video,start,stop" (seconds), the videos
                 # listed once per item: the full address for every speaker would
                 # make a sitting's page a good deal larger
@@ -385,13 +506,14 @@ def build_context():
                             item["clip_bases"].append(base)
                         x["c"] = f"{item['clip_bases'].index(base)},{int(q['start']) // 1000},{int(q['stop']) // 1000}"
         sitting_agendas[s] = a
+    return upcoming, planned, timetable_days, sitting_agendas
 
-    committee_rows = build_committees(mp_rows, bill_of_print, bill_by_root)
-    membership_events = build_memberships(committee_rows, mp_rows, sittings)
-    voting_stats = compute_voting_stats(sittings, mps, club_rows)
 
-    # What is waiting: amendments no vote has dealt with yet, and bills held up
-    # before the second reading (sejmomat/pending.py, from the processes' stages).
+def _waiting(mps, by_id, bill_rows, bill_by_root, printed, votes_by_print, sources, upcoming, committee_rows,
+             sign_index, history):
+    """What is waiting: amendments no vote has dealt with yet, and bills held up
+    before the second reading (sejmomat/pending.py, from the processes' stages); the President's vetoes; the
+    AI summaries. Adds the pending prints to `sources`, the veto and the AI summary to the bills' rows."""
     procs = processes.load()
     agenda_prints = {p for g in (upcoming or {}).get("groups", []) for item in g["items"] for p in item["prints"]}
     # a print counts as voted on when a vote cites it or its amendments were matched to a vote
@@ -428,12 +550,13 @@ def build_context():
     for g in pending_amendments:
         pending_by_root[g["root"]].append(g)
         sources.setdefault(g["print"], {}).setdefault(g["kind"], g["report"])   # print pages list them too
+    return {"pending_amendments": pending_amendments, "pending_by_root": pending_by_root, "frozen": frozen,
+            "veto_data": veto_data, "ai_bills": ai_bills, "ai_eligible": ai_eligible}
 
-    linked = sum(1 for v in by_id.values() for a in v["amendments"] if a["item"])
-    total = sum(1 for v in by_id.values() for a in v["amendments"])
-    # who did not vote: away, or in the hall without voting; and the votes they would have turned
-    # with their club (sejmomat/absences.py, "Gdyby wszyscy byli")
-    all_votes = sorted(by_id.values(), key=lambda v: (v["date"], v["votingNumber"]))
+
+def _absence_context(all_votes):
+    """Who did not vote: away, or in the hall without voting; and the votes they would have turned
+    with their club (sejmomat/absences.py, "Gdyby wszyscy byli"); the clubs' factions (sejmomat/factions.py)."""
     absence_classes = absences.classify(all_votes, absences.cannot_vote())
     absence_found = absences.decided(all_votes, absence_classes)
     absence_close = absences.close(all_votes, absence_classes)
@@ -455,8 +578,15 @@ def build_context():
     faction_rows = factions.cohesion(all_votes, faction_data)
     sim_factions = {mp: [club, key] for mp, (club, key) in faction_data["of"].items()}
     faction_names = {f["key"]: f["name"] for c in faction_data["clubs"].values() for f in c["factions"]}
-    # predictions (przewiduj.html, static/predict.js): the upcoming sitting's bills to predict, and the final
-    # votes of the last months, so a prediction kept in the reader's browser can be checked against its result
+    return {"classes": absence_classes, "found": absence_found, "close": absence_close,
+            "sim": sorted(sim_votes.values(), key=lambda x: (x["date"], x["n"]), reverse=True),
+            "faction_data": faction_data, "faction_rows": faction_rows, "sim_factions": sim_factions,
+            "faction_names": faction_names}
+
+
+def _predict(upcoming, sitting_agendas, ai_bills, all_votes):
+    """Predictions (przewiduj.html, static/predict.js): the upcoming sitting's bills to predict, and the final
+    votes of the last months, so a prediction kept in the reader's browser can be checked against its result."""
     predict_items = []
 
     def predict_from(sitting_no, agenda_of, done):
@@ -489,10 +619,14 @@ def build_context():
             predict_results[f"{key[0]}:{key[1]}"] = {"s": v["sitting"], "n": v["votingNumber"], "date": v["date"][:10], "rule": v["majorityType"],
                                                      "need": v["majorityVotes"], "yes": v["yes"], "no": v["no"], "abstain": v["abstain"],
                                                      "topic": (v.get("topic") or "").strip()}
-    predict = {"sitting": upcoming["number"] if upcoming else None, "dates": upcoming["dates"] if upcoming else [],
-               "items": predict_items, "results": predict_results}
-    mp_presence, club_presence = absences.presence(all_votes, absence_classes)
-    mp_decided, club_decided = absences.tally(absence_found)
+    return {"sitting": upcoming["number"] if upcoming else None, "dates": upcoming["dates"] if upcoming else [],
+            "items": predict_items, "results": predict_results}
+
+
+def _add_presence(mp_rows, club_rows, all_votes, absence):
+    """Each MP's absences and time in the hall without voting, and how many results they (or a club) decided."""
+    mp_presence, club_presence = absences.presence(all_votes, absence["classes"])
+    mp_decided, club_decided = absences.tally(absence["found"])
     for r in mp_rows:
         p, dcd = mp_presence.get(r["mp"]["id"], {}), mp_decided.get(r["mp"]["id"], {})
         # absences include leaving the hall partway through a block ("left", counted on its own too)
@@ -501,40 +635,6 @@ def build_context():
     for c in club_rows:
         dcd = club_decided.get(c["id"], {})
         c["decided_absent"], c["decided_hall"] = dcd.get("absent", 0), dcd.get("hall", 0)
-    return {
-        "absences": {"classes": absence_classes, "found": absence_found, "close": absence_close,
-                     "sim": sorted(sim_votes.values(), key=lambda x: (x["date"], x["n"]), reverse=True),
-                     # clubs as the simulator names them ("Rozwój Plus", not "RozwojPlus")
-                     "clubNames": {c: club_short(c) for v in all_votes for c in (v.get("ballots") or {})},
-                     "factions": faction_rows, "factionsChecked": faction_data["checked"],
-                     "simFactions": {"of": sim_factions, "names": faction_names}},
-        "predict": predict,
-        "mps": mps, "clubs": clubs, "sittings": sittings, "by_id": by_id,
-        # the 41 constituencies with their 2023 lists and candidates (okreg/N.html, okregi.html)
-        "districts": election.districts(mps.values(), places.by_district()),
-        "election_lists": election.lists(mps.values()),
-        "seat_changes": seat_changes,   # whose seat a successor took, why a seat ended (sejmomat/mandates.py)
-        "mp_rows": mp_rows, "mp_by_id": {r["mp"]["id"]: r for r in mp_rows}, "top_words": top_words, "gov_roles": gov_roles, "gov_people": gov_people,
-        "club_rows": club_rows, "club_slug": club_slug, "professions": profession_table(mp_rows),
-        "adopted": adopted, "proposers": proposers, "mp_proposers": mp_proposers,
-        "by_proposer": by_proposer,
-        "all_amendments": all_amendments, "latest": latest, "latest_sitting": last_sitting, "voting_stats": voting_stats, "tag_index": tag_index(bill_rows, by_id, tags), "bill_tags": tags["bills"],
-        "transfers": [(pair, n, pair in renames) for pair, n in transfers.most_common()],
-        "bills": bill_rows, "bill_by_root": bill_by_root, "sejm_consults": sejm_consult, "speeches_by_mp": speeches_by_mp,
-        "speeches_by_bill": speeches_by_bill,
-        "coverage": (linked, total),
-        "summaries": social.summaries({"by_id": by_id, "bill_by_root": bill_by_root}),
-        "printed": set(printed), "printed_list": printed, "upcoming": upcoming, "planned": planned, "timetable_days": timetable_days, "sitting_agendas": sitting_agendas,
-        "committee_rows": committee_rows, "membership_events": membership_events, "pending_amendments": pending_amendments, "pending_by_root": pending_by_root,
-        "pending_prints": {g["print"] for g in pending_amendments}, "frozen": frozen, "vetoes": veto_data, "ai_bills": ai_bills, "ai_eligible": ai_eligible, "questions_summary": questions_summary, "fill_gaps": fill_gaps, "committee_names": {c["code"]: c["name"] for c in committee_rows},
-        "votes_by_print": votes_by_print, "decided": decided, "sources": sources,
-        "interest_list": [{"id": i["id"], "pl": i["pl"], "en": i["en"]} for i in interests.load()],
-        # the prints with a page here as [first, last] runs, for the schedule's links (static/schedule.js)
-        "printed_ranges": number_runs(int(p) for p in printed if str(p).isdigit()),
-        # the committees of each interest, for the schedule's "my topics" filter (static/schedule.js)
-        "interest_committees": {i["id"]: i["committees"] for i in interests.load()},
-        "generated": datetime.now(),
-    }
 
 
 # Club names as written in reports ("KP Koalicja Obywatelska", "KP PSL –
