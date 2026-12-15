@@ -139,6 +139,8 @@ def js():
   C.label = (club) => C.LABEL[club] || club;
   C.short = (club) => C.SHORT[club] || club;
   C.isClub = (club) => !!club && !C.NO_CLUB.includes(club);
+  // a club's page name, klub/<slug>.html ("niez." -> "niez")
+  C.slug = (club) => club.replace(/[^\\p{{L}}\\p{{N}}_-]/gu, "") || "klub";
   // "coalition", "opposition", or null for independents and an unknown club
   C.side = (club) => !C.isClub(club) ? null : C.COALITION.includes(club) ? "coalition" : "opposition";
   // the id whose colour a club takes ("other" if none), and its CSS variable

@@ -38,14 +38,20 @@ def test_helpers():
     assert clubs.colour_key("Polska2050-TD") == "Polska2050" and clubs.colour_key("niez.") == "other"
 
 
+# every club id the site knows, and two odd ones: a page name must come out the same in Python and the browser
+IDS = sorted({*clubs.COLOURS["light"], *clubs.SAME_COLOUR, *clubs.LABEL, *clubs.AXIS, *clubs.NO_CLUB} - {"other"}) + ["Łódź+2", ""]
+
+
 @pytest.mark.skipif(not shutil.which("node"), reason="needs Node")
 def test_js_agrees():
     script = """
 const C = require("./static/clubs.js");
 console.log(JSON.stringify({label: C.label("RozwojPlus"), side: ["KO", "PiS", "niez.", "?"].map(C.side),
-  key: ["Polska2050-TD", "PSL", "niez.", "Razem"].map(C.colourKey), v: C.colourVar("Nowa_Lewica")}));
-"""
+  key: ["Polska2050-TD", "PSL", "niez.", "Razem"].map(C.colourKey), v: C.colourVar("Nowa_Lewica"),
+  slug: IDS.map(C.slug)}));
+""".replace("IDS", json.dumps(IDS))
     out = json.loads(subprocess.run(["node", "-e", script], cwd=clubs.ROOT, capture_output=True, text=True,
                                     check=True).stdout)
     assert out == {"label": "Rozwój Plus", "side": ["coalition", "opposition", None, None],
-                   "key": ["Polska2050", "PSL-TD", "other", "Razem"], "v": "var(--c-Lewica)"}
+                   "key": ["Polska2050", "PSL-TD", "other", "Razem"], "v": "var(--c-Lewica)",
+                   "slug": [clubs.slug(c) for c in IDS]}

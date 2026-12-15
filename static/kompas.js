@@ -40,6 +40,8 @@
   const fmt = (s, vars) => Object.entries(vars).reduce((t, [k, v]) => t.replace(`{${k}}`, v), s);
   const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
   const clubVar = SM_CLUBS.colourVar;   // a club's colour (static/clubs.js), "other" for independents
+  // a club's page; null while a cached clubs.js from before SM_CLUBS.slug is still in use (its name then shown unlinked)
+  const clubPage = (club) => (SM_CLUBS.slug ? `${SITE}klub/${SM_CLUBS.slug(club)}.html` : null);
   const LETTER = { Y: L.yes, N: L.no, A: L.abstain, S: L.skip };
   const LEN_NAMES = { 1: L.len1, 2: L.len2, 3: L.len3, 8: L.len8, 9: L.len9 };
   // a sitting's own set (tools/kompas_sitting.py): its length number is the sitting's, 10 and above
@@ -471,7 +473,8 @@
       bar.firstChild.style.width = `${Math.round(c.pct * 100)}%`;
       bar.style.setProperty("--club", clubVar(c.id));
       rank.append(h("li", {}, [
-        h("span", {}, [h("b", { textContent: c.name }), h("br"), h("span", { className: "n", textContent: fmt(L.basis, { n: c.cnt }) })]),
+        h("span", {}, [h("b", {}, clubPage(c.id) ? h("a", { href: clubPage(c.id), textContent: c.name }) : c.name), h("br"),
+          h("span", { className: "n", textContent: fmt(L.basis, { n: c.cnt }) })]),
         bar, h("span", { className: "pct", textContent: `${Math.round(c.pct * 100)}%` }),
       ]));
     }
