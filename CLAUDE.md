@@ -27,7 +27,8 @@ it and where things stand. Keep it free of personal data.
   file by file (`diff -rq`).
 - **The build** (`sejmomat/build.py`): `build_context()` gathers everything the pages are made from, one function per
   stage (`_mp_rows`, `_bill_rows`, `_speech_context`, `_agendas`, `_waiting`, `_absence_context`, `_predict`, …);
-  `_pages()` lists the pages and `run()` writes them. Several stages add fields to rows made earlier (bills' tags, MPs'
+  `_pages()` lists the pages and `run()` writes them, then the data files the scripts load (`_write_data_files`, each
+  through `_write_json`: compact UTF-8 unless told otherwise) and the hosting's `.htaccess` files. Several stages add fields to rows made earlier (bills' tags, MPs'
   speech figures and presence), so their order matters.
 - **Clubs** (names, short names, colours, the coalition, which ids have no club): `sejmomat/clubs.py`. After
   changing it run `python -m sejmomat.clubs`, which rewrites `static/clubs.js` (window.SM_CLUBS, also for Node)
