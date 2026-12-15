@@ -970,15 +970,17 @@ def build_committees(mp_rows, bill_of_print, bill_by_root):
 def build_memberships(committee_rows, mp_rows, sittings):
     """Who joined and left each committee, from the Presidium's motions
     (sejmomat/memberships.py). Adds "changes", "former" and a start date per
-    member ("joined") to each committee row, and "membership" (the motion it
-    adopted) to its vote. Returns the motions, newest first, MP ids replaced
-    by MP rows."""
+    member ("joined") to each committee row, "membership" (the motion it
+    adopted) to its vote, and to each MP row "since" and "since_vote" to its
+    current committees and "former_committees" (_mp_committee_history).
+    Returns the motions, newest first, MP ids replaced by MP rows."""
     listed = json.loads((DATA / "committees.json").read_text(encoding="utf-8"))
     events, spans = memberships.load()
     events, per = memberships.for_site(events, spans, listed)
     by_id = {r["mp"]["id"]: r for r in mp_rows}
     names = {c["code"]: c["name"] for c in committee_rows}
     votes = {(v["sitting"], v["votingNumber"]): v for vs in sittings.values() for v in vs}
+    _mp_committee_history(events, per, by_id, names, votes)
     for ev in events:
         for part in ev["committees"]:
             part["add"] = [by_id[m] for m in part["add"] if m in by_id]
@@ -995,6 +997,34 @@ def build_memberships(committee_rows, mp_rows, sittings):
         c["joined"] = m["joined"]
         c["former"] = [(by_id[mp], a, b) for mp, a, b in m["former"] if mp in by_id]
     return list(reversed(events))
+
+
+def _mp_committee_history(events, per, by_id, names, votes):
+    """Each MP's memberships with the vote that began and ended them: "since" and "since_vote" on the current
+    committees (the API's list, the truth for today), and "former_committees": [{"code", "name", "from",
+    "from_vote", "to", "to_vote"}], the latest end first ("to" None: ended without a motion, as when the MP
+    joined the government). A vote is the Sejm's vote adopting the motion; None for the two never voted on."""
+    vote_of = {}   # (committee, MP, date, "add" or "drop") -> the vote
+    for ev in events:
+        v = votes.get(ev["vote"]) if ev["vote"] else None
+        for part in ev["committees"]:
+            for side in ("add", "drop"):
+                for mp in part[side]:
+                    vote_of[(part["code"], mp, ev["date"], side)] = v
+    for mp, r in by_id.items():
+        r["former_committees"] = []
+        for c in r["committees"]:
+            since = per.get(c["code"], {}).get("joined", {}).get(mp)
+            c["since"], c["since_vote"] = since, vote_of.get((c["code"], mp, since, "add"))
+    for code, m in per.items():
+        for mp, start, end in m["former"]:
+            if mp in by_id:
+                by_id[mp]["former_committees"].append({
+                    "code": code, "name": names.get(code, code), "from": start, "to": end,
+                    "from_vote": vote_of.get((code, mp, start, "add")),
+                    "to_vote": vote_of.get((code, mp, end, "drop")) if end else None})
+    for r in by_id.values():
+        r["former_committees"].sort(key=lambda f: (f["to"] or "9999", f["from"] or ""), reverse=True)
 
 
 def build_clubs(clubs, mps, by_id, mp_rows):

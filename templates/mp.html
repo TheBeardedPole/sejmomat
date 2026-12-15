@@ -71,7 +71,7 @@
   + [("wylamania", _("Wyłamania"), r.rebel_count)]
   + ([("poprawki", _("Poprawki i wnioski"), r.signed | length)] if r.signed else [])
   + ([("kluby", _("Kluby"), r.history | length)] if r.history | length > 1 else [])
-  + ([("komisje", _("Komisje"), r.committees | length)] if r.committees else [])
+  + ([("komisje", _("Komisje"), (r.committees | length) + (r.former_committees | length))] if r.committees or r.former_committees else [])
   + [("interpelacje", _("Interpelacje"), r.questions | length)]
   + ([("wybory", _("Wybory 2023"), none)] if el else []) %}
 {{ tab_bar(tabs) }}
@@ -188,15 +188,41 @@
 {% endif %}
 </section>
 
-{% if r.committees %}
+{% if r.committees or r.former_committees %}
+{#- a membership's date, linked to the vote that adopted it (sejmomat/build.py _mp_committee_history) #}
+{% macro on_day(day, v) -%}
+{%- if v %}<a href="{{ vote_url(v, root) }}">{{ day | date_pl }}</a>{% else %}{{ day | date_pl }}{% endif %}
+{%- endmacro %}
 <section class="tab-panel" id="komisje">
 <h2 class="tab-title">{{ _("Komisje") }}</h2>
-<div class="table-scroll"><table><tbody>
-{% for x in r.committees %}
-<tr><td><a href="{{ root }}komisja/{{ x.code }}.html" lang="pl">{{ x.name }}</a></td><td>{% if x.function %}<span lang="pl">{{ x.function }}</span>{% endif %}</td></tr>
-{% endfor %}
-</tbody></table></div>
-<p class="note">{{ _("Obecny skład komisji według Sejmu.") }}</p>
+<p>{{ _("Członkostwo w komisjach: obecne i zakończone w tej kadencji.") }}</p>
+{% if r.committees %}
+<h3>{{ _("Obecnie") }} <span class="muted">({{ r.committees | length }})</span></h3>
+<div class="table-scroll"><table>
+  <thead><tr><th>{{ _("Komisja") }}</th><th>{{ _("Funkcja") }}</th><th>{{ _("W komisji od") }}</th></tr></thead>
+  <tbody>
+  {% for x in r.committees %}
+  <tr><td><a href="{{ root }}komisja/{{ x.code }}.html" lang="pl">{{ x.name }}</a></td>
+    <td>{% if x.function %}<span lang="pl">{{ x.function }}</span>{% endif %}</td>
+    <td style="white-space:nowrap">{% if x.since %}{{ on_day(x.since, x.since_vote) }}{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+{% if r.former_committees %}
+<h3>{{ _("Wcześniej") }} <span class="muted">({{ r.former_committees | length }})</span></h3>
+<div class="table-scroll"><table>
+  <thead><tr><th>{{ _("Komisja") }}</th><th>{{ _("Od") }}</th><th>{{ _("Do") }}</th></tr></thead>
+  <tbody>
+  {% for x in r.former_committees %}
+  <tr><td><a href="{{ root }}komisja/{{ x.code }}.html#zmiany" lang="pl">{{ x.name }}</a></td>
+    <td style="white-space:nowrap">{% if x.from %}{{ on_day(x.from, x.from_vote) }}{% endif %}</td>
+    <td style="white-space:nowrap">{% if x.to %}{{ on_day(x.to, x.to_vote) }}{% else %}<span class="muted">{{ _("bez uchwały") }}</span>{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+{% call how(_("Skąd są dane?")) %}<p>{{ _("Obecne komisje i funkcje według Sejmu. Daty i wcześniejsze komisje z wniosków Prezydium Sejmu o zmianach w składach komisji; data prowadzi do głosowania, w którym Sejm przyjął zmianę. „Bez uchwały”: członkostwo skończyło się bez uchwały Sejmu, na przykład gdy poseł został ministrem lub wiceministrem albo wygasł jego mandat. Data „od” pusta: poseł wszedł do komisji uchwałą, której nie udało się odczytać. Funkcji w komisjach (przewodniczący, zastępca) uchwały nie podają, więc znamy tylko obecne.") }}</p>{% endcall %}
 </section>
 {% endif %}
 

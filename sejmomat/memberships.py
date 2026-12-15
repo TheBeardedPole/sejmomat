@@ -275,10 +275,13 @@ def parse(number, title, text):
 
 
 def _vote_of_print(votings):
-    """print number → the adopting vote (the last vote naming it in its title)."""
+    """print number → the adopting vote (the last vote naming it in its title, or in its topic when the title has
+    only "druk nr ...": vote 70-88 adopted print 3431, "głosowanie nad przyjęciem wniosku z druku 3431")."""
     out = {}
     for v in votings:
-        for num in re.findall(r"druk(?:u|i)? nr (\d+(?:-[A-Z])?)", v.get("title") or ""):
+        named = re.findall(r"druk(?:u|i)? nr (\d+(?:-[A-Z])?)", v.get("title") or "")
+        named += re.findall(r"z druku (?:nr )?(\d+(?:-[A-Z])?)", v.get("topic") or "")
+        for num in named:
             out[num] = v
     return out
 
