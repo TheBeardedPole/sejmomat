@@ -1,5 +1,5 @@
 {
-  "_about": "Wsparcie miesięczne (zł) pokazywane w okienku wsparcia (static/app.js). Zmień 'monthly' i wypchnij: strona pokaże nową kwotę w ciągu minuty, bez przebudowy.",
-  "monthly": 100,
-  "updated": "2026-10-28"
+  "_about": "Wsparcie w bieżącym miesiącu (zł), pokazywane w okienku wsparcia (static/app.js). Zmień 'monthly' i 'updated' (RRRR-MM-DD) i wypchnij: nowa kwota jest na stronie w ciągu minuty, bez przebudowy. Kwota liczy się tylko w miesiącu daty 'updated': od 1. dnia następnego miesiąca strona pokazuje 0 zł, dopóki ktoś jej nie zmieni.",
+  "monthly": 450,
+  "updated": "2026-12-15"
 }
