@@ -27,7 +27,9 @@ it and where things stand. Keep it free of personal data.
   theme, opened in headless Chrome: no script error, no file of the site's own missing; other hosts cut off).
   update.yml also runs `check_data.py --against` the published site before uploading: nothing readers see may
   disappear, MPs in office move by at most 3, no club by more than 5. A real large change (a club splitting) goes up
-  with a manual run with "skip_data_check". Jobs that check out
+  with a manual run with "skip_data_check". The VPS pipeline (`tools/vps/site.sh`) runs the same check before its lasting copy;
+  a failed commit is not rebuilt until the next one, and `touch /var/lib/sejmomat/site/skip-data-check` skips the
+  comparison once. Jobs that check out
   only part of the repository (social, social-video, assets, update's check) are run that way by
   `tests/test_workflows.py`: only their paths, no installed packages, no network; a new `python3 -m sejmomat.…` command
   in such a job must be added to its COMMANDS. `tests/test_server.py` runs `server/*.php` in PHP's built-in server against a
