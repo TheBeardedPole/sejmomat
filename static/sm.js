@@ -85,21 +85,45 @@
    */
   const count = (n, forms) => fill(plural(n, forms), { n });
 
-  /** @type {typeof globalThis.SM} */
+  // static/, where this file is: logos are found from here, so a page's language (en/) does not matter
+  const me = typeof document !== "undefined" ? /** @type {HTMLScriptElement | null} */ (document.currentScript) : null;
+  const STATIC = me?.src ? new URL(".", me.src).href : "";
+
   /**
    * A club's logo as a small square before its name, as the club_logo macro writes it (templates/_macros.html), or
    * null for a club without one (sejmomat/clubs.py LOGOS, through window.SM_CLUBS).
    * @param {string} club
-   * @param {string} base the site's root as the page has it ("", "../")
    * @returns {HTMLImageElement | null}
    */
-  function clubLogo(club, base) {
-    const src = /** @type {any} */ (root).SM_CLUBS?.logo(club);
-    if (!src) return null;
-    return el("img", { className: "club-logo", src: `${base}static/${src}`, alt: "", width: 18, height: 18, loading: "lazy", decoding: "async" });
+  function clubLogo(club) {
+    const C = /** @type {any} */ (root).SM_CLUBS;
+    const src = C?.logo(club);
+    if (!src || !STATIC) return null;
+    return el("img", { className: C.logoClass(club), src: STATIC + src, alt: "", width: 22, height: 22, loading: "lazy", decoding: "async" });
   }
 
-  const SM = { el, json, fold, plural, fill, count, clubLogo };
+  /**
+   * A club's name with its logo before it, linked to the club's page unless `link` is false or it has none: the
+   * club_link macro's markup. Every club name a script shows goes through here, so each carries its logo the same
+   * way; text that cannot hold a picture (a title, an <option>, a canvas) uses the name alone.
+   * @param {string} club the club's id
+   * @param {string} base the root the page links its pages from ("../", "../en/"), for the club's page
+   * @param {{ label?: string, link?: boolean, frag?: string, className?: string }} [opts] label: the name to show
+   *   (default the club's own, "Rozwój Plus"); frag: an anchor on its page ("#wystapienia")
+   * @returns {HTMLElement}
+   */
+  function clubName(club, base, opts = {}) {
+    const C = /** @type {any} */ (root).SM_CLUBS;
+    const text = opts.label ?? (C ? C.label(club) : club);
+    const linked = opts.link !== false && C && C.isClub(club);
+    const cls = ["club-name", opts.className].filter(Boolean).join(" ");
+    return linked
+      ? el("a", { className: cls, href: `${base}klub/${C.slug(club)}.html${opts.frag || ""}` }, clubLogo(club), text)
+      : el("span", { className: cls }, clubLogo(club), text);
+  }
+
+  /** @type {typeof globalThis.SM} */
+  const SM = { el, json, fold, plural, fill, count, clubLogo, clubName };
   if (typeof module !== "undefined" && module.exports) module.exports = SM;
   else root.SM = SM;
 })(typeof window !== "undefined" ? window : globalThis);

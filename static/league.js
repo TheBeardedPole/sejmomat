@@ -150,7 +150,7 @@
       el("span", { className: "liga-pos", textContent: L.posNames[pos] }),
       el("div", { className: "liga-who" }, photo, el("div", {},
         el("a", { href: `${SITE}posel/${s.mp}.html`, textContent: nameOf(s.mp) }),
-        el("span", { className: "muted small", textContent: `${clubName(clubOf(s.mp))} · ${mln(price(s.mp, posIndex))}${f !== undefined ? ` · ${L.form} ${String(f).replace(".", L.decimal)}` : ""}` }))),
+        el("span", { className: "muted small" }, SM.clubLogo(clubOf(s.mp)), `${clubName(clubOf(s.mp))} · ${mln(price(s.mp, posIndex))}${f !== undefined ? ` · ${L.form} ${String(f).replace(".", L.decimal)}` : ""}`))),
       el("div", { className: "liga-slot-acts" }, cap, change));
   };
 
@@ -186,14 +186,14 @@
     if (pts) {   // read only: name, club, the points they made (doubled for the captain)
       node.append(el("div", { className: "liga-seat-main", title: `${nameOf(s.mp)} · ${clubName(clubOf(s.mp))}` },
         photo, el("strong", { textContent: surname(nameOf(s.mp)) }),
-        el("span", { className: "liga-seat-meta", textContent: clubName(clubOf(s.mp)) }),
+        el("span", { className: "liga-seat-meta" }, SM.clubLogo(clubOf(s.mp)), clubName(clubOf(s.mp))),
         el("span", { className: "liga-seat-pts", textContent: `${pts[i]} ${L.pts}` }), label));
       if (captain) node.append(el("span", { className: "liga-seat-cap on", textContent: "C", title: L.isCaptain, ariaLabel: L.isCaptain }));
       return node;
     }
     const main = el("button", { type: "button", className: "liga-seat-main", disabled: !open, title: `${nameOf(s.mp)} · ${clubName(clubOf(s.mp))} · ${L.change}` },
       photo, el("strong", { textContent: surname(nameOf(s.mp)) }),
-      el("span", { className: "liga-seat-meta", textContent: `${clubName(clubOf(s.mp))} · ${fmt(price(s.mp, posIndex))}` }), label);
+      el("span", { className: "liga-seat-meta" }, SM.clubLogo(clubOf(s.mp)), `${clubName(clubOf(s.mp))} · ${fmt(price(s.mp, posIndex))}`), label);
     main.addEventListener("click", () => picker(i, posIndex));
     const cap = el("button", { type: "button", className: `liga-seat-cap${captain ? " on" : ""}`, textContent: "C", disabled: !open,
       title: captain ? L.isCaptain : L.makeCaptain, ariaLabel: `${captain ? L.isCaptain : L.makeCaptain}: ${nameOf(s.mp)}` });
@@ -344,7 +344,7 @@
         const why = whyNot(mp);
         const f = formOf(mp, posIndex);
         const b = el("button", { type: "button", className: "liga-row", disabled: !!why },
-          el("span", { className: "liga-row-name" }, el("strong", { textContent: nameOf(mp) }), el("span", { className: "muted small", textContent: clubName(club) })),
+          el("span", { className: "liga-row-name" }, el("strong", { textContent: nameOf(mp) }), el("span", { className: "muted small" }, SM.clubLogo(club), clubName(club))),
           el("span", { className: "num small", textContent: f !== undefined ? String(f).replace(".", L.decimal) : "—" }),
           el("span", { className: "num", textContent: mln(cost) }),
           why ? el("span", { className: "liga-why small", textContent: why }) : null);

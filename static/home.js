@@ -794,7 +794,7 @@ if (typeof document !== "undefined") (() => {
     // "KO · okręg Koszalin": the club and the constituency linked to their pages (klub/X.html, okreg/N.html);
     // independents have no page
     const club = m.club && m.club !== "niez."
-      ? link(`${ROOT}klub/${SM_CLUBS.slug(m.club)}.html`, m.clubName || m.club)
+      ? SM.clubName(m.club, ROOT, { label: m.clubName || m.club })
       : L.independent;
     const where = m.districtNum
       ? [club, " · ", link(`${ROOT}okreg/${m.districtNum}.html`, `${L.district} ${m.district || m.districtNum}`)]
@@ -1084,7 +1084,7 @@ if (typeof document !== "undefined") (() => {
       const tm = mine.filter((id) => plan.active[id]?.[mp]);
       const v = VIEWS.find((x) => x[0] === view);
       const lines = [el("strong", { textContent: m[0] }),
-        el("span", { className: "muted", textContent: [m[1] === "niez." ? L.independent : m[2], m[3] && `${L.district} ${m[3]}`].filter(Boolean).join(" · ") })];
+        el("span", { className: "muted" }, m[1] === "niez." ? L.independent : SM.clubName(m[1], ROOT, { label: m[2], link: false }), m[3] && ` · ${L.district} ${m[3]}`)];
       if (v[2] !== undefined) lines.push(el("span", { className: "sala-tip-fig", textContent: `${v[1]}: ${v[3](m[v[2]])}${view === "rebels" ? ` (${m[7]})` : ""}` }));
       if (view === "professions") lines.push(el("span", { className: "sala-tip-fig", textContent: `${L.salaProfession}: ${m[10] || L.salaNoProfession}` }));
       if (view === "education") {

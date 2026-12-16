@@ -59,8 +59,9 @@ console.log(JSON.stringify({label: C.label("RozwojPlus"), side: ["KO", "PiS", "n
 
 def test_logos():
     # every logo named is in static/logos, made from a source in tools/logos/src; an earlier id uses its club's
-    for club, name in clubs.LOGOS.items():
-        assert (clubs.STATIC / "logos" / name).exists(), f"{name}: run python tools/logos/make.py"
+    for club, info in clubs.LOGOS.items():
+        assert (clubs.STATIC / "logos" / info["file"]).exists(), f"{info['file']}: run python tools/logos/make.py"
+        assert set(info.get("tile", [])) <= {"light", "dark"}
         assert any((clubs.ROOT / "tools" / "logos" / "src").glob(f"{club}.*")), club
     assert clubs.logo("KO") == "logos/KO.svg"
     assert clubs.logo("Polska2050-TD") == clubs.logo("Polska2050")

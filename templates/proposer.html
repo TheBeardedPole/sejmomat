@@ -1,12 +1,13 @@
 {% extends "base.html" %}
 {% from "_macros.html" import crumbs, result_badge %}
+{% from "_macros.html" import club_link, club_names, club_logo %}
 {% set shown = name | who %}
 {% set n_adopted = votes | selectattr("outcome_class", "equalto", "adopted") | list | length %}
 {% block title %}{{ _("Poprawki i wnioski zgłoszone przez") }}: {{ clubs.get(name, shown) }}{% endblock %}
 {% block description %}{{ _("Poprawki i wnioski zgłoszone przez") }} {{ clubs.get(name, shown) }}: {{ votes | length }} {{ _("głosowań") }}, {{ n_adopted }} {{ _("przyjęte") }}.{% endblock %}
 {% block content %}
 {{ crumbs(root, [(root ~ "poprawki.html", _("Poprawki"))] + ([(root ~ "klub/" ~ club_slug(name) ~ ".html", name | club_label)] if name in clubs and name not in ("niez.", "?") else []), _("Zgłoszone poprawki")) }}
-<h1>{{ _("Poprawki i wnioski zgłoszone przez") }}: {{ clubs.get(name, shown) }}</h1>
+<h1>{{ _("Poprawki i wnioski zgłoszone przez") }}: {{ club_logo(name, root) }}{{ clubs.get(name, shown) }}</h1>
 {% set here = name %}{% include "_amend_nav.html" %}
 <div class="grid">
   <div class="card stat"><b>{{ votes | length }}</b>{{ _("głosowane") }}</div>

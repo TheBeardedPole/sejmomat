@@ -1496,14 +1496,24 @@ details.how .how-body p:last-child { margin-bottom: 0; }
 .dmap-powiat:hover { fill: color-mix(in oklab, var(--accent) 55%, var(--surface)); }
 .dmap-outline { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; pointer-events: none; }
 
-/* Club logos (the club_logo macro in templates/_macros.html, SM_CLUBS.logo in scripts; files made by
-   tools/logos/make.py): a square on a white rounded tile, as most logos are drawn for white, so they read the same in
-   every theme. Small before a club's name, large beside the club page's heading. */
-.club-logo { display: inline-block; width: 1.15em; height: 1.15em; padding: .12em; margin-right: .35em; box-sizing: border-box;
-  vertical-align: -.22em; object-fit: contain; background: #fff; border-radius: 22%; box-shadow: 0 0 0 1px rgba(0, 0, 0, .1); }
-a.club-name { white-space: nowrap; }
+/* Club logos (the club_logo macro in templates/_macros.html, SM.clubLogo in scripts; files and index.json made by
+   tools/logos/make.py). Each mark stands on the page by itself, cropped to fill its square and sized to the text beside
+   it, so their own colours and shapes tell them apart. One that does not stand out from a theme's page (make.py measures
+   it: PiS's navy on dark, Polska 2050's yellow on light) sits on a tile in that theme only: .tile-dark / .tile-light. */
+.club-logo { display: inline-block; width: 1.4em; height: 1.4em; margin-right: .3em; box-sizing: border-box;
+  vertical-align: -.36em; object-fit: contain; border-radius: 22%; }
+.club-name { white-space: nowrap; }
+:root { --logo-tile-dark: transparent; --logo-tile-light: #26262b; --logo-pad-dark: 0; --logo-pad-light: .14em; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --logo-tile-dark: #fff; --logo-tile-light: transparent; --logo-pad-dark: .14em; --logo-pad-light: 0; } }
+:root[data-theme="dark"] { --logo-tile-dark: #fff; --logo-tile-light: transparent; --logo-pad-dark: .14em; --logo-pad-light: 0; }
+.club-logo.tile-dark { background: var(--logo-tile-dark); padding: var(--logo-pad-dark); }
+.club-logo.tile-light { background: var(--logo-tile-light); padding: var(--logo-pad-light); }
 .club-head { display: flex; align-items: center; gap: 16px; margin-bottom: 4px; }
 .club-head h1 { margin-bottom: 2px; }
 .club-head p { margin-top: 0; }
-.club-logo.club-logo-l { width: 64px; height: 64px; padding: 6px; margin: 0; flex: none; border-radius: 14px; }
-@media (max-width: 600px) { .club-logo.club-logo-l { width: 48px; height: 48px; padding: 4px; border-radius: 11px; } }
+.club-logo.club-logo-l { width: 64px; height: 64px; margin: 0; flex: none; border-radius: 14px; }
+/* the large one's tile is padded in proportion: .14em of the page's text, times 3.5 (about 7px), only where it shows */
+.club-logo.club-logo-l.tile-dark { padding: calc(var(--logo-pad-dark) * 3.5); }
+.club-logo.club-logo-l.tile-light { padding: calc(var(--logo-pad-light) * 3.5); }
+@media (max-width: 600px) { .club-logo.club-logo-l { width: 48px; height: 48px; border-radius: 11px; } }

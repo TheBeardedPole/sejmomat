@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_macros.html" import how, club_link %}
+{% from "_macros.html" import club_link, club_names, club_logo %}
 {% from "_macros.html" import crumbs %}
 {% from "_tabs.html" import bar as tab_bar with context %}
 {% from "_committees.html" import assets, meeting with context %}
@@ -69,7 +70,7 @@
   {% for r, start, end in c.former %}
   <tr>
     <td data-v="{{ r.mp.firstLastName.split()[-1] }}"><a href="{{ root }}posel/{{ r.mp.id }}.html">{{ r.mp.firstLastName }}</a></td>
-    <td>{{ r.mp.club | club_label }}</td>
+    <td>{{ club_link(r.mp.club, root) }}</td>
     <td data-v="{{ start or '' }}" style="white-space:nowrap">{% if start %}{{ start | date_pl }}{% endif %}</td>
     <td data-v="{{ end or '9999' }}" style="white-space:nowrap">{% if end %}{{ end | date_pl }}{% else %}<span class="muted">{{ _("bez uchwały") }}</span>{% endif %}</td>
   </tr>

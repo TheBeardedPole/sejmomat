@@ -95,7 +95,7 @@
         el("p", { className: "speech-head" }, [el("strong", {}, [who]),
           // independents have no club page
           s.club ? [" ", NO_CLUB.has(s.club) ? el("span", { className: "muted", textContent: `(${s.club})` })
-            : el("a", { className: "muted", href: clubPage(s.club), textContent: `(${clubLabel(s.club)})` })] : null,
+            : el("span", { className: "muted" }, "(", SM.clubName(s.club, root, { frag: "#wystapienia" }), ")")] : null,
           ...meta].flat()),
         el("p", { className: "speech-stage", lang: "pl" }, [`${dateText(s.date)} · ${s.topic}`]),
         body, actions, media,

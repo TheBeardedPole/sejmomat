@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "_section_nav.html" import section_nav with context %}
 {% from "_macros.html" import how %}
+{% from "_macros.html" import club_link, club_names, club_logo %}
 {% from "_macros.html" import crumbs %}
 {% set groups = pending_amendments %}
 {% set n_items = groups | sum(attribute="items", start=[]) | length %}
@@ -37,7 +38,7 @@
     <ol>
       {% for it in g["items"] %}{% set id = anchor(g.kind, it.number) %}
       <li>
-        <div class="head"><a href="{{ root }}druk/{{ g.print }}.html#{{ id }}">{{ _(KIND_LABEL[g.kind]) }} {{ _("nr") }} {{ it.number }}</a>{% if it.authors %} · {{ it.authors | join(", ") | club_label }}{% endif %}{% if it.recommendation %} · {{ _("rekomendacja komisji") }}: <strong>{{ _(it.recommendation) }}</strong>{% endif %}</div>
+        <div class="head"><a href="{{ root }}druk/{{ g.print }}.html#{{ id }}">{{ _(KIND_LABEL[g.kind]) }} {{ _("nr") }} {{ it.number }}</a>{% if it.authors %} · {{ club_names(it.authors, root) }}{% endif %}{% if it.recommendation %} · {{ _("rekomendacja komisji") }}: <strong>{{ _(it.recommendation) }}</strong>{% endif %}</div>
         <p class="text" lang="pl">{{ it.text | truncate(400) }}</p>
       </li>
       {% endfor %}

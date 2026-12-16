@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_macros.html" import result_badge, counts, law_changes, bill_diff, crumbs, osr_sections, how %}
+{% from "_macros.html" import club_link, club_names, club_logo %}
 {% block title %}{{ _("Druk nr") }} {{ num }}: {{ (meta.title or "") | truncate(90) }}{% endblock %}
 {% block description %}{{ _("Druk nr") }} {{ num }}{% if meta.documentDate %} ({{ meta.documentDate | date_pl }}){% endif %}: {{ meta.title }}{% endblock %}
 {% block main_attrs %} data-pagefind-body{% endblock %}
@@ -35,7 +36,7 @@
 <div class="card amendment{% if it.recommendation %} rec-{{ it.recommendation }}{% endif %}" id="{{ id }}">
   <h3 style="margin-top:0"><a href="#{{ id }}">{{ _(KIND_LABEL[kind]) }} {{ _("nr") }} {{ it.number }}</a></h3>
   <p class="muted">
-    {% if it.authors %}{{ _("Zgłaszający") }}: {{ it.authors | join(", ") | club_label }}{% endif %}
+    {% if it.authors %}{{ _("Zgłaszający") }}: {{ club_names(it.authors, root) }}{% endif %}
     {% if it.recommendation %} · {{ _("rekomendacja komisji") }}: <strong>{{ _(it.recommendation) }}</strong>{% endif %}
   </p>
   <div class="text" lang="pl">{{ it.text }}</div>

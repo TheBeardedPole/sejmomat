@@ -9,7 +9,7 @@
 //   opts.state: Map mp -> "Y" | "N" | "A" | "X" | "?" (? = not set yet, predictions)
 //   opts.was:   Map mp -> the starting choice (the real vote; marked when changed), optional
 //   opts.voters: ids to draw (default: every seat's MP)
-//   opts.info(mp) -> { name, club, extra } for the tooltip; opts.disabled(mp) -> bool
+//   opts.info(mp) -> { name, club, clubId, extra } for the tooltip (clubId: the logo); opts.disabled(mp) -> bool
 //   opts.onSet(mp, code | null): null = back to the start; opts.labels: { Y, N, A, X, "?", reset, close }
 (() => {
   const NS = "http://www.w3.org/2000/svg";
@@ -70,7 +70,9 @@
     const describe = (mp) => {
       const i = opts.info(mp) || {};
       const code = opts.state.get(mp);
-      return [i.name || `#${mp}`, [i.club, i.extra].filter(Boolean).join(" · "), L[code] || ""];
+      // the club with its logo (SM.clubLogo), then anything else the page adds (a faction)
+      const sub = i.club || i.extra ? [i.clubId && SM.clubLogo(i.clubId), [i.club, i.extra].filter(Boolean).join(" · ")] : null;
+      return [i.name || `#${mp}`, sub, L[code] || ""];
     };
     const place = (el, r) => {
       const b = r.getBoundingClientRect(), bb = box.getBoundingClientRect();
@@ -79,7 +81,7 @@
     };
     const showTip = (r) => {
       const mp = Number(r.dataset.mp), [name, sub, vote] = describe(mp);
-      const line = (text, cls) => text && Object.assign(document.createElement("span"), { textContent: text, className: cls });
+      const line = (text, cls) => text && SM.el("span", { className: cls }, text);
       tip.replaceChildren(SejmHall.card(mp, [Object.assign(document.createElement("b"), { textContent: name }),
         line(sub, "muted"), line(vote, "chamber-tip-vote")]));
       tip.hidden = false;

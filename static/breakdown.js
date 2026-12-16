@@ -63,7 +63,7 @@
         el("td", { className: "num", textContent: v.n }), voteCell(s, v), outcomeCell(v),
         el("td", { className: `v-${code}` }, [code === "X" ? flag(L.vote.X) : el("strong", { textContent: L.vote[code] })]),
         el("td", {}, [lineNode(club, line), " ",
-          el("a", { className: "muted", href: clubPage(club, s), textContent: `(${clubLabel(club)})` }), " ", rebel ? flag(L.rebel) : null]),
+          el("span", { className: "muted" }, "(", SM.clubName(club, root, { frag: `#posiedzenie-${s}` }), ")"), " ", rebel ? flag(L.rebel) : null]),
       ]));
     }
     if (!rows.length) return [el("p", { className: "muted", textContent: L.none })];

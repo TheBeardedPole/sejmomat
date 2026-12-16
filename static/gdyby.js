@@ -135,9 +135,9 @@
           row.hidden = !open.has(club);
           const name = club === "niez." ? L.indep : (CLUB[club] || club);
           const head = el("tr", { className: moved ? "changed" : "" },
-            el("td", {}, el("button", { type: "button", className: "club-toggle", textContent: name,
+            el("td", {}, el("button", { type: "button", className: "club-toggle",
               ariaExpanded: String(open.has(club)),
-              onclick: () => { open.has(club) ? open.delete(club) : open.add(club); draw(); } })),
+              onclick: () => { open.has(club) ? open.delete(club) : open.add(club); draw(); } }, SM.clubLogo(club), name)),
             el("td", {}, el("div", { className: "bar" }, ...["Y", "N", "A", "X"].map((k) =>
               el("span", { className: k, style: `width:${(ct[k] / total) * 100}%` })))),
             ...["Y", "N", "A", "X"].map((k) => {
@@ -185,7 +185,7 @@
       info: (mp) => {
         const f = factionOf(mp, clubOf.get(mp)), w = was.get(mp) === "X" ? L.why[why(mp)] : null;
         const c = clubOf.get(mp);
-        return { name: names[mp] || `#${mp}`, club: c === "niez." ? L.indep : (CLUB[c] || c), extra: [f && FACT.names[f], w].filter(Boolean).join(" · ") };
+        return { name: names[mp] || `#${mp}`, club: c === "niez." ? L.indep : (CLUB[c] || c), clubId: c, extra: [f && FACT.names[f], w].filter(Boolean).join(" · ") };
       },
       disabled: (mp) => why(mp) === "cannot" && was.get(mp) === "X",
       onSet: (mp, code) => { now.set(mp, code || was.get(mp)); draw(); },

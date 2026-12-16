@@ -70,17 +70,60 @@
     "Nowa_Lewica": "Lewica"
   },
   "LOGOS": {
-    "KO": "KO.svg",
-    "PiS": "PiS.svg",
-    "Lewica": "Lewica.svg",
-    "Polska2050": "Polska2050.svg",
-    "PSL-TD": "PSL-TD.svg",
-    "Razem": "Razem.png",
-    "RozwojPlus": "RozwojPlus.png",
-    "Konfederacja_KP": "Konfederacja_KP.png",
-    "Konfederacja": "Konfederacja.png",
-    "Demokracja": "Demokracja.png",
-    "Centrum": "Centrum.png"
+    "Centrum": {
+      "file": "Centrum.png",
+      "tile": [
+        "dark"
+      ]
+    },
+    "Demokracja": {
+      "file": "Demokracja.png"
+    },
+    "KO": {
+      "file": "KO.svg"
+    },
+    "Konfederacja": {
+      "file": "Konfederacja.png",
+      "tile": [
+        "light"
+      ]
+    },
+    "Konfederacja_KP": {
+      "file": "Konfederacja_KP.png"
+    },
+    "Lewica": {
+      "file": "Lewica.svg"
+    },
+    "PSL-TD": {
+      "file": "PSL-TD.svg",
+      "tile": [
+        "light"
+      ]
+    },
+    "PiS": {
+      "file": "PiS.svg",
+      "tile": [
+        "dark"
+      ]
+    },
+    "Polska2050": {
+      "file": "Polska2050.svg",
+      "tile": [
+        "light"
+      ]
+    },
+    "Razem": {
+      "file": "Razem.png",
+      "tile": [
+        "dark"
+      ]
+    },
+    "RozwojPlus": {
+      "file": "RozwojPlus.png",
+      "tile": [
+        "light"
+      ]
+    }
   }
 };
   // a club id as readers see it: "RozwojPlus" -> "Rozwój Plus"
@@ -95,7 +138,10 @@
   C.colourKey = (club) => { const c = C.SAME_COLOUR[club] || club; return c in C.COLOURS.light ? c : "other"; };
   C.colourVar = (club) => `var(--c-${C.colourKey(club)})`;
   // a club's logo as a path under static/ ("logos/KO.svg"), or null; ids in SAME_COLOUR use their club's
-  C.logo = (club) => { const n = C.LOGOS[club] || C.LOGOS[C.SAME_COLOUR[club]]; return n ? `logos/${n}` : null; };
+  C.logo = (club) => { const n = C.LOGOS[club] || C.LOGOS[C.SAME_COLOUR[club]]; return n ? `logos/${n.file}` : null; };
+  // its classes: "club-logo", plus "tile-dark" / "tile-light" for a theme whose page it needs a tile on
+  C.logoClass = (club) => { const n = C.LOGOS[club] || C.LOGOS[C.SAME_COLOUR[club]] || {};
+    return ["club-logo", ...(n.tile || []).map((t) => `tile-${t}`)].join(" "); };
   if (typeof module !== "undefined" && module.exports) module.exports = C;
   else root.SM_CLUBS = C;
 })(typeof window !== "undefined" ? window : globalThis);

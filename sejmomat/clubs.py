@@ -56,11 +56,11 @@ COLOURS = {
 # (model.merge_opening_ids).
 SAME_COLOUR = {"Polska2050-TD": "Polska2050", "PSL": "PSL-TD", "Nowa_Lewica": "Lewica"}
 
-# Club logos, squares made by tools/logos/make.py from tools/logos/src (sources and licences in
-# tools/logos/README.md), under static/logos/. Ids in SAME_COLOUR use their club's logo; a club not listed has none.
-LOGOS = {"KO": "KO.svg", "PiS": "PiS.svg", "Lewica": "Lewica.svg", "Polska2050": "Polska2050.svg", "PSL-TD": "PSL-TD.svg",
-         "Razem": "Razem.png", "RozwojPlus": "RozwojPlus.png", "Konfederacja_KP": "Konfederacja_KP.png",
-         "Konfederacja": "Konfederacja.png", "Demokracja": "Demokracja.png", "Centrum": "Centrum.png"}
+# Club logos: squares made by tools/logos/make.py from tools/logos/src (sources and licences in tools/logos/README.md),
+# under static/logos/, listed with what each needs in static/logos/index.json: {club: {"file", "tile": [themes]}},
+# "tile" naming the themes ("light", "dark") whose page the logo does not stand out from, where the site sets it on a
+# tile. Ids in SAME_COLOUR use their club's logo; a club not listed has none.
+LOGOS = json.loads((STATIC / "logos" / "index.json").read_text(encoding="utf-8"))
 
 # Clubs from left to right, for Sejmdle's "Zgadnij posła" (its hints say whether the MP sits to the left or
 # right; api_out writes it to api/v1/games.json as clubAxis). An editorial judgment, not data: adjust here. Clubs
@@ -103,8 +103,14 @@ def colour(club, theme="light"):
 
 def logo(club):
     """A club's logo as a path under static/ ("logos/KO.svg"), or None."""
-    name = LOGOS.get(club) or LOGOS.get(SAME_COLOUR.get(club))
-    return f"logos/{name}" if name else None
+    info = LOGOS.get(club) or LOGOS.get(SAME_COLOUR.get(club))
+    return f"logos/{info['file']}" if info else None
+
+
+def logo_class(club):
+    """The logo's classes: "club-logo", plus "tile-dark" / "tile-light" for a theme it needs a tile in."""
+    info = LOGOS.get(club) or LOGOS.get(SAME_COLOUR.get(club)) or {}
+    return " ".join(["club-logo"] + [f"tile-{t}" for t in info.get("tile", [])])
 
 
 # ---- the browser's copies (static/clubs.js, the block in static/style.css)
@@ -160,7 +166,10 @@ def js():
   C.colourKey = (club) => {{ const c = C.SAME_COLOUR[club] || club; return c in C.COLOURS.light ? c : "other"; }};
   C.colourVar = (club) => `var(--c-${{C.colourKey(club)}})`;
   // a club's logo as a path under static/ ("logos/KO.svg"), or null; ids in SAME_COLOUR use their club's
-  C.logo = (club) => {{ const n = C.LOGOS[club] || C.LOGOS[C.SAME_COLOUR[club]]; return n ? `logos/${{n}}` : null; }};
+  C.logo = (club) => {{ const n = C.LOGOS[club] || C.LOGOS[C.SAME_COLOUR[club]]; return n ? `logos/${{n.file}}` : null; }};
+  // its classes: "club-logo", plus "tile-dark" / "tile-light" for a theme whose page it needs a tile on
+  C.logoClass = (club) => {{ const n = C.LOGOS[club] || C.LOGOS[C.SAME_COLOUR[club]] || {{}};
+    return ["club-logo", ...(n.tile || []).map((t) => `tile-${{t}}`)].join(" "); }};
   if (typeof module !== "undefined" && module.exports) module.exports = C;
   else root.SM_CLUBS = C;
 }})(typeof window !== "undefined" ? window : globalThis);

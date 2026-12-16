@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "_section_nav.html" import section_nav with context %}
 {% from "_macros.html" import how, club_link %}
+{% from "_macros.html" import club_link, club_names, club_logo %}
 {% from "_macros.html" import result_badge, counts, crumbs, nil %}
 {% set S = voting_stats %}
 {% block title %}{{ _("Statystyki głosowań") }}{% endblock %}
@@ -40,7 +41,7 @@
   <thead><tr><th>{{ _("Klub") }}</th>{% for p in S.panels %}<th class="num">{{ p.label[0] if lang == "pl" else p.label[1] }}</th>{% endfor %}</tr></thead>
   <tbody>
   {% for c in clubs_seen | sort %}
-  <tr><th scope="row">{{ c | club_label }}</th>
+  <tr><th scope="row">{{ club_link(c, root) }}</th>
     {% for p in S.panels %}{% set v = p.cohesion.get(c) %}
     <td class="v"{% if v is not none %} style="background: rgba(var(--heat), {{ '%.2f' | format([0, (v - 0.85) / 0.15] | max * 0.5) }})"{% endif %}>{% if v is not none %}{{ v | pct }}{% else %}{{ nil() }}{% endif %}</td>
     {% endfor %}</tr>
@@ -51,10 +52,10 @@
 <h2>{{ _("Jak często kluby głosują tak samo") }}</h2>
 <p class="muted">{{ _("Odsetek głosowań kadencji, w których dwa kluby głosowały tak samo, czyli większość posłów każdego z nich wybrała to samo. Obecne kluby i koła.") }}</p>
 <div class="table-scroll"><table class="heat">
-  <thead><tr><th></th>{% for c in S.clubs %}<th class="num">{{ c | club_label }}</th>{% endfor %}</tr></thead>
+  <thead><tr><th></th>{% for c in S.clubs %}<th class="num">{{ club_link(c, root) }}</th>{% endfor %}</tr></thead>
   <tbody>
   {% for a in S.clubs %}
-  <tr><th scope="row">{{ a | club_label }}</th>
+  <tr><th scope="row">{{ club_link(a, root) }}</th>
     {% for b in S.clubs %}{% set v = 1 if a == b else S.agreement.get(a, {}).get(b) %}
     <td class="v"{% if v is not none and a != b %} style="background: rgba(var(--heat), {{ '%.2f' | format(v * 0.5) }})"{% endif %}>{% if a == b %}{{ nil() }}{% elif v is not none %}{{ v | pct }}{% else %}{{ nil() }}{% endif %}</td>
     {% endfor %}</tr>
