@@ -21,7 +21,13 @@ it and where things stand. Keep it free of personal data.
   `site/` with `python -m http.server` to look at it. CI runs Python 3.12.
 - **Checking changes:** `tests/` runs on every pull request (`.github/workflows/tests.yml`): `python -m pytest -q`,
   `node --test tests/*.test.js` and the type check below; a second job builds the whole site and runs
-  `tools/check_site.py` (every href, src and srcset on every page points at a file the build wrote). Jobs that check out
+  `tools/check_site.py` (every href, src and srcset on every page points at a file the build wrote),
+  `tools/check_data.py` (every vote's totals match its ballots and account for ~460 seats; sittings, votes and MPs
+  consistent) and `tools/check_pages.js` (a page of every kind, and the home and an MP page in each look and the dark
+  theme, opened in headless Chrome: no script error, no file of the site's own missing; other hosts cut off).
+  update.yml also runs `check_data.py --against` the published site before uploading: nothing readers see may
+  disappear, MPs in office move by at most 3, no club by more than 5. A real large change (a club splitting) goes up
+  with a manual run with "skip_data_check". Jobs that check out
   only part of the repository (social, social-video, assets, update's check) are run that way by
   `tests/test_workflows.py`: only their paths, no installed packages, no network; a new `python3 -m sejmomat.…` command
   in such a job must be added to its COMMANDS. Beyond them, what worked: Node scripts that `require()`
