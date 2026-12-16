@@ -53,37 +53,64 @@ jobs:
   # compares it with the published site); tools/check_pages.js: a page of every kind opened in Chrome without script
   # errors. Catches what the tests above cannot see, as they never
   # build: a template that fails to render, an address that leads nowhere (club logos on English pages, December 2026).
+  # A pull request that changes nothing the build reads (notes, tests, the server's PHP, the stream's and the VPS's
+  # tools: tools/ci_scope.py) passes at once without building; the job still runs and reports, so a required check
+  # never waits on it. Pushes to main always build.
   site:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2   # a pull request's merge commit and the base it is merged onto
+
+      - name: Does this change the site?
+        id: scope
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            build=$(git diff --name-only HEAD^1 HEAD | python3 tools/ci_scope.py) || build=true
+          else
+            build=true
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          if [ "$build" = false ]; then
+            echo "Nothing the build reads changed:"; git diff --name-only HEAD^1 HEAD | sed 's/^/  /'
+            echo "::notice title=Site not built::nothing this pull request changes is read by the build (tools/ci_scope.py)"
+          fi
 
       - uses: actions/setup-python@v5
+        if: steps.scope.outputs.build == 'true'
         with:
           python-version: "3.12"
           cache: pip
 
       - uses: actions/setup-node@v4
+        if: steps.scope.outputs.build == 'true'
         with:
           node-version: "22"
 
       - name: Install the font the images are drawn in
+        if: steps.scope.outputs.build == 'true'
         run: sudo apt-get update && sudo apt-get install -y fonts-noto-core
 
       - run: pip install -r requirements.txt
+        if: steps.scope.outputs.build == 'true'
 
       - name: Build the site
+        if: steps.scope.outputs.build == 'true'
         run: python -m sejmomat build
 
       - name: Check every page's links and files
+        if: steps.scope.outputs.build == 'true'
         run: python tools/check_site.py site
 
       - name: Check the data holds together
+        if: steps.scope.outputs.build == 'true'
         run: python tools/check_data.py site
 
       # puppeteer-core only for this step, outside the repository (which has no package.json); the runner's Chrome
       - name: Open every kind of page in Chrome, failing on script errors
+        if: steps.scope.outputs.build == 'true'
         run: |
           npm install --prefix "$RUNNER_TEMP/pp" --no-audit --no-fund puppeteer-core@23
           NODE_PATH="$RUNNER_TEMP/pp/node_modules" node tools/check_pages.js site
