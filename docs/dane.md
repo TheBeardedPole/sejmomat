@@ -91,8 +91,6 @@ A complete picture: these are the costs of the switch.
 - **Going back in time is limited to the backups.** GitHub keeps every version of the data for good; the database
   keeps the current one, and the backups reach back a week day by day and further month by month.
 - **Our server becomes the only place the site can be updated from.** GitHub can no longer rebuild it as a fallback.
-- **Building the site on a laptop needs a copy of the database** downloaded from the server. Someone without access
-  to the server can only work with the small sample.
 - **A mistake that only shows with the real data is found after a change is merged,** not before (it still never
   reaches readers).
 - **Keeping the data safe becomes our job.** If the server's disk failed without a backup, some data would take hours
@@ -112,6 +110,7 @@ A complete picture: these are the costs of the switch.
 | **The register of people's page addresses stays on GitHub** and is loaded into the database | Each person's address is given once and must never change; it is our decision, not the Sejm's data, and GitHub keeps its full history. |
 | **Text we write ourselves stays on GitHub**: AI summaries, Kompas questions, party groupings, the seating plan and similar | It is small, and it is approved by reviewing changes on GitHub (the Discord bot's "Opublikuj" works this way). Moving it would lose that. |
 | **Data collected once by hand stays on GitHub**: MPs' education, consultation results | It is small and cannot be downloaded again automatically, so GitHub is its safest copy. |
+| **A fresh copy of the code fetches only the last few sittings**; commands fetch more by period or term | The code is the source of sejmomat.pl, not a kit for setting up copies. A small start takes minutes; the full history (most of a day from the Sejm) is fetched only on our server, or by whoever asks for it. |
 | **The site is built only on our server** | It is the only place the data will be. |
 | **Proposed changes are checked on a small sample of the data**, and the full checks run on the server before every upload | The checks on GitHub become fast (seconds instead of minutes). A mistake that only shows with the real data is still stopped before readers see it, though it is found after a change is merged rather than before. |
 | **The site keeps publishing its data for others** (`api.html`, and the files the pages load) | The pages need these files to work, and the open API is one of the site's features. It only offers what the pages already show, not the full texts. |
@@ -187,7 +186,7 @@ either way.
 - one writer (the fetch in `site.sh`) and a few readers (the build, the stream, local tools on the VPS), which WAL
   handles without blocking;
 - no server to run, secure or upgrade beside the stream; a backup is a file (`sqlite3 .backup`);
-- the same file can be copied to a laptop to build or investigate locally.
+- a copy of the file is the live site's exact data, to look into a problem readers saw.
 
 PostgreSQL would be the choice if something on another machine had to query it live, or if several processes wrote
 at once. Neither is planned; moving from SQLite to PostgreSQL later is a contained change behind the data layer (3).
@@ -195,8 +194,20 @@ at once. Neither is planned; moving from SQLite to PostgreSQL later is a contain
 **Contents.** One table per kind of record (sittings, votes, ballots, MPs, clubs and memberships, prints and their
 text, processes, acts, speeches, committees and meetings, questions, vetoes), with the term in every key, as
 `docs/kadencje.md` requires. Long texts (prints, acts, transcripts) as text columns. The structure lives in the
-repository (`sejmomat/schema.sql` and numbered migrations), so the site can be set up on another server from
-the repository and a fresh fetch.
+repository (`sejmomat/schema.sql` and numbered migrations).
+
+**Fetching by period.** The repository is the source of sejmomat.pl, not a kit for setting up copies of it, so a
+fresh checkout does not fetch the whole history. Today `python -m sejmomat fetch` takes no options; it gains them:
+
+- `python -m sejmomat fetch`: what is due, as now. On an empty database: the current term's MPs and clubs and its
+  last 2 sittings, with their votes, prints, speeches and agendas (minutes, not hours).
+- `--sittings 68-71`, `--since 2026-11-01`, `--until …`: a period, with what belongs to it (votes, prints voted on,
+  transcripts of its days, committee meetings in it, questions asked in it).
+- `--only votes,prints,speeches,committees,questions,acts,vetoes`: some kinds only.
+- `--term 9`: another term, the same way; the import of the earlier terms is this command.
+
+Each run records what it covered, so a later run fills the gaps without fetching anything twice, and the whole
+history is fetched only on the server (and by anyone who asks for it).
 
 **What it adds over the JSON files.**
 
@@ -287,7 +298,6 @@ ask for only what it needs, which is what keeps memory in hand once several term
   counts (rows added and changed per table); comparing two backups answers anything more.
 - **History only as deep as the backups** (7 daily, then monthly), against git's every version.
 - **One machine:** builds only on the VPS; no GitHub fallback. Readers keep the last upload while it is down.
-- **Local builds need the database** copied from the VPS (SSH access); contributors without it build the sample.
 - **Pull requests checked on the sample:** a break that only real data shows is caught by `site.sh` before upload,
   after the merge.
 - **Backups are now essential** (2): OCR'd prints and vetoes, the committee check (5.5 hours) and the transcripts are
@@ -305,8 +315,9 @@ Each stage leaves the site working and is checked before the next.
 
 1. **Readers' data to MySQL** (5). Independent; checked by `tests/test_server.py`.
 2. **The data layer** reading the JSON files (3). Checked by building before and after: no file differs.
-3. **The database:** schema, an import from `data/`, `site.sh` fetching into it, the data layer reading it. Checked
-   the same way; the stream switched to it on a day with no sitting.
+3. **The database:** schema, an import from `data/`, `fetch` writing into it (with periods and the limited first
+   fetch), `site.sh` using it, the data layer reading it. Checked the same way; the stream switched to it on a day
+   with no sitting.
 4. **Sample dataset and tests** (4): tests and the pull requests' site job on the sample, the full checks in
    `site.sh`.
 5. **The switch:** `update.yml` retired, the social posting on the VPS, the fetched files removed from `data/` and
