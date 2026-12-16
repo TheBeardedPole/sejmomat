@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_macros.html" import how, crumbs %}
+{% from "_macros.html" import club_link, club_names, club_logo %}
 {% from "_section_nav.html" import section_nav with context %}
 {# Co gdyby? (sejmomat/absences.py; the address stays gdyby-wszyscy-byli.html, links to it are out): votes the MPs who did not vote would have turned, the
    closest votes, and a simulator (static/gdyby.js) that loads any of them. #}
@@ -96,7 +97,7 @@
     <td data-v="{{ v.date }}"><a href="{{ vote_url(v, root) }}">{{ v.date[:10] | date_pl }}</a></td>
     <td lang="pl">{{ v.agenda or v.title }}{% if v.topic %} <span class="muted">· {{ v.topic | trim(".") }}</span>{% endif %}
       <div class="who"><span class="muted">{{ who_label }}:</span>
-        {% for club, n in d.clubs | dictsort(by="value", reverse=true) %}{{ _("niezrzeszeni") if club == "niez." else club_short(club) }} {{ n }}{{ ", " if not loop.last }}{% endfor %}
+        {% for club, n in d.clubs | dictsort(by="value", reverse=true) %}{{ club_link(club, root, _("niezrzeszeni") if club == "niez." else club_short(club)) }} {{ n }}{{ ", " if not loop.last }}{% endfor %}
       {% if d.mps %}<details><summary>{{ d.mps | length }} {{ d.mps | length | plural(_("poseł, którego klub głosował przeciw wynikowi"), _("posłów, których klub głosował przeciw wynikowi"), _("posłów, których klub głosował przeciw wynikowi")) }}</summary>
         <ul>{% for mp in d.mps %}{% set r = mp_by_id.get(mp) %}<li>{% if r %}<a href="{{ root }}posel/{{ mp }}.html">{{ r.mp.firstLastName }}</a>{% else %}#{{ mp }}{% endif %}</li>{% endfor %}</ul></details>{% endif %}</div></td>
     <td class="res">{{ v.outcome or (_("przyjęto") if d.actual else _("odrzucono")) }}<br><span class="muted">{{ v.yes }} : {{ v.no }} : {{ v.abstain }}</span></td>
@@ -128,7 +129,7 @@
   <thead><tr><th>{{ _("Poseł") }}</th><th>{{ _("Klub") }}</th><th class="num">{{ _("na sali, bez głosu") }}</th><th class="num">{{ _("nieobecności") }}</th></tr></thead>
   <tbody>
   {% for r in (sitting_now | sort(attribute="in_hall", reverse=true))[:20] %}
-  <tr><td><a href="{{ root }}posel/{{ r.mp.id }}.html">{{ r.mp.firstLastName }}</a></td><td>{{ club_short(r.mp.club or "niez.") }}</td>
+  <tr><td><a href="{{ root }}posel/{{ r.mp.id }}.html">{{ r.mp.firstLastName }}</a></td><td>{{ club_link(r.mp.club or "niez.", root, club_short(r.mp.club or "niez.")) }}</td>
     <td class="num">{{ r.in_hall }}</td><td class="num">{{ r.absent }}</td></tr>
   {% endfor %}
   </tbody>
@@ -138,13 +139,13 @@
 <h2 id="frakcje">{{ _("Frakcje w klubach") }}</h2>
 {% set top = facs | sort(attribute="rate", reverse=true) | first %}
 <p>{{ _("Jak często grupy posłów z jednej partii, obecnej lub dawnej, głosowały inaczej niż reszta ich klubu. Najczęściej:") }}
-  {{ top.name }} ({{ club_short(top.club) }}), {{ "%.1f" | format(top.rate * 100) | replace(".", ",") }}% {{ _("jej głosowań") }}.
+  {{ top.name }} ({{ club_link(top.club, root, club_short(top.club)) }}), {{ "%.1f" | format(top.rate * 100) | replace(".", ",") }}% {{ _("jej głosowań") }}.
   {{ _("W symulatorze każdą frakcję można przestawić osobno.") }} <a href="{{ root }}metodologia.html#co-gdyby">{{ _("Więcej w metodologii") }}</a></p>
 <div class="table-scroll"><table class="fac-table">
   <thead><tr><th>{{ _("Klub") }}</th><th>{{ _("Frakcja") }}</th><th class="num">{{ _("posłów") }}</th><th class="num">{{ _("głosowań") }}</th><th class="num">{{ _("inaczej niż reszta klubu") }}</th></tr></thead>
   <tbody>
   {% for f in facs | sort(attribute="rate", reverse=true) %}
-  <tr><td>{{ club_short(f.club) }}</td>
+  <tr><td>{{ club_link(f.club, root, club_short(f.club)) }}</td>
     <td><b>{{ f.name }}</b> <a class="muted" href="{{ f.source }}" rel="noopener">{{ _("źródło") }}</a><br><span class="muted">{{ f.about }}</span>
       {% if f.examples %}<details><summary>{{ _("Ostatnie głosowania inaczej niż reszta") }}</summary><ul>
       {% for e in f.examples %}<li><a href="{{ vote_url(e, root) }}">{{ e.date }} · {{ e.title }}</a>

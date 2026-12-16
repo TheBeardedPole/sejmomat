@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_macros.html" import how %}
+{% from "_macros.html" import club_link, club_names, club_logo %}
 {% from "_macros.html" import vote_row, print_link, tag_chips, crumbs %}
 {% from "_tabs.html" import bar as tab_bar with context %}
 {% from "_cards.html" import new_votes with context %}
@@ -12,7 +13,7 @@
 {% if live %}{{ new_votes(sitting, votings[-1].votingNumber, upcoming.dates if upcoming and upcoming.number == sitting else []) }}{% endif %}
 <p class="muted">{% if live %}<span data-live-count data-base="{{ votings | length }}">{{ votings | length }}</span>{% else %}{{ votings | length }}{% endif %} {{ _("głosowań") }} · {{ votings[0].date | date_pl }}{% if live %} – <span data-live-last>{{ votings[-1].date | date_pl }}</span>{% elif votings[-1].date[:10] != votings[0].date[:10] %} – {{ votings[-1].date | date_pl }}{% endif %}</p>
 <p>{{ _("Jak głosowały kluby i ich posłowie na tym posiedzeniu") }}:
-  {% for c in club_rows if c.id in sitting_clubs %}<a href="{{ root }}klub/{{ c.slug }}.html#posiedzenie-{{ sitting }}">{{ c.id | club_label }}</a>{{ " · " if not loop.last }}{% endfor %}</p>
+  {% for c in club_rows if c.id in sitting_clubs %}{{ club_link(c.id, root, frag="#posiedzenie-" ~ sitting) }}{{ " · " if not loop.last }}{% endfor %}</p>
 
 {% if agenda %}
 {% set tabs = [("glosowania", _("Głosowania"), votings | length), ("porzadek", _("Porządek obrad"), agenda.groups | sum(attribute="items", start=[]) | length)] %}

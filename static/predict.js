@@ -89,7 +89,7 @@
         el("button", { type: "button", className: "btn2", textContent: L.share, onclick: share })));
     chamber = window.SejmChamber(host, plan, {
       state, voters: ids, labels: { ...L, reset: L.reset },
-      info: (mp) => ({ name: plan.mps[mp][0], club: clubName(clubOf.get(mp)), extra: FACT.names[factionOf(mp)] || "" }),
+      info: (mp) => ({ name: plan.mps[mp][0], club: clubName(clubOf.get(mp)), clubId: clubOf.get(mp), extra: FACT.names[factionOf(mp)] || "" }),
       onSet: (mp, code) => { state.set(mp, code || "?"); changed(); },
     });
   };

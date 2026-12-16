@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_macros.html" import crumbs %}
+{% from "_macros.html" import club_link, club_names, club_logo %}
 {% block title %}{{ _("Skuteczne poprawki") }}: {{ _("Poprawki przyjęte przez Sejm") }}{% endblock %}
 {% block description %}{{ _("Wszystkie poprawki, wnioski mniejszości i poprawki Senatu, które Sejm przyjął w tej kadencji, i kto je zgłosił.") }}{% endblock %}
 {% block content %}
@@ -36,7 +37,7 @@
   {% for p in mp_proposers %}{% if loop.index <= 60 %}{% set m = mps.get(p.name) %}
   <tr>
     <td data-v="{{ m.firstLastName.split()[-1] if m else '' }}"><a href="{{ root }}posel/{{ p.name }}.html">{{ m.firstLastName if m else p.name }}</a></td>
-    <td>{{ m.club | club_label if m else "" }}</td>
+    <td>{{ club_link(m.club, root) if m else "" }}</td>
     <td class="num" data-v="{{ p.voted }}">{{ p.voted }}</td>
     <td class="num v-Y" data-v="{{ p.adopted }}">{{ p.adopted }}</td>
     <td class="num" data-v="{{ p.adopted / p.voted }}">{{ (p.adopted / p.voted) | pct }}</td>

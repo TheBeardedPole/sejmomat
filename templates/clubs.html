@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_macros.html" import how %}
 {% from "_section_nav.html" import section_nav with context %}
-{% from "_macros.html" import crumbs, club_link %}
+{% from "_macros.html" import crumbs, club_link, club_logo %}
 {% block title %}{{ _("Kluby i koła poselskie") }}{% endblock %}
 {% block content %}
 {{ crumbs(root, [], _("Kluby")) }}
@@ -23,7 +23,7 @@
   <tbody>
   {% for c in club_rows %}
   <tr>
-    <td><a href="{{ root }}klub/{{ c.slug }}.html"><strong>{{ c.id | club_label }}</strong></a>{% if not c.current %} <span class="muted">{{ _("(nie istnieje)") }}</span>{% endif %}{% if c.name != (c.id | club_label) %}<div class="snippet">{{ c.name }}</div>{% endif %}</td>
+    <td><a class="club-name" href="{{ root }}klub/{{ c.slug }}.html">{{ club_logo(c.id, root) }}<strong>{{ c.id | club_label }}</strong></a>{% if not c.current %} <span class="muted">{{ _("(nie istnieje)") }}</span>{% endif %}{% if c.name != (c.id | club_label) %}<div class="snippet">{{ c.name }}</div>{% endif %}</td>
     <td class="num" data-v="{{ c.members | length }}">{{ c.members | length }}</td>
     <td class="num" data-v="{{ c.cohesion }}">{{ c.cohesion | pct }}</td>
     <td class="num" data-v="{{ c.split | length }}">{{ c.split | length }}</td>

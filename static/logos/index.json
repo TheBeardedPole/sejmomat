@@ -1,0 +1,44 @@
+{
+ "Centrum": {
+  "file": "Centrum.png",
+  "tile": [
+   "dark"
+  ]
+ },
+ "Demokracja": {
+  "file": "Demokracja.png"
+ },
+ "KO": {
+  "file": "KO.svg"
+ },
+ "Konfederacja": {
+  "file": "Konfederacja.png"
+ },
+ "Konfederacja_KP": {
+  "file": "Konfederacja_KP.png"
+ },
+ "Lewica": {
+  "file": "Lewica.svg"
+ },
+ "PSL-TD": {
+  "file": "PSL-TD.svg"
+ },
+ "PiS": {
+  "file": "PiS.svg",
+  "tile": [
+   "dark"
+  ]
+ },
+ "Polska2050": {
+  "file": "Polska2050.svg"
+ },
+ "Razem": {
+  "file": "Razem.png"
+ },
+ "RozwojPlus": {
+  "file": "RozwojPlus.png",
+  "tile": [
+   "light"
+  ]
+ }
+}

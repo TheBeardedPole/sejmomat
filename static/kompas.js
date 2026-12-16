@@ -379,14 +379,14 @@
     // the hall: the reader's seat beside the MP who voted most like them
     body.append(h("h3", { textContent: fromLink ? L.hallTitleLink : L.hallTitle }));
     if (best) {
-      const vars = { mp: best.n, club: clubName(best.c), pct: `${Math.round(best.pct * 100)}%` };
+      const vars = { mp: best.n, club: SM.clubName(best.c, SITE, { link: false, label: clubName(best.c) }), pct: `${Math.round(best.pct * 100)}%` };
       const line = [...rich(fromLink ? L.seatLineLink : L.seatLine, vars)];
-      if (clubs[0]) line.push(document.createTextNode(" "), ...rich(L.clubLine, { club: clubs[0].name, pct: `${Math.round(clubs[0].pct * 100)}%` }));
+      if (clubs[0]) line.push(document.createTextNode(" "), ...rich(L.clubLine, { club: SM.clubName(clubs[0].id, SITE, { link: false, label: clubs[0].name }), pct: `${Math.round(clubs[0].pct * 100)}%` }));
       body.append(h("p", { className: "kp-seat" }, line));
     }
     if (foe) {
       const tpl = anti ? (fromLink ? A.lineLink : A.line) : fromLink ? (foe.f ? L.foeLineLinkF : L.foeLineLinkM) : foe.f ? L.foeLineF : L.foeLineM;
-      body.append(h("p", { className: "kp-seat kp-foe" }, rich(tpl, { mp: foe.n, club: clubName(foe.c), pct: `${Math.round(foe.pct * 100)}%` })));
+      body.append(h("p", { className: "kp-seat kp-foe" }, rich(tpl, { mp: foe.n, club: SM.clubName(foe.c, SITE, { link: false, label: clubName(foe.c) }), pct: `${Math.round(foe.pct * 100)}%` })));
       if (!anti) body.append(h("p", { className: "muted kp-note kp-foe-note", textContent: A.note }));   // the note is about the arcywróg
     }
     const hallBox = h("div", { className: "kp-hall" });
@@ -469,7 +469,7 @@
       bar.firstChild.style.width = `${Math.round(c.pct * 100)}%`;
       bar.style.setProperty("--club", clubVar(c.id));
       rank.append(h("li", {}, [
-        h("span", {}, [h("b", {}, clubPage(c.id) ? h("a", { href: clubPage(c.id), textContent: c.name }) : c.name), h("br"),
+        h("span", {}, [h("b", {}, SM.clubName(c.id, SITE, { label: c.name, link: !!clubPage(c.id) })), h("br"),
           h("span", { className: "n", textContent: fmt(L.basis, { n: c.cnt }) })]),
         bar, h("span", { className: "pct", textContent: `${Math.round(c.pct * 100)}%` }),
       ]));
@@ -506,7 +506,7 @@
     const shown = data.clubs;   // every sitting club, small ones too (Razem, KKP)
     const table = h("table", { className: "kp-table" });
     table.append(h("thead", {}, h("tr", {}, [h("th", { textContent: L.question }), h("th", { textContent: L.yourAnswer }),
-      ...shown.map((c) => h("th", { textContent: c.name }))])));
+      ...shown.map((c) => h("th", {}, SM.clubName(c.id, SITE, { label: c.name, link: false })))])));
     const tb = h("tbody");
     const cell = (a) => h("td", { className: "YNA".includes(a || "-") ? a : "x", textContent: "YNA".includes(a || "-") ? LETTER[a] : "—" });
     for (const q of qs) {
@@ -607,7 +607,7 @@
   document.addEventListener("pointerdown", (e) => { lastPointer = e.pointerType; if (!tip.contains(e.target) && !e.target.closest?.(".kp-hall-plan a")) hideTip(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
   const showTip = (a, m, d, mark, withLink) => {
-    const rows = [h("strong", { textContent: m.n }), h("span", { className: "muted", textContent: clubName(m.c) })];
+    const rows = [h("strong", { textContent: m.n }), h("span", { className: "muted" }, SM.clubName(m.c, SITE, { label: clubName(m.c), link: false }))];
     if (mark) rows.unshift(h("span", { className: `kp-tip-mark ${mark[0]}`, textContent: mark[1] }));
     rows.push(d ? h("span", {}, [h("strong", { textContent: `${Math.round(d.pct * 100)}%` }), ` ${L.tipAgree} · ${fmt(L.basis, { n: d.cnt })}`])
       : h("span", { className: "muted", textContent: L.tipFew }));
@@ -675,7 +675,8 @@
   // text with its {fields} in bold
   const rich = (tpl, vars) => tpl.split(/(\{\w+\})/).filter(Boolean).map((part) => {
     const k = part.match(/^\{(\w+)\}$/);
-    return k && k[1] in vars ? h("b", { textContent: vars[k[1]] }) : document.createTextNode(part);
+    const v = k && k[1] in vars ? vars[k[1]] : null;
+    return v === null ? document.createTextNode(part) : v instanceof Node ? h("b", {}, v) : h("b", { textContent: v });
   });
 
   // ---- sharing: the link (sejmomat.pl/kompas#k=…) and an image of the seat ----

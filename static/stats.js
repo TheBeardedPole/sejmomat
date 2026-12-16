@@ -118,6 +118,8 @@
       b.type = "button";
       b.setAttribute("aria-pressed", String(focus === key));
       if (key) b.append(Object.assign(document.createElement("i"), { style: `background:${colour(key)}` }));
+      const logo = key && SM.clubLogo(key);
+      if (logo) b.append(logo);
       b.append(label);
       b.addEventListener("click", () => {
         focus = focus === key ? null : key;

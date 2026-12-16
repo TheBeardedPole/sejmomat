@@ -38,7 +38,7 @@
     }).sort((a, b) => b.total - a.total);
     const name = (b) => `${b.firstName} ${b.lastName}`;
     const mpLink = (b) => el("a", { href: `${ROOT}posel/${b.MP}.html`, textContent: name(b) });
-    const clubLink = (club) => slugs[club] ? el("a", { href: `${ROOT}klub/${slugs[club]}.html`, textContent: clubLabel(club) }) : clubLabel(club);
+    const clubLink = (club) => SM.clubName(club, ROOT, { link: !!slugs[club] });
     const title = (v.title || "").replace(/^\s*Pkt\.?\s*\d+\.?\s*/, "");
     document.title = `${(v.topic || title).replace(/^./, (x) => x.toUpperCase())} · Sejmomat`;
 
@@ -52,7 +52,7 @@
         el("div", { className: "name-cols" }, ...["Y", "N", "A", "X"].filter((k) => r.c[k].length).map((k) => el("div", {},
           el("p", { className: `v-${k}` }, el("strong", { textContent: L[k] }), ` (${r.c[k].length})`),
           el("ul", {}, ...r.c[k].map((b) => el("li", r.line && k !== "X" && k !== r.line ? { className: "rebel" } : {}, mpLink(b)))))))));
-      const toggle = el("button", { type: "button", className: "club-toggle", textContent: clubLabel(r.club), ariaExpanded: "false" });
+      const toggle = el("button", { type: "button", className: "club-toggle", ariaExpanded: "false" }, SM.clubLogo(r.club), clubLabel(r.club));
       toggle.setAttribute("aria-controls", names.id);
       const bar = el("div", { className: "bar" }, ...["Y", "N", "A", "X"].map((k) =>
         el("span", { className: k, style: `width:${r.total ? r.c[k].length / r.total * 100 : 0}%` })));
@@ -100,7 +100,7 @@
       el("h2", {}, `${L.rebels} (${rebels.length})`),
       rebels.length
         ? el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, L.mp), el("th", {}, L.club), el("th", {}, L.ballot), el("th", {}, L.clubLine))),
-          el("tbody", {}, ...rebels.map((x) => el("tr", {}, el("td", {}, mpLink(x.b)), el("td", {}, clubLabel(x.club)),
+          el("tbody", {}, ...rebels.map((x) => el("tr", {}, el("td", {}, mpLink(x.b)), el("td", {}, SM.clubName(x.club, ROOT)),
             el("td", { className: `v-${x.k}`, textContent: L[x.k] }), el("td", { className: `v-${x.line}`, textContent: L[`line${x.line}`] })))))
         : el("p", { className: "muted" }, L.noRebels),
     );

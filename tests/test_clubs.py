@@ -55,3 +55,14 @@ console.log(JSON.stringify({label: C.label("RozwojPlus"), side: ["KO", "PiS", "n
     assert out == {"label": "Rozwój Plus", "side": ["coalition", "opposition", None, None],
                    "key": ["Polska2050", "PSL-TD", "other", "Razem"], "v": "var(--c-Lewica)",
                    "slug": [clubs.slug(c) for c in IDS]}
+
+
+def test_logos():
+    # every logo named is in static/logos, made from a source in tools/logos/src; an earlier id uses its club's
+    for club, info in clubs.LOGOS.items():
+        assert (clubs.STATIC / "logos" / info["file"]).exists(), f"{info['file']}: run python tools/logos/make.py"
+        assert set(info.get("tile", [])) <= {"light", "dark"}
+        assert any((clubs.ROOT / "tools" / "logos" / "src").glob(f"{club}.*")), club
+    assert clubs.logo("KO") == "logos/KO.svg"
+    assert clubs.logo("Polska2050-TD") == clubs.logo("Polska2050")
+    assert clubs.logo("niez.") is None and clubs.logo("?") is None

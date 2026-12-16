@@ -136,7 +136,7 @@
       el("div", { className: "table-scroll" }, el("table", { id: "cmp-clubs" },
         el("thead", {}, el("tr", {}, el("th", {}, L.club), el("th", {}, L.same), el("th", {}, L.different), el("th", {}, L.missing), el("th", {}, L.sameShare))),
         el("tbody", {}, ...[...clubs].sort((x, y) => (y[1].same + y[1].different + y[1].missing) - (x[1].same + x[1].different + x[1].missing))
-          .map(([club, c]) => el("tr", {}, el("td", {}, clubLabel(club)), el("td", { textContent: c.same }),
+          .map(([club, c]) => el("tr", {}, el("td", {}, SM.clubName(club, ROOT)), el("td", { textContent: c.same }),
             el("td", { className: c.different ? "v-N" : "", textContent: c.different }), el("td", { className: "v-X", textContent: c.missing }),
             el("td", { textContent: share(c) })))))),
       el("h2", {}, `${L.mps} (${rows.length})`),
@@ -145,7 +145,7 @@
           el("thead", {}, el("tr", {}, el("th", {}, L.mp), el("th", {}, L.club), el("th", {}, `${L.a} (${na})`), el("th", {}, `${L.b} (${nb})`))),
           el("tbody", {}, ...rows.map(({ mp, xa, xb }) => el("tr", {},
             el("td", {}, el("a", { href: `${ROOT}posel/${mp}.html`, textContent: xb.name })),
-            el("td", {}, xa.club === xb.club ? clubLabel(xb.club) : `${clubLabel(xa.club)} → ${clubLabel(xb.club)}`),
+            el("td", {}, xa.club === xb.club ? SM.clubName(xb.club, ROOT) : [SM.clubName(xa.club, ROOT), " → ", SM.clubName(xb.club, ROOT)]),
             el("td", { className: `v-${xa.raw}` }, label(xa.raw, fa)),
             el("td", { className: `v-${xb.raw}` }, label(xb.raw, fb)))))))
         : el("p", { className: "muted" }, L.none),

@@ -32,8 +32,14 @@ it and where things stand. Keep it free of personal data.
   speech figures and presence), so their order matters.
 - **Clubs** (names, short names, colours, the coalition, which ids have no club): `sejmomat/clubs.py`. After
   changing it run `python -m sejmomat.clubs`, which rewrites `static/clubs.js` (window.SM_CLUBS, also for Node)
-  and the `--c-<id>` colours block in `static/style.css`; commit both (`tests/test_clubs.py` checks). Club links in
-  templates go through `club_link` (`_macros.html`). The stream keeps its own Lewica red and Razem purple
+  and the `--c-<id>` colours block in `static/style.css`; commit both (`tests/test_clubs.py` checks). Every club name
+  shown on a page carries its logo: in templates through `club_link` / `club_names` (`_macros.html`), in scripts through
+  `SM.clubName` (or `SM.clubLogo` before a name the script writes itself); only text that cannot hold a picture (titles,
+  `<option>`, attributes, canvas) has the name alone. Logos stand on the page by themselves, 1.4em, sized to the text;
+  one that does not stand out from a theme's page gets a tile in that theme only (`tile-dark` / `tile-light`). Logos:
+  squares made by `python tools/logos/make.py` from `tools/logos/src/` into `static/logos/` (cropped to the mark, white
+  background removed, contrast measured), listed with their tiles in `static/logos/index.json`, read as `clubs.LOGOS`;
+  Kukiz'15 and Republikanie have none (the API's logo is empty); sources and licences in `tools/logos/README.md`, credited on Metodologia. The stream keeps its own Lewica red and Razem purple
   (`tools/live_overlay.py` STREAM_COLOURS).
 - **Votes** (codes, labels, whether a vote passed, how its result is worded): `sejmomat/votes.py`; the browser's
   copy of the rule is `static/votes.js` (window.SM_VOTES, also for Node), written by hand and checked against the
