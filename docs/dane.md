@@ -102,6 +102,32 @@ A complete picture: these are the costs of the switch.
   each checked to produce exactly the same site.
 - **People working on the code need to know some SQL,** the language databases are queried in.
 
+## Moving the data over safely
+
+The riskiest moment is the move itself: everything we hold today has to arrive in the database, complete, before
+anything is taken away. How each danger is handled:
+
+- **Data left behind in the move.** The move copies our existing files into the database; it never downloads them
+  again from the Sejm, because some of what we hold the Sejm no longer gives out (the timetables of past sittings)
+  or took hours to make (text read from scanned documents). It is then checked three ways: every record counted in
+  the files and in the database; the database turned back into the original files and compared with them; and the
+  whole site built from the database compared with the site built from the files, page by page. The move is done
+  when all three match exactly.
+- **An empty or half-filled database going live.** A new, empty database would fetch only the last few sittings,
+  and a site built from it would lose almost everything. Two guards stop that: the server refuses to build from a
+  database not marked as fully moved, and the check before every upload (already running) refuses any site that
+  would lose a sitting, an MP or a bill that readers can see now.
+- **Two copies drifting apart while both run.** For a while GitHub and the server both fetch the data. Every day
+  the server compares the two; the switch happens only after they have matched through at least two sitting weeks.
+- **The move failing halfway.** It runs as one all-or-nothing step and can be started again from scratch at any
+  time.
+- **Removing the files too early.** The files leave GitHub last, only after the switch has run without problems
+  and a backup has been restored successfully. Even then they stay in GitHub's history, marked, so the move can be
+  done again from them.
+- **Needing to go back.** Until the files are removed, going back is one setting: the site reads the files again and
+  GitHub's update is switched back on.
+- **Bad timing.** The switch happens on a day with no sitting, when nothing new arrives and the live stream is off.
+
 ## What we have decided, and why
 
 | Decision | Why |
@@ -122,7 +148,7 @@ A complete picture: these are the costs of the switch.
 ## What we need from you
 
 One decision: **do you agree to move the Sejm's data off GitHub as described?** Everything else above we can carry
-out, in steps that each leave the site working (Part B, section 8), finishing before the earlier terms are added so
+out, in steps that each leave the site working (Part B, section 9), finishing before the earlier terms are added so
 they never go onto GitHub.
 
 # Part B: technical detail
@@ -309,19 +335,51 @@ ask for only what it needs, which is what keeps memory in hand once several term
   identical build; the largest change to the code since the build refactors.
 - **SQL** becomes part of working on the code.
 
-## 8. Stages
+## 8. Moving the data over
+
+- **Import from the files, never from the API.** `tools/import_json.py` reads `data/` into an empty database in one
+  transaction; rerunnable from scratch (it drops and recreates). What the API no longer serves (the timetables kept
+  since sitting 68, the OCR text of scanned prints and vetoes, transcripts and committee checks that took hours) only
+  exists in the files.
+- **Three checks before it counts as done:**
+  1. counts per kind (votes, ballots, MPs, prints, speeches, meetings, questions, acts…) in the files and the tables;
+  2. a round trip: an export writes the database back in the JSON files' shapes and is compared with `data/`
+     structure for structure (every key, value and order where order matters), which catches dropped fields, text
+     encoding, number types, dates and time zones; the raw JSON column (7) keeps anything the schema does not model;
+  3. the whole site built from the database and from the files, compared file by file (`diff -rq`).
+- **A database must say it is complete.** A `meta` table records the import (commit, date, counts). `site.sh` refuses
+  to build from a database without it, so an empty one (which `fetch` would fill with only the last 2 sittings: 2)
+  never reaches the upload. Behind that, `check_data.py --against` already refuses a build that loses a published
+  sitting, MP or bill.
+- **A parallel run before the switch.** After the import, `site.sh` fetches into the database while `update.yml` keeps
+  committing the files. A daily job exports the database and compares it with the latest files; a difference is
+  logged and investigated. The switch waits until they have matched through at least two sitting weeks. Only one
+  side's build is uploaded meanwhile (GitHub's, as now).
+- **Rollback.** The data layer (3) reads the files or the database by one setting; until the files leave the
+  repository, going back is that setting plus re-enabling `update.yml`.
+- **Removal last.** The fetched files are removed (stage 5) only after the switch has run cleanly for a while and a
+  backup has been restored and built from. The last commit with them is tagged (`dane-json`), so the import can be
+  repeated from it at any time.
+- **Space on the VPS** for the files and the database side by side during the parallel run (about 2 GB): checked
+  before stage 3.
+- **Not at the same time as the terms plan's conversions** (its stage 4): one migration at a time, so a difference
+  in the comparisons has one cause.
+- **On a day with no sitting:** the import, the switch and the stream's move to the database.
+
+## 9. Stages
 
 Each stage leaves the site working and is checked before the next.
 
 1. **Readers' data to MySQL** (5). Independent; checked by `tests/test_server.py`.
 2. **The data layer** reading the JSON files (3). Checked by building before and after: no file differs.
-3. **The database:** schema, an import from `data/`, `fetch` writing into it (with periods and the limited first
-   fetch), `site.sh` using it, the data layer reading it. Checked the same way; the stream switched to it on a day
-   with no sitting.
+3. **The database:** schema, the import from `data/` and its three checks (8), `fetch` writing into it (with
+   periods and the limited first fetch), the parallel run against `update.yml`'s files, the data layer reading it.
+   The stream switched to it on a day with no sitting.
 4. **Sample dataset and tests** (4): tests and the pull requests' site job on the sample, the full checks in
    `site.sh`.
-5. **The switch:** `update.yml` retired, the social posting on the VPS, the fetched files removed from `data/` and
-   added to `.gitignore`, backups running and restored once.
+5. **The switch**, once the parallel run has matched for two sitting weeks: `update.yml` retired, the social posting
+   on the VPS, backups running and restored once; later, the fetched files removed from `data/` and added to
+   `.gitignore`, the last commit with them tagged `dane-json`.
 6. **Earlier terms** (`docs/kadencje.md`, stage 5) imported straight into the database, never into git.
 
 **Order with the terms plan.** Its stages 1 to 3 (person register, name addresses, the term in addresses) do not
