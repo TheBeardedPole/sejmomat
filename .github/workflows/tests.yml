@@ -35,8 +35,12 @@ jobs:
 
       - run: pip install -r requirements.txt pytest
 
+      # tests/test_server.py runs server/*.php in PHP's built-in server (the runner has PHP 8.3);
+      # SEJMOMAT_REQUIRE_PHP makes a missing PHP fail them rather than skip
       - name: Python tests
-        run: python -m pytest -q
+        run: php --version | head -1 && python -m pytest -q
+        env:
+          SEJMOMAT_REQUIRE_PHP: "1"
 
       - name: Script tests
         run: node --test tests/*.test.js

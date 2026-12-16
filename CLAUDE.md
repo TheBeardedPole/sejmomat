@@ -30,7 +30,9 @@ it and where things stand. Keep it free of personal data.
   with a manual run with "skip_data_check". Jobs that check out
   only part of the repository (social, social-video, assets, update's check) are run that way by
   `tests/test_workflows.py`: only their paths, no installed packages, no network; a new `python3 -m sejmomat.…` command
-  in such a job must be added to its COMMANDS. Beyond them, what worked: Node scripts that `require()`
+  in such a job must be added to its COMMANDS. `tests/test_server.py` runs `server/*.php` in PHP's built-in server against a
+  temporary site (the league's test login, mail to a closed port): Kompas kept only with consent, account deletion,
+  same-site JSON for changes, squad rules, speedrun timing and claims, AI request limits; skipped without `php`. Beyond them, what worked: Node scripts that `require()`
   `games/sejmdle/sejmdle.js` (its logic is exported for Node) to check puzzles against `api/v1/games.json`; headless
   Chromium (puppeteer-core) against the local `site/` for pages, comparing what a page shows with figures computed
   from the build; and for a change that should not change the site (moving code), a build before and after compared
