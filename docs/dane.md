@@ -11,7 +11,7 @@ the workflows, the tests, the stream and the bot, so it is set out here before a
 
 1. **The repository is a bulk mirror of the Sejm's data.** Anyone can clone the whole term in one command: every
    print's text, every act, every transcript. The Sejm offers this data itself, but redistributing it in bulk is our
-   choice, and it does not feel right to keep making it (the reasons are in 2.1).
+   choice, and it does not feel right to keep making it.
 2. **Size.** `data/` grows every sitting; importing the 7th to 9th terms (`docs/kadencje.md`, stage 5) would roughly
    quadruple it. Clones get slow; GitHub recommends keeping a repository under 1 GB, asks for those over 5 GB to
    be reduced, and refuses files over 100 MB.
@@ -24,17 +24,11 @@ the workflows, the tests, the stream and the bot, so it is set out here before a
 
 Checked on 16 December 2026.
 
-### 2.1 The Sejm's API and the law
+### 2.1 The Sejm's API
 
-- **The API needs no key.** `sejmomat/api.py` sends only a User-Agent, and a request with no key at all returns the
-  MP list and a sitting's votes. Its documentation (api.sejm.gov.pl) mentions no registration, key, licence or terms
-  of use. So the repository does not let anyone around a sign-up; it saves them the downloading.
-- **The law, as we understand it (not legal advice):** legal acts, official documents and official materials are
-  exempt from copyright (copyright act, art. 4), and the act of 11 August 2021 on open data and the re-use of public
-  sector information encourages their re-use. Prints, transcripts, votes and acts are such documents. Two edge cases:
-  MP photos (the Sejm allows our use, CLAUDE.md) and MPs' personal data such as education and birth dates (public as
-  it concerns their office, but GDPR still governs how it is used). A question to the Sejm's Chancellery would settle
-  any doubt; the proposal below does not depend on the answer.
+**The API needs no key.** `sejmomat/api.py` sends only a User-Agent, and a request with no key at all returns the
+MP list and a sitting's votes. Its documentation (api.sejm.gov.pl) mentions no registration, key, licence or terms of
+use. So the repository does not let anyone around a sign-up; it saves them the downloading.
 
 ### 2.2 What `data/` holds
 
@@ -81,7 +75,8 @@ web root. They are the most private data the site holds.
 Everything committed so far stays in git's history, in every clone and every fork, whatever happens to `data/` now.
 Removing it means rewriting `main`'s history and force-pushing it: every clone and open branch must be made again,
 and GitHub keeps old commits reachable through pull request refs until its support purges them; forks keep theirs.
-It is worth doing only if there were a legal reason to; the concern in section 1 is about what we offer from now on.
+It is worth doing only if the data already published had to be withdrawn; the concern in section 1 is about what we
+offer from now on.
 
 ## 3. Proposal in short
 
