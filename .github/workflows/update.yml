@@ -13,6 +13,10 @@ on:
         description: "Pobrać nowe dane z Sejmu (wyłącz, gdy zmienił się tylko wygląd lub treść stron)"
         type: boolean
         default: true
+      skip_data_check:
+        description: "Pominąć porównanie z opublikowaną stroną (gdy duża zmiana jest prawdziwa, np. podział klubu)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -105,6 +109,19 @@ jobs:
           mv site/en "$RUNNER_TEMP/site-en"
           npx -y pagefind@1 --site site
           mv "$RUNNER_TEMP/site-en" site/en
+
+      # Nothing goes up if the data does not hold together, or if something readers see now would disappear
+      # or change sharply (tools/check_data.py: votes, MPs, bills, clubs). The data is already committed
+      # above; a real large change (a club splitting) goes up with a manual run with "skip_data_check".
+      - name: Check the data against the published site
+        run: |
+          if [ "${{ inputs.skip_data_check }}" = "true" ]; then
+            python tools/check_data.py site
+          else
+            python tools/check_data.py site --against "${SITE_URL:-https://sejmomat.pl/}"
+          fi
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
 
       # Upload over SSH with rsync: one connection, compressed, and only
       # files whose content changed are sent (--checksum, because every build

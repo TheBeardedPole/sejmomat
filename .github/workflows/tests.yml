@@ -45,7 +45,9 @@ jobs:
         run: npx --yes -p typescript@5 tsc -p .
 
   # The whole site built as update.yml builds it (without fetching), then tools/check_site.py: every link and file
-  # on every page points at something the build wrote. Catches what the tests above cannot see, as they never
+  # on every page points at something the build wrote; tools/check_data.py: the data holds together (update.yml also
+  # compares it with the published site); tools/check_pages.js: a page of every kind opened in Chrome without script
+  # errors. Catches what the tests above cannot see, as they never
   # build: a template that fails to render, an address that leads nowhere (club logos on English pages, December 2026).
   site:
     runs-on: ubuntu-latest
@@ -58,6 +60,10 @@ jobs:
           python-version: "3.12"
           cache: pip
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Install the font the images are drawn in
         run: sudo apt-get update && sudo apt-get install -y fonts-noto-core
 
@@ -68,3 +74,12 @@ jobs:
 
       - name: Check every page's links and files
         run: python tools/check_site.py site
+
+      - name: Check the data holds together
+        run: python tools/check_data.py site
+
+      # puppeteer-core only for this step, outside the repository (which has no package.json); the runner's Chrome
+      - name: Open every kind of page in Chrome, failing on script errors
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pp" --no-audit --no-fund puppeteer-core@23
+          NODE_PATH="$RUNNER_TEMP/pp/node_modules" node tools/check_pages.js site
