@@ -32,8 +32,10 @@ text we write ourselves.
   days.
 - **Updates come from our server instead of GitHub.** The server already has everything needed to fetch, build and
   upload the site (`tools/vps/site.sh`); GitHub's automatic update is switched off once the server has taken over.
-- **No new services, no new costs.** The database is a single file on the server we already have, and backups go to
-  the Hostinger account we already have.
+- **One small new cost: a few cents a month.** The database is a single file on the server we already have. Its
+  backups go to a storage service made for that (Backblaze B2): Hostinger's terms do not allow using the website's
+  account as a store for files that are not part of the site. Our backups come to about 3 GB a year (one copy is
+  about 150 MB compressed), which costs a few cents a month there.
 - **If the server is down, the site stays up** (Hostinger keeps showing the last version), and an emergency update
   can be started from GitHub with one click until the server is back (see "How we keep it safe").
 
@@ -90,8 +92,8 @@ Each risk of keeping the data on our own server has a safeguard:
   bill's title), the database keeps the earlier version with the date of the change. Any record can be looked at as
   it was on any day, and nothing is ever lost by an update. A short report of each day's changes goes to the
   Discord server.
-- **Backups every night, in a second place, tested automatically.** A copy goes to the Hostinger account every
-  night (a week of daily copies, one a month kept). Once a week the server restores the latest copy and builds the
+- **Backups every night, in a second place, tested automatically.** A copy goes to Backblaze B2, a storage service,
+  every night (a week of daily copies, one a month kept). Once a week the server restores the latest copy and builds the
   site from it; if that fails, the Discord server is told at once.
 - **An emergency update from GitHub.** If our server is down, one click on GitHub ("Aktualizacja awaryjna") takes the
   latest backup, fetches what is new from the Sejm, builds the site and uploads it, with the same checks as always.
@@ -156,7 +158,7 @@ anything is taken away. How each danger is handled:
 | **The site keeps publishing its data for others** (`api.html`, and the files the pages load) | The pages need these files to work, and the open API is one of the site's features. It only offers what the pages already show, not the full texts. |
 | **The data already on GitHub stays in its history** | Removing it would mean rewriting the project's whole history, which breaks every copy and open change. The aim is to stop offering the data from now on; what was public stays public either way. |
 | **Posting to X moves to our server** when the rest does | X's login is stored on GitHub today in encrypted form; on the server it is not public at all. |
-| **Backups: every night to the Hostinger account**, outside the public website, keeping a week of daily copies and one a month | Some of the data takes hours to download again, and some (text read from scanned documents) is slow to recreate. A backup is restored and built from once a week, automatically; a failure is reported on Discord. |
+| **Backups: every night to Backblaze B2**, a storage service, keeping a week of daily copies and one a month (a few cents a month) | Hostinger's terms forbid using the website's account as file storage, so backups need a service made for it; B2 is among the cheapest and simplest. Some of the data takes hours to download again, and some (text read from scanned documents) is slow to recreate. A backup is restored and built from once a week, automatically; a failure is reported on Discord. |
 | **League accounts and Kompas answers move into Hostinger's MySQL database first** | They are the only private data the site holds (sign-ins, email addresses, Kompas answers), and a database suits them better than the files they are kept in now. This step is independent of the rest. |
 
 ## What we need from you
@@ -267,9 +269,11 @@ history is fetched only on the server (and by anyone who asks for it).
 - **One file** to copy, back up and restore, instead of 10,600.
 - **`schema.sql`** documents every record and relation in one place.
 
-**Backups.** A nightly copy, compressed, to the Hostinger account outside the web root (as the league's data), over
-the SSH login `site.sh` already uses; the last 7 days and one a month (fewer if the account's space is short,
-checked before stage 3). A weekly check restores the latest copy and builds from it.
+**Backups.** A nightly copy (`sqlite3 .backup`, then zstd: about 150 MB today) to a private Backblaze B2 bucket,
+with a key that can only write new copies, through `rclone`; the last 7 days and one a month, kept by the bucket's
+lifecycle rules. About 3 GB after a year, a few cents a month. Not on Hostinger: its hosting agreement forbids
+using the account as a file store, and it may leave such files out of its own backups. A weekly check restores the
+latest copy and builds from it (7).
 
 ## 3. The data layer
 
@@ -337,21 +341,23 @@ ask for only what it needs, which is what keeps memory in hand once several term
   and `site.sh` writes a daily report of the changes (rows added, changed, deleted per table, with ids, and the
   fields that changed), posted by the Discord bot. The Sejm's data changes little once published, so the history
   stays small.
-- **Backups** (2): nightly to Hostinger over SSH, 7 daily and monthly kept. A weekly job (`tools/vps/restore-test.sh`,
+- **Backups** (2): nightly to Backblaze B2, 7 daily and monthly kept. A weekly job (`tools/vps/restore-test.sh`,
   systemd timer, idle priority) restores the latest copy into a scratch folder, runs `PRAGMA integrity_check`,
   builds the site from it and compares the build with the live one (`check_data.py --against`); any failure is
   posted to Discord by the bot.
-- **Emergency update** (`.github/workflows/emergency.yml`, run by hand): downloads the latest backup from Hostinger
-  with the deploy step's SSH key, runs `fetch`, builds, checks (`check_data.py --against` and the rest) and uploads,
-  as `update.yml` does now. The database is not written back and is deleted with the runner; on its return the VPS's
-  `fetch` covers everything since its own last run (each run records what it covered, 2), so the gap fills itself.
-  Tested once at the switch (stage 5).
+- **Emergency update** (`.github/workflows/emergency.yml`, run by hand): downloads the latest backup from B2 with a
+  read-only key kept as a repository secret, runs `fetch`, builds, checks (`check_data.py --against` and the rest)
+  and uploads, as `update.yml` does now. The database is not written back and is deleted with the runner; on its
+  return the VPS's `fetch` covers everything since its own last run (each run records what it covered, 2), so the
+  gap fills itself. Tested once at the switch (stage 5).
 - **Real-data checks of pull requests** (`tools/vps/pr-check.sh`, every 10 minutes, idle priority, never while the
-  stream is on air): for each open pull request's new head commit, the merge with `main` is built from the database
-  in a scratch checkout, `check_site.py`, `check_data.py --against` and `check_pages.js` run, and the result is posted
-  as a commit status ("site (real data)") with a fine-grained token limited to commit statuses. Only pull requests
-  by the repository's collaborators are built (building runs the pull request's code on the VPS); others need a
-  collaborator's label (`sprawdź`) first.
+  stream is on air, and under `site.sh`'s lock: a full build peaks at about 3.5 GB of the VPS's 7.7 GB, so the check
+  and the site's own build never run at once, the site's coming first): for each open pull request's new head
+  commit, the merge with `main` is built from the database in a scratch checkout, `check_site.py`, `check_data.py
+  --against` and `check_pages.js` run, and the result is posted as a commit status ("site (real data)") with a
+  fine-grained token limited to commit statuses (made by the owner, kept in `/etc/sejmomat-site.env`). Only pull
+  requests by the repository's collaborators are built (building runs the pull request's code on the VPS); others
+  need a collaborator's label (`sprawdź`) first.
 - **Unknown fields:** every fetched record keeps the API's raw JSON in a column; `fetch` compares its keys with the
   schema's and lists new ones in the daily report. A migration can then fill the new column from the stored JSON.
 - **One writer:** only `fetch` writes fetched data, and it runs under `site.sh`'s lock (`flock`); the bot and the
@@ -389,13 +395,21 @@ What remains:
 - **Removal last.** The fetched files are removed (stage 5) only after the switch has run cleanly for a while and a
   backup has been restored and built from. The last commit with them is tagged (`dane-json`), so the import can be
   repeated from it at any time.
-- **Space on the VPS** for the files and the database side by side during the parallel run (about 2 GB): checked
-  before stage 3.
 - **Not at the same time as the terms plan's conversions** (its stage 4): one migration at a time, so a difference
   in the comparisons has one cause.
 - **On a day with no sitting:** the import, the switch and the stream's move to the database.
 
 ## 9. Stages
+
+**Before stage 3**, four things are checked or set up on the servers:
+
+- **Free disk on the VPS** (`df -h /`): the files and the database side by side during the parallel run need about
+  2 GB more, and the backups' scratch copies another 1 GB.
+- **PHP's MySQL driver on the hosting** (`pdo_mysql`, standard at Hostinger, PHP 8.3 there): a one-line page that
+  reports it, removed afterwards. Needed by stage 1, so checked before it.
+- **A Backblaze B2 account and bucket** (the owner's, with a payment card for the few cents a month), and two keys:
+  one that can only write, for the VPS, and one that can only read, for the emergency update.
+- **A GitHub token** limited to commit statuses on this repository, made by the owner, for the real-data checks.
 
 Each stage leaves the site working and is checked before the next.
 
