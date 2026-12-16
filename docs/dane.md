@@ -163,9 +163,16 @@ anything is taken away. How each danger is handled:
 
 ## What we need from you
 
-One decision: **do you agree to move the Sejm's data off GitHub as described?** Everything else above we can carry
-out, in steps that each leave the site working (Part B, section 9), finishing before the earlier terms are added so
-they never go onto GitHub.
+1. **A decision: do you agree to move the Sejm's data off GitHub as described?**
+2. **If yes, two accounts only you can set up**, before the database work starts (we will walk you through both):
+   - **A Backblaze B2 account** (backblaze.com) for the backups, with a payment card for the few cents a month. In it,
+     one storage space ("bucket") and two keys: one that can only add copies, for our server, and one that can only
+     read them, for the emergency update on GitHub. You send us the keys privately, never in a chat or on GitHub.
+   - **A GitHub token** on your account, limited to one permission ("commit statuses") on this repository, so our
+     server can mark each proposed change as passed or failed with the real data.
+
+Everything else above we carry out, in steps that each leave the site working (Part B, section 9), finishing before
+the earlier terms are added so they never go onto GitHub.
 
 # Part B: technical detail
 
