@@ -107,9 +107,26 @@ if ($ping && is_file($ping)) {
     }
 }
 if (isset($_GET['why'])) {
-    // a fresh check, and what YouTube answered (no page content is passed on)
+    // a fresh check, and what YouTube answered (no page content is passed on): at most one a TTL, like the
+    // answer itself, so the address cannot be used to make this host ask YouTube on every request (which
+    // answers a host that asks too often with a bot check); meanwhile the last diagnosis, with its age
+    header('Cache-Control: no-store');
+    $diag = $dir ? "$dir/youtube-why.json" : null;
+    if ($diag && is_file($diag) && time() - filemtime($diag) < TTL) {
+        $last = json_decode((string) file_get_contents($diag), true) ?: [];
+        echo json_encode($last + ['reused' => true, 'age' => time() - filemtime($diag)],
+                         JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+        exit;
+    }
+    if (!$diag) {   // no data folder to remember the last check in: no fresh checks at all
+        echo json_encode(['error' => 'no data folder'], JSON_UNESCAPED_SLASHES);
+        exit;
+    }
+    touch($diag);   // claimed before asking YouTube, so requests arriving meanwhile reuse it
     $answer = check();
-    echo json_encode(['answer' => $answer, 'youtube' => $why], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    $json = json_encode(['answer' => $answer, 'youtube' => $why], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    file_put_contents($diag, $json, LOCK_EX);
+    echo $json;
     exit;
 }
 if ($cache && is_file($cache) && time() - filemtime($cache) < TTL) {
