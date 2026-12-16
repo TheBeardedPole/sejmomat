@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% set share_preset = ("club", c.id) if c.cards else none %}
 {% from "_macros.html" import how, nil %}
-{% from "_macros.html" import result_badge, counts, crumbs, club_link %}
+{% from "_macros.html" import result_badge, counts, crumbs, club_link, club_logo %}
 {% from "_breakdown.html" import assets, attrs, sitting_cell with context %}
 {% from "_speeches.html" import summary as speech_summary, cloud with context %}
 {% from "_tabs.html" import bar as tab_bar with context %}
@@ -11,8 +11,10 @@
 {% block main_attrs %} data-pagefind-body{% endblock %}
 {% block content %}
 {{ crumbs(root, [(root ~ "kluby.html", _("Kluby"))], c.id | club_label) }}
+<div class="club-head">{{ club_logo(c.id, root, "l") }}<div>
 <h1>{{ c.name }}</h1>
 <p class="muted">{{ c.id | club_label }} · {{ _("głosowania od") }} {{ c.first | date_pl }} {{ _("do") }} {{ c.last | date_pl }}{% if not c.current %} · {{ _("klub/koło już nie istnieje") }}{% endif %}</p>
+</div></div>
 
 <div class="grid">
   <div class="card stat"><b>{% if c.members %}<a href="#czlonkowie">{{ c.members | length }}</a>{% else %}0{% endif %}</b>{{ _("obecnych członków") }}</div>

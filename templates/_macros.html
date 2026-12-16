@@ -116,9 +116,18 @@
 {# A club's name linked to its page (klub/X.html); a club with no page (independents "niez.", unknown "?", an id
    no longer in use) stays text. club_pages: the clubs with a page (build.run). label: the text if not the club's
    label (a full name); frag: "#wystapienia" and the like. #}
-{% macro club_link(c, root="", label=none, frag="") -%}
+{# A club's logo as a small square before its name (size "l": the large one by the club page's heading), or
+   nothing for a club without one (sejmomat/clubs.py LOGOS). Decorative: the name beside it says the same. #}
+{% macro club_logo(c, root="", size="s") -%}
+{%- set src = club_logo_src(c) if c else none %}
+{%- if src %}<img class="club-logo{% if size == 'l' %} club-logo-l{% endif %}" src="{{ root }}static/{{ src }}" alt="" width="{{ 64 if size == 'l' else 18 }}" height="{{ 64 if size == 'l' else 18 }}"{% if size != 'l' %} loading="lazy"{% endif %} decoding="async">{% endif %}
+{%- endmacro %}
+
+{# A club's name, linked to its page where it has one, with its logo before it (logo=false: the name alone). #}
+{% macro club_link(c, root="", label=none, frag="", logo=true) -%}
 {%- set text = label if label is not none else (c | club_label) %}
-{%- if not c or c in ("niez.", "?") or (club_pages is defined and c not in club_pages) %}{{ text }}{% else %}<a href="{{ root }}klub/{{ club_slug(c) }}.html{{ frag }}">{{ text }}</a>{% endif %}
+{%- set mark = club_logo(c, root) if logo else "" %}
+{%- if not c or c in ("niez.", "?") or (club_pages is defined and c not in club_pages) %}{{ mark }}{{ text }}{% else %}<a class="club-name" href="{{ root }}klub/{{ club_slug(c) }}.html{{ frag }}">{{ mark }}{{ text }}</a>{% endif %}
 {%- endmacro %}
 
 {# Where a page sits: Sejmomat › section › … › this page. trail: [(href, label)] or

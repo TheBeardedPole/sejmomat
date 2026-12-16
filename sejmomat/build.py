@@ -11,7 +11,7 @@ from functools import cache
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from . import absences, election, factions, geo, mandates, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
-from .clubs import NO_CLUB, label as club_label, short as club_short, slug as club_slug
+from .clubs import NO_CLUB, label as club_label, logo as club_logo_src, short as club_short, slug as club_slug
 from .votes import KIND_LABEL, LINE_LABEL, MAJORITY_LABEL, LABEL as VOTE_LABEL, against_recommendation, motion, outcome, url as vote_url
 from .facts import facts
 from .stats import compute as compute_voting_stats
@@ -1187,7 +1187,7 @@ def _env(lang):
     env.globals.update(
         _=t, N_=N_, script_t=script_catalog(lang) if lang != "pl" else {}, lang=lang, SITE_URL=SITE_URL, asset_version=asset_version(),
         sitting_name=sitting_name(lang), term_name=f"{TERM}. kadencja" if lang == "pl" else f"{TERM}th term",
-        anchor=anchor, club_slug=club_slug, source_items=source_items, print_paragraphs=print_paragraphs, print_too_big=print_too_big, consultation_url=consultation_url,
+        anchor=anchor, club_slug=club_slug, club_logo_src=club_logo_src, source_items=source_items, print_paragraphs=print_paragraphs, print_too_big=print_too_big, consultation_url=consultation_url,
         field_names=lambda tr: {n: tr(n) for n in professions.ORDER},
         education_names=lambda tr: {n: tr(n) for n in professions.EDUCATION},
         degree_names=lambda tr: {n: tr(n) for n in schools.DEGREES + [schools.NONE]},

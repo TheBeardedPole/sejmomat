@@ -136,7 +136,7 @@
       el("div", { className: "table-scroll" }, el("table", { id: "cmp-clubs" },
         el("thead", {}, el("tr", {}, el("th", {}, L.club), el("th", {}, L.same), el("th", {}, L.different), el("th", {}, L.missing), el("th", {}, L.sameShare))),
         el("tbody", {}, ...[...clubs].sort((x, y) => (y[1].same + y[1].different + y[1].missing) - (x[1].same + x[1].different + x[1].missing))
-          .map(([club, c]) => el("tr", {}, el("td", {}, clubLabel(club)), el("td", { textContent: c.same }),
+          .map(([club, c]) => el("tr", {}, el("td", {}, SM.clubLogo(club, ROOT), clubLabel(club)), el("td", { textContent: c.same }),
             el("td", { className: c.different ? "v-N" : "", textContent: c.different }), el("td", { className: "v-X", textContent: c.missing }),
             el("td", { textContent: share(c) })))))),
       el("h2", {}, `${L.mps} (${rows.length})`),

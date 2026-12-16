@@ -14,6 +14,7 @@ declare var SM: {
   plural(n: number, forms: readonly string[]): string;
   fill(s: string, vars: Record<string, string | number>): string;
   count(n: number, forms: readonly string[]): string;
+  clubLogo(club: string, base: string): HTMLImageElement | null;
 };
 
 /** templates/base.html: the English of a Polish string on an English page, else the string. */

@@ -56,6 +56,12 @@ COLOURS = {
 # (model.merge_opening_ids).
 SAME_COLOUR = {"Polska2050-TD": "Polska2050", "PSL": "PSL-TD", "Nowa_Lewica": "Lewica"}
 
+# Club logos, squares made by tools/logos/make.py from tools/logos/src (sources and licences in
+# tools/logos/README.md), under static/logos/. Ids in SAME_COLOUR use their club's logo; a club not listed has none.
+LOGOS = {"KO": "KO.svg", "PiS": "PiS.svg", "Lewica": "Lewica.svg", "Polska2050": "Polska2050.svg", "PSL-TD": "PSL-TD.svg",
+         "Razem": "Razem.png", "RozwojPlus": "RozwojPlus.png", "Konfederacja_KP": "Konfederacja_KP.png",
+         "Konfederacja": "Konfederacja.png", "Demokracja": "Demokracja.png", "Centrum": "Centrum.png"}
+
 # Clubs from left to right, for Sejmdle's "Zgadnij posła" (its hints say whether the MP sits to the left or
 # right; api_out writes it to api/v1/games.json as clubAxis). An editorial judgment, not data: adjust here. Clubs
 # not listed (and independents) have no position. "Demokracja" is the circle around Paweł Kukiz (Demokracja
@@ -95,6 +101,12 @@ def colour(club, theme="light"):
     return COLOURS[theme][colour_key(club)]
 
 
+def logo(club):
+    """A club's logo as a path under static/ ("logos/KO.svg"), or None."""
+    name = LOGOS.get(club) or LOGOS.get(SAME_COLOUR.get(club))
+    return f"logos/{name}" if name else None
+
+
 # ---- the browser's copies (static/clubs.js, the block in static/style.css)
 
 CSS_START = "/* clubs: written by python -m sejmomat.clubs from sejmomat/clubs.py; edit it there */"
@@ -129,7 +141,8 @@ def css():
 
 def js():
     data = {"INDEPENDENT": INDEPENDENT, "NO_CLUB": sorted(NO_CLUB), "COALITION": list(COALITION),
-            "LABEL": LABEL, "SHORT": SHORT, "COLOURS": COLOURS, "SAME_COLOUR": SAME_COLOUR}
+            "LABEL": LABEL, "SHORT": SHORT, "COLOURS": COLOURS, "SAME_COLOUR": SAME_COLOUR,
+            "LOGOS": LOGOS}
     body = json.dumps(data, ensure_ascii=False, indent=2)
     return f"""// Clubs: names, colours and sides, as sejmomat/clubs.py has them. Written by python -m sejmomat.clubs:
 // edit sejmomat/clubs.py, not this file. window.SM_CLUBS in the browser, module.exports in Node.
@@ -146,6 +159,8 @@ def js():
   // the id whose colour a club takes ("other" if none), and its CSS variable
   C.colourKey = (club) => {{ const c = C.SAME_COLOUR[club] || club; return c in C.COLOURS.light ? c : "other"; }};
   C.colourVar = (club) => `var(--c-${{C.colourKey(club)}})`;
+  // a club's logo as a path under static/ ("logos/KO.svg"), or null; ids in SAME_COLOUR use their club's
+  C.logo = (club) => {{ const n = C.LOGOS[club] || C.LOGOS[C.SAME_COLOUR[club]]; return n ? `logos/${{n}}` : null; }};
   if (typeof module !== "undefined" && module.exports) module.exports = C;
   else root.SM_CLUBS = C;
 }})(typeof window !== "undefined" ? window : globalThis);

@@ -1495,3 +1495,15 @@ details.how .how-body p:last-child { margin-bottom: 0; }
 .dmap-powiat.city { fill: color-mix(in oklab, var(--accent) 35%, var(--surface)); }
 .dmap-powiat:hover { fill: color-mix(in oklab, var(--accent) 55%, var(--surface)); }
 .dmap-outline { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; pointer-events: none; }
+
+/* Club logos (the club_logo macro in templates/_macros.html, SM_CLUBS.logo in scripts; files made by
+   tools/logos/make.py): a square on a white rounded tile, as most logos are drawn for white, so they read the same in
+   every theme. Small before a club's name, large beside the club page's heading. */
+.club-logo { display: inline-block; width: 1.15em; height: 1.15em; padding: .12em; margin-right: .35em; box-sizing: border-box;
+  vertical-align: -.22em; object-fit: contain; background: #fff; border-radius: 22%; box-shadow: 0 0 0 1px rgba(0, 0, 0, .1); }
+a.club-name { white-space: nowrap; }
+.club-head { display: flex; align-items: center; gap: 16px; margin-bottom: 4px; }
+.club-head h1 { margin-bottom: 2px; }
+.club-head p { margin-top: 0; }
+.club-logo.club-logo-l { width: 64px; height: 64px; padding: 6px; margin: 0; flex: none; border-radius: 14px; }
+@media (max-width: 600px) { .club-logo.club-logo-l { width: 48px; height: 48px; padding: 4px; border-radius: 11px; } }

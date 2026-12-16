@@ -1,6 +1,6 @@
 // @ts-check
 // Small helpers the page scripts share, so each does not keep its own copy: building elements,
-// loading JSON, folding text for search, Polish plurals, filling "{name}" in a label.
+// loading JSON, folding text for search, Polish plurals, filling "{name}" in a label, a club's logo.
 // window.SM in the browser (deferred in templates/base.html, before the page scripts),
 // module.exports under Node (tests/sm.test.js). Typed with JSDoc, checked by `tsc` (tsconfig.json).
 (function (root) {
@@ -86,7 +86,20 @@
   const count = (n, forms) => fill(plural(n, forms), { n });
 
   /** @type {typeof globalThis.SM} */
-  const SM = { el, json, fold, plural, fill, count };
+  /**
+   * A club's logo as a small square before its name, as the club_logo macro writes it (templates/_macros.html), or
+   * null for a club without one (sejmomat/clubs.py LOGOS, through window.SM_CLUBS).
+   * @param {string} club
+   * @param {string} base the site's root as the page has it ("", "../")
+   * @returns {HTMLImageElement | null}
+   */
+  function clubLogo(club, base) {
+    const src = /** @type {any} */ (root).SM_CLUBS?.logo(club);
+    if (!src) return null;
+    return el("img", { className: "club-logo", src: `${base}static/${src}`, alt: "", width: 18, height: 18, loading: "lazy", decoding: "async" });
+  }
+
+  const SM = { el, json, fold, plural, fill, count, clubLogo };
   if (typeof module !== "undefined" && module.exports) module.exports = SM;
   else root.SM = SM;
 })(typeof window !== "undefined" ? window : globalThis);

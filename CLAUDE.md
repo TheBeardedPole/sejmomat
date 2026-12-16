@@ -33,7 +33,9 @@ it and where things stand. Keep it free of personal data.
 - **Clubs** (names, short names, colours, the coalition, which ids have no club): `sejmomat/clubs.py`. After
   changing it run `python -m sejmomat.clubs`, which rewrites `static/clubs.js` (window.SM_CLUBS, also for Node)
   and the `--c-<id>` colours block in `static/style.css`; commit both (`tests/test_clubs.py` checks). Club links in
-  templates go through `club_link` (`_macros.html`). The stream keeps its own Lewica red and Razem purple
+  templates go through `club_link` (`_macros.html`), which puts the club's logo before its name (`club_logo`; in scripts
+  `SM.clubLogo`). Logos: squares made by `python tools/logos/make.py` from `tools/logos/src/` into `static/logos/`, listed
+  in `clubs.LOGOS`; sources and licences in `tools/logos/README.md`, credited on Metodologia. The stream keeps its own Lewica red and Razem purple
   (`tools/live_overlay.py` STREAM_COLOURS).
 - **Votes** (codes, labels, whether a vote passed, how its result is worded): `sejmomat/votes.py`; the browser's
   copy of the rule is `static/votes.js` (window.SM_VOTES, also for Node), written by hand and checked against the

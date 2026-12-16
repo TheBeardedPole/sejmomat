@@ -68,6 +68,19 @@
     "Polska2050-TD": "Polska2050",
     "PSL": "PSL-TD",
     "Nowa_Lewica": "Lewica"
+  },
+  "LOGOS": {
+    "KO": "KO.svg",
+    "PiS": "PiS.svg",
+    "Lewica": "Lewica.svg",
+    "Polska2050": "Polska2050.svg",
+    "PSL-TD": "PSL-TD.svg",
+    "Razem": "Razem.png",
+    "RozwojPlus": "RozwojPlus.png",
+    "Konfederacja_KP": "Konfederacja_KP.png",
+    "Konfederacja": "Konfederacja.png",
+    "Demokracja": "Demokracja.png",
+    "Centrum": "Centrum.png"
   }
 };
   // a club id as readers see it: "RozwojPlus" -> "Rozwój Plus"
@@ -81,6 +94,8 @@
   // the id whose colour a club takes ("other" if none), and its CSS variable
   C.colourKey = (club) => { const c = C.SAME_COLOUR[club] || club; return c in C.COLOURS.light ? c : "other"; };
   C.colourVar = (club) => `var(--c-${C.colourKey(club)})`;
+  // a club's logo as a path under static/ ("logos/KO.svg"), or null; ids in SAME_COLOUR use their club's
+  C.logo = (club) => { const n = C.LOGOS[club] || C.LOGOS[C.SAME_COLOUR[club]]; return n ? `logos/${n}` : null; };
   if (typeof module !== "undefined" && module.exports) module.exports = C;
   else root.SM_CLUBS = C;
 })(typeof window !== "undefined" ? window : globalThis);
