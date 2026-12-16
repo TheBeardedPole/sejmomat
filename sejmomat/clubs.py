@@ -60,7 +60,9 @@ SAME_COLOUR = {"Polska2050-TD": "Polska2050", "PSL": "PSL-TD", "Nowa_Lewica": "L
 # under static/logos/, listed with what each needs in static/logos/index.json: {club: {"file", "tile": [themes]}},
 # "tile" naming the themes ("light", "dark") whose page the logo does not stand out from, where the site sets it on a
 # tile. Ids in SAME_COLOUR use their club's logo; a club not listed has none.
-LOGOS = json.loads((STATIC / "logos" / "index.json").read_text(encoding="utf-8"))
+# The social media workflows check out only sejmomat/ and a few data files (no static/): there no club has a logo.
+_LOGOS = STATIC / "logos" / "index.json"
+LOGOS = json.loads(_LOGOS.read_text(encoding="utf-8")) if _LOGOS.exists() else {}
 
 # Clubs from left to right, for Sejmdle's "Zgadnij posła" (its hints say whether the MP sits to the left or
 # right; api_out writes it to api/v1/games.json as clubAxis). An editorial judgment, not data: adjust here. Clubs
