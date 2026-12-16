@@ -34,8 +34,8 @@ text we write ourselves.
   upload the site (`tools/vps/site.sh`); GitHub's automatic update is switched off once the server has taken over.
 - **No new services, no new costs.** The database is a single file on the server we already have, and backups go to
   the Hostinger account we already have.
-- **If the server is down, the site stays up** (Hostinger keeps showing the last version) but is not updated until
-  the server is back. The live stream already depends on the same server in the same way.
+- **If the server is down, the site stays up** (Hostinger keeps showing the last version), and an emergency update
+  can be started from GitHub with one click until the server is back (see "How we keep it safe").
 
 ## What the database adds
 
@@ -82,25 +82,39 @@ there most:
 The list of people's page addresses (each person's name address, given once and never changed) is something we
 decide ourselves, so it stays on GitHub with our other own text and is loaded into the database from there.
 
+## How we keep it safe
+
+Each risk of keeping the data on our own server has a safeguard:
+
+- **Every change to the Sejm's data is recorded, for good.** When an update changes a record (a vote's count, a
+  bill's title), the database keeps the earlier version with the date of the change. Any record can be looked at as
+  it was on any day, and nothing is ever lost by an update. A short report of each day's changes goes to the
+  Discord server.
+- **Backups every night, in a second place, tested automatically.** A copy goes to the Hostinger account every
+  night (a week of daily copies, one a month kept). Once a week the server restores the latest copy and builds the
+  site from it; if that fails, the Discord server is told at once.
+- **An emergency update from GitHub.** If our server is down, one click on GitHub ("Aktualizacja awaryjna") takes the
+  latest backup, fetches what is new from the Sejm, builds the site and uploads it, with the same checks as always.
+  When the server is back it fetches everything since its last run, so nothing is missed.
+- **Proposed changes are checked on the real data before they are merged.** GitHub checks them quickly on a small
+  sample; our server also builds each one with the full data and reports the result on the proposed change. Only
+  changes from people we trust are built there, since building runs their code.
+- **Nothing the Sejm sends is lost.** Each record keeps the Sejm's answer exactly as received. When the Sejm adds a
+  new piece of information, the daily report says so, and we can start using it, including for everything already
+  stored.
+- **One update at a time.** Everything that writes to the database goes through the one update process, which runs
+  one at a time, so two jobs can never write over each other.
+
 ## What we give up
 
-A complete picture: these are the costs of the switch.
+What remains after the safeguards above:
 
-- **Changes to the Sejm's data are no longer visible on GitHub.** Today each update can be looked at change by change
-  ("this vote's count changed"). Afterwards that needs the server's records or a comparison of two backups.
-- **Going back in time is limited to the backups.** GitHub keeps every version of the data for good; the database
-  keeps the current one, and the backups reach back a week day by day and further month by month.
-- **Our server becomes the only place the site can be updated from.** GitHub can no longer rebuild it as a fallback.
-- **A mistake that only shows with the real data is found after a change is merged,** not before (it still never
-  reaches readers).
-- **Keeping the data safe becomes our job.** If the server's disk failed without a backup, some data would take hours
-  to download again, and the text read from scanned documents would have to be recreated.
-- **More work when the Sejm changes its data.** Files took whatever the Sejm sent; a database has a fixed structure,
-  so a new field from the Sejm is ignored until we add it (the Sejm's original answer is also kept as received, so
-  nothing is lost meanwhile).
 - **A large one-off change to the code.** Every part of the site that reads the data has to be moved over, in steps,
   each checked to produce exactly the same site.
-- **People working on the code need to know some SQL,** the language databases are queried in.
+- **On sitting days, the real-data check of a proposed change can wait several hours,** because the live stream
+  comes first on the server.
+- **Adding a new kind of data needs a little SQL**, the language databases are queried in, in one file. The rest of
+  the code does not change.
 
 ## Moving the data over safely
 
@@ -138,11 +152,11 @@ anything is taken away. How each danger is handled:
 | **Data collected once by hand stays on GitHub**: MPs' education, consultation results | It is small and cannot be downloaded again automatically, so GitHub is its safest copy. |
 | **A fresh copy of the code fetches only the last few sittings**; commands fetch more by period or term | The code is the source of sejmomat.pl, not a kit for setting up copies. A small start takes minutes; the full history (most of a day from the Sejm) is fetched only on our server, or by whoever asks for it. |
 | **The site is built only on our server** | It is the only place the data will be. |
-| **Proposed changes are checked on a small sample of the data**, and the full checks run on the server before every upload | The checks on GitHub become fast (seconds instead of minutes). A mistake that only shows with the real data is still stopped before readers see it, though it is found after a change is merged rather than before. |
+| **Proposed changes are checked on a small sample on GitHub, and with the full data on our server**, and the full checks run again before every upload | GitHub's checks become fast (seconds instead of minutes); the server's check finds a mistake that only the real data shows before the change is merged. |
 | **The site keeps publishing its data for others** (`api.html`, and the files the pages load) | The pages need these files to work, and the open API is one of the site's features. It only offers what the pages already show, not the full texts. |
 | **The data already on GitHub stays in its history** | Removing it would mean rewriting the project's whole history, which breaks every copy and open change. The aim is to stop offering the data from now on; what was public stays public either way. |
 | **Posting to X moves to our server** when the rest does | X's login is stored on GitHub today in encrypted form; on the server it is not public at all. |
-| **Backups: every night to the Hostinger account**, outside the public website, keeping a week of daily copies and one a month | Some of the data takes hours to download again, and some (text read from scanned documents) is slow to recreate. A backup is tested by restoring it once a week. |
+| **Backups: every night to the Hostinger account**, outside the public website, keeping a week of daily copies and one a month | Some of the data takes hours to download again, and some (text read from scanned documents) is slow to recreate. A backup is restored and built from once a week, automatically; a failure is reported on Discord. |
 | **League accounts and Kompas answers move into Hostinger's MySQL database first** | They are the only private data the site holds (sign-ins, email addresses, Kompas answers), and a database suits them better than the files they are kept in now. This step is independent of the rest. |
 
 ## What we need from you
@@ -275,13 +289,11 @@ ask for only what it needs, which is what keeps memory in hand once several term
   few prints with their bills, speeches and committee meetings, made from the database by a script
   (`tools/sample_data.py`) and committed. It is public data, small enough not to matter (a few MB).
 - **Tests** that read `data/` use the sample instead.
-- **Pull requests:** `tests.yml`'s site job builds the site from the sample and runs the same checks on it. That is
-  fast (seconds rather than minutes), but it sees only the pages the sample has; a change that breaks a page only
-  the real data produces is caught on the VPS before upload, after the merge. That is the main trade-off: such a
-  break no longer reaches readers, but it is found after the merge rather than before.
+- **Pull requests:** `tests.yml`'s site job builds the site from the sample and runs the same checks on it (seconds).
+  The VPS also checks each open pull request with the real data (7): before the merge, not after.
 - **Reproducing a build:** today a commit holds both code and data. Afterwards a build is the code's commit plus the
-  database at a moment; `site.sh` logs both (the commit and the database's last fetch), and the backups allow going
-  back a week.
+  database at a moment; `site.sh` logs both (the commit and the time of the database's last change), and the
+  history tables (7) give the data as it was at any moment.
 
 ## 5. The rest
 
@@ -318,22 +330,39 @@ ask for only what it needs, which is what keeps memory in hand once several term
 - **Club lineage**, if it comes (terms plan, section 12), is a table of links between terms' clubs.
 - **Import of the 9th, 8th and 7th terms** goes into the database; the repository never holds them.
 
-## 7. Costs
+## 7. Safeguards, and what remains
 
-- **No diffs of the Sejm's data:** a data update is no longer a reviewable commit. `site.sh` logs each fetch's
-  counts (rows added and changed per table); comparing two backups answers anything more.
-- **History only as deep as the backups** (7 daily, then monthly), against git's every version.
-- **One machine:** builds only on the VPS; no GitHub fallback. Readers keep the last upload while it is down.
-- **Pull requests checked on the sample:** a break that only real data shows is caught by `site.sh` before upload,
-  after the merge.
-- **Backups are now essential** (2): OCR'd prints and vetoes, the committee check (5.5 hours) and the transcripts are
-  slow or costly to recreate.
-- **Schema upkeep:** the API's new fields are dropped until a migration adds them. Mitigation: each fetched record
-  keeps the API's raw JSON in a column, so a migration can fill a new field from what is already stored.
-- **One writer at a time:** fine for one fetch; a second writing process would wait on the first.
+- **History tables.** Each fetched table has a `<table>_history` twin; an update that changes or deletes a row first
+  copies the old row there with `valid_until`. A record as of any date is a query, nothing an update does is lost,
+  and `site.sh` writes a daily report of the changes (rows added, changed, deleted per table, with ids, and the
+  fields that changed), posted by the Discord bot. The Sejm's data changes little once published, so the history
+  stays small.
+- **Backups** (2): nightly to Hostinger over SSH, 7 daily and monthly kept. A weekly job (`tools/vps/restore-test.sh`,
+  systemd timer, idle priority) restores the latest copy into a scratch folder, runs `PRAGMA integrity_check`,
+  builds the site from it and compares the build with the live one (`check_data.py --against`); any failure is
+  posted to Discord by the bot.
+- **Emergency update** (`.github/workflows/emergency.yml`, run by hand): downloads the latest backup from Hostinger
+  with the deploy step's SSH key, runs `fetch`, builds, checks (`check_data.py --against` and the rest) and uploads,
+  as `update.yml` does now. The database is not written back and is deleted with the runner; on its return the VPS's
+  `fetch` covers everything since its own last run (each run records what it covered, 2), so the gap fills itself.
+  Tested once at the switch (stage 5).
+- **Real-data checks of pull requests** (`tools/vps/pr-check.sh`, every 10 minutes, idle priority, never while the
+  stream is on air): for each open pull request's new head commit, the merge with `main` is built from the database
+  in a scratch checkout, `check_site.py`, `check_data.py --against` and `check_pages.js` run, and the result is posted
+  as a commit status ("site (real data)") with a fine-grained token limited to commit statuses. Only pull requests
+  by the repository's collaborators are built (building runs the pull request's code on the VPS); others need a
+  collaborator's label (`sprawdź`) first.
+- **Unknown fields:** every fetched record keeps the API's raw JSON in a column; `fetch` compares its keys with the
+  schema's and lists new ones in the daily report. A migration can then fill the new column from the stored JSON.
+- **One writer:** only `fetch` writes fetched data, and it runs under `site.sh`'s lock (`flock`); the bot and the
+  hand-kept data write to git, not to the database.
+
+What remains:
+
 - **Migration effort:** every module reading `data/` moves behind the data layer (3), each step checked by an
   identical build; the largest change to the code since the build refactors.
-- **SQL** becomes part of working on the code.
+- **Real-data checks wait for the stream:** on sitting days a pull request's real-data status can take hours.
+- **SQL** only in the data layer (`sejmomat/store.py`) and the migrations; adding a new kind of data touches them.
 
 ## 8. Moving the data over
 
@@ -376,10 +405,11 @@ Each stage leaves the site working and is checked before the next.
    periods and the limited first fetch), the parallel run against `update.yml`'s files, the data layer reading it.
    The stream switched to it on a day with no sitting.
 4. **Sample dataset and tests** (4): tests and the pull requests' site job on the sample, the full checks in
-   `site.sh`.
+   `site.sh`, the real-data checks of pull requests on the VPS (7).
 5. **The switch**, once the parallel run has matched for two sitting weeks: `update.yml` retired, the social posting
-   on the VPS, backups running and restored once; later, the fetched files removed from `data/` and added to
-   `.gitignore`, the last commit with them tagged `dane-json`.
+   on the VPS, the history tables, daily report, backups and their weekly restore test running, the emergency update
+   tried once; later, the fetched files removed from `data/` and added to `.gitignore`, the last commit with them
+   tagged `dane-json`.
 6. **Earlier terms** (`docs/kadencje.md`, stage 5) imported straight into the database, never into git.
 
 **Order with the terms plan.** Its stages 1 to 3 (person register, name addresses, the term in addresses) do not
