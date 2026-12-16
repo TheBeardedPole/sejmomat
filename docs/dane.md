@@ -17,9 +17,8 @@ text we write ourselves.
 
 ## Why
 
-1. **GitHub has become a bulk copy of the Sejm's data.** The data is public, and the Sejm gives it out without any
-   sign-up, but offering it all in one download from our repository is our choice, and not one we want to keep
-   making.
+1. **GitHub has become a bulk copy of the Sejm's data.** Offering it all in one download from our repository is our
+   choice, and not one we want to keep making.
 2. **It is getting too big.** Adding the earlier terms of the Sejm (planned in `docs/kadencje.md`) would make it about
    four times bigger. GitHub recommends keeping a repository under 1 GB and asks for anything over 5 GB to be reduced.
 3. **Checks depend on whatever data arrived last.** Some of the automatic checks on proposed changes read the real
@@ -65,13 +64,7 @@ they never go onto GitHub.
 
 Checked on 16 December 2026.
 
-### 1.1 The Sejm's API
-
-**The API needs no key.** `sejmomat/api.py` sends only a User-Agent, and a request with no key at all returns the
-MP list and a sitting's votes. Its documentation (api.sejm.gov.pl) mentions no registration, key, licence or terms of
-use. So the repository does not let anyone around a sign-up; it saves them the downloading.
-
-### 1.2 What `data/` holds
+### 1.1 What `data/` holds
 
 | Kind | Files | Size | Made by |
 |---|---|---|---|
@@ -84,7 +77,7 @@ Some of the fetched data is slow or impossible to fetch again: the first full co
 transcripts of the whole term are a large download, OCR of scanned prints and vetoes runs once per document, and
 `schools.json` and `survey.json` were collected by hand. Whatever replaces git must be backed up.
 
-### 1.3 What the site publishes anyway
+### 1.2 What the site publishes anyway
 
 The built site publishes 130 MB in `api/v1/` (every vote with every MP's ballot, MPs, bills, prints' metadata) and
 271 MB in `dane/` (every speech, 140 MB; debates, 104 MB; ballots by sitting; questions). The browser scripts load
@@ -93,7 +86,7 @@ these; it stops the repository being a second, more complete copy. What is only 
 texts: prints (524 MB), acts (260 MB) and passed laws (23 MB). The site keeps publishing `api/v1/` and `dane/`
 (Part A).
 
-### 1.4 Who reads `data/`
+### 1.3 Who reads `data/`
 
 - **The build:** `update.yml` on GitHub (fetch, commit to `main`, build, check, upload) and `tools/vps/site.sh` on the
   VPS (the same, every 10 minutes, with its own checkout). 92 of the 630 commits on `main` are data updates.
@@ -105,13 +98,13 @@ texts: prints (524 MB), acts (260 MB) and passed laws (23 MB). The site keeps pu
 - **The social workflows** read and commit `social.json` and `x_token.enc` in sparse checkouts.
 - **Local tools:** `sejmomat.posts`, `tools/clips.py`, `tools/kompas_sitting.py` (which reads the published site).
 
-### 1.5 Readers' data
+### 1.4 Readers' data
 
 League accounts, email addresses, Kompas answers kept on accounts, speedrun results and the hashed addresses of AI
 requests are not in the repository: the PHP scripts keep them in JSON files with file locks on Hostinger, outside the
 web root. They are the most private data the site holds.
 
-### 1.6 The history
+### 1.5 The history
 
 Everything committed so far stays in git's history, in every clone and every fork, whatever happens to `data/` now.
 Removing it means rewriting `main`'s history and force-pushing it: every clone and open branch must be made again,
