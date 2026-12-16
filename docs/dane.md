@@ -164,8 +164,7 @@ the repository and a fresh fetch.
 - **WAL snapshots:** the stream and the build read a consistent state while the fetch writes.
 - **Indexes** for the lookups the stream, the bot and per-page queries need (ballots by MP, speeches by MP, by print
   and by day, votes by print). Measured today: one MP's speeches take 0.28 s, scanning all 215 transcript files.
-  Reading every JSON file takes about 2.5 s of a two-minute build, so the build itself gets little faster; the gain
-  is in targeted lookups and in memory once several terms are loaded (3).
+  With the data layer (3), pages load only what they need, which keeps memory in hand once several terms are loaded.
 - **FTS5** over speeches and print texts, on the dictionary forms `speeches.lemmas()` already produces (Morfeusz 2),
   so a search matches every form of a word.
 - **Ad hoc SQL** for questions about the data (the `sejmomat-qa` agent, DB Browser for SQLite).
