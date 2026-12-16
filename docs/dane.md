@@ -60,11 +60,56 @@ Compared with keeping the same data as files:
 - **The data's structure is written down in one place.** Every kind of record, its fields and how they connect are
   described in the database's structure, which also lives on GitHub; today that knowledge is spread through the code.
 
+## What it means for the earlier terms
+
+We plan to add the 7th, 8th and 9th terms of the Sejm (`docs/kadencje.md`), and later the 11th. The database helps
+there most:
+
+- **One record per person, linked to every term they served.** Each term gives an MP a new number in the Sejm's
+  data, so the same person is a different number in each term. In the database every term's entry points to one
+  person, and their page (`posel/andrzej-adamczyk.html`) is one question: everything this person did, in every term.
+- **The earlier terms never go onto GitHub.** They are imported straight into the database, so the repository does
+  not grow fourfold.
+- **No reorganising of files by term.** The terms plan would move all the data into a folder per term; in the
+  database each record simply carries its term, and the work of moving files goes away.
+- **Pages that span terms stay cheap to build.** A person's or a constituency's page needs a little of each term;
+  the database hands over just that, instead of the build holding four terms in memory at once (the main risk the
+  terms plan names).
+- **Our own lists are checked against the data.** The topic tags, Kompas questions and party groupings point at
+  votes, bills and MPs by number; once loaded into the database, a pointer to something that does not exist is
+  refused rather than silently ignored.
+
+The list of people's page addresses (each person's name address, given once and never changed) is something we
+decide ourselves, so it stays on GitHub with our other own text and is loaded into the database from there.
+
+## What we give up
+
+A complete picture: these are the costs of the switch.
+
+- **Changes to the Sejm's data are no longer visible on GitHub.** Today each update can be looked at change by change
+  ("this vote's count changed"). Afterwards that needs the server's records or a comparison of two backups.
+- **Going back in time is limited to the backups.** GitHub keeps every version of the data for good; the database
+  keeps the current one, and the backups reach back a week day by day and further month by month.
+- **Our server becomes the only place the site can be updated from.** GitHub can no longer rebuild it as a fallback.
+- **Building the site on a laptop needs a copy of the database** downloaded from the server. Someone without access
+  to the server can only work with the small sample.
+- **A mistake that only shows with the real data is found after a change is merged,** not before (it still never
+  reaches readers).
+- **Keeping the data safe becomes our job.** If the server's disk failed without a backup, some data would take hours
+  to download again, and the text read from scanned documents would have to be recreated.
+- **More work when the Sejm changes its data.** Files took whatever the Sejm sent; a database has a fixed structure,
+  so a new field from the Sejm is ignored until we add it (the Sejm's original answer is also kept as received, so
+  nothing is lost meanwhile).
+- **A large one-off change to the code.** Every part of the site that reads the data has to be moved over, in steps,
+  each checked to produce exactly the same site.
+- **People working on the code need to know some SQL,** the language databases are queried in.
+
 ## What we have decided, and why
 
 | Decision | Why |
 |---|---|
 | The data goes into **SQLite**, a database kept as one file on the server | Nothing else needs to run or be maintained beside the stream; backing it up is copying a file. A bigger database system (PostgreSQL) is only worth it if several machines needed the data at once, and none do. |
+| **The register of people's page addresses stays on GitHub** and is loaded into the database | Each person's address is given once and must never change; it is our decision, not the Sejm's data, and GitHub keeps its full history. |
 | **Text we write ourselves stays on GitHub**: AI summaries, Kompas questions, party groupings, the seating plan and similar | It is small, and it is approved by reviewing changes on GitHub (the Discord bot's "Opublikuj" works this way). Moving it would lose that. |
 | **Data collected once by hand stays on GitHub**: MPs' education, consultation results | It is small and cannot be downloaded again automatically, so GitHub is its safest copy. |
 | **The site is built only on our server** | It is the only place the data will be. |
@@ -78,7 +123,7 @@ Compared with keeping the same data as files:
 ## What we need from you
 
 One decision: **do you agree to move the Sejm's data off GitHub as described?** Everything else above we can carry
-out, in steps that each leave the site working (Part B, section 6), finishing before the earlier terms are added so
+out, in steps that each leave the site working (Part B, section 8), finishing before the earlier terms are added so
 they never go onto GitHub.
 
 # Part B: technical detail
@@ -216,7 +261,45 @@ ask for only what it needs, which is what keeps memory in hand once several term
   with tables created by the scripts and `tests/test_server.py` run against a local MySQL or SQLite. Independent of
   the rest, and the most private data, so done first.
 
-## 6. Stages
+## 6. Many terms (`docs/kadencje.md`)
+
+- **Keys carry the term:** `(term, sitting)`, `(term, sitting, vote)`, `(term, mp_id)`, `(term, print)`. The terms
+  plan's `data/kadencja/<n>/` layout (its section 6, "Data", and much of its stage 4) is not needed: no files move, a
+  query filters by term.
+- **People:** a `person` table (slug, name, birth date) and each term's `mp` row referencing it. The register
+  (`data/people.json` in the terms plan) stays in git as the source, since slugs are given by hand and must never
+  change; the fetch adds new MPs to the database, and a new person's slug is written to the register for review.
+  A unique slug is enforced by the database; matching across terms (name, birth date, the hand-kept exceptions)
+  stays in code and is stored once, not redone each build.
+- **Lasting pages** (people, constituencies, topics) are built from joins across terms, with only their rows in
+  memory: the memory risk of four terms in one process goes away for them, and per-term pages load one term.
+- **Hand-kept data keyed by the 10th term's numbers** (`tags.json`, `kompas.json`, `cannot_vote.json`,
+  `parties.json`, `seating.json`, `ai/`) stays in git, gains the term as the terms plan says, and is loaded into
+  tables with foreign keys at the start of a build: a tag or Kompas question pointing at a missing vote fails the
+  build instead of vanishing from a page.
+- **`api/v2`** (per term, and `osoby/<slug>.json`) is written from queries.
+- **Club lineage**, if it comes (terms plan, section 12), is a table of links between terms' clubs.
+- **Import of the 9th, 8th and 7th terms** goes into the database; the repository never holds them.
+
+## 7. Costs
+
+- **No diffs of the Sejm's data:** a data update is no longer a reviewable commit. `site.sh` logs each fetch's
+  counts (rows added and changed per table); comparing two backups answers anything more.
+- **History only as deep as the backups** (7 daily, then monthly), against git's every version.
+- **One machine:** builds only on the VPS; no GitHub fallback. Readers keep the last upload while it is down.
+- **Local builds need the database** copied from the VPS (SSH access); contributors without it build the sample.
+- **Pull requests checked on the sample:** a break that only real data shows is caught by `site.sh` before upload,
+  after the merge.
+- **Backups are now essential** (2): OCR'd prints and vetoes, the committee check (5.5 hours) and the transcripts are
+  slow or costly to recreate.
+- **Schema upkeep:** the API's new fields are dropped until a migration adds them. Mitigation: each fetched record
+  keeps the API's raw JSON in a column, so a migration can fill a new field from what is already stored.
+- **One writer at a time:** fine for one fetch; a second writing process would wait on the first.
+- **Migration effort:** every module reading `data/` moves behind the data layer (3), each step checked by an
+  identical build; the largest change to the code since the build refactors.
+- **SQL** becomes part of working on the code.
+
+## 8. Stages
 
 Each stage leaves the site working and is checked before the next.
 
@@ -230,4 +313,7 @@ Each stage leaves the site working and is checked before the next.
    added to `.gitignore`, backups running and restored once.
 6. **Earlier terms** (`docs/kadencje.md`, stage 5) imported straight into the database, never into git.
 
-Stages 2 to 5 should come before the earlier terms are imported, so the 7th to 9th terms are never committed.
+**Order with the terms plan.** Its stages 1 to 3 (person register, name addresses, the term in addresses) do not
+depend on this and can go first. Stages 2 to 5 here come before its stage 4 (data and build by term), which then
+becomes the term column and the data layer taking a term, rather than moving files; and before its stage 5, so the
+7th to 9th terms are never committed.
