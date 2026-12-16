@@ -19,10 +19,15 @@
       method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
     });
     const json = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(json.error || L.failed);
+    if (!r.ok) throw Object.assign(new Error(json.error || L.failed), { status: r.status });
     return json;
   };
 
+  let beganSquad = false;
+  const loginKey = "sm-league-login";
+  const loginResult = (success) => window.smTrack?.(success ? "login" : "login_error", {
+    method: "google", entry_point: "league", ...(!success && { error_type: "provider" }),
+  });
   let game = null;     // game.json
   let me = null;       // ?a=me
   let draft = null;    // the squad being edited: {slots: [{mp, pos}], captain}
@@ -97,7 +102,11 @@
     return el("div", { className: "card liga-login" },
       el("h2", { textContent: L.joinTitle }),
       el("p", { textContent: L.joinText }),
-      el("p", {}, el("a", { className: "btn liga-google", href: `${API}?a=login` }, googleIcon(), L.login)),
+      el("p", {}, el("a", { className: "btn liga-google", onclick: () => {
+        if (window.sejmomatConsented?.()) {
+          try { sessionStorage.setItem(loginKey, String(Date.now())); } catch { /* optional storage */ }
+        }
+      }, href: `${API}?a=login` }, googleIcon(), L.login)),
       el("p", { className: "muted small", textContent: L.loginPrivacy }));
   };
   const googleIcon = () => {
@@ -264,14 +273,24 @@
     flash = "";
     save.addEventListener("click", async () => {
       save.disabled = true;
+      const transfer = !me.transfers.first && transfersInDraft() > 0;
+      const save_type = me.squad ? "update" : "initial";
+      const fields = { save_type, squad_size: draft.slots.length, captain_set: draft.captain !== null ? "yes" : "no" };
       try {
         await api("squad", { slots: draft.slots.map((s) => ({ mp: s.mp, pos: POS()[s.pos] })), captain: draft.captain });
-        flash = L.saved;
-        await refresh();
       } catch (err) {
+        if (transfer) window.smTrack?.("league_transfer_result", {
+          status: err.status && err.status < 500 ? "rejected" : "error", error_type: err.status ? "server" : "network",
+        });
         msg.textContent = err.message;
         save.disabled = false;
+        return;
       }
+      window.smTrack?.("league_squad_saved", fields);
+      if (transfer) window.smTrack?.("league_transfer_result", { status: "success" });
+      flash = L.saved;
+      try { await refresh(); }
+      catch (err) { msg.textContent = err.message; save.disabled = false; }
     });
     const reset = el("button", { type: "button", className: "lnk", textContent: L.undo, hidden: !changed });
     reset.addEventListener("click", () => { draft = saved(); drawSquad(); });
@@ -349,6 +368,10 @@
           el("span", { className: "num", textContent: mln(cost) }),
           why ? el("span", { className: "liga-why small", textContent: why }) : null);
         b.addEventListener("click", () => {
+          if (!beganSquad && !draft.slots.some(Boolean)) {
+            beganSquad = true;
+            window.smTrack?.("league_squad_start", { entry_point: me.squad ? "editor" : "onboarding" });
+          }
           draft.slots[slot] = { mp, pos: posIndex };
           if (draft.captain === null && draft.slots.every(Boolean)) draft.captain = 0;
           dlg.close();
@@ -454,6 +477,7 @@
             el("td", {}, r.id ? playerButton(r) : r.nick),
             el("td", { className: "num", textContent: r.last ?? "—" }), el("td", { className: "num", textContent: r.total }))))))].filter(Boolean));
     } catch {
+      window.smTrack?.("data_load_error", { feature: "league", error_type: "data" });
       board.replaceChildren(board.firstChild, el("p", { className: "muted", textContent: L.failed }));
     }
   };
@@ -469,7 +493,18 @@
     const save = el("button", { type: "button", className: "btn2", textContent: L.emailSave });
     save.addEventListener("click", async () => {
       try {
+        const requested = { newsletter: news.checked, reminder: rem.checked };
+        const sameAddress = email.value.trim() === e.address;
         const r = await api("email", { email: email.value, newsletter: news.checked, reminders: rem.checked });
+        if (r.email !== null) {
+          for (const [type, selected] of Object.entries(requested)) {
+            if (!selected || (sameAddress && (type === "newsletter" ? e.newsletter : e.reminders))) continue;
+            const params = { subscription_type: type, placement: "league" };
+            window.smTrack?.("subscription_requested", { ...params, status: "accepted" });
+            if (r.confirmed) window.smTrack?.("subscription_confirmed", { ...params, mode: "direct" });
+          }
+          Object.assign(e, { address: email.value.trim(), newsletter: requested.newsletter, reminders: requested.reminder });
+        }
         msg.textContent = r.email === null ? L.emailRemoved : r.confirmed ? L.emailOk : L.emailSent;
       } catch (err) {
         msg.textContent = err.message;
@@ -493,8 +528,21 @@
       el("p", { className: "liga-account-foot" }, el("span", { className: "muted small", textContent: `${L.signedAs} ${me.user.nick}` }), logout, del), sure);
   };
 
+  let initial = true;
   const refresh = async () => {
     me = await api("me");
+    if (initial) {
+      initial = false;
+      let startedAt;
+      try { startedAt = Number(sessionStorage.getItem(loginKey)); sessionStorage.removeItem(loginKey); } catch { /* optional */ }
+      if (q.get("login") === "failed") loginResult(false);
+      else if (startedAt && Date.now() - startedAt < 600000 && me.user) loginResult(true);
+      if (q.get("email") === "ok" && me.email?.confirmed) {
+        for (const [subscription_type, enabled] of [["newsletter", me.email.newsletter], ["reminder", me.email.reminders]]) {
+          if (enabled) window.smTrack?.("subscription_confirmed", { subscription_type, placement: "league", mode: "double_opt_in" });
+        }
+      }
+    }
     showStatus();
     if (!me.user) {
       main.replaceChildren(loginBox());
@@ -522,6 +570,7 @@
     game = g;
     return refresh();
   }).catch(() => {
+    window.smTrack?.("data_load_error", { feature: "league", error_type: "data" });
     root.replaceChildren(el("p", { className: "muted", textContent: L.failed }));
   });
 })();

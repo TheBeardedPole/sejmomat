@@ -68,11 +68,15 @@
       synced = { video, start: Number(new URL(stream).searchParams.get("start")) || null };
       video.addEventListener("timeupdate", () => votes && renderVotes());
       hls.on(window.Hls.Events.ERROR, (_, d) => {
-        if (d.fatal) video.replaceWith(el("p", { className: "muted", textContent: L.failed }));
+        if (d.fatal) {
+          video.dispatchEvent(new Event("error"));
+          video.replaceWith(el("p", { className: "muted", textContent: L.failed }));
+        }
       });
       hls.loadSource(stream);
       hls.attachMedia(video);
     } catch {
+      window.smTrack?.("media_error", { media_type: "live", provider: "sejm", stage: "startup", error_type: "player" });
       return el("p", { className: "muted", textContent: L.failed });
     }
     return video;
@@ -189,6 +193,7 @@
       if (live && v.videoLink) {
         playing = true;
         player(v.videoLink).then((video) => {
+          video.dataset.live = "yes";
           main.prepend(video);
           video.play?.().catch(() => {});
         });

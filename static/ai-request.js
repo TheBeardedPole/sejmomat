@@ -62,8 +62,9 @@
         if (!res.ok) throw new Error(out.error || T.failed);
         remember(druk);
         show(box, (T.states[out.state] || T.thanks) + (T.states[out.state] ? "" : T.count(out.count || 1)), true);
-        if (window.smTrack) window.smTrack("ai_request", { item_id: druk });
+        window.smTrack?.("ai_request_result", { item_type: "print", status: ["rejected", "blocked"].includes(out.state) ? "rejected" : out.state === "new" && out.count === 1 ? "accepted" : "already_requested" });
       } catch (e) {
+        window.smTrack?.("ai_request_result", { item_type: "print", status: "error", error_type: "request" });
         btn.disabled = false;
         btn.textContent = label;
         box.querySelector(".note").textContent = (e && e.message) || T.failed;

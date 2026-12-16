@@ -728,19 +728,11 @@ Waiting on the owner:
   live in GTM; the page supplies consent, page context and `sejmomat_event` data-layer messages.
   Importable configuration and deployment notes: `analytics/gtm-container.json` and
   `analytics/README.md`; event audit: `analytics/EVENTS.md`.
-  Page views plus events (listed at the top of the script) cover features used,
-  searches, Sejmdle games, and pain points: script errors, failed or slow requests, broken images,
-  rage and dead clicks, 404s, page speed. Consent version 5 (bumped from 4 on 16 November 2026 when
-  events were added: everyone is asked again). Sejmdle loads the same script and sends only if the
-  reader agreed on the site (the consent record keeps the GA id, `ga`). "Tylko niezbędne" removes the
-  `_ga` cookies and stops events. `analytics.js` is in `asset_version()`, so changing it needs a
-  rebuild (every page's script address changes). Debug: `?sm_debug=1` logs events to the console and
-  sends them to GA's DebugView. Event parameters show in GA reports only once registered (Admin →
-  Custom definitions), event-scoped dimensions: `ui_label`, `ui_kind`, `ui_region`, `ui_action`,
-  `ui_value`, `game`, `day_type`, `result`, `method`, `item_id`, `position`, `missing_path`, `from`,
-  `error_message`, `error_source`, `request_host`, `request_path`, `status_code`, `length`,
-  `perf_rating`, `percent`; metrics: `results_count`, `duration_ms`, `lcp_ms`, `cls_x1000`, `inp_ms`,
-  `ttfb_ms`, `load_ms` (milliseconds). Page type is GA's content group (`content_group`).
+  Consent v5 is required. Withdrawing it stops collection and removes GA cookies.
+  Rebuild after deployment to refresh versioned script URLs. Use `?sm_debug=1` for DebugView.
+  See `analytics/README.md` for the measurement plan. Register the parameter allowlists
+  in `static/analytics.js` as event-scoped dimensions and custom metrics. Never send
+  quiz answers, saved choices, private fields, full URLs or typed queries through smTrack.
   The privacy page promises: used only to improve the site, aggregate reports only, not sold or
   shared beyond Google, no ads or profiling (GTM disables Google Signals, ad personalisation and
   user-provided data collection; the page denies all advertising consent), kept 14 months:

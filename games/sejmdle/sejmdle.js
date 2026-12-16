@@ -450,20 +450,25 @@ if (typeof document !== "undefined") (() => {
   const load = (game) => {
     try { return JSON.parse(store.get(`sejmdle:${game}:${seedFor(game)}`) || "null"); } catch { return null; }
   };
-  // Analytics (static/analytics.js, only with consent; smTrack is missing otherwise): a game started
-  // (its first move saved), finished (its result shown after a move made on this visit), or left
-  // unfinished (the page hidden after a move, with no result yet).
-  const track = (name, params) => window.smTrack?.(name, { game: params.game, day_type: DAY === TODAY ? "today" : "archive", ...params });
-  const played = new Set(), finished = new Set();
+  // Hiding a tab pauses a round. A saved result is not another completed round.
+  const track = (name, {game, ...params}) => window.smTrack?.(name, {
+    game_type: game, mode: game === "twarze" ? "free" : DAY === TODAY ? "daily" : "archive", ...params,
+  });
+  const played = new Set(), finished = new Set(), paused = new Set();
   const save = (game, state) => {
     const key = `sejmdle:${game}:${seedFor(game)}`;
-    if (store.get(key) === null && !played.has(game)) track("game_start", { game });
+    if (!played.has(game)) track(store.get(key) === null ? "game_start" : "game_resumed", { game });
     played.add(game);
     store.set(key, JSON.stringify(state));
   };
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState !== "hidden") return;
-    for (const game of played) if (!finished.has(game)) { finished.add(game); track("game_left_unfinished", { game }); }
+    for (const game of played) {
+      if (finished.has(game)) continue;
+      if (document.visibilityState === "hidden" && !paused.has(game)) {
+        paused.add(game);
+        track("game_paused", { game });
+      } else if (document.visibilityState === "visible" && paused.delete(game)) track("game_resumed", { game });
+    }
   });
   // After an archived day's puzzle: on to the next day (or back to today).
   const nextButton = (game, over) => over && DAY < TODAY && h("p", { className: "next" }, [h("button", {
@@ -488,23 +493,35 @@ if (typeof document !== "undefined") (() => {
   };
   // The text is shown as it will be pasted, with: the system's share sheet
   // (phones, some desktop browsers), a copy button, and ready-made posts.
-  const share = (game, lines) => {
+  const share = (game, result, lines) => {
     if (played.has(game) && !finished.has(game)) {
       finished.add(game);
-      track("game_complete", { game, result: lines[0].replace(/^Sejmdle (#\d+ )?— /, "").slice(0, 80) });
+      track("game_complete", { game, ...result });
     }
     // an archived day's result links to that day's puzzles
     const text = [...lines, `Zagraj: ${SHARE_URL}${PAGES[game]}.html${DAY === TODAY ? "" : `?dzien=${DAY}`}`].join("\n");
     const status = h("p", { className: "muted share-status" });
     status.setAttribute("role", "status");
     const copy = async () => {
-      status.textContent = (await copyText(text)) ? "Skopiowano — wklej, gdzie chcesz."
+      track("share_intent", { game, feature: "sejmdle", method: "copy" });
+      const copied = await copyText(text);
+      track("share_result", { game, feature: "sejmdle", method: "copy", status: copied ? "success" : "error" });
+      status.textContent = copied ? "Skopiowano — wklej, gdzie chcesz."
         : "Nie udało się skopiować. Zaznacz tekst powyżej i skopiuj ręcznie.";
     };
     const native = navigator.share && h("button", { type: "button", className: "btn primary", textContent: "Udostępnij",
       // closing the sheet without sharing is not an error; anything else falls back to copying
-      onclick: () => navigator.share({ text }).catch((err) => { if (err.name !== "AbortError") copy(); }) });
+      onclick: async () => {
+        const info = { game, feature: "sejmdle", method: "native" };
+        track("share_intent", info);
+        try { await navigator.share({ text }); track("share_result", { ...info, status: "success" }); }
+        catch (err) {
+          track("share_result", { ...info, status: err.name === "AbortError" ? "cancelled" : "error" });
+          if (err.name !== "AbortError") copy();
+        }
+      } });
     const post = (name, url) => h("a", { className: "btn", href: url + encodeURIComponent(text), target: "_blank",
+      onclick: () => track("share_intent", { game, feature: "sejmdle", method: name.toLowerCase() }),
       rel: "noopener", textContent: name, title: `Opublikuj wynik w serwisie ${name}` });
     return h("div", { className: "card share" }, [
       h("p", { className: "clue-label", textContent: "Podziel się wynikiem" }),
@@ -657,7 +674,7 @@ if (typeof document !== "undefined") (() => {
         over && h("p", { className: `result ${won ? "ok" : "bad"}`,
           textContent: won ? `Brawo! Trafione za ${guesses.length}. razem.` : "Tym razem się nie udało." }),
         over && mpCard(target),
-        over && share("posel", [`Sejmdle ${label()} — Zgadnij posła${levelNote()}: ${won ? guesses.length : "X"}/${MAX_GUESSES}`,
+        over && share("posel", { outcome: won ? "win" : "loss", attempts: guesses.length, max_attempts: MAX_GUESSES }, [`Sejmdle ${label()} — Zgadnij posła${levelNote()}: ${won ? guesses.length : "X"}/${MAX_GUESSES}`,
           guessSquares(cmps, COLS.map(([k]) => k))]),
         nextButton("posel", over),
       );
@@ -714,7 +731,7 @@ if (typeof document !== "undefined") (() => {
           ]),
         ]) : h("div", {}, [
           h("p", { className: `result ${score * 2 >= items.length ? "ok" : "bad"}`, textContent: `Wynik: ${score} / ${items.length}` }),
-          share("przeszlo", [`Sejmdle ${label()} — Czy przeszło?: ${score}/${items.length}`,
+          share("przeszlo", { outcome: "completed", score, max_score: items.length }, [`Sejmdle ${label()} — Czy przeszło?: ${score}/${items.length}`,
             state.answers.map((a, k) => (a === items[k].adopted ? "🟩" : "🟥")).join("")]),
         ]),
         nextButton("przeszlo", i >= items.length),
@@ -798,7 +815,7 @@ if (typeof document !== "undefined") (() => {
           h("p", { className: "clue-label", textContent: state.won ? `Odpowiedź · ${points} pkt z ${max}` : "Odpowiedź · 0 pkt" }),
           mpCard(mp),
         ]),
-        over && share("kim", [`Sejmdle ${label()} — Kim jestem?${levelNote()}: ${state.won ? points : 0}/${max} pkt`,
+        over && share("kim", { outcome: state.won ? "win" : "loss", score: state.won ? points : 0, max_score: max }, [`Sejmdle ${label()} — Kim jestem?${levelNote()}: ${state.won ? points : 0}/${max} pkt`,
           whoSquares(state.steps.map((v) => {
             const guess = v === "hint" ? null : data.byId.get(v);
             return guess ? guessFeedback(guess, mp).color : "hint";
@@ -896,7 +913,7 @@ if (typeof document !== "undefined") (() => {
           onclick: () => { state.done = true; flash = null; save(game, state); render(); } })]),
         over && h("p", { className: `result ${filled === n ? "ok" : "bad"}`,
           textContent: filled === n ? `Komplet! Wynik: ${score} pkt.` : `Koniec gry. Wynik: ${score} pkt, obsadzone ${filled} z ${n}.` }),
-        over && share(game, [`Sejmdle ${label()} — ${shareName}${levelNote()}: ${score} pkt (im mniej, tym lepiej)`, raritySquares(points, perRow)]),
+        over && share(game, { outcome: "completed", score }, [`Sejmdle ${label()} — ${shareName}${levelNote()}: ${score} pkt (im mniej, tym lepiej)`, raritySquares(points, perRow)]),
         // what the best answers were: the three least known MPs fitting each slot
         over && h("details", { className: "context" }, [
           h("summary", { textContent: "Najrzadsze możliwe odpowiedzi (z liczbą głosów w wyborach)" }),
@@ -1030,7 +1047,7 @@ if (typeof document !== "undefined") (() => {
           ...Array.from({ length: shownRounds }, (_, ri) => roundCard(shownRounds - 1 - ri)),
           current === -1 && h("div", {}, [
             h("p", { className: "result ok", textContent: `Wynik: ${total} / ${max} pkt` }),
-            share("uzupelnij", [`Sejmdle ${label()} — Uzupełnij słowo: ${total}/${max} pkt`, squares]),
+            share("uzupelnij", { outcome: "completed", score: total, max_score: max }, [`Sejmdle ${label()} — Uzupełnij słowo: ${total}/${max} pkt`, squares]),
           ]),
           nextButton("uzupelnij", current === -1));
         main.querySelector(".gap-input")?.focus();
@@ -1088,6 +1105,7 @@ if (typeof document !== "undefined") (() => {
         const run = await callServer("start");
         // every run is a game of its own for analytics (track above)
         finished.delete("twarze");
+        paused.delete("twarze");
         played.add("twarze");
         track("game_start", { game: "twarze" });
         // photos load on demand, a few faces ahead of the player
@@ -1198,7 +1216,7 @@ if (typeof document !== "undefined") (() => {
           form,
           h("p", {}, [h("button", { className: "btn", textContent: "Jeszcze raz ▶", onclick: start })]),
         ]),
-        share("twarze", [`Sejmdle — Twarze w minutę: ${r.score} pkt (${r.correct} ✓, ${r.wrong} ✗)`,
+        share("twarze", { outcome: "completed", score: r.score, correct_count: r.correct, wrong_count: r.wrong }, [`Sejmdle — Twarze w minutę: ${r.score} pkt (${r.correct} ✓, ${r.wrong} ✗)`,
           results.map((x) => (x === true ? "🟩" : x === false ? "🟥" : "⬜")).join("")]),
         h("div", { className: "speed-review" }, review),
         box);
@@ -1216,6 +1234,10 @@ if (typeof document !== "undefined") (() => {
   const nextDay = (day) => shift(day, 1);
   const dayQuery = () => (DAY === TODAY ? "" : `?dzien=${DAY}`);
   document.querySelectorAll(".site-link").forEach((a) => a.setAttribute("href", SITE));
+  document.querySelectorAll(".catalog a, .subnav a").forEach((a) => a.addEventListener("click", () => {
+    const game = Object.keys(PAGES).find((key) => new URL(a.href).pathname.endsWith("/" + PAGES[key] + ".html"));
+    if (game) track("game_select", { game, placement: GAME ? "related" : "hub" });
+  }));
   // the catalog: the date, and an archive day carried on to every game's link
   if (!GAME) {
     today.textContent = `Sejmdle #${dayNumber(DAY)} · ${dateOf(DAY)}${DAY === TODAY ? "" : " · z archiwum"}`;
@@ -1235,6 +1257,10 @@ if (typeof document !== "undefined") (() => {
     document.querySelectorAll(".subnav a").forEach((a) => { a.href = `${a.getAttribute("href").split("?")[0]}${dayQuery()}`; });
   };
   const pickDay = (day) => {
+    if (day && day !== DAY) window.smTrack?.("game_select", {
+      game_type: document.querySelector('meta[name="sejmdle-game"]')?.content, mode: day === TODAY ? "daily" : "archive", placement: "archive",
+    });
+    played.clear(); finished.clear(); paused.clear();
     DAY = day;
     const url = new URL(location.href);
     if (day === TODAY) url.searchParams.delete("dzien"); else url.searchParams.set("dzien", day);
@@ -1258,6 +1284,7 @@ if (typeof document !== "undefined") (() => {
     openGame = () => GAMES[GAME](data);
     openGame();
   }).catch(() => {
+    window.smTrack?.("data_load_error", { feature: "game", error_type: "data" });
     main.replaceChildren(h("p", { textContent: "Nie udało się wczytać danych. Spróbuj ponownie później." }));
   });
 })();

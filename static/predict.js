@@ -17,7 +17,7 @@
   const el = SM.el;   // static/sm.js
   const store = {
     all() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } },
-    put(k, v) { try { const a = this.all(); a[k] = v; localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) { /* private mode */ } },
+    put(k, v) { try { const a = this.all(); a[k] = v; localStorage.setItem(KEY, JSON.stringify(a)); return true; } catch (e) { /* private mode */ } },
   };
 
   const pickItem = box.querySelector("#pred-item"), pickRule = box.querySelector("#pred-rule"), out = box.querySelector("#pred-out");
@@ -44,7 +44,16 @@
     for (const [, c, n] of txt.matchAll(/([YNAX?])(\d*)/g)) for (let i = 0; i < (n ? Number(n) : 1); i++) seq.push(c);
     return seq.length === ids.length ? seq : null;
   };
-  const save = () => { if (item) { store.put(keyOf(item), { v: encode(), rule: pickRule.value, at: Date.now() }); store.put("_last", keyOf(item)); } };
+  const save = () => {
+    if (!item) return;
+    const key = keyOf(item), prev = store.all()[key], v = encode(), rule = pickRule.value;
+    if (prev?.v === v && prev.rule === rule) return;
+    const saved = store.put(key, { v, rule, at: Date.now() });
+    store.put("_last", key);
+    if (saved && !item.done && [...state.values()].some((code) => code !== "?")) {
+      window.smTrack?.("prediction_saved", { save_type: prev ? "update" : "new", mode: "local" });
+    }
+  };
 
   // Polish plural of "głos" (1 głos, 2-4 głosy, 5+ głosów; 12-14 głosów)
   const forms = (n) => { const f = L.voteForms || [L.votesShort, L.votesShort, L.votesShort];
@@ -96,10 +105,16 @@
 
   async function share(e) {
     const url = `${location.origin}${location.pathname}#p=${keyOf(item)}.${encode()}`;
+    const native = navigator.share && matchMedia("(pointer: coarse)").matches;
+    const info = { feature: "prediction", method: native ? "native" : "link" };
+    window.smTrack?.("share_intent", info);
     try {
-      if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ url, title: document.title });
+      if (native) await navigator.share({ url, title: document.title });
       else { await navigator.clipboard.writeText(url); e.target.textContent = L.copied; setTimeout(() => { e.target.textContent = L.share; }, 1600); }
-    } catch (err) { /* cancelled */ }
+      window.smTrack?.("share_result", { ...info, status: "success" });
+    } catch (err) {
+      window.smTrack?.("share_result", { ...info, status: err.name === "AbortError" ? "cancelled" : "error" });
+    }
   }
 
   const draw = () => {
@@ -156,11 +171,14 @@
         const m = new Map();
         for (const groups of Object.values(ballots[r.n] || {})) for (const k of "YNAX") for (const mp of groups[k] || []) m.set(mp, k);
         actual = { ballots: m };
-      } catch (e) { actual = null; }
+      } catch (e) { actual = null; window.smTrack?.("data_load_error", { feature: "prediction", error_type: "data" }); }
     }
     group = "";
     chamber.light(null);
     draw();
+    if (saved && !linked && actual && [...state.values()].some((code) => code !== "?")) {
+      window.smTrack?.("prediction_result_view", { entry_point: "revisit" });
+    }
   };
 
   (async () => {
