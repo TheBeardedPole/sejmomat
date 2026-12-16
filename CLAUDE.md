@@ -25,6 +25,8 @@ it and where things stand. Keep it free of personal data.
   `tools/check_data.py` (every vote's totals match its ballots and account for ~460 seats; sittings, votes and MPs
   consistent) and `tools/check_pages.js` (a page of every kind, and the home and an MP page in each look and the dark
   theme, opened in headless Chrome: no script error, no file of the site's own missing; other hosts cut off).
+  A pull request touching only what the build never reads (notes, tests, `server/`, the stream's and VPS's tools;
+  `tools/ci_scope.py`, which errs towards building) skips that build and passes; pushes to `main` always build.
   update.yml also runs `check_data.py --against` the published site before uploading: nothing readers see may
   disappear, MPs in office move by at most 3, no club by more than 5. A real large change (a club splitting) goes up
   with a manual run with "skip_data_check". The VPS pipeline (`tools/vps/site.sh`) runs the same check before its lasting copy;

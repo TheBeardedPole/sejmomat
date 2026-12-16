@@ -11,9 +11,11 @@ for each. (Caught by this: club logos on English pages pointing at en/static/, D
 
 Run by .github/workflows/tests.yml on every pull request after a build.
 """
+import os
 import re
 import sys
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -23,6 +25,7 @@ SKIP_SCHEMES = ("http:", "https:", "mailto:", "tel:", "data:", "javascript:", "b
 # Addresses the build does not write: pagefind/ is the search index, made by update.yml's next step.
 ALLOWED = (re.compile(r"(^|/)pagefind/"),)
 # An inline script's or style's text is not markup: what looks like an attribute there is not one.
+PARALLEL_FROM = 1000   # pages: below this, one process (starting more costs more than it saves)
 SCRIPT_TEXT = re.compile(r"(<(script|style)\b[^>]*>).*?(</\2>)", re.I | re.S)
 
 
@@ -59,11 +62,25 @@ def target(site, page, address):
     return t
 
 
-def check(site):
+def check(site, workers=None):
+    """The pages, and what is missing: {address: pages}. A large site is read in several processes (`workers`,
+    default: one per core), each a share of the pages; the result is the same."""
     site = site.resolve()
+    pages = sorted(site.rglob("*.html"))
+    workers = workers or os.cpu_count() or 1
+    if workers == 1 or len(pages) < PARALLEL_FROM:
+        return pages, _missing(site, pages)
+    missing = defaultdict(set)
+    with ProcessPoolExecutor(workers) as pool:
+        for part in pool.map(_missing, [site] * workers, [pages[i::workers] for i in range(workers)]):
+            for address, on in part.items():
+                missing[address] |= on
+    return pages, missing
+
+
+def _missing(site, pages):
     missing = defaultdict(set)
     exists = {}
-    pages = sorted(site.rglob("*.html"))
     for page in pages:
         html = page.read_text(encoding="utf-8", errors="replace")
         for address in addresses(html):
@@ -75,7 +92,7 @@ def check(site):
             if not exists[t]:
                 missing[address if address.startswith("/") else str(t.relative_to(site) if site in t.parents else t)].add(
                     str(page.relative_to(site)))
-    return pages, missing
+    return missing
 
 
 def main():
