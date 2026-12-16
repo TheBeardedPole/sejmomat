@@ -20,7 +20,11 @@ it and where things stand. Keep it free of personal data.
   `python -m sejmomat build` (about a minute; writes `site/`). Serve
   `site/` with `python -m http.server` to look at it. CI runs Python 3.12.
 - **Checking changes:** `tests/` runs on every pull request (`.github/workflows/tests.yml`): `python -m pytest -q`,
-  `node --test tests/*.test.js` and the type check below. Beyond them, what worked: Node scripts that `require()`
+  `node --test tests/*.test.js` and the type check below; a second job builds the whole site and runs
+  `tools/check_site.py` (every href, src and srcset on every page points at a file the build wrote). Jobs that check out
+  only part of the repository (social, social-video, assets, update's check) are run that way by
+  `tests/test_workflows.py`: only their paths, no installed packages, no network; a new `python3 -m sejmomat.…` command
+  in such a job must be added to its COMMANDS. Beyond them, what worked: Node scripts that `require()`
   `games/sejmdle/sejmdle.js` (its logic is exported for Node) to check puzzles against `api/v1/games.json`; headless
   Chromium (puppeteer-core) against the local `site/` for pages, comparing what a page shows with figures computed
   from the build; and for a change that should not change the site (moving code), a build before and after compared

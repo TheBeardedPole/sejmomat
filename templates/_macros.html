@@ -6,11 +6,12 @@
 <details class="how"><summary>{{ label }}</summary><div class="how-body">{{ caller() }}</div></details>
 {%- endmacro %}
 
-{# Tags (data/tags.json) as small labels linking to their topic pages. #}
+{# Tags (data/tags.json) as small labels linking to their topic pages; a topic with no page (none of its bills voted on
+   yet, as on Zamrażarka) is a label alone. #}
 {#- an empty table cell: a grey dash on screen, "brak" for screen readers #}
 {% macro nil() -%}<span class="muted" aria-hidden="true">—</span><span class="visually-hidden">{{ _("brak") }}</span>{%- endmacro %}
 {% macro tag_chips(tags, root) -%}
-{% if tags %}<span class="tags">{% for t in tags %}<a class="tag" href="{{ root }}temat/{{ t | tag_slug }}.html" lang="pl">{{ t }}</a>{% endfor %}</span>{% endif %}
+{% if tags %}<span class="tags">{% for t in tags %}{% if tag_pages is not defined or (t | tag_slug) in tag_pages %}<a class="tag" href="{{ root }}temat/{{ t | tag_slug }}.html" lang="pl">{{ t }}</a>{% else %}<span class="tag" lang="pl">{{ t }}</span>{% endif %}{% endfor %}</span>{% endif %}
 {%- endmacro %}
 
 {% macro result_badge(v) -%}
