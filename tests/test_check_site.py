@@ -32,3 +32,22 @@ def test_reports_what_is_missing_and_nothing_else(tmp_path):
     assert len(pages) == 3
     assert set(missing) == {"en/static/logos/KO.svg", "en/temat/nic.html"}
     assert missing["en/static/logos/KO.svg"] == {"en/klub/KO.html"}
+
+
+def test_several_processes_report_the_same(tmp_path, monkeypatch):
+    # the built site is read in a process per core (23,000 pages); split up, the report must not change
+    import sys
+    monkeypatch.syspath_prepend(str(ROOT / "tools"))   # the processes import it by name
+    import check_site as by_name
+    site = tmp_path / "site"
+    write(site, "static/logos/KO.svg", "<svg/>")
+    for i in range(30):
+        write(site, f"posel/{i}.html", f'<img src="../static/logos/KO.svg"> <a href="../posel/{i + 1}.html">next</a>'
+                                       f'<img src="../static/logos/X{i % 3}.svg">')
+    one = by_name.check(site, workers=1)
+    monkeypatch.setattr(by_name, "PARALLEL_FROM", 0)
+    several = by_name.check(site, workers=3)
+    assert one == several
+    assert set(several[1]) == {"posel/30.html", "static/logos/X0.svg", "static/logos/X1.svg", "static/logos/X2.svg"}
+    assert several[1]["static/logos/X1.svg"] == {f"posel/{i}.html" for i in range(1, 30, 3)}
+    del sys.modules["check_site"]

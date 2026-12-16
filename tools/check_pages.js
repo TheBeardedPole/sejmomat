@@ -19,6 +19,7 @@ const puppeteer = require("puppeteer-core");
 
 const SITE = path.resolve(process.argv[2] || "site");
 const WAIT = 1500;   // ms after "load" for scripts that fetch their data and draw
+const TABS = Number(process.env.CHECK_PAGES_TABS) || 4;   // pages open at once (GitHub's runner has 4 cores)
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript",
   ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
   ".webp": "image/webp", ".ico": "image/x-icon", ".woff2": "font/woff2", ".txt": "text/plain", ".xml": "application/xml",
@@ -107,11 +108,17 @@ async function visit(browser, origin, page) {
   const origin = `http://127.0.0.1:${server.address().port}`;
   const browser = await puppeteer.launch({ executablePath: chrome(), headless: true, args: ["--no-sandbox"] });
   const list = pages();
-  const failed = [];
-  for (const page of list) {
-    const errors = await visit(browser, origin, page);
-    if (errors.length) failed.push([page, [...new Set(errors)]]);
-  }
+  // TABS pages at a time, each still given its full WAIT; results kept in the list's order
+  const results = new Array(list.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < list.length) {
+      const i = next++;
+      results[i] = await visit(browser, origin, list[i]);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(TABS, list.length) }, worker));
+  const failed = list.map((page, i) => [page, [...new Set(results[i])]]).filter(([, errors]) => errors.length);
   await browser.close();
   server.close();
   if (!failed.length) { console.log(`${list.length} pages opened: no script errors`); return; }
