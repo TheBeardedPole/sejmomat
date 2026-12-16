@@ -1532,6 +1532,7 @@ def run():
     for lang in LANGS:
         env, t = _env(lang)
         env.globals["club_pages"] = {c["id"] for c in ctx["club_rows"]}   # clubs with a page (club_link in _macros.html)
+        env.globals["tag_pages"] = {t["slug"] for t in ctx["tag_index"]}   # topics with a page (tag_chips: only voted ones)
         for template, path, extra in pages:
             full = _lang_path(lang, path)
             site_root = "../" * full.count("/")

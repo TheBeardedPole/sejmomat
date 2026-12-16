@@ -239,7 +239,7 @@ ol.agenda .sp-playing { font-weight: 600; }
 .tags { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; vertical-align: middle; }
 .tag { display: inline-block; padding: 1px 9px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface);
   font-size: .8rem; color: var(--text); text-decoration: none; white-space: nowrap; }
-.tag:hover { border-color: var(--accent); color: var(--accent); }
+a.tag:hover { border-color: var(--accent); color: var(--accent); }
 .tags-line { margin: -2px 0 6px; }
 /* Phones (the header is above). Rows of votes (sittings, bills, the home page) put the badge and
    counts under the title instead of squeezing the title into a narrow
