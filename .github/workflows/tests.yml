@@ -43,3 +43,28 @@ jobs:
 
       - name: Type check of the browser scripts
         run: npx --yes -p typescript@5 tsc -p .
+
+  # The whole site built as update.yml builds it (without fetching), then tools/check_site.py: every link and file
+  # on every page points at something the build wrote. Catches what the tests above cannot see, as they never
+  # build: a template that fails to render, an address that leads nowhere (club logos on English pages, December 2026).
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install the font the images are drawn in
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-core
+
+      - run: pip install -r requirements.txt
+
+      - name: Build the site
+        run: python -m sejmomat build
+
+      - name: Check every page's links and files
+        run: python tools/check_site.py site
