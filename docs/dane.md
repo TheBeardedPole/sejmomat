@@ -37,6 +37,29 @@ text we write ourselves.
 - **If the server is down, the site stays up** (Hostinger keeps showing the last version) but is not updated until
   the server is back. The live stream already depends on the same server in the same way.
 
+## What the database adds
+
+Compared with keeping the same data as files:
+
+- **Records are linked, and broken links are refused.** Every vote is tied to its sitting, every ballot to an MP,
+  every speech to its speaker and bill. The database refuses to store a ballot for an MP it does not know or a vote
+  for a sitting that does not exist, so a faulty download is stopped when it arrives, not found later.
+- **One person across all terms.** An MP who served in several terms is one record, with each term's entries
+  pointing to it. "Everything this person did in Parliament" becomes a single question to the database.
+- **Updates are all or nothing.** If a download fails halfway (the Sejm's servers time out now and then), the
+  database keeps the data as it was before; with files, some are updated and some are not.
+- **Nothing reads a half-finished update.** The live stream reads the data while updates arrive; the database
+  always shows it either the old version or the new one, never a mix.
+- **Fast lookups.** Finding one MP's speeches means reading all 215 days of transcripts today; the database finds
+  them at once. This matters most for the live stream, the Discord bot and the earlier terms, which multiply the data.
+- **Search through every speech and bill.** SQLite has full-text search built in: "who spoke about hospitals, and
+  when" across every term, with Polish word forms joined (the dictionary forms the word clouds already use).
+- **Any question about the data is one query.** "How often did this club split on budget votes?" can be answered
+  with a single query, in free tools such as DB Browser for SQLite, without writing a program first.
+- **One file instead of 10,600.** Copying, backing up and restoring the data is copying one file.
+- **The data's structure is written down in one place.** Every kind of record, its fields and how they connect are
+  described in the database's structure, which also lives on GitHub; today that knowledge is spread through the code.
+
 ## What we have decided, and why
 
 | Decision | Why |
@@ -129,6 +152,25 @@ text, processes, acts, speeches, committees and meetings, questions, vetoes), wi
 `docs/kadencje.md` requires. Long texts (prints, acts, transcripts) as text columns. The structure lives in the
 repository (`sejmomat/schema.sql` and numbered migrations), so the site can be set up on another server from
 the repository and a fresh fetch.
+
+**What it adds over the JSON files.**
+
+- **Foreign keys** (`PRAGMA foreign_keys = ON`): ballots reference MPs, votes sittings, speeches MPs and prints, club
+  memberships MPs and clubs. A fetch that would break a link fails inside its transaction. `check_data.py` stays for
+  what keys cannot express (seat totals, comparison with the published site).
+- **A person table** across terms, referenced by each term's MP rows: the match by name and birth date
+  (`data/past_terms.json` today) is made once, stored, and joined on.
+- **One transaction per fetch step:** a failed or interrupted fetch rolls back; with files, each is written on its own.
+- **WAL snapshots:** the stream and the build read a consistent state while the fetch writes.
+- **Indexes** for the lookups the stream, the bot and per-page queries need (ballots by MP, speeches by MP, by print
+  and by day, votes by print). Measured today: one MP's speeches take 0.28 s, scanning all 215 transcript files.
+  Reading every JSON file takes about 2.5 s of a two-minute build, so the build itself gets little faster; the gain
+  is in targeted lookups and in memory once several terms are loaded (3).
+- **FTS5** over speeches and print texts, on the dictionary forms `speeches.lemmas()` already produces (Morfeusz 2),
+  so a search matches every form of a word.
+- **Ad hoc SQL** for questions about the data (the `sejmomat-qa` agent, DB Browser for SQLite).
+- **One file** to copy, back up and restore, instead of 10,600.
+- **`schema.sql`** documents every record and relation in one place.
 
 **Backups.** A nightly copy, compressed, to the Hostinger account outside the web root (as the league's data), over
 the SSH login `site.sh` already uses; the last 7 days and one a month (fewer if the account's space is short,
