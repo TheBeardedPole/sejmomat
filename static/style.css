@@ -1499,7 +1499,7 @@ details.how .how-body p:last-child { margin-bottom: 0; }
 /* Club logos (the club_logo macro in templates/_macros.html, SM.clubLogo in scripts; files and index.json made by
    tools/logos/make.py). Each mark stands on the page by itself, cropped to fill its square and sized to the text beside
    it, so their own colours and shapes tell them apart. One that does not stand out from a theme's page (make.py measures
-   it: PiS's navy on dark, Polska 2050's yellow on light) sits on a tile in that theme only: .tile-dark / .tile-light. */
+   it: PiS's navy on dark, Rozwój Plus's grey on light) sits on a tile in that theme only: .tile-dark / .tile-light. */
 .club-logo { display: inline-block; width: 1.4em; height: 1.4em; margin-right: .3em; box-sizing: border-box;
   vertical-align: -.36em; object-fit: contain; border-radius: 22%; }
 .club-name { white-space: nowrap; }

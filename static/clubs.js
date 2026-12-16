@@ -83,10 +83,7 @@
       "file": "KO.svg"
     },
     "Konfederacja": {
-      "file": "Konfederacja.png",
-      "tile": [
-        "light"
-      ]
+      "file": "Konfederacja.png"
     },
     "Konfederacja_KP": {
       "file": "Konfederacja_KP.png"
@@ -95,10 +92,7 @@
       "file": "Lewica.svg"
     },
     "PSL-TD": {
-      "file": "PSL-TD.svg",
-      "tile": [
-        "light"
-      ]
+      "file": "PSL-TD.svg"
     },
     "PiS": {
       "file": "PiS.svg",
@@ -107,16 +101,10 @@
       ]
     },
     "Polska2050": {
-      "file": "Polska2050.svg",
-      "tile": [
-        "light"
-      ]
+      "file": "Polska2050.svg"
     },
     "Razem": {
-      "file": "Razem.png",
-      "tile": [
-        "dark"
-      ]
+      "file": "Razem.png"
     },
     "RozwojPlus": {
       "file": "RozwojPlus.png",

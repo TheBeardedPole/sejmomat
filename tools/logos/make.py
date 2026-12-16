@@ -11,7 +11,7 @@ from and its licence: tools/logos/README.md). For each logo:
   page as the others do;
 - the empty margin is trimmed, so the mark fills its square, then it is centred in the square;
 - its colours are measured against the light and the dark page: where too little of it stands out from one of them
-  (PiS's navy on the dark page), the site puts it on a tile of the opposite colour in that theme only ("tile" in
+  (PiS's navy on the dark page; a logo that fills its own square, like Razem's, is never measured), the site puts it on a tile of the opposite colour in that theme only ("tile" in
   index.json: "dark" or "light", the theme that needs one). Everywhere else the logo stands on the page by itself,
   which is what lets one be told from another at a glance.
 
@@ -44,8 +44,14 @@ CROP = {
 # The page behind a logo in each theme: the lightest of the dark surfaces and the light page (static/style.css,
 # klasyczny.css, neon.css), so a logo that passes here passes on all of them.
 PAGES = {"light": (251, 250, 248), "dark": (28, 28, 31)}
-CONTRAST = 2.2    # a pixel stands out from the page at this contrast ratio (WCAG's, 1 to 21) or more
+# A pixel stands out from the page when it is clearly lighter or darker (WCAG's contrast ratio, 1 to 21, at least
+# CONTRAST) or clearly another colour (CIE76 colour distance at least DELTA_E). Both are needed: Polska 2050's yellow on
+# white has a ratio of only 1.6 but a distance of 83, and is plain to see; PiS's navy on the dark page, ratio 1.55 and
+# distance 45, is not. Rozwój Plus's light grey on white: 1.27 and 9.
+CONTRAST = 2.2
+DELTA_E = 60
 STANDS_OUT = 0.5  # a logo needs no tile in a theme when at least this share of its visible pixels stands out
+OWN_GROUND = 0.9  # a logo that covers this share of its own square has a background of its own (Razem's red square)
 
 
 def luminance(rgb):
@@ -56,22 +62,45 @@ def luminance(rgb):
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
 
+def lab(rgb):
+    """CIE L*a*b* of an sRGB colour (D65)."""
+    def lin(c):
+        c /= 255
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (lin(c) for c in rgb[:3])
+    x = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047
+    y = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883
+    f = lambda t: t ** (1 / 3) if t > 0.008856 else 7.787 * t + 16 / 116
+    return 116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))
+
+
+def distance(a, b):
+    return sum((p - q) ** 2 for p, q in zip(lab(a), lab(b))) ** 0.5
+
+
+def visible(pixel, page):
+    return contrast(pixel, page) >= CONTRAST or distance(pixel, page) >= DELTA_E
+
+
 def contrast(a, b):
     la, lb = sorted((luminance(a), luminance(b)), reverse=True)
     return (la + 0.05) / (lb + 0.05)
 
 
 def tiles(im):
-    """The themes whose page this logo (RGBA) does not stand out from: [], ["dark"], ["light"] or both."""
+    """The themes whose page this logo (RGBA, trimmed to its mark) does not stand out from: [], ["dark"], ["light"]
+    or both. A logo that fills its own square (Razem, Konfederacja) is read against its own background, not the
+    page's, so it never needs one."""
     small = im.copy()
     small.thumbnail((96, 96))
-    data = small.get_flattened_data() if hasattr(small, "get_flattened_data") else small.getdata()
+    data = list(small.get_flattened_data() if hasattr(small, "get_flattened_data") else small.getdata())
     px = [p for p in data if p[3] > 128]
-    if not px:
+    if not px or sum(p[3] > 200 for p in data) / len(data) >= OWN_GROUND:
         return []
     need = []
     for theme, page in PAGES.items():
-        share = sum(contrast(p, page) >= CONTRAST for p in px) / len(px)
+        share = sum(visible(p, page) for p in px) / len(px)
         if share < STANDS_OUT:
             need.append(theme)
     return need
