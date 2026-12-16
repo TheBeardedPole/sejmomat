@@ -146,13 +146,18 @@
     }
     return row;
   };
-  const toggle = async (tr, open) => {
+  const toggle = async (tr, open, entry_point = "manual") => {
     const button = tr.querySelector(".club-toggle");
     const row = votesRow(tr);
     const box = row.querySelector(".sitting-votes");
     button.setAttribute("aria-expanded", String(open));
     row.hidden = !open;
-    if (!open || box.dataset.state) return;
+    const report = () => window.smTrack?.("sitting_votes_open", {
+      entry_point, feature: kind, results_count: box.querySelectorAll("tbody tr").length,
+    });
+    if (!open) return;
+    if (box.dataset.state === "done") return report();
+    if (box.dataset.state) return;
     const s = tr.dataset.s;
     box.dataset.state = "loading";
     box.replaceChildren(el("p", { className: "muted", textContent: L.loading }));
@@ -160,7 +165,9 @@
       const [list, byVote, mpNames] = await load(s);
       box.replaceChildren(...(kind === "mp" ? mpVotes(s, list, byVote) : clubVotes(s, list, byVote, mpNames)));
       box.dataset.state = "done";
+      if (!row.hidden) report();
     } catch {
+      window.smTrack?.("data_load_error", { feature: "sitting", error_type: "data" });
       loaded.delete(s); // the next click tries again
       delete box.dataset.state;
       box.replaceChildren(el("p", { className: "muted", textContent: L.failed }));
@@ -174,7 +181,7 @@
   }
   const fromAddress = () => {
     const tr = /^#posiedzenie-\d+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
-    if (tr) toggle(tr, true);
+    if (tr) toggle(tr, true, "deep_link");
   };
   window.addEventListener("hashchange", fromAddress);
   fromAddress();

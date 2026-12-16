@@ -73,11 +73,25 @@
       if (mine === turn) clear(L.failed);
     }
   };
+  const info = () => ({
+    graphic_type: current === "mps" || current === "clubs" ? "comparison" : current === "day" ? "daily" : current,
+    feature: current === "day" ? "daily_summary" : "graphic",
+  });
+  img.addEventListener("load", () => {
+    if (!img.hidden && current) window.smTrack?.("graphic_ready", { ...info(), entry_point: "generator" });
+  });
+  download.addEventListener("click", () => {
+    window.smTrack?.("export_result", { ...info(), method: "png", status: "initiated" });
+  });
   native.addEventListener("click", async () => {
+    const fields = { ...info(), method: "native_image" };
+    window.smTrack?.("share_intent", fields);
     try {
       const b = blob || await (await fetch(img.src)).blob();
       await navigator.share({ files: [new File([b], download.download, { type: "image/png" })] });
-    } catch {
+      window.smTrack?.("share_result", { ...fields, status: "success" });
+    } catch (e) {
+      window.smTrack?.("share_result", { ...fields, status: e.name === "AbortError" ? "cancelled" : "error" });
       // the reader closed the share sheet, or it is not there: the download stays
     }
   });

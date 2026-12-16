@@ -458,6 +458,7 @@ let consentApplied = false;
 const applyConsent = (granted) => {
   // Stop automatic GA events too, before deleting cookies; re-granting resumes the same tag.
   if (GA_ID) window[`ga-disable-${GA_ID}`] = !granted;
+  if (!granted && window.smPending) window.smPending.length = 0;
   window.smConsentChanged?.(granted);
   if (!granted || consentApplied) return;
   consentApplied = true;
@@ -503,6 +504,13 @@ consentBar.setAttribute("aria-label", T.consentSettings);
 // (page views and events: which features are used, errors, slow pages), same version as this file.
 if (GA_ID) {
   onConsent.push(() => {
+    // A cached API response can arrive before analytics.js. Buffer only after consent.
+    if (!window.smTrack) {
+      window.smPending = [];
+      window.smTrack = (name, fields) => {
+        if (window.sejmomatConsented() && window.smPending.length < 50) window.smPending.push([name, fields]);
+      };
+    }
     const own = document.querySelector('script[src*="static/app.js"]')?.getAttribute("src") || "";
     document.head.append(h("script", { defer: true, src: own.replace("app.js", "analytics.js") || `${SITE_ROOT}static/analytics.js` }));
   });

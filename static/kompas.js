@@ -66,6 +66,12 @@
   const least = (qs) => Math.min(5, qs.length);
   const answered = (qs) => qs.filter((q) => "YNA".includes(state.answers[q.id] || "-"));
 
+  // Milestones survive a reload, while the actual choices stay out of analytics.
+  const variant = (len) => SITTING(len) ? "sitting" : ({1:"short", 2:"medium", 3:"long", 8:"full", 9:"budget"})[len] || "other";
+  const measure = (event, fields = {}) => window.smTrack?.(event, { quiz_variant: variant(state.len), ...fields });
+  const counts = (qs) => ({ answered_count: answered(qs).length, total_count: qs.length });
+  const shareResult = (method, status) => measure("share_result", { feature: "kompas", method, status });
+  const intent = (method) => measure("share_intent", { feature: "kompas", method });
   // ---- share links: #k=<len><letter per question of that length>, lower case = important ----
   const encode = () => state.len + set().map((q) => {
     const a = state.answers[q.id] || "-";
@@ -132,10 +138,15 @@
     let me = null;          // ?a=kompas: {configured, user, saved}
     let on = false;         // saving to the account (the account holds a copy, or the reader just asked)
     let timer = null, busy = false, again = false;
+    const outcome = (ui_action, status) => window.smTrack?.("kompas_account_result", { ui_action, status });
     const call = async (method, payload, keepalive = false) => {
       const r = await fetch(`${API}?a=kompas`, method === "GET" ? { credentials: "same-origin" } : {
         method: "POST", credentials: "same-origin", keepalive, headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+      }).catch((e) => {
+        if (method === "POST") outcome(payload.state ? "save" : "remove", "error");
+        throw e;
       });
+      if (method === "POST") outcome(payload.state ? "save" : "remove", r.ok ? "success" : "error");
       const json = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(json.error || L.accountFail);
       return json;
@@ -203,11 +214,19 @@
         if (!API) return null;
         const q = new URLSearchParams(location.search), ask = q.get("konto");
         if (ask) { q.delete("konto"); history.replaceState(null, "", location.pathname + (q.toString() ? `?${q}` : "") + location.hash); }
-        if (ask === "failed") status.textContent = L.accountLoginFailed;
+        if (ask === "failed") {
+          status.textContent = L.accountLoginFailed;
+          outcome("sign_in", "error");
+          window.smTrack?.("login_error", { entry_point: "kompas", method: "google", error_type: "provider" });
+        }
         let given = null;
         try { given = sessionStorage.getItem(CONSENT_KEY); sessionStorage.removeItem(CONSENT_KEY); } catch { /* none */ }
         consent = ask === "zapisz" && given === CONSENT;
         try { me = await call("GET"); } catch { return null; }
+        if (ask === "zapisz") {
+          outcome("sign_in", me.user ? "success" : "error");
+          window.smTrack?.(me.user ? "login" : "login_error", { entry_point: "kompas", method: "google" });
+        }
         on = !!(me.user && (me.saved || consent));
         return { newer: me.saved?.state, ask: me.user ? ask : null };
       },
@@ -232,7 +251,8 @@
         h("span", { textContent: `${fmt(few(n) ? L.lenN2 : L.lenN, { n })} · ${m >= 120 ? fmt(L.lenHours, { h: Math.round(m / 60) }) : fmt(L.lenTime, { m })}` }),
       ]);
       // a length picked here is a fresh start; earlier answers are kept only by "resume" and by extending a result
-      b.onclick = () => ready(Number(t)).then(() => { adopt(); state = { ...blank(), len: Number(t) }; save(); ask(); });
+      b.onclick = () => ready(Number(t)).then(() => { adopt(); state = { ...blank(), len: Number(t) }; save(); ask();
+        measure("kompas_start", { total_count: set().length }); });
       if (note) b.append(h("span", { textContent: note }));
       return b;
     };
@@ -254,7 +274,11 @@
     }
     if (any && state.len) {
       const r = h("button", { type: "button", className: "btn2 kp-resume", textContent: L.resume });
-      r.onclick = () => ready(state.len).then(() => (state.done ? results() : ask()));
+      r.onclick = () => ready(state.len).then(() => {
+        if (state.done) return results("saved");
+        measure("kompas_resume", counts(set()));
+        ask();
+      });
       body.append(r);
     }
   };
@@ -311,9 +335,21 @@
       const b = h("button", { type: "button", className: a === "S" ? "btn2" : `btn kp-${a}`, textContent: LETTER[a] });
       if (state.answers[q.id] === a) b.classList.add("on");
       b.onclick = () => {
+        const before = answered(qs).length;
         state.answers[q.id] = a;
+        const count = counts(qs);
+        if (!fromLink && count.answered_count > before) {
+          if (!before && !state.firstAnswered) measure("kompas_first_answer", count);
+          state.firstAnswered = true;
+          for (const milestone of [25, 50, 75, 100]) {
+            if (milestone > (state.progress || 0) && count.answered_count * 100 >= milestone * qs.length) {
+              state.progress = milestone;
+              measure("kompas_progress", { ...count, milestone });
+            }
+          }
+        }
         if (state.i < qs.length - 1) { state.i += 1; save(); ask(); }
-        else { state.done = true; save(); results(); }
+        else { state.done = true; save(); results("new", "last_question"); }
       };
       ans.append(b);
     }
@@ -329,7 +365,7 @@
     }
     if (answered(qs).length >= least(qs)) {
       const fin = h("button", { type: "button", className: "btn2", textContent: L.finish });
-      fin.onclick = () => { state.done = true; save(); results(); };
+      fin.onclick = () => { state.done = true; save(); results("new", "early"); };
       nav.append(fin);
     }
     row.append(nav);
@@ -338,12 +374,12 @@
     card.querySelector(".kp-answers button").focus({ preventScroll: true });
   };
 
-  const results = () => {
+  const results = (source, completion_type) => {
     const qs = set();
     const done = answered(qs);
     body.replaceChildren();
     if (fromLink) status.textContent = L.fromLink;
-    if (done.length < least(qs)) {
+    if (!done.length || done.length < least(qs)) {
       body.append(h("p", { textContent: qs.length < 5 ? L.tooFewAll : L.tooFew }));
       const go = h("button", { type: "button", className: "btn", textContent: L.back });
       go.onclick = () => { state.done = false; state.i = firstOpen(); ask(); };
@@ -417,13 +453,14 @@
       nat.onclick = async () => {
         status.textContent = L.drawing;
         const url = shareUrl();
+        intent("native");
         try {
           const file = await getFile();
           const withFile = file && navigator.canShare?.({ files: [file] });
           await navigator.share(withFile ? { files: [file], text: `${text()} ${url}` } : { text: text(), url });
           status.textContent = "";
-          window.smTrack?.("kompas_share", { method: withFile ? "native_image" : "native_link", length: state.len });
-        } catch (e) { status.textContent = e?.name === "AbortError" ? "" : L.shareFail; }
+          shareResult(withFile ? "native_image" : "native_link", "success");
+        } catch (e) { shareResult("native", e?.name === "AbortError" ? "cancelled" : "error"); status.textContent = e?.name === "AbortError" ? "" : L.shareFail; }
       };
       shareRow.append(nat);
     }
@@ -432,31 +469,33 @@
     if (canCopyImage) {
       const ci = h("button", { type: "button", className: navigator.share ? "btn2" : "btn", textContent: L.copyImage });
       ci.onclick = async () => {
+        intent("image_copy");
         status.textContent = L.drawing;
         try {
           await navigator.clipboard.write([new ClipboardItem({ "image/png": getFile().then((f) => { if (!f) throw new Error("no image"); return f; }) })]);
           status.textContent = L.imageCopied;
-          window.smTrack?.("kompas_share", { method: "image_copy", length: state.len });
-        } catch { status.textContent = L.imageCopyFail; }
+          shareResult("image_copy", "success");
+        } catch { shareResult("image_copy", "error"); status.textContent = L.imageCopyFail; }
       };
       shareRow.append(ci);
     }
     const png = h("button", { type: "button", className: navigator.share || canCopyImage ? "btn2" : "btn", textContent: L.download });
     png.onclick = async () => {
       status.textContent = L.drawing;
-      const b = await drawImage(result);
-      if (!b) { status.textContent = L.shareFail; return; }
+      const b = await drawImage(result).catch(() => null);
+      if (!b) { measure("export_result", { feature: "kompas", method: "png", status: "error" }); status.textContent = L.shareFail; return; }
       const a = h("a", { href: URL.createObjectURL(b), download: "kompas-sejmowy.png" });
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       status.textContent = "";
-      window.smTrack?.("kompas_share", { method: "image", length: state.len });
+      measure("export_result", { feature: "kompas", method: "png", status: "initiated" });
     };
     const copy = h("button", { type: "button", className: "btn2", textContent: L.share });
     copy.onclick = async () => {
       const url = shareUrl();
-      try { await navigator.clipboard.writeText(url); status.textContent = L.copied; } catch { history.replaceState(null, "", url); status.textContent = L.copyFail; }
-      window.smTrack?.("kompas_share", { method: "link", length: state.len });
+      intent("link");
+      try { await navigator.clipboard.writeText(url); status.textContent = L.copied; shareResult("link", "success"); }
+      catch { shareResult("link", "error"); history.replaceState(null, "", url); status.textContent = L.copyFail; }
     };
     shareRow.append(png, copy);
     body.append(shareRow, h("p", { className: "kp-scope", textContent: L.scopeNote }));
@@ -539,7 +578,8 @@
     if (state.len < 3 && data.tiers[state.len + 1]) {
       const next = state.len + 1;
       const more = h("button", { type: "button", className: "btn", textContent: fmt(L.more, { name: LEN_NAMES[next], n: data.tiers[next] }) });
-      more.onclick = () => { adopt(); state.len = next; state.done = false; state.i = firstOpen(); save(); ask(); };
+      more.onclick = () => { adopt(); measure("kompas_extend", { new_variant: variant(next) });
+        state.len = next; state.progress = 0; state.done = false; state.i = firstOpen(); save(); ask(); };
       act.append(more);
     }
     const again = h("button", { type: "button", className: "btn2", textContent: L.restart });
@@ -563,6 +603,9 @@
       act.append(sw);
     }
     body.append(act);
+    // Only a rendered result counts. The foe label can repaint the same screen.
+    if (source === "new" && !fromLink) measure("kompas_complete", { ...counts(qs), completion_type });
+    if (source) measure("kompas_result_view", { result_source: source });
   };
   // a result opened from a link becomes the reader's own once they carry on with it
   // leaving someone else's result for one's own: the page opens afresh without the link, so this browser's answers
@@ -839,7 +882,7 @@
     if (len !== LONG || data.long) return Promise.resolve();
     status.textContent = L.loadingLong;
     return (longFile ??= load(root.dataset.srcLong)).then((d) => { use(d); status.textContent = ""; })
-      .catch((e) => { longFile = null; status.textContent = L.error; throw e; });
+      .catch((e) => { longFile = null; window.smTrack?.("kompas_load_error", { stage: "extended", error_type: "data" }); status.textContent = L.error; throw e; });
   };
   load(root.dataset.src).then((d) => {
     use(d);
@@ -847,7 +890,7 @@
     if (m) {
       return ready(parseInt(m[1], 10)).then(() => {
         const linked = decode(m[1]);
-        if (linked) { state = linked; fromLink = true; results(); return true; }
+        if (linked) { state = linked; fromLink = true; results("shared"); return true; }
         return false;
       });
     }
@@ -875,12 +918,15 @@
     if (state.len && !data.tiers[state.len]) state = blank();
     start();
     // back from signing in: straight back to the answers or the result the reader left
-    if (acc !== "late" && acc?.ask === "zapisz" && state.len) ready(state.len).then(() => (state.done ? results() : ask()));
+    if (acc !== "late" && acc?.ask === "zapisz" && state.len) ready(state.len).then(() => (state.done ? results("saved") : ask()));
     if (acc === "late") {
       accountReady.then((a) => {
         if (take(a) && body.querySelector(".kp-lengths")) start();   // still on the start screen: show the account's answers
         account.draw(); account.sync();
       });
     } else { account.draw(); account.sync(); }
-  }).catch(() => { status.textContent = L.error; });
+  }).catch(() => {
+    if (!data) window.smTrack?.("kompas_load_error", { stage: "initial", error_type: "data" });
+    status.textContent = L.error;
+  });
 })();

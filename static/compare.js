@@ -79,7 +79,9 @@
     return el("span", {}, raw, " ", el("span", { className: "raw" }, `(${meaning})`));
   };
 
+  let lastPair, revision = 0;
   const compare = async () => {
+    const currentRevision = ++revision;
     const a = sides.a, b = sides.b;
     const na = Number(a.v.value), nb = Number(b.v.value), sa = Number(a.s.value), sb = Number(b.s.value);
     const url = new URL(location.href);
@@ -97,9 +99,12 @@
     try {
       [va, vb] = await Promise.all([voteOf(sa, na), voteOf(sb, nb)]);
     } catch {
+      if (currentRevision !== revision) return;
+      window.smTrack?.("data_load_error", { feature: "comparison", error_type: "data" });
       result.replaceChildren(el("p", { className: "muted" }, L.error));
       return;
     }
+    if (currentRevision !== revision) return;
     // a flip not set by hand follows the kind of vote
     for (const [x, v] of [[a, va], [b, vb]]) if (x.flipSet === null) x.flip.checked = isRejection(v);
     for (const [x, v, s, n] of [[a, va, sa, na], [b, vb, sb, nb]]) {
@@ -150,6 +155,13 @@
             el("td", { className: `v-${xb.raw}` }, label(xb.raw, fb)))))))
         : el("p", { className: "muted" }, L.none),
     );
+    const pair = [`${sa}-${na}`, `${sb}-${nb}`].sort();
+    if (pair[0] !== pair[1] && pair.join("/") !== lastPair) {
+      window.smTrack?.("comparison_ready", {
+        item_type: "vote", items_count: 2, entry_point: !lastPair && q.has("b") ? "shared" : "manual",
+      });
+      lastPair = pair.join("/");
+    }
   };
 
   (async () => {

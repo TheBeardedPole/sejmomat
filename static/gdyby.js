@@ -66,10 +66,16 @@
       if (which === "losers" && away && against) now.set(mp, line);
       if (which === "hall" && why(mp) === "hall") now.set(mp, line);
     }
-    draw();
+    draw("preset");
   };
 
-  const draw = () => {
+  let previous, resultTimer, started = false;
+  const resetTracking = () => {
+    clearTimeout(resultTimer);
+    started = false;
+    previous = null;
+  };
+  const draw = (change_type) => {
     const t = tally(now), t0 = tally(was), ok = passed(t.Y, t.N, t.A), ok0 = passed(t0.Y, t0.N, t0.A);
     const changed = [...now].filter(([mp, c]) => c !== was.get(mp)).length;
     const clubs = [...new Set(clubOf.values())].sort((a, b) => {
@@ -90,7 +96,7 @@
         el("button", { type: "button", className: "btn2", textContent: L.moveAbsent, onclick: () => move("absent") }),
         el("button", { type: "button", className: "btn2", textContent: L.moveLosers, onclick: () => move("losers") }),
         el("button", { type: "button", className: "btn2", textContent: L.moveHall, onclick: () => move("hall") }),
-        el("button", { type: "button", className: "btn2 sim-reset", textContent: L.reset, onclick: () => { for (const [mp, c] of was) now.set(mp, c); draw(); } })),
+        el("button", { type: "button", className: "btn2 sim-reset", textContent: L.reset, onclick: () => { for (const [mp, c] of was) now.set(mp, c); resetTracking(); draw(); } })),
       el("div", { className: "table-scroll" }, el("table", { className: "clubs-table sim-clubs" },
         el("thead", {}, el("tr", {}, el("th", { textContent: L.club }), el("th"),
           ...[L.Y, L.N, L.A, L.X].map((h) => el("th", { className: "num", textContent: h })))),
@@ -109,7 +115,7 @@
               if (only && factionOf(mp, club) !== only) continue;
               if (why(mp) !== "cannot" || was.get(mp) !== "X") now.set(mp, code === "R" ? was.get(mp) : code);
             }
-            draw();
+            draw("group");
           };
           const who = keys.length
             ? el("select", { className: "sim-faction", onchange: (e) => pickedFaction.set(club, e.target.value) },
@@ -128,7 +134,7 @@
                 disabled: w === "cannot",
                 title: `${L[c]}${w ? ` · ${L.why[w]}` : ""}${factionOf(mp, club) ? ` · ${FACT.names[factionOf(mp, club)]}` : ""}`,
                 textContent: names[mp] || `#${mp}`,
-                onclick: () => { now.set(mp, CYCLE[now.get(mp)]); draw(); },
+                onclick: () => { now.set(mp, CYCLE[now.get(mp)]); draw("seat"); },
               });
             })));
           const row = el("tr", { className: "names-row" }, list);
@@ -148,6 +154,17 @@
           return [head, row];
         })))));
     if (chamber) chamber.update();
+    // Compare successive states locally. Do not send ballots or the simulated outcome.
+    const snapshot = [...now.values()].join("");
+    if (change_type && snapshot !== previous) {
+      if (!started) window.smTrack?.("simulation_start", { change_type, entry_point: location.hash ? "vote" : "tool" });
+      started = true;
+      clearTimeout(resultTimer);
+      resultTimer = setTimeout(() => window.smTrack?.("simulation_result", {
+        change_type, changes_bucket: !changed ? "none" : changed === 1 ? "one" : changed <= 5 ? "two_to_five" : "six_plus",
+      }), 250);
+    }
+    previous = snapshot;
   };
 
   // the chamber: built once per vote, recoloured on each redraw; its toolbar picks a club or a faction
@@ -169,7 +186,7 @@
         if (why(mp) === "cannot" && was.get(mp) === "X") continue;
         now.set(mp, code === "R" ? was.get(mp) : code);
       }
-      draw();
+      draw("group");
     };
     const box2 = el("div");
     chamberWrap = el("div", { className: "sim-chamber" },
@@ -188,13 +205,14 @@
         return { name: names[mp] || `#${mp}`, club: c === "niez." ? L.indep : (CLUB[c] || c), clubId: c, extra: [f && FACT.names[f], w].filter(Boolean).join(" · ") };
       },
       disabled: (mp) => why(mp) === "cannot" && was.get(mp) === "X",
-      onSet: (mp, code) => { now.set(mp, code || was.get(mp)); draw(); },
+      onSet: (mp, code) => { now.set(mp, code || was.get(mp)); draw("seat"); },
     });
   };
 
   const load = async (key) => {
     const v = VOTES.find((x) => `${x.s}-${x.n}` === key) || VOTES[0];
     if (!v) return;
+    resetTracking();
     pick.value = `${v.s}-${v.n}`;
     out.replaceChildren(el("p", { className: "muted", textContent: L.loading }));
     try {
@@ -214,6 +232,7 @@
       if (plan && window.SejmChamber) buildChamber();
       draw();
     } catch (e) {
+      window.smTrack?.("data_load_error", { feature: "simulation", error_type: "data" });
       out.replaceChildren(el("p", { className: "muted", textContent: L.failedLoad }));
     }
   };

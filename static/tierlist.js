@@ -177,13 +177,24 @@
     root.querySelectorAll('input[name="tl-theme"]').forEach((r) => { r.checked = r.value === th; }); drawBoard(); drawFilters(); drawPool(); };
 
   // ---- moving MPs ----
-  const moveTo = (id, target, before = null) => {
+  let highWater = 0, reset = false;
+  const moveTo = (id, target, before = null, input_type = "click") => {
     for (const t of state.tiers) { const i = t.ids.indexOf(id); if (i >= 0) t.ids.splice(i, 1); }
     if (target !== "pool") {
       const t = state.tiers.find((x) => x.id === target);
       if (!t) return;
       const at = before === null ? -1 : t.ids.indexOf(before);
       if (at >= 0) t.ids.splice(at, 0, id); else t.ids.push(id);
+    }
+    const count = placed().size;
+    if (count > highWater) {
+      if (!highWater) window.smTrack?.("tierlist_start", { entry_point: reset ? "reset" : "new", input_type });
+      for (const milestone of [25, 50, 75, 100]) {
+        if (highWater * 100 < milestone * byId.size && count * 100 >= milestone * byId.size) {
+          window.smTrack?.("tierlist_progress", { milestone, placed: count, total_count: byId.size });
+        }
+      }
+      highWater = count;
     }
     selected = null;
     status("");
@@ -216,7 +227,7 @@
   document.addEventListener("keydown", (e) => {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches(".tl-zone") && selected !== null) {
       e.preventDefault();
-      moveTo(selected, e.target.dataset.tier);
+      moveTo(selected, e.target.dataset.tier, null, "keyboard");
       root.classList.remove("tl-picking");
     }
     if (e.key === "Escape" && selected !== null) { select(selected); root.classList.remove("tl-picking"); }
@@ -271,7 +282,7 @@
     d.el.classList.remove("tl-dragging");
     d.zone?.classList.remove("tl-over");
     root.classList.remove("tl-picking");
-    if (zone) moveTo(d.id, zone.dataset.tier, beforeAt(zone, x, y));
+    if (zone) moveTo(d.id, zone.dataset.tier, beforeAt(zone, x, y), "drag");
     drag = null;
     suppressClick = true;
     setTimeout(() => { suppressClick = false; }, 50);
@@ -348,6 +359,10 @@
     if (line) out.push(line);
     return out.slice(0, lines).map((l, k, a) => (k === a.length - 1 && out.length > lines ? fitText(d, l + "…", max) : fitText(d, l, max)));
   };
+  const exportFailed = () => {
+    window.smTrack?.("export_result", { feature: "tierlist", method: "png", status: "error" });
+    status(L.error);
+  };
   const drawPng = async () => {
     status(L.drawing);
     const perRow = Math.floor((W - 2 * PAD - LABEL_W - 12 + GAPX) / (TILE_W + GAPX));
@@ -423,12 +438,12 @@
     } else d.fillText(L.data, W - PAD, mid);
     d.textAlign = "left";
     c.toBlob((blob) => {
-      if (!blob) { status(L.error); return; }
+      if (!blob) return exportFailed();
       const a = h("a", { href: URL.createObjectURL(blob), download: "tier-lista-poslow.png" });
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       status("");
-      window.smTrack?.("tierlist_export", { placed: ids.length, tiers: state.tiers.length, theme: state.theme || siteTheme() });
+      window.smTrack?.("export_result", { feature: "tierlist", status: "initiated", method: "png", placed: ids.length, tiers: state.tiers.length, theme: state.theme || siteTheme() });
     }, "image/png");
   };
 
@@ -446,14 +461,24 @@
   $(".tl-reset").addEventListener("click", () => {
     if (!confirm(L.resetConfirm)) return;
     const filters = state.filters;
+    highWater = 0; reset = true;
     state = blank(); state.filters = filters; selected = null;
     edited(); drawAll();
   });
-  $(".tl-png").addEventListener("click", () => drawPng().catch(() => status(L.error)));
+  $(".tl-png").addEventListener("click", () => drawPng().catch(exportFailed));
   $(".tl-share").addEventListener("click", async () => {
     const url = shareUrl();
-    try { await navigator.clipboard.writeText(url); status(L.copied); } catch { history.replaceState(null, "", url); status(L.copyFail); }
-    window.smTrack?.("tierlist_share", { placed: placed().size });
+    const info = { feature: "tierlist", method: "link", placed: placed().size };
+    window.smTrack?.("share_intent", info);
+    try {
+      await navigator.clipboard.writeText(url);
+      status(L.copied);
+      window.smTrack?.("share_result", { ...info, status: "success" });
+    } catch {
+      window.smTrack?.("share_result", { ...info, status: "error" });
+      history.replaceState(null, "", url);
+      status(L.copyFail);
+    }
   });
   const toggleBtn = $(".tl-filter-toggle");
   toggleBtn.addEventListener("click", () => {
@@ -484,6 +509,10 @@
       } catch { /* a broken link: the reader's own list */ }
       history.replaceState(null, "", location.pathname + location.search);
     }
+    highWater = placed().size;
     drawAll();
-  }).catch(() => status(L.error));
+  }).catch(() => {
+    window.smTrack?.("data_load_error", { feature: "tierlist", error_type: "data" });
+    status(L.error);
+  });
 })();
