@@ -11,6 +11,10 @@
 #   site.sh            what is due: fetch on the sitting-day schedule, build if anything changed
 #   site.sh rebuild    build and upload now, no fetch (as the workflow's "fetch" off)
 #   site.sh fetch      fetch now, then build and upload
+# Before anything is uploaded, tools/check_data.py checks the build: the data holds together, and nothing readers
+# see now on the published site disappears or changes sharply (as update.yml does). A build that fails it is not
+# uploaded, and its commit is not built again; the next commit is. A large change that is real (a club splitting):
+#   sudo -u sejmomat touch /var/lib/sejmomat/site/skip-data-check   (the next run skips the comparison, once)
 # Settings in /etc/sejmomat-site.env (see tools/vps/site-setup.sh).
 set -euo pipefail
 
@@ -75,6 +79,11 @@ if [ "$MODE" != rebuild ] && [ "$(cat "$STATE/built" 2>/dev/null)" = "$head" ]; 
   log "nothing new ($head)"
   exit 0
 fi
+# a commit whose build failed the data check waits for the next one (or a rebuild, or the skip flag)
+if [ "$MODE" != rebuild ] && [ ! -f "$STATE/skip-data-check" ] && [ "$(cat "$STATE/check-failed" 2>/dev/null)" = "$head" ]; then
+  log "data check failed for $head earlier: not built again until a new commit (see tools/check_data.py)"
+  exit 0
+fi
 log "building $head"
 t0=$(date +%s)
 SITE_URL=${SITE_URL:-https://sejmomat.pl/} GA_MEASUREMENT_ID=${GA_MEASUREMENT_ID:-} $PY -m sejmomat build
@@ -83,6 +92,20 @@ mv site/en "$STATE/site-en"
 npx -y pagefind@1 --site site >/dev/null
 mv "$STATE/site-en" site/en
 t1=$(date +%s)
+
+# ---- the data check, before the build reaches the lasting folder the upload is made from
+against=(--against "${SITE_URL:-https://sejmomat.pl/}")
+if [ -f "$STATE/skip-data-check" ]; then
+  log "skip-data-check: not compared with the published site this once"
+  against=()
+  rm -f "$STATE/skip-data-check"
+fi
+if ! $PY tools/check_data.py site "${against[@]}" 2>&1 | sed 's/^/[site] /'; then
+  echo "$head" > "$STATE/check-failed"
+  log "data check failed: $head not uploaded"
+  exit 1
+fi
+rm -f "$STATE/check-failed"
 
 # into the lasting folder by content: unchanged files keep their date there
 rsync -a --checksum --delete site/ "$PUB/" --stats | grep -E "^Number of regular files transferred|^Total transferred file size" | sed 's/^/[site] local: /'
