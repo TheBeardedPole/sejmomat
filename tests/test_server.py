@@ -8,7 +8,8 @@ site: the rules that protect readers' data and keep the leaderboards honest.
   minute, a run finished once, a result named once.
 - ai-request.php (requests for an AI summary): only eligible prints, the proof of work, the hidden field, a
   challenge used once, one request per bill per address, the bot's side closed without its key.
-- youtube-live.php: the stream server's report needs its key; a fresh report or cached answer is served as is.
+- youtube-live.php: the stream server's report needs its key; a fresh report or cached answer is served as is;
+  the ?why diagnosis asks YouTube at most once a minute.
 
 Each test gets its own server and data folders; nothing goes out to Google, YouTube or a mail server (mail is
 pointed at a closed port). Needs `php` (8.1 or newer) with openssl; skipped without it, unless
@@ -408,7 +409,18 @@ def test_ai_requests(server):
     assert b.get("ai-request.php", "challenge", druk="1; rm")[0] == 400
     challenge = b.get("ai-request.php", "challenge", druk="100")[1]["challenge"]
     nonce = solve(challenge)
-    # (MIN_AGE, "scripts answer at once", is counted in whole seconds, so it cannot be tested reliably here)
+    # answered at once (a script), even when a new second begins in between: the case whole seconds let through
+    for _ in range(5):
+        time.sleep(0.82 - time.time() % 1 if time.time() % 1 < 0.82 else 1.82 - time.time() % 1)   # late in a second
+        quick = b.get("ai-request.php", "challenge", druk="100")[1]["challenge"]
+        asked = time.time()
+        quick_nonce = solve(quick)
+        time.sleep(max(0.0, 1.05 - time.time() % 1) if time.time() % 1 > 0.5 else 0.0)   # into the next second
+        if time.time() - asked < 0.9:
+            break
+    assert int(time.time()) > int(asked) and time.time() - asked < 1
+    assert b.post("ai-request.php", "request", {"druk": "100", "challenge": quick, "nonce": quick_nonce,
+                                                "website": ""})[0] == 400
     time.sleep(1.1)
     assert b.post("ai-request.php", "request", {"druk": "100", "challenge": challenge, "nonce": nonce,
                                                 "website": "spam.example"})[0] == 400   # the hidden field
@@ -429,6 +441,17 @@ def test_ai_requests(server):
     assert all(len(w) == 64 and "127.0.0.1" not in w for w in queue["100"]["who"])   # addresses only hashed
 
 
+def test_ai_challenges_from_before_milliseconds_still_work(server):
+    # handed out in whole seconds by the code before (for MAX_AGE after the deploy that changed it)
+    b = server.browser()
+    b.get("ai-request.php", "challenge", druk="100")   # makes the key
+    payload = f"100.{int(time.time()) - 5}.0123456789abcdef"
+    mac = hmac.new(server.secret(server.speedrun), f"ai|{payload}".encode(), hashlib.sha256).hexdigest()[:32]
+    challenge = f"{payload}.{mac}"
+    status, out, _ = b.post("ai-request.php", "request", {"druk": "100", "challenge": challenge, "nonce": solve(challenge), "website": ""})
+    assert (status, out) == (200, {"state": "new", "count": 1}), out
+
+
 def test_ai_queue_needs_the_bots_key(server):
     b = server.browser()
     assert b.get("ai-request.php", "queue", key="guess")[0] == 403
@@ -442,6 +465,14 @@ def test_youtube_live_reports_need_the_key(server):
     status, _, _ = b.post("youtube-live.php", body={"live": True, "title": "x"}, headers={"X-Sejmomat-Key": "guess"})
     assert status == 403
     assert not (server.speedrun / "stream-ping.json").exists()
+
+
+def test_youtube_live_diagnosis_is_reused_within_a_minute(server):
+    # ?why asks YouTube afresh at most once a TTL: a recent diagnosis is served again (here YouTube is never asked)
+    server.speedrun.mkdir(exist_ok=True)
+    (server.speedrun / "youtube-why.json").write_text(json.dumps({"answer": {"live": False}, "youtube": {"status": 200}}))
+    out = server.browser().get("youtube-live.php", why=1)[1]
+    assert out["reused"] is True and out["youtube"] == {"status": 200} and out["age"] < 60
 
 
 def test_youtube_live_serves_a_fresh_report_or_cache(server):

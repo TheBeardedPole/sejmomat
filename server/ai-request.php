@@ -17,7 +17,7 @@
 declare(strict_types=1);
 
 const BITS = 16;              // proof of work: leading zero bits of SHA-256 (about 65,000 tries)
-const MIN_AGE = 1;            // seconds between challenge and request (scripts answer at once)
+const MIN_AGE = 1;            // seconds between challenge and request (scripts answer at once); timed in milliseconds
 const MAX_AGE = 600;
 const PER_DAY = 5;            // requests per address per day
 const KEEP_DAYS = 3;
@@ -84,6 +84,10 @@ function body(): array {
     return is_array($json) ? $json : $_POST;
 }
 
+function now_ms(): int {
+    return (int) floor(microtime(true) * 1000);
+}
+
 function druk(mixed $value): string {
     $druk = (string)$value;
     if (!preg_match('/^\d{1,6}$/', $druk)) fail(400, 'Nieprawidłowy numer druku.');
@@ -111,7 +115,8 @@ $action = $_GET['a'] ?? '';
 if ($action === 'challenge') {
     $druk = druk($_GET['druk'] ?? '');
     if (!eligible($druk)) fail(404, 'Ten druk nie przyjmuje próśb o streszczenie.');
-    $payload = $druk . '.' . time() . '.' . bin2hex(random_bytes(8));
+    // the time in milliseconds: in whole seconds a request a moment later passed whenever a second began in between
+    $payload = $druk . '.' . now_ms() . '.' . bin2hex(random_bytes(8));
     $challenge = $payload . '.' . substr(hash_hmac('sha256', 'ai|' . $payload, secret()), 0, 32);
     echo json_encode(['challenge' => $challenge, 'bits' => BITS]);
     exit;
@@ -126,8 +131,10 @@ if ($action === 'request') {
     if (count($parts) !== 4) fail(400, 'Odśwież stronę i spróbuj jeszcze raz.');
     [$cDruk, $cTime, $cSalt, $cMac] = $parts;
     $expected = substr(hash_hmac('sha256', "ai|$cDruk.$cTime.$cSalt", secret()), 0, 32);
-    $age = time() - (int)$cTime;
-    if (!hash_equals($expected, $cMac) || $cDruk !== $druk || $age < MIN_AGE || $age > MAX_AGE) {
+    // a challenge handed out before the change to milliseconds carries seconds (valid for MAX_AGE after a deploy)
+    $issued = (int)$cTime < 100_000_000_000 ? (int)$cTime * 1000 : (int)$cTime;
+    $age = now_ms() - $issued;   // milliseconds
+    if (!hash_equals($expected, $cMac) || $cDruk !== $druk || $age < MIN_AGE * 1000 || $age > MAX_AGE * 1000) {
         fail(400, 'Odśwież stronę i spróbuj jeszcze raz.');
     }
     $nonce = (string)($in['nonce'] ?? '');
