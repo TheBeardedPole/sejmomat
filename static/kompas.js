@@ -58,10 +58,13 @@
   // a superset of the main one, loaded only when that set is picked, resumed or opened from a link
   const LONG = 8;
   const questionsFor = (len) => (len === BUDGET ? data.budget.map((id) => data.questions[idx.get(id)])
-    : len === LONG ? data.long.map((id) => data.questions[idx.get(id)])
+    : len === LONG ? data.long.filter(Boolean).map((id) => data.questions[idx.get(id)])
     : SITTING(len) ? ((data.sittings || []).find((d) => d.sitting === len)?.ids || []).map((id) => data.questions[idx.get(id)])
     : data.questions.filter((q) => q.tier <= len));
   const set = () => questionsFor(state.len);
+  // a link's places: the questions in order, and in the long set also its empty places (null: a question no longer
+  // asked keeps its letter, so the ones after it keep theirs; sejmomat/kompas.py ordered)
+  const places = (len) => (len === LONG ? data.long : questionsFor(len).map((q) => q.id));
   // answers needed for a result: 5, or every question of a smaller set (a sitting's)
   const least = (qs) => Math.min(5, qs.length);
   const answered = (qs) => qs.filter((q) => "YNA".includes(state.answers[q.id] || "-"));
@@ -74,9 +77,9 @@
   const intent = (method) => measure("share_intent", { feature: "kompas", method });
   // ---- share links: #k=<len><letter per question of that length>, lower case = important ----
   // (static/links.js, checked by tests/links.test.js)
-  const encode = () => SM_LINKS.kompas.encode(state.len, set().map((q) => q.id), state.answers, state.imp);
+  const encode = () => SM_LINKS.kompas.encode(state.len, places(state.len), state.answers, state.imp);
   const decode = (s) => {
-    const got = SM_LINKS.kompas.decode(s, (len) => (data.tiers[len] ? questionsFor(len).map((q) => q.id) : null));
+    const got = SM_LINKS.kompas.decode(s, (len) => (data.tiers[len] ? places(len) : null));
     return got && { ...blank(), ...got, done: true };
   };
 

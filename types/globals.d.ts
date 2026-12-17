@@ -25,8 +25,8 @@ declare function gettext(s: string): string;
 declare var SM_LINKS: {
   kompas: {
     HASH: RegExp;
-    encode(len: number, ids: (string | number)[], answers: Record<string, string>, imp: Record<string, number>): string;
-    decode(s: string, idsFor: (len: number) => (string | number)[] | null): { len: number, answers: Record<string, string>, imp: Record<string, number> } | null;
+    encode(len: number, ids: (string | number | null)[], answers: Record<string, string>, imp: Record<string, number>): string;
+    decode(s: string, idsFor: (len: number) => (string | number | null)[] | null): { len: number, answers: Record<string, string>, imp: Record<string, number> } | null;
   };
   b64: { enc(obj: unknown): string; dec(s: string): any };
   tierlist: {

@@ -16,12 +16,13 @@
      * The link's text for these answers: the set's length, then per question its answer, "-" if none, in lower
      * case when marked important.
      * @param {number} len
-     * @param {(string | number)[]} ids the set's questions in order
+     * @param {(string | number | null)[]} ids the set's places in order: a question, or null for an empty place (written "-")
      * @param {Record<string, string>} answers
      * @param {Record<string, number>} imp
      */
     encode(len, ids, answers, imp) {
       return len + ids.map((id) => {
+        if (id === null) return "-";
         const a = answers[id] || "-";
         return imp[id] && a !== "-" ? a.toLowerCase() : a;
       }).join("");
@@ -30,7 +31,8 @@
      * The answers in a link's text, or null for a set this page does not have. Letters past the set's end are
      * ignored, as are unknown ones (the question stays unanswered).
      * @param {string} s
-     * @param {(len: number) => (string | number)[] | null} idsFor the questions of a set length, null if none
+     * @param {(len: number) => (string | number | null)[] | null} idsFor the places of a set length (null for an empty
+     *   place, whose letter is ignored), null if no such set
      * @returns {{ len: number, answers: Record<string, string>, imp: Record<string, number> } | null}
      */
     decode(s, idsFor) {
@@ -43,7 +45,7 @@
       /** @type {Record<string, number>} */ const imp = {};
       ids.forEach((id, k) => {
         const c = s[k + lead[0].length];
-        if (!c || !"YNASyna".includes(c)) return;
+        if (id === null || !c || !"YNASyna".includes(c)) return;
         answers[id] = c.toUpperCase();
         if (c !== c.toUpperCase()) imp[id] = 1;
       });

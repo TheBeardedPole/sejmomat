@@ -38,6 +38,13 @@ test("kompas: what a link cannot hold", () => {
   assert.deepEqual(LINKS.kompas.decode("1YxN", idsFor).answers, { q1: "Y", q3: "N" });
 });
 
+test("kompas: an empty place (a question no longer asked) keeps its letter, which is ignored", () => {
+  const long = (len) => (len === 8 ? ["v1", null, "v3"] : null);
+  assert.equal(LINKS.kompas.encode(8, ["v1", null, "v3"], { v1: "Y", v3: "N" }, { v3: 1 }), "8Y-n");
+  // an old link answered the place before it was emptied: that answer is dropped, the next one still reads right
+  assert.deepEqual(LINKS.kompas.decode("8YAn", long), { len: 8, answers: { v1: "Y", v3: "N" }, imp: { v3: 1 } });
+});
+
 test("kompas: the page takes only a set length and answer letters", () => {
   const m = (h) => (h.match(LINKS.kompas.HASH) || [])[1];
   assert.equal(m("#k=1YnA-"), "1YnA-");

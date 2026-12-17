@@ -627,7 +627,10 @@ Live on sejmomat.pl:
   wish): a bill's existing AI summary and main-set explanations still show. The Senate's 38 budget amendments are left
   out: their resolutions (919, 2103) are kept only as cover letters, so there is nothing to ask. Its own file
   `dane/kompas-bezrobotni.json` (1.3 MB, a superset of `dane/kompas.json`, so answers carry over), loaded only when
-  picked (`data-src-long`). Checked in Chromium: the reader's answers and every club's cell against the raw ballots,
+  picked (`data-src-long`). Its places are kept for good (17 December 2026, links number questions by place): the order
+  as published then is frozen in `data/kompas_long_order.json` (never edit it), a bill voted on again keeps its place,
+  a veto override no longer asked leaves an empty place (null in `long`), new questions come after
+  (`kompas.ordered`, `tests/test_kompas_order.py`). Checked in Chromium: the reader's answers and every club's cell against the raw ballots,
   flipped questions included; a share link of all 1,082.
 - **Kompas on the account** (branch `kompas-konto`, 10 December 2026): "Zapisz przez Google" on `kompas.html` signs in with
   the Sejmowa liga's Google login (`fantasy.php?a=login&back=kompas`, back to `kompas.html?konto=zapisz`, which returns the
