@@ -22,7 +22,7 @@
 
   const pickItem = box.querySelector("#pred-item"), pickRule = box.querySelector("#pred-rule"), out = box.querySelector("#pred-out");
   // an item is a bill at a sitting ("71:3150"): the list grouped by sitting, the finished one marked
-  const keyOf = (it) => `${it.sitting}:${it.root}`;
+  const keyOf = SM_LINKS.predict.key;
   for (const s of [...new Set(PRED.items.map((it) => it.sitting))]) {
     const done = PRED.items.find((it) => it.sitting === s).done;
     const grp = el("optgroup", { label: `${s}. ${L.sitting} · ${done ? L.doneTag : L.nextTag}` });
@@ -37,13 +37,9 @@
   const factionOf = (mp) => { const f = FACT.of[mp]; return f && f[0] === clubOf.get(mp) ? f[1] : null; };
   const clubName = (c) => c === "niez." ? L.indep : (CLUB[c] || c);
 
-  // the votes as text, one character per MP in id order, run-length coded ("Y155N147?158")
-  const encode = () => ids.map((mp) => state.get(mp)).join("").replace(/(.)\1*/g, (m, c) => c + (m.length > 1 ? m.length : ""));
-  const decode = (txt) => {
-    const seq = [];
-    for (const [, c, n] of txt.matchAll(/([YNAX?])(\d*)/g)) for (let i = 0; i < (n ? Number(n) : 1); i++) seq.push(c);
-    return seq.length === ids.length ? seq : null;
-  };
+  // the votes as text, one character per MP in id order, run-length coded ("Y155N147?158"; static/links.js)
+  const encode = () => SM_LINKS.predict.encode(ids.map((mp) => state.get(mp)));
+  const decode = (txt) => SM_LINKS.predict.decode(txt, ids.length);
   const save = () => {
     if (!item) return;
     const key = keyOf(item), prev = store.all()[key], v = encode(), rule = pickRule.value;
@@ -189,7 +185,7 @@
     clubOf = new Map(ids.map((mp) => [mp, plan.mps[mp][1] || "niez."]));
     state = new Map(ids.map((mp) => [mp, "?"]));
     buildChamber();
-    const m = location.hash.match(/^#p=([^.]+)\.(.+)$/);
+    const m = location.hash.match(SM_LINKS.predict.HASH);
     pickItem.addEventListener("change", () => { history.replaceState(null, "", location.pathname); store.put("_last", pickItem.value); choose(pickItem.value); });
     pickRule.addEventListener("change", () => { save(); draw(); });
     // from a link, else the bill last predicted (if still on the agenda), else the first

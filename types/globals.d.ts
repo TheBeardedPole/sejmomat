@@ -20,3 +20,27 @@ declare var SM: {
 
 /** templates/base.html: the English of a Polish string on an English page, else the string. */
 declare function gettext(s: string): string;
+
+/** static/links.js: the share links' form */
+declare var SM_LINKS: {
+  kompas: {
+    HASH: RegExp;
+    encode(len: number, ids: (string | number | null)[], answers: Record<string, string>, imp: Record<string, number>): string;
+    decode(s: string, idsFor: (len: number) => (string | number | null)[] | null): { len: number, answers: Record<string, string>, imp: Record<string, number> } | null;
+  };
+  b64: { enc(obj: unknown): string; dec(s: string): any };
+  tierlist: {
+    encode(list: { title: string, sign?: string, theme?: string, tiers: [string, string, number[]][] }): string;
+    decode(s: string): any;
+  };
+  predict: {
+    HASH: RegExp;
+    key(item: { sitting: number | string, root: number | string }): string;
+    encode(codes: string[]): string;
+    decode(txt: string, n: number): string[] | null;
+  };
+  compare: {
+    parse(search: string): { a?: number[], b?: number[], fa: boolean | null, fb: boolean | null };
+    query(pick: { a?: number[], b?: number[], fa: boolean | null, fb: boolean | null }): string;
+  };
+};

@@ -169,23 +169,35 @@ def long_set(ctx):
     """The "dla bezrobotnych" set, every substantive vote of the term in date order: the vote on the whole of
     each law (the latest when a bill had more than one; resolutions left out), every amendment, minority motion
     and Senate amendment to a budget law (a Senate one only when its text is kept), and the votes overriding a veto, unless the same law was voted on
-    again later. Questions come from the data alone (the law's title, the amendment's text), no new AI text."""
+    again later. Questions come from the data alone (the law's title, the amendment's text), no new AI text.
+
+    Returns (slots, alias). A slot is (key, vote it first stands at, question or None) in the order of that vote: a bill's
+    slot is the bill (its question asks the latest vote on the whole, where the first one stood), anything else is its
+    vote; a slot with no question (a veto override the law's later vote stands for, a Senate amendment with no text)
+    keeps its place in links all the same (ordered). alias: every vote on the whole of a law -> its bill's key."""
     bills = ctx["bill_by_root"]
     votes = sorted(ctx["by_id"].values(), key=lambda v: (v["date"], v["votingNumber"]))
-    whole, out = {}, []
+    whole, alias = {}, {}
     for v in votes:
         kind = (v.get("motion") or ("",))[0]
         title = v.get("title") or ""
         if kind == "final" and re.search(r"projek\w*\s+ustaw", title, re.I) and not re.search(r"projek\w*\s+uchwał", title, re.I):
-            whole[v.get("bill") or title] = v   # a later vote on the same bill (a repeated vote) replaces it
-    finals = sorted(whole.values(), key=lambda v: (v["date"], v["votingNumber"]))
-    final_ids = {_vid(v) for v in finals}
+            key = f"bill:{v.get('bill') or title}"
+            whole[key] = v   # a later vote on the same bill (a repeated vote) replaces it
+            alias[_vid(v)] = key
+    final_ids = {_vid(v) for v in whole.values()}
+    out, placed = [], set()
     for v in votes:
         kind = (v.get("motion") or ("",))[0]
         title = v.get("title") or ""
-        if _vid(v) in final_ids:
-            law = _law(v, bills)
-            out.append((v, f"Czy uchwalić ustawę {law}?", _short(law), None, None, None))
+        if _vid(v) in alias:
+            key = alias[_vid(v)]
+            if key in placed:
+                continue   # the bill's slot stands where its first vote on the whole did
+            last = whole[key]
+            law = _law(last, bills)
+            placed.add(key)
+            out.append((key, v, (last, f"Czy uchwalić ustawę {law}?", _short(law), None, None, None)))
         elif kind == "veto":
             # left out when the same law came back as a new bill, filed after the veto, and was voted on again
             # (passed anew, or vetoed and overridden again): its later vote stands for it
@@ -197,8 +209,8 @@ def long_set(ctx):
             later = [f for f in votes if (f["date"], f["votingNumber"]) > (v["date"], v["votingNumber"])
                      and (_vid(f) in final_ids or (f.get("motion") or ("",))[0] == "veto")
                      and _law(f, bills) == law and _root_num(f) > veto_print]
-            if not later:
-                out.append((v, f"Czy uchwalić ponownie ustawę {law}, mimo weta Prezydenta?", _short(law), None, None, v["motion"][1]))
+            out.append((_vid(v), v, None if later else
+                        (v, f"Czy uchwalić ponownie ustawę {law}, mimo weta Prezydenta?", _short(law), None, None, v["motion"][1])))
         elif kind in ("confidence", "no_confidence") or GOVERNMENT.search(v.get("topic") or ""):
             # the government: the Prime Minister and the cabinet elected, confidence and no-confidence motions,
             # asked in the Sejm's own words
@@ -215,7 +227,7 @@ def long_set(ctx):
                 q = f"Czy przyjąć {topic[:1].lower()}{topic[1:]}?"
                 short = ("Wotum zaufania dla rządu" if kind == "confidence"
                          else "Skład Rady Ministrów" if "członków" in topic else "Wybór Prezesa Rady Ministrów")
-            out.append((v, re.sub(r"\bPan(a|i)? ", "", q), short, None, None, (v.get("motion") or (None, None))[1]))
+            out.append((_vid(v), v, (v, re.sub(r"\bPan(a|i)? ", "", q), short, None, None, (v.get("motion") or (None, None))[1])))
         elif v.get("amendments") and re.search(r"ustawy budżetowej", title, re.I):
             year = (re.search(r"na rok (\d{4})", title) or [None, ""])[1]
             nums = ", ".join(str(a["number"]) for a in v["amendments"])
@@ -230,13 +242,43 @@ def long_set(ctx):
             if len(text) > AMEND_TEXT_MAX:
                 text = text[:AMEND_TEXT_MAX].rsplit(" ", 1)[0] + "…"
             if v.get("senate") and not text:   # the Senate's resolution not kept as text: nothing to ask about
+                out.append((_vid(v), v, None))
                 continue
             by = None if v.get("senate") else (v.get("proposer") or {}).get("label")   # the page names the Senate itself
             if by and by.startswith("("):   # "(nieustalony)": no proposer named
                 by = None
             name = re.sub(r"^poprawkę", "poprawka", re.sub(r"^wniosek", "wniosek", what))
-            out.append((v, f"Czy przyjąć {what} do budżetu na rok {year}?", f"Budżet {year}: {name}", by, text or None, None))
+            out.append((_vid(v), v, (v, f"Czy przyjąć {what} do budżetu na rok {year}?", f"Budżet {year}: {name}", by, text or None, None)))
+    return out, alias
+
+
+def ordered(slots, alias, frozen):
+    """The long set's places, as links number them: the frozen order (data/kompas_long_order.json, the set as
+    published on 17 December 2026, vote ids) first, each place now holding its slot's question, else None; then every
+    later slot, in the order of the vote it first stands at, so a new question only ever comes at the end. A slot
+    without a question keeps its place once past the frozen order (it may have been asked before); one at or before
+    the frozen order's last vote was never asked. Returns [(key, question or None)]."""
+    by_key = {key: item for key, _, item in slots}
+    at = lambda vid: tuple(int(x) for x in vid.split("-"))
+    out, seen = [], set()
+    for vid in frozen:
+        key = alias.get(vid, vid)
+        out.append((key, None if key in seen else by_key.get(key)))
+        seen.add(key)
+    last = max((v for v in (by_key.get(alias.get(vid, vid)) for vid in frozen) if v), default=None,
+               key=lambda item: (item[0]["date"], item[0]["votingNumber"]))
+    since = (last[0]["date"], last[0]["votingNumber"]) if last else ("", 0)
+    for key, v, item in slots:
+        if key in seen or (item is None and (v["date"], v["votingNumber"]) <= since):
+            continue
+        out.append((key, item))
+        seen.add(key)
     return out
+
+
+def frozen_order():
+    path = DATA / "kompas_long_order.json"
+    return json.loads(path.read_text(encoding="utf-8"))["ids"] if path.exists() else []
 
 
 def _assemble(active, qs, ballots):
@@ -308,8 +350,14 @@ def build(ctx, places=None, district_names=None, population=None):
 
     # the long set: a separate file (dane/kompas-bezrobotni.json), loaded only when picked; a superset of the
     # main one, so answers carry over (a vote in both is the same question)
+    # Links number its questions by place (static/links.js), so a place is kept for good: see ordered(); an empty
+    # place is null in "long", its letter in a link ignored
     big_qs, big_ballots, ids = list(qs), list(ballots), []
-    for v, q, short, by, text, note in long_set(ctx):
+    for _, entry in ordered(*long_set(ctx), frozen_order()):
+        if entry is None:
+            ids.append(None)
+            continue
+        v, q, short, by, text, note = entry
         qid = _vid(v)
         ids.append(qid)
         if qid in have:
@@ -320,6 +368,7 @@ def build(ctx, places=None, district_names=None, population=None):
         big_qs.append(item)
         big_ballots.append(pos)
     clubs, mps = _assemble(active, big_qs, big_ballots)
-    big = {**main, "tiers": {**tiers, LONG: len(ids)}, "long": ids, "questions": big_qs, "clubs": clubs, "mps": mps}
-    main["tiers"] = {**tiers, LONG: len(ids)}   # the start screen offers it before its file is loaded
+    asked = sum(1 for i in ids if i)
+    big = {**main, "tiers": {**tiers, LONG: asked}, "long": ids, "questions": big_qs, "clubs": clubs, "mps": mps}
+    main["tiers"] = {**tiers, LONG: asked}   # the start screen offers it before its file is loaded
     return main, big

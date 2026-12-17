@@ -24,7 +24,8 @@ it and where things stand. Keep it free of personal data.
   `tools/check_site.py` (every href, src and srcset on every page points at a file the build wrote),
   `tools/check_data.py` (every vote's totals match its ballots and account for ~460 seats; sittings, votes and MPs
   consistent) and `tools/check_pages.js` (a page of every kind, and the home and an MP page in each look and the dark
-  theme, opened in headless Chrome: no script error, no file of the site's own missing; other hosts cut off).
+  theme, opened in headless Chrome: no script error, no file of the site's own missing; other hosts cut off; then a share
+  link of each kind, which the page must show as the link holds it).
   A pull request touching only what the build never reads (notes, tests, `server/`, the stream's and VPS's tools;
   `tools/ci_scope.py`, which errs towards building) skips that build and passes; pushes to `main` always build.
   update.yml also runs `check_data.py --against` the published site before uploading: nothing readers see may
@@ -69,6 +70,9 @@ it and where things stand. Keep it free of personal data.
   null, undefined, false and "" left out, 0 kept), `json`, `fold` (search text), `plural`, `fill` ("{n}" places),
   `count`. Use them rather than a copy in the script. `// @ts-check` with JSDoc; `tsconfig.json` lists the checked
   files and `types/globals.d.ts` the shared globals; CI runs `npx -p typescript@5 tsc -p .` (`tests/sm.test.js`).
+- **Share links** (Kompas `#k=`, tier list `#t=`, Przewiduj `#p=`, two votes `?a=&b=&fa=`): read and written only by
+  `static/links.js` (window.SM_LINKS), its form pinned by fixed examples in `tests/links.test.js`; short addresses
+  (`/kompas`, `/3242`) in `build.htaccess()`, `tests/test_links.py`. A link shared once must keep opening the same way.
 - **Data fetches:** `python -m sejmomat fetch` (CI does it on sitting
   days). Large one-off downloads are run locally, not in CI, and the
   resulting `data/` is committed.
@@ -623,7 +627,10 @@ Live on sejmomat.pl:
   wish): a bill's existing AI summary and main-set explanations still show. The Senate's 38 budget amendments are left
   out: their resolutions (919, 2103) are kept only as cover letters, so there is nothing to ask. Its own file
   `dane/kompas-bezrobotni.json` (1.3 MB, a superset of `dane/kompas.json`, so answers carry over), loaded only when
-  picked (`data-src-long`). Checked in Chromium: the reader's answers and every club's cell against the raw ballots,
+  picked (`data-src-long`). Its places are kept for good (17 December 2026, links number questions by place): the order
+  as published then is frozen in `data/kompas_long_order.json` (never edit it), a bill voted on again keeps its place,
+  a veto override no longer asked leaves an empty place (null in `long`), new questions come after
+  (`kompas.ordered`, `tests/test_kompas_order.py`). Checked in Chromium: the reader's answers and every club's cell against the raw ballots,
   flipped questions included; a share link of all 1,082.
 - **Kompas on the account** (branch `kompas-konto`, 10 December 2026): "Zapisz przez Google" on `kompas.html` signs in with
   the Sejmowa liga's Google login (`fantasy.php?a=login&back=kompas`, back to `kompas.html?konto=zapisz`, which returns the

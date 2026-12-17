@@ -1463,7 +1463,14 @@ def _write_htaccess():
         "AddType application/json .json\n")
     for lang in LANGS[1:]:   # an English address that does not exist gets the English page
         (SITE / lang / ".htaccess").write_text(f"ErrorDocument 404 /{lang}/404.html\n")
-    (SITE / ".htaccess").write_text(
+    (SITE / ".htaccess").write_text(htaccess())
+
+
+
+def htaccess():
+    """The site's .htaccess: short addresses (sejmomat.pl/kompas, /3242), one host, caching. tests/test_links.py
+    checks the short addresses printed on cards and said on the stream."""
+    return (
         "AddDefaultCharset UTF-8\n"
         "ErrorDocument 404 /404.html\n"
         # short links to a print, said on the stream: sejmomat.pl/3242 -> druk/3242.html, also
@@ -1498,8 +1505,8 @@ def _write_htaccess():
         # costs a short "not modified" answer). Without this, browsers guess
         # how long to keep a page and can show an old one after a deploy.
         '<IfModule mod_headers.c>\n  <FilesMatch "\\.html$">\n'
-        '    Header set Cache-Control "no-cache"\n  </FilesMatch>\n</IfModule>\n')
-
+        '    Header set Cache-Control "no-cache"\n  </FilesMatch>\n</IfModule>\n'
+    )
 
 
 def run():

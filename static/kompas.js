@@ -58,10 +58,13 @@
   // a superset of the main one, loaded only when that set is picked, resumed or opened from a link
   const LONG = 8;
   const questionsFor = (len) => (len === BUDGET ? data.budget.map((id) => data.questions[idx.get(id)])
-    : len === LONG ? data.long.map((id) => data.questions[idx.get(id)])
+    : len === LONG ? data.long.filter(Boolean).map((id) => data.questions[idx.get(id)])
     : SITTING(len) ? ((data.sittings || []).find((d) => d.sitting === len)?.ids || []).map((id) => data.questions[idx.get(id)])
     : data.questions.filter((q) => q.tier <= len));
   const set = () => questionsFor(state.len);
+  // a link's places: the questions in order, and in the long set also its empty places (null: a question no longer
+  // asked keeps its letter, so the ones after it keep theirs; sejmomat/kompas.py ordered)
+  const places = (len) => (len === LONG ? data.long : questionsFor(len).map((q) => q.id));
   // answers needed for a result: 5, or every question of a smaller set (a sitting's)
   const least = (qs) => Math.min(5, qs.length);
   const answered = (qs) => qs.filter((q) => "YNA".includes(state.answers[q.id] || "-"));
@@ -73,22 +76,11 @@
   const shareResult = (method, status) => measure("share_result", { feature: "kompas", method, status });
   const intent = (method) => measure("share_intent", { feature: "kompas", method });
   // ---- share links: #k=<len><letter per question of that length>, lower case = important ----
-  const encode = () => state.len + set().map((q) => {
-    const a = state.answers[q.id] || "-";
-    return state.imp[q.id] && a !== "-" ? a.toLowerCase() : a;
-  }).join("");
+  // (static/links.js, checked by tests/links.test.js)
+  const encode = () => SM_LINKS.kompas.encode(state.len, places(state.len), state.answers, state.imp);
   const decode = (s) => {
-    const lead = s.match(/^\d+/)[0];
-    const len = Number(lead);
-    if (!data.tiers[len]) return null;
-    const st = { ...blank(), len, done: true };
-    questionsFor(len).forEach((q, k) => {
-      const c = s[k + lead.length];
-      if (!c || !"YNASyna".includes(c)) return;
-      st.answers[q.id] = c.toUpperCase();
-      if (c !== c.toUpperCase()) st.imp[q.id] = 1;
-    });
-    return st;
+    const got = SM_LINKS.kompas.decode(s, (len) => (data.tiers[len] ? places(len) : null));
+    return got && { ...blank(), ...got, done: true };
   };
 
   // ---- scoring ----
@@ -886,7 +878,7 @@
   };
   load(root.dataset.src).then((d) => {
     use(d);
-    const m = location.hash.match(/^#k=([1-9]\d*[YNASyna-]*)$/);
+    const m = location.hash.match(SM_LINKS.kompas.HASH);
     if (m) {
       return ready(parseInt(m[1], 10)).then(() => {
         const linked = decode(m[1]);

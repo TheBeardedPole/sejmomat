@@ -11,14 +11,18 @@
 // page and an MP's page again in each look (Klasyczny, Neon) and in the dark theme. The site is served here; requests
 // to other hosts are cut off (as with the Sejm's API or YouTube down), and /srv/ (PHP on the host) answers 404:
 // a page must cope with both. So does pagefind/, the search index update.yml makes after the build. Run by .github/workflows/tests.yml after its build.
+// Then a share link of each kind (static/links.js), made from the built site's own data, opened as a reader would: the
+// page must show what the link holds and keep nothing of it in the reader's storage.
 "use strict";
 const fs = require("fs");
 const http = require("http");
 const path = require("path");
 const puppeteer = require("puppeteer-core");
+const LINKS = require("../static/links.js");
 
 const SITE = path.resolve(process.argv[2] || "site");
 const WAIT = 1500;   // ms after "load" for scripts that fetch their data and draw
+const LINK_WAIT = 5000;   // ms more a share link's page may take to show what the link holds
 const TABS = Number(process.env.CHECK_PAGES_TABS) || 4;   // pages open at once (GitHub's runner has 4 cores)
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript",
   ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
@@ -71,6 +75,71 @@ function pages() {
     for (const style of ["klasyczny", "neon"]) list.push({ url, storage: { "sejmomat-style": style }, label: style });
     list.push({ url, storage: { "sejmomat-theme": "dark" }, label: "dark" });
   }
+  return list.concat(linkPages());
+}
+
+const readJson = (f) => JSON.parse(fs.readFileSync(path.join(SITE, f), "utf8"));
+
+// A share link of each kind, with a check run in the page once it has drawn: "" when the page shows what the link
+// holds, else what is wrong. The checks are self-contained (they run in the browser); `want` is what they compare with.
+function linkPages() {
+  const list = [];
+  // Kompas: the first set, answers in every form (lower case = important, "-" none, S skipped)
+  const kompas = readJson("dane/kompas.json");
+  const ids = kompas.questions.filter((q) => q.tier <= 1).map((q) => q.id);
+  const letters = "YnASNa-";
+  const answers = {}, imp = {};
+  ids.forEach((id, k) => {
+    const c = letters[k % letters.length];
+    if (c === "-") return;
+    answers[id] = c.toUpperCase();
+    if (c !== c.toUpperCase()) imp[id] = 1;
+  });
+  list.push({ url: `kompas.html#k=${LINKS.kompas.encode(1, ids, answers, imp)}`, label: "share link", want: null, check: () => {
+    const L = JSON.parse(document.getElementById("kompas").dataset.labels);
+    if (localStorage.getItem("sejmomat-kompas")) return "the link's answers were saved as the reader's own";
+    return (document.getElementById("kompas").textContent || "").includes(L.tryOwn) ? "" : "no result shown from the link";
+  } });
+  // tier list: two tiers, three MPs, a title with Polish letters
+  const mps = readJson("dane/tierlista.json").mps.slice(0, 3).map((m) => m.i);
+  const tiers = [["Świetni", "#ff7f7f", [mps[1], mps[0]]], ["Żadni", "#7fbfff", [mps[2]]]];
+  list.push({ url: `tierlista.html#t=${LINKS.tierlist.encode({ title: "Łódź i okolice", tiers })}`, label: "share link", want: tiers,
+    check: (want) => {
+      if (localStorage.getItem("sejmomat-tierlista")) return "the shared list was saved as the reader's own";
+      const rows = [...document.querySelectorAll(".tl-row")].map((r) => [r.querySelector(".tl-label").value,
+        [...r.querySelectorAll(".tl-zone .tl-mp")].map((m) => Number(m.dataset.id))]);
+      const got = JSON.stringify(rows), exp = JSON.stringify(want.map(([l, , ids]) => [l, ids]));
+      return got === exp ? "" : `tiers ${got}, the link holds ${exp}`;
+    } });
+  // Przewiduj: the first bill, half the MPs for and the rest against (the MPs as predict.js counts them)
+  const pred = JSON.parse(fs.readFileSync(path.join(SITE, "przewiduj.html"), "utf8").match(/id="pred-data"[^>]*>([\s\S]*?)<\/script>/)[1]);
+  const sala = readJson("dane/sala.json");
+  const order = Object.keys(sala.mps).map(Number).filter((mp) => sala.seats.some((s) => Number(s[2]) === mp)).sort((a, b) => a - b);
+  const n = order.length, half = Math.floor(n / 2), key = LINKS.predict.key(pred.items[0]);
+  const votes = LINKS.predict.encode([...Array(half).fill("Y"), ...Array(n - half).fill("N")]);
+  list.push({ url: `przewiduj.html#p=${encodeURIComponent(key)}.${votes}`, label: "share link", want: { key, tally: `${half} : ${n - half} : 0`, first: order[0], last: order[n - 1] },
+    check: (want) => {
+      const pick = /** @type {HTMLSelectElement} */ (document.getElementById("pred-item"));
+      if (pick && pick.value !== want.key) return `bill ${pick.value}, the link holds ${want.key}`;
+      // votes go to MPs in id order: the first is for, the last against
+      const seat = (mp) => document.querySelector(`rect[data-mp="${mp}"]`)?.getAttribute("class") || "none";
+      if (!seat(want.first).startsWith("v-Y") || !seat(want.last).startsWith("v-N")) {
+        return `MP ${want.first} ${seat(want.first)}, MP ${want.last} ${seat(want.last)}: the link has them for and against`;
+      }
+      const res = document.querySelector(".pred-result");
+      return res && res.textContent.includes(want.tally) ? "" : `tally "${res ? res.textContent : "none"}", the link holds ${want.tally}`;
+    } });
+  // two votes compared, the first flipped by hand (the Sejm's API is cut off here: only what the page reads from the link)
+  const [s, v] = fs.readdirSync(path.join(SITE, "glosowanie")).find((f) => /^\d+-\d+\.html$/.test(f)).slice(0, -5).split("-").map(Number);
+  const query = LINKS.compare.query({ a: [s, v], b: [s, v + 1], fa: true, fb: null });
+  list.push({ url: `porownaj-glosowania.html?${query}`, label: "share link", want: { s }, check: (want) => {
+    const side = (k) => document.querySelector(`fieldset[data-side="${k}"]`);
+    const sel = (k) => /** @type {HTMLSelectElement} */ (side(k).querySelector(".cmp-s")).value;
+    const flip = (k) => /** @type {HTMLInputElement} */ (side(k).querySelector(".cmp-flip")).checked;
+    if (sel("a") !== String(want.s) || sel("b") !== String(want.s)) return `sittings ${sel("a")} and ${sel("b")}, the link holds ${want.s}`;
+    if (!flip("a")) return "the flip set in the link is not ticked";
+    return flip("b") ? "a flip the link did not set is ticked" : "";
+  } });
   return list;
 }
 
@@ -94,6 +163,13 @@ async function visit(browser, origin, page) {
   try {
     await tab.goto(`${origin}/${page.url}`, { waitUntil: "load", timeout: 30000 });
     await new Promise((ok) => setTimeout(ok, WAIT));
+    // a page that loads a large file (Kompas) may draw later: asked again for up to LINK_WAIT
+    for (let waited = 0, wrong; page.check; waited += 250) {
+      wrong = await tab.evaluate(page.check, page.want);
+      if (!wrong) break;
+      if (waited >= LINK_WAIT) { errors.push(`link: ${wrong}`); break; }
+      await new Promise((ok) => setTimeout(ok, 250));
+    }
   } catch (e) {
     errors.push(`did not load: ${e.message}`);
   }

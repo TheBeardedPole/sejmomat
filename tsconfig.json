@@ -11,5 +11,5 @@
     "module": "commonjs",
     "skipLibCheck": true
   },
-  "files": ["static/sm.js", "types/globals.d.ts"]
+  "files": ["static/sm.js", "static/links.js", "types/globals.d.ts"]
 }
