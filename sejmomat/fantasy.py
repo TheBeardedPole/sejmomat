@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 
 from .analysis import CAST
 from .clubs import NO_CLUB
-from .config import DATA
+from . import store
 
 WARSAW = ZoneInfo("Europe/Warsaw")
 SEASON_START = "2026-11-05"   # the first kolejka: sitting 68
@@ -144,8 +144,7 @@ def facts(c):
 
 def speeches_by_day():
     out = {}
-    for f in (DATA / "speeches").glob("*.json"):
-        d = json.loads(f.read_text())
+    for d in store.speech_days():
         out[d["date"]] = d["statements"]
     return out
 
@@ -195,7 +194,7 @@ def kolejki(today=None):
     from SEASON_START on, in order (data/proceedings.json; a sitting's number is 0 until its
     agenda is out)."""
     today = today or date.today()
-    rows = json.loads((DATA / "proceedings.json").read_text())
+    rows = store.document("proceedings")
     rows = rows if isinstance(rows, list) else rows.get("sittings", [])
     out = []
     for p in rows:

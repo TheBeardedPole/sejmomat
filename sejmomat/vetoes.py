@@ -23,6 +23,7 @@ from datetime import date
 from pathlib import Path
 
 from . import api
+from . import store
 from .config import DATA
 from .plaintext import reflow
 from .textract import ocr_available, ocr_pdf_text, pdf_text
@@ -139,7 +140,7 @@ def fetch():
 
 
 def load():
-    return json.loads(PATH.read_text(encoding="utf-8")) if PATH.exists() else {}
+    return store.document("vetoes", {})
 
 
 def _groups(procs, keys):

@@ -22,6 +22,7 @@ from html import unescape
 from html.parser import HTMLParser
 
 from . import api
+from . import store
 from .config import DATA
 
 PATH = DATA / "proceedings.json"
@@ -56,7 +57,7 @@ def fetch(today=None):
 
 
 def _stored():
-    return json.loads(PATH.read_text(encoding="utf-8")) if PATH.exists() else []
+    return store.document("proceedings", [])
 
 
 class _Agenda(HTMLParser):

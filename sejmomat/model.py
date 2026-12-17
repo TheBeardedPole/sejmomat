@@ -1,5 +1,4 @@
 """Loads data/ and links each voting to the amendments it concerns."""
-import json
 import re
 from functools import cache
 
@@ -7,20 +6,15 @@ from . import amendments as am
 from .acts import bill_changes, changes_against, clean_act_text, parse_act
 from .analysis import club_breakdown
 from .changes import extract
-from .config import DATA
+from . import store
 from .plaintext import reflow
 from .refs import AMENDMENT, MINORITY, parse_topic, prints_in_title
 from .votes import passed
 
 
-def _load(path):
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
 @cache
 def print_meta(num):
-    path = DATA / "prints" / f"{num}.json"
-    return _load(path) if path.exists() else None
+    return store.print_meta(num)
 
 
 @cache
@@ -28,16 +22,14 @@ def print_text(num):
     """A print's text; "u3:<root>": the act as the Sejm passed it, for the bill starting with print
     <root> (data/passed, fetch.fetch_passed), which Senate amendments are compared with."""
     if str(num).startswith("u3:"):
-        path = DATA / "passed" / f"{num[3:]}.txt"
-    else:
-        path = DATA / "prints" / f"{num}.txt"
-    return path.read_text(encoding="utf-8") if path.exists() else None
+        return store.passed_text(num[3:])
+    return store.print_text(num)
 
 
 def passed_url(base):
     """The Sejm's PDF of a passed act ("u3:<root>"), or None."""
-    path = DATA / "passed" / f"{str(base)[3:]}.json"
-    return json.loads(path.read_text(encoding="utf-8")).get("url") if str(base).startswith("u3:") and path.exists() else None
+    meta = store.passed_meta(str(base)[3:]) if str(base).startswith("u3:") else None
+    return meta.get("url") if meta else None
 
 
 def _title(num):
@@ -52,8 +44,8 @@ def _report_items(num, section):
 
 @cache
 def _senate_items(resolution, report):
-    path = DATA / "prints" / f"{resolution}.docx.json"
-    items = {a.number: a for a in am.parse_senate_resolution(_load(path))} if path.exists() else {}
+    paragraphs = store.print_docx(resolution)
+    items = {a.number: a for a in am.parse_senate_resolution(paragraphs)} if paragraphs is not None else {}
     recs = am.parse_senate_report(print_text(report) or "") if report else {}
     for n, (rec, notes) in recs.items():
         if n in items:
@@ -77,14 +69,12 @@ def bill_articles(num):
 def _reports_by_root():
     """{a process's first print: [its committee reports' numbers]}, from the prints' records."""
     out = {}
-    for path in (DATA / "prints").glob("*.json"):
-        if "." in path.stem or path.stem.startswith("_"):
-            continue
-        meta = json.loads(path.read_text(encoding="utf-8"))
+    for num in store.print_numbers():
+        meta = print_meta(num)
         title = meta.get("title") or ""
         if "prawozdanie" in title and "Senat" not in title:
             for root in meta.get("processPrint") or []:
-                out.setdefault(root, []).append(path.stem)
+                out.setdefault(root, []).append(num)
     return out
 
 
@@ -203,16 +193,15 @@ FULL_TEXT_MAX = 500 * 1024  # larger prints (budgets, codes) link to the PDF ins
 
 
 def print_too_big(num):
-    path = DATA / "prints" / f"{num}.txt"
-    return path.exists() and path.stat().st_size > FULL_TEXT_MAX
+    return store.print_size(num) > FULL_TEXT_MAX
 
 
 def print_paragraphs(num):
     """Readable paragraphs of a print: the Senate .docx if present, else the PDF text."""
-    path = DATA / "prints" / f"{num}.docx.json"
-    if path.exists():
+    paragraphs = store.print_docx(num)
+    if paragraphs is not None:
         out, n = [], 0
-        for p in _load(path):
+        for p in paragraphs:
             if p["level"] == 0:
                 n += 1
                 out.append(f"{n}) {p['text']}".strip())
@@ -293,11 +282,10 @@ def merge_opening_ids(votes, max_votes=20, share=0.8):
 
 
 def load():
-    mps = {m["id"]: m for m in _load(DATA / "mps.json")}
-    clubs = {c["id"]: c["name"] for c in _load(DATA / "clubs.json")}
+    mps = {m["id"]: m for m in store.document("mps")}
+    clubs = {c["id"]: c["name"] for c in store.document("clubs")}
     sittings = {}
-    for f in sorted((DATA / "votings").glob("*.json"), key=lambda p: int(p.stem)):
-        data = _load(f)
+    for data in store.sittings():
         sittings[data["sitting"]] = data["votings"]
         for v in data["votings"]:
             v["sitting"] = data["sitting"]

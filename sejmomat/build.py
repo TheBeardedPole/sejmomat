@@ -10,6 +10,7 @@ from functools import cache
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from . import store
 from . import absences, election, factions, geo, mandates, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
 from .clubs import NO_CLUB, label as club_label, logo as club_logo_src, logo_class as club_logo_class, short as club_short, slug as club_slug
 from .votes import KIND_LABEL, LINE_LABEL, MAJORITY_LABEL, LABEL as VOTE_LABEL, against_recommendation, motion, outcome, url as vote_url
@@ -250,8 +251,7 @@ def _bill_rows(bills, sign_index, history):
 def _add_terms(mp_rows):
     """Terms served: the earlier terms where an MP of the same name and birth
     date sat (the API has them from the III term, 1997, on), and this one."""
-    past_path = DATA / "past_terms.json"
-    past = json.loads(past_path.read_text(encoding="utf-8")) if past_path.exists() else {}
+    past = store.document("past_terms", {})
     sat = defaultdict(set)
     for term, people in past.items():
         for name, born in people:
@@ -265,8 +265,7 @@ def _add_bill_documents(bill_rows):
     """What the bills' documents add to their rows: the RCL number, the Sejm's consultation and its survey, the
     OSR, the opinions received. Returns the consultations by root print."""
     # government bills: their number and page at the Government Legislation Centre
-    rcl_path = DATA / "rcl.json"
-    rcl = json.loads(rcl_path.read_text(encoding="utf-8")) if rcl_path.exists() else {}
+    rcl = store.document("rcl", {})
     for b in bill_rows:
         b["rcl"] = rcl.get(b["root"])
     # what a government bill says of itself (its OSR: the problem, the solution, the consultations
@@ -447,10 +446,7 @@ def _print_index(by_id):
             if a["source"]:
                 sources.setdefault(a["source"], {}).setdefault(a["kind"], a["report"])
                 decided[(a["source"], anchor(a["kind"], a["number"]))].append(v)
-    printed = sorted(
-        (p.stem for p in (DATA / "prints").glob("*.json") if not p.stem.startswith("_") and "." not in p.stem),
-        key=lambda n: (int(n.split("-")[0]), n),
-    )
+    printed = store.print_numbers()
     return votes_by_print, decided, sources, printed
 
 
@@ -920,8 +916,7 @@ def build_committees(mp_rows, bill_of_print, bill_by_root):
     """Committees with their members (chairs first), meetings held (newest
     first) and planned, and the bills discussed. Adds "committees" to every MP
     row and "committee_meetings" to the bills discussed in committee."""
-    path = DATA / "committees.json"
-    listed = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    listed = store.document("committees", [])
     meetings = committees.load()
     by_id = {r["mp"]["id"]: r for r in mp_rows}
     for r in mp_rows:
@@ -974,7 +969,7 @@ def build_memberships(committee_rows, mp_rows, sittings):
     adopted) to its vote, and to each MP row "since" and "since_vote" to its
     current committees and "former_committees" (_mp_committee_history).
     Returns the motions, newest first, MP ids replaced by MP rows."""
-    listed = json.loads((DATA / "committees.json").read_text(encoding="utf-8"))
+    listed = store.document("committees")
     events, spans = memberships.load()
     events, per = memberships.for_site(events, spans, listed)
     by_id = {r["mp"]["id"]: r for r in mp_rows}
@@ -1138,8 +1133,8 @@ def ai_requestable(bill_by_root, ai_bills):
     blocked_path = DATA / "ai" / "blocked.json"
     blocked = set(json.loads(blocked_path.read_text(encoding="utf-8"))) if blocked_path.exists() else set()
     roots = set(bill_by_root)
-    for path in (DATA / "prints").glob("*.json"):
-        meta = print_meta(path.stem)
+    for num in store.print_numbers():
+        meta = print_meta(num)
         if isinstance(meta, dict) and meta.get("processPrint"):
             roots.add(str(meta["processPrint"][0]))
     return {r for r in roots if r.isdigit() and r not in ai_bills and r not in blocked
@@ -1346,8 +1341,7 @@ def profession_table(mp_rows):
 
 def load_consultations():
     """The Sejm's public consultations by print (data/consultations.json, fetch.fetch_consultations)."""
-    path = DATA / "consultations.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return store.document("consultations", {})
 
 
 def consultation_url(number):
@@ -1444,7 +1438,7 @@ def _write_data_files(ctx):
             _write_json(SITE / "dane" / name, doc)
 
     # Interests on the home page: recent events and suggested MPs per topic (sejmomat/interests.py, static/home.js).
-    committee_list = json.loads((DATA / "committees.json").read_text(encoding="utf-8")) if (DATA / "committees.json").exists() else []
+    committee_list = store.document("committees", [])
     _write_json(SITE / "dane" / "zainteresowania.json",
                 interests.build(ctx, processes.load(), committee_list, today=ctx["generated"].date(), en=translator("en")))
 

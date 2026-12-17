@@ -28,6 +28,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from . import api
+from . import store
 from .config import DATA
 from .fetch import _write_json
 from .refs import prints_in_title
@@ -132,7 +133,7 @@ WARSAW = ZoneInfo("Europe/Warsaw")
 
 def load():
     """Every stored sitting day, oldest first."""
-    return [api.json_file(p) for p in sorted(SPEECHES.glob("*.json"))]
+    return store.speech_days()
 
 
 def topic(statement):

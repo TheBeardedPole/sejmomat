@@ -22,11 +22,10 @@ Replaying them in order gives each committee's membership over time; MPs who
 left the Sejm drop out of committees without a motion (the mandate ends).
 """
 import difflib
-import json
 import re
 from collections import defaultdict
 
-from .config import DATA
+from . import store
 
 KIND_CHANGES, KIND_ADD, KIND_FULL = "changes", "add", "full"
 _TITLE_RE = re.compile(r"sk[łl]ad\w*\s.*komisj", re.I)
@@ -357,27 +356,25 @@ def _close(periods, day):
         periods[-1][1] = day
 
 
-def load(prints_dir=DATA / "prints"):
-    """Everything from the files in data/; used by the build and for checks."""
+def load():
+    """Everything from the stored data (sejmomat/store.py); used by the build and for checks."""
     from . import votes
     meta = {}
-    for f in prints_dir.glob("*.json"):
-        d = json.loads(f.read_text(encoding="utf-8"))
+    for num in store.print_numbers():
+        d = store.print_meta(num)
         if isinstance(d, dict) and _TITLE_RE.search(d.get("title") or ""):
             meta[d["number"]] = d
 
     def text(num):
-        p = prints_dir / f"{num}.txt"
-        return p.read_text(encoding="utf-8") if p.exists() else ""
+        return store.print_text(num) or ""
 
     votings = []
-    for f in (DATA / "votings").glob("*.json"):
-        d = json.loads(f.read_text(encoding="utf-8"))
+    for d in store.sittings():
         for v in d["votings"]:
             v.setdefault("sitting", d["sitting"])
             votings.append(v)
-    mps = json.loads((DATA / "mps.json").read_text(encoding="utf-8"))
-    listed = json.loads((DATA / "committees.json").read_text(encoding="utf-8"))
+    mps = store.document("mps")
+    listed = store.document("committees")
     return build(meta, text, votings, mps, listed, votes.passed)
 
 

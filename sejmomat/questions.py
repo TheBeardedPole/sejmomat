@@ -11,6 +11,7 @@ import json
 from datetime import date
 
 from . import api
+from . import store
 from .config import DATA
 
 PATH = DATA / "questions.json"
@@ -49,7 +50,7 @@ def fetch():
 
 
 def load():
-    return json.loads(PATH.read_text(encoding="utf-8")) if PATH.exists() else {k: [] for k in KINDS}
+    return store.document("questions", {k: [] for k in KINDS})
 
 
 def answered(q):
