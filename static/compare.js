@@ -34,13 +34,12 @@
   const listOf = (s) => keep(lists, s, () => get(`${API}/${s}`).then((vs) => vs.sort((a, b) => a.votingNumber - b.votingNumber)));
   const voteOf = (s, n) => keep(full, `${s}-${n}`, () => get(`${API}/${s}/${n}`));
 
-  const q = new URLSearchParams(location.search);
-  const parse = (x) => (x || "").match(/^(\d+)-(\d+)$/)?.slice(1).map(Number);
+  const picked = SM_LINKS.compare.parse(location.search);   // static/links.js
   const sides = {};
   for (const fs of box.querySelectorAll("fieldset[data-side]")) {
     const side = fs.dataset.side;
     sides[side] = { fs, s: fs.querySelector(".cmp-s"), v: fs.querySelector(".cmp-v"), flip: fs.querySelector(".cmp-flip"),
-                    meta: fs.querySelector(".meta"), pick: parse(q.get(side)), flipSet: q.has(`f${side}`) ? q.get(`f${side}`) === "1" : null };
+                    meta: fs.querySelector(".meta"), pick: picked[side], flipSet: picked[`f${side}`] };
   }
 
   const fillSelect = async (side, keep) => {
@@ -85,10 +84,8 @@
     const a = sides.a, b = sides.b;
     const na = Number(a.v.value), nb = Number(b.v.value), sa = Number(a.s.value), sb = Number(b.s.value);
     const url = new URL(location.href);
-    url.search = "";
-    if (na) url.searchParams.set("a", `${sa}-${na}`);
-    if (nb) url.searchParams.set("b", `${sb}-${nb}`);
-    for (const side of ["a", "b"]) if (sides[side].flipSet !== null) url.searchParams.set(`f${side}`, sides[side].flip.checked ? "1" : "0");
+    const flipOf = (side) => (sides[side].flipSet === null ? null : sides[side].flip.checked);
+    url.search = SM_LINKS.compare.query({ a: na ? [sa, na] : undefined, b: nb ? [sb, nb] : undefined, fa: flipOf("a"), fb: flipOf("b") });
     history.replaceState(null, "", url);
     if (!na || !nb) {
       result.replaceChildren();
@@ -158,7 +155,7 @@
     const pair = [`${sa}-${na}`, `${sb}-${nb}`].sort();
     if (pair[0] !== pair[1] && pair.join("/") !== lastPair) {
       window.smTrack?.("comparison_ready", {
-        item_type: "vote", items_count: 2, entry_point: !lastPair && q.has("b") ? "shared" : "manual",
+        item_type: "vote", items_count: 2, entry_point: !lastPair && picked.b ? "shared" : "manual",
       });
       lastPair = pair.join("/");
     }
@@ -169,6 +166,7 @@
     for (const side of ["a", "b"]) {
       const x = sides[side];
       x.s.value = x.pick?.[0] || sides.a.pick?.[0] || box.dataset.latest;
+      if (x.flipSet !== null) x.flip.checked = x.flipSet;   // a flip set by hand, from the link
       await fillSelect(side, x.pick?.[1]);
       x.s.addEventListener("change", async () => { await fillSelect(side); compare(); });
       x.v.addEventListener("change", () => { x.flipSet = null; compare(); });

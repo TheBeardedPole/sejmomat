@@ -73,22 +73,11 @@
   const shareResult = (method, status) => measure("share_result", { feature: "kompas", method, status });
   const intent = (method) => measure("share_intent", { feature: "kompas", method });
   // ---- share links: #k=<len><letter per question of that length>, lower case = important ----
-  const encode = () => state.len + set().map((q) => {
-    const a = state.answers[q.id] || "-";
-    return state.imp[q.id] && a !== "-" ? a.toLowerCase() : a;
-  }).join("");
+  // (static/links.js, checked by tests/links.test.js)
+  const encode = () => SM_LINKS.kompas.encode(state.len, set().map((q) => q.id), state.answers, state.imp);
   const decode = (s) => {
-    const lead = s.match(/^\d+/)[0];
-    const len = Number(lead);
-    if (!data.tiers[len]) return null;
-    const st = { ...blank(), len, done: true };
-    questionsFor(len).forEach((q, k) => {
-      const c = s[k + lead.length];
-      if (!c || !"YNASyna".includes(c)) return;
-      st.answers[q.id] = c.toUpperCase();
-      if (c !== c.toUpperCase()) st.imp[q.id] = 1;
-    });
-    return st;
+    const got = SM_LINKS.kompas.decode(s, (len) => (data.tiers[len] ? questionsFor(len).map((q) => q.id) : null));
+    return got && { ...blank(), ...got, done: true };
   };
 
   // ---- scoring ----
@@ -886,7 +875,7 @@
   };
   load(root.dataset.src).then((d) => {
     use(d);
-    const m = location.hash.match(/^#k=([1-9]\d*[YNASyna-]*)$/);
+    const m = location.hash.match(SM_LINKS.kompas.HASH);
     if (m) {
       return ready(parseInt(m[1], 10)).then(() => {
         const linked = decode(m[1]);

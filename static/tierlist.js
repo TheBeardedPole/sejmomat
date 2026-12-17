@@ -58,11 +58,8 @@
     if (filters && raw.filters) s.filters = { ...s.filters, ...raw.filters };
     return s;
   };
-  const b64 = {
-    enc: (obj) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(obj)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""),
-    dec: (s) => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)))),
-  };
-  const shareUrl = () => `${location.origin}${location.pathname}#t=${b64.enc({ title: state.title, sign: state.sign || undefined, theme: state.theme || undefined, tiers: state.tiers.map((t) => [t.label, t.colour, t.ids]) })}`;
+  // the link's form: static/links.js, checked by tests/links.test.js
+  const shareUrl = () => `${location.origin}${location.pathname}#t=${SM_LINKS.tierlist.encode({ title: state.title, sign: state.sign, theme: state.theme, tiers: state.tiers.map((t) => [t.label, t.colour, t.ids]) })}`;
   const status = (text) => { $(".tl-status").textContent = text || ""; };
 
   // ---- filters ----
@@ -502,7 +499,7 @@
     state.filters.q = "";
     if (location.hash.startsWith("#t=")) {
       try {
-        const shared = restore(b64.dec(location.hash.slice(3)), false);
+        const shared = restore(SM_LINKS.tierlist.decode(location.hash.slice(3)), false);
         state = { ...shared, filters: state.filters };
         fromLink = true;
         status(L.loaded);

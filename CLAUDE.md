@@ -24,7 +24,8 @@ it and where things stand. Keep it free of personal data.
   `tools/check_site.py` (every href, src and srcset on every page points at a file the build wrote),
   `tools/check_data.py` (every vote's totals match its ballots and account for ~460 seats; sittings, votes and MPs
   consistent) and `tools/check_pages.js` (a page of every kind, and the home and an MP page in each look and the dark
-  theme, opened in headless Chrome: no script error, no file of the site's own missing; other hosts cut off).
+  theme, opened in headless Chrome: no script error, no file of the site's own missing; other hosts cut off; then a share
+  link of each kind, which the page must show as the link holds it).
   A pull request touching only what the build never reads (notes, tests, `server/`, the stream's and VPS's tools;
   `tools/ci_scope.py`, which errs towards building) skips that build and passes; pushes to `main` always build.
   update.yml also runs `check_data.py --against` the published site before uploading: nothing readers see may
@@ -69,6 +70,9 @@ it and where things stand. Keep it free of personal data.
   null, undefined, false and "" left out, 0 kept), `json`, `fold` (search text), `plural`, `fill` ("{n}" places),
   `count`. Use them rather than a copy in the script. `// @ts-check` with JSDoc; `tsconfig.json` lists the checked
   files and `types/globals.d.ts` the shared globals; CI runs `npx -p typescript@5 tsc -p .` (`tests/sm.test.js`).
+- **Share links** (Kompas `#k=`, tier list `#t=`, Przewiduj `#p=`, two votes `?a=&b=&fa=`): read and written only by
+  `static/links.js` (window.SM_LINKS), its form pinned by fixed examples in `tests/links.test.js`; short addresses
+  (`/kompas`, `/3242`) in `build.htaccess()`, `tests/test_links.py`. A link shared once must keep opening the same way.
 - **Data fetches:** `python -m sejmomat fetch` (CI does it on sitting
   days). Large one-off downloads are run locally, not in CI, and the
   resulting `data/` is committed.
