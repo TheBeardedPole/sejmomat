@@ -37,7 +37,8 @@ it and where things stand. Keep it free of personal data.
   `tests/test_workflows.py`: only their paths, no installed packages, no network; a new `python3 -m sejmomat.…` command
   in such a job must be added to its COMMANDS. `tests/test_server.py` runs `server/*.php` in PHP's built-in server against a
   temporary site (the league's test login, mail to a closed port): Kompas kept only with consent, account deletion,
-  same-site JSON for changes, squad rules, speedrun timing and claims, AI request limits; skipped without `php`. Beyond them, what worked: Node scripts that `require()`
+  same-site JSON for changes, squad rules, speedrun timing and claims, AI request limits; skipped without `php`. Every
+  server test runs twice, with readers' data in JSON files and in a database (SQLite standing in for MySQL). Beyond them, what worked: Node scripts that `require()`
   `games/sejmdle/sejmdle.js` (its logic is exported for Node) to check puzzles against `api/v1/games.json`; headless
   Chromium (puppeteer-core) against the local `site/` for pages, comparing what a page shows with figures computed
   from the build; and for a change that should not change the site (moving code), a build before and after compared
@@ -485,6 +486,14 @@ Live on sejmomat.pl:
   sections behind Menu below 1280px. Breaks of the club line are neutral everywhere (no red, no
   side lit as a winner in comparisons; overlay rows `"better": "none"`).
 
+- **Readers' data in MySQL** (stage 1 of `docs/dane.md`, 17 December 2026; `server/store.php`, shared by `fantasy.php`,
+  `ai-request.php` and `speedrun.php`): league accounts, sessions, emails, reminders, Kompas answers, the AI request queue
+  and the speedrun boards are kept in the hosting's MySQL (MariaDB) when `fantasy-data/config.php` has `db_name`,
+  `db_user`, `db_pass` (`db_host` localhost; `db_dsn` overrides, the tests use SQLite), else in the JSON files as before.
+  What was a file is a collection (`sm_records`: one row per entry, first-added order kept); `store_update` holds a
+  `GET_LOCK` on the collection and writes only changed entries in one transaction. The first use of a collection imports
+  its file, reads it back, records it in `sm_moved` and deletes the file. Runs in progress, pending claims, rate counters,
+  keys and cached photos stay files. Checked against MariaDB: 4 processes x 50 updates of one counter end at 200.
 - **Sejmowa liga** (fantasy game, `liga.html`; branch `fantasy` until launch): ten MPs in six positions
   (Mówca, Buntownik, Lojalista, Klikacz, Zwycięzca, Opozycjonista), budget 80.5, at most 2 a club, a
   captain; each sitting a kolejka (keyed by its first day), locked at 00:00 Warsaw on that day; FPL-style
