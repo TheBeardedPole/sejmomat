@@ -29,6 +29,8 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
+require_once __DIR__ . '/store.php';   // the queue: MySQL when configured, else a JSON file
+
 function fail(int $code, string $message): void {
     http_response_code($code);
     echo json_encode(['error' => $message], JSON_UNESCAPED_UNICODE);
@@ -64,21 +66,6 @@ function today(): string {
     return (new DateTime('now', new DateTimeZone('Europe/Warsaw')))->format('Y-m-d');
 }
 
-function locked_update(string $path, callable $change): mixed {
-    $fh = fopen($path, 'c+');
-    if (!$fh) fail(500, 'storage unavailable');
-    flock($fh, LOCK_EX);
-    $data = json_decode((string)stream_get_contents($fh), true) ?: [];
-    [$data, $result] = $change($data);
-    ftruncate($fh, 0);
-    rewind($fh);
-    fwrite($fh, json_encode($data, JSON_UNESCAPED_UNICODE));
-    fflush($fh);
-    flock($fh, LOCK_UN);
-    fclose($fh);
-    return $result;
-}
-
 function body(): array {
     $json = json_decode((string)file_get_contents('php://input'), true);
     return is_array($json) ? $json : $_POST;
@@ -100,6 +87,7 @@ function eligible(string $druk): bool {
 }
 
 function queue_path(): string { return data_dir() . '/ai-requests.json'; }
+function queue(): array { return store_read('ai-requests', queue_path()); }
 
 function public_view(array $q, string $druk): array {
     $r = $q[$druk] ?? null;
@@ -150,7 +138,7 @@ if ($action === 'request') {
 
     $day = today();
     $who = hash_hmac('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . '|' . $day, secret());
-    $result = locked_update(queue_path(), function ($q) use ($druk, $who, $day, $in) {
+    $result = store_update('ai-requests', queue_path(), function ($q) use ($druk, $who, $day, $in) {
         // forget addresses older than KEEP_DAYS, and challenges used (one request each)
         $cut = (new DateTime($day))->modify('-' . KEEP_DAYS . ' days')->format('Y-m-d');
         $meta = $q['_'] ?? ['rate' => [], 'used' => []];
@@ -185,14 +173,14 @@ if ($action === 'request') {
 
 if ($action === 'status') {
     $druk = druk($_GET['druk'] ?? '');
-    $q = json_decode((string)@file_get_contents(queue_path()), true) ?: [];
+    $q = queue();
     echo json_encode(public_view($q, $druk));
     exit;
 }
 
 if ($action === 'queue') {
     bot_only($_GET['key'] ?? null);
-    $q = json_decode((string)@file_get_contents(queue_path()), true) ?: [];
+    $q = queue();
     unset($q['_']);
     $out = [];
     foreach ($q as $druk => $r) {
@@ -209,7 +197,7 @@ if ($action === 'state') {
     $druk = druk($in['druk'] ?? '');
     $state = (string)($in['state'] ?? '');
     if (!in_array($state, STATES, true)) fail(400, 'bad state');
-    locked_update(queue_path(), function ($q) use ($druk, $state) {
+    store_update('ai-requests', queue_path(), function ($q) use ($druk, $state) {
         $q[$druk] = ($q[$druk] ?? ['count' => 0, 'first' => time(), 'who' => []]);
         $q[$druk]['state'] = $state;
         return [$q, null];

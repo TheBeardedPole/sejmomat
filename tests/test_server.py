@@ -21,6 +21,7 @@ import json
 import os
 import shutil
 import socket
+import sqlite3
 import subprocess
 import time
 import urllib.error
@@ -87,8 +88,8 @@ class Browser:
 
 
 class Server:
-    def __init__(self, root, port):
-        self.root, self.base = root, f"http://127.0.0.1:{port}"
+    def __init__(self, root, port, db=None):
+        self.root, self.base, self.db = root, f"http://127.0.0.1:{port}", db
         self.site = root / "site"
         self.fantasy = root / "fantasy-data"   # dirname(srv, 2): outside the web folder, as on the host
         self.speedrun = root / "speedrun-data"
@@ -96,7 +97,21 @@ class Server:
     def browser(self):
         return Browser(self.base)
 
+    def collection(self, folder, name):
+        """server/store.php's name for what was the JSON file `name` in `folder`."""
+        stem = name.removesuffix(".json")
+        if folder == self.fantasy:
+            return f"fantasy:{stem}"
+        return f"speedrun:{stem}" if stem.startswith("minute-") else stem
+
     def read(self, folder, name):
+        """A data file's contents, or, with a database, its collection once moved there (before that, the file)."""
+        if self.db and self.db.exists():
+            with sqlite3.connect(self.db) as c:
+                coll = self.collection(folder, name)
+                if c.execute("SELECT 1 FROM sm_moved WHERE coll = ?", (coll,)).fetchone():
+                    rows = c.execute("SELECT k, v FROM sm_records WHERE coll = ? ORDER BY seq", (coll,)).fetchall()
+                    return {k: json.loads(v) for k, v in rows}
         f = folder / name
         return json.loads(f.read_text()) if f.exists() else {}
 
@@ -120,8 +135,10 @@ def game(lock_in_hours=24, mps=None):
             "mps": mps, "prices": {m: [8.0] * 6 for m in mps}}
 
 
-@pytest.fixture
-def make_server(tmp_path):
+@pytest.fixture(params=["files", "database"])
+def make_server(tmp_path, request):
+    """Each test runs twice: readers' data in JSON files (no database configured), and in a database through
+    server/store.php (SQLite here, standing in for the hosting's MySQL)."""
     procs = []
 
     def start(config=None, game_json=None):
@@ -139,7 +156,10 @@ def make_server(tmp_path):
         (api / "ai-eligible.json").write_text(json.dumps(["100", "200"]))
         (root / "fantasy-data").mkdir()
         cfg = {"google_id": "dev", "dev_login": True, "cron_key": "cron-secret", "smtp_host": "127.0.0.1", "smtp_port": 9,
-               "base": "https://sejmomat.pl/"} if config is None else config
+               "base": "https://sejmomat.pl/"} if config is None else dict(config)
+        db = root / "readers.sqlite" if request.param == "database" else None
+        if db:
+            cfg["db_dsn"] = f"sqlite:{db}"
         (root / "fantasy-data" / "config.php").write_text("<?php return " + php_array(cfg) + ";\n")
         port = free_port()
         p = subprocess.Popen([PHP, "-S", f"127.0.0.1:{port}", "-t", str(root / "site")], cwd=root,
@@ -151,7 +171,7 @@ def make_server(tmp_path):
                 break
             except OSError:
                 time.sleep(0.05)
-        return Server(root, port)
+        return Server(root, port, db)
 
     yield start
     for p in procs:
@@ -484,3 +504,25 @@ def test_youtube_live_serves_a_fresh_report_or_cache(server):
     (server.speedrun / "stream-ping.json").unlink()
     (server.speedrun / "youtube-live.json").write_text(json.dumps({"live": False, "checked": 1}))
     assert b.get("youtube-live.php")[1] == {"live": False, "checked": 1}   # from the cache, YouTube not asked
+
+
+# ---- store.php: readers' data in the database
+
+def test_store_is_not_served(server):
+    assert server.browser().get("store.php", "x")[0] == 404
+
+
+def test_files_move_into_the_database_once(server):
+    """The first use of a collection imports its JSON file, checks it and deletes it; later files are not imported."""
+    if not server.db:
+        pytest.skip("no database in this run")
+    b, uid = signed_in(server)
+    old = {"u-old": {"state": STATE, "consent": {"v": CONSENT, "at": 1}}}
+    (server.fantasy / "kompas.json").write_text(json.dumps(old))
+    assert b.post("fantasy.php", "kompas", {"state": STATE, "consent": CONSENT})[0] == 200
+    assert not (server.fantasy / "kompas.json").exists()   # personal data: not left behind in a file
+    kept = server.read(server.fantasy, "kompas.json")
+    assert list(kept) == ["u-old", uid] and kept["u-old"] == old["u-old"]   # first-added order kept
+    (server.fantasy / "kompas.json").write_text(json.dumps({"u-late": {"state": STATE}}))
+    assert b.post("fantasy.php", "kompas", {"state": None})[0] == 200
+    assert list(server.read(server.fantasy, "kompas.json")) == ["u-old"]   # the late file was not imported

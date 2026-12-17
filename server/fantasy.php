@@ -48,6 +48,8 @@ const LOGIN_COOKIE = 'sl_l';
 
 // ---- basics
 
+require_once __DIR__ . '/store.php';   // readers' data: MySQL when configured, else JSON files
+
 function fail(int $code, string $message): void {
     http_response_code($code);
     header('Content-Type: application/json; charset=utf-8');
@@ -100,23 +102,11 @@ function secret(): string {
 function now(): int { return time(); }
 
 function read_json(string $name): array {
-    $path = data_dir() . "/$name.json";
-    return file_exists($path) ? (json_decode((string)file_get_contents($path), true) ?: []) : [];
+    return store_read("fantasy:$name", data_dir() . "/$name.json");
 }
 
 function locked_update(string $name, callable $change): mixed {
-    $fh = fopen(data_dir() . "/$name.json", 'c+');
-    if (!$fh) fail(500, 'storage unavailable');
-    flock($fh, LOCK_EX);
-    $data = json_decode((string)stream_get_contents($fh), true) ?: [];
-    [$data, $result] = $change($data);
-    ftruncate($fh, 0);
-    rewind($fh);
-    fwrite($fh, json_encode($data, JSON_UNESCAPED_UNICODE));
-    fflush($fh);
-    flock($fh, LOCK_UN);
-    fclose($fh);
-    return $result;
+    return store_update("fantasy:$name", data_dir() . "/$name.json", $change);
 }
 
 function body(): array {

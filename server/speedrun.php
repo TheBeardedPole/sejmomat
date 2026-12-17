@@ -41,6 +41,8 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
+require_once __DIR__ . '/store.php';   // the boards: MySQL when configured, else JSON files (runs stay files)
+
 function fail(int $code, string $message): void {
     http_response_code($code);
     echo json_encode(['error' => $message], JSON_UNESCAPED_UNICODE);
@@ -143,8 +145,8 @@ function locked_update(string $path, callable $change): mixed {
 }
 
 function board(string $name): array {
-    $path = data_dir() . "/minute-$name.json";   // "minute-": the one-minute game (earlier boards were by time)
-    return file_exists($path) ? (json_decode((string)file_get_contents($path), true) ?: []) : [];
+    // "minute-": the one-minute game (earlier boards were by time)
+    return store_read("speedrun:minute-$name", data_dir() . "/minute-$name.json");
 }
 
 function shown(array $board): array {
@@ -296,8 +298,8 @@ if ($action === 'name') {
         $rank = array_search($entry, $board, true) + 1;
         return [array_slice($board, 0, BOARD_SIZE), $rank <= BOARD_SIZE ? $rank : null];
     };
-    $rank = locked_update(data_dir() . '/minute-' . $result['day'] . '.json', $insert);
-    $rankAll = locked_update(data_dir() . '/minute-all.json', $insert);
+    $rank = store_update('speedrun:minute-' . $result['day'], data_dir() . '/minute-' . $result['day'] . '.json', $insert);
+    $rankAll = store_update('speedrun:minute-all', data_dir() . '/minute-all.json', $insert);
     echo json_encode(['rank' => $rank, 'rankAll' => $rankAll, 'today' => shown(board(today())), 'all' => shown(board('all'))],
                      JSON_UNESCAPED_UNICODE);
     exit;
