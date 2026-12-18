@@ -55,28 +55,31 @@ def _open(uri):
     return con
 
 
-def writer(path):
-    con = _open(f"file:{Path(path).resolve()}?mode=rw")
-    _check_version(con, path)
-    return con
+_connections = {}
 
 
-_open_readers = {}
-
-
-def reader(path):
-    """A read-only connection to a complete database, one per process and thread."""
-    key = (os.getpid(), threading.get_ident(), str(path))
-    if key not in _open_readers:
+def _connection(path, mode):
+    """A connection to a complete database, one per process, thread and mode."""
+    key = (os.getpid(), threading.get_ident(), str(path), mode)
+    if key not in _connections:
         if not Path(path).exists():
             raise Incomplete(f"no database at {path}")
-        con = _open(f"file:{Path(path).resolve()}?mode=ro")
+        con = _open(f"file:{Path(path).resolve()}?mode={mode}")
         _check_version(con, path)
         if get_meta(con, "complete") is None:
             con.close()
             raise Incomplete(f"{path} is not marked complete: fill it with tools/import_json.py")
-        _open_readers[key] = con
-    return _open_readers[key]
+        _connections[key] = con
+    return _connections[key]
+
+
+def reader(path):
+    return _connection(path, "ro")
+
+
+def writer(path):
+    """Writes go in a `transaction`; another thread's or process's is waited for (a minute at most)."""
+    return _connection(path, "rw")
 
 
 def _check_version(con, path):
@@ -253,15 +256,17 @@ def _read_committees(con):
 
 def _write_past_terms(con, terms):
     con.execute("DELETE FROM past_mp")
-    for term, people in terms.items():
+    con.execute("DELETE FROM past_term")
+    for pos, (term, people) in enumerate(terms.items()):
+        con.execute("INSERT INTO past_term VALUES (?, ?)", (int(term), pos))
         con.executemany("INSERT INTO past_mp VALUES (?, ?, ?, ?)",
                         [(int(term), i, name, born) for i, (name, born) in enumerate(people)])
 
 
 def _read_past_terms(con):
-    out = {}
+    out = {str(t): [] for t, in con.execute("SELECT term FROM past_term ORDER BY pos")}
     for term, name, born in con.execute("SELECT term, name, birth_date FROM past_mp ORDER BY term, pos"):
-        out.setdefault(str(term), []).append([name, born])
+        out[str(term)].append([name, born])
     return out
 
 
@@ -379,8 +384,13 @@ DOCUMENTS = {   # in an order that fills what others refer to first
 
 
 def write_document(con, name, obj):
+    """Returns whether anything changed; an unchanged list is left alone."""
+    old = document(con, name)
+    if old is not None and dumps(old) == dumps(obj):
+        return False
     DOCUMENTS[name][0](con, obj)
     set_meta(con, f"document:{name}", "stored")
+    return True
 
 
 def document(con, name):
@@ -390,10 +400,14 @@ def document(con, name):
 # ------------------------------------------------------------------ votes
 
 def write_sitting(con, data):
-    """One sitting's votes with their ballots ({"sitting", "votings"}), replacing what was held."""
+    """One sitting's votes with their ballots ({"sitting", "votings"}), replacing what was held. Returns whether
+    anything changed."""
     if data.keys() != {"sitting", "votings"}:
         raise Unknown(f"sitting: {sorted(data)}")
     s = data["sitting"]
+    old = sittings(con, s)
+    if old and dumps(old[0]) == dumps(data):
+        return False
     con.execute("INSERT INTO sitting VALUES (?, ?, 1) ON CONFLICT DO UPDATE SET votes_fetched = 1", (TERM, s))
     con.execute("DELETE FROM ballot WHERE term = ? AND sitting = ?", (TERM, s))
     con.execute("DELETE FROM vote WHERE term = ? AND sitting = ?", (TERM, s))
@@ -405,16 +419,22 @@ def write_sitting(con, data):
             raise Unknown(f"vote {s}/{v['votingNumber']}: an empty group of ballots")
         con.executemany("INSERT INTO ballot VALUES (?, ?, ?, ?, ?, ?, ?)",
                         [(TERM, s, v["votingNumber"], i, *b) for i, b in enumerate(flat)])
+    return True
 
 
-def sittings(con):
-    """Every sitting's votes, in the order of the sittings."""
+def sitting_numbers(con):
+    return [s for s, in con.execute("SELECT number FROM sitting WHERE term = ? AND votes_fetched ORDER BY number", (TERM,))]
+
+
+def sittings(con, only=None):
+    """Every sitting's votes, in the order of the sittings; or the `only` one's."""
     ballots = {}
-    rows = con.execute("SELECT sitting, vote, club, choice, mp FROM ballot WHERE term = ? ORDER BY sitting, vote, pos", (TERM,))
+    which, args = ("AND sitting = ?", (TERM, only)) if only is not None else ("", (TERM,))
+    rows = con.execute(f"SELECT sitting, vote, club, choice, mp FROM ballot WHERE term = ? {which} ORDER BY sitting, vote, pos", args)
     for (s, n, club, choice), group in groupby(rows, itemgetter(0, 1, 2, 3)):
         ballots.setdefault((s, n), {}).setdefault(club, {})[choice] = [r[4] for r in group]
-    votes = {s: [] for s, in con.execute("SELECT number FROM sitting WHERE term = ? AND votes_fetched ORDER BY number", (TERM,))}
-    for (s,), v in _read(con, VOTE, extra="sitting", order="sitting, number"):
+    votes = {s: [] for s in sitting_numbers(con) if only in (None, s)}
+    for (s,), v in _read(con, VOTE, which[4:], args[1:], "sitting, number", "sitting"):
         votes[s].append({**v, "ballots": ballots.get((s, v["votingNumber"]), {})})
     return [{"sitting": s, "votings": vs} for s, vs in votes.items()]
 
@@ -422,33 +442,53 @@ def sittings(con):
 # ------------------------------------------------------------------ transcripts
 
 def write_speech_day(con, day):
+    """Returns whether anything changed."""
+    if (old := speech_day(con, day["date"])) is not None and old == day:
+        return False
     con.execute("INSERT OR IGNORE INTO sitting VALUES (?, ?, 0)", (TERM, day["sitting"]))
     con.execute("DELETE FROM speech WHERE term = ? AND date = ?", (TERM, day["date"]))
     con.execute("DELETE FROM speech_day WHERE term = ? AND date = ?", (TERM, day["date"]))
     con.execute(DAY.sql, DAY.row((TERM,), day, ("statements",)))
     con.executemany(SPEECH.sql, [SPEECH.row((TERM, day["date"]), s) for s in day["statements"]])
+    return True
 
 
-def speech_days(con):
-    """Every stored sitting day, oldest first."""
-    days = {d["date"]: {**d, "statements": []} for _, d in _read(con, DAY, order="date")}
-    for (day,), s in _read(con, SPEECH, extra="date", order="date, num"):
+def speech_dates(con):
+    return [d for d, in con.execute("SELECT date FROM speech_day WHERE term = ? ORDER BY date", (TERM,))]
+
+
+def speech_days(con, only=None):
+    """Every stored sitting day, oldest first; or the `only` one."""
+    which, args = ("date = ?", (only,)) if only is not None else ("", ())
+    days = {d["date"]: {**d, "statements": []} for _, d in _read(con, DAY, which, args, "date")}
+    for (day,), s in _read(con, SPEECH, which, args, "date, num", "date"):
         days[day]["statements"].append(s)
     return list(days.values())
 
 
+def speech_day(con, day):
+    return next(iter(speech_days(con, day)), None)
+
+
 # ------------------------------------------------------------------ prints
 
-def write_print(con, meta, text=None, docx=None):
-    """A print's record, with its text and .docx paragraphs when there are any."""
-    num = meta["number"]
-    for t in ("print_text", "print_docx", "print"):
-        con.execute(f"DELETE FROM {t} WHERE term = ? AND number = ?", (TERM, num))
-    con.execute(PRINT.sql, PRINT.row((TERM,), meta))
-    if text is not None:
-        con.execute("INSERT INTO print_text VALUES (?, ?, ?, ?)", (TERM, num, text, len(text.encode())))
-    if docx is not None:
-        con.execute("INSERT INTO print_docx VALUES (?, ?, ?)", (TERM, num, dumps(docx)))
+def write_print(con, num, meta):
+    """A print's record; its text and .docx paragraphs are written after it."""
+    if meta["number"] != num:
+        raise Unknown(f"print {num} is recorded as {meta['number']}")
+    con.execute(PRINT.sql.replace("INSERT", "INSERT OR REPLACE", 1), PRINT.row((TERM,), meta))
+
+
+def write_print_text(con, num, text):
+    con.execute("INSERT OR REPLACE INTO print_text VALUES (?, ?, ?, ?)", (TERM, num, text, len(text.encode())))
+
+
+def write_print_docx(con, num, paragraphs):
+    con.execute("INSERT OR REPLACE INTO print_docx VALUES (?, ?, ?)", (TERM, num, dumps(paragraphs)))
+
+
+def print_text_numbers(con):
+    return [n for n, in con.execute("SELECT number FROM print_text WHERE term = ?", (TERM,))]
 
 
 def _one(con, sql, *args):
@@ -478,8 +518,12 @@ def print_docx(con, num):
 
 
 def write_missing_prints(con, numbers):
+    """Returns whether anything changed."""
+    if sorted(numbers) == missing_prints(con):
+        return False
     _clear(con, "print_missing")
     con.executemany("INSERT INTO print_missing VALUES (?, ?)", [(TERM, n) for n in numbers])
+    return True
 
 
 def missing_prints(con):

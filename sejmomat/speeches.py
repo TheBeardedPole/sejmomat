@@ -29,11 +29,8 @@ from zoneinfo import ZoneInfo
 
 from . import api
 from . import store
-from .config import DATA
-from .fetch import _write_json
 from .refs import prints_in_title
 
-SPEECHES = DATA / "speeches"
 REFRESH_DAYS = 3
 WORKERS = 4   # parallel requests: kind to the Sejm's server, yet hours rather than a day for a whole term
 
@@ -102,22 +99,21 @@ def fetch(limit=None):
     today = datetime.now(ZoneInfo("Europe/Warsaw")).date().isoformat()
     days = sorted(((d, p["number"], i) for p in api.get("proceedings") or [] if p.get("number")
                    for i, d in enumerate(sorted(p.get("dates") or []), 1) if d <= today), reverse=True)
-    stored = sorted(p.stem for p in SPEECHES.glob("*.json"))
+    stored = store.speech_dates()
     refresh = set(stored[-REFRESH_DAYS:])
     done = 0
     for day, sitting, number in days:
-        path = SPEECHES / f"{day}.json"
-        if path.exists() and day not in refresh:
-            stored_day = api.json_file(path)
-            if stored_day.get("day") != number:  # files from before "day" was kept
-                _write_json(path, {**stored_day, "day": number})
+        old = store.speech_day(day)
+        if old is not None and day not in refresh:
+            # stored before "day" was kept; a date can belong to two sittings (5 December 2025: 46 and 47)
+            if old["sitting"] == sitting and old.get("day") != number:
+                store.write_speech_day({**old, "day": number})
             continue
-        old = api.json_file(path) if path.exists() else None
         out = fetch_day(sitting, day, old, number)
         if out is None:
             print(f"speeches {day}: no transcript yet")
             continue
-        _write_json(path, out)
+        store.write_speech_day(out)
         new = len(out["statements"]) - len((old or {}).get("statements", []))
         print(f"speeches {day} (sitting {sitting}): {len(out['statements'])} statements, {new} new")
         done += 1

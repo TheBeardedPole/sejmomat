@@ -1,17 +1,20 @@
-"""The data layer (docs/dane.md, part B 3): the one place the site's code reads the Sejm's data from.
+"""The data layer (docs/dane.md, part B 3): the one place the site's code reads and writes the Sejm's data.
 
-Everything `python -m sejmomat fetch` writes is read through these functions: the MPs, clubs and committees, the
+Everything `python -m sejmomat fetch` downloads goes through these functions: the MPs, clubs and committees, the
 votes, prints and their texts, the acts in force, the acts as passed, the transcripts, committee meetings, agendas,
-questions, processes, vetoes, earlier terms, RCL numbers and consultations. They read the JSON and text files in
-data/, or, when SEJMOMAT_DB names one, the SQLite database (sejmomat/database.py); a build from either must give the
-same site.
+questions, processes, vetoes, earlier terms, RCL numbers and consultations. They use the JSON and text files in
+data/, or, when SEJMOMAT_DB names one, the SQLite database (sejmomat/database.py): the same fetch must leave the same
+data in either, and a build from either must give the same site. Each write is whole or not at all (a file replaced
+in one step, a transaction), and safe from the fetch's worker threads.
 
 What we write or collected by hand (data/ai/, kompas*, tags, parties, interests, seating, schools, survey, election,
 geo, districts, social) stays in git and is read where it is used. The fetch itself (fetch.py and each module's
 fetch()) still writes and reads the files; it moves to the database in stage 3.
 """
+import hashlib
 import json
 import os
+from datetime import datetime, timezone
 
 from . import database
 from .config import ACTS, DATA
@@ -31,6 +34,25 @@ def _json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _write_text(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
+
+
+def _write_json(path, obj):
+    _write_text(path, database.dumps(obj))
+
+
+def _write_db(write, *args):
+    """One write in one transaction. Notes when the data last changed (a write that changes nothing returns False)."""
+    con = database.writer(DATABASE)
+    with database.transaction(con):
+        if write(con, *args) is not False:
+            database.set_meta(con, "changed", datetime.now(timezone.utc).isoformat(timespec="seconds"))
+
+
 def document(name, default=None):
     """One of DOCUMENTS as stored, or `default` when there is none yet."""
     if name not in DOCUMENTS:
@@ -42,6 +64,14 @@ def document(name, default=None):
     return _json(path) if path.exists() else default
 
 
+def write_document(name, obj):
+    if name not in DOCUMENTS:
+        raise KeyError(name)
+    if DATABASE:
+        return _write_db(database.write_document, name, obj)
+    _write_json(DATA / f"{name}.json", obj)
+
+
 # ------------------------------------------------------------------ votes
 
 def sittings():
@@ -51,6 +81,18 @@ def sittings():
     return [_json(p) for p in sorted((DATA / "votings").glob("*.json"), key=lambda p: int(p.stem))]
 
 
+def sitting_numbers():
+    if DATABASE:
+        return database.sitting_numbers(_db())
+    return sorted(int(p.stem) for p in (DATA / "votings").glob("*.json"))
+
+
+def write_sitting(data):
+    if DATABASE:
+        return _write_db(database.write_sitting, data)
+    _write_json(DATA / "votings" / f"{data['sitting']}.json", data)
+
+
 # ------------------------------------------------------------------ transcripts
 
 def speech_days():
@@ -58,6 +100,26 @@ def speech_days():
     if DATABASE:
         return database.speech_days(_db())
     return [_json(p) for p in sorted((DATA / "speeches").glob("*.json"))]
+
+
+def speech_dates():
+    if DATABASE:
+        return database.speech_dates(_db())
+    return sorted(p.stem for p in (DATA / "speeches").glob("*.json"))
+
+
+def speech_day(day):
+    """One day's transcript, or None."""
+    if DATABASE:
+        return database.speech_day(_db(), day)
+    path = DATA / "speeches" / f"{day}.json"
+    return _json(path) if path.exists() else None
+
+
+def write_speech_day(data):
+    if DATABASE:
+        return _write_db(database.write_speech_day, data)
+    _write_json(DATA / "speeches" / f"{data['date']}.json", data)
 
 
 # ------------------------------------------------------------------ prints
@@ -105,6 +167,46 @@ def print_docx(num):
     return _json(path) if path.exists() else None
 
 
+def write_print(num, meta):
+    """A print's record. Its text and paragraphs come after it."""
+    if DATABASE:
+        return _write_db(database.write_print, num, meta)
+    _write_json(_print_path(num, ".json"), meta)
+
+
+def write_print_text(num, text):
+    if DATABASE:
+        return _write_db(database.write_print_text, num, text)
+    _write_text(_print_path(num, ".txt"), text)
+
+
+def write_print_docx(num, paragraphs):
+    if DATABASE:
+        return _write_db(database.write_print_docx, num, paragraphs)
+    _write_json(_print_path(num, ".docx.json"), paragraphs)
+
+
+def print_text_numbers():
+    """The prints whose text is stored, in no order."""
+    if DATABASE:
+        return database.print_text_numbers(_db())
+    return [p.stem for p in (DATA / "prints").glob("*.txt")]
+
+
+def missing_prints():
+    """Print numbers tried that the Sejm does not have."""
+    if DATABASE:
+        return database.missing_prints(_db())
+    path = _print_path("_missing", ".json")
+    return _json(path) if path.exists() else []
+
+
+def write_missing_prints(numbers):
+    if DATABASE:
+        return _write_db(database.write_missing_prints, sorted(numbers))
+    _write_json(_print_path("_missing", ".json"), sorted(numbers))
+
+
 # ------------------------------------------------------------------ the act as the Sejm passed it
 
 def passed_text(root):
@@ -121,6 +223,20 @@ def passed_meta(root):
         return database.passed_meta(_db(), root)
     path = DATA / "passed" / f"{root}.json"
     return _json(path) if path.exists() else None
+
+
+def write_passed(meta, text):
+    if DATABASE:
+        return _write_db(database.write_passed, meta, text)
+    _write_json(DATA / "passed" / f"{meta['process']}.json", meta)
+    _write_text(DATA / "passed" / f"{meta['process']}.txt", text)   # last: it is what says the act is held
+
+
+def passed_roots():
+    """The bills whose act as passed is stored."""
+    if DATABASE:
+        return database.passed_roots(_db())
+    return sorted(p.stem for p in (DATA / "passed").glob("*.txt"))
 
 
 # ------------------------------------------------------------------ acts in force (ELI)
@@ -155,3 +271,47 @@ def act_version(eli_id):
     base = _act_base(eli_id)
     return database.act_hash(*(path.read_bytes() if path.exists() else None
                                for path in (base.with_suffix(".txt"), base.with_suffix(".json"))))
+
+
+def write_act(eli_id, meta, text):
+    if DATABASE:
+        return _write_db(database.write_act, eli_id, meta, text)
+    _write_json(_act_base(eli_id).with_suffix(".json"), meta)
+    _write_text(_act_base(eli_id).with_suffix(".txt"), text)   # last, as write_passed
+
+
+def act_ids():
+    """The acts whose text is stored."""
+    if DATABASE:
+        return database.act_ids(_db())
+    return sorted(p.stem.replace("-", "/") for p in ACTS.glob("*.txt") if not p.name.startswith("_"))
+
+
+def acts_scanned():
+    """The `fingerprint` at the last completed search for newly cited acts, or None."""
+    if DATABASE:
+        got = database.get_meta(_db(), "acts_scanned")
+    else:
+        path = ACTS / "_scanned.txt"
+        got = path.read_text() if path.exists() else None
+    return got.strip() if got is not None else None
+
+
+def write_acts_scanned(state):
+    if DATABASE:
+        con = database.writer(DATABASE)   # a note of the fetch's own, not a change to the data
+        with database.transaction(con):
+            database.set_meta(con, "acts_scanned", state + "\n")
+        return
+    _write_text(ACTS / "_scanned.txt", state + "\n")
+
+
+def fingerprint():
+    """Of the votes and of which print texts are stored: the same for the same data, in files or in the database."""
+    digest = hashlib.sha256()
+    for data in sorted(sittings(), key=lambda d: f"{d['sitting']}.json"):
+        digest.update(f"{data['sitting']}.json".encode())
+        digest.update(database.dumps(data).encode())
+    for name in sorted(f"{n}.txt" for n in print_text_numbers()):
+        digest.update(name.encode())
+    return digest.hexdigest()

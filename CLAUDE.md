@@ -77,13 +77,13 @@ it and where things stand. Keep it free of personal data.
 - **Data fetches:** `python -m sejmomat fetch` (CI does it on sitting
   days). Large one-off downloads are run locally, not in CI, and the
   resulting `data/` is committed.
-- **Reading the Sejm's data** (stage 2 of `docs/dane.md`, 17 December 2026): the build reads everything `fetch` writes
-  (MPs, clubs, committees, votes, prints and their texts, acts, passed acts, transcripts, committee meetings, agendas,
-  questions, processes, vetoes, earlier terms, RCL, consultations) through `sejmomat/store.py`, never by a path in
-  `data/`; new code does the same, adding a function there if it needs one. It reads the files, or the SQLite database
-  that `SEJMOMAT_DB` names (next point). What we write or collected by hand (`data/ai/`, Kompas, tags, parties,
-  interests, seating, schools, survey, election, geo, districts, social) is read where it is used. The fetch itself
-  still reads and writes the files. Checked by a build before and after: only the build time differed.
+- **The Sejm's data goes through `sejmomat/store.py`** (stages 2 and 3 of `docs/dane.md`, December 2026), both ways:
+  everything `fetch` downloads (MPs, clubs, committees, votes, prints and their texts, acts, passed acts, transcripts,
+  committee meetings, agendas, questions, processes, vetoes, earlier terms, RCL, consultations) is read and written by
+  its functions, never by a path in `data/`; new code does the same, adding a function there if it needs one. It uses
+  the files, or the SQLite database that `SEJMOMAT_DB` names (next point). What we write or collected by hand
+  (`data/ai/`, Kompas, tags, parties, interests, seating, schools, survey, election, geo, districts, social) is read
+  where it is used. The stream's tools still read the files.
 - **The database** (stage 3 of `docs/dane.md`, first part, 18 December 2026; not used by the live site yet):
   `python tools/import_json.py cache/sejmomat.db` moves the fetched data from `data/` into a new SQLite file (20 s,
   1.1 GB) and gives it that name only after counting every kind and writing every file back to compare; `--check`
@@ -91,8 +91,10 @@ it and where things stand. Keep it free of personal data.
   only in `sejmomat/database.py`. A field the schema does not know, or a link to an MP, club or sitting not there, stops
   the write; a database not marked complete is refused. `SEJMOMAT_DB=cache/sejmomat.db python -m sejmomat build` gives
   the same site as the files (37,950 files compared, only the build time differed), as fast. A new kind of fetched data
-  needs a table, its functions in both modules and a line in the import's count. `fetch` refuses to run with
-  SEJMOMAT_DB until it writes there (the next part). Tests: `tests/test_database.py`, on a made-up sample.
+  needs a table, its functions in both modules and a line in the import's count. With `SEJMOMAT_DB` set, `fetch`
+  writes there instead of the files: each list, sitting, transcript day and print in a transaction of its own, unchanged
+  ones left alone (`meta` "changed": when the data last did). Tests on made-up data: `tests/test_database.py`, and
+  `tests/test_fetch.py`, which runs one fetch into each and compares.
 
 ## Writing copy for the site
 
@@ -789,6 +791,8 @@ Waiting on the owner:
 
 Known gaps in the speeches:
 
+- 5 December 2025 was the last day of sitting 46 and the first of sitting 47. One transcript is kept per date, so only
+  sitting 47's is there: sitting 46's 65 statements of that day are missing (found 18 December 2026).
 - 25 spoken speeches (mostly the first sitting, November 2023) get no
   video clip: their times fall outside the day's listed video.
 - Words that change inside (rolnik, rolniczy, rolnictwo) stay separate

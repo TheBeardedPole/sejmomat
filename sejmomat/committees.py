@@ -6,10 +6,9 @@ One request per committee lists all its meetings of the term, with the agenda
 the video, cut to the meeting. The transcript is a PDF the Sejm publishes
 days or weeks later, and not at all for some closed meetings, so whether it
 is out is checked (a HEAD request, nothing downloaded): once for every past
-meeting, then only for recent ones still without it. Kept in
-data/committee_sittings.json as {committee code: [meeting, ...]}.
+meeting, then only for recent ones still without it. Kept (store
+document "committee_sittings") as {committee code: [meeting, ...]}.
 """
-import json
 import re
 import urllib.error
 import urllib.request
@@ -19,9 +18,8 @@ from html import unescape
 
 from . import api
 from . import store
-from .config import DATA, TERM
+from .config import TERM
 
-PATH = DATA / "committee_sittings.json"
 RECHECK_DAYS = 60   # how long to keep looking for a transcript that is not out yet
 WORKERS = 6
 _LINE_RE = re.compile(r'<div class="agenda-indent-(\d)">(.*?)</div>', re.S)
@@ -71,8 +69,8 @@ def _has_transcript(code, num):
 
 def fetch(today=None):
     today = today or date.today()
-    codes = [c["code"] for c in json.loads((DATA / "committees.json").read_text(encoding="utf-8"))]
-    old = json.loads(PATH.read_text(encoding="utf-8")) if PATH.exists() else {}
+    codes = [c["code"] for c in store.document("committees")]
+    old = load()
     known = {(code, m["num"]): m.get("transcript") for code, ms in old.items() for m in ms}
     with ThreadPoolExecutor(WORKERS) as pool:
         lists = dict(zip(codes, pool.map(lambda c: api.get(f"committees/{c}/sittings") or [], codes)))
@@ -96,8 +94,7 @@ def fetch(today=None):
 
     with ThreadPoolExecutor(WORKERS) as pool:
         list(pool.map(check, todo))
-    from .fetch import _write_json
-    _write_json(PATH, out)
+    store.write_document("committee_sittings", out)
     n = sum(len(ms) for ms in out.values())
     print(f"committees: {n} meetings of {len(out)} committees, {len(todo)} transcripts checked")
 

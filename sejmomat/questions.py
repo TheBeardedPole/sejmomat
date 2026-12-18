@@ -7,14 +7,11 @@ data/questions.json without the texts, which stay on the Sejm's site.
 A minister has 21 days to answer; the API gives how many days a reply is
 overdue (answerDelayedDays) for each recipient.
 """
-import json
 from datetime import date
 
 from . import api
 from . import store
-from .config import DATA
 
-PATH = DATA / "questions.json"
 KINDS = {"interpellations": "int", "writtenQuestions": "zap"}   # API list, kind on the Sejm's site
 PAGE = 500
 
@@ -44,8 +41,7 @@ def fetch():
                 break
             offset += PAGE
         out[kind] = items
-    from .fetch import _write_json
-    _write_json(PATH, out)
+    store.write_document("questions", out)
     print(f"questions: {len(out['interpellations'])} interpellations, {len(out['writtenQuestions'])} written questions")
 
 

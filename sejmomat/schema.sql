@@ -44,8 +44,13 @@ CREATE TABLE mp (
     FOREIGN KEY (term, club) REFERENCES club DEFERRABLE INITIALLY DEFERRED
 ) WITHOUT ROWID;
 
-CREATE TABLE past_mp (                 -- the MPs of the earlier terms, to count terms served
-    term INTEGER NOT NULL,             -- the term they sat in
+CREATE TABLE past_term (               -- earlier terms asked for, one with an empty list included
+    term INTEGER PRIMARY KEY,
+    pos INTEGER NOT NULL
+);
+
+CREATE TABLE past_mp (                 -- their MPs, to count terms served
+    term INTEGER NOT NULL REFERENCES past_term DEFERRABLE INITIALLY DEFERRED,
     pos INTEGER NOT NULL,
     name TEXT NOT NULL,
     birth_date TEXT NOT NULL,

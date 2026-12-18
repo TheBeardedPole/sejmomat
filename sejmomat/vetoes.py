@@ -14,7 +14,6 @@ Prezydenta (weto)", "Rozpatrywanie na forum Sejmu wniosku Prezydenta") together
 with the votes to pass the law again (3/5 of the votes cast, at least half of
 the MPs present). Bills considered jointly are one law and one veto.
 """
-import json
 import os
 import re
 import tempfile
@@ -24,12 +23,10 @@ from pathlib import Path
 
 from . import api
 from . import store
-from .config import DATA
 from .plaintext import reflow
 from .textract import ocr_available, ocr_pdf_text, pdf_text
 from .i18n import N_
 
-PATH = DATA / "vetoes.json"
 VETO_STAGE = N_("Wniosek Prezydenta (weto)")
 TK_STAGE = N_("Prezydent skierował ustawę do Trybunału Konstytucyjnego")
 SENT_STAGE = "Ustawę przekazano Prezydentowi do podpisu"
@@ -109,7 +106,6 @@ def _read(num, attachment):
 def fetch():
     """New veto prints, OCR'd. Without Tesseract a new print is kept without its reasons
     (and read on a later run that has it)."""
-    from .fetch import _write_json
     stored = load()
     listed = api.get("prints?limit=10000") or []
     todo = [p for p in listed if TITLE_RE.match(" ".join((p.get("title") or "").split()))
@@ -135,7 +131,7 @@ def fetch():
     with ThreadPoolExecutor(os.cpu_count() or 2) as pool:
         for entry in pool.map(one, todo):
             stored[entry["number"]] = entry
-            _write_json(PATH, dict(sorted(stored.items(), key=lambda kv: int(kv[0]) if kv[0].isdigit() else 0)))
+            store.write_document("vetoes", dict(sorted(stored.items(), key=lambda kv: int(kv[0]) if kv[0].isdigit() else 0)))
     print(f"vetoes: {len(stored)} veto prints, {len(todo)} read now" + ("" if can_ocr else " (no Tesseract: reasons not read)"))
 
 

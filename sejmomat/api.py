@@ -1,5 +1,4 @@
 """Thin client for api.sejm.gov.pl with retries."""
-import json
 import time
 
 import requests
@@ -31,7 +30,3 @@ def get(path, *, binary=False, text=False, retries=5, base=BASE):
             if attempt == retries - 1:
                 raise
             time.sleep(2 ** attempt)
-
-
-def json_file(path):
-    return json.loads(path.read_text(encoding="utf-8"))
