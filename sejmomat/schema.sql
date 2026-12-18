@@ -171,13 +171,14 @@ CREATE TABLE speech_day (
     sitting INTEGER NOT NULL,
     day INTEGER,                       -- of the sitting
     videos TEXT NOT NULL,              -- JSON
-    PRIMARY KEY (term, date),
+    PRIMARY KEY (term, date, sitting),   -- a date can belong to two sittings
     FOREIGN KEY (term, sitting) REFERENCES sitting DEFERRABLE INITIALLY DEFERRED
 ) WITHOUT ROWID;
 
 CREATE TABLE speech (
     term INTEGER NOT NULL,
     date TEXT NOT NULL,
+    sitting INTEGER NOT NULL,
     num INTEGER NOT NULL,
     mp INTEGER,                        -- NULL: not an MP (a minister, the President)
     name TEXT,
@@ -190,8 +191,8 @@ CREATE TABLE speech (
     agenda TEXT NOT NULL,              -- JSON
     prints TEXT NOT NULL,              -- JSON
     text TEXT NOT NULL,
-    PRIMARY KEY (term, date, num),
-    FOREIGN KEY (term, date) REFERENCES speech_day DEFERRABLE INITIALLY DEFERRED,
+    PRIMARY KEY (term, date, sitting, num),
+    FOREIGN KEY (term, date, sitting) REFERENCES speech_day DEFERRABLE INITIALLY DEFERRED,
     FOREIGN KEY (term, mp) REFERENCES mp DEFERRABLE INITIALLY DEFERRED
 );
 CREATE INDEX speech_mp ON speech (term, mp);

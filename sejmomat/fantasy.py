@@ -143,9 +143,10 @@ def facts(c):
 
 
 def speeches_by_day():
+    """{(date, sitting): [statement, ...]}: a date can belong to two sittings."""
     out = {}
     for d in store.speech_days():
-        out[d["date"]] = d["statements"]
+        out[d["date"], d["sitting"]] = d["statements"]
     return out
 
 
@@ -156,7 +157,7 @@ def price_chain(sittings, speech_days):
     pts = {}
     for s in order:
         days = sorted({v["date"][:10] for v in sittings[s]})
-        raw, _ = counters(sittings[s], [st for d in days for st in speech_days.get(d, [])])
+        raw, _ = counters(sittings[s], [st for d in days for st in speech_days.get((d, s), [])])
         pts[s] = {mp: {pos: points(c, pos) for pos in POSITIONS} for mp, c in raw.items()}
     chain, prev = {}, {}
     for i, s in enumerate(order):
@@ -232,7 +233,8 @@ def write(ctx, site, now=None):
         if datetime.fromisoformat(lock_of(k)) > now:
             continue
         votings = [v for d in k["dates"] for v in by_day.get(d, [])]
-        raw, club_of = counters(votings, [st for d in k["dates"] for st in speech_days.get(d, [])])
+        raw, club_of = counters(votings, [st for (d, s), given in speech_days.items()
+                                          if d in k["dates"] and s == (k["number"] or s) for st in given])
         final = today >= date.fromisoformat(k["dates"][-1]) + timedelta(days=FINAL_AFTER)
         number = k["number"] or next((v["sitting"] for v in votings), 0)
         data = {"id": k["id"], "number": number, "dates": k["dates"], "final": final, "updated": now.isoformat(timespec="minutes"),

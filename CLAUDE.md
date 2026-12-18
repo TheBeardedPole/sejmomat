@@ -136,7 +136,8 @@ Live on sejmomat.pl:
   each club's breakdown (`klub/X.html#posiedzenie-N`).
 - **Speeches in the chamber** (see README, "Speeches in the chamber").
   `sejmomat/speeches.py` fetches transcripts into
-  `data/speeches/<date>.json` (the whole term from 13 November 2023 is
+  `data/speeches/<date>.json` (5 December 2025 was in sittings 46 and 47: 46's is `<date>-46.json`, so never take a
+  date for one transcript; the whole term from 13 November 2023 is
   committed; `fetch` adds new days, a few hundred requests per sitting
   day). MP, club and bill pages have a "Wystąpienia" section: word clouds
   on MP and club pages (Morfeusz 2 / SGJP dictionary forms, dependency
@@ -791,8 +792,6 @@ Waiting on the owner:
 
 Known gaps in the speeches:
 
-- 5 December 2025 was the last day of sitting 46 and the first of sitting 47. One transcript is kept per date, so only
-  sitting 47's is there: sitting 46's 65 statements of that day are missing (found 18 December 2026).
 - 25 spoken speeches (mostly the first sitting, November 2023) get no
   video clip: their times fall outside the day's listed video.
 - Words that change inside (rolnik, rolniczy, rolnictwo) stay separate

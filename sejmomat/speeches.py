@@ -3,7 +3,8 @@ they said, from the Sejm's transcripts (stenogramy), plus the day's video.
 
     python -m sejmomat speeches      # fetch what is missing (the first run takes hours)
 
-One file per sitting day, data/speeches/<date>.json:
+One file per sitting day, data/speeches/<date>.json (a date in two sittings:
+the earlier one's is <date>-<sitting>.json):
 
     {"date", "sitting", "day" (the sitting's 1st, 2nd... day),
      "videos": [{"start", "end", "link"}],   # the day's plenary stream(s)
@@ -103,10 +104,9 @@ def fetch(limit=None):
     refresh = set(stored[-REFRESH_DAYS:])
     done = 0
     for day, sitting, number in days:
-        old = store.speech_day(day)
+        old = store.speech_day(day, sitting)
         if old is not None and day not in refresh:
-            # stored before "day" was kept; a date can belong to two sittings (5 December 2025: 46 and 47)
-            if old["sitting"] == sitting and old.get("day") != number:
+            if old.get("day") != number:  # stored before "day" was kept
                 store.write_speech_day({**old, "day": number})
             continue
         out = fetch_day(sitting, day, old, number)
@@ -189,7 +189,7 @@ def by_mp(days, bill_of_print, vote_for=lambda bill, sitting: None):
                 bill = next(iter(bills_of(st, bill_of_print)), None)
                 out.setdefault(st["mp"], []).append(_entry(d, st, bill, vote_for))
     for speeches in out.values():
-        speeches.sort(key=lambda x: (x["date"], x["num"]), reverse=True)
+        speeches.sort(key=lambda x: (x["date"], x["sitting"], x["num"]), reverse=True)
     return out
 
 
@@ -244,14 +244,17 @@ def item_clips(speakers, videos_by_date):
 def split_for_site(items):
     """An MP's speeches as two files: a list with a preview of each text
     (small, loaded first) and {"<date>#<num>": full text} (loaded only for
-    a full text or a search in the texts; a busy MP's run to megabytes)."""
+    a full text or a search in the texts; a busy MP's run to megabytes). A key
+    already taken (a date in two sittings) gets the sitting: "<date>#<num>#46"."""
     listing, texts = [], {}
     for x in items:
-        text = x["text"]
+        text, key = x["text"], f"{x['date']}#{x['num']}"
+        if key in texts:
+            key += f"#{x['sitting']}"
         cut = text if len(text) <= PREVIEW else text[:PREVIEW].rsplit(" ", 1)[0].rstrip(",;:") + "…"
-        listing.append({**{k: v for k, v in x.items() if k != "text"}, "key": f"{x['date']}#{x['num']}",
+        listing.append({**{k: v for k, v in x.items() if k != "text"}, "key": key,
                         "preview": cut.split("\n")[0] if "\n" in cut[:PREVIEW] else cut, "long": cut != text or "\n" in text})
-        texts[f"{x['date']}#{x['num']}"] = text
+        texts[key] = text
     return listing, texts
 
 

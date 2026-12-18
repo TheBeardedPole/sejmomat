@@ -51,6 +51,7 @@ def files():
              "totalVoted": 2, "ballots": {"Dawny": {"Y": [2]}, "KO": {"N": [1]}}}]},
         "votings/10.json": {"sitting": 10, "votings": []},
         "speeches/2024-01-01.json": {"date": "2024-01-01", "sitting": 2, "videos": [], "statements": [speech, {**speech, "num": 2, "mp": 1}], "day": 1},
+        "speeches/2024-01-01-1.json": {"date": "2024-01-01", "sitting": 1, "videos": [], "statements": [{**speech, "text": "inna"}], "day": 3},
         "prints/12.json": {"number": "12", "title": "Druk", "documentDate": "d", "processPrint": ["12"], "attachments": ["12.pdf"]},
         "prints/12.txt": "ż" * 10 + "\r\nkoniec\f",
         "prints/12.docx.json": [{"level": None, "text": "a"}, {"level": 1, "text": "b"}],

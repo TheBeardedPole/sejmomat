@@ -112,13 +112,18 @@ def plenary(day):
     return v["title"], v["videoLink"].split("?")[0], warsaw(v["startDateTime"]), v.get("endDateTime") and warsaw(v["endDateTime"])
 
 
+def day_statements(day):
+    """Every statement of that day (data/speeches; two files when it belongs to two sittings)."""
+    return [x for path in sorted((ROOT / "data" / "speeches").glob(f"{day}*.json"))
+            for x in json.loads(path.read_text(encoding="utf-8"))["statements"]]
+
+
 def load_transcript(day):
     """[{start, end, mp}] of the MPs' spoken speeches that day (data/speeches), longer than 15 s."""
-    path = ROOT / "data" / "speeches" / f"{day}.json"
-    if not path.exists():
+    statements, out = day_statements(day), []
+    if not statements:
         sys.exit(f"No transcript for {day} in data/speeches.")
-    out = []
-    for x in json.loads(path.read_text(encoding="utf-8"))["statements"]:
+    for x in statements:
         if x.get("mp") and x.get("function") == "Poseł" and not x.get("unspoken") and x.get("start") and x.get("end"):
             start, end = (datetime.fromisoformat(x[k]).replace(tzinfo=WARSAW) for k in ("start", "end"))
             if (end - start).total_seconds() >= 15:
@@ -129,9 +134,8 @@ def load_transcript(day):
 def load_points(day):
     """[{start, end, point}] of every spoken statement that day with an agenda item (data/speeches): the
     item under way, for the cards' band in a replay, in place of the plan's guess."""
-    path = ROOT / "data" / "speeches" / f"{day}.json"
     out = []
-    for x in json.loads(path.read_text(encoding="utf-8"))["statements"] if path.exists() else []:
+    for x in day_statements(day):
         m = re.match(r"\s*(\d+)", x.get("point") or "")
         if m and not x.get("unspoken") and x.get("start") and x.get("end"):
             start, end = (datetime.fromisoformat(x[k]).replace(tzinfo=WARSAW) for k in ("start", "end"))
