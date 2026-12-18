@@ -80,10 +80,19 @@ it and where things stand. Keep it free of personal data.
 - **Reading the Sejm's data** (stage 2 of `docs/dane.md`, 17 December 2026): the build reads everything `fetch` writes
   (MPs, clubs, committees, votes, prints and their texts, acts, passed acts, transcripts, committee meetings, agendas,
   questions, processes, vetoes, earlier terms, RCL, consultations) through `sejmomat/store.py`, never by a path in
-  `data/`; new code does the same, adding a function there if it needs one. Today it reads the files; stage 3 puts the
-  database behind the same functions. What we write or collected by hand (`data/ai/`, Kompas, tags, parties,
+  `data/`; new code does the same, adding a function there if it needs one. It reads the files, or the SQLite database
+  that `SEJMOMAT_DB` names (next point). What we write or collected by hand (`data/ai/`, Kompas, tags, parties,
   interests, seating, schools, survey, election, geo, districts, social) is read where it is used. The fetch itself
   still reads and writes the files. Checked by a build before and after: only the build time differed.
+- **The database** (stage 3 of `docs/dane.md`, first part, 18 December 2026; not used by the live site yet):
+  `python tools/import_json.py cache/sejmomat.db` moves the fetched data from `data/` into a new SQLite file (20 s,
+  1.1 GB) and gives it that name only after counting every kind and writing every file back to compare; `--check`
+  compares an existing one again; `tools/export_json.py` writes it back as files. Tables: `sejmomat/schema.sql`; SQL
+  only in `sejmomat/database.py`. A field the schema does not know, or a link to an MP, club or sitting not there, stops
+  the write; a database not marked complete is refused. `SEJMOMAT_DB=cache/sejmomat.db python -m sejmomat build` gives
+  the same site as the files (37,950 files compared, only the build time differed), as fast. A new kind of fetched data
+  needs a table, its functions in both modules and a line in the import's count. `fetch` refuses to run with
+  SEJMOMAT_DB until it writes there (the next part). Tests: `tests/test_database.py`, on a made-up sample.
 
 ## Writing copy for the site
 
