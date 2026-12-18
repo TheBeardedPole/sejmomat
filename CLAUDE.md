@@ -95,6 +95,13 @@ it and where things stand. Keep it free of personal data.
   writes there instead of the files: each list, sitting, transcript day and print in a transaction of its own, unchanged
   ones left alone (`meta` "changed": when the data last did). Tests on made-up data: `tests/test_database.py`, and
   `tests/test_fetch.py`, which runs one fetch into each and compares.
+- **The database's parallel run** (`tools/vps/baza.sh`, 18 December 2026; installed by `tools/vps/baza-setup.sh` into
+  `/opt/sejmomat-baza`): on the VPS, 20 minutes after each broadcast ends and once a night (2:00-6:00 UTC) around
+  sittings, it fetches into `/var/lib/sejmomat/baza/sejmomat.db` and compares that with the files on `main`
+  (`compare_db.py`). It never works while the stream's ffmpeg runs, and stops at once if it starts. Nothing is uploaded or
+  pushed. Results: `last.txt`, `history.log` there; "LOOK INTO" marks a difference that was there the run before too.
+  It uses the site job's checkout, so `sejmomat-site.timer` and `sejmomat-baza.timer` are never on together.
+  Tests: `tests/test_baza.py`.
 
 ## Writing copy for the site
 

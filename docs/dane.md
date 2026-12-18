@@ -428,7 +428,8 @@ Each stage leaves the site working and is checked before the next.
    The stream switched to it on a day with no sitting.
    *First part done 18 December 2026:* the schema, the import with its three checks passed on the real data, the export,
    the data layer reading it (`SEJMOMAT_DB`). *Second part:* `fetch` writing into it through the same layer.
-   Left: the parallel run, fetching by period and the limited first fetch, the API's raw records kept (7), the
+   *Parallel run:* `tools/vps/baza.sh` on the stream's VPS, a job of its own (`site.sh` would also commit and upload).
+   Left: fetching by period and the limited first fetch, the API's raw records kept (7), the
    full-text index, the person table (with the terms plan), the stream.
 4. **Sample dataset and tests** (4): tests and the pull requests' site job on the sample, the full checks in
    `site.sh`, the real-data checks of pull requests on the VPS (7).
