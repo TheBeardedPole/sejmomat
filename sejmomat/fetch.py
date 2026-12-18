@@ -408,7 +408,9 @@ def run():
     is something new since the last completed acts scan (a new sitting, new
     votes or new prints). Between sittings nothing changes, so the scan and
     the slow ELI API are skipped. `python -m sejmomat acts` forces the step."""
-    from . import agenda, committees, processes, questions, speeches, vetoes  # they build on this module
+    from . import agenda, committees, processes, questions, speeches, store, vetoes  # they build on this module
+    if store.DATABASE:   # it would read what is stored from the database and write the files
+        raise SystemExit("fetch still writes the files in data/: run it without SEJMOMAT_DB")
     try:
         agenda.fetch()
     except Exception as e:  # the calendar is a nice-to-have; votes come first
