@@ -1,0 +1,289 @@
+                                                                  Druk nr 3440-A
+          SEJM
+RZECZYPOSPOLITEJ POLSKIE J
+            X kadencja
+
+                       DODATKOWE SPRAWOZDANIE
+                       KOMISJI CYFRYZACJI, INNOWACYJNOŚCI
+                           I NOWOCZESNYCH TECHNOLOGII
+                     ORAZ KOMISJI DO SPRAW DZIECI I MŁODZIEŻY
+
+
+    o rządowym projekcie ustawy o ochronie
+    małoletnich przed dostępem do treści
+    pornograficznych w internecie (druk nr 2697)
+         Sejm na 72. posiedzeniu w dniu 17 grudnia 2026 r., zgodnie z art. 47 ust. 1 regulaminu
+    Sejmu, skierował ponownie projekt ustawy zawarty w druku nr 3440 do Komisji Cyfryzacji,
+    Innowacyjności i Nowoczesnych Technologii oraz Komisji do Spraw Dzieci i Młodzieży
+    w celu rozpatrzenia poprawek zgłoszonych w drugim czytaniu.
+
+
+         Komisje: Cyfryzacji, Innowacyjności i Nowoczesnych Technologii oraz do Spraw
+    Dzieci i Młodzieży po rozpatrzeniu poprawek na posiedzeniu w dniu 18 grudnia 2026 r.
+
+         wnoszą:
+
+         W y s o k i S e j m raczy następujące poprawki:
+
+
+
+     1) w art. 1 po ust. 3 dodać ust. 4 w brzmieniu:
+         „4. Wyłączenie, o którym mowa w ust. 3, nie obejmuje wyodrębnionych
+            funkcjonalności usługi służących publicznemu udostępnianiu treści nieoznaczonemu
+            kręgowi odbiorców, w szczególności publicznych kanałów i grup. Przepisy ustawy
+            nie mogą stanowić podstawy do monitorowania prywatnej korespondencji ani
+            nakładania obowiązku osłabiania mechanizmów jej szyfrowania.”;
+     – KP PiS
+                                                                                    – odrzucić
+ 2) w art. 2 po pkt 6 dodać pkt 6a w brzmieniu:
+     ,,6a) treści pornograficzne – treści przedstawiające, w jakiejkolwiek postaci wizualnej,
+        rzeczywiste, symulowane, wytworzone lub przetworzone:
+          a) stosunek płciowy między osobami tej samej lub odmiennej płci,
+          b) masturbację,
+          c) czynności seksualne z udziałem zwierzęcia,
+          d) praktyki sadystyczne lub masochistyczne w kontekście seksualnym,
+          e) eksponowanie narządów płciowych lub okolic łonowych w celu wywołania
+            pobudzenia seksualnego;”;
+ – KP Rozwój Plus
+                                                                                  – odrzucić
+Uwaga: przyjęcie poprawki nr 2 spowoduje bezprzedmiotowość poprawki nr 3.
+
+ 3) w art. 2 po pkt 6 dodać pkt 6a w brzmieniu:
+     „6a) treści pornograficzne – treści przedstawiające w sposób dosłowny rzeczywiste lub
+         symulowane czynności seksualne człowieka albo narządy płciowe człowieka w ich
+         funkcji seksualnej, których dominującym celem jest wywołanie podniecenia
+         seksualnego, niezależnie od sposobu ich wytworzenia, w tym przy użyciu
+         systemów sztucznej inteligencji; za treści pornograficzne nie uznaje się treści o
+         charakterze medycznym, naukowym, edukacyjnym lub artystycznym, chyba że ich
+         dominującym celem jest wywołanie podniecenia seksualnego;”;
+ – KP Konfederacja Korony Polskiej
+                                                                                  – odrzucić
+ 4) w art. 3 po ust. 1 dodać ust. 1a–1c w brzmieniu:
+     „la. Obowiązek, o którym mowa w ust. 1, obejmuje przeprowadzenie mechanizmu
+        weryfikacji wieku każdorazowo przed rozpoczęciem przez usługobiorcę nowej sesji
+        dostępu do usługi udostępniania treści pornograficznych i w trakcie trwania sesji po
+        każdych kolejnych 3 godzinach od poprzedniej weryfikacji, w szczególności przy
+        każdym logowaniu się do tej usługi, niezależnie od tego, czy usługobiorca posiada
+        konto w tej usłudze oraz czy jego wiek był uprzednio weryfikowany.
+     1b. Uprzednie przeprowadzenie weryfikacji wieku, utworzenie konta użytkownika lub
+        uzyskanie danych uwierzytelniających nie zwalnia usługodawcy z obowiązku
+        ponownego przeprowadzenia weryfikacji wieku przed rozpoczęciem każdej kolejnej
+        sesji dostępu do usługi.
+     1c. Usługodawca zapewnia, aby wynik weryfikacji wieku był powiązany z konkretną
+        sesją dostępu i nie mógł stanowić podstawy do uzyskania dostępu do treści
+       pornograficznych przez inną osobę w ramach odrębnej sesji, w szczególności z
+       wykorzystaniem danych logowania udostępnionych przez usługobiorcę, którego
+       wiek został uprzednio zweryfikowany.”;
+– KP Rozwój Plus
+                                                                              – odrzucić
+Uwaga: poprawkę nr 4 i 20 należy głosować łącznie.
+Uwaga: przyjęcie poprawek nr 4 i 20 spowoduje bezprzedmiotowość poprawki nr 21.
+
+5) w art. 3 po ust. 2 dodać ust. 2a i 2b w brzmieniu:
+    „2a. W ramach wykonania obowiązku, o którym mowa w ust. 2, usługodawca, który
+       posiada wiedzę o pornograficznym charakterze udostępnianych treści, uniemożliwia
+       dostęp do tych treści albo ogranicza dostęp do nich do usługobiorców, których
+       pełnoletność została ustalona przy zastosowaniu mechanizmu weryfikacji wieku.
+    2b. Wykonanie obowiązku, o którym mowa w ust. 2 i 2a, nie wymaga weryfikacji
+       wieku usługobiorców korzystających wyłącznie z treści innych niż pornograficzne
+       ani nie ustanawia ogólnego obowiązku monitorowania przekazywanych lub
+       przechowywanych informacji.”;
+– KP PiS
+                                                                              – odrzucić
+6) w art. 4 ust. 2 nadać brzmienie:
+    „2. Mechanizmem weryfikacji wieku jest w szczególności wykorzystanie:
+         1) elektronicznego poświadczenia atrybutu potwierdzającego wiek, udostępnianego
+            w ramach europejskiego portfela tożsamości cyfrowej w rozumieniu art. 3 pkt
+            42 rozporządzenia Parlamentu Europejskiego i Rady (UE) nr 910/2014 z dnia 23
+            lipca 2014 r. w sprawie identyfikacji elektronicznej i usług zaufania w
+            odniesieniu do transakcji elektronicznych na rynku wewnętrznym oraz
+            uchylającego dyrektywę 1999/93/WE (Dz. Urz. UE L 257 z 28.08.2014, str. 73,
+            z późn. zm.);
+         2) usługi udostępnionej w aplikacji mObywatel, o której mowa w ustawie z dnia 26
+            maja 2023 r. o aplikacji mObywatel (Dz. U. z 2026 r. poz. 1232),
+            umożliwiającej użytkownikowi tej aplikacji przekazanie usługodawcy wyłącznie
+            informacji o ukończeniu 18 lat.”;
+– KP Rozwój Plus
+                                                                              – odrzucić
+ 7) w art. 4 dodać ust. 3–5 w brzmieniu:
+     „3. Mechanizm weryfikacji wieku zapewnia, że usługodawca uzyskuje wyłącznie
+        informację o ukończeniu przez usługobiorcę 18 lat, bez danych umożliwiających
+        ustalenie tożsamości usługobiorcy.
+     4. Usługodawca oraz podmiot przeprowadzający na jego rzecz weryfikację wieku nie
+        przechowują danych przetwarzanych w celu weryfikacji wieku dłużej, niż jest to
+        niezbędne do jej przeprowadzenia, i nie wykorzystują ich w innym celu, w
+        szczególności w celu profilowania lub marketingu, ani nie udostępniają ich innym
+        podmiotom.
+     5. Wykorzystanie przez usługobiorcę europejskiego portfela tożsamości cyfrowej, o
+        którym mowa w ust. 2, jest dobrowolne. Usługodawca zapewnia usługobiorcy
+        możliwość skorzystania z co najmniej jednego innego mechanizmu weryfikacji
+        wieku spełniającego wymagania określone w ust. 1, 3 i 4.”;
+ – KP Konfederacja Korony Polskiej
+                                                                                – odrzucić
+Uwaga: przyjęcie poprawki nr 7 spowoduje bezprzedmiotowość poprawki nr 8.
+
+ 8) w art. 4 dodać ust. 3–5 w brzmieniu:
+     „3. Mechanizm weryfikacji wieku zapewnia możliwość potwierdzenia pełnoletności
+        usługobiorcy bez ujawniania usługodawcy jego tożsamości, w szczególności imienia,
+        nazwiska, numeru PESEL, daty urodzenia oraz danych dokumentu tożsamości.
+     4. Usługodawca nie może uzależniać dostępu do treści pornograficznych od przekazania
+        danych osobowych wykraczających poza informacje niezbędne do potwierdzenia
+        pełnoletności.
+     5. Danych uzyskanych w związku z weryfikacją wieku nie wykorzystuje się do
+        profilowania usługobiorcy, celów reklamowych ani tworzenia historii dostępu do
+        treści pornograficznych.”;
+ – KP PiS
+                                                                                – odrzucić
+ 9) w art. 12 w ust. 1 wyrazy „treści pornograficznych lub” zastąpić wyrazami „treści
+    pornograficznych oraz”;
+ – KP Polska 2050
+                                                                                 – przyjąć
+ 10) w art. 14 w ust. 1 wyrazy „2 dni robocze” zastąpić wyrazami „7 dni roboczych”;
+ – KP Konfederacja Korony Polskiej
+                                                                                – odrzucić
+11)    w art. 14 po ust. 2 dodać ust. 2a–2d w brzmieniu:
+      „2a. Danymi kontaktowymi abonenta nazwy domeny dostępnymi publicznie, o których
+        mowa w ust. 2 pkt 2, są w szczególności adres poczty elektronicznej lub inny adres
+        elektroniczny:
+          1) wskazany jako adres kontaktowy na stronie internetowej wykorzystującej nazwę
+             domeny, w tym w regulaminie świadczenia usługi, lub
+          2) dostępny w publicznie dostępnej bazie danych o abonentach nazw domen,
+             właściwej dla danej nazwy domeny.
+      2b. Powiadomienia, o których mowa w ust. 1 i 3, sporządza się w języku polskim, a
+        jeżeli strona internetowa wykorzystująca nazwę domeny nie jest prowadzona w
+        języku polskim – także w języku angielskim.
+      2c. Powiadomienie, o którym mowa w ust. 1 lub 3, uznaje się za doręczone z chwilą
+        jego wprowadzenia do środka komunikacji elektronicznej w sposób umożliwiający
+        abonentowi nazwy domeny zapoznanie się z jego treścią, chyba że Prezes UKE
+        otrzyma automatyczną informację o niemożności jego doręczenia. W takim
+        przypadku Prezes UKE ponawia powiadomienie niezwłocznie, niepóźniej niż w
+        terminie 24 godzin od otrzymania tej informacji, wykorzystując, o ile to możliwe,
+        inne dane kontaktowe, o których mowa w ust. 2 lub 2a.
+      2d. Jeżeli dane kontaktowe, o których mowa w ust. 2 i 2a, nie są dostępne albo
+        ponowione powiadomienie okazało się niemożliwe do doręczenia, Prezes UKE
+        odstępuje od dalszych prób powiadomienia, czyniąc o tym adnotację w aktach
+        sprawy. Powiadomienie uznaje się za dokonane z chwilą sporządzenia adnotacji.”;
+– KP Rozwój Plus
+                                                                               – odrzucić
+Uwaga: poprawki nr 11, 12, 13 i 16 należy głosować łącznie.
+12)    w art. 15 dodać zdanie drugie w brzmieniu:
+       „Czynności, o których mowa w art. 3b ust. 2 tej ustawy, Prezes UKE podejmuje
+        niezwłocznie, niepóźniej niż w dniu dokonania powiadomienia, o którym mowa w
+        art. 14 ust. 1.”;
+– KP Rozwój Plus
+                                                                               – odrzucić
+13)    w art. 16 po zdaniu pierwszym dodać zdanie drugie w brzmieniu:
+       „Czynności przewidziane w tym przepisie podejmuje się niezwłocznie, niepóźniej niż
+        w dniu dokonania powiadomienia, o którym mowa w art. 14 ust. 1.”;
+– KP Rozwój Plus
+                                                                               – odrzucić
+14) w art. 17 w pkt 1 i 3 wyrazy „48 godzin” zastąpić wyrazami „24 godzin”;
+– KP PiS
+                                                                                    – odrzucić
+15) w art. 19 po ust. 6 dodać ust. 6a i 6b w brzmieniu:
+      „6a. Prezes UKE przekazuje skargę, o której mowa w ust. 6, wraz z aktami sprawy i
+         odpowiedzią na skargę do wojewódzkiego sądu administracyjnego w terminie 7 dni
+         od dnia jej otrzymania.
+      6b. Wojewódzki sąd administracyjny rozpatruje skargę, o której mowa w ust. 6, w
+         terminie 30 dni od dnia otrzymania akt sprawy wraz z odpowiedzią na skargę.”;
+– KP Konfederacja Korony Polskiej
+                                                                                    – odrzucić
+16)    w art. 20 w ust. 2 zdaniu drugiemu nadać brzmienie:
+       „Przepisy art. 14 ust. 2–2d stosuje się odpowiednio.”;
+– KP Rozwój Plus
+                                                                                    – odrzucić
+17) w art. 20:
+      a) w ust. 3:
+           – w pkt 3 dodać na końcu wyraz „lub”,
+           – dodać pkt 4 w brzmieniu:
+           „4) gdy zachodzi przypadek, o którym mowa w ust. 4a”,
+      b) po ust. 4 dodać ust. 4a w brzmieniu:
+           „4a. Przepisu ust. 4 nie stosuje się, jeżeli w okresie 12 miesięcy poprzedzających
+              stwierdzenie    naruszenia    Prezes   UKE   uprzednio   stwierdził   naruszenie
+              obowiązku, o którym mowa w art. 3 ust. 2, przez tego samego usługodawcę, a
+              usługodawca został o tym naruszeniu powiadomiony i miał możliwość
+              przedstawienia wyjaśnień.”;
+– KP PiS
+                                                                                    – odrzucić
+18) w art. 26:
+      a) ust. 1 i 2 nadać brzmienie:
+           „1. Jeżeli w wyniku kontroli, o której mowa w art. 22 ust. 1, stwierdzono, że
+              usługodawca nie spełnia obowiązku, o którym mowa w art. 3 ust. 1 albo 2,
+              Prezes UKE:
+                 1) nakłada administracyjną karę pieniężną, o której mowa w art. 27 ust. 1,
+                     niezależnie od prowadzonego wobec tego usługodawcy postępowania
+                     pokontrolnego, o którym mowa w art. 22 ust. 1, oraz
+                  2) może wydać zalecenia pokontrolne, w których wzywa tego usługodawcę
+                      do przestrzegania tego obowiązku lub udzielenia wyjaśnień oraz informuje
+                      o możliwości przedstawienia stanowiska odnośnie do stwierdzonych
+                      nieprawidłowości.
+            2. Jeżeli w wyniku kontroli, o której mowa w art. 22 ust. 1, stwierdzono, że
+               dostawca usługi dostępu do internetu nie spełnia obowiązków, o których mowa
+               w art. 17, Prezes UKE:
+                  1) nakłada administracyjną karę pieniężną, o której mowa w art. 27 ust. 2,
+                      niezależnie od prowadzonego wobec tego dostawcy postępowania
+                      pokontrolnego, o którym mowa w art. 22 ust. 1, oraz
+                  2) może wydać zalecenia pokontrolne, w których wzywa dostawcę do
+                      przestrzegania tych obowiązków lub udzielenia wyjaśnień oraz informuje
+                      o możliwości przedstawienia stanowiska odnośnie do stwierdzonych
+                      nieprawidłowości.”,
+       b) w ust. 6 skreślić pkt 3;
+ – KP Rozwój Plus
+                                                                                   – odrzucić
+Uwaga: przyjęcie poprawki nr 18 spowoduje bezprzedmiotowość poprawki nr 19.
+
+19) w art. 26:
+       a) w ust. 1:
+            – we wprowadzeniu do wyliczenia skreślić wyraz „może”,
+            – w pkt 1 wyraz „nałożyć” zastąpić wyrazem „nakłada”,
+            – w pkt 2 wyraz „wydać” zastąpić wyrazem „wydaje”,
+       b) w ust. 2:
+            – we wprowadzeniu do wyliczenia skreślić wyraz „może”,
+            – w pkt 1 wyraz „nałożyć” zastąpić wyrazem „nakłada”,
+            – w pkt 2 wyraz „wydać” zastąpić wyrazem „wydaje”;
+ – KP Polska 2050
+                                                                                    – przyjąć
+ 20)    skreślić art. 37;
+ – KP Rozwój Plus
+                                                                                   – odrzucić
+ 21) art. 37 nadać brzmienie:
+     „Art. 37. Weryfikacja wieku dokonana przy pierwszym uzyskaniu przez usługobiorcę
+                 dostępu do danej usługi przed dniem wejścia w życie niniejszej ustawy
+                 zachowuje ważność, jeżeli pierwotny sposób dokonania weryfikacji wieku
+                 odpowiada warunkom niniejszej ustawy.”;
+ – KP Polska 2050
+                                                                                   – przyjąć
+ 22) w art. 40 wyrazy „12 miesięcy” zastąpić wyrazami „9 miesięcy”;
+ – KP Rozwój Plus
+                                                                                  – odrzucić
+Uwaga: przyjęcie poprawki nr 22 spowoduje bezprzedmiotowość poprawki nr 23.
+
+ 23) art. 40 nadać brzmienie:
+     „Art. 40. Ustawa wchodzi w życie z dniem 1 stycznia 2028 r.”.
+ – KP Konfederacja
+                                                                                   – przyjąć
+
+
+
+
+Warszawa, dnia 18 grudnia 2026 r.
+
+
+
+          Przewodniczący Komisji                           Przewodnicząca Komisji
+ Cyfryzacji, Innowacyjności i Nowoczesnych               do Spraw Dzieci i Młodzieży
+                 Technologii
+
+              (-) Bartłomiej Pejo                               (-) Monika Rosa
+
+
+
+                                       Sprawozdawca
+
+                                     (-) Adam Luboński
+
+
+
+
+              Tłoczono z polecenia Marszałka Sejmu Rzeczypospolitej Polskiej
+
