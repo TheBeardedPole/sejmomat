@@ -77,6 +77,13 @@ it and where things stand. Keep it free of personal data.
 - **Data fetches:** `python -m sejmomat fetch` (CI does it on sitting
   days). Large one-off downloads are run locally, not in CI, and the
   resulting `data/` is committed.
+- **Reading the Sejm's data** (stage 2 of `docs/dane.md`, 17 December 2026): the build reads everything `fetch` writes
+  (MPs, clubs, committees, votes, prints and their texts, acts, passed acts, transcripts, committee meetings, agendas,
+  questions, processes, vetoes, earlier terms, RCL, consultations) through `sejmomat/store.py`, never by a path in
+  `data/`; new code does the same, adding a function there if it needs one. Today it reads the files; stage 3 puts the
+  database behind the same functions. What we write or collected by hand (`data/ai/`, Kompas, tags, parties,
+  interests, seating, schools, survey, election, geo, districts, social) is read where it is used. The fetch itself
+  still reads and writes the files. Checked by a build before and after: only the build time differed.
 
 ## Writing copy for the site
 

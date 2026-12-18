@@ -22,7 +22,8 @@ from html import escape
 from pathlib import Path
 
 from .changes import word_diff_html
-from .config import ACTS, CACHE
+from . import store
+from .config import CACHE
 from .plaintext import FURNITURE
 
 # ---------------------------------------------------------------- act text
@@ -645,12 +646,10 @@ def act_id(cite):
 @cache
 def load_act(eli_id):
     """(meta, {article: Unit}) from data/acts, or (None, None) if not fetched."""
-    base = ACTS / eli_id.replace("/", "-")
-    txt, meta = base.with_suffix(".txt"), base.with_suffix(".json")
-    if not txt.exists():
+    text = store.act_text(eli_id)
+    if text is None:
         return None, None
-    return (json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else {},
-            parse_act(clean_act_text(txt.read_text(encoding="utf-8"))))
+    return store.act_meta(eli_id), parse_act(clean_act_text(text))
 
 
 def _norm(text):
@@ -903,12 +902,8 @@ def _code_hash():
 
 @cache
 def _act_hash(eli_id):
-    """A content hash of the act's files in data/acts ("-" when not fetched)."""
-    base = ACTS / eli_id.replace("/", "-")
-    h = hashlib.sha256()
-    for path in (base.with_suffix(".txt"), base.with_suffix(".json")):
-        h.update(path.read_bytes() if path.exists() else b"-")
-    return h.hexdigest()[:16]
+    """A content hash of the act as stored ("-" parts when not fetched)."""
+    return store.act_version(eli_id)
 
 
 @cache

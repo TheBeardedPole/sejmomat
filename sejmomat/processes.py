@@ -17,6 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
 from . import api
+from . import store
 from .config import DATA
 
 PATH = DATA / "processes.json"
@@ -77,4 +78,4 @@ def fetch():
 
 
 def load():
-    return json.loads(PATH.read_text(encoding="utf-8")) if PATH.exists() else {}
+    return store.document("processes", {})

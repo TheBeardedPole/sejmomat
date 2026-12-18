@@ -7,7 +7,8 @@ legal texts are in Polish as published by the Sejm.
 import json
 
 from . import clubs
-from .config import DATA, SITE, TERM
+from . import store
+from .config import SITE, TERM
 from .i18n import polish_key
 
 VERSION = "v1"
@@ -169,12 +170,11 @@ def _game_context(item):
 
 def _committees_by_mp():
     """{mp id: ["Finansów Publicznych (przewodniczący)", ...]}, standing committees first."""
-    path = DATA / "committees.json"
-    if not path.exists():
+    committees = store.document("committees")
+    if committees is None:
         return {}
     order = {"STANDING": 0, "EXTRAORDINARY": 1, "INVESTIGATIVE": 2}
     out = {}
-    committees = json.loads(path.read_text(encoding="utf-8"))
     for c in sorted(committees, key=lambda c: (order.get(c.get("type"), 3), polish_key(c.get("name")))):
         name = (c.get("name") or "").removeprefix("Komisja ")
         name = name[:1].upper() + name[1:]

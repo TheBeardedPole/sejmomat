@@ -18,6 +18,7 @@ from datetime import date, timedelta
 from html import unescape
 
 from . import api
+from . import store
 from .config import DATA, TERM
 
 PATH = DATA / "committee_sittings.json"
@@ -102,4 +103,4 @@ def fetch(today=None):
 
 
 def load():
-    return json.loads(PATH.read_text(encoding="utf-8")) if PATH.exists() else {}
+    return store.document("committee_sittings", {})
