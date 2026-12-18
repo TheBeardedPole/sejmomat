@@ -15,7 +15,6 @@ while the sitting is current; `timetable()` turns it into time slots (the stream
 and its break screen, tools/livestream.py).
 """
 import difflib
-import json
 import re
 from datetime import date, timedelta
 from html import unescape
@@ -23,14 +22,11 @@ from html.parser import HTMLParser
 
 from . import api
 from . import store
-from .config import DATA
 
-PATH = DATA / "proceedings.json"
 REFRESH_DAYS = 3
 
 
 def fetch(today=None):
-    from .fetch import _write_json
     today = today or date.today()
     stored = {p["number"]: p.get("agenda") for p in _stored() if p.get("number")}
     stored_schedule = {p["number"]: p.get("schedule") for p in _stored() if p.get("number") and p.get("schedule")}
@@ -52,7 +48,7 @@ def fetch(today=None):
                 if stored_schedule.get(n):
                     keep["schedule"] = stored_schedule[n]
         out.append(keep)
-    _write_json(PATH, out)
+    store.write_document("proceedings", out)
     print(f"proceedings: {len(out)} sittings in the calendar, {fetched} agendas fetched")
 
 

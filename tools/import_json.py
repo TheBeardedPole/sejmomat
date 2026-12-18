@@ -53,7 +53,11 @@ def fill(con, data):
         if p.name.startswith("_") or p.name.endswith(".docx.json"):
             continue
         text, docx = p.with_suffix(".txt"), p.with_suffix(".docx.json")
-        db.write_print(con, _load(p), _text(text) if text.exists() else None, _load(docx) if docx.exists() else None)
+        db.write_print(con, p.stem, _load(p))
+        if text.exists():
+            db.write_print_text(con, p.stem, _text(text))
+        if docx.exists():
+            db.write_print_docx(con, p.stem, _load(docx))
     if (data / "prints" / "_missing.json").exists():
         db.write_missing_prints(con, _load(data / "prints" / "_missing.json"))
     for p in (data / "passed").glob("*.json"):

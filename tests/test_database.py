@@ -8,7 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import export_json   # noqa: E402
 import import_json   # noqa: E402
-from sejmomat import database as db, fetch, store   # noqa: E402
+from sejmomat import database as db, store   # noqa: E402
 
 
 def mp(i, club):
@@ -153,12 +153,6 @@ def test_an_unfinished_or_missing_database_is_refused(tmp_path):
     assert not (tmp_path / "none.db").exists()
 
 
-def test_fetch_does_not_mix_the_two(monkeypatch):
-    monkeypatch.setattr(store, "DATABASE", "s.db")
-    with pytest.raises(SystemExit):
-        fetch.run()
-
-
 def test_an_existing_database_is_not_overwritten(data, moved):
     with pytest.raises(SystemExit):
         run(data, moved)
@@ -182,4 +176,3 @@ def test_writing_again_replaces_and_a_failure_changes_nothing(moved):
         db.write_document(con, "clubs", [{"id": "A", "name": "Klub A"}])   # KO ended, its ballots stay
     assert db.document(con, "clubs") == [{"id": "A", "name": "Klub A"}]
     assert db.sittings(con)[0]["votings"][0]["ballots"] == {"Dawny": {"Y": [2]}, "KO": {"N": [1]}}
-    con.close()

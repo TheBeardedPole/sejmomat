@@ -12,15 +12,11 @@ process (about 1,750 requests, run locally).
 `frozen()` finds bills held up: not sent to a first reading by the Marshal,
 or not taken up or not reported on by the committees they were sent to.
 """
-import json
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
 
 from . import api
 from . import store
-from .config import DATA
 
-PATH = DATA / "processes.json"
 PAGE = 1000
 WORKERS = 4
 # types of process looked at for frozen bills: bills and draft resolutions
@@ -50,7 +46,6 @@ def _one(summary):
 
 
 def fetch():
-    from .fetch import _write_json
     stored = load()
     listed, offset = [], 0
     while True:
@@ -65,7 +60,7 @@ def fetch():
                  or "description" not in stored[p["number"]])]
 
     def save():
-        _write_json(PATH, dict(sorted(stored.items(), key=lambda kv: (int(kv[0].split("-")[0]) if kv[0][:1].isdigit() else 0, kv[0]))))
+        store.write_document("processes", dict(sorted(stored.items(), key=lambda kv: (int(kv[0].split("-")[0]) if kv[0][:1].isdigit() else 0, kv[0]))))
 
     with ThreadPoolExecutor(WORKERS) as pool:
         for i, p in enumerate(pool.map(_one, todo), 1):
