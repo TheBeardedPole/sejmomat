@@ -120,7 +120,8 @@ coalition changes.
 ## Speeches in the chamber
 
 `python -m sejmomat speeches` (also part of `fetch`) stores every speech of
-the term from the Sejm's transcripts in `data/speeches/<date>.json`: who
+the term from the Sejm's transcripts in `data/speeches/<date>.json` (a date
+in two sittings: the earlier one's in `<date>-<sitting>.json`): who
 spoke and when, the agenda item(s) and the print numbers they cite, and
 the full text; plus the day's plenary video stream. A stored day is not
 fetched again, except the latest few (new statements only), so a normal

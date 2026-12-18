@@ -123,13 +123,36 @@ def test_a_failed_step_leaves_the_rest(both, monkeypatch, capsys):
     assert store.document("questions") == before and 2 in store.sitting_numbers()
 
 
-def test_a_date_in_two_sittings_keeps_its_own_day(both, monkeypatch):
+def test_a_date_in_two_sittings_keeps_both(both, monkeypatch):
     monkeypatch.setitem(ANSWERS, "proceedings", [{"number": 1, "dates": ["2024-01-31", "2024-02-01"]}, {"number": 2, "dates": ["2024-02-01"]}])
+    monkeypatch.setitem(ANSWERS, "proceedings/1/2024-01-31/transcripts", None)
+    said = lambda name: {"statements": [{"num": 1, "name": name, "memberID": 0}]}
+    monkeypatch.setitem(ANSWERS, "proceedings/1/2024-02-01/transcripts", said("A"))
+    monkeypatch.setitem(ANSWERS, "proceedings/2/2024-02-01/transcripts", said("B"))
+    monkeypatch.setitem(ANSWERS, "proceedings/1/2024-02-01/transcripts/1", "<p>a</p>")
+    monkeypatch.setitem(ANSWERS, "proceedings/2/2024-02-01/transcripts/1", "<p>b</p>")
 
-    def stored_then_fetched():
-        for n in range(1, 6):   # the first is past the days fetched again
+    def fetched():
+        for n in range(1, 6):   # the first is past the days fetched again: only the missing one of it is
             store.write_speech_day({"date": f"2024-02-0{n}", "sitting": 2, "videos": [], "statements": []})
         speeches.fetch()
-        assert store.speech_day("2024-02-01")["day"] == 1
-    monkeypatch.setitem(ANSWERS, "proceedings/1/2024-01-31/transcripts", None)
-    both(stored_then_fetched)
+        days = {s: store.speech_day("2024-02-01", s) for s in (1, 2, 3)}
+        assert days[3] is None and [(days[s]["day"], len(days[s]["statements"])) for s in (1, 2)] == [(2, 1), (1, 0)]
+    both(fetched)
+
+
+def test_the_later_sitting_has_the_plain_file_name_in_any_order(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "DATA", tmp_path)
+    monkeypatch.setattr(store, "DATABASE", None)
+    for order in ((46, 47), (47, 46)):
+        for s in (*order, *order):
+            store.write_speech_day({"date": "2025-12-05", "sitting": s, "statements": []})
+        assert {p.name: store._json(p)["sitting"] for p in (tmp_path / "speeches").iterdir()} == {"2025-12-05.json": 47, "2025-12-05-46.json": 46}
+        for p in (tmp_path / "speeches").iterdir():
+            p.unlink()
+
+
+def test_the_same_number_at_two_sittings_on_a_date_keeps_both_texts():
+    x = {"date": "2025-12-05", "num": 3}
+    listing, texts = speeches.split_for_site([{**x, "sitting": 47, "text": "a"}, {**x, "sitting": 46, "text": "b"}])
+    assert [texts[i["key"]] for i in listing] == ["a", "b"] and listing[0]["key"] == "2025-12-05#3"

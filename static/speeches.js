@@ -124,7 +124,7 @@
     if (kind === "bill") { // the texts came along: make the previews here
       const all = {};
       list.forEach((s) => {
-        s.key = `${s.date}#${s.num}`;
+        s.key = `${s.date}#${s.sitting}#${s.num}`;
         all[s.key] = s.text;
         const cut = s.text.length <= PREVIEW ? s.text : `${s.text.slice(0, PREVIEW).replace(/\s+\S*$/, "")}…`;
         s.preview = cut.split("\n")[0];

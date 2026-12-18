@@ -105,21 +105,31 @@ def speech_days():
 def speech_dates():
     if DATABASE:
         return database.speech_dates(_db())
-    return sorted(p.stem for p in (DATA / "speeches").glob("*.json"))
+    return sorted({p.stem[:10] for p in (DATA / "speeches").glob("*.json")})
 
 
-def speech_day(day):
-    """One day's transcript, or None."""
+def speech_day(day, sitting):
+    """A sitting's transcript of one day, or None."""
     if DATABASE:
-        return database.speech_day(_db(), day)
-    path = DATA / "speeches" / f"{day}.json"
-    return _json(path) if path.exists() else None
+        return database.speech_day(_db(), day, sitting)
+    for path in (DATA / "speeches").glob(f"{day}*.json"):
+        if (data := _json(path))["sitting"] == sitting:
+            return data
+    return None
 
 
 def write_speech_day(data):
     if DATABASE:
         return _write_db(database.write_speech_day, data)
-    _write_json(DATA / "speeches" / f"{data['date']}.json", data)
+    # a date can belong to two sittings (5 December 2025: 46 and 47): <date>.json is the later one's, <date>-46.json the other's
+    folder, day, sitting = DATA / "speeches", data["date"], data["sitting"]
+    path = folder / f"{day}.json"
+    if path.exists() and (there := _json(path)["sitting"]) != sitting:
+        if there > sitting:
+            path = folder / f"{day}-{sitting}.json"
+        else:
+            path.replace(folder / f"{day}-{there}.json")
+    _write_json(path, data)
 
 
 # ------------------------------------------------------------------ prints

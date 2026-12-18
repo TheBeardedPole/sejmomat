@@ -38,7 +38,7 @@ def counters(sittings, close):
     out, club_of = {}, {}
     for s, votings in sittings.items():
         days = sorted({v["date"][:10] for v in votings})
-        out[s], club_of[s] = fantasy.counters(votings, [st for d in days for st in speech_days.get(d, [])])
+        out[s], club_of[s] = fantasy.counters(votings, [st for d in days for st in speech_days.get((d, s), [])])
     return out, club_of
 
 

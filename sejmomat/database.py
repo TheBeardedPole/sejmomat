@@ -181,7 +181,7 @@ VOTE = Record("vote", "term sitting", "votingNumber=number date sittingDay=day k
               "majorityType=majority_type? majorityVotes=majority_votes? yes? no? abstain? "
               "notParticipating=not_participating? totalVoted=total_voted?")
 DAY = Record("speech_day", "term", "date sitting day? videos:json")
-SPEECH = Record("speech", "term date", "num mp name function start end=finish unspoken:bool rapporteur:bool point "
+SPEECH = Record("speech", "term date sitting", "num mp name function start end=finish unspoken:bool rapporteur:bool point "
                 "agenda:json prints:json text")
 PRINT = Record("print", "term", "number title documentDate=date processPrint=process:json attachments:json")
 PROCESS = Record("process", "term pos", "number title type submitted changed closed passed:bool urgency description "
@@ -443,31 +443,32 @@ def sittings(con, only=None):
 
 def write_speech_day(con, day):
     """Returns whether anything changed."""
-    if (old := speech_day(con, day["date"])) is not None and old == day:
+    if (old := speech_day(con, day["date"], day["sitting"])) is not None and old == day:
         return False
     con.execute("INSERT OR IGNORE INTO sitting VALUES (?, ?, 0)", (TERM, day["sitting"]))
-    con.execute("DELETE FROM speech WHERE term = ? AND date = ?", (TERM, day["date"]))
-    con.execute("DELETE FROM speech_day WHERE term = ? AND date = ?", (TERM, day["date"]))
+    key = (TERM, day["date"], day["sitting"])
+    con.execute("DELETE FROM speech WHERE term = ? AND date = ? AND sitting = ?", key)
+    con.execute("DELETE FROM speech_day WHERE term = ? AND date = ? AND sitting = ?", key)
     con.execute(DAY.sql, DAY.row((TERM,), day, ("statements",)))
-    con.executemany(SPEECH.sql, [SPEECH.row((TERM, day["date"]), s) for s in day["statements"]])
+    con.executemany(SPEECH.sql, [SPEECH.row(key, s) for s in day["statements"]])
     return True
 
 
 def speech_dates(con):
-    return [d for d, in con.execute("SELECT date FROM speech_day WHERE term = ? ORDER BY date", (TERM,))]
+    return [d for d, in con.execute("SELECT DISTINCT date FROM speech_day WHERE term = ? ORDER BY date", (TERM,))]
 
 
 def speech_days(con, only=None):
-    """Every stored sitting day, oldest first; or the `only` one."""
-    which, args = ("date = ?", (only,)) if only is not None else ("", ())
-    days = {d["date"]: {**d, "statements": []} for _, d in _read(con, DAY, which, args, "date")}
-    for (day,), s in _read(con, SPEECH, which, args, "date, num", "date"):
-        days[day]["statements"].append(s)
+    """Every stored sitting day, oldest first; or the `only` one (date, sitting)."""
+    which, args = ("date = ? AND sitting = ?", only) if only is not None else ("", ())
+    days = {(d["date"], d["sitting"]): {**d, "statements": []} for _, d in _read(con, DAY, which, args, "date, sitting")}
+    for key, s in _read(con, SPEECH, which, args, "date, sitting, num", "date, sitting"):
+        days[key]["statements"].append(s)
     return list(days.values())
 
 
-def speech_day(con, day):
-    return next(iter(speech_days(con, day)), None)
+def speech_day(con, day, sitting):
+    return next(iter(speech_days(con, (day, sitting))), None)
 
 
 # ------------------------------------------------------------------ prints
@@ -596,8 +597,10 @@ def export(con):
             yield f"{name}.json", dumps(obj)
     for s in sittings(con):
         yield f"votings/{s['sitting']}.json", dumps(s)
-    for d in speech_days(con):
-        yield f"speeches/{d['date']}.json", dumps(d)
+    days = speech_days(con)
+    last = {d["date"]: d["sitting"] for d in days}   # of two sittings on a date, the later has the plain name (store.py)
+    for d in days:
+        yield f"speeches/{d['date']}{'' if d['sitting'] == last[d['date']] else '-' + str(d['sitting'])}.json", dumps(d)
     for n in print_numbers(con):
         yield f"prints/{n}.json", dumps(print_meta(con, n))
         text, docx = print_text(con, n), print_docx(con, n)
