@@ -394,6 +394,14 @@ $action = $_GET['a'] ?? '';
 // Google sends the player back here with ?code&state (the redirect address registered in
 // Google Cloud Console is exactly https://sejmomat.pl/srv/fantasy.php)
 if ($action === '' && (isset($_GET['code']) || isset($_GET['error']))) $action = 'callback';
+// Sejmstone signs in with this same Google client, and Google returns only to the one address
+// registered for it (this file). A return whose state starts with "sejmstone." belongs to the game:
+// pass it on untouched to the game server, which checks the state and trades the code itself.
+if ($action === 'callback' && strncmp((string)($_GET['state'] ?? ''), 'sejmstone.', 10) === 0) {
+    $game = rtrim((string)(config()['sejmstone'] ?? 'https://sejmstone.83-168-88-156.sslip.io'), '/');
+    header('Location: ' . $game . '/api/callback?' . http_build_query(array_intersect_key($_GET, ['state' => 1, 'code' => 1, 'error' => 1])), true, 302);
+    exit;
+}
 
 switch ($action) {
 case 'login': {
