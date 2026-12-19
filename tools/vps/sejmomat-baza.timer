@@ -1,0 +1,10 @@
+[Unit]
+Description=Sejmomat: check every 10 minutes whether the stream has ended and the database is due
+
+[Timer]
+OnActiveSec=1min
+OnBootSec=5min
+OnUnitInactiveSec=10min
+
+[Install]
+WantedBy=timers.target

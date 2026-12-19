@@ -1,0 +1,20 @@
+[Unit]
+Description=Sejmomat: the database's parallel run (only while the stream is off air)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=sejmomat
+WorkingDirectory=/opt/sejmomat-site
+# one at a time, and never with the site job, whose checkout it uses
+ExecStart=/usr/bin/flock -n /var/lib/sejmomat/site.lock /opt/sejmomat-baza/baza.sh
+# It runs only off air, and stops if the stream starts; these limits are for what else runs here (as sejmomat-site.service)
+CPUSchedulingPolicy=idle
+Nice=19
+CPUQuota=200%
+MemoryHigh=2500M
+MemoryMax=3G
+OOMScoreAdjust=1000
+IOSchedulingClass=idle
+TimeoutStartSec=3h
