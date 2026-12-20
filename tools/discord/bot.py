@@ -265,6 +265,8 @@ def review_buttons(druk, r, done=False):
 
 def kompas_embed(n, doc, note=None):
     lines = [f"**{q['short']}**: {q['q']}" for q in doc["questions"]]
+    if sum(len(x) + 1 for x in lines) > 4000:   # a full set does not fit in an embed: the labels here, the rest in the file
+        lines = [f"{k}. {'poprawka: ' if q.get('text') else ''}{q['short']}" for k, q in enumerate(doc["questions"], 1)]
     e = discord.Embed(title=f"Kompas: posiedzenie {n}", description="\n".join(lines)[:4000], color=0xE6C35C)
     rows = sum(len(v) for v in (doc.get("stances") or {}).values())
     e.set_footer(text=note or f"{len(lines)} pytań, {rows} stanowisk klubów; całość w załączniku")
@@ -780,7 +782,7 @@ class Bot(discord.Client):
         if not doc["questions"]:
             sets[str(n)] = {"state": "empty"}
             save_state(self.state)
-            await ch.send(f"Kompas, posiedzenie {n}: żadnego spornego głosowania nad całą ustawą, zestawu nie będzie.")
+            await ch.send(f"Kompas, posiedzenie {n}: żadnego spornego głosowania nad ustawą ani poprawką, zestawu nie będzie.")
             return
         file = discord.File(io.BytesIO(preview.encode("utf-8")), filename=f"kompas-{n}.md")
         msg = await ch.send(embed=kompas_embed(n, doc), view=kompas_buttons(n), file=file)

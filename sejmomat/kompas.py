@@ -333,7 +333,9 @@ def build(ctx, places=None, district_names=None, population=None):
             v = by_id.get((int(s), int(n)))
             if not v:
                 raise SystemExit(f"kompas: no vote {q['id']} (data/kompas_sittings/{doc['sitting']}.json)")
-            item, pos = _question(v, q["id"], doc["sitting"], q["q"], q["short"], None, None, ai, q.get("explain"))
+            item, pos = _question(v, q["id"], doc["sitting"], q["q"], q["short"], q.get("by"), None, ai, q.get("explain"))
+            if q.get("text"):
+                item["text"] = q["text"]   # an amendment's own words
             item["stances"] = (doc.get("stances") or {}).get(q["id"])
             have.add(q["id"])
             qs.append(item)

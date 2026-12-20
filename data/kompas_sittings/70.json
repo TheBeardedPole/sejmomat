@@ -4,7 +4,7 @@
   "2026-12-03"
  ],
  "model": "Claude Sonnet 5.5",
- "date": "2026-12-14",
+ "date": "2026-12-20",
  "questions": [
   {
    "id": "70-21",
@@ -47,6 +47,62 @@
    "q": "Czy zaostrzyć zasady polowań i dać mieszkańcom i ochronie przyrody więcej do powiedzenia (obywatelski projekt)?",
    "short": "Zmiany w prawie łowieckim",
    "explain": "Obywatelski projekt zmienia Prawo łowieckie, by zwiększyć bezpieczeństwo polowań, udział społeczeństwa w decyzjach o gospodarce łowieckiej i kontrolę organów ochrony przyrody. Autorzy wskazują, że obecny model opiera się na silnej pozycji Polskiego Związku Łowieckiego i ma ograniczoną kontrolę zewnętrzną. Głosowano nad wnioskiem o odrzucenie projektu: Tak oznacza, że projekt ma iść dalej."
+  },
+  {
+   "id": "70-42",
+   "q": "Czy umarzać po ugodzie sprawy dotyczące mienia do 50 tys. zł (nie 20 tys.), ale nie częściej niż raz na 5 lat i z wpisem do rejestru karnego?",
+   "short": "Umorzenie po ugodzie: nowe zasady",
+   "explain": "Projekt wprowadza umorzenie sprawy po wykonanej ugodzie z pokrzywdzonym, m.in. przy przestępstwach przeciwko mieniu bez przemocy do 20 tys. zł. Poprawka podnosi ten limit do 50 tys. zł, wyklucza ponowne takie umorzenie, jeśli w ciągu 5 lat przed czynem już je zastosowano, i nakazuje odnotowywać je w Krajowym Rejestrze Karnym przez 5 lat. \"Tak\" = za wszystkimi tymi zmianami.",
+   "by": "Rozwój Plus",
+   "text": "tytułowi ustawy nadać brzmienie: „o zmianie ustawy – Kodeks postępowania karnego oraz niektórych innych ustaw”; w art. 1 w pkt 1, w art. 11a w § 1 wyrazy „20 000 złotych” zastąpić wyrazami „50 000 złotych”; w art. 1 w pkt 1, w art. 11c dotychczasową treść oznaczyć jako § 1 i dodać § 2 w brzmieniu: „§ 2. Przepisów art. 11a i art. 11b nie stosuje się wobec podejrzanego, wobec którego w okresie 5 lat przed popełnieniem czynu prawomocnie umorzono postępowanie na podstawie jednego z tych przepisów.”; po art. 2 dodać art. 2a w brzmieniu: „Art. 2a. W ustawie z dnia 24 maja 2000 r. o Krajowym Rejestrze Karnym (Dz. U. z 2024 r. poz. 276, z późn. zm.) wprowadza się następujące zmiany: 1) w art. 1 w ust. 2 po pkt 2 dodaje się pkt 2a w brzmieniu: „2a) wobec których prawomocnie umorzono postępowanie na podstawie art. 11a lub art. 11b ustawy z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego;”;…"
+  },
+  {
+   "id": "70-44",
+   "q": "Czy przy wyroku po porozumieniu z oskarżonym odebrać sądowi możliwość rezygnacji z obowiązkowego zaostrzenia kary?",
+   "short": "Obowiązkowe zaostrzenie kary",
+   "explain": "Projekt określa, z jakich ulg może skorzystać sąd, gdy uwzględnia wniosek o wyrok bez pełnego procesu, i pozwala mu m.in. odstąpić od obowiązkowego nadzwyczajnego obostrzenia kary. Poprawka usuwa tę możliwość, także przy dobrowolnym poddaniu się karze na rozprawie, gdzie sąd mógłby nadal nadzwyczajnie złagodzić karę. \"Tak\" = za poprawką.",
+   "by": "Rozwój Plus",
+   "text": "w art. 1 w pkt 7, w art. 343c: a) § 2 nadać brzmienie: „§ 2. Uwzględniając wniosek, o którym mowa w art. 335 albo art. 338a, sąd może także: 1) zastosować nadzwyczajne złagodzenie kary; 2) odstąpić od wymierzenia kary za przestępstwo zagrożone karą pozbawienia wolności nieprzekraczającą 5 lat; 3) warunkowo zawiesić wykonanie orzeczonej kary pozbawienia wolności lub kary łącznej pozbawienia wolności do lat 5 na okres próby do lat 10.”, b) § 3 nadać brzmienie: „§ 3. Uwzględniając wniosek, o którym mowa w art. 387, sąd może zastosować nadzwyczajne złagodzenie kary.”;"
+  },
+  {
+   "id": "70-54",
+   "q": "Czy KNF powinna móc używać informacji otrzymanych na podstawie przepisów o praniu pieniędzy także do nadzoru nad rynkiem finansowym?",
+   "short": "Szersze użycie informacji przez KNF",
+   "explain": "Ustawa zmienia przepisy o przeciwdziałaniu praniu pieniędzy i finansowaniu terroryzmu. Poprawka Senatu pozwala Komisji Nadzoru Finansowego wykorzystywać określone informacje udostępnione jej na podstawie tych przepisów również do nadzoru nad rynkiem finansowym. Zmienia też w Ordynacji podatkowej przepisy o wzorze i elektronicznym sposobie przekazywania pewnych informacji. \"Tak\" = za poprawką.",
+   "by": null,
+   "text": "w tytule ustawy po wyrazach „finansowaniu terroryzmu” dodaje się wyrazy „oraz niektórych innych ustaw”; dodaje się art. 1a w brzmieniu: „Art. 1a. W ustawie z dnia 29 sierpnia 1997 r. – Ordynacja podatkowa (Dz. U. z 2026 r. poz. 622, z późn. zm.) w art. 84a w § 2 pkt 1 i 2 otrzymują brzmienie: „1) według wzoru informacji udostępnionego na podstawie art. 71j ustawy z dnia 1 marca 2018 r. o przeciwdziałaniu praniu pieniędzy oraz finansowaniu terroryzmu (Dz. U. z 2025 r. poz. 644 i 1669 oraz z 2026 r. poz. 875, 1206 i …), przy czym przepis art. 72 ust. 6 tej ustawy stosuje się odpowiednio; 2) za pomocą środków komunikacji elektronicznej przy wykorzystaniu systemu teleinformatycznego służącego przeciwdziałaniu praniu pieniędzy i finansowaniu terroryzmu;”.”; dodaje się art. 1b w brzmieniu: „Art. 1b. W ustawie z dnia 21 lipca 2006 r. o nadzorze nad rynkiem finansowym (Dz. U. z 2026 r. poz.…"
+  },
+  {
+   "id": "70-56",
+   "q": "Czy przedstawiciel ustawowy osoby bez pełnej zdolności do czynności prawnych ma wykazać umocowanie, gdy wnosi o ukrycie jej danych w rejestrze firm?",
+   "short": "Ukrycie danych przez przedstawiciela",
+   "explain": "Ustawa pozwala wnioskować o wyłączenie dostępu do danych w Centralnym Rejestrze Beneficjentów Rzeczywistych (osób faktycznie kontrolujących firmy), m.in. gdy beneficjent nie ma pełnej zdolności do czynności prawnych. Poprawka Senatu określa, jak ma wtedy działać przedstawiciel ustawowy: podaje dane do uwierzytelnienia i dołącza elektroniczny dokument potwierdzający umocowanie, chyba że informacja o nim jest w rejestrach dostępnych dla organu. Jeśli wyznaczy inną osobę do złożenia wniosku, sam podpisuje dokument o jej wyznaczeniu. \"Tak\" oznacza poparcie poprawki.",
+   "by": null,
+   "text": "w art. 1 w pkt 12, w art. 61c: a) w ust. 2 dodaje się pkt 1a w brzmieniu: „1a) dane niezbędne do uwierzytelnienia przedstawiciela ustawowego beneficjenta rzeczywistego w przypadku, o którym mowa w ust. 1 pkt 2;”, b) dodaje się ust. 2a w brzmieniu: „2a. W przypadku gdy wniosek, o którym mowa w ust. 1, składa osoba, o której mowa w ust. 2 pkt 1a, dołącza się dokument w postaci elektronicznej, potwierdzający jej umocowanie do działania w imieniu beneficjenta rzeczywistego, chyba że informacja o tym umocowaniu jest zawarta w rejestrach, do których organ właściwy w sprawach Rejestru ma dostęp drogą elektroniczną.”, c) ust. 3 otrzymuje brzmienie: „3. W przypadku gdy wniosek, o którym mowa w ust. 1, składa osoba, o której mowa w ust. 2 pkt 2, dołącza się dokument w postaci elektronicznej, potwierdzający wyznaczenie tej osoby, opatrzony podpisem elektronicznym: 1) beneficjenta rzeczywistego, w…"
+  },
+  {
+   "id": "70-66",
+   "q": "Czy wojsko powinno móc kupować drony i środki do ich zwalczania z szerszymi wyjątkami od prawa zamówień publicznych?",
+   "short": "Łatwiejsze zakupy dronów",
+   "explain": "Ustawa dotyczy głównie Żandarmerii Wojskowej, a poprawka Senatu dodaje zmiany w przepisach o inwestycjach obronnych. Wyłącza stosowanie Prawa zamówień publicznych przy określonych zakupach dronów, powiązanych z nimi systemów i środków ich zwalczania, na wskazanych warunkach. Pozwala też ministrowi obrony zgodzić się na pominięcie przepisów o ocenie zgodności wybranego sprzętu wojskowego. \"Tak\" = za poprawką.",
+   "by": null,
+   "text": "dodaje się art. 7a w brzmieniu: „Art. 7a. W ustawie z dnia 25 lipca 2025 r. o szczególnych zasadach przygotowania i realizacji strategicznych inwestycji w zakresie potrzeb obronności państwa lub kluczowych inwestycji w zakresie potrzeb obronności państwa lub bezpieczeństwa publicznego oraz ustanawiania stref ochronnych terenów zamkniętych (Dz. U. poz. 1080 oraz z 2026 r. poz. 864) w art. 2: 1) ust. 5 otrzymuje brzmienie: „5. Do zamówień udzielanych przez jednostki organizacyjne podległe Ministrowi Obrony Narodowej lub przez niego nadzorowane, związanych z zakupem bezzałogowych statków powietrznych i bezzałogowych systemów uzbrojenia oraz środków zwalczania bezzałogowych statków powietrznych i środków zwalczania bezzałogowych systemów uzbrojenia, które zostały przetestowane w Siłach Zbrojnych Rzeczypospolitej Polskiej i otrzymały pozytywną rekomendację w wyniku tych testów – jeżeli…"
+  },
+  {
+   "id": "70-69",
+   "q": "Czy należności Skarbu Państwa ściągać z majątku zamrożonego krajowymi sankcjami bez stosowania przepisów o jego zwalnianiu?",
+   "short": "Egzekucja z zamrożonego majątku",
+   "explain": "Ustawa porządkuje zasady stosowania sankcji, w tym zamrażania pieniędzy i majątku osób oraz podmiotów z krajowej listy. Poprawka Senatu pozwala egzekwować i zabezpieczać z takiego majątku należności Skarbu Państwa bez stosowania przepisów o jego zwalnianiu, z obowiązkiem zawiadomienia Szefa Krajowej Administracji Skarbowej. Obejmuje to także majątek zamrożony przed wejściem ustawy w życie. \"Tak\" = za poprawką.",
+   "by": null,
+   "text": "dodaje się art. 10a w brzmieniu: „Art. 10a. W przypadku zastosowania krajowego środka ograniczającego, o którym mowa w art. 6 ust. 1 pkt 1 lub 2, do egzekucji oraz zabezpieczenia należności Skarbu Państwa z zamrożonych środków finansowych lub zasobów gospodarczych nie stosuje się przepisów regulujących zwalnianie tych środków lub zasobów. Organ egzekucyjny zawiadamia Szefa Krajowej Administracji Skarbowej o wysokości wyegzekwowanych lub zabezpieczonych należności z zamrożonych środków finansowych lub zasobów gospodarczych.”; w art. 86 w pkt 3, w art. 5 po wyrazach „art. 10,” dodaje się wyrazy „art. 10a,”; dodaje się art. 92a w brzmieniu: „Art. 92a. Przepis art. 10a stosuje się do środków finansowych, funduszy i zasobów gospodarczych objętych środkami, o których mowa w art. 1 pkt 1 i 2 ustawy zmienianej w art. 86, przed dniem wejścia w życie niniejszej ustawy.”."
+  },
+  {
+   "id": "70-71",
+   "q": "Czy doprecyzować w ustawie o sankcjach, jak pracownicy firm objętych krajowymi sankcjami mają ubiegać się o zaległe należności z państwowego funduszu?",
+   "short": "Należności pracowników firm z sankcjami",
+   "explain": "Projekt porządkuje zasady stosowania sankcji i przewiduje, że pracownicy firm objętych krajowymi środkami ograniczającymi mogą dostać z Funduszu świadczenia na zaległe należności. Poprawka Senatu m.in. określa dane i dokumenty wymagane we wnioskach oraz nakłada na pracodawcę obowiązek dołączenia do jego wniosku zbiorczego wykazu niewypłaconych należności z danymi pracowników. \"Tak\" oznacza poparcie tej poprawki.",
+   "by": null,
+   "text": "w art. 34 w ust. 2 we wprowadzeniu do wyliczenia po wyrazie „świadczeń” dodaje się wyrazy „na zaspokojenie należności pracowniczych”; w art. 36: a) w ust. 1 w zdaniu drugim po wyrazie „oświadczenia” dodaje się wyrazy „i dokumenty”, b) dodaje się ust. 1a w brzmieniu: „1a. Do wniosku, o którym mowa w art. 34 ust. 1, pracodawca dołącza zbiorczy wykaz niezaspokojonych należności pracowniczych, określając osoby uprawnione, oraz tytuły i wysokość należności pracowniczych wnioskowanych do zaspokojenia ze środków Funduszu. Zbiorczy wykaz obejmuje: 1) dane pracowników: nazwisko, imię, numer PESEL, a w razie gdy nie nadano numeru PESEL – rodzaj, serię i numer dokumentu potwierdzającego tożsamość i adres zamieszkania; 2) niezaspokojone należności pracownicze z okresów poprzedzających dzień złożenia tego wniosku.”, c) ust. 2 otrzymuje brzmienie: „2. Osoba uprawniona może złożyć wniosek o przyznanie…"
   }
  ],
  "stances": {

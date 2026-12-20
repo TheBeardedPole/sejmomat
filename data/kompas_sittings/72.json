@@ -1,0 +1,883 @@
+{
+ "sitting": 72,
+ "dates": [
+  "2026-12-17",
+  "2026-12-18"
+ ],
+ "model": "Claude Sonnet 5.5",
+ "date": "2026-12-20",
+ "questions": [
+  {
+   "id": "72-7",
+   "q": "Czy przedłużyć obowiązujące programy ochrony powietrza maksymalnie do końca 2028 r., zamiast od razu przyjmować nowe?",
+   "short": "Dłuższe programy ochrony powietrza",
+   "explain": "Ustawa przedłuża obecne programy ochrony powietrza do czasu przyjęcia nowych lub osiągnięcia wymaganych poziomów zanieczyszczeń, nie dłużej niż do 31 grudnia 2028 r., i pozwala kontynuować długoterminowe działania naprawcze. \"Tak\" oznacza poparcie ustawy. Autorzy wskazują, że nowe programy w związku z unijną dyrektywą obowiązywałyby tylko 2 lata, a ich przygotowanie byłoby kosztowne bez realnych korzyści."
+  },
+  {
+   "id": "72-13",
+   "q": "Czy przyjąć polskie przepisy wykonujące unijny zakaz sprzedaży i eksportu towarów, których produkcja powoduje wylesianie?",
+   "short": "Zakaz towarów z wylesiania",
+   "explain": "Ustawa wiąże się ze stosowaniem unijnego rozporządzenia EUDR, które obejmuje m.in. bydło, kakao, kawę, soję, drewno, kauczuk i olej palmowy oraz wymaga od firm sprawdzania i dokumentowania pochodzenia towarów. \"Tak\" oznacza poparcie ustawy. Autorzy uzasadniają ją ochroną lasów oraz ochroną europejskich producentów przed nieuczciwą konkurencją z krajów o niższych standardach."
+  },
+  {
+   "id": "72-14",
+   "q": "Czy rozszerzyć zbieranie i udostępnianie cyfrowych danych o ruchu drogowym, bezpieczeństwie na drogach i podróżach?",
+   "short": "Cyfrowe dane o drogach",
+   "explain": "Ustawa wdraża unijne przepisy o inteligentnych systemach transportowych: reguluje pozyskiwanie danych o bezpieczeństwie ruchu, prowadzenie przez GDDKiA krajowego punktu dostępu do danych i informowanie kierowców co najmniej na głównych europejskich trasach (sieć TEN-T). \"Tak\" oznacza poparcie ustawy. Autorzy wskazują, że brakuje zsynchronizowanych usług i jednolitych danych do odczytu maszynowego."
+  },
+  {
+   "id": "72-33",
+   "q": "Czy zabrać 5 mln zł Kancelarii Prezydenta i przeznaczyć je na Bibliotekę Narodową (budżet na 2027 r.)?",
+   "short": "5 mln zł dla Biblioteki Narodowej",
+   "explain": "Projekt budżetu na 2027 r. ustala dochody i wydatki państwa, w tym środki dla Kancelarii Prezydenta i Biblioteki Narodowej. Poprawka Senatu zmniejsza wydatki bieżące Kancelarii o 5 mln zł i o tyle zwiększa dotację dla Biblioteki Narodowej. \"Tak\" oznacza poparcie poprawki.",
+   "by": null,
+   "text": "a) w art. 1 w ust. 4 zwiększa się limit wydatków organów i jednostek o 5.000 tys. zł, b) w załączniku nr 2 w tabeli 3: – w części 01 Kancelaria Prezydenta RP w rozdziale 75101 – Urzędy naczelnych organów władzy państwowej, kontroli i ochrony prawa, zmniejsza się wydatki bieżące o 5.000 tys. zł, – w części 24 Kultura i ochrona dziedzictwa narodowego w rozdziale 92116 – Biblioteki, zwiększa się transfery bieżące o 5.000 tys. zł, c) w załączniku nr 8 w tabeli 1 w części 24 Kultura i ochrona dziedzictwa narodowego w rozdziale 92116 (Biblioteka Narodowa w Warszawie), zwiększa się kwotę dotacji o 5.000 tys. zł, d) w załączniku nr 9 w tabeli 2 w poz. 1 w tiret drugim, zwiększa się kwotę dotacji o 5.000 tys. zł;"
+  },
+  {
+   "id": "72-37",
+   "q": "Czy zabrać 10 mln zł Instytutowi Pamięci Narodowej i przeznaczyć je na centra kultury i sztuki (budżet na 2027 r.)?",
+   "short": "10 mln zł z IPN na kulturę",
+   "explain": "Projekt budżetu na 2027 r. ustala dochody i wydatki państwa, w tym środki dla IPN i na kulturę. Poprawka Senatu zmniejsza wydatki majątkowe IPN o 10 mln zł i o tyle zwiększa dotacje dla centrów kultury i sztuki. \"Tak\" oznacza poparcie poprawki.",
+   "by": null,
+   "text": "a) w art. 1 w ust. 4 zwiększa się limit wydatków organów i jednostek o 10.000 tys. zł, b) w załączniku nr 2 w tabeli 3: – w części 13 Instytut Pamięci Narodowej – Komisja Ścigania Zbrodni przeciwko Narodowi Polskiemu w rozdziale 75101 – Urzędy naczelnych organów władzy państwowej, kontroli i ochrony prawa, zmniejsza się wydatki majątkowe o 10.000 tys. zł, – w części 24 Kultura i ochrona dziedzictwa narodowego w rozdziale 92113 – Centra kultury i sztuki, zwiększa się transfery bieżące o 10.000 tys. zł, c) w załączniku nr 8 w tabeli 1 w części 24 Kultura i ochrona dziedzictwa narodowego w rozdziale 92113 (Centra kultury i sztuki), zwiększa się kwotę dotacji o 10.000 tys. zł, d) w załączniku nr 9 w tabeli 2 w poz. 1 w tiret drugim, zwiększa się kwotę dotacji o 10.000 tys. zł;"
+  },
+  {
+   "id": "72-40",
+   "q": "Czy przesunąć 20,3 mln zł z sądów powszechnych do prokuratury, głównie na wynagrodzenia (budżet na 2027 r.)?",
+   "short": "20,3 mln zł dla prokuratury",
+   "explain": "Projekt budżetu na 2027 r. ustala dochody i wydatki państwa, w tym środki dla sądów i prokuratury. Poprawka Senatu zmniejsza wydatki bieżące sądownictwa powszechnego o ok. 20,3 mln zł i o tyle zwiększa wydatki prokuratury, w tym wynagrodzenia o ok. 17 mln zł. \"Tak\" oznacza poparcie poprawki.",
+   "by": null,
+   "text": "a) w art. 1 w ust. 4 zwiększa się limit wydatków organów i jednostek o 20.344 tys. zł, b) w załączniku nr 2 w tabeli 3: – w części 15/01 Ministerstwo Sprawiedliwości w rozdziale 75502 – Jednostki sądownictwa powszechnego, zmniejsza się wydatki bieżące o 20.344 tys. zł, – w części 88 Powszechne jednostki organizacyjne prokuratury w rozdziale 75505 – Jednostki powszechne prokuratury, zwiększa się wydatki bieżące o 20.344 tys. zł, c) w załączniku nr 6 w tabeli 2 w części 88 Powszechne jednostki organizacyjne prokuratury w dziale 755 – Wymiar sprawiedliwości, zwiększa się wynagrodzenia o 17.004 tys. zł;"
+  },
+  {
+   "id": "72-45",
+   "q": "Czy zabrać ok. 3 mln zł Kancelarii Prezydenta i przeznaczyć je na Krajową Radę Sądownictwa (budżet na 2027 r.)?",
+   "short": "3 mln zł dla KRS",
+   "explain": "Projekt budżetu na 2027 r. ustala dochody i wydatki państwa, w tym środki dla Kancelarii Prezydenta i Krajowej Rady Sądownictwa (KRS). Poprawka Senatu przenosi ok. 3 mln zł z Kancelarii Prezydenta do KRS, na wydatki bieżące, majątkowe i świadczenia dla osób fizycznych. \"Tak\" oznacza poparcie poprawki.",
+   "by": null,
+   "text": "w załączniku nr 2 w tabeli 3: a) w części 01 Kancelaria Prezydenta RP w rozdziale 75101 – Urzędy naczelnych organów władzy państwowej, kontroli i ochrony prawa, zmniejsza się wydatki bieżące o 1.962 tys. zł oraz wydatki majątkowe o 1.000 tys. zł, b) w części 52 Krajowa Rada Sądownictwa w rozdziale 75104 – Krajowa Rada Sądownictwa, zwiększa się świadczenia na rzecz osób fizycznych o 6 tys. zł, wydatki bieżące o 2.356 tys. zł oraz wydatki majątkowe o 600 tys. zł;"
+  },
+  {
+   "id": "72-50",
+   "q": "Czy ułatwić i obniżyć koszty pozyskiwania przez firmy pieniędzy na giełdzie i rynku kapitałowym?",
+   "short": "Łatwiejsze pozyskiwanie kapitału",
+   "explain": "Ustawa wdraża unijne przepisy mające ograniczyć koszty i formalności przy pozyskiwaniu kapitału na rynku publicznym, zwłaszcza przez małe i średnie firmy, i rezygnuje z niektórych krajowych wymogów niewynikających z prawa UE. \"Tak\" oznacza poparcie ustawy. Autorzy wskazują, że wejście na giełdę uchodzi za zbyt kosztowne i złożone."
+  },
+  {
+   "id": "72-51",
+   "q": "Czy wprowadzić unijne zasady udzielania pożyczek przez alternatywne fundusze inwestycyjne i zarządzania płynnością funduszy?",
+   "short": "Nowe zasady dla funduszy inwestycyjnych",
+   "explain": "Ustawa wdraża unijną dyrektywę: reguluje udzielanie pożyczek przez alternatywne fundusze, daje funduszom narzędzia zarządzania płynnością i wzmacnia nadzór nad zlecaniem ich zadań innym podmiotom. \"Tak\" oznacza poparcie ustawy. Autorzy uzasadniają ją większą ochroną inwestorów i stabilnością rynków finansowych."
+  },
+  {
+   "id": "72-53",
+   "q": "Czy przyjąć przepisy o udziale Polski w ETIAS, unijnym systemie zezwoleń na podróż dla cudzoziemców zwolnionych z wiz?",
+   "short": "Unijne zezwolenia na podróż ETIAS",
+   "explain": "Ustawa określa, które polskie organy obsługują ETIAS, kto ma dostęp do jego danych i jak przebiega postępowanie odwoławcze. \"Tak\" oznacza poparcie ustawy. Autorzy wskazują, że jest ona potrzebna do pełnego stosowania unijnego rozporządzenia, a system ma wykrywać zagrożenia dla bezpieczeństwa, ryzyko nielegalnej imigracji i ryzyko epidemiczne."
+  },
+  {
+   "id": "72-52",
+   "q": "Czy prokuratura, sądy i służby, w tym specjalne, powinny mieć dostęp do danych z systemu ETIAS przy wykonywaniu swoich ustawowych zadań?",
+   "short": "Szerszy dostęp do danych ETIAS",
+   "explain": "Projekt wskazuje organy z dostępem do danych ETIAS, czyli unijnego systemu zezwoleń na podróż dla cudzoziemców zwolnionych z wiz, w zakresie zadań dotyczących cudzoziemców. Poprawka dodaje punkt przyznający takie uprawnienie do realizacji ustawowych zadań m.in. prokuratorowi, sądowi, Policji, Straży Granicznej, ABW, CBA, wywiadowi, kontrwywiadowi wojskowemu i Żandarmerii Wojskowej. \"Tak\" oznacza poparcie poprawki.",
+   "by": "PiS",
+   "text": "W art. 3 w ust. I w pkt 6 kropkę zastąpić średnikiem i dodać pkt 7 w brzmieniu: „7) realizacji swoich ustawowych zadań – przysługuje prokuratorowi, sądowi, Policji, Straży Granicznej, Krajowej Administracji Skarbowej, Agencji Bezpieczeństwa Wewnętrznego, Agencji Wywiadu, Centralnemu Biuru Antykorupcyjnemu, Służbie Ochrony Państwa, Służbie Kontrwywiadu Wojskowego, Służbie Wywiadu Wojskowego, wojewodzie, Żandarmerii Wojskowej.”."
+  },
+  {
+   "id": "72-64",
+   "q": "Czy utworzyć Krajowy Rejestr Mediatorów i wprowadzić jednolite wymagania oraz szkolenia dla mediatorów sądowych?",
+   "short": "Rejestr i standardy dla mediatorów",
+   "explain": "Ustawa tworzy elektroniczny Krajowy Rejestr Mediatorów, określa warunki, jakie musi spełniać mediator sądowy, oraz ujednolica programy szkoleń i zasady działania instytucji szkolących. \"Tak\" oznacza poparcie ustawy. Autorzy uzasadniają ją potrzebą podniesienia jakości mediacji, przejrzystości i zaufania do niej."
+  },
+  {
+   "id": "72-54",
+   "q": "Czy firma chcąca szkolić mediatorów sądowych ma dołączać do wniosku o wpis do rejestru m.in. dokumenty o kadrze, program i regulamin szkolenia?",
+   "short": "Załączniki od szkolących mediatorów",
+   "explain": "Projekt o mediatorach sądowych określa, co zawiera wniosek podmiotu szkolącego o wpis do Krajowego Rejestru Mediatorów, w tym m.in. program szkolenia i oświadczenie o spełnianiu warunków. Poprawka przenosi część wymagań do załączników: dokumenty potwierdzające kwalifikacje kadry, program i regulamin szkolenia oraz oświadczenie składane pod rygorem odpowiedzialności karnej. \"Tak\" oznacza poparcie poprawki.",
+   "by": "KO",
+   "text": "w art. 11: a) w ust. 2 skreślić pkt 8–11, b) po ust. 2 dodać ust. 2a i 2b w brzmieniu: „2a. Do wniosku dołącza się: 1) dokumenty potwierdzające kwalifikacje zespołu specjalistów przewidzianych do prowadzenia zajęć teoretycznych i praktycznych w ramach szkoleń bazowych lub szkoleń specjalizacyjnych, ze wskazaniem posiadanych przez osoby wchodzące w jego skład tytułów zawodowych, specjalizacji, stopni naukowych, stopni w zakresie sztuki lub tytułów profesora; 2) program szkolenia bazowego lub szkolenia specjalizacyjnego; 3) regulamin organizacyjny szkolenia bazowego lub szkolenia specjalizacyjnego; 4) oświadczenie o spełnianiu warunków, o których mowa w art. 10. 2b. Oświadczenie, o którym mowa w ust. 2a pkt 4, składa się pod rygorem odpowiedzialności karnej za złożenie fałszywego oświadczenia. Osoba uprawniona do reprezentowania podmiotu albo jego pełnomocnik jest obowiązana do zawarcia w…"
+  },
+  {
+   "id": "72-74",
+   "q": "Czy przyjąć przepisy potrzebne do wprowadzenia europejskiego portfela tożsamości cyfrowej, dającego dostęp do usług w całej UE?",
+   "short": "Europejski portfel tożsamości cyfrowej",
+   "explain": "Ustawa dostosowuje polskie prawo do unijnych przepisów o identyfikacji elektronicznej, w tym o portfelu tożsamości cyfrowej dla osób i firm. \"Tak\" oznacza poparcie ustawy. Autorzy wskazują, że portfel ma umożliwić bezpieczny dostęp do usług publicznych i prywatnych, także za granicą, oraz dać użytkownikom kontrolę nad ich danymi."
+  },
+  {
+   "id": "72-65",
+   "q": "Czy zakazać profilowania użytkowników e-identyfikacji na podstawie danych z nowej usługi wglądu, poza celami bezpieczeństwa i obowiązkami prawnymi?",
+   "short": "Zakaz profilowania użytkowników e-identyfikacji",
+   "explain": "Projekt o identyfikacji elektronicznej przewiduje usługę, w której użytkownik po uwierzytelnieniu może sprawdzić dotyczące go dane i pobrać dokument, który je zawiera. Poprawka zakazuje wykorzystywania tych danych do profilowania w celach innych niż bezpieczeństwo identyfikacji elektronicznej, chyba że takie przetwarzanie nakazują odrębne przepisy. \"Tak\" oznacza poparcie poprawki.",
+   "by": "PiS",
+   "text": "w art. 1 w pkt 13 w art. 21aa dodać ust. 5 w brzmieniu: „5. Zabrania się wykorzystywania danych, o których mowa w ust. 2, do profilowania użytkowników w celach innych niż zapewnienie bezpieczeństwa identyfikacji elektronicznej, chyba że obowiązek takiego przetwarzania wynika z odrębnych przepisów prawa.”;"
+  },
+  {
+   "id": "72-66",
+   "q": "Czy dane w centralnym systemie dopasowywania tożsamości mają służyć tylko temu celowi i bezpieczeństwu, a dostęp do nich być rejestrowany?",
+   "short": "Ochrona danych przy dopasowywaniu tożsamości",
+   "explain": "Projekt o identyfikacji elektronicznej dotyczy m.in. dopasowywania tożsamości osób korzystających w polskich usługach z zagranicznych środków identyfikacji. Poprawka nakazuje ministrowi ds. informatyzacji rejestrować dostęp do danych w systemie scentralizowanym i chronić je przed nieuprawnionym dostępem. Ogranicza też ich użycie do dopasowywania tożsamości i bezpieczeństwa tego procesu, chyba że odrębne przepisy wymagają inaczej; \"Tak\" oznacza poparcie poprawki.",
+   "by": "PiS",
+   "text": "w art. 1 w pkt 15 w art. 22a dodać ust. 10 i 11 w brzmieniu: „10. Minister właściwy do spraw informatyzacji zapewnia rejestrowanie operacji dostępu do danych osobowych przetwarzanych w systemie scentralizowanym oraz ochronę tych danych przed nieuprawnionym dostępem. 11. Dane osobowe przetwarzane w systemie scentralizowanym mogą być wykorzystywane wyłącznie w celach związanych z dopasowywaniem tożsamości i zapewnieniem bezpieczeństwa tego procesu, chyba że obowiązek ich przetwarzania wynika z odrębnych przepisów prawa.”;"
+  },
+  {
+   "id": "72-67",
+   "q": "Czy państwowy europejski portfel tożsamości cyfrowej powinien przechodzić niezależny audyt bezpieczeństwa co najmniej raz w roku?",
+   "short": "Coroczny audyt portfela cyfrowego",
+   "explain": "Projekt wdraża unijne przepisy o europejskim portfelu tożsamości cyfrowej. Poprawka nakazuje ministrowi cyfryzacji co najmniej raz na 12 miesięcy zlecać audyt bezpieczeństwa portfela podmiotowi niezależnemu od tych, którzy go tworzą i utrzymują, oraz publikować podsumowanie wyników i informację o realizacji zaleceń, bez danych mogących zagrozić bezpieczeństwu. \"Tak\" oznacza poparcie poprawki.",
+   "by": "PiS",
+   "text": "w art. 1 w pkt 15 w art. 22k dotychczasową treść oznaczyć jako ust. 1 i dodać ust. 2–4 w brzmieniu: „2. Minister właściwy do spraw informatyzacji zapewnia, nie rzadziej niż raz na 12 miesięcy, przeprowadzenie niezależnego audytu bezpieczeństwa europejskiego portfela tożsamości cyfrowej zapewnianego przez tego ministra. 3. Audyt przeprowadza podmiot niezależny organizacyjnie od podmiotu odpowiedzialnego za projektowanie, rozwój i utrzymanie europejskiego portfela tożsamości cyfrowej, nieuczestniczący w realizacji tych zadań. 4. Minister właściwy do spraw informatyzacji udostępnia w Biuletynie Informacji Publicznej podsumowanie wyników audytu oraz informację o realizacji zaleceń pokontrolnych, z wyłączeniem informacji, których ujawnienie mogłoby zagrozić bezpieczeństwu państwa, użytkowników lub europejskiego portfela tożsamości cyfrowej .”;"
+  },
+  {
+   "id": "72-69",
+   "q": "Czy instytucje publiczne powinny umożliwiać korzystanie ze swoich usług także osobom, które nie używają europejskiego portfela tożsamości cyfrowej?",
+   "short": "Usługi publiczne bez portfela cyfrowego",
+   "explain": "Projekt wdraża unijne przepisy o europejskim portfelu tożsamości cyfrowej. Poprawka dodaje, że podmioty publiczne świadczące usługi wymagające identyfikacji muszą zapewnić osobom niekorzystającym z portfela inne sposoby identyfikacji przewidziane prawem. \"Tak\" oznacza poparcie poprawki.",
+   "by": "PiS",
+   "text": "w art. 7 w pkt 4 w art. 14a dodać ust. 9 w brzmieniu: „9. Podmioty publiczne świadczące usługi wymagające identyfikacji użytkownika zapewniają osobom niekorzystającym z europejskiego portfela tożsamości cyfrowej możliwość korzystania z tych usług przy zastosowaniu innych sposobów identyfikacji przewidzianych przepisami prawa.”;"
+  },
+  {
+   "id": "72-70",
+   "q": "Czy europejski portfel tożsamości cyfrowej powinien obowiązkowo działać w aplikacji mObywatel, bez konieczności instalowania osobnej aplikacji?",
+   "short": "Portfel cyfrowy w mObywatelu",
+   "explain": "Projekt wdraża unijne przepisy o europejskim portfelu tożsamości cyfrowej i dopuszcza udostępnianie go razem z mObywatelem w jednym rozwiązaniu. Poprawka wymaga włączenia portfela do mObywatela jako wyodrębnionego modułu, najpóźniej 3 miesiące po certyfikacji takiego rozwiązania, a do tego czasu pozwala na osobną aplikację. Minister miałby też przedstawić Sejmowi harmonogram prac i koszty. \"Tak\" oznacza poparcie poprawki.",
+   "by": "Rozwój Plus",
+   "text": "w art. 7 w pkt 4 art. 14h nadać brzmienie: „Art. 14h. 1. Minister właściwy do spraw informatyzacji zapewnia dostęp do europejskiego portfela tożsamości cyfrowej w aplikacji mObywatel, w sposób umożliwiający korzystanie z jego funkcjonalności bez konieczności instalowania lub uruchamiania odrębnej aplikacji, z zachowaniem wymagań dotyczących uwierzytelnienia określonych w art. 14b ust. 1 oraz art. 14c ust. 1, w zakresie, w jakim przepisy te mają zastosowanie. 2. Europejski portfel tożsamości cyfrowej udostępnia się w aplikacji mObywatel w postaci technicznie wyodrębnionego modułu, z zapewnieniem logicznego oddzielenia danych przetwarzanych w związku z funkcjonowaniem tego portfela od danych przetwarzanych w związku z pozostałymi usługami aplikacji mObywatel oraz z zachowaniem wymagań bezpieczeństwa i ochrony danych wynikających z rozporządzenia 910/2014. 3. Minister właściwy do spraw…"
+  },
+  {
+   "id": "72-75",
+   "q": "Czy przepisy o ochronie dzieci przed pornografią powinny objąć publiczne kanały i grupy w komunikatorach, bez monitorowania prywatnej korespondencji?",
+   "short": "Publiczne kanały w komunikatorach",
+   "explain": "Projekt ustawy o ochronie małoletnich przed pornografią w internecie wyłącza ze swojego zakresu dostawców usług komunikacji interpersonalnej. Poprawka przewiduje, że wyłączenie nie obejmuje wydzielonych funkcji publicznego udostępniania treści, np. publicznych kanałów i grup. Zastrzega też, że ustawa nie może być podstawą monitorowania prywatnej korespondencji ani osłabiania jej szyfrowania. \"Tak\" oznacza poparcie poprawki.",
+   "by": "PiS",
+   "text": "w art. 1 po ust. 3 dodać ust. 4 w brzmieniu: „4. Wyłączenie, o którym mowa w ust. 3, nie obejmuje wyodrębnionych funkcjonalności usługi służących publicznemu udostępnianiu treści nieoznaczonemu kręgowi odbiorców, w szczególności publicznych kanałów i grup. Przepisy ustawy nie mogą stanowić podstawy do monitorowania prywatnej korespondencji ani nakładania obowiązku osłabiania mechanizmów jej szyfrowania.”;"
+  },
+  {
+   "id": "72-76",
+   "q": "Czy ustawa o ochronie dzieci przed pornografią w internecie powinna zawierać definicję treści pornograficznych, obejmującą też obrazy sztucznie wytworzone?",
+   "short": "Definicja treści pornograficznych",
+   "explain": "Projekt nakłada na dostawców usług internetowych obowiązki mające ograniczyć dostęp małoletnich do pornografii. Poprawka dodaje definicję: to wizualne treści, rzeczywiste, symulowane, wytworzone lub przetworzone, przedstawiające m.in. stosunek płciowy, masturbację lub eksponowanie narządów płciowych w celu pobudzenia seksualnego. \"Tak\" oznacza poparcie poprawki.",
+   "by": "Rozwój Plus",
+   "text": "w art. 2 po pkt 6 dodać pkt 6a w brzmieniu: „6a) treści pornograficzne – treści przedstawiające, w jakiejkolwiek postaci wizualnej, rzeczywiste, symulowane, wytworzone lub przetworzone: a) stosunek płciowy między osobami tej samej lub odmiennej płci, b) masturbację, c) czynności seksualne z udziałem zwierzęcia, d) praktyki sadystyczne lub masochistyczne w kontekście seksualnym, e) eksponowanie narządów płciowych lub okolic łonowych w celu wywołania pobudzenia seksualnego;”;"
+  },
+  {
+   "id": "72-79",
+   "q": "Czy strony pornograficzne powinny sprawdzać wiek przed każdą nową sesją i ponownie co 3 godziny, nawet u zalogowanych użytkowników?",
+   "short": "Weryfikacja wieku przy każdej sesji",
+   "explain": "Projekt wymaga, by serwisy pornograficzne weryfikowały wiek i nie dopuszczały małoletnich. Poprawka nakazuje weryfikację przed każdą nową sesją i po każdych 3 godzinach, niezależnie od posiadania konta i wcześniejszego sprawdzenia wieku. Usuwa też przepis, który zachowuje ważność zgodnych z ustawą weryfikacji dokonanych przed jej wejściem w życie. \"Tak\" oznacza poparcie poprawki.",
+   "by": "Rozwój Plus",
+   "text": "w art. 3 po ust. 1 dodać ust. 1a–1c w brzmieniu: „la. Obowiązek, o którym mowa w ust. 1, obejmuje przeprowadzenie mechanizmu weryfikacji wieku każdorazowo przed rozpoczęciem przez usługobiorcę nowej sesji dostępu do usługi udostępniania treści pornograficznych i w trakcie trwania sesji po każdych kolejnych 3 godzinach od poprzedniej weryfikacji, w szczególności przy każdym logowaniu się do tej usługi, niezależnie od tego, czy usługobiorca posiada konto w tej usłudze oraz czy jego wiek był uprzednio weryfikowany. 1b. Uprzednie przeprowadzenie weryfikacji wieku, utworzenie konta użytkownika lub uzyskanie danych uwierzytelniających nie zwalnia usługodawcy z obowiązku ponownego przeprowadzenia weryfikacji wieku przed rozpoczęciem każdej kolejnej sesji dostępu do usługi. 1c. Usługodawca zapewnia, aby wynik weryfikacji wieku był powiązany z konkretną sesją dostępu i nie mógł stanowić podstawy…"
+  },
+  {
+   "id": "72-80",
+   "q": "Czy serwisy, gdzie pornografia pojawia się tylko ubocznie, powinny po uzyskaniu o niej wiedzy blokować ją lub pokazywać tylko zweryfikowanym dorosłym?",
+   "short": "Pornografia w innych serwisach",
+   "explain": "Projekt o ochronie małoletnich przed pornografią obejmuje też usługi, w których takie treści są udostępniane ubocznie lub incydentalnie. Poprawka przewiduje, że dostawca wiedzący o pornograficznym charakterze treści blokuje je albo udostępnia tylko osobom o potwierdzonej pełnoletności. Nie wymaga to sprawdzania wieku osób korzystających wyłącznie z innych treści ani ogólnego monitorowania informacji. \"Tak\" oznacza poparcie poprawki.",
+   "by": "PiS",
+   "text": "w art. 3 po ust. 2 dodać ust. 2a i 2b w brzmieniu: „2a. W ramach wykonania obowiązku, o którym mowa w ust. 2, usługodawca, który posiada wiedzę o pornograficznym charakterze udostępnianych treści, uniemożliwia dostęp do tych treści albo ogranicza dostęp do nich do usługobiorców, których pełnoletność została ustalona przy zastosowaniu mechanizmu weryfikacji wieku. 2b. Wykonanie obowiązku, o którym mowa w ust. 2 i 2a, nie wymaga weryfikacji wieku usługobiorców korzystających wyłącznie z treści innych niż pornograficzne ani nie ustanawia ogólnego obowiązku monitorowania przekazywanych lub przechowywanych informacji.”;"
+  },
+  {
+   "id": "72-81",
+   "q": "Czy wiek na stronach pornograficznych można byłoby potwierdzać także przez mObywatela, przekazując usługodawcy tylko informację o ukończeniu 18 lat?",
+   "short": "Weryfikacja wieku przez mObywatela",
+   "explain": "Projekt o ochronie małoletnich przed pornografią w internecie wymienia jako sposób weryfikacji wieku w szczególności poświadczenie z europejskiego portfela tożsamości cyfrowej. Poprawka dopisuje do tego przepisu usługę w aplikacji mObywatel, która przekazywałaby usługodawcy wyłącznie informację o ukończeniu 18 lat. \"Tak\" oznacza poparcie poprawki.",
+   "by": "Rozwój Plus",
+   "text": "w art. 4 ust. 2 nadać brzmienie: „2. Mechanizmem weryfikacji wieku jest w szczególności wykorzystanie: 1) elektronicznego poświadczenia atrybutu potwierdzającego wiek, udostępnianego w ramach europejskiego portfela tożsamości cyfrowej w rozumieniu art. 3 pkt 42 rozporządzenia Parlamentu Europejskiego i Rady (UE) nr 910/2014 z dnia 23 lipca 2014 r. w sprawie identyfikacji elektronicznej i usług zaufania w odniesieniu do transakcji elektronicznych na rynku wewnętrznym oraz uchylającego dyrektywę 1999/93/WE (Dz. Urz. UE L 257 z 28.08.2014, str. 73, z późn. zm.); 2) usługi udostępnionej w aplikacji mObywatel, o której mowa w ustawie z dnia 26 maja 2023 r. o aplikacji mObywatel (Dz. U. z 2026 r. poz. 1232), umożliwiającej użytkownikowi tej aplikacji przekazanie usługodawcy wyłącznie informacji o ukończeniu 18 lat.”;"
+  },
+  {
+   "id": "72-82",
+   "q": "Czy przy sprawdzaniu wieku na stronach z pornografią zakazać ujawniania tożsamości użytkownika i dać mu inną opcję niż unijny portfel cyfrowy?",
+   "short": "Prywatność przy weryfikacji wieku",
+   "explain": "Projekt o ochronie małoletnich przed pornografią w internecie przewiduje weryfikację wieku, która nie może opierać się na samej deklaracji, i wymienia m.in. europejski portfel tożsamości cyfrowej. Poprawka stanowi, że usługodawca dowiaduje się tylko, czy użytkownik ma 18 lat, dane nie mogą służyć innym celom ani być przechowywane dłużej niż to niezbędne, a portfel jest dobrowolny i musi mieć co najmniej jedną alternatywę. \"Tak\" oznacza poparcie tych zabezpieczeń.",
+   "by": "Konfederacja KP",
+   "text": "w art. 4 dodać ust. 3–5 w brzmieniu: „3. Mechanizm weryfikacji wieku zapewnia, że usługodawca uzyskuje wyłącznie informację o ukończeniu przez usługobiorcę 18 lat, bez danych umożliwiających ustalenie tożsamości usługobiorcy. 4. Usługodawca oraz podmiot przeprowadzający na jego rzecz weryfikację wieku nie przechowują danych przetwarzanych w celu weryfikacji wieku dłużej, niż jest to niezbędne do jej przeprowadzenia, i nie wykorzystują ich w innym celu, w szczególności w celu profilowania lub marketingu, ani nie udostępniają ich innym podmiotom. 5. Wykorzystanie przez usługobiorcę europejskiego portfela tożsamości cyfrowej, o którym mowa w ust. 2, jest dobrowolne. Usługodawca zapewnia usługobiorcy możliwość skorzystania z co najmniej jednego innego mechanizmu weryfikacji wieku spełniającego wymagania określone w ust. 1, 3 i 4.”;"
+  },
+  {
+   "id": "72-87",
+   "q": "Czy strony pornograficzne z rejestru blokować (a po wykreśleniu odblokowywać) w 24, a nie w 48 godzin?",
+   "short": "Blokada stron porno w 24h",
+   "explain": "Projekt ustawy o ochronie małoletnich przed pornografią w internecie zobowiązuje dostawców internetu do blokowania domen wpisanych do rejestru w ciągu 48 godzin od wpisu. Tyle samo czasu daje im na przywrócenie dostępu po wykreśleniu domeny. Poprawka skraca oba terminy do 24 godzin. \"Tak\" oznacza poparcie krótszych terminów.",
+   "by": "PiS",
+   "text": "w art. 17 w pkt 1 i 3 wyrazy „48 godzin” zastąpić wyrazami „24 godzin”;"
+  },
+  {
+   "id": "72-90",
+   "q": "Czy za łamanie przepisów chroniących dzieci przed pornografią w sieci kara pieniężna dla firm i dostawców internetu powinna być obowiązkowa?",
+   "short": "Obowiązkowe kary za naruszenia",
+   "explain": "Projekt pozwala Prezesowi UKE, gdy kontrola wykaże naruszenie obowiązków przez usługodawcę lub dostawcę internetu, nałożyć karę pieniężną, ale tego nie nakazuje. Poprawka sprawia, że Prezes UKE nakłada karę, a dodatkowo może wydać zalecenia pokontrolne. \"Tak\" oznacza poparcie obowiązkowych kar.",
+   "by": "Rozwój Plus",
+   "text": "w art. 26: a) ust. 1 i 2 nadać brzmienie: „1. Jeżeli w wyniku kontroli, o której mowa w art. 22 ust. 1, stwierdzono, że usługodawca nie spełnia obowiązku, o którym mowa w art. 3 ust. 1 albo 2, Prezes UKE: 1) nakłada administracyjną karę pieniężną, o której mowa w art. 27 ust. 1, niezależnie od prowadzonego wobec tego usługodawcy postępowania pokontrolnego, o którym mowa w art. 22 ust. 1, oraz 2) może wydać zalecenia pokontrolne, w których wzywa tego usługodawcę do przestrzegania tego obowiązku lub udzielenia wyjaśnień oraz informuje o możliwości przedstawienia stanowiska odnośnie do stwierdzonych nieprawidłowości. 2. Jeżeli w wyniku kontroli, o której mowa w art. 22 ust. 1, stwierdzono, że dostawca usługi dostępu do internetu nie spełnia obowiązków, o których mowa w art. 17, Prezes UKE: 1) nakłada administracyjną karę pieniężną, o której mowa w art. 27 ust. 2, niezależnie od…"
+  },
+  {
+   "id": "72-118",
+   "q": "Czy przy przeglądzie jachtu przed rejestracją wprowadzić 14 dni na potwierdzenie wniosku lub wezwanie do uzupełnienia braków?",
+   "short": "Terminy przeglądu jachtów",
+   "explain": "Ustawa wprowadza obowiązkowy przegląd wstępny jednostek pływających do 24 m przed wpisem do rejestru. Poprawka Senatu dodaje 14-dniowe terminy na wydanie zaświadczenia o złożeniu wniosku i na wezwanie do usunięcia braków, a przy przeglądzie na pokładzie wymaga podania jego proponowanego miejsca. Zmienia też podstawę liczenia limitu opłat rejestracyjnych: zamiast przeciętnego wynagrodzenia z roku ma to być wynagrodzenie z trzeciego kwartału. \"Tak\" oznacza poparcie tych zmian.",
+   "by": null,
+   "text": "w art. 1 w pkt 4, w art. 4a: a) w ust. 3 na końcu dodaje się wyrazy „ , oraz proponowane miejsce, w którym będzie przeprowadzony przegląd wstępny, w przypadku gdy jest on przeprowadzany podczas wizyty na pokładzie jednostki pływającej”, b) dodaje się ust. 4a–4d w brzmieniu: „4a. W terminie 14 dni od dnia otrzymania wniosku o przeprowadzenie przeglądu wstępnego upoważniona uznana organizacja wydaje wnioskodawcy zaświadczenie o złożeniu tego wniosku. 4b. W przypadku gdy wniosek o przeprowadzenie przeglądu wstępnego zawiera braki, upoważniona uznana organizacja w terminie 14 dni od jego otrzymania wzywa do uzupełnienia wniosku. W przypadku, o którym mowa w zdaniu pierwszym, zaświadczenie o złożeniu wniosku wydaje się w terminie 14 dni od dnia uzupełnienia wniosku. 4c. Zaświadczenie, o którym mowa w ust. 4a, zawiera: 1) informacje o właścicielu i współwłaścicielach: a) imię i nazwisko albo…"
+  },
+  {
+   "id": "72-124",
+   "q": "Czy firmom turystycznym i gastronomicznym z gminy, w której powstaje elektrownia jądrowa, przyznać prawo do odszkodowania za straty przez budowę?",
+   "short": "Odszkodowania przy budowie atomu",
+   "explain": "Ustawa ma usprawnić przygotowanie i budowę obiektów energetyki jądrowej. Poprawka Senatu pozwala m.in. przedsiębiorcom z branży hotelarskiej, gastronomicznej i wypożyczalniom sprzętu turystycznego, a także rolnikom świadczącym usługi hotelarskie, dochodzić przed sądem odszkodowania od Skarbu Państwa za szkody majątkowe spowodowane budową w ich gminie; wypłacałby je wojewoda. \"Tak\" oznacza poparcie takiego prawa.",
+   "by": null,
+   "text": "w art. 1 dodaje się pkt 10a w brzmieniu: „10a) po rozdziale 7 dodaje się rozdział 7a w brzmieniu: „Rozdział 7a Odpowiedzialność odszkodowawcza Skarbu Państwa wobec przedsiębiorców w związku z budową obiektów energetyki jądrowej Art. 49a. 1. Przedsiębiorcom oraz rolnikom świadczącym usługi hotelarskie w rozumieniu ustawy z dnia 29 sierpnia 1997 r. o usługach hotelarskich oraz usługach pilotów wycieczek i przewodników turystycznych (Dz. U. z 2023 r. poz. 1944) oraz przedsiębiorcom prowadzącym działalność gospodarczą w zakresie gastronomii, w gminie, na terenie której realizowana jest inwestycja w zakresie budowy obiektu energetyki jądrowej, przysługuje przed sądem powszechnym roszczenie o odszkodowanie od Skarbu Państwa za szkodę majątkową poniesioną w związku z prowadzeniem działalności, powstałą na skutek realizacji tej inwestycji. Roszczenie o odszkodowanie od Skarbu Państwa…"
+  },
+  {
+   "id": "72-125",
+   "q": "Czy wpisać do Prawa atomowego wymogi ochrony systemów informatycznych w obiektach jądrowych, m.in. przed nieuprawnionym dostępem?",
+   "short": "Cyberochrona obiektów jądrowych",
+   "explain": "Ustawa dotyczy usprawnienia budowy obiektów energetyki jądrowej i zmienia też Prawo atomowe. Poprawka Senatu dodaje wymogi dla systemów teleinformatycznych związanych z procesem technologicznym, które wpływają na bezpieczeństwo jądrowe lub ochronę radiologiczną: mają być m.in. chronione przed nieuprawnionym dostępem, a systemy lub elementy krytyczne dla bezpieczeństwa ewidencjonowane. \"Tak\" oznacza poparcie tych wymogów.",
+   "by": null,
+   "text": "w art. 2 dodaje się pkt 1a w brzmieniu: „1a) po art. 36c dodaje się art. 36ca–36cc w brzmieniu: „Art. 36ca. 1. Systemy teleinformatyczne obiektów jądrowych, w których przetwarzane są informacje dotyczące przebiegu procesu technologicznego lub produkcyjnego w obiektach jądrowych, mające wpływ na bezpieczeństwo jądrowe lub ochronę radiologiczną, projektuje się, buduje i eksploatuje w sposób zapewniający co najmniej: 1) ochronę przed nieuprawnionym dostępem; 2) prowadzenie ewidencji systemów teleinformatycznych lub ich elementów, których naruszenie mogłoby spowodować zagrożenie dla bezpieczeństwa jądrowego lub ochrony radiologicznej;"
+  }
+ ],
+ "stances": {
+  "72-7": [
+   {
+    "who": "KO",
+    "pos": "Za",
+    "why": [
+     "„Projekt ustawy po zmianach należy ocenić jednoznacznie pozytywnie.” (Małgorzata Pępek)"
+    ]
+   },
+   {
+    "who": "PiS",
+    "pos": "Przeciw (przeciw 138, wstrz. 1)",
+    "why": [
+     "„Konsekwentnie mój klub nie będzie popierał tego kuriozalnego, ułomnego i niemożliwego do poprawienia projektu. Składamy więc powtórnie wniosek o jego odrzucenie.” (Anna Paluch)",
+     "Klub uznał, że pośpiech wynika z zaniedbań rządzących: „To jest szantaż wynikający z własnego zaniechania obowiązków.” (Małgorzata Golińska)"
+    ]
+   },
+   {
+    "who": "Rozwój Plus",
+    "pos": "Wstrzymał się",
+    "why": [
+     "„W związku z tym nasz klub wstrzyma się od głosu przy procedowaniu nad tą ustawą, choć jej założenia uważamy za zasadne.” (Ryszard Bartosik)"
+    ]
+   },
+   {
+    "who": "PSL",
+    "pos": "Za",
+    "why": [
+     "„Klub Parlamentarny Polskie Stronnictwo Ludowe poprze przedłożony projekt ustawy.” (Stanisław Tomczyszyn)"
+    ]
+   },
+   {
+    "who": "Lewica",
+    "pos": "Za",
+    "why": [
+     "„Klub Lewicy poprze ten projekt ustawy, zwracając uwagę na jego techniczny charakter” (Daria Gosek-Popiołek)"
+    ]
+   },
+   {
+    "who": "Konfederacja",
+    "pos": "Przeciw",
+    "why": [
+     "„Dlatego Konfederacja nie poprze tego projektu ustawy.” (Witold Tumanowicz)"
+    ]
+   },
+   {
+    "who": "Centrum",
+    "pos": "Za",
+    "why": [
+     "„Istotą tej ustawy jest zatem zapewnienie ciągłości działań, racjonalne gospodarowanie środkami publicznymi oraz stworzenie warunków do sprawnego wdrożenia nowych standardów ochrony powietrza.” (Elżbieta Burkiewicz)"
+    ]
+   },
+   {
+    "who": "Polska 2050",
+    "pos": "Za",
+    "why": [
+     "Klub poparł przejściowe przedłużenie programów, aby zachować ciągłość działań na rzecz czystego powietrza i uniknąć kosztownego tworzenia programów na krótki okres. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Razem",
+    "pos": "Za",
+    "why": [
+     "Razem uznało, że lepiej utrzymać obecne programy i działania naprawcze do czasu przyjęcia nowych, niż dopuścić do luki w ochronie powietrza. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Demokracja",
+    "pos": "Przeciw",
+    "why": [
+     "Jako ugrupowanie opozycyjne Demokracja sprzeciwiła się rządowemu sposobowi odsunięcia w czasie przyjęcia nowych programów. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Konfederacja KP",
+    "pos": "Przeciw",
+    "why": [
+     "Koło sprzeciwia się polityce klimatyczno-środowiskowej wynikającej z unijnych wymogów, więc nie poparło także przedłużenia programów ochrony powietrza. (wnioskowane)"
+    ]
+   }
+  ],
+  "72-13": [
+   {
+    "who": "KO",
+    "pos": "Za",
+    "why": [
+     "„Klub Parlamentarny Koalicja Obywatelska zagłosuje za uchwaleniem ustawy o ochronie rynku i konkurencyjnej gospodarki przed produktami i towarami powodującymi wylesianie i degradację lasów.” (Stanisław Gorczyca)"
+    ]
+   },
+   {
+    "who": "PiS",
+    "pos": "Przeciw",
+    "why": [
+     "„Na ten moment my jako klub Prawa i Sprawiedliwości będziemy głosować przeciw.” (Paweł Sałek)"
+    ]
+   },
+   {
+    "who": "Rozwój Plus",
+    "pos": "Przeciw",
+    "why": [
+     "Zdaniem klubu ustawa uderza w polskie firmy: „I polski rząd zamiast stanąć w obronie polskich przedsiębiorców, polskich tartaków i polskich meblarzy, jak komuniści daje kolejny domiar tym przedsiębiorcom.” (Paweł Rychlik)"
+    ]
+   },
+   {
+    "who": "PSL",
+    "pos": "Za",
+    "why": [
+     "„Zatem reasumując: popieramy ten projekt ustawy, bo tak jak powiedziałem, on jest konsekwencją przyjętego rozporządzenia, a my musimy na polskim gruncie prawnym wskazać, kto to rozporządzenie unijne będzie wdrażać.” (Andrzej Grzyb)"
+    ]
+   },
+   {
+    "who": "Lewica",
+    "pos": "Za",
+    "why": [
+     "„Klub Lewicy będzie za przedmiotowym projektem ustawy.” (Bożena Borowiec)"
+    ]
+   },
+   {
+    "who": "Konfederacja",
+    "pos": "Przeciw (przeciw 13, za 1)",
+    "why": [
+     "„Konkurencyjności gospodarki nie buduje się poprzez rozbudowanie biurokracji i zwiększenie ryzyka prowadzenia samej działalności gospodarczej, dlatego Konfederacja sceptycznie patrzy na tę ustawę. Nie będziemy za nią głosować.” (Witold Tumanowicz)",
+     "Klub był prawie jednomyślny: 13 głosów przeciw i 1 za."
+    ]
+   },
+   {
+    "who": "Centrum",
+    "pos": "Za",
+    "why": [
+     "„Podsumowując, w imieniu klubu Centrum mam zaszczyt powiedzieć, że jest to dobra ustawa, więc klub Centrum poprze rozwiązania w niej zawarte.” (Klaudia Jachira)"
+    ]
+   },
+   {
+    "who": "Polska 2050",
+    "pos": "Za",
+    "why": [
+     "„Również klub Polski 2050 poprze uchwalenie tej ustawy.” (Bożenna Hołownia)"
+    ]
+   },
+   {
+    "who": "Razem",
+    "pos": "Za",
+    "why": [
+     "Razem popiera ochronę lasów i klimatu, więc poparło przepisy umożliwiające stosowanie unijnego zakazu towarów powodujących wylesianie. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Demokracja",
+    "pos": "Przeciw",
+    "why": [
+     "„Tego projektu nie da się poprzeć.” (Jarosław Sachajko)"
+    ]
+   },
+   {
+    "who": "Konfederacja KP",
+    "pos": "Przeciw",
+    "why": [
+     "Koło odrzuca unijne regulacje w ramach polityki klimatycznej jako dodatkowe obciążenia dla polskich firm i rolników. (wnioskowane)"
+    ]
+   }
+  ],
+  "72-14": [
+   {
+    "who": "KO",
+    "pos": "Za",
+    "why": [
+     "„Klub Parlamentarny Koalicja Obywatelska popiera przedłożony projekt ustawy.” (Karolina Pawliczak)"
+    ]
+   },
+   {
+    "who": "PiS",
+    "pos": "Przeciw",
+    "why": [
+     "„Ale ten projekt ustawy oceniamy negatywnie.” (Rafał Weber)"
+    ]
+   },
+   {
+    "who": "Rozwój Plus",
+    "pos": "Wstrzymał się (wstrz. 32, przeciw 1)",
+    "why": [
+     "Klub docenił cel, ale nie udzielił pełnego poparcia: „Projektowana ustawa wprowadza rozwiązania, których cel należy ocenić pozytywnie.” (Grzegorz Macko)",
+     "Większość wstrzymała się od głosu (32), 1 osoba była przeciw."
+    ]
+   },
+   {
+    "who": "PSL",
+    "pos": "Za",
+    "why": [
+     "„Polskie Stronnictwo Ludowe (Dzwonek) poprze ten projekt ustawy.” (Zbigniew Ziejewski)"
+    ]
+   },
+   {
+    "who": "Lewica",
+    "pos": "Za",
+    "why": [
+     "„Klub parlamentarny Lewica popiera przedłożony projekt ustawy.” (Piotr Kowal)"
+    ]
+   },
+   {
+    "who": "Konfederacja",
+    "pos": "Wstrzymał się",
+    "why": [
+     "„Nie kwestionujemy potrzeby rozwoju nowoczesnych systemów transportowych. Nie może się to jednak odbywać kosztem bezpieczeństwa danych ani poprzez nakładanie na samorządy kolejnych obowiązków bez zapewnienia środków na ich realizację.” (Witold Tumanowicz)"
+    ]
+   },
+   {
+    "who": "Centrum",
+    "pos": "Za",
+    "why": [
+     "„Klub Parlamentarny Centrum będzie popierał dobry projekt ustawy przygotowany przez rząd koalicji 15 października.” (Mirosław Suchoń)"
+    ]
+   },
+   {
+    "who": "Polska 2050",
+    "pos": "Za",
+    "why": [
+     "„Dlatego Polska 2050 popiera ten projekt i liczy, że jak najszybciej wejdzie w życie.” (Kamil Wnuk)"
+    ]
+   },
+   {
+    "who": "Razem",
+    "pos": "Za",
+    "why": [
+     "Razem poparło rozwój wspólnych danych o ruchu i podróżach jako narzędzie poprawy bezpieczeństwa i jakości transportu. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Demokracja",
+    "pos": "Przeciw",
+    "why": [
+     "Jako ugrupowanie opozycyjne Demokracja nie poparła rządowego wdrożenia kolejnych unijnych obowiązków dotyczących gromadzenia i udostępniania danych. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Konfederacja KP",
+    "pos": "Wstrzymał się",
+    "why": [
+     "Koło krytykowało koszty unijnych obowiązków: „Polska potrzebuje dróg, mostów i autobusów, a nie miliardów na unijną sprawozdawczość.” (Włodzimierz Skalik)"
+    ]
+   }
+  ],
+  "72-50": [
+   {
+    "who": "KO",
+    "pos": "Za (za 146, przeciw 1)",
+    "why": [
+     "„Właśnie takich przemyślanych zmian potrzebujemy, aby polskie spółki mogły pewniej konkurować o kapitał i rozwijać się bez zbędnych przeszkód.” (Małgorzata Pępek)",
+     "Klub był niemal jednomyślny: 146 głosów za i 1 przeciw."
+    ]
+   },
+   {
+    "who": "PiS",
+    "pos": "Wstrzymał się (wstrz. 125, za 1)",
+    "why": [
+     "Klub widział zalety, ale miał zastrzeżenia: „Rozwój polskiego rynku kapitałowego i ułatwienie przedsiębiorcom dostępu do finansowania to cele, z którymi trudno polemizować. Ale samo obniżanie wymogów formalnych nie sprawi jeszcze, że polska giełda stanie się atrakcyjniejsza.” (Władysław Kurowski)",
+     "Niemal cały klub się wstrzymał (125), 1 osoba głosowała za."
+    ]
+   },
+   {
+    "who": "Rozwój Plus",
+    "pos": "Za",
+    "why": [
+     "Klub poparł obniżenie kosztów i uproszczenie pozyskiwania kapitału jako ułatwienie dla firm i rozwoju polskiego rynku kapitałowego. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "PSL",
+    "pos": "Za",
+    "why": [
+     "„Z naszego punktu widzenia jest to projekt jak najbardziej słuszny, potrzebny.” (Mirosław Adam Orliński)"
+    ]
+   },
+   {
+    "who": "Lewica",
+    "pos": "Za (za 19, przeciw 2)",
+    "why": [
+     "Jako część koalicji rządzącej klub w większości poparł rządowe wdrożenie unijnych przepisów ułatwiających firmom pozyskiwanie kapitału. (wnioskowane)",
+     "Głosowanie nie było jednomyślne: 19 głosów za i 2 przeciw."
+    ]
+   },
+   {
+    "who": "Konfederacja",
+    "pos": "Wstrzymał się",
+    "why": [
+     "Klub miał zastrzeżenia co do zakresu zmian: „Procedowany projekt nie rozwiązuje wszystkich problemów w tym zakresie” (Witold Tumanowicz)",
+     "W debacie zapowiadano poparcie, ale w głosowaniu klub się wstrzymał, co wskazuje na niepełną akceptację projektu. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Centrum",
+    "pos": "Za",
+    "why": [
+     "„A więc podsumowując, Klub Parlamentarny Centrum popiera ten projekt jako kolejny krok na drodze do ograniczenia biurokracji (Dzwonek), wspierania przedsiębiorczości i zwiększania konkurencyjności polskiej gospodarki.” (Marcin Skonieczka)"
+    ]
+   },
+   {
+    "who": "Polska 2050",
+    "pos": "Za",
+    "why": [
+     "„Klub Parlamentarny Polska 2050 pozytywnie ocenia przedłożone sprawozdanie i będzie głosował za przyjęciem ustawy.” (Piotr Górnikiewicz)"
+    ]
+   },
+   {
+    "who": "Razem",
+    "pos": "Za",
+    "why": [
+     "Razem zagłosowało za wdrożeniem unijnych przepisów ułatwiających finansowanie firm, zwłaszcza małych i średnich, przez rynek publiczny. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Demokracja",
+    "pos": "Wstrzymał się",
+    "why": [
+     "Klub miał obawy, czy uproszczenia nie osłabią zabezpieczeń: „Deregulacja powinna ograniczać biurokrację, ale nie ochronę obywateli.” (Jarosław Sachajko)"
+    ]
+   },
+   {
+    "who": "Konfederacja KP",
+    "pos": "Wstrzymał się",
+    "why": [
+     "„Deregulację poprzemy, ideologii ESG - nie. Koło Konfederacji Korony Polskiej wstrzyma się od głosu.” (Włodzimierz Skalik)"
+    ]
+   }
+  ],
+  "72-51": [
+   {
+    "who": "KO",
+    "pos": "Za",
+    "why": [
+     "„W imieniu Klubu Parlamentarnego Koalicja Obywatelska deklaruję poparcie dla tego projektu i wnoszę o jego przyjęcie.” (Dorota Marek)"
+    ]
+   },
+   {
+    "who": "PiS",
+    "pos": "Wstrzymał się",
+    "why": [
+     "Klub uznał potrzebę zmian („Są to zmiany potrzebne, odpowiadające na wyzwania współczesnego rynku finansowego.” (Marcin Porzucek)), lecz nie udzielił rządowemu projektowi pełnego poparcia."
+    ]
+   },
+   {
+    "who": "Rozwój Plus",
+    "pos": "Za (za 35, przeciw 5)",
+    "why": [
+     "„Dlatego też w imieniu Klubu Parlamentarnego Rozwój Plus Mateusza Morawieckiego (Dzwonek) rekomenduję Wysokiej Izbie przyjęcie projektu ustawy.” (Sylwester Tułajew)",
+     "Klub nie był jednomyślny: 35 głosów za i 5 przeciw."
+    ]
+   },
+   {
+    "who": "PSL",
+    "pos": "Za",
+    "why": [
+     "„W imieniu Klubu Parlamentarnego Polskie Stronnictwo Ludowe deklaruję poparcie dla kierunku zaproponowanych rozwiązań” (Agnieszka Maria Kłopotek)"
+    ]
+   },
+   {
+    "who": "Lewica",
+    "pos": "Za",
+    "why": [
+     "„Dlatego klub Lewicy będzie wspierał ten projekt ustawy jako projekt odpowiadający na zapotrzebowanie rynku” (Dariusz Wieczorek)"
+    ]
+   },
+   {
+    "who": "Konfederacja",
+    "pos": "Przeciw",
+    "why": [
+     "Klub sprzeciwia się rozbudowie regulacji i nadzoru nad rynkiem wynikających z unijnych dyrektyw, więc nie poparł tego wdrożenia. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Centrum",
+    "pos": "Za",
+    "why": [
+     "„Dlatego Klub Parlamentarny Centrum popiera proponowane rozwiązania i opowie się za przyjęciem tego projektu ustawy.” (Marcin Skonieczka)"
+    ]
+   },
+   {
+    "who": "Polska 2050",
+    "pos": "Za",
+    "why": [
+     "„Klub Parlamentarny Polska 2050 pozytywnie ocenia sprawozdanie komisji i będzie głosował za przyjęciem ustawy.” (Piotr Górnikiewicz)"
+    ]
+   },
+   {
+    "who": "Razem",
+    "pos": "Za",
+    "why": [
+     "Razem poparło uregulowanie pożyczek udzielanych przez fundusze i mocniejszy nadzór, co służy ochronie inwestorów i stabilności rynku. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Demokracja",
+    "pos": "Wstrzymał się",
+    "why": [
+     "Klub miał obawy o skutki dla oszczędzających: „Pod hasłem zwiększania bezpieczeństwa rynku finansowego proponujecie rozwiązania, które mogą ograniczyć Polakom dostęp do ich własnych oszczędności.” (Jarosław Sachajko)"
+    ]
+   },
+   {
+    "who": "Konfederacja KP",
+    "pos": "Przeciw",
+    "why": [
+     "Koło niechętnie odnosi się do wdrażania unijnych dyrektyw i poszerzania regulacji rynku finansowego, dlatego zagłosowało przeciw. (wnioskowane)"
+    ]
+   }
+  ],
+  "72-53": [
+   {
+    "who": "KO",
+    "pos": "Za",
+    "why": [
+     "„Nie rozumiem, jak można nie poprzeć ustawy, domykającej pewne okno, które pozwalało wjechać do Polski ludziom niesprawdzonym.” (Artur Jarosław Łącki)"
+    ]
+   },
+   {
+    "who": "PiS",
+    "pos": "Wstrzymał się",
+    "why": [
+     "„Nie możemy jednak bezrefleksyjnie poprzeć projektu, w którym ważny rejestr krajowy, jakim jest Krajowy Rejestr Cudzoziemców, uchwala się niejako tylnymi drzwiami bez odrębnego procesu legislacyjnego.” (Lidia Czechak)"
+    ]
+   },
+   {
+    "who": "Rozwój Plus",
+    "pos": "Za",
+    "why": [
+     "„Dlatego Klub Parlamentarny Rozwój Plus Mateusza Morawieckiego pozytywnie ocenia projekt w kształcie przedstawionym przez komisję.” (Sylwester Tułajew)"
+    ]
+   },
+   {
+    "who": "PSL",
+    "pos": "Za (za 30, przeciw 1)",
+    "why": [
+     "„Dlatego Polskie Stronnictwo Ludowe w pełni popiera przedłożony projekt” (Urszula Nowogórska)",
+     "Niemal cały klub był za (30), 1 osoba przeciw."
+    ]
+   },
+   {
+    "who": "Lewica",
+    "pos": "Za (za 19, przeciw 2)",
+    "why": [
+     "„Dlatego klub parlamentarny Lewicy popiera projekt ustawy w brzmieniu rekomendowanym przez Komisję Administracji i Spraw Wewnętrznych. Będziemy głosowali za jej przyjęciem.” (Arkadiusz Sikora)",
+     "Głosowanie nie było jednomyślne: 19 głosów za i 2 przeciw."
+    ]
+   },
+   {
+    "who": "Konfederacja",
+    "pos": "Za",
+    "why": [
+     "„Natomiast co do ustawy - Konfederacja będzie ją popierać.” (Witold Tumanowicz)"
+    ]
+   },
+   {
+    "who": "Centrum",
+    "pos": "Za",
+    "why": [
+     "„Przedłożony projekt ustawy wypełnia te przesłanki, dlatego Klub Parlamentarny Centrum będzie głosował za przyjęciem tej ustawy.” (Marcin Skonieczka)"
+    ]
+   },
+   {
+    "who": "Polska 2050",
+    "pos": "Za",
+    "why": [
+     "„Klub Parlamentarny Polska 2050 będzie głosował za przyjęciem tej ustawy.” (Piotr Górnikiewicz)"
+    ]
+   },
+   {
+    "who": "Razem",
+    "pos": "Za",
+    "why": [
+     "Razem poparło przepisy potrzebne do pełnego stosowania w Polsce unijnego systemu, z określonymi organami i trybem odwoławczym. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Demokracja",
+    "pos": "Wstrzymał się",
+    "why": [
+     "Klub nie sprzeciwił się kontroli cudzoziemców, ale jako opozycja nie udzielił też poparcia rządowemu projektowi. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Konfederacja KP",
+    "pos": "Wstrzymał się",
+    "why": [
+     "Koło zgłaszało zastrzeżenia do wykonywania unijnych wymogów: „Mamy do czynienia z kolejną ustawą, przy okazji której polski Sejm ma wykonać polecenia Brukseli.” (Roman Fritz)"
+    ]
+   }
+  ],
+  "72-64": [
+   {
+    "who": "KO",
+    "pos": "Za",
+    "why": [
+     "„Ta ustawa to kolejny ważny krok rządu w kierunku usprawnienia funkcjonowania wymiaru sprawiedliwości.” (Katarzyna Matusik-Lipiec)"
+    ]
+   },
+   {
+    "who": "PiS",
+    "pos": "Przeciw",
+    "why": [
+     "Jako główny klub opozycji PiS odrzucił rządową propozycję nowego rejestru i wymagań dla mediatorów, nie uznając jej za właściwy sposób uregulowania mediacji. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Rozwój Plus",
+    "pos": "Wstrzymał się",
+    "why": [
+     "Klub nie odrzucił idei uporządkowania mediacji, ale nie udzielił też poparcia rządowemu projektowi w przyjętym kształcie. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "PSL",
+    "pos": "Za",
+    "why": [
+     "„Jako Polskie Stronnictwo Ludowe w pełni popieramy ten projekt.” (Mirosław Adam Orliński)"
+    ]
+   },
+   {
+    "who": "Lewica",
+    "pos": "Za",
+    "why": [
+     "„Podsumowując, chcę powiedzieć, że klub Lewicy w dalszym ciągu popiera niniejsze przedłożenie.” (Katarzyna Ueberhan)"
+    ]
+   },
+   {
+    "who": "Konfederacja",
+    "pos": "Wstrzymał się (wstrz. 14, przeciw 1)",
+    "why": [
+     "„uporządkowanie systemu mediacji i otworzenie jednego Krajowego Rejestru Mediatorów to kierunek, który ma sens. Natomiast wyrażaliśmy wątpliwości, czy przy okazji profesjonalizacji mediacji nie dochodzi do nadmiernej formalizacji tego zawodu” (Witold Tumanowicz)",
+     "Klub w większości się wstrzymał (14), 1 osoba była przeciw."
+    ]
+   },
+   {
+    "who": "Centrum",
+    "pos": "Za",
+    "why": [
+     "„Klub Parlamentarny Centrum popiera projekt ustawy i będzie głosował za jego przyjęciem.” (Aleksandra Leo)"
+    ]
+   },
+   {
+    "who": "Polska 2050",
+    "pos": "Za",
+    "why": [
+     "Klub poparł rejestr i jednolite szkolenia jako sposób na podniesienie jakości mediacji i zaufania do niej. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Razem",
+    "pos": "Za",
+    "why": [
+     "Razem poparło jednolite standardy dla mediatorów, które mają zwiększyć przejrzystość i jakość mediacji sądowej. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Demokracja",
+    "pos": "Przeciw",
+    "why": [
+     "Jako ugrupowanie opozycyjne Demokracja sprzeciwiła się wprowadzeniu nowego rejestru i dodatkowych wymogów dla mediatorów. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Konfederacja KP",
+    "pos": "Wstrzymał się",
+    "why": [
+     "Choć w debacie padła zapowiedź poparcia, w głosowaniu koło się wstrzymało, czyli ostatecznie nie udzieliło projektowi pełnej akceptacji. (wnioskowane)"
+    ]
+   }
+  ],
+  "72-74": [
+   {
+    "who": "KO",
+    "pos": "Za",
+    "why": [
+     "„Chciałbym dzisiaj bardzo gorąco rekomendować tę ustawę Wysokiej Izbie.” (Grzegorz Napieralski)"
+    ]
+   },
+   {
+    "who": "PiS",
+    "pos": "Wstrzymał się",
+    "why": [
+     "Klub popierał kierunek, ale chciał zabezpieczeń: „Popieramy rozwój nowoczesnych usług, ale oczekujemy konkretnych gwarancji bezpieczeństwa i odpowiedzialności państwa.” (Władysław Kurowski)"
+    ]
+   },
+   {
+    "who": "Rozwój Plus",
+    "pos": "Wstrzymał się (wstrz. 39, za 1)",
+    "why": [
+     "„Europejski portfel tożsamości cyfrowej jest potrzebny, ale jego wdrożenie nie uzasadnia utrzymywania na stałe dwóch państwowych aplikacji o podobnych funkcjach.” (Marcin Gwóźdź)",
+     "Klub niemal w całości się wstrzymał (39), 1 osoba była za."
+    ]
+   },
+   {
+    "who": "PSL",
+    "pos": "Za",
+    "why": [
+     "„W imieniu klubu Polskiego Stronnictwa Ludowego opowiadam się za rozwojem nowoczesnych i bezpiecznych usług cyfrowych, przy jednoczesnym poszanowaniu praw obywateli i zapewnieniu dostępności administracji dla wszystkich.” (Adam Dziedzic)"
+    ]
+   },
+   {
+    "who": "Lewica",
+    "pos": "Za",
+    "why": [
+     "„Klub parlamentarny Lewicy popiera projekt tej ustawy.” (Joanna Wicha)"
+    ]
+   },
+   {
+    "who": "Konfederacja",
+    "pos": "Przeciw",
+    "why": [
+     "Klub nie poparł portfela z powodu obaw o prywatność, bezpieczeństwo danych i rozszerzanie unijnej kontroli nad cyfrową tożsamością. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Centrum",
+    "pos": "Za (za 13, przeciw 1)",
+    "why": [
+     "„Mając na uwadze korzyści wynikające z proponowanych rozwiązań, Klub Parlamentarny Centrum będzie głosował za przyjęciem przedmiotowej ustawy.” (Ewa Szymanowska)",
+     "Klub był niemal jednomyślny: 13 głosów za i 1 przeciw."
+    ]
+   },
+   {
+    "who": "Polska 2050",
+    "pos": "Za",
+    "why": [
+     "„Polska 2050 oczywiście popiera projekt ustawy, ale to już wybrzmi ze słów mojego kolegi, ministra Gramatyki.” (Adam Luboński)"
+    ]
+   },
+   {
+    "who": "Razem",
+    "pos": "Za",
+    "why": [
+     "Razem poparło portfel jako bezpieczny dostęp do usług publicznych i prywatnych w UE, z kontrolą użytkownika nad danymi. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Demokracja",
+    "pos": "Przeciw",
+    "why": [
+     "Jako ugrupowanie opozycyjne Demokracja nie poparła wprowadzenia unijnego portfela, przy którym pojawiają się obawy o prywatność i bezpieczeństwo danych. (wnioskowane)"
+    ]
+   },
+   {
+    "who": "Konfederacja KP",
+    "pos": "Przeciw",
+    "why": [
+     "„To nie jest ustawa o wygodzie. To jest ustawa o budowaniu fundamentu systemu totalnej cyfrowej kontroli obywatela stopniowo pod dyktando Brukseli.” (Włodzimierz Skalik)"
+    ]
+   }
+  ]
+ },
+ "_about": "Kompas: zestaw pytań z jednego posiedzenia (tools/kompas_sitting.py). Pytania i wyjaśnienia napisał model językowy; stanowiska klubów i liczby głosów wynikają z głosowań, powody sprawdzone drugim przebiegiem."
+}

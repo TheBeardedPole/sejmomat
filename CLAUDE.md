@@ -688,7 +688,12 @@ Live on sejmomat.pl:
   in the main set keeps its question. Sets under 5 questions need every answer. The bot (`kompas_loop`, every 30 min) drafts
   a set from noon the day after the sitting's last day (Sejm API `proceedings/N` dates, fetched with curl: the API resets
   urllib's connections) and posts it to #zatwierdzanie-ai; "Opublikuj" commits the file. `/kompas <N>` by hand. The JS and
-  the set reach readers only after a rebuild (update.yml), not the quick publish. Sitting 70: 7 questions, ~2 min of Sonnet.
+  the set reach readers only after a rebuild (update.yml), not the quick publish. **Since 20 December 2026** a set is filled
+  up to 30 questions (`TARGET`; 20 wanted, `MIN_QUESTIONS`) with the sitting's contested amendments, the Senate's and minority
+  motions included: Sonnet weighs each text without the votes or its author, code picks (weight, then spread over bills and
+  over different splits of the clubs); technical ones are never asked, so a thin sitting can stay under 20. Amendment
+  questions show their author and the amendment's own text, and no reasons for the clubs. "Contested" counts abstentions
+  (30+ votes outside the biggest camp). A published set keeps its questions' places (links number them), new ones follow.
   Saving to the account accepts these lengths too (`clean_kompas`: 1-9 or a sitting, 10-999).
 - **The chamber as a vote** (`static/chamber.js`, styles `.chamber-*` in `static/style.css`, 4 December 2026): the seating
   plan (`dane/sala.json`) with each seat coloured by vote, a tooltip on hover, a click menu (za / przeciw / wstrz. /

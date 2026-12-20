@@ -3596,8 +3596,8 @@ msgid "Po posiedzeniach Sejmu"
 msgstr "After each sitting of the Sejm"
 
 #: templates/compass.html
-msgid "Ustawy z jednego posiedzenia, kilka pytań. Nowy zestaw po każdym posiedzeniu. Pytania napisało AI, stanowiska klubów wynikają z głosowań."
-msgstr "The laws of one sitting, a few questions. A new set after every sitting. The questions were written by AI; the clubs' positions come from the votes."
+msgid "Sporne ustawy i najważniejsze poprawki z jednego posiedzenia. Nowy zestaw po każdym posiedzeniu. Poprawki wybrało i pytania napisało AI, stanowiska klubów wynikają z głosowań."
+msgstr "The contested laws and the most important amendments of one sitting. A new set after every sitting. AI chose the amendments and wrote the questions; the clubs' positions come from the votes."
 
 #: templates/compass.html
 msgid "Poprawki do budżetu na 2027 rok"
