@@ -14,7 +14,9 @@ api.sejm.gov.pl ──fetch──> data/ (committed) ──build──> site/ (s
   prints they cite into `data/`. Old sittings are fetched once; the newest
   `REFRESH_LAST_SITTINGS` are re-fetched every run to pick up corrections.
   Print PDFs are converted to text (`pdftotext`; for scans the .docx
-  attachment or OCR) and only the text is kept.
+  attachment or OCR) and only the text is kept. A print the Sejm has changed
+  since (its record, or its files under a later `changeDate`) is read again;
+  bills still open or closed within 120 days are asked for every run.
   When a run brings new votes or prints, the consolidated texts of newly
   amended acts are fetched from the ELI API into `data/acts` as well.
   Options fetch a part of the term: `--sittings 68-71`, `--since`, `--until`, `--only votes,prints` (`--help`).

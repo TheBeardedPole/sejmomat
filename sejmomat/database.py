@@ -23,7 +23,7 @@ from pathlib import Path
 
 from .config import TERM
 
-VERSION = 2
+VERSION = 3
 SCHEMA = Path(__file__).with_name("schema.sql")
 
 
@@ -195,7 +195,7 @@ VOTE = Record("vote", "term sitting", "votingNumber=number date sittingDay=day k
 DAY = Record("speech_day", "term", "date sitting day? videos:json")
 SPEECH = Record("speech", "term date sitting", "num mp name function start end=finish unspoken:bool rapporteur:bool point "
                 "agenda:json prints:json text")
-PRINT = Record("print", "term", "number title documentDate=date processPrint=process:json attachments:json")
+PRINT = Record("print", "term", "number title documentDate=date processPrint=process:json attachments:json changeDate=changed?")
 PROCESS = Record("process", "term pos", "number title type submitted changed closed passed:bool urgency description "
                  "prints:json")
 STAGE = Record("process_stage", "term process pos", "date name decision committee depth")

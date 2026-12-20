@@ -26,11 +26,11 @@ STALLED_DAYS = 180   # waiting longer than this: marked as stuck
 # stages after which nothing that came before is waiting any more
 SETTLED = {N_("Odrzucono"), N_("Wycofano"), "Ustawę przekazano Prezydentowi do podpisu", N_("Prezydent podpisał ustawę")}
 
-# where a bill stands, from its last stage on the top level: (place, who holds it)
+# letters that come in at any time: the bill stays where it was
+LETTERS = {"Opinia organizacji samorządowej", "Wpłynęło stanowisko rządu"}
+# where a bill stands, from its last stage on the top level that is no letter: (place, who holds it)
 WAITING = {
     "Projekt wpłynął do Sejmu": ("referral", "marshal"),
-    "Opinia organizacji samorządowej": ("referral", "marshal"),
-    "Wpłynęło stanowisko rządu": ("referral", "marshal"),
     "Skierowano do I czytania na posiedzeniu Sejmu": ("reading1_plenary", "marshal"),
     "Skierowano do I czytania w komisjach": ("reading1_committee", "committee"),
     "I czytanie w komisjach": ("report", "committee"),
@@ -116,7 +116,7 @@ def frozen(processes, committee_names, author=lambda p: None, today=None):
         if p["closed"] or not top or any(s["name"] in SETTLED or s["name"] == "Uchwalono" for s in top) \
                 or any(s["decision"].startswith("odrzuc") for s in p["stages"]):
             continue
-        last = top[-1]
+        last = next((s for s in reversed(top) if s["name"] not in LETTERS), top[-1])
         place = WAITING.get(last["name"])
         if last["name"] == "Praca w komisjach po I czytaniu" and any(
                 s["name"] == "Sprawozdanie komisji" for s in p["stages"] if s["date"] and s["date"] >= (last["date"] or "")):
