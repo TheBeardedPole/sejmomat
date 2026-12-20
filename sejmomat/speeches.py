@@ -74,8 +74,10 @@ def _statement(meta, page):
 
 def _videos(day):
     """The day's plenary video: the stream address takes a start and stop time."""
-    return [{"start": v["startDateTime"], "end": v.get("endDateTime"), "link": v["videoLink"].split("?")[0]}
-            for v in api.get(f"videos/{day}") or [] if v.get("type") == "posiedzenie" and v.get("videoLink")]
+    plenary = [v for v in api.get(f"videos/{day}") or [] if v.get("type") == "posiedzenie" and v.get("videoLink")]
+    if plenary:
+        store.write_raw("video", {day: plenary})
+    return [{"start": v["startDateTime"], "end": v.get("endDateTime"), "link": v["videoLink"].split("?")[0]} for v in plenary]
 
 
 def fetch_day(sitting, day, old=None, number=None):
@@ -85,6 +87,7 @@ def fetch_day(sitting, day, old=None, number=None):
     metas = [m for m in listing.get("statements") or [] if m.get("num")]
     if not metas:
         return None
+    store.write_raw("statement", {f"{sitting}/{day}/{m['num']}": m for m in metas})
     known = {s["num"]: s for s in (old or {}).get("statements", []) if s["text"]}
     todo = [m for m in metas if m["num"] not in known]
     with ThreadPoolExecutor(WORKERS) as pool:
@@ -94,18 +97,22 @@ def fetch_day(sitting, day, old=None, number=None):
     return {"date": day, "sitting": sitting, "day": number, "videos": _videos(day), "statements": statements}
 
 
-def fetch(limit=None):
+def fetch(limit=None, period=None):
     """Fetch every sitting day not stored yet (newest first), and refresh the
-    latest stored ones. `limit`: at most this many days (for a test run)."""
+    latest stored ones; of a `period` only its days, also those whose original
+    records are missing. `limit`: at most this many days (for a test run)."""
     today = datetime.now(ZoneInfo("Europe/Warsaw")).date().isoformat()
     days = sorted(((d, p["number"], i) for p in api.get("proceedings") or [] if p.get("number")
                    for i, d in enumerate(sorted(p.get("dates") or []), 1) if d <= today), reverse=True)
+    if period:
+        days = [(d, s, i) for d, s, i in days if s in period.sittings and period.holds(d)]
+    lacks = store.lacks_raw("statement")
     stored = store.speech_dates()
     refresh = set(stored[-REFRESH_DAYS:])
     done = 0
     for day, sitting, number in days:
         old = store.speech_day(day, sitting)
-        if old is not None and day not in refresh:
+        if old is not None and day not in refresh and not (period and lacks(f"{sitting}/{day}/")):
             if old.get("day") != number:  # stored before "day" was kept
                 store.write_speech_day({**old, "day": number})
             continue

@@ -26,8 +26,10 @@ from . import store
 REFRESH_DAYS = 3
 
 
-def fetch(today=None):
+def fetch(today=None, period=None):
+    """The whole calendar; agendas not held yet or still changing, of a `period` only its own."""
     today = today or date.today()
+    lacks, raw = store.lacks_raw("proceeding"), {}
     stored = {p["number"]: p.get("agenda") for p in _stored() if p.get("number")}
     stored_schedule = {p["number"]: p.get("schedule") for p in _stored() if p.get("number") and p.get("schedule")}
     fresh = (today - timedelta(days=REFRESH_DAYS)).isoformat()
@@ -36,18 +38,23 @@ def fetch(today=None):
         keep = {k: p.get(k) for k in ("number", "title", "dates", "current")}
         n = p.get("number")
         if n and p.get("dates"):
-            if p["dates"][-1] >= fresh or not stored.get(n):
+            if (n in period.sittings and (p["dates"][-1] >= fresh or not stored.get(n) or lacks(n)) if period
+                    else p["dates"][-1] >= fresh or not stored.get(n)):
                 full = api.get(f"proceedings/{n}") or {}
+                if full:
+                    raw[n] = full
                 keep["agenda"] = full.get("agenda") or stored.get(n) or ""
                 # the API drops the timetable once the sitting is over: the last one seen is kept
                 if full.get("schedule") or stored_schedule.get(n):
                     keep["schedule"] = full.get("schedule") or stored_schedule[n]
                 fetched += 1
-            else:
-                keep["agenda"] = stored[n]
+            elif n in stored:
+                if stored[n] is not None:
+                    keep["agenda"] = stored[n]
                 if stored_schedule.get(n):
                     keep["schedule"] = stored_schedule[n]
         out.append(keep)
+    store.write_raw("proceeding", raw)
     store.write_document("proceedings", out)
     print(f"proceedings: {len(out)} sittings in the calendar, {fetched} agendas fetched")
 

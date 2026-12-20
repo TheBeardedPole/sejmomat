@@ -5,7 +5,8 @@
 -- record (a bill's documents, the print numbers an item cites) are JSON arrays in a text column: SQLite's json_each()
 -- searches them. Print numbers in them may name prints we do not hold, so they are not foreign keys.
 -- Foreign keys are checked at the end of a transaction: a list is replaced whole, then its references must hold.
--- A change to this file after version 1 is a numbered migration (PRAGMA user_version).
+-- A change to this file raises the version (PRAGMA user_version); until the switch a database of an older one is made
+-- again from the files, after it a change is a numbered migration.
 
 CREATE TABLE meta (                    -- the import (when, from which commit, counts) and the fetch's own notes
     key TEXT PRIMARY KEY,
@@ -353,4 +354,22 @@ CREATE TABLE question_reply (
     FOREIGN KEY (term, kind, num) REFERENCES question DEFERRABLE INITIALLY DEFERRED
 ) WITHOUT ROWID;
 
-PRAGMA user_version = 1;
+-- the Sejm's own records --------------------------------------------------------------------------------------------
+-- As the API gave them, whole: what the tables above leave out can still be read from here, without asking again.
+CREATE TABLE raw (
+    term INTEGER NOT NULL,             -- 0 for acts in force, which are of no term
+    kind TEXT NOT NULL,                -- "vote", "print", "process", ...
+    key TEXT NOT NULL,                 -- "72/130", "3278-A"
+    changed TEXT NOT NULL,             -- when the fetch last got it different (UTC)
+    body BLOB NOT NULL,                -- JSON, zlib
+    PRIMARY KEY (term, kind, key)
+);
+
+CREATE TABLE raw_field (               -- every field seen in them: a new one is reported by the fetch
+    kind TEXT NOT NULL,
+    field TEXT NOT NULL,               -- "votes[].club"
+    seen TEXT NOT NULL,                -- first (UTC)
+    PRIMARY KEY (kind, field)
+) WITHOUT ROWID;
+
+PRAGMA user_version = 2;

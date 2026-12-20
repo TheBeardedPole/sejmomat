@@ -8,13 +8,15 @@ data in either, and a build from either must give the same site. Each write is w
 in one step, a transaction), and safe from the fetch's worker threads.
 
 What we write or collected by hand (data/ai/, kompas*, tags, parties, interests, seating, schools, survey, election,
-geo, districts, social) stays in git and is read where it is used. The fetch itself (fetch.py and each module's
-fetch()) still writes and reads the files; it moves to the database in stage 3.
+geo, districts, social) stays in git and is read where it is used.
+
+The database also keeps the Sejm's own records whole (`write_raw`); the files have no place for them.
 """
 import hashlib
 import json
 import os
 from datetime import datetime, timezone
+from pathlib import Path
 
 from . import database
 from .config import ACTS, DATA
@@ -50,8 +52,55 @@ def _write_db(write, *args):
     con = database.writer(DATABASE)
     with database.transaction(con):
         if write(con, *args) is not False:
-            database.set_meta(con, "changed", datetime.now(timezone.utc).isoformat(timespec="seconds"))
+            database.set_meta(con, "changed", now())
 
+
+# ------------------------------------------------------------------ for the fetch
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def missing_database():
+    """Whether SEJMOMAT_DB names a database that is not there yet."""
+    return bool(DATABASE) and not Path(DATABASE).exists()
+
+
+def start_database(since):
+    """A new one, holding the term only from the day `since`: never built from (database.Incomplete)."""
+    database.start_partial(DATABASE, since)
+
+
+def partial_since():
+    """The day a partial database starts from; None for a complete one and for the files. The fetch asks this first:
+    it lets this process open a partial one."""
+    database.partial_allowed = True
+    return database.get_meta(_db(), "partial") if DATABASE else None
+
+
+def write_raw(kind, records):
+    """The Sejm's own records, {key: as the API gave it}. Not a change to the data the site is built from."""
+    if DATABASE and records:
+        con = database.writer(DATABASE)
+        with database.transaction(con):
+            database.write_raw(con, kind, records, now())
+
+
+def lacks_raw(kind):
+    """A test of whether a key has no record of this kind yet ("72/": none that starts so); never, with the files."""
+    if not DATABASE:
+        return lambda key: False
+    held = database.raw_keys(_db(), kind)
+    held |= {k[:k.rindex("/") + 1] for k in held if "/" in k}
+    return lambda key: str(key) not in held
+
+
+def new_fields(since):
+    """[(kind, field)] the Sejm's records have gained since a time (`now`)."""
+    return database.new_fields(_db(), since) if DATABASE else []
+
+
+# ------------------------------------------------------------------ the lists kept whole
 
 def document(name, default=None):
     """One of DOCUMENTS as stored, or `default` when there is none yet."""

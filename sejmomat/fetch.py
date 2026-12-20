@@ -1,12 +1,14 @@
 """Download the Sejm's data into the store (sejmomat/store.py: the files in data/, or the database)
 and the documents it is read from into cache/ (not committed)."""
+import argparse
 import os
 import re
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from pathlib import Path
 
-from . import api, store
+from . import api, period as periods, store
 from .acts import CITE_RE, act_id, clean_bill_lines
 from .config import CACHE, REFRESH_LAST_SITTINGS, TERM
 from .refs import is_amendment_topic, prints_in_title
@@ -36,25 +38,31 @@ def _compact_voting(d):
     return out
 
 
-def fetch_sittings():
+def fetch_sittings(period=None):
+    """Sittings not stored yet, and the latest again; of a `period` only its own, also those whose original records
+    are missing."""
     days = api.get("votings")
     sittings = sorted({d["proceeding"] for d in days})
     newest = max(sittings)
-    stored = set(store.sitting_numbers())
+    stored, lacks = set(store.sitting_numbers()), store.lacks_raw("vote")
     for s in sittings:
-        if s in stored and s <= newest - REFRESH_LAST_SITTINGS:
+        if period and s not in period.sittings:
+            continue
+        if s in stored and s <= newest - REFRESH_LAST_SITTINGS and not (period and lacks(f"{s}/")):
             continue
         summaries = api.get(f"votings/{s}") or []
         with ThreadPoolExecutor(WORKERS) as pool:
             details = list(pool.map(lambda v: api.get(f"votings/{s}/{v['votingNumber']}"), summaries))
         votings = [_compact_voting(d) for d in details if d]
         votings.sort(key=lambda v: v["votingNumber"])
+        store.write_raw("vote", {f"{s}/{d['votingNumber']}": d for d in details if d})
         store.write_sitting({"sitting": s, "votings": votings})
         print(f"sitting {s}: {len(votings)} votings")
 
 
 def fetch_people():
     mps = api.get("MP")
+    store.write_raw("mp", {m["id"]: m for m in mps})
     store.write_document("mps", [
         {k: m.get(k) for k in ("id", "firstLastName", "lastName", "club", "active", "districtName", "districtNum",
                                "voivodeship", "birthDate", "educationLevel", "profession", "numberOfVotes",
@@ -64,9 +72,11 @@ def fetch_people():
         for m in mps
     ])
     clubs = api.get("clubs")
+    store.write_raw("club", {c["id"]: c for c in clubs})
     store.write_document("clubs", [{k: c.get(k) for k in ("id", "name")} for c in clubs])
     # Committee membership (committee and MP pages, the games; "function" is set for chairs and deputies).
     committees = api.get("committees") or []
+    store.write_raw("committee", {c["code"]: c for c in committees})
     store.write_document("committees", [
         {"code": c.get("code"), "name": c.get("name"), "type": c.get("type"),
          "members": [{"id": m["id"], "function": m.get("function")} for m in c.get("members") or []]}
@@ -89,18 +99,22 @@ def fetch_past_terms():
     store.write_document("past_terms", known)
 
 
-def fetch_rcl():
+def fetch_rcl(period=None):
     """Government bills' numbers at the Government Legislation Centre (RCL),
     where their work before the Sejm is published: {process number: {"num",
     "link"}}. Only a process's own record has them, so each government bill
     is asked for once; a bill without one is kept as null and not asked again.
-    RCL's own site is not fetched: it asks robots not to (robots.txt)."""
+    RCL's own site is not fetched: it asks robots not to (robots.txt).
+    Of a `period`, the bills brought in it."""
     known = store.document("rcl", {})
     todo = [p["number"] for p in api.get("processes?limit=5000") or []
-            if (p.get("title") or "").startswith("Rządowy") and p["number"] not in known]
+            if (p.get("title") or "").startswith("Rządowy") and p["number"] not in known
+            and (period is None or period.holds(p.get("processStartDate")))]
 
     def one(num):
         d = api.get(f"processes/{num}") or {}
+        if d:
+            store.write_raw("process", {num: d})
         return num, {"num": d["rclNum"], "link": d.get("rclLink")} if d.get("rclNum") else None
 
     with ThreadPoolExecutor(WORKERS) as pool:
@@ -115,8 +129,9 @@ def fetch_consultations():
     consulted before they reach the Sejm): {print number: {"number", "start", "end", "results"}}, from
     the API's bill list, one request. The results are a file on sejm.gov.pl, which turns automated
     requests away, so it is only linked (build.consultation_url)."""
-    keep = {}
-    for b in api.get("bills?limit=5000") or []:
+    keep, bills = {}, api.get("bills?limit=5000") or []
+    store.write_raw("bill", {b["number"]: b for b in bills if b.get("number")})
+    for b in bills:
         if b.get("publicConsultation") and b.get("print"):
             keep[b["print"]] = {"number": b["number"], "start": b.get("publicConsultationStartDate"),
                                 "end": b.get("publicConsultationEndDate"), "results": bool(b.get("consultationResults"))}
@@ -124,14 +139,16 @@ def fetch_consultations():
     print(f"consultations: {len(keep)} bills consulted in the Sejm, {sum(v['results'] for v in keep.values())} with results")
 
 
-def _referenced_prints():
-    """(print numbers to fetch, of which probed candidates).
+def _referenced_prints(period=None):
+    """(print numbers to fetch, of which probed candidates); of a `period`, those its sittings voted on.
 
     For amendment votings the additional report ("NNNN-A") is sometimes not
     cited in the title, so it is probed for every cited print.
     """
     every, probed = set(), set()
     for sitting in store.sittings():
+        if period and sitting["sitting"] not in period.sittings:
+            continue
         for v in sitting["votings"]:
             nums = prints_in_title(v.get("title"))
             every.update(nums)
@@ -152,17 +169,21 @@ def _download(num, name):
     return path
 
 
-def _fetch_print(num, missing):
+def _fetch_print(num, missing, lacks=lambda num: False):
+    """`lacks`: whether a stored print's original record is missing, and to be fetched."""
     meta = store.print_meta(num)
-    if meta is None:
-        if num in missing:
-            return
-        raw = api.get(f"prints/{num}")
-        if raw is None:
-            missing.add(num)
-            return
-        meta = {k: raw.get(k) for k in ("number", "title", "documentDate", "processPrint", "attachments")}
-        store.write_print(num, meta)
+    if meta is None and num in missing:
+        return
+    raw = api.get(f"prints/{num}") if meta is None or lacks(num) else None
+    if meta is None and raw is None:
+        missing.add(num)
+        return
+    if raw is not None:
+        store.write_raw("print", {num: raw})
+        new = {k: raw.get(k) for k in ("number", "title", "documentDate", "processPrint", "attachments")}
+        if new != meta:
+            meta = new
+            store.write_print(num, meta)
     attachments = meta.get("attachments") or []
     stored = store.print_text(num)
     # Near-empty text means a scanned PDF; retry while it can be improved.
@@ -215,15 +236,20 @@ def _pending_prints():
     (sejmomat/memberships.py)."""
     from .memberships import is_motion
     from .processes import load
-    reports = {p["number"] for p in api.get("prints") or []
+    listed = api.get("prints") or []
+    store.write_raw("print", {p["number"]: p for p in listed})
+    reports = {p["number"] for p in listed
                if PENDING_PRINT_RE.match(p.get("title") or "") or is_motion(p.get("title") or "")}
     return reports | {n for n, p in load().items() if not p["closed"]}
 
 
-def fetch_prints():
-    every, probed = _referenced_prints()
+def fetch_prints(period=None):
+    """The prints votes cite, with those still waiting for one; of a `period`, the prints voted on in it. Returns the
+    first prints of their processes."""
+    every, probed = _referenced_prints(period)
+    lacks = store.lacks_raw("print") if period else lambda num: False
     try:
-        pending = _pending_prints() - every
+        pending = set() if period else _pending_prints() - every
     except Exception as e:  # the list of all prints is for amendments not yet voted on; votes come first
         print(f"prints: list of all prints not read ({e})")
         pending = set()
@@ -233,7 +259,7 @@ def fetch_prints():
     missing = set(store.missing_prints())
     def one(n):
         try:
-            _fetch_print(n, missing)
+            _fetch_print(n, missing, lacks)
         except Exception as e:  # the API times out now and then: the print is tried again next time
             print(f"print {n}: not fetched ({e})")
 
@@ -248,6 +274,7 @@ def fetch_prints():
     store.write_missing_prints(missing)
     print(f"prints: {len(todo)} referenced (incl. {len(probed)} probed, {len(pending)} reports not yet voted on), "
           f"{len(roots - every)} process roots")
+    return roots
 
 
 def _pdf_text(content):
@@ -261,6 +288,7 @@ def _fetch_act(eli_id):
     meta = api.get(f"acts/{eli_id}", base=api.ELI)
     if meta is None:
         return
+    store.write_raw("act", {eli_id: meta})
     keep = {k: meta.get(k) for k in ("ELI", "title", "type", "status", "announcementDate", "references")}
     pdf = api.get(f"acts/{eli_id}/text.pdf", base=api.ELI, binary=True) if meta.get("textPDF") else None
     if pdf is not None:
@@ -346,56 +374,108 @@ def ocr_scanned():
         list(pool.map(one, todo))
 
 
-def run():
-    """Fetch votings and prints; look for newly amended acts only when there
-    is something new since the last completed acts scan (a new sitting, new
-    votes or new prints). Between sittings nothing changes, so the scan and
-    the slow ELI API are skipped. `python -m sejmomat acts` forces the step."""
+def _optional(name, step, *args):
+    """A step whose failure must not stop the rest: votes come first, and it is tried again next time."""
+    try:
+        return step(*args)
+    except Exception as e:
+        print(f"{name}: not updated ({e})")
+
+
+KINDS = ("votes", "prints", "speeches", "committees", "questions", "acts", "vetoes")
+
+
+def run(period=None, only=None):
+    """Fetch what is new: of the whole term, or of a `period` (sejmomat/period.py), and `only` some of KINDS. The
+    calendar, MPs, clubs and committees always come, as the rest refers to them.
+
+    Newly amended acts are looked for only when there is something new since the last completed acts scan (a new
+    sitting, new votes or new prints). Between sittings nothing changes, so the scan and the slow ELI API are skipped.
+    `python -m sejmomat acts` forces the step, as does asking for acts only."""
     from . import agenda, committees, processes, questions, speeches, vetoes  # they build on this module
-    try:
-        agenda.fetch()
-    except Exception as e:  # the calendar is a nice-to-have; votes come first
-        print(f"proceedings: not updated ({e})")
+    started = store.now()
+
+    def wanted(kind):
+        return only is None or kind in only
+
+    _optional("proceedings", agenda.fetch, None, period)
     fetch_people()
+    if only is None:
+        _optional("past terms", fetch_past_terms)   # counts terms
+    if wanted("prints"):
+        _optional("rcl", fetch_rcl, period)   # a link per bill
+        _optional("consultations", fetch_consultations)   # dates and a link per bill
+    if wanted("committees"):
+        _optional("committees", committees.fetch, None, period)
+    if wanted("questions"):
+        _optional("questions", questions.fetch, period)
+    if wanted("votes"):
+        fetch_sittings(period)
+    # Stages of bills, for frozen bills and amendments not yet voted on. The open bills' prints are fetched too, so
+    # bills come first; of a period, the bills are those whose prints it voted on, so prints do.
+    if wanted("prints") and period is None:
+        _optional("processes", processes.fetch)
+    if wanted("vetoes"):
+        _optional("vetoes", vetoes.fetch, period)   # the President's vetoes: new motions read (OCR) once
+    if wanted("prints"):
+        roots = fetch_prints(period)
+        if period is not None:
+            _optional("processes", processes.fetch, period, roots)
+        _optional("passed acts", fetch_passed)   # for comparing Senate amendments
+    if wanted("speeches"):
+        speeches.fetch(period=period)
+    if wanted("acts"):
+        state = store.fingerprint()
+        if store.acts_scanned() == state and only is None:
+            print("acts: no new votings or prints since the last scan, skipping")
+        else:
+            fetch_acts()
+            # recorded only after a scan that ran to the end, so a failed one is retried
+            store.write_acts_scanned(state)
+    if new := store.new_fields(started):
+        print("new fields in the Sejm's records: " + ", ".join(f"{kind} {field}" for kind, field in new))
+
+
+def main(argv):
+    """`python -m sejmomat fetch`: what is new, as the site's updates run it, or a period (docs/dane.md, part B 2).
+
+    With SEJMOMAT_DB naming a database that does not exist, a new one is started from the period, or from the last
+    sittings; plain fetches go on from there. It is marked partial, so no site is built from it."""
+    ap = argparse.ArgumentParser(prog="python -m sejmomat fetch", description="Fetch the Sejm's data: what is new, or a period of the term.")
+    ap.add_argument("--sittings", metavar="68-71,73", help="these sittings and the days they cover")
+    ap.add_argument("--since", type=periods.day, metavar="YYYY-MM-DD", help="from this day")
+    ap.add_argument("--until", type=periods.day, metavar="YYYY-MM-DD", help="to this day")
+    ap.add_argument("--only", metavar=",".join(KINDS), help="some kinds only")
+    args = ap.parse_args(argv)
+    if args.sittings and (args.since or args.until):
+        ap.error("--sittings or --since/--until, not both")
+    only = None
+    if args.only is not None:
+        only = {k.strip() for k in args.only.split(",")}
+        if only - set(KINDS):
+            ap.error(f"--only: no {', '.join(sorted(only - set(KINDS)))!r}; there are {', '.join(KINDS)}")
+    period = None
     try:
-        fetch_past_terms()
-    except Exception as e:  # counts terms; not worth failing the update for
-        print(f"past terms: not updated ({e})")
-    try:
-        fetch_rcl()
-    except Exception as e:  # a link per bill; not worth failing the update for
-        print(f"rcl: not updated ({e})")
-    try:
-        fetch_consultations()
-    except Exception as e:  # dates and a link per bill; as the RCL link
-        print(f"consultations: not updated ({e})")
-    try:
-        committees.fetch()
-    except Exception as e:  # as the calendar
-        print(f"committees: not updated ({e})")
-    try:
-        questions.fetch()
-    except Exception as e:  # as the calendar
-        print(f"questions: not updated ({e})")
-    fetch_sittings()
-    try:
-        processes.fetch()
-    except Exception as e:  # stages of bills, for frozen bills and amendments not yet voted on
-        print(f"processes: not updated ({e})")
-    try:
-        vetoes.fetch()
-    except Exception as e:  # the President's vetoes: new motions read (OCR) once
-        print(f"vetoes: not updated ({e})")
-    fetch_prints()
-    try:
-        fetch_passed()
-    except Exception as e:  # for comparing Senate amendments; not worth failing the update for
-        print(f"passed acts: not updated ({e})")
-    speeches.fetch()
-    state = store.fingerprint()
-    if store.acts_scanned() == state:
-        print("acts: no new votings or prints since the last scan, skipping")
-        return
-    fetch_acts()
-    # recorded only after a scan that ran to the end, so a failed one is retried
-    store.write_acts_scanned(state)
+        new = store.missing_database()
+        if new or args.sittings or args.since or args.until:
+            calendar = api.get("proceedings") or []
+            if args.sittings:
+                period = periods.of_sittings(calendar, args.sittings)
+            elif args.since or args.until:
+                period = periods.of_days(calendar, args.since, args.until)
+            else:
+                period = periods.latest(calendar, date.today().isoformat(), FIRST_SITTINGS)
+    except ValueError as e:
+        ap.error(str(e))
+    if new:
+        store.start_database(period.start)
+        print(f"a new database, from {period.start}")
+    since = store.partial_since()
+    if period is None and since:
+        period = periods.of_days(api.get("proceedings") or [], since)
+    if period:
+        print(f"period: {period}")
+    run(period, only)
+
+
+FIRST_SITTINGS = 2   # what a new database starts with

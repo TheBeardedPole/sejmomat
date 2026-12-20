@@ -34,6 +34,8 @@ def _stages(stages, depth=0):
 
 def _one(summary):
     full = api.get(f"processes/{summary['number']}") or {}
+    if full:
+        store.write_raw("process", {summary["number"]: full})
     return {
         "number": summary["number"], "title": summary.get("title") or "",
         "type": summary.get("documentTypeEnum"), "submitted": summary.get("processStartDate"),
@@ -45,8 +47,10 @@ def _one(summary):
     }
 
 
-def fetch():
+def fetch(period=None, also=()):
+    """Processes new or changed; of a `period`, those begun in it and the numbers in `also`."""
     stored = load()
+    lacks = store.lacks_raw("process")
     listed, offset = [], 0
     while True:
         page = api.get(f"processes?limit={PAGE}&offset={offset}") or []
@@ -57,7 +61,8 @@ def fetch():
     # also those stored before descriptions were kept (used for frozen bills and for tagging)
     todo = [p for p in listed if p.get("documentTypeEnum") in KINDS
             and (p["number"] not in stored or stored[p["number"]]["changed"] != p.get("changeDate")
-                 or "description" not in stored[p["number"]])]
+                 or "description" not in stored[p["number"]] or (period and lacks(p["number"])))
+            and (period is None or p["number"] in also or period.holds(p.get("processStartDate")))]
 
     def save():
         store.write_document("processes", dict(sorted(stored.items(), key=lambda kv: (int(kv[0].split("-")[0]) if kv[0][:1].isdigit() else 0, kv[0]))))

@@ -95,6 +95,13 @@ it and where things stand. Keep it free of personal data.
   writes there instead of the files: each list, sitting, transcript day and print in a transaction of its own, unchanged
   ones left alone (`meta` "changed": when the data last did). Tests on made-up data: `tests/test_database.py`, and
   `tests/test_fetch.py`, which runs one fetch into each and compares.
+- **Fetching a period** (`sejmomat/period.py`): `python -m sejmomat fetch --sittings 68-71,73`, or `--since DAY --until
+  DAY`, with `--only votes,prints,speeches,committees,questions,acts,vetoes` for some kinds; the rest stays as stored.
+  Plain `fetch` is unchanged. With `SEJMOMAT_DB` naming a file that does not exist it starts a small database (the last 2
+  sittings), which only the fetch opens. The database also keeps the Sejm's own records whole (tables `raw`, `raw_field`;
+  `database.raw(con, "vote", "72/130")`), and the fetch ends by naming fields the Sejm has added. A period also fetches
+  again what has no original record yet. Changing `schema.sql` means raising its version and `database.VERSION`; the
+  VPS's parallel database is then made again from the files, without the old originals. Tests: `tests/test_period.py`.
 - **The database's parallel run** (`tools/vps/baza.sh`, 18 December 2026; installed by `tools/vps/baza-setup.sh` into
   `/opt/sejmomat-baza`): on the VPS, 20 minutes after each broadcast ends and once a night (2:00-6:00 UTC) around
   sittings, it fetches into `/var/lib/sejmomat/baza/sejmomat.db` and compares that with the files on `main`
