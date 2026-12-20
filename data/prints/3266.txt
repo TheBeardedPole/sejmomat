@@ -3101,89 +3101,13 @@ Dodatkowe wyjaśnienia dotyczące przyjętych założeń do kosztów utworzenia 
 
                                                    TABELA NR 3
                                  Dodatkowe wynagrodzenie roczne (w tys. zł)
- Kategoria
- wydatku
-
-
-              Rok „0”
 
 
 
+ Kategoria    Rok „0”
+                        Rok 1    Rok 2    Rok 3    Rok 4    Rok 5    Rok 6    Rok 7    Rok 8    Rok 9    Rok 10
+ wydatku      2027      2028     2029     2030     2031     2032     2033     2034     2035     2036     2037
 
-                                                                                                         Rok 10
-                        Rok 1
-
-
-
-                                 Rok 2
-
-
-
-                                          Rok 3
-
-
-
-                                                   Rok 4
-
-
-
-                                                            Rok 5
-
-
-
-                                                                     Rok 6
-
-
-
-                                                                              Rok 7
-
-
-
-                                                                                       Rok 8
-
-
-
-                                                                                                Rok 9
-              2027
-
-
-                        2028
-
-
-
-                                 2029
-
-
-
-                                          2030
-
-
-
-                                                   2031
-
-
-
-                                                            2032
-
-
-
-                                                                     2033
-
-
-
-                                                                              2034
-
-
-
-                                                                                       2035
-
-
-
-                                                                                                2036
-
-
-
-                                                                                                         2037
  DWR          0,00      265,92   408,46   418,26   427,46   438,15   449,11   460,33   471,84   483,64   495,73
 
 6. Koszty zlecenia realizacji zadań na zewnątrz UKE
@@ -3255,95 +3179,12 @@ w poniższej tabeli.
                                       TABELA NR 4
        Łączne zestawienie kosztów związanych ze zlecaniem zadań na zewnątrz UKE –
                                    ekspertyzy (w tys. zł)
- Kategoria
- wydatku
 
 
 
-              Rok „0”
-
-
-
-
-                                                                                                     Rok 10
-                        Rok 1
-
-
-
-                                 Rok 2
-
-
-
-                                           Rok 3
-
-
-
-                                                     Rok 4
-
-
-
-                                                             Rok 5
-
-
-
-                                                                     Rok 6
-
-
-
-                                                                             Rok 7
-
-
-
-                                                                                     Rok 8
-
-
-
-                                                                                             Rok 9
-              2027
-
-
-
-                        2028
-
-
-
-                                 2029
-
-
-
-                                           2030
-
-
-
-                                                     2031
-
-
-
-                                                             2032
-
-
-
-                                                                     2033
-
-
-
-                                                                             2034
-
-
-
-                                                                                     2035
-
-
-
-                                                                                             2036
-
-
-
-                                                                                                     2037
-
-
-
-
+ Kategoria    Rok „0”
+                        Rok 1    Rok 2     Rok 3     Rok 4   Rok 5   Rok 6   Rok 7   Rok 8   Rok 9   Rok 10
+ wydatku      2027      2028     2029      2030      2031    2032    2033    2034    2035    2036    2037
  ekspertyzy    1 000     1 000    1 000        350     350     350     350     350     350     350      350
  Razem         1 000     1 000    1 000        350     350     350     350     350     350     350      350
 
@@ -3391,93 +3232,11 @@ roku „0” oraz w 1 roku obowiązywania ustawy (lata 2027 i 2028).
                                    TABELA NR 5
  Łączne zestawienie kosztów związanych z wykorzystaniem rozwiązań technologicznych
                           (rozbudowy PUE UKE) (w tys. zł)
- Kategoria
- wydatku
 
 
-             Rok „0”
-
-
-
-
-                                                                                                          Rok 10
-                       Rok 1
-
-
-
-                               Rok 2
-
-
-
-                                        Rok 3
-
-
-
-                                                    Rok 4
-
-
-
-                                                             Rok 5
-
-
-
-                                                                      Rok 6
-
-
-
-                                                                               Rok 7
-
-
-
-                                                                                        Rok 8
-
-
-
-                                                                                                 Rok 9
-             2027
-
-
-
-                       2028
-
-
-
-                               2029
-
-
-
-                                        2030
-
-
-
-                                                    2031
-
-
-
-                                                             2032
-
-
-
-                                                                      2033
-
-
-
-                                                                               2034
-
-
-
-                                                                                        2035
-
-
-
-                                                                                                 2036
-
-
-
-                                                                                                          2037
-
-
-
+ Kategoria   Rok „0”
+                       Rok 1   Rok 2    Rok 3       Rok 4    Rok 5    Rok 6    Rok 7    Rok 8    Rok 9    Rok 10
+ wydatku     2027      2028    2029     2030        2031     2032     2033     2034     2035     2036     2037
  Rozbudo
  wa PUE         750      750     0,00        0,00     0,00     0,00     0,00     0,00     0,00     0,00     0,00
  Razem          750      750     0,00        0,00     0,00     0,00     0,00     0,00     0,00     0,00     0,00
@@ -4765,8 +4524,7 @@ wcześniej, niż po upływie roku od dnia wejścia w życie ustawy.
 
 
                                            18
-10.    K
-       Krajowa Izba    rozdział 9   System kar                                                             Uwaga częściowo uwzględniona
+10.    Krajowa Izba    rozdział 9   System kar                                                             Uwaga częściowo uwzględniona
        rGospodarcza
                                     Zgodnie z motywem (109) DA: „Właściwe organy powinny zapewnić,        Projekt ustawy zostanie uzupełniony o nowy środek
        a Elektroniki

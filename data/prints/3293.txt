@@ -1161,11 +1161,11 @@ Wykres 5. Liczba podatników korzystających z reformy w 2027 roku w zależnośc
 dochodu na skali podatkowej (tys.).
 
                                                   3 000
+
+
+
+
         Liczba korzystających podatników (tys.)
-
-
-
-
                                                   2 500
 
 
@@ -1196,6 +1196,7 @@ dochodu na skali podatkowej (tys.).
 
 
                                          3 500
+
 
 
 
@@ -1236,11 +1237,11 @@ zł).
                                                                -8 000
 
                                                                -7 000
+
+
+
+
                                          Skutek SFP (mln zł)
-
-
-
-
                                                                -6 000
 
                                                                -5 000
@@ -1272,16 +1273,15 @@ skali podatkowej (%).
 
 
 
-            w danej grupie decylowej (%)
-                                           70%
-
-
-
-
               Odsetek korzystających
+                                           70%
                                            60%
                                            50%
                                            40%
+
+
+
+            w danej grupie decylowej (%)
                                            30%
                                            20%
                                            10%
@@ -1562,9 +1562,11 @@ dochodu brutto* na działalności gospodarczej – stawka ryczałtu 5,5%.
 
 
                             50,0%
+
+
+
+
  Klin podatkowo-składkowy
-
-
                             40,0%
 
 

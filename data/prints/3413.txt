@@ -829,4 +829,364 @@ o zasadach uznawania kwalifikacji zawodowych nabytych w państwach członkowskic
 Unii Europejskiej (art. 34 ust. 2b regulaminu Sejmu)?
    ➢ Nie
    ➢ Tak
-
+                               KANCELARIA SEJMU
+                               BIURO EKSPERTYZ I OCENY SKUTKÓW REGULACJI
+
+
+
+                                                                        Warszawa, 20 listopada 2026 r.
+BEOS-WPEiM-2845/26
+
+                                                                  Pan
+                                                                  Włodzimierz Czarzasty
+                                                                  Marszałek Sejmu
+                                                                  Rzeczypospolitej Polskiej
+
+       Opinia w sprawie zgodności z prawem Unii Europejskiej poselskiego
+        projektu ustawy zmieniającej ustawę o zmianie ustawy o ochronie
+     zabytków i opiece nad zabytkami (przedstawiciel wnioskodawców: poseł
+                                Michał Pyrzyk)
+
+       Na podstawie art. 34 ust. 9 uchwały Sejmu Rzeczypospolitej Polskiej z dnia 30 lipca
+1992 r. – Regulamin Sejmu Rzeczypospolitej Polskiej (Monitor Polski z 2026 r. poz. 573,
+ze zm.) sporządza się następującą opinię:
+
+       1. Przedmiot projektu ustawy
+       W projekcie przewidziano nowelizację ustawy z dnia 13 lipca 2023 r.
+o zmianie ustawy o ochronie zabytków i opiece nad zabytkami1, dalej: „ustawa
+zmieniana”. Proponowane zmiany dotyczą przepisów ustawy z dnia 23 lipca
+2003 r. o ochronie zabytków i opiece nad zabytkami2, dalej: „u.o.z.”, w brzmieniu
+nadawanym ustawą zmienianą.
+       Zgodnie ze zmienianym art. 33a u.o.z. (art. 1 pkt 1 lit. a projektu)
+zawiadomienia o pozyskanych przedmiotach, które mogą być zabytkiem
+archeologicznym albo innym zabytkiem ruchomym, mają być przekazywane
+wojewódzkiemu konserwatorowi zabytków za pomocą aplikacji mobilnej, ze
+wskazaniem współrzędnych miejsca znalezienia przedmiotu (ust. 1); ma być
+zniesione ograniczenie do 30 dni wstrzymania poszukiwań po pozyskaniu na
+obszarze nie większym niż 100 m² co najmniej trzech przedmiotów mogących
+być zabytkami archeologicznymi (ust. 2); oględziny przedmiotu i miejsca jego
+pozyskania mają być dokonywane niezwłocznie, a nie w terminie 6 dni od dnia
+otrzymania zawiadomienia (ust. 3). Proponuje się także uchylenie art. 33a ust. 5
+u.o.z., dotyczącego wpisywania informacji o znalezionym zabytku do rejestru
+poszukiwań.
+       W zmienianym art. 34 u.o.z. (art. 1 pkt 1 lit. b projektu) przewidziano
+modyfikację zasad przyznawania nagród za odkrycie albo przypadkowe
+znalezienie zabytku archeologicznego. Nagroda nie będzie przysługiwać osobie,
+
+1
+    Dz. U. poz. 1904, ze zm.
+2
+    Dz. U. z 2024 r. poz. 1292, ze zm.
+            Biuro Ekspertyz i Oceny Skutków Regulacji, Kancelaria Sejmu, ul. Wiejska 4/6/8, 00-902 Warszawa
+która ukończyła studia pierwszego lub drugiego stopnia albo jednolite studia
+magisterskie, w zakresie archeologii lub biorącej udział w badaniach
+archeologicznych (ust. 1). W przypadku zabytku o znacznej wartości
+historycznej, artystycznej lub naukowej nagroda pieniężna ma wynosić do
+trzydziestokrotności przeciętnego miesięcznego wynagrodzenia w gospodarce
+narodowej w poprzednim roku kalendarzowym (ust. 2). Wysokość nagrody
+pieniężnej nie może być niższa niż jedna dziesiąta wartości materialnej zabytku
+archeologicznego (ust. 3). Określono zasady podziału nagrody oraz procedurę jej
+przyznawania i źródło finansowania (ust. 4-6) Za pozyskanie w wyniku
+poszukiwań zabytku archeologicznego o szczególnej wartości historycznej,
+artystycznej lub naukowej ma przysługiwać wyłącznie dyplom, przyznawany
+w drodze decyzji przez właściwego wojewódzkiego konserwatora zabytków (ust.
+7 i 8). Tryb przyznawania nagród i zawartość wniosków o ich przyznanie mają
+być określone w rozporządzeniu (ust. 9)
+       Projektodawcy proponują znieść obowiązek uzyskania pozwolenia na
+wydobycie wielkogabarytowego zabytku ruchomego, wymagające użycia
+maszyn budowlanych, oraz objąć obowiązkiem uzyskania pozwolenia
+poszukiwania ukrytych lub porzuconych zabytków ruchomych na polskich
+obszarach morskich przy użyciu sprzętu do nurkowania (art. 36 ust. 1 i 1b u.o.z.;
+art. 1 pkt 1 lit. c projektu).
+       Zgodnie ze zmienianym art. 36b u.o.z. (art. 1 pkt 1 lit. d projektu)
+zgłoszenia poszukiwań ukrytych lub porzuconych zabytków ruchomych przy
+użyciu urządzeń elektronicznych lub technicznych mają być przekazywane
+wojewódzkiemu konserwatorowi zabytków za pomocą aplikacji mobilnej, po
+uwierzytelnieniu zgłaszającego (ust. 1 i 2). Zgłoszenie poszukiwań ma zwierać
+m.in. wskazanie numeru działki ewidencyjnej, na której będą prowadzone
+poszukiwania, a dołączona do niego ma być zgoda właściciela nieruchomości
+i posiadacza nieruchomości na przetwarzanie jego danych osobowych (ust. 3).
+Poszukiwania będzie można rozpocząć po upływie 21 dni roboczych od dnia
+przesłania zgłoszenia lub w razie wcześniejszego potwierdzeniu jego przyjęcia
+(ust. 6). Dodatkowo proponuje się wprowadzenie przepisów określających
+wnoszenie przez wojewódzkiego konserwatora zabytków sprzeciwu wobec
+zgłoszenia poszukiwań (art. 7-9).
+       Zgodnie ze zmienianym art. 36c ust. 1 u.o.z. (art. 1 pkt 1 lit. d projektu)
+zabronione mają być poszukiwania, o których mowa w art. 36b ust. 1 u.o.z., na
+obszarach zabytków wpisanych do rejestru i ich otoczenia wpisanego do rejestru
+lub ujętych w ewidencji zabytków i w odległości mniejszej niż 100 metrów (a nie
+10 metrów); ponadto z katalogu obszarów, na których są zabronione takie
+poszukiwania, usuwa się obszary opatrzone Znakiem Dziedzictwa Europejskiego.
+       Zgodnie ze zmienianym art. 36d u.o.z. (art. 1 pkt 1 lit. d projektu) dane do
+rejestru poszukiwań mają być pozyskiwane z aplikacji mobilnej (ust. 1); zmienia
+się zakres informacji gromadzonych w rejestrze poszukiwań (ust. 2) i określa się
+zasady udostępniania danych konserwatorom (ust. 6); rezygnuje się z przepisu
+o udostępnianiu informacji przestrzennej o obszarach objętych zakazem
+                                        2
+poszukiwań (obecny ust. 7), a upoważnienie do wydania rozporządzenia
+ogranicza się do warunków technicznych działania aplikacji mobilnej
+(proponowany ust. 7).
+      W art. 1 pkt 1 lit. e projektu przewidziano objęcie odpowiedzialnością
+karną poszukiwań ukrytych lub porzuconych zabytków ruchomych na polskich
+obszarach morskich także przy użyciu sprzętu do nurkowania, bez pozwolenia
+albo wbrew jego warunkom (art. 109d u.o.z.) oraz poszukiwań bez zgłoszenia lub
+na obszarach objętych zakazem (art. 109e ust. 1 i 2 u.o.z.), a także wyłączono
+przestępność czynu w przypadku prowadzenia poszukiwań zgodnie z zakresem
+terenowym określonym w potwierdzonym zgłoszeniu (art. 109e ust. 3 u.o.z.).
+      W projekcie przewidziano przesunięcie terminu wejścia w życie ustawy
+zmienianej na 1 stycznia 2028 r. (art. 1 pkt 2 projektu).
+      W art. 2 projektu określono limity wydatków na realizację zadań
+wynikających z ustawy, nadzór ministra nad ich wykorzystaniem oraz mechanizm
+korygujący polegający na zmniejszeniu wydatków budżetu państwa.
+      Projektowana ustawa ma wejść w życie z dniem 1 stycznia 2027 r.
+
+      2. Stan prawa Unii Europejskiej w materii objętej projektem ustawy
+      2.1. Oceny projektu należy dokonać z uwzględnieniem rozporządzenia
+Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r.
+w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych
+osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia
+dyrektywy 95/46/WE (ogólne rozporządzenie o ochronie danych) 3 , dalej:
+„RODO”.
+      Zgodnie z RODO dane osobowe oznaczają wszelkie informacje
+o zidentyfikowanej lub możliwej do zidentyfikowania osobie fizycznej. Możliwa
+do zidentyfikowania osoba fizyczna to osoba, którą można bezpośrednio lub
+pośrednio zidentyfikować, w szczególności na podstawie identyfikatora takiego
+jak imię i nazwisko, numer identyfikacyjny, dane o lokalizacji, identyfikator
+internetowy lub jeden bądź kilka szczególnych czynników określających
+fizyczną, fizjologiczną, genetyczną, psychiczną, ekonomiczną, kulturową
+lub społeczną tożsamość osoby fizycznej (art. 4 pkt 1 RODO).
+      Przetwarzanie danych osobowych oznacza operację lub zestaw operacji
+wykonywanych na danych osobowych lub zestawach danych osobowych
+w sposób zautomatyzowany lub niezautomatyzowany, taką jak zbieranie,
+utrwalanie, organizowanie, porządkowanie, przechowywanie, adaptowanie
+lub modyfikowanie, pobieranie, przeglądanie, wykorzystywanie, ujawnianie
+poprzez przesłanie, rozpowszechnianie lub innego rodzaju udostępnianie,
+dopasowywanie lub łączenie, ograniczanie, usuwanie lub niszczenie (art. 4 pkt 2
+RODO).
+      2.2. Z uwagi na przedmiot projektu ustawy należy także uwzględnić
+decyzję Parlamentu Europejskiego i Rady nr 1194/2011/UE z dnia 16 listopada
+
+3
+    Dz. Urz. UE L 119 z 4.5.2016, s. 1, ze zm.
+                                                 3
+2011 r. ustanawiającą działanie Unii Europejskiej na rzecz Znaku Dziedzictwa
+Europejskiego4, dalej: „decyzja 1194/2011/UE”.
+
+       3. Analiza przepisów projektu ustawy pod kątem ustalonego stanu
+prawa Unii Europejskiej
+       3.1. W art. 1 projektu (zmieniane art. 36b i art. 36d u.o.z.) przewidziano
+regulacje dotyczące przetwarzania danych osobowych osób fizycznych przez
+wojewódzkiego konserwatora zabytków w związku z dokonywaniem zgłoszeń
+poszukiwań ukrytych lub porzuconych zabytków ruchomych przy użyciu
+urządzeń elektronicznych lub technicznych oraz przez ministra właściwego do
+spraw kultury i ochrony dziedzictwa narodowego w związku z prowadzeniem
+rejestru zgłoszonych poszukiwań. Przepisy te powinny zostać poddane ocenie co
+do zgodności z RODO.
+        W art. 6 RODO wskazano przesłanki dopuszczalności przetwarzania
+danych osobowych. Przesłanki te mają autonomiczny i niezależny charakter.
+W odniesieniu do analizowanego przypadku należy przywołać art. 6 ust. 1 lit. e
+RODO, zgodnie z którym przetwarzanie danych osobowych jest zgodne
+z prawem wówczas, gdy jest ono niezbędne do wykonania zadania realizowanego
+w interesie publicznym lub w ramach sprawowania władzy publicznej
+powierzonej administratorowi. Ponadto, zgodnie z art. 6 ust. 3 RODO, podstawa
+przetwarzania musi być określona w prawie Unii Europejskiej lub w prawie
+krajowym, zaś w odniesieniu do celu przetwarzanie musi być niezbędne do
+wykonania zadania realizowanego w interesie publicznym lub w ramach
+sprawowania władzy publicznej powierzonej administratorowi. Projektowana
+ustawa zawiera regulacje będące podstawą przetwarzania danych osobowych
+przez wojewódzkiego konserwatora zabytków oraz ministra właściwego do spraw
+kultury i ochrony dziedzictwa narodowego. Dane będą przetwarzane przez
+wymienione podmioty na potrzeby realizacji przez nie zadań wynikających
+przede wszystkim z art. 4 u.o.z. Zgodnie z tym przepisem ochrona zabytków
+polega, w szczególności, na podejmowaniu przez organy administracji publicznej
+działań mających na celu m.in. zapewnienie warunków prawnych,
+organizacyjnych i finansowych umożliwiających trwałe zachowanie zabytków
+oraz ich zagospodarowanie i utrzymanie; udaremnianie niszczenia
+i niewłaściwego korzystania z zabytków; przeciwdziałanie kradzieży, zaginięciu
+lub nielegalnemu wywozowi zabytków za granicę.
+        Proponowane regulacje spełniają zatem kryteria legalności przetwarzania
+danych osobowych określone w art. 6 ust. 1 lit. e RODO, wobec czego należy
+uznać, że projekt ustawy nie jest sprzeczny z przepisami dotyczącymi ochrony
+danych osobowych zawartymi w RODO.
+
+      3.2. W myśl art. 36c ust. 1 pkt 5 u.o.z., w wersji nadanej ustawą zmienianą,
+zabrania się poszukiwań ukrytych lub porzuconych zabytków ruchomych przy
+użyciu urządzeń elektronicznych lub technicznych na obszarach, którym
+
+4
+    Dz. Urz. UE L 303 z 22.11.2011, s. 1.
+                                            4
+przyznano Znak Dziedzictwa Europejskiego, o którym mowa w decyzji
+1194/2011/UE. W art. 36c ust. 1 u.o.z. w brzmieniu proponowanym w art. 1 pkt
+1 lit. d projektu zakaz ten nie został uwzględniony. W związku z tym należy
+ocenić, czy zmiana ta nie narusza decyzji 1194/2011/UE.
+       Zgodnie z art. 1 decyzji 1194/2011/UE ustanawia ona działanie Unii
+Europejskiej o nazwie „Znak Dziedzictwa Europejskiego”. W działaniu mogą
+uczestniczyć, na zasadzie dobrowolności, państwa członkowskie (art. 4 decyzji
+1194/2011/UE). W motywie 8 decyzji 1194/2011/UE stwierdzono, że: „Wartość
+dodana znaku powinna opierać się na wkładzie wybranych obiektów
+w europejską historię i kulturę, w tym w budowanie Unii, na wyraźnym wymiarze
+edukacyjnym kierowanym do obywateli, w szczególności osób młodych, oraz na
+budowaniu sieci kontaktów między obiektami w celu wymiany doświadczeń
+i najlepszych praktyk. Główny nacisk działania należy położyć nie na
+konserwację obiektów, która powinna być zagwarantowana przez istniejące
+systemy ochrony, ale na promowanie obiektów i dostęp do nich oraz na jakość
+udzielanych informacji i proponowanych działań”. Zgodnie z art. 7 ust. 1 lit. c
+decyzji 1194/2011/UE obiekty kandydujące do znaku muszą przedłożyć plan prac
+obejmujący m.in. zagwarantowanie zachowania obiektu oraz przekazania go
+następnym pokoleniom zgodnie z odpowiednimi regułami ochrony.
+       W świetle powyższego należy uznać, że z decyzji 1194/2011/UE nie
+wynika obowiązek wprowadzenia zakazu określonego w art. 36c ust. 1 pkt 5
+u.o.z., w wersji nadanej ustawą zmienianą. Projekt ustawy nie jest zatem
+sprzeczny z decyzją 1194/2011/UE.
+
+      4. Konkluzja
+      Poselski projekt ustawy zmieniającej ustawę o zmianie ustawy o ochronie
+zabytków i opiece nad zabytkami nie jest sprzeczny z prawem Unii Europejskiej.
+
+Autor:
+Tomasz Jaroszyński
+naczelnik wydziału
+w Biurze Ekspertyz
+i Oceny Skutków Regulacji
+                                            Akceptował:
+                                            Wicedyrektor Biura Ekspertyz
+                                            i Oceny Skutków Regulacji
+                                            Ziemowit Cieślik
+                                            /podpisano elektronicznie/
+
+
+
+
+                                      5
+                               KANCELARIA SEJMU
+                               BIURO EKSPERTYZ I OCENY SKUTKÓW REGULACJI
+
+
+                                                                        Warszawa, 20 listopada 2026 r.
+BEOS-WPEiM-2846/26
+
+
+                                                                  Pan
+                                                                  Włodzimierz Czarzasty
+                                                                  Marszałek Sejmu
+                                                                  Rzeczypospolitej Polskiej
+
+
+    Opinia w sprawie stwierdzenia, czy poselski projekt ustawy zmieniającej
+     ustawę o zmianie ustawy o ochronie zabytków i opiece nad zabytkami
+     (przedstawiciel wnioskodawców: poseł Michał Pyrzyk) jest projektem
+      ustawy wykonującej prawo Unii Europejskiej w rozumieniu art. 95a
+                             regulaminu Sejmu
+
+
+       W projekcie przewidziano nowelizację ustawy z dnia 13 lipca 2023 r.
+o zmianie ustawy o ochronie zabytków i opiece nad zabytkami1, dalej: „ustawa
+zmieniana”. Proponowane zmiany dotyczą przepisów ustawy z dnia 23 lipca
+2003 r. o ochronie zabytków i opiece nad zabytkami2, dalej: „u.o.z.”, w brzmieniu
+nadawanym ustawą zmienianą.
+       Zgodnie ze zmienianym art. 33a u.o.z. (art. 1 pkt 1 lit. a projektu)
+zawiadomienia o pozyskanych przedmiotach, które mogą być zabytkiem
+archeologicznym albo innym zabytkiem ruchomym, mają być przekazywane
+wojewódzkiemu konserwatorowi zabytków za pomocą aplikacji mobilnej, ze
+wskazaniem współrzędnych miejsca znalezienia przedmiotu (ust. 1); ma być
+zniesione ograniczenie do 30 dni wstrzymania poszukiwań po pozyskaniu na
+obszarze nie większym niż 100 m² co najmniej trzech przedmiotów mogących
+być zabytkami archeologicznymi (ust. 2); oględziny przedmiotu i miejsca jego
+pozyskania mają być dokonywane niezwłocznie, a nie w terminie 6 dni od dnia
+otrzymania zawiadomienia (ust. 3). Proponuje się także uchylenie art. 33a ust. 5
+u.o.z., dotyczącego wpisywania informacji o znalezionym zabytku do rejestru
+poszukiwań.
+       W zmienianym art. 34 u.o.z. (art. 1 pkt 1 lit. b projektu) przewidziano
+modyfikację zasad przyznawania nagród za odkrycie albo przypadkowe
+
+1
+    Dz. U. poz. 1904, ze zm.
+2
+    Dz. U. z 2024 r. poz. 1292, ze zm.
+
+            Biuro Ekspertyz i Oceny Skutków Regulacji, Kancelaria Sejmu, ul. Wiejska 4/6/8, 00-902 Warszawa
+znalezienie zabytku archeologicznego. Nagroda nie będzie przysługiwać osobie,
+która ukończyła studia pierwszego lub drugiego stopnia albo jednolite studia
+magisterskie, w zakresie archeologii lub biorącej udział w badaniach
+archeologicznych (ust. 1). W przypadku zabytku o znacznej wartości
+historycznej, artystycznej lub naukowej nagroda pieniężna ma wynosić do
+trzydziestokrotności przeciętnego miesięcznego wynagrodzenia w gospodarce
+narodowej w poprzednim roku kalendarzowym (ust. 2). Wysokość nagrody
+pieniężnej nie może być niższa niż jedna dziesiąta wartości materialnej zabytku
+archeologicznego (ust. 3). Określono zasady podziału nagrody oraz procedurę jej
+przyznawania i źródło finansowania (ust. 4-6) Za pozyskanie w wyniku
+poszukiwań zabytku archeologicznego o szczególnej wartości historycznej,
+artystycznej lub naukowej ma przysługiwać wyłącznie dyplom, przyznawany
+w drodze decyzji przez właściwego wojewódzkiego konserwatora zabytków (ust.
+7 i 8). Tryb przyznawania nagród i zawartość wniosków o ich przyznanie mają
+być określone w rozporządzeniu (ust. 9)
+       Projektodawcy proponują znieść obowiązek uzyskania pozwolenia na
+wydobycie wielkogabarytowego zabytku ruchomego, wymagające użycia
+maszyn budowlanych, oraz objąć obowiązkiem uzyskania pozwolenia
+poszukiwania ukrytych lub porzuconych zabytków ruchomych na polskich
+obszarach morskich przy użyciu sprzętu do nurkowania (art. 36 ust. 1 i 1b u.o.z.;
+art. 1 pkt 1 lit. c projektu).
+       Zgodnie ze zmienianym art. 36b u.o.z. (art. 1 pkt 1 lit. d projektu)
+zgłoszenia poszukiwań ukrytych lub porzuconych zabytków ruchomych przy
+użyciu urządzeń elektronicznych lub technicznych mają być przekazywane
+wojewódzkiemu konserwatorowi zabytków za pomocą aplikacji mobilnej, po
+uwierzytelnieniu zgłaszającego (ust. 1 i 2). Zgłoszenie poszukiwań ma zwierać
+m.in. wskazanie numeru działki ewidencyjnej, na której będą prowadzone
+poszukiwania, a dołączona do niego ma być zgoda właściciela nieruchomości
+i posiadacza nieruchomości na przetwarzanie jego danych osobowych (ust. 3).
+Poszukiwania będzie można rozpocząć po upływie 21 dni roboczych od dnia
+przesłania zgłoszenia lub w razie wcześniejszego potwierdzeniu jego przyjęcia
+(ust. 6). Dodatkowo proponuje się wprowadzenie przepisów określających
+wnoszenie przez wojewódzkiego konserwatora zabytków sprzeciwu wobec
+zgłoszenia poszukiwań (art. 7-9).
+       Zgodnie ze zmienianym art. 36c ust. 1 u.o.z. (art. 1 pkt 1 lit. d projektu)
+zabronione mają być poszukiwania, o których mowa w art. 36b ust. 1 u.o.z., na
+obszarach zabytków wpisanych do rejestru i ich otoczenia wpisanego do rejestru
+lub ujętych w ewidencji zabytków i w odległości mniejszej niż 100 metrów (a nie
+10 metrów); ponadto z katalogu obszarów, na których są zabronione takie
+poszukiwania, usuwa się obszary opatrzone Znakiem Dziedzictwa Europejskiego.
+       Zgodnie ze zmienianym art. 36d u.o.z. (art. 1 pkt 1 lit. d projektu) dane do
+rejestru poszukiwań mają być pozyskiwane z aplikacji mobilnej (ust. 1); zmienia
+się zakres informacji gromadzonych w rejestrze poszukiwań (ust. 2) i określa się
+
+                                        2
+zasady udostępniania danych konserwatorom (ust. 6); rezygnuje się z przepisu
+o udostępnianiu informacji przestrzennej o obszarach objętych zakazem
+poszukiwań (obecny ust. 7), a upoważnienie do wydania rozporządzenia
+ogranicza się do warunków technicznych działania aplikacji mobilnej
+(proponowany ust. 7).
+      W art. 1 pkt 1 lit. e projektu przewidziano objęcie odpowiedzialnością
+karną poszukiwań ukrytych lub porzuconych zabytków ruchomych na polskich
+obszarach morskich także przy użyciu sprzętu do nurkowania, bez pozwolenia
+albo wbrew jego warunkom (art. 109d u.o.z.) oraz poszukiwań bez zgłoszenia lub
+na obszarach objętych zakazem (art. 109e ust. 1 i 2 u.o.z.), a także wyłączono
+przestępność czynu w przypadku prowadzenia poszukiwań zgodnie z zakresem
+terenowym określonym w potwierdzonym zgłoszeniu (art. 109e ust. 3 u.o.z.).
+      W projekcie przewidziano przesunięcie terminu wejścia w życie ustawy
+zmienianej na 1 stycznia 2028 r. (art. 1 pkt 2 projektu).
+      W art. 2 projektu określono limity wydatków na realizację zadań
+wynikających z ustawy, nadzór ministra nad ich wykorzystaniem oraz mechanizm
+korygujący polegający na zmniejszeniu wydatków budżetu państwa.
+      Projekt ustawy nie zawiera przepisów mających na celu wykonanie prawa
+UE.
+      Poselski projekt ustawy zmieniającej ustawę o zmianie ustawy o ochronie
+zabytków i opiece nad zabytkami nie jest projektem ustawy wykonującej
+prawo Unii Europejskiej w rozumieniu art. 95a regulaminu Sejmu.
+
+Autor:
+Tomasz Jaroszyński
+naczelnik wydziału
+w Biurze Ekspertyz
+i Oceny Skutków Regulacji
+                                           Akceptował:
+                                           Wicedyrektor Biura Ekspertyz
+                                           i Oceny Skutków Regulacji
+                                           Ziemowit Cieślik
+                                           /podpisano elektronicznie/
+
+
+
+
+                                      3
+

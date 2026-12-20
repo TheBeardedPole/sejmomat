@@ -1200,4 +1200,2109 @@ Sejmu)?
 o zasadach uznawania kwalifikacji zawodowych nabytych w państwach członkowskich
 Unii Europejskiej (art. 34 ust. 2b regulaminu Sejmu)?
    ➢ Nie
-
+                           KANCELARIA SEJMU
+                           BIURO EKSPERTYZ I OCENY SKUTKÓW REGULACJI
+
+
+
+                                                                    Warszawa, 14 września 2026 r.
+BEOS-WPEiM-2137/26
+
+
+                                                              Pan
+                                                              Włodzimierz Czarzasty
+                                                              Marszałek Sejmu
+                                                              Rzeczypospolitej Polskiej
+
+
+   Opinia w sprawie zgodności z prawem Unii Europejskiej poselskiego
+projektu ustawy o Komisji do spraw zbadania funkcjonowania, organizacji,
+    zarządzania podmiotów i platform świadczących usługi w zakresie
+ kryptoaktywów oraz działań i zaniechań organów i instytucji publicznych
+                     wobec tych podmiotów i platform
+     (przedstawiciel wnioskodawców: poseł Małgorzata Wassermann)
+
+       Na podstawie art. 34 ust. 9 uchwały Sejmu Rzeczypospolitej Polskiej z dnia 30 lipca
+1992 r. – Regulamin Sejmu Rzeczypospolitej Polskiej (Monitor Polski z 2026 r. poz. 573,
+ze zm.) sporządza się następującą opinię:
+
+       1. Przedmiot projektu ustawy
+       Projekt ustawy przewiduje utworzenie Komisji do spraw zbadania
+funkcjonowania, organizacji, zarządzania podmiotów i platform świadczących
+usługi w zakresie kryptoaktywów oraz działań i zaniechań organów i instytucji
+publicznych wobec tych podmiotów i platform (dalej: Komisja), a także określa
+jej zadania, kompetencje oraz tryb działania (art. 1). Zakres działania Komisji ma
+obejmować podmioty i platformy świadczące usługi w zakresie kryptoaktywów,
+a także działania i zaniechania organów i instytucji publicznych wobec tych
+podmiotów i platform, w szczególności w zakresie nadzoru, kontroli, rejestracji,
+licencjonowania, przeciwdziałania nadużyciom oraz ochrony klientów
+i uczestników rynku (art. 1 i 4). Komisja ma być organem stojącym na straży
+interesu publicznego w zakresie funkcjonowania, organizacji i zarządzania
+podmiotów i platform świadczących usługi w zakresie kryptoaktywów oraz
+oceny działań organów i instytucji publicznych wobec tych podmiotów i platform
+(art. 3 ust. 1). Komisja w zakresie swojej działalności ma być organem
+niezależnym od innych organów władzy państwowej (art. 8 ust. 1). Komisja ma
+prowadzić czynności sprawdzające mające na celu zbadanie funkcjonowania,
+organizacji, zarządzania oraz zgodności z prawem działalności podmiotów
+i platform świadczących usługi w zakresie kryptoaktywów, a także działań
+        Biuro Ekspertyz i Oceny Skutków Regulacji, Kancelaria Sejmu, ul. Wiejska 4/6/8, 00-902 Warszawa
+i zaniechań organów i instytucji publicznych wobec tych podmiotów i platform,
+w szczególności w zakresie nadzoru, kontroli, rejestracji, udzielania licencji,
+przeciwdziałania nadużyciom oraz ochrony interesów klientów tych podmiotów
+i platform (art. 4 ust. 1 ). Projekt przewiduje ponadto możliwość zwracania się
+przez Komisję do właściwych organów państw członkowskich Unii Europejskiej
+oraz państw trzecich o informacje, dokumenty, dane i materiały, a także
+o przeprowadzenie określonych czynności w zakresie dopuszczalnym przez
+prawo tego państwa (art. 4 ust. 2).
+       W przypadku stwierdzenia nieprawidłowości Komisja będzie mogła
+zawiadamiać właściwe organy o podejrzeniu naruszenia prawa lub popełnienia
+przestępstwa, żądać wszczęcia odpowiednich postępowań oraz monitorować
+sposób załatwienia przekazanych spraw (art. 5, art. 31). Projekt przyznaje Komisji
+kompetencje do prowadzenia działalności informacyjnej i prewencyjnej,
+obejmującej sporządzanie raportów, formułowanie rekomendacji, wskazywanie
+działań naprawczych, organizacyjnych i systemowych, opiniowanie projektów
+aktów normatywnych oraz przedstawianie Radzie Ministrów propozycji zmian
+systemowych (art. 6, art. 33, art. 36). Raporty Komisji mają obejmować również
+ocenę funkcjonowania podmiotów i platform świadczących usługi w zakresie
+kryptoaktywów oraz działań organów i instytucji publicznych, a także wskazywać
+skutki stwierdzonych nieprawidłowości i propozycje zmian o charakterze
+naprawczym, organizacyjnym i systemowym (art. 33). Komisja ma posiadać
+uprawnienia do pozyskiwania dokumentów, danych i informacji, w tym
+dotyczących transakcji, przeprowadzania wizytacji w siedzibach i miejscach
+świadczenia usług, przeprowadzania analiz i audytów, przesłuchiwania
+świadków, w tym klientów, pracowników i członków organów podmiotów
+świadczących usługi w zakresie kryptoaktywów oraz pracowników organów
+i instytucji publicznych, przesłuchiwania biegłych i ekspertów oraz zlecania
+ekspertyz zewnętrznych (art. 15, art. 19, art. 22-30). W projekcie przewidziano
+możliwość występowania przez Komisję o udostępnienie danych uzyskiwanych
+przez Policję oraz Agencję Bezpieczeństwa Wewnętrznego, a także możliwość
+zwrócenia się do prokuratora o dokonanie przeszukania lub zabezpieczenia
+dowodów (art. 16-18).
+       Komisja będzie mogła przetwarzać wszelkie informacje niezbędne do
+realizacji jej ustawowych zadań, w tym dane osobowe, o których mowa w art. 9
+ust. 1 i art. 10 rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679
+z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku
+z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich
+danych oraz uchylenia dyrektywy 95/46/WE (ogólne rozporządzenie o ochronie
+danych)1 (dalej: rozporządzenie (UE) 2016/679). Komisja ma składać się z 15
+członków posiadających określone w projekcie kwalifikacje lub doświadczenie
+w zakresie prawa, cyberbezpieczeństwa, informatyki lub bezpieczeństwa
+teleinformatycznego, przeciwdziałania praniu pieniędzy i finansowaniu
+terroryzmu, rynku finansowego i kryptoaktywów oraz ochrony konsumentów lub
+1
+    Dz. Urz. UE L 119 z 4.5.2016, s. 1, ze sprost., ELI: http://data.europa.eu/eli/reg/2016/679/2016-05-04.
+                                                      2
+klientów rynku finansowego. Projekt określa wymagania wobec kandydatów oraz
+przesłanki wyłączające możliwość pełnienia funkcji w Komisji, w tym
+ograniczenia związane z zatrudnieniem lub współpracą z podmiotami
+i platformami objętymi postępowaniem Komisji oraz z posiadaniem interesu
+w takim podmiocie lub platformie (art. 8 i art. 9). Określona została również
+organizacja wewnętrzna Komisji oraz zasady wyboru jej przewodniczącego
+i zastępców (art. 10).
+       Działalność Komisji ma być co do zasady jawna, z wyłączeniem informacji
+objętych ochroną danych osobowych, tajemnicą zawodową, tajemnicą bankową,
+tajemnicą skarbową oraz innych informacji, których ujawnienie mogłoby
+naruszyć prawa osób trzecich. Projekt dopuszcza również transmisję czynności
+Komisji przez media (art. 20 i art. 21). Obsługę organizacyjną Komisji ma
+zapewniać Kancelaria Sejmu, a koszty jej działalności mają być pokrywane
+z budżetu państwa (art. 3 ust. 3 i 4).
+       W projekcie zawarto przepisy dostosowujące, określające tryb powołania
+i ukonstytuowania się Komisji, w tym zasady zgłaszania kandydatów, ich
+wskazywania przez kluby parlamentarne, wyboru członków Komisji, wyboru
+przewodniczącego oraz uchwalenia regulaminu jej działania (art. 38-41).
+       Projektowana ustawa ma wejść w życie z dniem następującym po dniu
+ogłoszenia (art. 42).
+
+       2. Stan prawa Unii Europejskiej w materii objętej projektem ustawy
+       2.1. Ze względu na przedmiot projektu ustawy należy uwzględnić
+rozporządzenie Parlamentu Europejskiego i Rady (UE) 2023/1114 z dnia 31 maja
+2023 r. w sprawie rynków kryptoaktywów oraz zmiany rozporządzeń (UE) nr
+1093/2010 i (UE) nr 1095/2010 oraz dyrektyw 2013/36/UE i (UE) 2019/19372
+(dalej: rozporządzenie 2023/1114).
+       Zgodnie z art. 93 ust. 1 rozporządzenia 2023/1114 państwa członkowskie
+wyznaczają właściwe organy odpowiedzialne za wykonywanie funkcji
+i obowiązków przewidzianych w tym rozporządzeniu. Jeżeli państwo
+członkowskie wyznacza więcej niż jeden właściwy organ, określa zadania
+poszczególnych organów i wyznacza jeden właściwy organ jako pojedynczy
+punkt kontaktowy odpowiedzialny za transgraniczną współpracę administracyjną
+między właściwymi organami oraz z Europejskim Urzędem Nadzoru Bankowego
+(EUNB) i Europejskim Urzędem Nadzoru Giełd i Papierów Wartościowych
+(ESMA) (art. 93 ust. 2).
+       Art. 94 ust. 1 rozporządzenia 2023/1114 określa minimalny zakres
+uprawnień nadzorczych i dochodzeniowych właściwych organów. Obejmują one
+w szczególności uprawnienia do żądania informacji i dokumentów,
+podejmowania środków w celu zapewnienia przestrzegania rozporządzenia,
+przeprowadzania kontroli na miejscu i dochodzeń oraz zlecania kontroli lub
+dochodzeń audytorom lub ekspertom (odpowiednio art. 94 ust. 1 lit. a, v, w i x).
+W odniesieniu do nadużyć na rynku właściwe organy posiadają ponadto m.in.
+2
+    Dz. Urz. UE L 150 z 9.6.2023, s. 40, ze zm., ELI: http://data.europa.eu/eli/reg/2023/1114/2024-01-09.
+                                                     3
+uprawnienia do uzyskiwania dostępu do dokumentów i danych oraz żądania
+informacji, w tym wzywania i przesłuchiwania osób (art. 94 ust. 3 lit. a i b).
+Uprawnienia te pozostają bez uszczerbku dla uprawnień przyznanych tym samym
+lub innym organom nadzorczym w odniesieniu do tych podmiotów (art. 94 ust.
+2). Właściwe organy mogą wykonywać przysługujące im uprawnienia
+bezpośrednio, we współpracy z innymi organami, w drodze przekazania
+uprawnień innym organom przy zachowaniu odpowiedzialności za ich wykonanie
+albo przez wnoszenie spraw do właściwych sądów (art. 94 ust. 5).
+      Art. 95 rozporządzenia 2023/1114 ustanawia zasady współpracy między
+właściwymi organami państw członkowskich. Organy te współpracują ze sobą,
+udzielają pomocy właściwym organom innych państw członkowskich oraz
+EUNB i ESMA, wymieniają informacje oraz współpracują przy prowadzeniu
+czynności dochodzeniowych, nadzorczych i związanych z egzekwowaniem
+przepisów (art. 95 ust. 1 i 3). Właściwy organ może również wystąpić do
+właściwego organu innego państwa członkowskiego o pomoc w odniesieniu do
+kontroli na miejscu lub dochodzenia (art. 95 ust. 4).
+      Współpracę z organami nadzoru państw trzecich reguluje art. 107
+rozporządzenia 2023/1114. Właściwe organy państw członkowskich zawierają,
+w stosownych przypadkach, porozumienia o współpracy z organami nadzoru
+państw trzecich dotyczące wymiany informacji oraz egzekwowania obowiązków
+wynikających z rozporządzenia. ESMA, w ścisłej współpracy z EUNB, ułatwia
+i koordynuje opracowywanie takich porozumień oraz wymianę informacji
+otrzymanych od organów państw trzecich.
+      2.2. Z uwagi na przedmiot projektu ustawy należy także uwzględnić:
+   − art. 16 ust. 1 Traktatu o funkcjonowaniu Unii Europejskiej (dalej: TfUE),
+      przyznający każdej osobie prawo do ochrony danych osobowych jej
+      dotyczących. Przepis ten ustanawia zasadę prawa UE ochrony danych
+      osobowych, mającą ogólne zastosowanie, czyli dotyczącą przetwarzania
+      danych w sektorze prywatnym i publicznym. Art. 16 ust. 1 TfUE wskazuje
+      na potrzebę ochrony danych osobowych nie tylko w zakresie przetwarzania
+      ich przez instytucje UE, ale również w odniesieniu do przetwarzania ich
+      przez państwa członkowskie.
+   − art. 8 Karty praw podstawowych Unii Europejskiej (dalej: KPPUE),
+      przyznający każdej osobie prawo do ochrony danych osobowych jej
+      dotyczących. Dane te muszą być przetwarzane rzetelnie w określonych
+      celach i za zgodą osoby zainteresowanej lub na innej uzasadnionej
+      podstawie przewidzianej ustawą (art. 8 ust. 2 KPPUE).
+   − rozporządzenie (UE) 2016/679. Rozporządzenie to ma zastosowanie
+      do przetwarzania danych osobowych w sposób całkowicie lub częściowo
+      zautomatyzowany i do przetwarzania w sposób inny niż zautomatyzowany
+      danych osobowych stanowiących część zbioru danych lub mających
+      stanowić część zbioru danych (art. 2 ust. 1 rozporządzenia (UE) 2016/679).
+      2.3. Należy również uwzględnić art. 45 TfUE, ustanawiający swobodę
+przepływu pracowników wewnątrz Unii.
+                                       4
+       3. Analiza przepisów projektu ustawy pod kątem ustalonego stanu
+prawa Unii Europejskiej
+       3.1. Projekt przewiduje prowadzenie przez Komisję czynności
+sprawdzających dotyczących funkcjonowania, organizacji, zarządzania oraz
+zgodności z prawem działalności podmiotów i platform świadczących usługi
+w zakresie kryptoaktywów (art. 4 ust. 1). Zakres tych czynności obejmuje m.in.
+badanie przestrzegania rozporządzenia 2023/1114, bezpieczeństwa środków
+powierzonych przez klientów, wykonywania zleceń, funkcjonowania systemów
+kontroli wewnętrznej oraz prawidłowości wykonywania przez organy i instytucje
+publiczne czynności związanych z nadzorem, kontrolą i monitorowaniem
+działalności podmiotów rynku (art. 4 ust. 1 projektu).
+       W celu realizacji tych zadań Komisja będzie mogła żądać od podmiotów
+i platform świadczących usługi w zakresie kryptoaktywów, organów i instytucji
+publicznych oraz innych podmiotów przekazania materiałów, dokumentów,
+danych i informacji, przeprowadzać wizytacje oraz uzyskiwać wgląd
+w działalność podmiotów objętych czynnościami sprawdzającymi (art. 15 ust. 1-
+3 i 7 projektu). Komisja będzie ponadto uprawniona do pozyskiwania materiałów,
+dokumentów, danych i informacji, przeprowadzania analiz i audytów,
+przesłuchiwania świadków, biegłych i ekspertów, zlecania ekspertyz
+zewnętrznych oraz kierowania wniosków do właściwych organów i podmiotów
+(art. 19 ust. 2 projektu).
+       Zakres tych kompetencji częściowo odpowiada funkcjonalnie
+uprawnieniom nadzorczym i dochodzeniowym właściwych organów określonym
+w art. 94 rozporządzenia 2023/1114. Dotyczy to w szczególności żądania
+informacji i dokumentów, prowadzenia czynności w siedzibach podmiotów rynku
+oraz podejmowania czynności służących ustaleniu, czy podmioty te przestrzegają
+przepisów rozporządzenia.
+       Samo występowanie częściowo zbieżnych kompetencji nie pozwala na
+stwierdzenie niezgodności projektu z rozporządzeniem 2023/1114. Art. 94 ust. 2
+tego rozporządzenia stanowi bowiem, że wykonywanie przewidzianych w nim
+uprawnień nadzorczych i dochodzeniowych pozostaje bez uszczerbku dla
+uprawnień przyznanych tym samym lub innym organom nadzorczym, natomiast
+art. 94 ust. 5 przewiduje możliwość wykonywania uprawnień, o których mowa
+w ust. 1 i 2 tego artykułu, we współpracy z innymi organami.
+       Art. 4 ust. 1 pkt 1 w związku z art. 15 i art. 19 projektu budzi jednak
+wątpliwości z punktu widzenia art. 93 i art. 94 rozporządzenia 2023/1114,
+ponieważ projekt nie rozgranicza kompetencji Komisji od kompetencji
+właściwego organu wyznaczonego zgodnie z art. 93 tego rozporządzenia ani nie
+określa relacji między wykonywanymi przez te organy czynnościami. Komisji
+przyznano samodzielne uprawnienia do badania przestrzegania rozporządzenia
+2023/1114 przez podmioty rynku, obejmujące m.in. pozyskiwanie dokumentów
+i informacji, przeprowadzanie wizytacji, analiz i audytów oraz przesłuchiwanie
+osób. Może to prowadzić do funkcjonowania równoległego, wobec systemu
+nadzoru ustanowionego w rozporządzeniu 2023/1114, mechanizmu badania
+                                      5
+przestrzegania jego przepisów. Wątpliwość tę wzmacnia art. 8 ust. 1 projektu,
+zgodnie z którym Komisja ma być organem niezależnym od innych organów
+władzy państwowej.
+       Odrębne wątpliwości dotyczą art. 4 ust. 2 projektu. Zgodnie z tym
+przepisem Komisja może zwracać się do właściwych organów państw
+członkowskich UE i państw trzecich o przekazanie informacji, dokumentów,
+danych i materiałów, a także o przeprowadzenie określonych czynności.
+       W odniesieniu do państw członkowskich art. 93 ust. 2 oraz art. 95 ust. 1, 3
+i 4 rozporządzenia 2023/1114 ustanawiają mechanizm współpracy
+administracyjnej między właściwymi organami, obejmujący wyznaczenie
+pojedynczego punktu kontaktowego, wymianę informacji oraz pomoc przy
+prowadzeniu kontroli na miejscu i dochodzeń. Wątpliwości budzi w tym
+kontekście art. 4 ust. 2 projektu, który przyznaje Komisji uprawnienie do
+zwracania się do właściwych organów innych państw członkowskich
+o przekazanie informacji, dokumentów, danych i materiałów oraz
+o przeprowadzenie określonych czynności. Projekt nie określa, czy uprawnienie
+to ma być wykonywane w ramach mechanizmu współpracy ustanowionego
+w rozporządzeniu 2023/1114, czy niezależnie od niego. Komisja nie została przy
+tym w projekcie określona jako właściwy organ w rozumieniu art. 93 tego
+rozporządzenia. Charakter jej wystąpień do właściwych organów innych państw
+członkowskich nie jest zatem jasny na tle mechanizmu współpracy określonego
+w art. 95 rozporządzenia 2023/1114.
+       Analogiczna wątpliwość dotyczy współpracy z państwami trzecimi.
+Art. 107 rozporządzenia 2023/1114 przewiduje współpracę właściwych organów
+państw członkowskich z organami nadzoru państw trzecich, opartą
+w szczególności na porozumieniach o współpracy oraz koordynowaną przez
+ESMA i EUNB. Projekt nie określa relacji uprawnienia Komisji przewidzianego
+w art. 4 ust. 2 do tego mechanizmu, mimo że Komisja ma być uprawniona do
+samodzielnego zwracania się do organów państw trzecich o przekazanie
+informacji i przeprowadzenie określonych czynności.
+       3.2. W art. 7 ust. 1 projektu określono, że Komisja przetwarza wszelkie
+informacje niezbędne do realizacji jej ustawowych zadań, w tym dane osobowe,
+o których mowa w art. 9 ust. 1 i art. 10 rozporządzenia (UE) 2016/679.
+       Zarówno art. 7 ust. 1 projektu, będący ogólną podstawą przetwarzania
+danych, jak i regulacje szczegółowe (w tym art. 17 i art. 18 projektu) podlegają
+ocenie co do zgodności z rozporządzeniem (UE) 2016/679.
+       Zgodnie z art. 4 pkt 1 rozporządzenia (UE) 2016/679 dane osobowe
+oznaczają informacje o zidentyfikowanej lub możliwej do zidentyfikowania
+osobie fizycznej; możliwa do zidentyfikowania osoba fizyczna to osoba, którą
+można bezpośrednio lub pośrednio zidentyfikować, w szczególności
+na podstawie identyfikatora takiego jak imię i nazwisko, numer identyfikacyjny,
+dane o lokalizacji, identyfikator internetowy lub jeden bądź kilka szczególnych
+czynników określających fizyczną, fizjologiczną, genetyczną, psychiczną,
+ekonomiczną, kulturową lub społeczną tożsamość osoby fizycznej.
+                                        6
+       W art. 6 rozporządzenia (UE) 2016/679 wskazano podstawy przetwarzania
+danych osobowych w ogólności (z wyłączeniem danych wymienionych w art. 9
+oraz art. 10 rozporządzenia (UE) 2016/679). Zgodnie z wymienioną regulacją
+przetwarzanie jest zgodne z prawem wyłącznie w przypadkach, gdy (i w takim
+zakresie, w jakim) spełniony jest co najmniej jeden z wymienionych w tym
+przepisie warunków.
+       W art. 9 rozporządzenia (UE) 2016/679 określono zasady przetwarzania
+szczególnych kategorii danych osobowych (danych ujawniających pochodzenie
+rasowe lub etniczne, poglądy polityczne, przekonania religijne
+lub światopoglądowe, przynależność do związków zawodowych; danych
+genetycznych; danych biometrycznych w celu jednoznacznego zidentyfikowania
+osoby fizycznej; danych dotyczących zdrowia, seksualności lub orientacji
+seksualnej). Przepis ten zakazuje przetwarzania wspomnianych danych, chyba że
+zostanie spełniony jeden z warunków określonych w art. 9 ust. 2 rozporządzenia
+(UE) 2016/679.
+       Zgodnie z art. 10 rozporządzenia (UE) 2016/679 przetwarzania danych
+osobowych dotyczących wyroków skazujących oraz czynów zabronionych
+lub powiązanych środków bezpieczeństwa na podstawie art. 6 ust. 1 tego aktu
+wolno dokonywać wyłącznie pod nadzorem władz publicznych lub jeżeli jest ono
+dozwolone prawem Unii lub prawem państwa członkowskiego przewidującymi
+odpowiednie zabezpieczenia praw i wolności osób, których dane dotyczą.
+Wszelkie kompletne rejestry wyroków skazujących są prowadzone wyłącznie pod
+nadzorem władz publicznych.
+       Na podstawie art. 3 ust. 1 projektu Komisja jest organem stojącym na straży
+interesu publicznego w zakresie funkcjonowania, organizacji, zarządzania
+podmiotów i platform świadczących usługi w zakresie kryptoaktywów oraz
+działań i zaniechań organów i instytucji publicznych wobec tych podmiotów
+i platform. Zgodnie z art. 8 ust. 1 projektu Komisja w zakresie swojej działalności
+jest organem niezależnym od innych organów władzy państwowej. Zadania
+Komisji określono w art. 4 projektu. Art. 7 projektu ogranicza zakres
+przetwarzania danych osobowych do danych niezbędnych do realizacji
+ustawowych zadań Komisji.
+       Analiza proponowanych przepisów prowadzi do wniosku, że projektowana
+regulacja spełnia kryteria przetwarzania danych osobowych określone
+w rozporządzeniu (UE) 2016/679.
+       W odniesieniu do przetwarzania przez Komisję danych osobowych
+w ogólności, innych niż określone w art. 9 oraz art. 10 rozporządzenia (UE)
+2016/679, jako podstawę przetwarzania należy wskazać art. 6 ust. 1 lit. e
+rozporządzenia (UE) 2016/679, zgodnie z którym przetwarzanie danych
+osobowych jest zgodne z prawem wówczas, gdy jest ono niezbędne do wykonania
+zadania realizowanego w interesie publicznym lub w ramach sprawowania
+władzy publicznej powierzonej administratorowi. Ponadto, jak stanowi ust. 3
+przywołanego przepisu, podstawa przetwarzania musi być określona w prawie
+UE lub w prawie krajowym, zaś w odniesieniu do celu przetwarzanie musi być
+                                        7
+niezbędne do wykonania zadania realizowanego w interesie publicznym
+lub w ramach sprawowania władzy publicznej powierzonej administratorowi.
+       W zakresie przetwarzania przez Komisję szczególnych kategorii danych
+osobowych określonych w art. 9 ust. 1 rozporządzenia (UE) 2016/679 jako
+podstawę przetwarzania należy wskazać art. 9 ust. 2 lit. g rozporządzenia (UE)
+2016/679, na mocy którego przetwarzanie danych osobowych jest zgodne
+z prawem, gdy jest niezbędne ze względów związanych z ważnym interesem
+publicznym, na podstawie prawa Unii lub prawa państwa członkowskiego, które
+są proporcjonalne do wyznaczonego celu, nie naruszają istoty prawa do ochrony
+danych i przewidują odpowiednie i konkretne środki ochrony praw
+podstawowych i interesów osoby, której dane dotyczą.
+       W odniesieniu do przetwarzania danych osobowych dotyczących wyroków
+skazujących oraz czynów zabronionych lub powiązanych środków
+bezpieczeństwa projekt spełnia przesłanki wskazane w art. 10 rozporządzenia
+(UE) 2016/679, w związku z tym, że przetwarzanie będzie prowadzone
+pod nadzorem władz publicznych, ponadto będzie ono dozwolone na mocy prawa
+państwa członkowskiego przewidującego odpowiednie zabezpieczenia praw
+i wolności osób, których dane dotyczą.
+       Wobec powyższego należy uznać, że proponowane rozwiązania
+w zakresie, w którym dotyczą one ochrony danych osobowych, nie są sprzeczne
+z przepisami rozporządzenia (UE) 2016/679.
+       3.3. Zgodnie z art. 8 ust. 3 pkt 1 projektu w skład Komisji może zostać
+powołana osoba, która ma obywatelstwo polskie. Proponowany przepis wymaga
+oceny co do zgodności z art. 45 TfUE.
+       Traktatowa swoboda przepływu pracowników wewnątrz Unii obejmuje
+zniesienie wszelkiej dyskryminacji ze względu na przynależność państwową
+między pracownikami państw członkowskich w zakresie zatrudnienia. Zgodnie
+z orzecznictwem Trybunału Sprawiedliwości Unii Europejskiej (dalej: TSUE)
+swoboda przepływu pracowników oznacza zniesienie także barier o charakterze
+niedyskryminującym. Za sprzeczne z art. 45 TfUE TSUE uznaje regulacje
+krajowe, które uniemożliwiają lub zniechęcają pracownika (obywatela UE) do
+skorzystania ze swobody przemieszczania się do innego państwa
+członkowskiego. Postanowienia art. 45 TfUE nie mają jednak zastosowania
+do zatrudnienia w administracji publicznej (art. 45 ust. 4 TfUE). Wyłączenie to
+ma charakter wyjątku, nie można więc traktować go rozszerzająco3. Jego treść,
+wraz z pojęciem „administracja publiczna”, jest przedmiotem orzecznictwa
+TSUE. TSUE stwierdził, że pojęcie administracji publicznej w rozumieniu
+przepisów TfUE należy interpretować i stosować jednolicie w całej Unii
+i w związku z tym nie może być w pełni pozostawione uznaniu państw
+członkowskich 4 . Zgodnie z orzecznictwem TSUE art. 45 ust. 4 TfUE ma
+3
+  Wyrok TSUE z 16 czerwca 1987 r., Komisja Wspólnot Europejskich przeciwko Republice Włoskiej,
+225/85, ECLI:EU:C:1987:284, pkt 7; wyrok TSUE z 10 września 2014 r., Iraklis Haralambidis
+przeciwko Calogerowi Casillemu, C-270/13, ECLI:EU:C:2014:2185, pkt 43.
+4
+  Wyrok TSUE z 17 grudnia 1980 r., Komisja Wspólnot Europejskich przeciwko Królestwu Belgii,
+149/79, ECLI:EU:C:1980:297, pkt 12 i 18; wyrok TSUE w sprawie Haralambidis, C-270/13, pkt 43.
+                                              8
+zastosowanie tylko do stanowisk, które są związane z bezpośrednim lub
+pośrednim udziałem w wykonywaniu władzy powierzonej przez prawo publiczne
+oraz funkcji, które mają na celu ochronę ogólnych interesów państwa lub władz
+publicznych i wymagają zatem od osób dysponujących tymi uprawnieniami
+istnienia szczególnej relacji solidarności z państwem oraz wzajemności praw
+i obowiązków leżących u podstaw więzów obywatelstwa5. W ocenie TSUE art.
+45 ust. 4 TfUE może być zastosowany wówczas, gdy wykonywanie uprawnień
+przyznanych przez prawo publiczne odbywa się regularnie oraz nie jest bardzo
+niewielką częścią prowadzonej aktywności6. Wyłączenia określonego w art. 45
+ust. 4 TFUE nie stosuje się natomiast do stanowisk, które podlegają wprawdzie
+państwu lub innym podmiotom prawa publicznego, jednak nie wiążą się ze
+współdziałaniem przy wykonywaniu zadań należących do administracji
+publicznej we właściwym znaczeniu7.
+       Zgodnie z projektem w skład Komisji ma wchodzić 15 członków
+powoływanych i odwoływanych przez Sejm, spośród osób zgłoszonych w trybie
+określonym w ustawie. W zakresie swojej działalności Komisja ma być organem
+niezależnym od innych organów władzy państwowej (art. 8 ust. 1 i 2).
+Wygaśnięcie członkostwa w Komisji nastąpi po spełnieniu jednej
+z enumeratywnie wymienionych przesłanek wskazanych w art. 9 ust. 1 projektu.
+       Komisja ma być organem stojącym na straży interesu publicznego
+w zakresie funkcjonowania, organizacji, zarządzania podmiotów i platform
+świadczących usługi w zakresie kryptoaktywów oraz działań i zaniechań organów
+i instytucji publicznych wobec tych podmiotów i platform (art. 3 ust. 1). Obsługę
+merytoryczną, prawną, organizacyjno-techniczną oraz kancelaryjno-biurową
+Komisji zapewniać ma Kancelaria Sejmu, a wydatki związane z działalnością
+Komisji mają być pokrywane z budżetu państwa z części, której dysponentem jest
+Szef Kancelarii Sejmu (art. 3 ust. 3 i 4). Komisja prowadzi czynności
+sprawdzające mające na celu zbadanie funkcjonowania, organizacji, zarządzania
+oraz zgodności z prawem działalności podmiotów i platform świadczących usługi
+w zakresie kryptoaktywów, a także działań i zaniechań organów i instytucji
+publicznych wobec tych podmiotów i platform, w szczególności w zakresie
+nadzoru, kontroli, rejestracji, udzielania licencji, przeciwdziałania nadużyciom
+oraz ochrony interesów klientów tych podmiotów i platform (art. 4 ust. 1).
+Komisja będzie mogła wydawać postanowienia i uchwały (art. 13 ust. 1).
+W określonych prawem sytuacjach Komisja będzie mogła przesłuchiwać osoby
+co do okoliczności, na które rozciąga się obowiązek zachowania w tajemnicy
+informacji niejawnych o klauzuli „tajne” lub „ściśle tajne” (art. 28). Członkowie
+
+5
+  Wyrok TSUE w sprawie Komisja przeciwko Belgii, 149/79, pkt 10; wyrok TSUE z 30 września 2003
+r., Colegio de Oficiales de la Marina Mercante Española przeciwko Administración del Estado, C-
+405/01, ECLI:EU:C:2003:515, pkt 39; wyrok TSUE w sprawie Haralambidis, C-270/13, pkt 44.
+6
+  Wyrok TSUE w sprawie Colegio de Oficiales de la Marina Mercante Española, C-405/01, pkt 44 i 50;
+wyrok TSUE w sprawie Haralambidis, C-270/13, pkt 58 i 59.
+7
+   Wyrok TSUE z 30 września 2003 r., Albert Anker, Klaas Ras i Albertus Snoek przeciwko
+Bundesrepublik Deutschland, C-47/02, ECLI:EU:C:2003:516, pkt 57-60; wyrok TSUE w sprawie
+Haralambidis, C-270/13, pkt 45.
+                                                9
+Komisji nie będą mogli być pociągnięci do odpowiedzialności za swoją
+działalność wchodzącą w zakres sprawowania funkcji w Komisji (art. 12).
+       Uwzględniając przewidziane w projekcie kompetencje, zakres zadań oraz
+szczególną pozycję Komisji, należy stwierdzić, że sprawowanie funkcji jej
+członka będzie wymagało istnienia szczególnych relacji w stosunku do państwa,
+wynikających z więzów obywatelstwa. Pełnienie tej funkcji byłoby więc
+zatrudnieniem w administracji publicznej, spełniającym kryterium wyjątku
+przewidzianego w art. 45 ust. 4 TfUE. Należy zatem uznać, że w omawianym
+przypadku wymóg obywatelstwa polskiego jest usprawiedliwiony, zasada
+swobody przepływu pracowników nie ma zastosowania, zaś art. 8 ust. 3 pkt 1
+projektu nie jest sprzeczny z prawem UE.
+
+       4. Konkluzje
+       4.1. Poselski projekt ustawy o Komisji do spraw zbadania funkcjonowania,
+organizacji, zarządzania podmiotów i platform świadczących usługi w zakresie
+kryptoaktywów oraz działań i zaniechań organów i instytucji publicznych wobec
+tych podmiotów i platform dotyczy zagadnień objętych zakresem prawa Unii
+Europejskiej.
+       4.2. Art. 4 ust. 1 pkt 1 w związku z art. 15 i art. 19 projektu, w zakresie
+relacji między kompetencjami Komisji a kompetencjami właściwych organów
+przewidzianymi w art. 93 i art. 94 rozporządzenia 2023/1114, może być uznany
+za niezgodny z tym rozporządzeniem.
+       4.3. Art. 4 ust. 2 projektu w zakresie, w jakim przyznaje Komisji
+uprawnienie do zwracania się do właściwych organów innych państw
+członkowskich i państw trzecich, nie określając relacji tego uprawnienia do
+mechanizmów współpracy ustanowionych w art. 95 i art. 107 rozporządzenia
+2023/1114, może być uznany za niezgodny z tym rozporządzeniem.
+       4.4. W pozostałym zakresie projekt ustawy nie jest sprzeczny prawem UE.
+
+Autorzy:
+Marcin Fryźlewicz
+Wojciech Miller
+eksperci ds. legislacji
+w Biurze Ekspertyz
+i Oceny Skutków Regulacji
+                                              Akceptował:
+                                              Wicedyrektor Biura Ekspertyz
+                                              i Oceny Skutków Regulacji
+                                              Ziemowit Cieślik
+                                              /podpisano elektronicznie/
+
+
+
+
+                                       10
+                          KANCELARIA SEJMU
+                          BIURO EKSPERTYZ I OCENY SKUTKÓW REGULACJI
+
+
+
+                                                                   Warszawa, 14 września 2026 r.
+BEOS-WPEiM-2138/26
+
+
+
+                                                             Pan
+                                                             Włodzimierz Czarzasty
+                                                             Marszałek Sejmu
+                                                             Rzeczypospolitej Polskiej
+
+
+  Opinia w sprawie stwierdzenia, czy poselski projekt ustawy o Komisji do
+    spraw zbadania funkcjonowania, organizacji, zarządzania podmiotów
+   i platform świadczących usługi w zakresie kryptoaktywów oraz działań
+     i zaniechań organów i instytucji publicznych wobec tych podmiotów
+i platform (przedstawiciel wnioskodawców: poseł Małgorzata Wassermann)
+jest projektem ustawy wykonującej prawo Unii Europejskiej w rozumieniu
+                        art. 95a regulaminu Sejmu
+
+
+       Projekt ustawy przewiduje utworzenie Komisji do spraw zbadania
+funkcjonowania, organizacji, zarządzania podmiotów i platform świadczących
+usługi w zakresie kryptoaktywów oraz działań i zaniechań organów i instytucji
+publicznych wobec tych podmiotów i platform (dalej: Komisja), a także określa
+jej zadania, kompetencje oraz tryb działania (art. 1). Zakres działania Komisji ma
+obejmować podmioty i platformy świadczące usługi w zakresie kryptoaktywów,
+a także działania i zaniechania organów i instytucji publicznych wobec tych
+podmiotów i platform, w szczególności w zakresie nadzoru, kontroli, rejestracji,
+licencjonowania, przeciwdziałania nadużyciom oraz ochrony klientów
+i uczestników rynku (art. 1 i 4). Komisja ma być organem stojącym na straży
+interesu publicznego w zakresie funkcjonowania, organizacji i zarządzania
+podmiotów i platform świadczących usługi w zakresie kryptoaktywów oraz
+oceny działań organów i instytucji publicznych wobec tych podmiotów i platform
+(art. 3 ust. 1). Komisja w zakresie swojej działalności ma być organem
+niezależnym od innych organów władzy państwowej (art. 8 ust. 1). Komisja ma
+prowadzić czynności sprawdzające mające na celu zbadanie funkcjonowania,
+organizacji, zarządzania oraz zgodności z prawem działalności podmiotów
+i platform świadczących usługi w zakresie kryptoaktywów, a także działań
+i zaniechań organów i instytucji publicznych wobec tych podmiotów i platform,
+w szczególności w zakresie nadzoru, kontroli, rejestracji, udzielania licencji,
+       Biuro Ekspertyz i Oceny Skutków Regulacji, Kancelaria Sejmu, ul. Wiejska 4/6/8, 00-902 Warszawa
+przeciwdziałania nadużyciom oraz ochrony interesów klientów tych podmiotów
+i platform (art. 4 ust. 1 ). Projekt przewiduje ponadto możliwość zwracania się
+przez Komisję do właściwych organów państw członkowskich Unii Europejskiej
+oraz państw trzecich o informacje, dokumenty, dane i materiały, a także
+o przeprowadzenie określonych czynności w zakresie dopuszczalnym przez
+prawo tego państwa (art. 4 ust. 2).
+       W przypadku stwierdzenia nieprawidłowości Komisja będzie mogła
+zawiadamiać właściwe organy o podejrzeniu naruszenia prawa lub popełnienia
+przestępstwa, żądać wszczęcia odpowiednich postępowań oraz monitorować
+sposób załatwienia przekazanych spraw (art. 5, art. 31). Projekt przyznaje Komisji
+kompetencje do prowadzenia działalności informacyjnej i prewencyjnej,
+obejmującej sporządzanie raportów, formułowanie rekomendacji, wskazywanie
+działań naprawczych, organizacyjnych i systemowych, opiniowanie projektów
+aktów normatywnych oraz przedstawianie Radzie Ministrów propozycji zmian
+systemowych (art. 6, art. 33, art. 36). Raporty Komisji mają obejmować również
+ocenę funkcjonowania podmiotów i platform świadczących usługi w zakresie
+kryptoaktywów oraz działań organów i instytucji publicznych, a także wskazywać
+skutki stwierdzonych nieprawidłowości i propozycje zmian o charakterze
+naprawczym, organizacyjnym i systemowym (art. 33). Komisja ma posiadać
+uprawnienia do pozyskiwania dokumentów, danych i informacji, w tym
+dotyczących transakcji, przeprowadzania wizytacji w siedzibach i miejscach
+świadczenia usług, przeprowadzania analiz i audytów, przesłuchiwania
+świadków, w tym klientów, pracowników i członków organów podmiotów
+świadczących usługi w zakresie kryptoaktywów oraz pracowników organów
+i instytucji publicznych, przesłuchiwania biegłych i ekspertów oraz zlecania
+ekspertyz zewnętrznych (art. 15, art. 19, art. 22-30). W projekcie przewidziano
+możliwość występowania przez Komisję o udostępnienie danych uzyskiwanych
+przez Policję oraz Agencję Bezpieczeństwa Wewnętrznego, a także możliwość
+zwrócenia się do prokuratora o dokonanie przeszukania lub zabezpieczenia
+dowodów (art. 16-18).
+       Komisja będzie mogła przetwarzać wszelkie informacje niezbędne do
+realizacji jej ustawowych zadań, w tym dane osobowe, o których mowa w art. 9
+ust. 1 i art. 10 rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679
+z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku
+z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich
+danych oraz uchylenia dyrektywy 95/46/WE (ogólne rozporządzenie o ochronie
+danych)1 (dalej: rozporządzenie (UE) 2016/679). Komisja ma składać się z 15
+członków posiadających określone w projekcie kwalifikacje lub doświadczenie
+w zakresie prawa, cyberbezpieczeństwa, informatyki lub bezpieczeństwa
+teleinformatycznego, przeciwdziałania praniu pieniędzy i finansowaniu
+terroryzmu, rynku finansowego i kryptoaktywów oraz ochrony konsumentów lub
+
+1
+ Dz. Urz. UE L 119 z 4.5.2016, s. 1, ze sprost., ELI: http://data.europa.eu/eli/reg/2016/679/2016-05-
+04.
+                                                 2
+klientów rynku finansowego. Projekt określa wymagania wobec kandydatów oraz
+przesłanki wyłączające możliwość pełnienia funkcji w Komisji, w tym
+ograniczenia związane z zatrudnieniem lub współpracą z podmiotami
+i platformami objętymi postępowaniem Komisji oraz z posiadaniem interesu
+w takim podmiocie lub platformie (art. 8 i art. 9). Określona została również
+organizacja wewnętrzna Komisji oraz zasady wyboru jej przewodniczącego
+i zastępców (art. 10).
+       Działalność Komisji ma być co do zasady jawna, z wyłączeniem informacji
+objętych ochroną danych osobowych, tajemnicą zawodową, tajemnicą bankową,
+tajemnicą skarbową oraz innych informacji, których ujawnienie mogłoby
+naruszyć prawa osób trzecich. Projekt dopuszcza również transmisję czynności
+Komisji przez media (art. 20 i art. 21). Obsługę organizacyjną Komisji ma
+zapewniać Kancelaria Sejmu, a koszty jej działalności mają być pokrywane
+z budżetu państwa (art. 3 ust. 3 i 4).
+       W projekcie zawarto przepisy dostosowujące, określające tryb powołania
+i ukonstytuowania się Komisji, w tym zasady zgłaszania kandydatów, ich
+wskazywania przez kluby parlamentarne, wyboru członków Komisji, wyboru
+przewodniczącego oraz uchwalenia regulaminu jej działania (art. 38-41).
+       Projekt ustawy nie zawiera przepisów mających na celu wykonanie prawa
+Unii Europejskiej.
+       Poselski projekt ustawy o Komisji do spraw zbadania funkcjonowania,
+organizacji, zarządzania podmiotów i platform świadczących usługi w zakresie
+kryptoaktywów oraz działań i zaniechań organów i instytucji publicznych wobec
+tych podmiotów i platform nie jest projektem ustawy wykonującej prawo Unii
+Europejskiej w rozumieniu art. 95a regulaminu Sejmu.
+Autorzy:
+Marcin Fryźlewicz
+Wojciech Miller
+eksperci ds. legislacji
+w Biurze Ekspertyz
+i Oceny Skutków Regulacji
+                                           Akceptował:
+                                           Wicedyrektor Biura Ekspertyz
+                                           i Oceny Skutków Regulacji
+                                           Ziemowit Cieślik
+                                           /podpisano elektronicznie/
+
+
+
+
+                                      3
+                              KANCELARIA SEJMU
+                              BIURO EKSPERTYZ I OCENY SKUTKÓW REGULACJI
+
+
+BEOS-2143/26                                                          Warszawa, 15 października 2026 r.
+
+
+                                                                       Pan
+                                                                       Włodzimierz Czarzasty
+                                                                       Marszałek Sejmu
+                                                                       Rzeczypospolitej Polskiej
+
+
+     Opinia w sprawie oceny skutków regulacji poselskiego projektu ustawy
+     o Komisji do spraw zbadania funkcjonowania, organizacji, zarządzania
+      podmiotów i platform świadczących usługi w zakresie kryptoaktywów
+            oraz działań i zaniechań organów i instytucji publicznych
+                        wobec tych podmiotów i platform
+                        (przed nadaniem numeru druku)1
+
+Na podstawie art. 34 ust. 9a uchwały Sejmu Rzeczypospolitej Polskiej z dnia 30 lipca 1992 r.
+– Regulamin Sejmu Rzeczypospolitej Polskiej (Monitor Polski z 2026 r. poz. 573)
+sporządza się następującą opinię:
+
+
+I. Problem, który zamierzają rozwiązać Wnioskodawcy
+
+       Na podstawie uzasadnienia i deklarowanych skutków regulacji (DSR)
+ dołączonych do projektu należy przyjąć, że problem, który zamierzają rozwiązać
+ Wnioskodawcy, dotyczy nieprawidłowości związanych z funkcjonowaniem rynku
+ kryptoaktywów w Polsce oraz niewystarczającej skuteczności i przejrzystości
+ działań instytucji publicznych odpowiedzialnych za nadzór nad tym rynkiem
+ i ochronę klientów. Wnioskodawcy przywołują tzw. aferę Zondacrypto, w wyniku
+ której – według uzasadnienia – około 30 tys. osób miało ponieść straty sięgające
+ 350 mln zł. Jednocześnie Wnioskodawcy wskazują na wątpliwości dotyczące reakcji
+ organów państwa na wcześniejsze sygnały o możliwych nieprawidłowościach, w tym
+ czasu i zakresu podejmowanych działań. Ponadto Wnioskodawcy wskazują na brak
+ zaufania społecznego do sposobu wyjaśnienia sprawy i obawy dotyczące jej
+ upolitycznienia.
+
+
+
+
+1 Projekt ustawy znajduje się w wykazie projektów wniesionych, którym nie został nadany jeszcze numer
+
+druku sejmowego. Numer w wykazie: RPW/29334/2026. Przedstawiciel Wnioskodawców: pos.
+Małgorzata Wassermann.
+Kancelaria Sejmu, ul. Wiejska 4/6/8, 00-902 Warszawa tel. (22) 694 27 62, 694 17 27, email: sekretariat.beos@sejm.gov.pl
+II. Rozwiązanie rekomendowane przez Wnioskodawców
+
+      Projekt przewiduje utworzenie Komisji do spraw zbadania funkcjonowania,
+organizacji, zarządzania podmiotów i platform świadczących usługi w zakresie
+kryptoaktywów oraz działań i zaniechań organów i instytucji publicznych wobec tych
+podmiotów i platform (dalej: Komisja), a także określa jej zadania, kompetencje oraz
+tryb działania (art. 1). Zakres działania Komisji ma obejmować podmioty i platformy
+świadczące usługi w zakresie kryptoaktywów, a także działania i zaniechania
+organów i instytucji publicznych wobec tych podmiotów i platform, w szczególności
+w zakresie nadzoru, kontroli, rejestracji, licencjonowania, przeciwdziałania
+nadużyciom oraz ochrony klientów i uczestników rynku (art. 2). Komisja ma być
+organem stojącym na straży interesu publicznego w zakresie funkcjonowania,
+organizacji i zarządzania podmiotów i platform świadczących usługi w zakresie
+kryptoaktywów oraz oceny działań organów i instytucji publicznych wobec tych
+podmiotów i platform (art. 3 ust. 1). Komisja w zakresie swojej działalności ma być
+organem niezależnym od innych organów władzy państwowej (art. 8 ust. 1). Komisja
+ma prowadzić czynności sprawdzające mające na celu zbadanie funkcjonowania,
+organizacji, zarządzania oraz zgodności z prawem działalności podmiotów i platform
+świadczących usługi w zakresie kryptoaktywów, a także działań i zaniechań
+organów i instytucji publicznych wobec tych podmiotów i platform, w szczególności
+w zakresie nadzoru, kontroli, rejestracji, udzielania licencji, przeciwdziałania
+nadużyciom oraz ochroną interesów klientów tych podmiotów i platform (art. 4 ust.
+1). Projekt przewiduje ponadto możliwość zwracania się przez Komisję
+do właściwych organów państw członkowskich Unii Europejskiej i państw trzecich
+o informacje, dokumenty, dane i materiały, a także o przeprowadzenie określonych
+czynności w zakresie dopuszczalnym przez prawo tego państwa (art. 4 ust. 2).
+      W przypadku stwierdzenia nieprawidłowości Komisja będzie mogła
+zawiadamiać właściwe organy o podejrzeniu naruszenia prawa lub popełnienia
+przestępstwa, żądać wszczęcia odpowiednich postępowań oraz monitorować
+sposób załatwienia przekazanych spraw (art. 5, art. 31). Projekt przyznaje Komisji
+kompetencje do prowadzenia działalności informacyjnej i prewencyjnej, obejmującej
+sporządzanie raportów, formułowanie rekomendacji, wskazywanie działań
+naprawczych, organizacyjnych i systemowych, opiniowanie projektów aktów
+normatywnych oraz przedstawianie Radzie Ministrów propozycji zmian
+systemowych (art. 6, art. 33, art. 36). Raporty Komisji mają obejmować również
+ocenę funkcjonowania podmiotów i platform świadczących usługi w zakresie
+kryptoaktywów oraz działań organów i instytucji publicznych, a także wskazywać
+skutki stwierdzonych nieprawidłowości i propozycje zmian o charakterze
+naprawczym, organizacyjnym i systemowym (art. 33). Komisja ma posiadać
+uprawnienia do pozyskiwania dokumentów, danych i informacji, w tym dotyczących
+transakcji, przeprowadzania wizytacji w siedzibach i miejscach świadczenia usług,
+przeprowadzania analiz i audytów, przesłuchiwania świadków, w tym klientów,
+pracowników i członków organów podmiotów świadczących usługi w zakresie
+kryptoaktywów oraz pracowników organów i instytucji publicznych, przesłuchiwania
+biegłych i ekspertów oraz zlecania ekspertyz zewnętrznych (art. 15, art. 19, art. 22-
+
+                                         2
+    30). W projekcie przewidziano możliwość występowania przez Komisję
+    o udostępnienie danych uzyskiwanych przez Policję oraz Agencję Bezpieczeństwa
+    Wewnętrznego, a także możliwość zwrócenia się do prokuratora o dokonanie
+    przeszukania lub zabezpieczenia dowodów (art. 16-18).
+          Komisja będzie mogła przetwarzać wszelkie informacje niezbędne do realizacji
+    jej ustawowych zadań, w tym dane osobowe, o których mowa w art. 9 ust. 1 i art. 10
+    rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia
+    2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych
+    osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia
+    dyrektywy 95/46/WE (ogólne rozporządzenie o ochronie danych)2.
+          Komisja ma składać się z 15 członków reprezentujących środowiska
+    prawnicze, ekspertów z zakresu cyberbezpieczeństwa, informatyki i bezpieczeństwa
+    technologii informacyjno-komunikacyjnych, ekspertów z zakresu przeciwdziałania
+    praniu pieniędzy i finansowaniu terroryzmu, ekspertów rynku finansowego
+    i kryptoaktywów oraz ekspertów zajmujących się ochroną konsumentów i klientów
+    rynku finansowego. Projekt określa wymagania wobec kandydatów oraz przesłanki
+    wyłączające możliwość pełnienia funkcji w Komisji, w tym ograniczenia związane
+    z zatrudnieniem lub współpracą z podmiotami i platformami objętymi
+    postępowaniem Komisji oraz z posiadaniem interesu w takim podmiocie
+    lub platformie (art. 8 i art. 9). Określona została również organizacja wewnętrzna
+    Komisji oraz zasady wyboru jej przewodniczącego i zastępców (art. 10). Działalność
+    Komisji ma być co do zasady jawna, z wyłączeniem informacji objętych ochroną
+    danych osobowych, tajemnicą zawodową, tajemnicą bankową, tajemnicą skarbową
+    oraz innych informacji, których ujawnienie mogłoby naruszyć prawa osób trzecich.
+    Projekt dopuszcza również transmisję czynności Komisji przez media (art. 20 i art.
+    21). Obsługę organizacyjną Komisji ma zapewniać Kancelaria Sejmu, a koszty jej
+    działalności mają być pokrywane z budżetu państwa (art. 3 ust. 3 i 4).
+          W projekcie zawarto przepisy dostosowujące, określające tryb powołania
+    i ukonstytuowania się Komisji, w tym zasady zgłaszania kandydatów, ich
+    wskazywania przez kluby parlamentarne, wyboru członków Komisji, wyboru
+    przewodniczącego oraz uchwalenia regulaminu jej działania (art. 38-41).
+          Proponowana ustawa ma wejść w życie z dniem następującym po dniu
+    ogłoszenia (art. 42).
+
+
+III. Inne rozwiązania rozważane przez Wnioskodawców
+
+         Wnioskodawcy wskazali, że rozważano powołanie sejmowej komisji śledczej.
+    Uznano jednak, że rozwiązanie to ma pewne ograniczenia, jak np. fakt wyboru
+    członków przez sejmową większość czy ograniczenie wyboru członków do grona
+    posłów.
+
+
+
+
+2 Dz. Urz. UE L 119 z , s. 1-88, ELI: http://data.europa.eu/eli/reg/2016/679/oj [wszystkie źródła
+internetowe cytowane w niniejszej opinii zostały sprawdzone 15 X 2026 r.].
+                                               3
+IV. Rozwiązania przyjmowane w innych                        państwach,       w    szczególności
+    państwach członkowskich OECD/UE
+
+       W większości parlamentów państw członkowskich Unii Europejskiej sprawy
+ o istotnym znaczeniu publicznym badają klasyczne, parlamentarne komisje śledcze,
+ złożone wyłącznie z posłów3. W nielicznych parlamentach państw UE/OECD istnieje
+ jednak dodatkowo możliwość powołania organu badającego sprawę publiczną bez
+ udziału posłów w jego składzie, za to z udziałem sędziów, prawników lub innych
+ ekspertów zewnętrznych, przy zachowaniu bezpośredniego umocowania
+ parlamentarnego samego powołania komisji. Takie rozwiązania wykształciły m.in.
+ Dania, Irlandia i Islandia. Mimo podobieństwa rozwiązania wprowadzone w tych
+ państwach różnią się zasadniczo trybem proceduralnym i podmiotem
+ odpowiedzialnym za obsługę organu. W Danii obowiązuje procedura dwuetapowa:
+ powołanie komisji kontrolnej (granskningskommission) przez Folketing musi
+ poprzedzać odrębna faza wstępnej weryfikacji zasadności sprawy, prowadzona
+ przez złożoną wyłącznie z posłów podkomisję kontrolną Folketingu
+ (Granskningsudvalget), która decyduje, czy sprawa w ogóle kwalifikuje się do
+ dalszego badania i w jakiej formie. Islandia stosuje natomiast procedurę
+ jednoetapową – wniosek o powołanie komisji dochodzeniowej (rannsóknarnefnd)
+ ocenia od razu Komisja Kontroli i Nadzoru Konstytucyjnego Althingu. W obu
+ państwach organ badawczy obsługiwany jest bezpośrednio przez parlament, który
+ zapewnia komisji sekretariat, budżet i zaplecze organizacyjne, a parlament
+ zachowuje pełny nadzór organizacyjny nad przebiegiem prac. W Irlandii, mimo
+ formalnego umocowania trybunału w uchwale Oireachtas, jego bieżącą obsługę
+ administracyjną i budżet zapewnia rząd, a konkretnie właściwe ministerstwo
+ (sponsoring department), odpowiadające tematycznie za przedmiot dochodzenia.
+       W Danii ustawa o komisjach śledczych i komisjach kontrolnych4, uchwalona
+ była pierwotnie 2 czerwca 1999 r. jako ustawa o komisjach śledczych
+ (undersøgelseskommissioner), których powoływanie należy do Ministra
+ Sprawiedliwości. Zadaniem komisji śledczej jest ustalenie faktycznego przebiegu
+ zdarzeń oraz dokonanie ocen prawnych dla stwierdzenia podstaw do pociągnięcia
+ kogoś do odpowiedzialności, z wyłączeniem oceny odpowiedzialności ministrów,
+ która pozostaje domeną odrębnego postępowania przed Trybunałem Stanu.
+ W 2021 r. dodano do ustawy rozdział 1a, wprowadzający komisję kontrolną
+ (granskningskommission) – zewnętrzny organ powoływany bezpośrednio przez
+ Folketing, bez pośrednictwa rządu, do badania spraw o węższym i wyraźnie
+ ograniczonym zakresie niż komisja śledcza5. Komisja kontrolna liczy co najmniej
+ 3 członków, a jej przewodniczącym musi być sędzia, zaś w składzie zasiada zwykle
+ również adwokat i profesor. Komisja przedstawia sprawozdanie, które Folketing
+ publikuje, chyba że przemawiają przeciw temu szczególnie ważne względy.
+
+3 European Parliament, Policy Department for Citizens' Rights and Constitutional Affairs, „Committees of
+
+Inquiry in National Parliaments – Comparative Survey", 2020:
+https://www.europarl.europa.eu/RegData/etudes/STUD/2020/649524/IPOL_STU(2020)649524_EN.pdf,
+4 Lov om undersøgelseskommissioner og granskningskommissioner, LOV nr 357 af 02/06/1999 ze zm.,
+
+tekst w j. duńskim: https://www.retsinformation.dk/eli/lta/2021/1146.
+5 https://lex.dk/granskningskommission.
+
+                                                  4
+ Powołanie komisji kontrolnej lub komisji śledczej poprzedza wewnątrzparlamentarny
+ etap weryfikacji zasadności sprawy, uregulowany w rozdziale XVIII regulaminu
+ Folketingu w brzmieniu nadanym uchwałą z 4 czerwca 2024 r., obowiązującym od
+ roku parlamentarnego 2024-25 6 . Ten etap prowadzi podkomisja kontrolna
+ Folketingu (Granskningsudvalget) – stała podkomisja Komisji Regulaminowej,
+ złożona wyłącznie z posłów – po jednym z każdej grupy parlamentarnej
+ reprezentowanej w Komisji Regulaminowej oraz obserwatorów z pozostałych grup.
+ Jej posiedzenia są, co do zasady, niejawne. Na wniosek posłów reprezentujących
+ co najmniej jedną trzecią składu Folketingu podkomisja kontrolna Folketingu
+ wszczyna dochodzenie wstępne, w toku którego może kierować do ministrów
+ pytania pisemne lub ustne na niejawnym posiedzeniu konsultacyjnym. Decyzja
+ o zamknięciu dochodzenia wstępnego, na dowolnym etapie, bez dalszych działań
+ wymaga zgody posłów reprezentujących co najmniej dwie trzecie składu Folketingu.
+ Jeżeli po dochodzeniu wstępnym posłowie reprezentujący co najmniej jedną trzecią
+ składu Folketingu uznają za konieczne dalsze badanie, podkomisja kontrolna
+ Folketingu rekomenduje Komisji Regulaminowej wszczęcie właściwego
+ dochodzenia w jednej z czterech form: niezależnego postępowania prawnego,
+ fachowej ekspertyzy branżowej, komisji kontrolnej albo komisji śledczej. Dopiero ta
+ decyzja otwiera drugi etap – właściwe postępowanie prowadzone przez komisję
+ kontrolną lub komisję śledczą na podstawie przywołanej na wstępie ustawy. Zakres
+ zadania komisji kontrolnej (granskningskommission) ustala podkomisja kontrolna
+ Folketingu (Granskningsudvalget) tak, by prace mogły zakończyć się w terminie roku
+ od powołania; wyznacza też jej członków, w tym przewodniczącego, oraz osobę
+ pełniącą funkcję przesłuchującego. Regulamin przewiduje gwarancje proceduralne
+ dla ministra, którego dotyczy sprawa, zważywszy, że procedura odpowiedzialności
+ odnosi się wyłącznie do ministrów, w tym byłych. Pierwszym przypadkiem
+ zastosowania ustawowych przepisów o komisji kontrolnej była tzw. Komisja ds.
+ norek (Minkkommissionen), którą Folketing powołał w kwietniu 2021 r. w celu
+ zbadania decyzji rządu z 4 listopada 2020 r. o uśmierceniu wszystkich norek
+ hodowlanych bez podstawy prawnej. W dotychczasowej praktyce przedmiotem prac
+ komisji kontrolnej były działania rządu i administracji publicznej, a nie działalność
+ podmiotów prywatnych.
+       W Irlandii podstawą prawną powoływania trybunałów dochodzeniowych
+ (Tribunals of Inquiry) jest ustawa o trybunałach dochodzeniowych z 1921 r.,
+ z późniejszymi zmianami 7 . Trybunał ustanawiany jest w drodze uchwały obu izb
+ parlamentu Irlandii (Oireachtas) – Izby Reprezentantów (Dáil Éireann) i Senatu
+ (Seanad Éireann), podejmowanej na wniosek rządu, w sprawach określanych jako
+ mające pilną wagę publiczną (urgent public importance). Uchwała określa zakres
+ przedmiotowy dochodzenia, jego zmiana wymaga zgody trybunału oraz konsultacji
+ z Radcą Prawnym Rządu (Attorney General). Przewodniczącego trybunału, którym
+ jest z reguły sędzia czynny lub w stanie spoczynku, wyznacza minister właściwy ze
+ względu na przedmiot dochodzenia, działający w imieniu i za zgodą rządu. Z mocy
+
+6 https://www.retsinformation.dk/eli/ft/20231CB00210.
+7 Tribunals of Inquiry (Evidence) Act 1921, tekst w j. angielskim:
+
+https://www.irishstatutebook.ie/eli/1921/act/7/enacted/en/html.
+                                                    5
+    ustawy trybunałowi przysługują uprawnienia, przywileje i prawa Sądu Wyższej
+    Instancji (High Court), obejmujące prawo wzywania świadków, odbierania od nich
+    zeznań pod przysięgą oraz żądania przedstawienia dokumentów. W przypadku
+    niezastosowania się do wezwania trybunał nie dysponuje własną mocą
+    egzekucyjną, jest jednak uprawniony do wystąpienia do Sądu Wyższej Instancji
+    o wydanie stosownego nakazu8. Postępowanie przed trybunałem jest co do zasady
+    jawne i obejmuje publiczne przesłuchania. Trybunał nie orzeka o odpowiedzialności
+    cywilnej ani karnej, jego zadaniem jest ustalenie stanu faktycznego oraz
+    sformułowanie rekomendacji, przedstawianych w raporcie końcowym składanym
+    parlamentowi. Od powstania państwa irlandzkiego w 1922 r. ustanowiono na tej
+    podstawie ponad 30 trybunałów dochodzeniowych, z których większość dotyczyła
+    działań policji (An Garda Síochána) oraz działań polityków 9 . Rola Oireachtas
+    ogranicza się zasadniczo do uchwalenia rezolucji ustanawiającej trybunał oraz
+    odbioru raportu końcowego, natomiast całe zaplecze organizacyjne pozostaje po
+    stronie władzy wykonawczej. Odrębnym instrumentem prawnym jest natomiast
+    komisja dochodzeniowa (Commission of Investigation), ustanowiona ustawą
+    o komisjach dochodzeniowych z 2004 r. 10 Komisję tego rodzaju powołuje rząd
+    w drodze rozporządzenia, na wniosek właściwego ministra i za zgodą Ministra
+    Finansów. Projekt rozporządzenia wraz z uzasadnieniem oraz szacunkiem
+    przewidywanego czasu i kosztu dochodzenia wymaga uprzedniego zatwierdzenia
+    w drodze uchwały obu izb parlamentu11.
+          W Islandii do 2011 r. parlament (Althing, Alþingi) powoływał komisje
+    dochodzeniowe (rannsóknarnefndir) każdorazowo na podstawie odrębnej ustawy
+    uchwalanej ad hoc dla konkretnej sprawy – tak było w przypadku komisji badającej
+    upadek banków w 2008 r., powołanej ustawą o badaniu okoliczności i przyczyn
+    upadku banków islandzkich w 2008 r. oraz zdarzeń z tym związanych 12. Zadaniem
+    komisji było ustalenie przebiegu zdarzeń i przyczyn upadku banków, ocena, czy przy
+    stosowaniu przepisów o działalności finansowej i nadzorze nad nią doszło do błędów
+    lub zaniedbań, oraz wskazanie osób za to odpowiedzialnych. Obowiązek
+    przekazania komisji informacji, dokumentów i wyjaśnień obejmował także dane
+    objęte tajemnicą bankową. Raport komisji został przedstawiony islandzkiemu
+    parlamentowi 12 kwietnia 2010 r. i podany do publicznej wiadomości 13. W 2011 r.
+    mechanizm ten został skodyfikowany i uogólniony w ustawie o komisjach
+
+
+
+8     Citizens      Information       (Department       of     Justice),  „Tribunals      of    inquiry":
+https://www.citizensinformation.ie/en/government-in-ireland/how-government-works/tribunals-and-
+investigations/tribunals-of-inquiry/.
+9 Dáil Éireann, debata „Establishment of a Tribunal of Inquiry: Motion", 16 lutego 2017 r.:
+
+https://www.oireachtas.ie/en/debates/debate/dail/2017-02-16/28/.
+10 Commissions of Investigation Act 2004, No. 23 of 2004, tekst ujednolicony (stan na 22 lipca 2025 r.):
+
+https://revisedacts.lawreform.ie/eli/2004/act/23/revised/en/html.
+11 gov.ie, „Commissions of Investigation and Inquiries": https://www.gov.ie/en/policy-information/5f92c-
+
+commissions-of-investigation-and-inquiries/.
+12 Lög nr. 142/2008 um rannsókn á aðdraganda og orsökum falls íslensku bankanna 2008 og tengdra
+
+atburða, tekst w j. islandzkim: https://www.althingi.is/lagas/nuna/2008142.html.
+13 Rannsóknarnefnd Alþingis, „Report of the Special Investigation Commission (SIC)", 2010:
+
+https://www.rna.is/eldri-nefndir/addragandi-og-orsakir-falls-islensku-bankanna-2008/skyrsla-
+nefndarinnar/english.
+                                                   6
+ dochodzeniowych Althingu14, która ustanowiła stały tryb powoływania takich komisji
+ przez parlament. Komisję powołuje się na podstawie uchwały Althingu,
+ z odesłaniem do ogólnych przepisów ustawy z 2011 r. Zgodnie z nią wniosek
+ o powołanie komisji dochodzeniowej ocenia uprzednio Komisja Kontroli i Nadzoru
+ Konstytucyjnego Althingu: ocenia ona zasadność i podstawy dochodzenia, jego
+ możliwy zakres, dostępność innych środków, a także proponuje liczbę członków
+ komisji, wymagane kwalifikacje zawodowe oraz szacunkowy koszt postępowania.
+ Ostateczną liczbę członków określa uchwała Althingu. Ustawa dopuszcza
+ powierzenie dochodzenia jednej osobie, jeżeli przemawiają za tym szczególne
+ względy, choć w praktyce najczęściej powoływano komisje trzyosobowe.
+ Przewodniczący komisji, a w przypadku dochodzenia jednoosobowego, jedyny jej
+ członek, musi być prawnikiem spełniającym ustawowe wymogi kwalifikacyjne
+ przewidziane dla sędziego sądu okręgowego, z wyjątkiem wymogu maksymalnego
+ wieku. Przewodniczącego komisji wybiera Przewodniczący Althingu, który określa
+ też zakres mandatu komisji w porozumieniu z Prezydium oraz Komisją Kontroli
+ i Nadzoru Konstytucyjnego. Ustawa gwarantuje niezależność i bezstronność
+ członków komisji wobec innych organów władzy, reguluje tryb pozyskiwania
+ dokumentów i informacji oraz przewiduje ochronę osób zgłaszających
+ nieprawidłowości. W okresie prowadzenia dochodzenia materiały zgromadzone
+ przez komisję nie podlegają udostępnieniu na zasadach ogólnych wynikających
+ z ustawy o dostępie do informacji publicznej. Komisja samodzielnie decyduje
+ o zakresie informacji ujawnianych w toku swoich prac, a dokumenty przekazane jej
+ przez organy publiczne nie mogą być udostępniane bez jej zgody. Ustawa przyznaje
+ Komisji szerokie uprawnienia do pozyskiwania informacji obejmujące swobodny
+ dostęp do jednostek administracji publicznej, prawo żądania dokumentów
+ i wyjaśnień oraz obowiązek współpracy po stronie organów administracji
+ i podmiotów objętych dochodzeniem. Głównym zadaniem komisji jest gromadzenie
+ informacji oraz wyjaśnianie okoliczności danej sprawy. Może ona również
+ przedstawiać propozycje zmian przepisów prawa, regulacji lub praktyki
+ administracyjnej, jeżeli wynika to z ustaleń poczynionych w toku dochodzenia.
+ Komisji można także powierzyć ocenę zagadnień prawnych w celu ustalenia, czy
+ istnieją podstawy do pociągnięcia osób fizycznych lub prawnych do
+ odpowiedzialności. W razie stwierdzenia podejrzenia nagannego postępowania
+ komisja zawiadamia Prokuratora Generalnego, który podejmuje decyzję o dalszym
+ sposobie prowadzenia sprawy. Jeżeli uzna, że urzędnik państwowy naruszył
+ obowiązki służbowe, przekazuje sprawę właściwemu ministerstwu lub kierownikowi
+ odpowiedniego organu administracji. Ponadto komisji może zostać powierzone
+ zbadanie, czy istnieją podstawy do pociągnięcia ministra do odpowiedzialności,
+ jednak wyłącznie wtedy, gdy Althing wyraźnie przewidzi to w uchwale o jej
+ powołaniu. Na podstawie ustawy o komisjach dochodzeniowych Althingu
+ zakończono dotychczas prace co najmniej trzech komisji dochodzeniowych, które
+ przedstawiły Althingowi raporty końcowe: w sprawie Funduszu Kredytów
+
+
+14     Lög      um        rannsóknarnefndir,   nr.       68/2011,   tekst   w   j.   islandzkim:
+https://www.althingi.is/lagas/nuna/2011068.html.
+                                                     7
+Mieszkaniowych (2011-2013), w sprawie przyczyn trudności i upadku islandzkich
+kas oszczędnościowych oraz w sprawie lawiny w miejscowości Súðavík z 1995 r.
+(raport z grudnia 2025 r.).
+
+
+V. Skutki prawne projektowanej ustawy
+
+1.
+       Najważniejszym skutkiem prawnym uchwalenia i wejścia w życie
+analizowanego projektu będzie formalne utworzenie nowego organu państwowego
+pod długą nazwą: Komisja do spraw zbadania funkcjonowania, organizacji,
+zarządzania podmiotów i platform świadczących usługi w zakresie kryptoaktywów
+oraz działań i zaniechań organów i instytucji publicznych wobec tych podmiotów
+i platform. Ogólnie uznać to należy za istotną zmianę stanu prawnego, polegającą
+głównie na daleko idącym poszerzeniu instytucjonalnych i proceduralnych
+instrumentów kontroli „działalności podmiotów i platform świadczących usługi
+w zakresie kryptoaktywów, a także zachowania się organów i instytucji publicznych
+wobec tych podmiotów”.
+       Treść analizowanego projektu zbliżona jest w wielu punktach do poselskiego
+projektu ustawy o Komisji Zaufania Publicznego do spraw zbadania funkcjonowania,
+organizacji, zarządzania i nadzoru nad publicznymi szpitalami oraz innymi
+publicznymi podmiotami leczniczymi na terenie miasta stołecznego Warszawy z dnia
+1 lipca 2026 r. Oba projekty liczą 42 artykuły, zaś układ ich treści jest analogiczny.
+Naturalnie występują też pewne różnice. Projekt w niektórych postanowieniach
+zawiera rozwiązania, które uznać należy za niezgodne z Konstytucją. Problemy
+wynikają również z odpowiedniego dostosowania obowiązującego stanu prawnego
+do projektowanej regulacji. W tym kontekście nie bez znaczenia jest ustalenie, że
+projekt nie zawiera w ogóle propozycji zmian w obowiązujących ustawach. Może to
+powodować niespójności w systemie prawa.
+       Ogólna analiza sposobu powoływania, zasad funkcjonowania oraz zadań
+i kompetencji Komisji pokazuje, że będzie to organ o szczególnym charakterze
+odbiegającym od ustalonych schematów. Można byłoby mówić o swego rodzaju
+„afiliowanym” przy Sejmie organie kontroli, wyposażonym w kompetencje śledcze,
+który ma równocześnie za zadanie wspomagać inne struktury władzy publicznej
+i inspirować ich działania w określonym projektem zakresie przedmiotowym.
+Niewątpliwie ustawodawcy przysługuje uprawnienie do tworzenia nowych organów
+władzy publicznej, w tym również takich, które nie odpowiadają (nie odpowiadają
+w pełni) doktrynalnym koncepcjom. Ciągła ewolucja zadań państwa powoduje, że
+są one realizowane w coraz to nowych formach instytucjonalnych. System organów
+państwowych powinien jednak być koherentny i skonstruowany w sposób
+harmonijny. Powinien też być oparty na przewodnich założeniach konstytucyjnych,
+którymi są głównie dążenie do zapewnienia sprawności i rzetelności instytucji
+publicznych oraz współdziałania władz. Jedną z konsekwencji tych założeń jest
+dążenie do unikania dublowania się zakresów działania (i kompetencji) różnych
+instytucji publicznych, a przez to do minimalizowania zjawiska konfliktów (konfliktów
+
+                                          8
+ kompetencyjnych) między nimi. Wymaga to precyzji w określeniu relacji kompetencji
+ i obowiązków organów władzy publicznej wobec siebie. Jeżeli jest to dokonane
+ w sposób nieprecyzyjny, to skutkiem może być brak porządku w funkcjonowaniu
+ instytucji publicznych.
+       Należy zauważyć, że relacje Komisji i innych instytucji władzy publicznej,
+ w szczególności instytucji kontrolnych, nie są w projekcie uregulowane w sposób
+ w pełni jednoznaczny, co może wywoływać spory kompetencyjne. Wątpliwości
+ wywołuje objęcie zakresem działania Komisji sądów, co rodzi ryzyko naruszenia
+ konstytucyjnej zasady niezawisłości sędziowskiej. Jest przy tym faktem znanym
+ opinii publicznej, że sądy jako jednostki organizacyjne mogły być wykorzystywane
+ do działalności w zakresie aktywów cyfrowych 15 . Jednak nie może to oznaczać
+ uzasadnienia dla dopuszczalności obejścia zasad konstytucyjnych.
+       Nie jest także jasne, jak powinny wyglądać stosunki między Komisją
+ a właściwym organem, który zostanie wyznaczony jako odpowiedzialny za
+ wykonywanie funkcji i obowiązków przewidzianych w rozporządzeniu Parlamentu
+ Europejskiego i Rady nr 2023/1114 w sprawie rynków kryptoaktywów oraz zmiany
+ rozporządzeń (UE) nr 1093/2010 i (UE) nr 1095/2010 oraz dyrektyw 2013/36/UE
+ i (UE) 2019/193716. Rozporządzenie to nie zostało w pełni „wdrożone” w Polsce, ale
+ nie zwalnia to od jego wykonania. W projekcie nie poruszono kwestii relacji Komisji
+ z Europejskim Urzędem Nadzoru Giełd i Papierów Wartościowych oraz Europejskim
+ Urzędem Nadzoru Bankowego, które w dziedzinie kryptowalut mają bardzo istotne
+ kompetencje.
+       Podjęcie działalności przez Komisję będzie oznaczać istotne zwiększenie
+ możliwości ingerencji organów państwa w sferę konstytucyjnych praw i wolności.
+ Z analizowanego projektu wynika, że niezależnie od tego, czy mamy do czynienia
+ z prawdopodobieństwem popełnienia przestępstwa, jego wysoką społeczną
+ szkodliwością czy innego rodzaju nieprawidłowościami (nawet takimi, które w ogóle
+ nie stanowią naruszenia prawa) Komisja będzie mogła zwrócić się do Policji (art. 17
+ projektu) lub Agencji Bezpieczeństwa Wewnętrznego (art. 18 projektu) o zbieranie
+ i przetwarzanie pewnych danych bez wiedzy (i zgody) osoby, której dane te dotyczą.
+ Wystarczającą przesłanką jest uznanie przez Komisję przeprowadzenia czynności
+ sprawdzających za niezbędne. Należy podkreślić, że czynności sprawdzające
+ Komisji mogą dotyczyć spraw, gdzie nie tylko nie ma uzasadnionego podejrzenia
+ popełnienia przestępstwa, ale nie rozważane jest w ogóle naruszenie prawa.
+ Komisja miałaby też prawo wzywania świadków i przesłuchiwania ich pod rygorem
+ stosunkowo wysokiej grzywny w sytuacji nieusprawiedliwionego niestawiennictwa
+ lub odmowy zeznań.
+       Również przy wniosku do prokuratora o przeszukanie pomieszczeń lub innych
+ miejsc lub zajęcie rzeczy w celu zabezpieczenia dowodu w sprawie nie ma odniesień
+ do charakteru konkretnej sprawy, którą zajmuje się Komisja. Projekt przewiduje
+
+
+
+
+15 https://www.pap.pl/aktualnosci/kopalnia-kryptowalut-odkryta-w-budynku-naczelnego-sadu-
+
+administracyjnego.
+
+                                                9
+natomiast ogólnikowe sformułowanie: „jeżeli jest to niezbędne do zabezpieczenia
+prawidłowego przeprowadzenia czynności sprawdzających” (art. 16 ust. 2 projektu).
+      Powołanie nowego organu państwa wymaga obsadzenia (powołania) jego
+składu osobowego. Wejście w życie proponowanych rozwiązań wiązało się z
+obowiązkiem wyboru przez Sejm członków Komisji. Wybór ten będzie wymagał
+uprzedniego uzupełnienia regulaminu Sejmu. Przepisy projektowanej ustawy nie
+zawierają wyczerpującej regulacji w tej materii (np. nie wskazują, która komisja
+sejmowa będzie właściwa w sprawie opiniowania kandydatów; nie określają też
+większości wymaganej do wyboru; nie rozstrzygają, czy wybór ma mieć charakter
+indywidualny czy też odbywać się w głosowaniu en bloc). Należy też zauważyć, że
+w projekcie sformułowano szeroki katalog zakazów dotyczący członków Komisji.
+Treść tych zakazów jest w miarę jasna, natomiast brakuje procedury weryfikacji, czy
+są one spełnione. Do rozważenia pozostaje też istotny praktycznie problem
+dopuszczalności uzupełnienia braków formalnych zgłoszenia. Z treści projektu
+wynikałoby, że jest to niemożliwe. Chodzi również o to, aby po wyborze nie
+dochodziło do powstania wątpliwości prawnych co do prawidłowości wyboru
+związanych z dylematem, czy określona osoba spełnia ustawowe wymagania.
+      Projekt przewiduje dwuetapową procedurę powoływania członków Komisji.
+W pierwszej kolejności uprawnione podmioty „pozasejmowe” zgłaszają kandydatów.
+Posłowie i organy Sejmu nie będą miały kompetencji w tym zakresie. W tym
+kontekście nie jest jasne, jak należy interpretować wprowadzone w projekcie pojęcie
+„organizacji zrzeszających prawników”. Można je różnie rozumieć, w szczególności
+można utrzymywać, że chodzi o organizacje zrzeszające tylko prawników albo
+twierdzić, że chodzi o organizacje zrzeszające głównie prawników. Nie ma też
+oficjalnych i kompletnych wykazów organizacji zrzeszających specjalistów
+w zakresie      cyberbezpieczeństwa,          informatyki  lub    bezpieczeństwa
+teleinformatycznego, organizacji zajmujących się ochroną praw konsumentów lub
+ochroną klientów rynku finansowego oraz organizacji zrzeszających podmioty rynku
+finansowego. Użycie określenia „organizacja” powoduje, że nie muszą to być
+podmioty wpisane do określonego rejestru czy ewidencji. W praktyce może to
+powodować istotne problemy interpretacyjne. Nie jest na przykład jasne, czy użyte
+w projekcie określenie „organizacje zajmujące się ochroną praw konsumentów” jest
+tożsame z pojęciem organizacji konsumenckich w rozumieniu art. 15 pkt 12 z dnia
+15 grudnia 2000 r. o ochronie konkurencji i konsumentów17.
+      W drugim etapie procedury wyboru członków Komisji kluby poselskie
+i parlamentarne przedstawiają Marszałkowi Sejmu kandydatów (w liczbie nie
+większej niż 15) spośród osób zgłoszonych wcześniej. W tym kontekście pojawiają
+się problemy, związane, po pierwsze, z możliwością wystąpienia sytuacji zgłoszenia
+w pierwszym etapie zbyt małej liczby kandydatów z poszczególnych grup
+wskazanych w art. 8 ust. 2 pkt 1-5. Podmioty pozasejmowe mogą bowiem zgłaszać
+do sześciu kandydatów, ale nie ma zastrzeżenia, z której grupy członków Komisji
+mogą się oni wywodzić. Inaczej mówiąc, może zostać zgłoszonych kilkunastu lub
+więcej kandydatów posiadających wyższe wykształcenie prawnicze, a żaden
+
+
+
+                                        10
+ kandydat (albo tylko jeden lub dwóch) posiadający wiedzę i co najmniej 5-letnie
+ doświadczenie w zakresie rynku finansowego kryptoaktywów. Co do wyboru
+ pierwszego składu Komisji, projekt przewiduje pewne „ratunkowe” rozwiązania (art.
+ 39), ale wydaje się, że nie w pełni przeciwdziałają one powstaniu sytuacji, w które
+ obsadzenie składu Komisji nie będzie możliwe.
+       Z punktu widzenia zaufania społecznego należy zwrócić uwagę, że projekt nie
+ zawiera zastrzeżenia, że wybór nie powinien zostać dokonany wyłącznie spośród
+ kandydatów mających poparcie tylko jednego z klubów. W takiej sytuacji łatwo jest
+ podważyć zaufanie do Komisji.
+       Zgodnie z art. 8 ust 1 projektu Komisja w zakresie swojej działalności jest
+ organem niezależnym od innych organów władzy państwowej. Jest to rozwiązanie
+ zrozumiałe w kontekście dążenia do tego, aby Komisja (jej prace i ich efekty)
+ cieszyła się zaufaniem społecznym. Jednak niezależność ta znajduje istotne
+ ograniczenia. Jeśli chodzi o kwestie organizacyjno-finansowe, to zgodnie z art. 3
+ ust. 3 i 4 projektu obsługę merytoryczną, prawną, organizacyjno-techniczną oraz
+ kancelaryjno-biurową Komisji zapewniać ma Kancelaria Sejmu. Jest to rozwiązanie
+ wzorowane na treści art. 15 ust. 1 ustawy z dnia 22 czerwca 2016 r. o Radzie Mediów
+ Narodowych 18 . Nie jest to spójne z art. 199 ust. 1 regulaminu Sejmu, zgodnie
+ z którym Kancelaria Sejmu wykonuje zadania organizacyjno-techniczne i doradcze
+ związane z działalnością Sejmu i jego organów.
+       Skutki prawne proponowanego rozwiązania polegają również na pośrednim
+ ograniczeniu niezależności Komisji wobec Sejmu, ponieważ Szef Kancelarii Sejmu
+ jest zwierzchnikiem służbowym wszystkich pracowników Kancelarii Sejmu i ponosi
+ odpowiedzialność za ich działania (art. 201 ust. 1 regulaminu Sejmu). Z kolei Szef
+ Kancelarii Sejmu podlega Marszałkowi Sejmu (§ 2 ust. 2 Statutu Kancelarii Sejmu 19).
+ Marszałek Sejmu będzie miał podstawy do uzyskania pewnego pośredniego wpływu
+ na faktyczną działalność Komisji. Ponadto należy zauważyć, że również pod
+ względem budżetowym Komisja nie będzie posiadała samodzielności. Wydatki
+ związane z działalnością Komisji mają być pokrywane z budżetu państwa z części,
+ której dysponentem jest Szef Kancelarii Sejmu (art. 3 ust. 3). Poprzez decyzje
+ finansowe Szef Kancelarii Sejmu będzie miał pośredni wpływ na aktywność Komisji.
+       Rozwiązania te są – jak się wydaje – uzasadnione dążeniem do przyspieszenia
+ rozpoczęcia przez Komisję realizacji jej ustawowych zadań, a skrócenia okresu
+ przygotowawczego, który byłby dłuższy, gdyby trzeba było organizować osobne
+ biuro Komisji. Jednak skutki projektowanych rozwiązań budzą zastrzeżenia
+ systemowe.
+       Skutkiem proponowanych rozwiązań będzie pojawienie się nowej grupy osób
+ pełniących funkcje publiczne – przewodniczącego i członków Komisji (w tym
+ ewentualnie nie więcej niż dwóch zastępców przewodniczącego – art. 10 ust. 1 i 3
+ projektu). Status członków komisji może stwarzać w praktyce problemy prawne.
+ Z treści projektu wynika, że osoby te nie będą pełnić tej funkcji „etatowo” (a więc za
+ wynagrodzeniem i w ramach szeroko rozumianego stosunku pracy), ale będą
+
+
+18 Dz. U. z 2021 r. poz. 692.
+19 Załącznik do zarządzenia nr 6 Marszałka Sejmu z dnia 21 marca 2002 r., niepublikowany.
+
+                                                11
+ otrzymywać diety oraz zwrot kosztów przejazdów i noclegów związanych
+ z uczestnictwem w pracach Komisji. Zakłada to milcząco, że członkostwo w Komisji
+ będzie mogło być połączone z wykonywaniem innej działalności zawodowej. Takie
+ rozwiązanie może jednak spowolnić prace komisji. Skutkiem może być też to, że w
+ Komisji będą „nadreprezentowane” osoby wykonujące tego rodzaju działalność
+ zawodową, która umożliwia łatwiejsze jej łączenie z innymi rodzajami aktywności.
+       Określenie statusu prawnego członków Komisji jest ponadto o tyle
+ niejednoznaczne, że projekt wskazuje nie wprost, że są oni funkcjonariuszami
+ publicznymi w rozumieniu art. 115 § 13 ustawy z dnia 6 czerwca 1997 r. – Kodeks
+ karny 20 . Analiza treści tego przepisu wskazuje natomiast, że funkcjonariuszem
+ publicznym jest m.in.: „4) osoba będąca pracownikiem administracji rządowej,
+ innego organu państwowego lub samorządu terytorialnego, chyba że pełni
+ wyłącznie czynności usługowe, a także inna osoba w zakresie, w którym uprawniona
+ jest do wydawania decyzji administracyjnych; 5) osoba będąca pracownikiem
+ organu kontroli państwowej lub organu kontroli samorządu terytorialnego, chyba że
+ pełni wyłącznie czynności usługowe; 6) osoba zajmująca kierownicze stanowisko w
+ innej instytucji państwowej”. Oznaczałoby to, że tylko przewodniczący Komisji, jako
+ osoba zajmująca kierownicze stanowisko w instytucji państwowej, będzie mógł być
+ uważany za funkcjonariusza publicznego. Inni członkowie nie są – jak wskazano –
+ pracownikami organu państwowego lub organu kontroli państwowej. Skutki prawne
+ tego rozwiązania będą polegały więc na tym, że członkowie Komisji nie będą
+ podlegali szczególnej ochronie prawnokarnej.
+       Zwrócić tu należy też uwagę na inną wątpliwość. Zgodnie z art. 8 ust. 4 projektu
+ członkiem Komisji nie może być osoba zajmująca inne niż członek Komisji
+ kierownicze stanowiska państwowe w rozumieniu przepisów ustawy z dnia 31 lipca
+ 1981 r. o wynagrodzeniu osób zajmujących kierownicze stanowiska państwowe21.
+ W jednym z dalszych przepisów stwierdzono, że do członków Komisji nie stosuje się
+ przepisów art. 3b, art. 5 i art. 5b tej ustawy (art. 11 ust. 2). Postanowienia te sugerują,
+ że zasadniczo funkcja członka Komisji należy do kategorii kierowniczych stanowisk
+ państwowych, choć specyficznych, bo nie stosuje się do niej niektórych postanowień
+ ustawy z 31 lipca 1981 r. Jednocześnie w projekcie nie ma przepisu nowelizującego
+ odpowiednio ustawę o wynagrodzeniu osób zajmujących kierownicze stanowiska
+ państwowe.
+       Niezależnie od tego, zgodnie z art. 12 projektu członkowie Komisji nie mogą
+ być pociągnięci do odpowiedzialności za swoją działalność wchodzącą w zakres
+ sprawowania funkcji w Komisji. To rozwiązanie ustanawia immunitet materialny
+ w takiej formie, jaka nie przysługuje nawet posłom i senatorom (art. 105 ust. 1
+ Konstytucji). Poseł (i senator) nie mogą być pociągnięci do odpowiedzialności za
+ swoją działalność wchodzącą w zakres sprawowania mandatu poselskiego ani
+ w czasie jego trwania, ani po jego wygaśnięciu. Za taką działalność poseł odpowiada
+ wyłącznie przed Sejmem, a w przypadku naruszenia praw osób trzecich może być
+ pociągnięty do odpowiedzialności sądowej tylko za zgodą Sejmu. Członkowie
+
+
+20 Dz. U. z 1997 r. Nr 88, poz. 553, ze zm.
+21 Dz. U. z 2023 r. poz. 624.
+
+                                              12
+ Komisji nie będą ponosili odpowiedzialności również za działania naruszające prawa
+ osób trzecich. Rozwiązanie polegające na wprowadzeniu całkowitej bezkarności
+ określonych działań może wywoływać wątpliwości z punktu widzenia zasady
+ państwa prawnego i zasady równości wobec prawa.
+       Jeśli chodzi o zagadnienia proceduralne, to przewidywane rozwiązania są
+ złożone. Część kwestii reguluje sam projekt. Poza tym Komisja określałaby, w
+ drodze uchwały, regulamin swojego działania (art. 11 ust. 5 projektu). Skutkiem jego
+ wejścia w życie będzie więc pewne uzupełnienie „listy” aktów prawa wewnętrznego.
+ Regulamin Komisji nie mógłby wobec tego stanowić podstawy rozstrzygnięć wobec
+ obywateli, osób prawnych i innych podmiotów (art. 93 Konstytucji).
+       Art. 35. 1 projektu stanowi ponadto, że, w sprawach nieuregulowanych
+ stosowane mają być odpowiednio przepisy ustawy z dnia 14 czerwca 1960 r. –
+ Kodeks postępowania administracyjnego 22 z wyłączeniem pewnych przepisów.
+ Rozwiązanie to wydaje się właściwe z punktu widzenia dążenia do osiągnięcia
+ skrótowości tekstu. Bliższa analiza, czy zakres odesłania w konkretnych sytuacjach
+ nie jest zbyt szeroki (lub zbyt wąski), musiałaby dotyczyć konkretnych przypadków.
+       Projekt był przedmiotem analiz Biura Ekspertyz i Oceny Skutków Regulacji
+ Kancelarii Sejmu dotyczących zgodności z prawem Unii Europejskiej 23. Omawiany
+ projekt był także przedmiotem analizy BEOS w trybie art. 95a ust. 3 regulaminu
+ Sejmu24.
+
+ 2.
+       Projekt dotyczy zagadnień unormowanych w Konwencji o ochronie praw
+ człowieka i podstawowych wolności (EKPC), w szczególności w art. 5 (wolność
+ osobista), art. 6 (prawo do sądu) oraz art. 8 (prawo do ochrony życia prywatnego),
+ a także w art. 1 Protokołu Dodatkowego nr 1 do EKPC (ochrona mienia).
+       Projekt przewiduje utworzenie Komisji do spraw zbadania funkcjonowania,
+ organizacji, zarządzania podmiotów i platform świadczących usługi w zakresie
+ kryptoaktywów oraz działań i zaniechań organów i instytucji publicznych wobec tych
+ podmiotów i platform. W myśl przepisów projektu Komisja działałaby bez
+ zakreślonych ram czasowych, a w konsekwencji byłaby w praktyce organem stałym.
+ Organ ten uzyskałby przy tym szerokie kompetencje ingerujące w prawo do
+ prywatności, gwarantowane w art. 8 EKPC. Jednocześnie projektowane przepisy
+ nie określają precyzyjnie zakresu działania Komisji. W szczególności nie jest jasne,
+ jakie są przesłanki podejmowania przez Komisję działań w celu badania działań
+
+
+22 Dz. U. z 2025 r. poz. 1691.
+23 Opinia w sprawie zgodności z prawem Unii Europejskiej poselskiego projektu ustawy o Komisji do
+
+spraw zbadania funkcjonowania, organizacji, zarządzania podmiotów i platform świadczących usługi
+w zakresie kryptoaktywów oraz działań i zaniechań organów i instytucji publicznych wobec tych
+podmiotów i platform (przedstawiciel wnioskodawców: poseł Małgorzata Wassermann), opinia BEOS
+z 14 IX 2026 r., BEOS-WPEiM-2137/26.
+24 Opinia w sprawie stwierdzenia, czy poselski projekt ustawy o Komisji do spraw zbadania
+
+funkcjonowania, organizacji, zarządzania podmiotów i platform świadczących usługi w zakresie
+kryptoaktywów oraz działań i zaniechań organów i instytucji publicznych wobec tych podmiotów
+i platform (przedstawiciel wnioskodawców: poseł Małgorzata Wassermann) jest projektem ustawy
+wykonującej prawo Unii Europejskiej w rozumieniu art. 95a regulaminu Sejmu, opinia BEOS z 14 IX
+2026 r., BEOS-WPEiM-2138/26.
+                                               13
+ i zaniechań określonych podmiotów i organów. Tak szerokie uprawnienia komisji
+ mogą nasuwać wątpliwości – na gruncie art. 8 EKPC – z punktu widzenia wymogu
+ określoności regulacji prawnych oraz zasady proporcjonalności.
+       Projekt upoważnia Komisję do przetwarzania wszelkich informacji w tym
+ danych osobowych, niezbędnych do realizacji jej ustawowych zadań. Wobec braku
+ precyzyjnego określenia tych zadań działania Komisji, także zakres upoważnienia
+ do przetwarzania danych osobowych nie został określony z odpowiednią precyzją.
+ W rezultacie upoważnienie to nasuwa wątpliwości – na gruncie art. 8 EKPC –
+ z punktu widzenia wymogu określoności regulacji prawnych oraz zasady
+ proporcjonalności.
+       Projekt upoważnia Komisję do nakładania grzywny na świadka, biegłego lub
+ eksperta – w razie niestawiennictwa lub odmowy zeznań lub wydania opinii –
+ w wysokości do 20 000 zł lub do 50 000 zł. Może nasuwać się wątpliwość, czy tak
+ wysoka grzywna spełnia wymóg proporcjonalności.
+       W świetle orzecznictwa ETPC spory dotyczące sankcji pieniężnych są objęte
+ gwarancjami z art. 6 EKPC, zapewniającego prawo do sądu, przy czym wymagane
+ jest zapewnienie dostępu do sądu wyposażonego w pełnię jurysdykcji co do prawa
+ i co do faktów. Projekt nie zawiera unormowań dotyczących sądowej kontroli
+ postanowień o nałożeniu grzywny, co pociąga za sobą wątpliwość, czy osobom, na
+ które nałożono grzywnę, zostanie zapewniony dostęp do sądu, wymagany przez art.
+ 6 EKPC.
+
+
+ VI.    Skutki społeczne projektowanej ustawy
+
+  A. Podmioty, na które wpływa projekt
+      Projekt będzie wywierał wływ na następujące podmioty:
+      1. osoby inwestujące w Polsce w kryptoaktywa – szacunki odnośnie do ich
+          liczby wahają się od 1,2 mln do 5,5 mln osób25, najbardziej prawdopodobna
+          wydaje się liczba 1,2-1,7 mln osób26;
+      2. podmioty wpisane do prowadzonego przez European Securities and
+          Markets Authority (ESMA) rejestru Crypto-asset service providers (CASP):
+          37027;
+
+
+
+
+25 Opracowanie    na podstawie: K. Łukasik, J. Witczak, Polski Instytut Ekonomiczny, Popularność
+kryptowalut w Polsce, Warszawa 2023, https://pie.net.pl/wp-content/uploads/2023/09/PIE-
+Raport_kryptowaluty_2023.pdf, R. Kowalski, Bitcoin i aktywa krypto w Polsce, Towarzystwo
+Ekonomistów Polskich, https://tep.org.pl/bitcoin-i-aktywa-krypto-w-polsce-tog-31-2025/.
+26 Raport PKO Banku Polskiego i Maison&Partners, Portret Finansowy Polaków. Raport z badania
+
+ilościowego, maj 2025 r.,
+https://businessinsider.ocdn.eu/static/portretFinansowyPolakow2025.pdf#dlapi_npa=0&dlapi_aid=744
+6f5517abc26cad067b0ea158010dc&dlapi_lu=202409271132233167107244, s. 30.
+27 ESMA, Markets in Crypto-Assets Regulation (MiCA), Interim MiCA Register, Crypto-asset service
+
+providers, https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-
+assets-regulation-mica, https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv.
+                                                 14
+       3. przedsiębiorcy wpisani do rejestru działalności w zakresie walut
+           wirtualnych: 1 841 podmiotów28;
+       4. Szef Kancelarii Sejmu i Kancelaria Sejmu – w zakresie zapewnienia
+           finansowania Komisji oraz jej obsługi merytorycznej, prawnej,
+           organizacyjno-technicznej oraz kancelaryjno-biurowej; Przewodniczący
+           Komisji będzie mógł upoważniać pracowników Kancelarii Sejmu do
+           wykonywania czynności w jego imieniu; Kancelaria Sejmu będzie
+           wykonywać czynności w zakresie udostępniania w internecie raportów
+           przyjmowanych przez Komisję;
+       5. Rada Ministrów, która będzie rozpatrywać przygotowane przez Komisję
+           projekty dokumentów oraz rekomendacje, mające na celu usprawnienie
+           działań organów władzy publicznej;
+       6. Marszałek Sejmu i Sejm – Sejm będzie dokonywał wyboru członków
+           komisji, a Marszałek Sejmu będzie wykonywać czynności w toku procedury
+           wyboru członków komisji;
+       7. prokuratorzy zatrudnieni w jednostkach powszechnych prokuratury (ok. 5,7
+           tys. osób29) oraz prezesi sądów powszechnych (377, w tym: 319 sądów
+           rejonowych, 47 sądów okręgowych, 11 sądów apelacyjnych)30 – w zakresie
+           przekazywania dokumentów z akt postępowania przygotowawczego lub
+           sądowego;
+       8. Komendant Główny Policji i Szef Agencji Bezpieczeństwa Wewnętrznego
+           –przekazywanie Komisji danych;
+       9. Sąd Okręgowy w Warszawie jako organ rozpatrujący wnioski o zgodę na
+           przesłuchanie osób obowiązanych do zachowania tajemnicy notarialnej,
+           adwokackiej, radcy prawnego, bankowej, skarbowej lub dziennikarskiej;
+       10. kluby poselskie i parlamentarne (8 31 ) – wskazywanie kandydatów do
+           Komisji spośród osób zgłoszonych przez organizacje zrzeszające
+           prawników,     organizacje   zrzeszające   specjalistów   w    zakresie
+           cyberbezpieczeństwa,         informatyki     lub        bezpieczeństwa
+           teleinformatycznego, organizacje zajmujące się ochroną praw
+           konsumentów lub ochroną klientów rynku finansowego, organizacje
+           zrzeszające podmioty rynku finansowego;
+       11. Narodowy Bank Polski;
+       12. Komisja Nadzoru Finansowego;
+       13. Generalny Inspektor Informacji Finansowej;
+       14. banki: 25 banków komercyjnych, 488 banków spółdzielczych32;
+
+
+28 Rejestr działalności w zakresie walut wirtualnych, wersja archiwalna, na dzień VII 2026 r. zawiera 1
+
+841 wpisów, w tym 795 podmiotów wykreślonych, https://www.gov.pl/web/ias-katowice/rejestr-
+dzialalnosci-w-zakresie-walut-wirtualnych.
+29 Prokuratura Krajowa, Sprawozdania statystyczne za 2024 rok, sprawozdanie PKDB4_IVkw_2024,
+
+s. 3, https://www.gov.pl/web/prokuratura-krajowa/sprawozdania-statystyczne-za-2024-rok.
+30 Rozporządzenie Ministra Sprawiedliwości z dnia 28 grudnia 2018 r. w sprawie ustalenia siedzib
+
+i obszarów właściwości sądów apelacyjnych, sądów okręgowych i sądów rejonowych oraz zakresu
+rozpoznawanych przez nie spraw (Dz. U. z 2025 r. poz. 925).
+31 Sejm, Kluby i koła, https://www.sejm.gov.pl/sejm10.nsf/kluby.xsp.
+32 Bankowy Fundusz Gwarancyjny, Podmioty objęte gwarancjami, https://bfg.pl/gwarantowanie-
+
+depozytow/podmioty-objete-gwarancjami/.
+                                                  15
+       15. spółdzielcze kasy oszczędnościowo-kredytowe: 17 podmiotów33;
+       16. krajowe instytucje pieniądza elektronicznego: obecnie 1 podmiot34;
+       17. krajowe instytucje płatnicze: 54 podmioty35;
+       18. małe instytucje płatnicze: 147 podmiotów36;
+       19. firmy inwestycyjne, w tym domy maklerskie i biura maklerskie: 28
+           podmiotów37;
+       20. podmioty infrastruktury rynku kapitałowego (spółki prowadzące rynek
+           regulowany i instytucje powiązane): GPW S. A., TGE S. A., BondSpot S.
+           A., Krajowy Depozyt Papierów Wartościowych S. A., KDPW CCP S. A.38;
+       21. towarzystwa funduszy inwestycyjnych: 64 podmioty39;
+       22. Polska Agencja Nadzoru Audytowego;
+       23. firmy audytorskie: 1 15740;
+       24. biegli rewidenci: 2 568 osób41;
+       25. podmioty świadczące usługę bezgotówkowej wymiany walut (tzw. kantory
+           internetowe).
+       Oddziaływanie projektu na wymienione wyżej instytucje finansowe,
+ przedsiębiorców wpisanych do rejestru działalności w zakresie walut wirtualnych
+ oraz podmioty zajmujące się ich obsługą, będzie polegało na zobowiązaniu do
+ przekazywania materiałów, dokumentów, danych i informacji niezbędnych do
+ realizacji zadań Komisji. Art. 15 projektu stanowi o „innych podmiotach”, zatem
+ powyższy katalog ma charakter otwarty, a prognozowany wpływ może objąć także
+ inne, niewymienione tutaj podmioty.
+       Ustalenie dokładnej liczby osób inwestujących w Polsce w kryptowaluty jest
+ niezwykle trudne. W 2023 r. Polski Instytut Ekonomiczny (PIE) podał, za raportem
+ Triple A, liczbę 1,1 mln osób w Polsce posiadających kryptowaluty. Nowszy
+ (z 2024 r.) raport Triple A podaje już liczbę 1,2 mln posiadaczy kryptoaktywów
+
+
+
+
+33 Ibidem.
+34 Obecnie w rejestrze figuruje wyłącznie Stabillon spółka z ograniczoną odpowiedzialnością (d. Billon
+
+Solutions               spółka               z            ograniczoną          odpowiedzialnością),
+https://www.knf.gov.pl/podmioty/podmioty_rynku_uslug_platniczych/rejestr_krajowych_instytucji_pieni
+adza_elektronicznego.
+35 https://e-rup.knf.gov.pl/?type=PSD_PI.
+36 System ERUP KNF v 2.0 podaje 295 podmiotów, z czego 148 o statusie "wykreślone": https://e-
+
+rup.knf.gov.pl/?type=PSD_EPI@MIP.
+37 https://www.knf.gov.pl/podmioty/Podmioty_rynku_kapitalowego/Firmy_inwestycyjne_i_Agenci_firm_i
+
+nwestycyjnych/domy_maklerskie.
+38 https://www.knf.gov.pl/podmioty/Podmioty_rynku_kapitalowego/Podmioty_infrastruktury_rynku_kapit
+
+alowego.
+39 KNF, Wykaz towarzystw i funduszy inwestycyjnych,
+
+https://www.knf.gov.pl/podmioty/Podmioty_rynku_kapitalowego/Fundusze_Inwestycyjne/TFI_i_FI.
+40      Rejestr       prowadzony         przez     Polską      Agencję    Nadzoru       Audytowego,
+https://strefa.pana.gov.pl/wyszukiwarka/.
+41 Liczba biegłych rewidentów deklarujących wobec Polskiej Izby Biegłych Rewidentów wykonywanie
+
+zawodu, z ogólnej liczby 4 873 zarejestrowanych biegłych rewidentów (na dzień 31 grudnia 2025 r) –
+Polska Agencja Nadzoru Audytowego, Sprawozdanie z monitorowania rynku usług świadczonych przez
+biegłych       rewidentów      i   firmy     audytorskie   za     2025  r.,   https://pana.gov.pl/wp-
+content/uploads/2026/06/Sprawozdanie-z-monitorowania-rynku-bieglych-rewidentow-i-firm-
+audytorskich-za-2025_r.pdf, s. 8-9.
+                                                 16
+ w naszym kraju42. Jednocześnie inne źródła podają daleko wyższe liczby – badanie
+ ankietowe PIE wspomina o tym, że 11,7% Polaków zadeklarowało posiadanie
+ kryptowalut43. Najwyższą wartość podaje natomiast UCE Group Ltd.44.
+       Do prowadzonego przez Izbę Administracji Skarbowej w Katowicach rejestru
+ działalności w zakresie walut wirtualnych wpisano łącznie 1 841 podmiotów. Od 30
+ grudnia 2024 r. nie są dokonywane nowe wpisy w tym rejestrze45, a tylko w bieżącym
+ roku z rejestru działalności wykreślone zostało blisko dwieście pięćdziesiąt
+ podmiotów 46 . W chwili obecnej rejestr ma charakter archiwalny. Warto przy tym
+ zauważyć, że „[w]pis do Rejestru Działalności w zakresie Walut Wirtualnych nie
+ uprawnia do wykonywania działalności jako dostawca usług w zakresie
+ kryptoaktywów (CASP), jak również do działalności w zakresie walut wirtualnych
+ (VASP), ani w Polsce ani poza jej granicami. Usługi w zakresie kryptoaktywów mogą
+ być świadczone na terenie UE wyłącznie przez podmioty, które posiadają ważne
+ zezwolenie wydane na podstawie rozporządzenia MiCA”, niemniej podmioty te
+ mogą być objęte wpływem regulacji, ponieważ zakres działania Komisji nie jest
+ ograniczony w czasie i może obejmować także działalność podmiotów
+ funkcjonujących w latach ubiegłych na podstawie wpisu do rejestru.
+
+  B. Wpływ na społeczeństwo
+       Oszacowanie skali skutków społecznych projektu jest obarczone znaczną
+ niepewnością, ponieważ proponowana regulacja wprowadza nową instytucję, której
+ sposób działania nie był dotychczas weryfikowany w praktyce. Już samo precyzyjne
+ określenie liczby posiadaczy kryptowalut w Polsce wywołuje trudności z uwagi na
+ brak możliwości jednoznacznego ustalenia ile osób je posiada. Wynikające z badań
+ wartości są znacząco od siebie różne. Za najbardziej wiarygodne można jednak
+ uznać wyniki badań PKO Banku Polskiego i Maison&Partners47, a to z uwagi na
+ największą próbę (ponad 12 tys. osób) i opisany mechanizm jej ważenia oraz
+ niedawną realizację badania (w I kwartale 2025 r.). Wyniki tych badań wskazują, że
+ spośród 79% dorosłych Polaków deklarujących posiadanie oszczędności 7%
+ deklaruje inwestowanie „w alternatywne formy inwestowania (np. kryptowaluty, start-
+ upy itp.)”48. Natomiast spośród wszystkich dorosłych Polaków (których jest ok. 30,7
+
+
+
+
+42  Triple A, Digital Currency Ownership Data, https://www.triple-a.io/cryptocurrency-ownership-
+data#report.
+43 K. Łukasik, J. Witczak, Polski Instytut Ekonomiczny, Popularność kryptowalut…, op.cit., s. 4.
+44 Zespół Prasowy UCE, Raport rynkowy. Już prawie co piąty dorosły Polak inwestuje w kryptowaluty,
+
+https://uce-pl.com/news/co-piaty-dorosly-polak-inwestuje-w-kryptowaluty.
+45 Izba Administracji Skarbowej w Katowicach, Komunikat dotyczący rejestru działalności w zakresie
+
+walut wirtualnych, https://www.gov.pl/web/ias-katowice/komunikat-dotyczacy-rejestru-dzialalnosci-w-
+zakresie-walut-wirtualnych.
+46 Rejestr działalności w zakresie walut wirtualnych…, op.cit.
+47 Raport PKO Banku Polskiego i Maison & Partners…, op. cit.
+48 Ibidem, s. 32.
+
+                                                17
+ mln49) 5,5% zadeklarowało, że wybiera inwestycje alternatywne – zapewne częściej
+ łatwo dostępne kryptowaluty niż udziały w startupach50.
+       Posiadane przez Polaków oszczędności zgromadzone w kryptoaktywach są
+ stosunkowo niewielkie. Ich mediana wynosi jedynie 1 000 zł, do tego „37 proc.
+ [posiadaczy kryptowalut] deklaruje, że stanowiły one mniej niż 1 proc. wszystkich
+ posiadanych aktywów finansowych. Dla 90 proc. posiadaczy kryptowaluty nie
+ stanowiły więcej niż 25 proc. aktywów finansowych”51. Pokazuje to, że dla ponad 1/3
+ inwestujących w kryptoaktywa stanowiły one znikomą część ich oszczędności.
+ Jedynie bardzo niewielka część (10%) nielicznej grupy osób inwestujących
+ w kryptoaktywa lokowała w nich istotną część swojego majątku.
+       Co istotne w tym kontekście, Polacy nabywając kryptowaluty korzystają przede
+ wszystkim ze scentralizowanych pośredników, którzy są jednocześnie posiadają
+ status banku lub innej zarejestrowanej (i nadzorowanej) instytucji finansowej. Bardzo
+ rzadko sięgają natomiast po bezpośrednie nabywanie czy tzw. „wykopywanie” (ang.
+ mining) kryptoaktywów52.
+       Dane te mogą wskazywać na relatywnie ostrożne zaangażowanie znacznej
+ części inwestorów. Jedynie pewna część osób oszczędzających w kryptoaktywach
+ podejmuje decyzje ryzykowne (w postaci lokowania znacznych środków
+ w kryptoaktywach lub też kierowania się do instytucji niepodlegających kontroli
+ organów nadzoru). Dzięki wspomnianemu ostrożnemu podejściu skala
+ nieprawidłowości i nadużyć w obszarze usług związanych z kryptowalutami
+ w mniejszym stopniu dotykać będzie Polaków. Można zatem założyć, że także
+ działanie komisji badającej m.in. zgodność z prawem działalności podmiotów i
+ platform świadczących usługi w zakresie kryptoaktywów będzie ograniczone.
+       Nie bez znaczenia dla odbioru projektowanych zmian może być istotna,
+ tożsamościowa rola kryptoaktywów dla części osób inwestujących (w szczególności
+ młodych mężczyzn)53. Polacy posiadający kryptowaluty odróżniają się podejściem
+ do państwa i prawa od ogółu społeczeństwa54. W mniejszym stopniu reprezentują
+ postawę propaństwową, co przejawia się m.in. niższym zaufaniem do instytucji
+ państwowych, częstszym wyrażaniem opinii, że „podatki w Polsce są zbyt wysokie”
+ oraz częstym deklarowaniem przekonania o nadmiernej roli państwa i sektora
+ bankowego w kontrolowaniu przepływu pieniędzy. Ze względu na antyregulacyjne
+ poglądy części inwestujących w kryptowaluty wejście w życie opiniowanego projektu
+ może nie wywołać przewidywanego przez Wnioskodawców skutku w postaci
+ „zwiększenia świadomości konsumentów w zakresie ryzyka związanego
+ z kryptoaktywami” 55 , a wręcz przeciwnie – może być odebrane jako przejaw
+
+
+49 Główny Urząd Statystyczny, Struktura Ludności, Zbiór tablic: Stan i struktura ludności według wieku
+
+w latach 1989-2024,
+https://stat.gov.pl/download/gfx/portalinformacyjny/pl/defaultaktualnosci/5468/16/1/1/tablica_1.xls.
+50 Nabywanie udziałów w spółkach, które nie są publicznie notowane jest trudno dostępnym sposobem
+
+inwestowania. Badanie uwzględniało akcje oraz fundusze inwestycyjne jako oddzielną kategorię.
+51 K. Łukasik, J. Witczak, Polski Instytut Ekonomiczny, Popularność kryptowalut…, op. cit., s. 37.
+52 K. Łukasik, J. Witczak, Polski Instytut Ekonomiczny, Popularność kryptowalut…, op. cit., s. 38-39.
+53 Zob. D. Cassino, Bitcoin Bros: Masculinity, Cryptocurrency, and the Future of Men, 2026.
+54 K. Łukasik, J. Witczak, Polski Instytut Ekonomiczny, Popularność kryptowalut…, op. cit., s. 34-42.
+55 Poselski projekt ustawy o Komisji do spraw zbadania funkcjonowania, organizacji, zarządzania
+
+podmiotów i platform świadczących usługi w zakresie kryptoaktywów oraz działań i zaniechań organów
+                                                 18
+ ingerencji państwa w funkcjonowanie podmiotów rynkowych, niezgodnej z ogólnym
+ światopoglądem tej części obywateli.
+      Zagadnienie kryptoaktywów ma rosnące znaczenie dla polskiego
+ społeczeństwa, co można dostrzec zarówno na płaszczyźnie samego ich
+ nabywania, jak również dyskursu medialnego dotyczącego kryptowalut56 i prób ich
+ regulowania. W ostatnich miesiącach kryptoaktywa były przedmiotem kolejnych
+ projektów ustaw: trzech rządowych, prezydenckiego oraz pięciu poselskich 57 (które
+ były opiniowane przez BEOS58). 8 września został wniesiony kolejny, prezydencki
+ projekt ustawy regulujący to zagadnienie59. Widoczne nasilenie debaty na ten temat
+ miało związek z aferą Zondacrypto, w której liczba poszkodowanych szacowana jest
+ na setki osób, a łączne długi wobec nich wynoszą co najmniej 350 mln zł60.
+      W literaturze można znaleźć stanowisko, że głośne afery oraz działanie
+ badających je Komisji mają doniosłe znaczenie dla kształtowania opinii publicznej.
+ Większość analiz tego rodzaju dotyczy jednak wydarzeń sprzed kilkudziesięciu lat,
+ rozgrywających się w czasach, gdy krajobraz medialny kształtował się w sposób
+ odmienny (brak mediów społecznościowych, niewielka rola internetu
+ w kształtowaniu opinii publicznej). W świetle dostępnych badań dotyczących spraw
+ bardziej współczesnych należy dostrzec, że sprawy tego rodzaju nie są takimi, które
+ najmocniej zapadają w pamięć społeczeństwa polskiego. Badania Instytutu
+ Socjologii Uniwersytetu Jagiellońskiego z 2020 r. 61 wykazały, że jedynie ok. 1/3
+ respondentów pamiętała sprawy prawne, które szczególnie ich poruszyły. W tej
+
+i instytucji publicznych wobec tych podmiotów i platform, deklarowane skutki regulacji,
+https://orka.sejm.gov.pl/Druki10ka.nsf/Projekty/10-RPW-29334-2026/$file/10-RPW-29334-2026.pdf,
+s. 31.
+56 M.in. M. Baczyński, Dlaczego Karol Nawrocki zawetował ustawę o kryptowalutach? "Jedna rzecz
+
+budzi wątpliwości", https://wiadomosci.onet.pl/tylko-w-onecie/dlaczego-karol-nawrocki-zawetowal-
+ustawe-o-kryptowalutach-jedno-budzi-watpliwosci/7y9q7le, czy TVN24, Kryptowaluty w politycznym
+klinczu. Sejm wrócił do zawetowanej ustawy, https://tvn24.pl/biznes/prawo/kryptowaluty-w-politycznym-
+klinczu-sejm-wrocil-do-zawetowanej-ustawy-st8807063, Ł. Zalewski, Co dalej z kryptoaktywami. Burza
+w Sejmie. Prawnicy tłumaczą skutki, na chłodno, https://businessinsider.com.pl/prawo/kryptoaktywa-
+polska-opoznia-wdrozenie-eksperci-ostrzegaja-i-tlumacza-skutki/pb4phjw, P. Gospodarczyk, Sejm
+zagłosował      ws.     kryptoaktywów.      Prezydent     już     raz   zawetował      ten     projekt,
+https://www.money.pl/gospodarka/sejm-zaglosowal-ws-kryptoaktywów-prezydent-juz-raz-zawetowal-
+ten-projekt-7233730214214144a.html.
+57 Nr druków sejmowych: projekty rządowe – 1424, 2064, 2529, projekt prezydencki – 2528, projekty
+
+poselskie – 2363, 2527, 2530, 3173.
+58 Opinia w sprawie oceny skutków regulacji poselskiego projektu ustawy o rynku kryptoaktywów,
+
+BEOS-2726/25, 547/26, 925/26,
+https://orka.sejm.gov.pl/Druki10ka.nsf/0/4B551997E6595E64C1258DBE00498AEF/%24File/2363.pdf,
+221-262,
+https://orka.sejm.gov.pl/Druki10ka.nsf/0/2241A92069351267C1258DF5005476E5/%24File/2530-
+002.pdf,
+https://orka.sejm.gov.pl/Druki10ka.nsf/0/9CA0A23B3066F2F2C1258DF500541575/%24File/2527-
+008.pdf.
+59 Przedstawiony przez Prezydenta Rzeczypospolitej Polskiej projekt ustawy o rynku kryptoaktywów,
+
+https://orka.sejm.gov.pl/Druki10ka.nsf/Projekty/10-RPW-30028-2026/$file/10-RPW-30028-2026.pdf.
+60 Prokuratura Regionalna w Katowicach, Śledztwo w sprawie Zondacrypto, https://www.gov.pl/web/pr-
+
+katowice/sledztwo-w-sprawie-zondacrypto.
+61 Projekt badawczy „Świadomość prawna społeczeństwa polskiego: diagnoza, typy, drogi
+
+kształtowania”. Ogólnopolski, reprezentatywny sondaż zrealizowany (przez CBOS) w sierpniu 2020 r.
+metodą CAPI (Computer Assisted Personal Interview) na reprezentatywnej próbie 1 000 Polaków.
+Badania sondażowe prowadzone były w ramach projektu finansowanego przez Narodowe Centrum
+Nauki (2017/27/B/HS5/01658), https://radon.nauka.gov.pl/dane/profil/616e773e0d71611f89601c26.
+                                                 19
+ grupie sprawę Amber Gold wskazało 5 osób, a sprawę Krzysztofa Komendy – 44
+ osoby. Wyniki te mogą dowodzić, że indywidualne, silnie obecne w mediach sprawy
+ zapadają w pamięć częściej niż sprawy o szerszym wymiarze instytucjonalnym62, co
+ ogranicza podstawy do oczekiwania, że praca Komisji przełoży się na istotne zmiany
+ społeczne.
+
+  C. Konsultacje społeczne
+       W konsultacjach społecznych ustawy wzięło udział 5 osób, a 3 spośród nich
+ zamieściły 14 komentarzy do projektu. Tak niewielka liczba ankiet kontrastuje
+ z toczącą się aktualnie nasiloną debatą nt. nieprawidłowości w obszarze
+ kryptowalut. Ograniczone zainteresowanie obywateli może wynikać z liczby
+ procedowanych w ostatnim czasie projektów mających regulować tę kwestię.
+       W komentarzach krytycznie odnoszono się do opiniowanego projektu,
+ wskazywano na brak zasadności powołania Komisji i podkreślano wystarczające
+ działania innych organów państwa w tym zakresie 63 . Zwracano także uwagę na
+ kwestie szczegółowe, w tym m.in. nierealistyczne oszacowanie kosztów działania
+ Komisji 64 . W procedurze opiniowania krytyczne uwagi do projektu przedstawił
+ Prokurator Generalny, m.in. dot. wymogów w zakresie wykształcenia i kompetencji
+ członków komisji oraz ich odpowiedzialności65.
+       Opisana ilość głosów jest niewielka, dlatego też nie może być traktowana jako
+ obrazująca nastroje społeczne wobec proponowanej regulacji.
+
+
+ VII.   Skutki gospodarcze projektowanej ustawy
+
+      Zdaniem Wnioskodawców projektowana regulacja nie wywoła bezpośrednich
+ skutków gospodarczych. Projekt, zgodnie z DSR, nie będzie miał wpływu na
+ mikroprzedsiębiorców oraz małych i średnich przedsiębiorców, nie będzie również
+ oddziaływał na prawa majątkowe i obowiązki przedsiębiorców oraz nie zmieni praw
+ i obowiązków przedsiębiorców wobec organów administracji publicznej.
+      Jednocześnie zdaniem Wnioskodawców w długim okresie projekt może
+ zwiększyć skuteczność przeciwdziałania rozwojowi szarej strefy i przestępczości
+ gospodarczej. W konsekwencji może on przyczynić się do zwiększenia
+ bezpieczeństwa finansowego osób inwestujących w usługi oferowane przez
+ podmioty przestrzegające prawa. Projekt może spowodować jednocześnie
+ ograniczenie ryzyka systemowego dla gospodarki, ryzyka podatkowego oraz ryzyka
+ regulacyjnego. W średnim i długim okresie oczekiwane jest zwiększenie
+ bezpieczeństwa rynku kryptoaktywów poprzez zwiększenie przejrzystości rynku
+ kryptoaktywów, a co za tym idzie ograniczenie skali nadużyć na rynku
+
+
+
+62 E. Radomska, The Case of Tomasz Komenda: Media Discourses and Legal Consciousness in Polish
+
+Society,        Societas/Communitas,        2(36)/2023,      s.   63-92,       https://societas-
+communitas.isns.uw.edu.pl/article/546209/en.
+63 ID ankiety: 210619, 208726, 195276.
+64 ID ankiety: 208726.
+65 Odpowiedź z dnia 17 września 2026 r., 1001-1.0280.218.2026.
+
+                                               20
+ kryptoaktywów. Wnioskodawcy wymienili więc szereg potencjalnych korzyści, które
+ może przynieść wejście w życie analizowanego projektu.
+       Warto jednak przyjrzeć się potencjalnym skutkom gospodarczym pierwszego,
+ drugiego i trzeciego rzędu, które mogą wystąpić w wyniku wejścia w życie
+ analizowanej regulacji66. Skutki pierwszego rzędu to bezpośrednie konsekwencje
+ wejścia w życie regulacji. Można do nich zaliczyć przede wszystkim bezpośrednie
+ skutki gospodarcze dla przedsiębiorstw objętych czynnościami Komisji, przede
+ wszystkim w postaci kosztów organizacyjnych związanych z przekazywaniem
+ informacji, udziałem w czynnościach i obsługą prawną. Będą to przede wszystkim
+ koszty wyszukania, uporządkowania, sprawdzenia i przekazania dokumentów,
+ danych transakcyjnych, finansowych, księgowych i informatycznych, a także koszty
+ obsługi prawnej, informatycznej oraz związanej z ochroną tajemnic i danych
+ osobowych (art. 15 i art. 19 projektu). W przypadku publicznego prowadzenia
+ czynności mogą również wystąpić koszty reputacyjne. Jawność działalności Komisji,
+ możliwość transmisji czynności (art. 21) oraz publikowanie raportów (art. 33) mogą
+ powodować konieczność reagowania przez badane podmioty jeszcze przed
+ ostatecznym ustaleniem nieprawidłowości. Skutki te będą jednak skoncentrowane
+ na podmiotach faktycznie objętych działalnością Komisji.
+       Reakcje przedsiębiorstw na powołanie Komisji będą prawdopodobnie
+ ograniczone i zróżnicowane. W pierwszej kolejności można oczekiwać
+ obserwowania praktyki działania Komisji. Podmioty znajdujące się w bezpośrednim
+ kręgu zainteresowania Komisji mogą podjąć działania przygotowawcze, przede
+ wszystkim w zakresie dokumentacji i obsługi prawnej oraz w zakresie ochrony
+ reputacji. Nie ma natomiast podstaw do zakładania, że samo powołanie Komisji
+ doprowadzi do istotnej zmiany zachowań większości przedsiębiorstw działających
+ na rynku kryptoaktywów. Szerszy efekt odstraszający mógłby wystąpić dopiero
+ w przypadku wykazania przez Komisję rzeczywistej skuteczności w ujawnianiu
+ nieprawidłowości i inicjowaniu dalszych postępowań.
+       Badania nad wpływem publicznych przesłuchań przed komisjami Kongresu
+ USA na sytuację przedsiębiorstw pokazują, że w określonych warunkach mogą one
+ prowadzić do zmian ich zachowań jeszcze przed ewentualnym przyjęciem nowych
+ regulacji (skutki drugiego rzędu). Autorzy badania zestawili dane o przesłuchaniach
+ przed komisjami Kongresu USA z danymi o branżowych wydatkach reklamowych
+ w amerykańskich hrabstwach z lat 2015-2019. Za szczególnie silną presję
+ polityczną uznali sytuacje, w których przedstawiciele danej branży uczestniczyli
+
+
+66 Skutki pierwszego, drugiego i trzeciego rzędu należy rozumieć jako kolejne kroki w łańcuchu
+przyczynowym uruchamianym przez regulację. Skutki wyższych rzędów zależą od większej liczby
+mechanizmów pośrednich, co zwykle zwiększa niepewność ich oceny. Skutki pierwszego rzędu
+wynikają bezpośrednio z nowych uprawnień, obowiązków, zakazów lub procedur. Skutki drugiego rzędu
+to reakcje adresatów na skutki pierwszego rzędu. Obejmują zmiany decyzji, zachowań, strategii,
+postrzegania ryzyka, szans lub możliwości, które nie wynikają wprost z obowiązku ustawowego, lecz
+są reakcją na nową sytuację normatywną. Z kolei skutki trzeciego rzędu to dalej idące konsekwencje
+gospodarcze wynikające z kumulacji i wzajemnego oddziaływania skutków drugiego rzędu. Dotyczą
+one zwykle funkcjonowania całego rynku lub jego fragmentu i mogą przyjmować formę np. zmian popytu,
+udziałów rynkowych, poziomu inwestycji, koncentracji lub struktury przedsiębiorstw, warunków
+konkurencji, bezpieczeństwa podmiotów, ich planów. Ich wystąpienie zależy od wielu czynników
+pośrednich i dlatego obarczone są dużym poziomem niepewności.
+                                               21
+ w co najmniej trzech przesłuchaniach w ciągu roku. Wyniki pokazują, że po takich
+ przesłuchaniach przedsiębiorstwa zwiększały wydatki reklamowe, przy czym wzrost
+ był wyraźnie większy w okręgach reprezentowanych przez członków komisji
+ prowadzących przesłuchania. Im bardziej intensywne przesłuchania, im większa
+ presja polityczna, tym większy wzrost wydatków na ratowanie reputacji
+ zaangażowanych przedsiębiorstw. Uwzględniając specyfikę amerykańskiego
+ systemu gospodarczego i społecznego można zasygnalizować, że z punktu
+ widzenia oceny skutków gospodarczych oznaczać to może, że w pewnym zakresie
+ sama działalność Komisji może generować koszty i zmiany strategii przedsiębiorstw.
+ Mechanizm polega na wzroście oczekiwanego ryzyka politycznego i regulacyjnego,
+ na które przedsiębiorstwa reagują m.in. zwiększeniem wydatków na komunikację,
+ działania wizerunkowe i inne formy ograniczania ryzyka67.
+       Działalność Komisji może również skutkować ostrożniejszą polityką
+ zarządzania ryzykiem w sektorze bankowym. Zjawisko tzw. de-riskingu, polegające
+ na prewencyjnym wypowiadaniu umów rachunków bankowych firmom z branży
+ kryptoaktywów, jest na polskim rynku obecne od lat68. Banki komercyjne nie zawsze
+ dysponują zasobami pozwalającymi na bieżące i precyzyjne odróżnienie w pełni
+ rzetelnych podmiotów z sektora kryptoaktywów od tych o podwyższonym profilu
+ ryzyka, dlatego objęcie rynku procedurami o charakterze śledczym oraz
+ perspektywa uchylania tajemnicy bankowej na wniosek Komisji (art. 30) mogą
+ skłaniać instytucje finansowe do zmiany praktyki funkcjonowania. W dążeniu do
+ minimalizacji ryzyka prawnego i reputacyjnego część banków może zaostrzyć
+ kryteria współpracy z rynkiem kryptoaktywów.
+       Skutki gospodarcze trzeciego rzędu cechuje znaczna niepewność, ponieważ
+ stanowią one długofalową wypadkową reakcji rynku na faktyczny sposób działania
+ Komisji. W scenariuszu bazowym jej wpływ na strukturę, skalę działalności oraz
+ poziom konkurencji w sektorze kryptoaktywów powinien pozostać niewielki.
+ W scenariuszu pozytywnym zwiększenie przejrzystości rynku i eliminacja
+ podmiotów nieuczciwych może sprzyjać trwałej poprawie standardów rynkowych
+ oraz konsolidacji popytu wokół licencjonowanych, stabilnych instytucji.
+ W scenariuszu negatywnym nadmierna stygmatyzacja branży mogłaby osłabić
+ zaufanie do krajowego ekosystemu kryptoaktywów 69. Skala tych skutków będzie
+
+
+67 C. Cuny, J. Kim, M.N. Mehta, Political costs and strategic corporate communication, „Journal of
+Accounting and Economics” 2026, vol. 81, nr 3.
+68
+     Zob. UOKiK i RPO nie pomogą bitcoinowcom. Konta mogą być zamykane,
+https://www.money.pl/banki/wiadomosci/artykul/banki-kryptowaluty-zamykanie-
+rachunkow,18,0,2417170.html; Kolejny bank zamyka firmowe konta za handel kryptowalutami,
+https://businessinsider.com.pl/gielda/kryptowaluty/kolejny-bank-zamyka-firmowe-konta-za-handel-
+kryptowalutami/cqr7vg1, dostęp: 28.09.2026 r.
+69 Praktyka zagraniczna wskazuje, że publiczne przesłuchania parlamentarne mogą wywoływać skutki
+
+gospodarcze jeszcze przed ewentualnym przyjęciem nowych regulacji. Dotyczy to m.in. przesłuchań
+przed komisjami Kongresu USA dotyczących poszczególnych branż, dochodzenia Senatu USA
+w sprawie praktyk sektora finansowego w ramach tzw. Pecora hearings z lat 1932-1934, przesłuchań
+parlamentarnych dotyczących japońskiego rynku maklerskiego w 1991 r. oraz prac brytyjskiej
+Parliamentary Commission on Banking Standards z lat 2012-2013. Ujawnianie nowych informacji,
+wzrost zainteresowania opinii publicznej oraz zwiększenie postrzeganego ryzyka mogą wpływać na
+wyceny przedsiębiorstw, ich wydatki na reklamę i lobbing, relacje z klientami oraz inne decyzje
+strategiczne, a przede wszystkim na obowiązujące prawo.
+                                               22
+  zależała przede wszystkim od zakresu działalności Komisji oraz reakcji uczestników
+  rynku, funkcjonujących w ramach regulacyjnych wyznaczonych m.in. przez
+  rozporządzenie nr 2023/1114 w sprawie rynków kryptoaktywów.
+
+
+  VIII.     Skutki projektowanej ustawy dla sektora finansów publicznych
+
+        Projekt będzie wywoływał skutki finansowe dla budżetu państwa. Będą to
+  koszty związane z funkcjonowaniem nowej instytucji, jaką jest Komisja. Komisja ma
+  liczyć 15 członków70, a jej koszty obejmą m.in. miesięczną dietę przewodniczącego71
+  (do wysokości 2-krotności minimalnego wynagrodzenia za pracę), diety członków
+  Komisji za każdy dzień udziału w pracach Komisji, zwrot kosztów przejazdów
+  i noclegów. Jednocześnie Kancelaria Sejmu ma zapewnić obsługę merytoryczną,
+  prawną, organizacyjno-techniczną oraz kancelaryjno-biurową Komisji 72 . To może
+  oznaczać konieczność oddelegowania lub zatrudnienia pracowników, zapewnienia
+  pomieszczeń biurowych, sprzętu informatycznego, obsługi prawnej i organizacyjnej,
+  archiwizacji dokumentacji. Koszty te mogą być znaczące, zważywszy
+  w szczególności na to, że Komisja ma przeprowadzać czynności sprawdzające,
+  zarówno z urzędu jak i na wniosek innych osób, podmiotów lub organów. Koszty
+  funkcjonowania Komisji mogą być istotne także dlatego, że liczba podmiotów
+  mogących być objętych postępowaniem sprawdzającym jest duża, np. liczba
+  podmiotów zajmujących się kryptowaktywami wraz z podmiotami wykreślonymi wg
+  stanu na dzień 12 czerwca 2026 r. wynosiła 1841 73 , a liczba poszkodowanych
+  w aferze Zondacrypto jest obecnie trudna do ustalenia74). Ponoszone będą także
+  inne koszty ponieważ Komisja ma obowiązek sporządzania raportów co 6 miesięcy,
+  publikacji tych raportów, prowadzenia działalności informacyjnej oraz prewencyjnej.
+  Niewykluczone są także transmisje czynności. Wszystko to może generować
+  dodatkowe wydatki organizacyjne i informatyczne. Wnioskodawcy zakładają, że
+  realizacja ustawy będzie możliwa w ramach środków już przeznaczonych na
+  działalność Kancelarii Sejmu, bez konieczności tworzenia odrębnego źródła
+  finansowania. Wskazują, że dla porównania średni roczny koszt funkcjonowania 15-
+
+
+
+70 W tym:
+
+   − trzy osoby posiadające wyższe wykształcenie prawnicze;
+   − trzy osoby posiadające wiedzę i co najmniej 5-letnie doświadczenie w zakresie
+      cyberbezpieczeństwa, informatyki lub bezpieczeństwa teleinformatycznego;
+   − trzy osoby posiadające wiedzę i co najmniej 5-letnie doświadczenie w zakresie przeciwdziałania
+      praniu pieniędzy oraz finansowaniu terroryzmu;
+   − trzy osoby posiadające wiedzę i co najmniej 5-letnie doświadczenie w zakresie rynku finansowego,
+      kryptoaktywów;
+   − trzy osoby posiadające wiedzę i co najmniej 5-letnie doświadczenie w zakresie ochrony praw
+      konsumentów lub ochrony klientów rynku finansowego. Zob. art. 8 projektu.
+ 71 Członkowie Komisji mają wybrać spośród siebie przewodniczącego Komisji.
+ 72 Wydatki związane z działalnością Komisji mają być pokrywane z budżetu państwa z części, której
+
+ dysponentem jest Szef Kancelarii Sejmu RP. Zob. art. 3 ust. 3 i 4 projektu.
+ 73 Przeprowadzona kwerenda bazy Izby Administracji Skarbowej w Katowicach wskazuje, że w liczbie
+
+ tej dalej funkcjonujących podmiotów było 1140, a 701 zostało do tego czasu wykreślonych. Zob.
+ https://www.gov.pl/web/ias-katowice/rejestr-dzialalnosci-w-zakresie-walut-wirtualnych.
+ 74 W uzasadnieniu projektu (s. 1) Wnioskodawcy szacują ją na ok. 30 tysięcy.
+
+                                                 23
+ osobowej rady gminy wynosi od 250 tys. zł do 550 tys. zł, dlatego działalność Komisji
+ może generować wydatki rzędu porównywalnego do wskazanego przedziału.
+       Projekt nie powoduje skutków finansowych dla budżetów jednostek samorządu
+ terytorialnego.
+       Ustosunkowując się do informacji przytoczonych przez Wnioskodawców
+ w DSR, można przedstawić szacunek dotyczący rocznych kosztów funkcjonowania
+ Komisji 75 . Koszty działania Komisji obejmą m.in.: dietę przewodniczącego, diety
+ członków, podróże, noclegi i obsługę Kancelarii Sejmu. Z kolei minimalne
+ wynagrodzenie będące podstawą kształtowania diety przewodniczącego wynosi od
+ 1.01.2026 r. 4 806 zł brutto, a od 1.01.2027 r. ma zwiększyć się do 4 950 zł brutto76.
+ Stąd szacunek dotyczący rocznych kosztów funkcjonowania Komisji uwzględnia
+ cztery podstawowe elementy:
+       1. dieta przewodniczącego – projekt zakłada dietę do wysokości 2-krotności
+            minimalnego wynagrodzenia, co w warunkach 2026 r. oznacza kwotę 115
+            344 zł77, natomiast w warunkach 2027 r. kwotę 118 800 zł78;
+       2. diety członków Komisji (koszt ten nie zależy od minimalnego
+            wynagrodzenia) – wysokość diety ma określać Marszałek Sejmu 79 , nie
+            wiadomo jednak, jakie rozwiązanie zostanie przyjęte w tym przypadku; np.
+            wysokość diety członka Rady Ochrony Pracy (ROP), która jest określona
+            przez Marszałka Sejmu (w związku z art. 7 ust. 6 ustawy o Państwowej
+            Inspekcji Pracy80), wynosi 50% minimalnego wynagrodzenia, przy czym
+            łączna wysokość miesięczna nie może przekroczyć 150% takiego
+            wynagrodzenia; należy zauważyć, że zgodnie z propozycją
+            Wnioskodawców Komisja ma liczyć 15 osób, z czego 14 członków ma
+            otrzymywać dietę za udział w pracach. Gdyby przyjąć dla Komisji podobne
+            zasady jak dla ROP, to maksymalny roczny koszt diet dla 14 członków
+            Komisji wynosiłby około 1,2 mln zł81;
+       3. zwrot kosztów podróży i noclegów – zwrot jest uzależniony od liczby dni
+            posiedzeń; dla oszacowania kosztów przejazdów i noclegów związanych
+            z uczestnictwem w pracach Komisji można założyć 4 dni prac miesięcznie
+            i dietę odpowiadającą podróży służbowej krajowej w wysokości 45 zł
+
+
+
+75 Szacunek ten jest podobny jest do szacunku w opinii w sprawie oceny skutków regulacji poselskiego
+
+projektu ustawy o Komisji Zaufania Publicznego do spraw zbadania funkcjonowania, organizacji,
+zarządzania i nadzoru nad publicznymi szpitalami oraz innymi publicznymi podmiotami leczniczymi na
+terenie miasta stołecznego Warszawy (Opinia BEOS 1693/26), bowiem Wnioskodawcy przyjęli takie
+samo rozwiązanie w kwestii finansowania działania Komisji.
+76 Zob. https://www.gov.pl/web/premier/propozycja-wysokosci-minimalnego-wynagrodzenia-za-prace-
+
+oraz-minimalnej-stawki-godzinowej-w-2027-r.
+77 (2 × 4 806 zł = 9 612 zł miesięcznie; 9 612 zł × 12 miesięcy) = 115 344 zł rocznie.
+78 (2 × 4 950 zł = 9 900 zł miesięcznie; 9 900 zł × 12 miesięcy) = 118 800 zł rocznie.
+79 Zgodnie z art. 11 ust. 4 projektu członkom Komisji za każdy dzień udziału w pracach Komisji
+
+przysługują diety oraz zwrot kosztów przejazdów i noclegów związanych z uczestnictwem w tych
+pracach, na zasadach określonych w przepisach wydanych na podstawie art. 775 § 2 ustawy z dnia 26
+czerwca 1974 r. - Kodeks pracy.
+80 Zgodnie z tym przepisem zasady reprezentacji w Radzie oraz wysokość diety członków Rady za
+
+udział w jej pracach określa Marszałek Sejmu w drodze zarządzenia.
+81 (4 806 zł × 1,5 × 14 × 12 = 1 211 112 zł; 4 950 × 1,5 × 14 ×12 = 1 247 400 zł).
+
+                                                24
+           dziennie, co daje roczny koszt w kwocie 32 400 zł82; w przypadku organu
+           eksperckiego bardziej realne wydaje się ustalenie wyższej kwoty zwrotu
+           kosztów, np. 300-500 zł za dzień posiedzenia, a wówczas koszty dla 15
+           członków Komisji kształtowałyby się na poziomie od 216 000 zł do 360 000
+           zł rocznie83;
+        4. obsługa przez Kancelarię Sejmu – ponieważ DSR zakłada obsługę przez
+           Kancelarię Sejmu, można przyjąć dwa warianty: wariant zgodny z DSR
+           (obsługa realizowana przez istniejące zasoby Kancelarii Sejmu: brak
+           dodatkowych kosztów etatowych) i wariant realistyczny uwzględniający
+           konieczność zatrudnienia dodatkowych pracowników (w przypadku 3 osób
+           może być to ok. 360 000 zł rocznie).
+
+ Skutki finansowe projektu – warianty
+ Wariant I – minimalny (zgodny z deklaracjami Wnioskodawców)
+ Założenia:
+      • przewodniczący otrzymuje maksymalną dietę ustawową,
+      • ograniczona liczba posiedzeń,
+      • niskie koszty podróży,
+      • obsługa realizowana przez istniejące zasoby Kancelarii Sejmu,
+      • brak dodatkowych ekspertyz zewnętrznych.
+
+
+ W takim przypadku koszt funkcjonowania Komisji wynosi prawie 240 tys. zł rocznie
+ (zob. Tabela 1).
+
+ Tabela 1. Wariant I – minimalny
+       Wyszczególnienie                              2026 r.                       2027 r.
+   Dieta przewodniczącego                        115 344 zł                     118 800 zł
+    Diety członków Komisji*                      100 800 zł                     100 800 zł
+        Podróże i noclegi                        20 000 zł                       20 000 zł
+  Obsługa Kancelarii Sejmu                                                      W ramach
+                                        W ramach istniejących
+                                                                         istniejących zasobów
+                                         zasobów kadrowych
+                                                                                kadrowych
+                                            i rzeczowych
+                                                                              i rzeczowych
+              Razem                              236 144 zł                        239 600 zł
+ * Komisja obraduje 2 razy w miesiącu. Dieta za dzień udziału w pracach Komisji wynosi 300 zł.
+ Wyliczenie: 14 × 2 × 12 × 300 zł = 100 800 zł rocznie.
+ Źródło: Opracowanie własne na podstawie przejętych założeń.
+
+
+ Wariant II – podstawowy
+ Założenia:
+      • regularne posiedzenia Komisji,
+
+
+
+82 (15 × 4 × 12 × 45 zł = 32 400 zł).
+83 (15 × 4 × 12 × 300 zł = 216 000 zł ; 14 × 4 × 12 × 500 zł = 336 000 zł).
+
+                                                   25
+     • standardowa liczba wyjazdów i wizytacji,
+     • obsługa przez istniejących pracowników Kancelarii Sejmu,
+     • brak tworzenia nowych etatów.
+Przy takich założeniach koszt funkcjonowania Komisji wynosi około 370 tys. zł
+rocznie (zob. Tabela 2).
+
+Tabela 2. Wariant II – podstawowy
+    Wyszczególnienie                     2026 r.                         2027 r.
+ Dieta przewodniczącego                 115 344 zł                     118 800 zł
+ Diety członków Komisji*               201 600 zł                      201 600 zł
+     Podróże i noclegi                  50 000 zł                       50 000 zł
+    Obsługa Kancelarii           W ramach istniejących           W ramach istniejących
+         Sejmu                    zasobów kadrowych               zasobów kadrowych
+                                     i rzeczowych                    i rzeczowych
+           Razem                       366 944 zł                      370 400 zł
+* Komisja obraduje 3 razy w miesiącu. Dieta za dzień udziału w pracach Komisji wynosi 400 zł.
+Wyliczenie: 14 × 3 × 12 × 400 zł = 201 600 zł rocznie.
+Źródło: Opracowanie własne na podstawie przejętych założeń.
+
+
+Wariant III – rozszerzony (realistyczny)
+Założenia:
+     • intensywne działania kontrolne,
+     • częste wizytacje i przesłuchania,
+     • ekspertyzy zewnętrzne,
+     • konieczność zapewnienia dodatkowej               obsługi    organizacyjnej     przez
+       Kancelarię Sejmu.
+
+Zgodnie z tym wariantem koszt funkcjonowania Komisji wynosi ponad 860 tys. zł
+rocznie (zob. Tabela 3).
+
+Tabela 3. Wariant III – rozszerzony (realistyczny)
+               Wyszczególnienie                        2026 r.                 2027 r.
+         Dieta Przewodniczącego                      115 344 zł              118 800 zł
+         Diety członków Komisji*                     336 000 zł              336 000 zł
+             Podróże i noclegi                        50 000 zł               50 000 zł
+       Obsługa Kancelarii Sejmu –                    360 000 zł              360 000 zł
+         zatrudnienie dodatkowych
+          pracowników dla obsługi
+    administracyjnej z wykorzystaniem
+   istniejących zasobów rzeczowych**
+                  Razem                              861 344 zł              864 800 zł
+* Komisja obraduje 4 razy w miesiącu. Dieta za dzień udziału w pracach Komisji wynosi 500 zł.
+Wyliczenie: 14 × 4 × 12 × 500 zł = 336 000 zł rocznie.
+
+                                             26
+ ** Minimalny zespół: 1 prawnik, 1 pracownik merytoryczny/koordynator, 1 pracownik administracyjno-
+ biurowy (sekretarz). Wyliczenie przy przeciętnym koszcie pracodawcy 8–12 tys. zł miesięcznie na
+ etat: 3 etaty × 10 tys. zł × 12 miesięcy = około 360 tys. zł rocznie.
+ Źródło: Opracowanie własne na podstawie przejętych założeń.
+       Reasumując można wskazać, iż w zależności od przyjętego sposobu
+ organizacji prac Komisji skutki finansowe projektu dla budżetu państwa można
+ oszacować od ok. 240 tys. zł do ponad 860 tys. zł rocznie, przy czym są to koszty
+ odnoszące się do lat 2026-2027, a jak wynika z projektu Komisja nie ma
+ ograniczonego czasu swojego działania.
+       Przedstawione koszty nie uwzględniają jednak inflacji, przyszłej waloryzacji
+ wynagrodzeń i innych jeszcze czynników, takich na przykład jak obciążenia innych
+ organów i instytucji publicznych, także międzynarodowych, czy korzystanie
+ z możliwości zamawiania przez Komisję ekspertyz zewnętrznych 84 . W praktyce
+ zatem koszty ustawy mogą być wyższe.
+       Trudno jest też obecnie wskazać na pozytywne dla budżetu państwa efekty
+ działania Komisji. Mogą one wystąpić, ale dopiero w dłuższej perspektywie.
+       W toku konsultacji społecznych projektu nie ustosunkowywano się do jego
+ skutków finansowych.
+
+
+ IX.     Inne skutki projektowanej ustawy
+
+       Nie zidentyfikowano innych skutków wejścia w życie projektowanej ustawy.
+
+
+ X.      Zmiana obciążeń administracyjnych
+
+        Wejście w życie projektowanej regulacji może powodować wzrost obciążeń
+ administracyjnych po stronie podmiotów zobowiązanych m.in. do podejmowania
+ określonych działań i przekazywania Komisji materiałów, dokumentów, danych
+ i informacji niezbędnych do realizacji jej zadań (zob. procedury przewidziane w art.
+ 16-19 projektu dotyczące działań m.in. prokuratury, Komendanta Głównego Policji,
+ Szefa Agencji Bezpieczeństwa Wewnętrznego). Trudno określić bliżej skalę tych
+ obowiązków, bowiem zależeć to będzie od intensywności pracy Komisji.
+        Komisja może przeprowadzać wizytacje w siedzibach lub miejscach
+ świadczenia usług w zakresie kryptoaktywów przez podmioty objęte zakresem
+ działania komisji, siedzibach pomiotów prowadzących platformy świadczące usługi
+ w zakresie kryptoaktywów i innych jednostkach objętych czynnościami
+ sprawdzającymi. Organizacja takiej wizytacji obciążać będzie „podmiot wizytowany”.
+        Bezpośrednie dodatkowe obciążenia administracyjne wystąpią po stronie
+ Kancelarii Sejmu, która zgodnie z art. 3 ust. 3 projektu zapewnia obsługę
+ organizacyjno-techniczną oraz kancelaryjno-biurową Komisji.
+
+
+
+
+84 Zob. art. 19 ust. 2 pkt 5 projektu. Koszt ekspertyz można szacować na ok. 400 tys. zł przy założeniu,
+
+że Komisja zamówi 20 ekspertyz o średniej wartości 20 tys. zł.
+                                                  27
+XI.   Konkluzje
+
+1. Skutki prawne: Najważniejszym skutkiem prawnym uchwalenia i wejścia w życie
+analizowanego projektu będzie formalne utworzenie nowego organu państwowego.
+Ogólnie uznać to należy za dość istotną zmianę stanu prawnego, polegającą głównie
+na daleko idącym poszerzeniu instytucjonalnych i proceduralnych instrumentów
+kontroli działalności podmiotów i platform świadczących usługi w zakresie
+kryptoaktywów, a także działań niektórych organów i instytucji publicznych wobec
+tych podmiotów. Dodać należy, że Komisja byłaby organem państwowym
+szczególnego rodzaju, instytucją odbiegającą od utrwalonych wzorów.
+      W pierwszej kolejności dla wykonania ustawy, uchwalonej w oparciu
+o analizowany projekt, konieczne będzie podjęcie działań kreacyjno-
+organizacyjnych, które umożliwią podjęcie przez Komisję wykonywania jej
+podstawowych ustawowych zadań. Konkretnie chodzi o opracowanie i uchwalenie
+szczegółowych regulacji dotyczącej procedury wyboru członków Rady (a więc
+o nowelizację regulaminu Sejmu). Nie byłaby to kwestia „czysto techniczna”,
+ponieważ niektóre (nie do końca precyzyjne i spójne) rozwiązania zawarte
+w projekcie prowadzić mogą do podważenia zaufania społecznego do Komisji,
+w szczególności jej pierwszego składu. Następnie Rada będzie musiała
+przygotować i przyjąć swój regulamin. Kolejną konsekwencją wejścia w życie
+analizowanego projektu jako ustawy byłaby konieczność zmian w strukturze
+Kancelarii Sejmu oraz wydzielenie odpowiednich środków osobowych i finansowych
+koniecznych dla działań Komisji.
+      Należy zauważyć, że relacje Komisji i innych instytucji kontrolnych nie są
+w projekcie uregulowane w sposób w pełni jednoznaczny, co może wywoływać
+spory kompetencyjne. W szczególności nie jest jasne, jak powinny wyglądać
+stosunki między Komisją a właściwym organem, który wyznaczony zostanie jako
+odpowiedzialny za wykonywanie funkcji i obowiązków przewidzianych
+w rozporządzeniu UE z 2023 r. w sprawie rynków kryptoaktywów. To samo dotyczy
+relacji Komisji z Europejskim Urzędem Nadzoru Giełd i Papierów Wartościowych
+oraz Europejskim Urzędem Nadzoru Bankowego, które w dziedzinie kryptowalut
+mają bardzo istotne kompetencje.
+      Zważywszy, że zadania Komisji dotyczą zarówno sytuacji z przeszłości, jak z
+teraźniejszości, wątpliwe jest, czy są one możliwe do rzetelnej i kompleksowej
+realizacji. Status członków komisji uregulowany jest ponadto w sposób
+niejednoznaczny, co może stwarzać w praktyce problemy prawne.
+      Uchwalenie i wejście w życie analizowanego projektu miałoby też skutki
+prawne w postaci powstania po stronie szeregu podmiotów stosunków prawnych
+obowiązków, wynikających z realizacji przez Komisję jej kompetencji, zwłaszcza
+istotna byłaby tutaj powinność przekazywania Komisji wszelkich informacji (łącznie
+z przygotowaniem ich treści).
+Opiniowany projekt nasuwa wątpliwości co do zgodności z art. 6 i art. 8 EKPC.
+
+2. Skutki społeczne: Zakres oddziaływania społecznego projektu jest trudny do
+precyzyjnego określenia, zarówno ze względu na charakter regulacji (powołanie
+
+                                       28
+nowej instytucji), jak i trudność w ustaleniu skali zjawiska posiadania kryptoaktywów
+w Polsce.
+      Na podstawie dostępnych danych można założyć, że wpływ projektu na
+społeczeństwo będzie ograniczony: nie ma podstaw, by oczekiwać istotnego
+zainteresowania obywateli pracami komisji. W niewielkim zakresie można
+spodziewać się pogłębiania polaryzacji politycznej, co może skutkować obniżaniem
+zaufania do państwa i jego instytucji (podobna zmiana postaw może nastąpić wśród
+części obywateli o antyregulacyjnych poglądach, którzy powołanie nowego organu
+mogą odebrać jako nadmierną ingerencję państwa).
+
+3. Skutki gospodarcze: Prawdopodobieństwo wystąpienia istotnych skutków
+gospodarczych w skali całego rynku kryptoaktywów należy ocenić jako ograniczone.
+Najbardziej prawdopodobne są skutki bezpośrednie dotyczące przedsiębiorstw
+faktycznie objętych czynnościami Komisji, przede wszystkim w postaci kosztów
+organizacyjnych, prawnych i reputacyjnych. Skutki drugiego rzędu, takie jak zmiana
+strategii komunikacyjnej, polityki zarządzania ryzykiem lub warunków współpracy
+z instytucjami finansowymi, są możliwe, lecz ich skala będzie zależała od
+intensywności, jawności i faktycznej skuteczności działań Komisji. Jeszcze mniej
+pewne są skutki trzeciego rzędu dotyczące konkurencji, struktury rynku, poziomu
+inwestycji lub przepływu kapitału. W scenariuszu bazowym należy oczekiwać, że
+skutki gospodarcze projektu pozostaną niewielkie, natomiast ewentualne
+zwiększenie ich skali będzie przede wszystkim pochodną sposobu prowadzenia
+działalności przez Komisję, zakresu ujawnianych informacji oraz reakcji
+przedsiębiorstw, klientów i instytucji finansowych.
+
+4. Skutki finansowe: Projekt wywołuje skutki finansowe dla budżetu państwa
+związane z funkcjonowaniem 15-osobowej Komisji. Koszty obejmą w szczególności
+diety przewodniczącego Komisji i członków Komisji, zwrot kosztów podróży
+i noclegów oraz koszty obsługi organizacyjnej zapewnianej przez KS, a także koszty
+ekspertyz zewnętrznych. Ponadto ponoszone będą koszty po stronie innych
+instytucji, których wysokość jest trudna do określenia. Wysokość kosztów,
+szacowana przez Wnioskodawców na 250-550 tys. zł rocznie, ma być pokrywana
+w ramach budżetu KS. Wydaje się jednak, że kwota ta może być wyższa w sytuacji,
+gdyby było konieczne dodatkowe zatrudnienie osób wspierających Komisję, a także
+w przypadku zintensyfikowania prac Komisji. Według Wnioskodawców w dłuższej
+perspektywie regulacja może przyczynić się m.in. do zwiększenia świadomości
+konsumentów w zakresie ryzyka związanego z kryptoaktywami, ograniczenia skali
+nadużyć oraz wzmocnienia ochrony klientów. Ocena tego, czy taki deklarowany
+efekt wystąpi jest obecnie niemożliwa. Projekt nie powoduje skutków finansowych
+dla budżetów jednostek samorządu terytorialnego.
+
+5. Rozwiązania zagraniczne: W większości parlamentów państw członkowskich UE
+sprawy o istotnym znaczeniu publicznym badają klasyczne, parlamentarne komisje
+śledcze, złożone wyłącznie z posłów. W nielicznych parlamentach państw UE/OECD
+istnieje jednak dodatkowo możliwość powołania organu badającego sprawę
+
+                                         29
+ publiczną bez posłów w składzie, za to z udziałem sędziów, prawników lub innych
+ ekspertów zewnętrznych, przy zachowaniu bezpośredniego umocowania
+ parlamentarnego samego powołania komisji. Takie rozwiązania wykształciły m.in.
+ Dania, Irlandia i Islandia, gdzie jednak istnieją różnice w zakresie trybu
+ proceduralnego oraz podmiotu odpowiedzialnego za obsługę organu. W Danii
+ obowiązuje procedura dwuetapowa: powołanie komisji kontrolnej przez Folketing
+ musi poprzedzać odrębna faza wstępnej weryfikacji zasadności sprawy,
+ prowadzona przez złożoną wyłącznie z posłów podkomisję kontrolną Folketingu.
+ Islandia stosuje procedurę jednoetapową – wniosek o powołanie komisji
+ dochodzeniowej ocenia Komisja Kontroli i Nadzoru Konstytucyjnego Althingu. W obu
+ państwach organ badawczy obsługiwany jest bezpośrednio przez administrację
+ parlamentu, a parlament zachowuje pełny nadzór organizacyjny nad przebiegiem
+ prac. W Irlandii, mimo formalnego umocowania trybunału w uchwale Oireachtas,
+ jego bieżącą obsługę administracyjną i budżet zapewnia właściwe ministerstwo,
+ odpowiadające tematycznie za przedmiot dochodzenia.
+
+
+Autorzy:
+Wojciech Miller, ekspert ds. legislacji (pkt I-III)
+Kaja Krawczyk, specjalistka ds. komparatystycznych (pkt IV, XI.5)
+dr Piotr Czarny, ekspert ds. legislacji (pkt V.1, X, XI.1.1)
+prof. dr hab. Krzysztof Wojtyczek, ekspert ds. legislacji (pkt V.2, XI.1.2)
+Marcin Wróbel, specjalista ds. społecznych (pkt. VI, X, XI.2)
+dr Radosław Zyzik, specjalista ds. systemu gospodarczego (pkt. VII, X, XI.3)
+dr Zofia Szpringer, specjalistka ds. finansów publicznych (pkt. VIII, X, XI.4)
+
+
+                                               Akceptował:
+                                               Wicedyrektor Biura Ekspertyz
+                                               i Oceny Skutków Regulacji
+
+                                               Ziemowit Cieślik
+                                               /podpisano elektronicznie/
+
+
+
+
+                                          30
+
