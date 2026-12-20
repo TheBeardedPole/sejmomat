@@ -7,13 +7,15 @@ database. Every record is written and read back in the shape it has in data/*.js
 Nothing is dropped silently: a record with a field the schema does not know stops the write (Unknown), and a link to
 an MP, club, sitting or print that is not there fails the transaction. A database counts as holding the data only
 once the import has checked it and marked it complete; until then reading it is refused (Incomplete), so a site is
-never built from an empty or half-filled one.
+never built from an empty or half-filled one. Only the fetch may open a partial one, which it started itself.
 """
 import hashlib
 import json
 import os
+import re
 import sqlite3
 import threading
+import zlib
 from contextlib import contextmanager
 from itertools import groupby
 from operator import itemgetter
@@ -21,7 +23,7 @@ from pathlib import Path
 
 from .config import TERM
 
-VERSION = 1
+VERSION = 2
 SCHEMA = Path(__file__).with_name("schema.sql")
 
 
@@ -56,6 +58,16 @@ def _open(uri):
 
 
 _connections = {}
+partial_allowed = False   # set by the fetch alone
+
+
+def start_partial(path, since):
+    """A new database that only the fetch may use: it holds the term from the day `since`, not the whole."""
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    con = create(path)
+    set_meta(con, "partial", since)
+    con.execute("PRAGMA journal_mode = WAL")
+    con.close()
 
 
 def _connection(path, mode):
@@ -66,7 +78,7 @@ def _connection(path, mode):
             raise Incomplete(f"no database at {path}")
         con = _open(f"file:{Path(path).resolve()}?mode={mode}")
         _check_version(con, path)
-        if get_meta(con, "complete") is None:
+        if get_meta(con, "complete") is None and not (partial_allowed and get_meta(con, "partial")):
             con.close()
             raise Incomplete(f"{path} is not marked complete: fill it with tools/import_json.py")
         _connections[key] = con
@@ -585,6 +597,52 @@ def act_version(con, eli):
 
 def act_ids(con):
     return [e for e, in con.execute("SELECT eli FROM act ORDER BY eli")]
+
+
+# ------------------------------------------------------------------ the Sejm's own records
+
+DATA_KEYS = {"references", "listVotes"}   # objects whose keys are data (kinds of reference, a list's places), not fields
+
+
+def _fields(value, at=""):
+    """Every field in a record: "title", "votes[].club"."""
+    if isinstance(value, dict):
+        for k, v in value.items():
+            name = f"{at}.{k}" if at else k
+            yield name
+            for inner in v.values() if k in DATA_KEYS and isinstance(v, dict) else (v,):
+                yield from _fields(inner, f"{name}.*" if inner is not v else name)
+    elif isinstance(value, list):
+        for v in value:
+            yield from _fields(v, f"{at}[]")
+
+
+def write_raw(con, kind, records, now):
+    """Records of a kind as the API gave them, {key: record}. One held already is replaced only if it differs."""
+    term, seen = 0 if kind == "act" else TERM, set()
+    for key, record in records.items():
+        body = zlib.compress(json.dumps(record, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode())
+        if con.execute("INSERT INTO raw VALUES (?, ?, ?, ?, ?) ON CONFLICT (term, kind, key) DO UPDATE SET "
+                       "changed = excluded.changed, body = excluded.body WHERE body <> excluded.body",
+                       (term, kind, str(key), now, body)).rowcount:
+            seen.update(_fields(record))
+    con.executemany("INSERT OR IGNORE INTO raw_field VALUES (?, ?, ?)", [(kind, f, now) for f in sorted(seen)])
+
+
+def raw(con, kind, key):
+    body = _one(con, "SELECT body FROM raw WHERE term = ? AND kind = ? AND key = ?", 0 if kind == "act" else TERM, kind, str(key))
+    return json.loads(zlib.decompress(body)) if body is not None else None
+
+
+def raw_keys(con, kind):
+    return {k for k, in con.execute("SELECT key FROM raw WHERE term = ? AND kind = ?", (0 if kind == "act" else TERM, kind))}
+
+
+def new_fields(con, since):
+    """Fields first seen from `since` on, in kinds already known the day before: the Sejm has added something (or a
+    rare one has come up for the first time)."""
+    return con.execute("SELECT kind, field FROM raw_field WHERE seen >= ? AND kind IN (SELECT kind FROM raw_field "
+                       "GROUP BY kind HAVING MIN(seen) < ?) ORDER BY kind, field", (since, since[:10])).fetchall()
 
 
 # ------------------------------------------------------------------ the data as files

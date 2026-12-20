@@ -103,13 +103,14 @@ def _read(num, attachment):
     return text, pages
 
 
-def fetch():
+def fetch(period=None):
     """New veto prints, OCR'd. Without Tesseract a new print is kept without its reasons
     (and read on a later run that has it)."""
     stored = load()
     listed = api.get("prints?limit=10000") or []
     todo = [p for p in listed if TITLE_RE.match(" ".join((p.get("title") or "").split()))
-            and (p["number"] not in stored or not stored[p["number"]].get("paragraphs"))]
+            and (p["number"] not in stored or not stored[p["number"]].get("paragraphs"))
+            and (period is None or period.holds(p.get("documentDate")))]
     can_ocr = ocr_available()
 
     def one(p):

@@ -17,6 +17,7 @@ api.sejm.gov.pl ──fetch──> data/ (committed) ──build──> site/ (s
   attachment or OCR) and only the text is kept.
   When a run brings new votes or prints, the consolidated texts of newly
   amended acts are fetched from the ELI API into `data/acts` as well.
+  Options fetch a part of the term: `--sittings 68-71`, `--since`, `--until`, `--only votes,prints` (`--help`).
 - `python -m sejmomat build` parses amendments out of the print texts, links
   them to votings, computes club lines / rebellions and renders
   `site/`.

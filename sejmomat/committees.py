@@ -67,18 +67,26 @@ def _has_transcript(code, num):
         raise
 
 
-def fetch(today=None):
+def fetch(today=None, period=None):
+    """Every meeting of the term, or those in a `period` (the others stay as stored)."""
     today = today or date.today()
     codes = [c["code"] for c in store.document("committees")]
     old = load()
     known = {(code, m["num"]): m.get("transcript") for code, ms in old.items() for m in ms}
     with ThreadPoolExecutor(WORKERS) as pool:
         lists = dict(zip(codes, pool.map(lambda c: api.get(f"committees/{c}/sittings") or [], codes)))
+    if period:
+        lists = {code: [s for s in ms if period.holds(s["date"])] for code, ms in lists.items()}
+    store.write_raw("committee_meeting", {f"{code}/{s['num']}": s for code, ms in lists.items() for s in ms})
     out = {code: [compact(s) for s in sorted(lists[code], key=lambda s: s["num"])] for code in codes}
+    listed = out
+    if period:
+        out = {code: sorted({m["num"]: m for m in [*old.get(code, []), *listed.get(code, [])]}.values(), key=lambda m: m["num"])
+               for code in dict.fromkeys([*codes, *old])}
 
     recent = (today - timedelta(days=RECHECK_DAYS)).isoformat()
     todo = []
-    for code, meetings in out.items():
+    for code, meetings in listed.items():
         for m in meetings:
             had = known.get((code, m["num"]))
             m["transcript"] = had

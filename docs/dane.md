@@ -244,17 +244,20 @@ text, processes, acts, speeches, committees and meetings, questions, vetoes), wi
 repository (`sejmomat/schema.sql` and numbered migrations).
 
 **Fetching by period.** The repository is the source of sejmomat.pl, not a kit for setting up copies of it, so a
-fresh checkout does not fetch the whole history. Today `python -m sejmomat fetch` takes no options; it gains them:
+fresh checkout does not fetch the whole history. `python -m sejmomat fetch` takes options (`sejmomat/period.py`,
+December 2026; all but `--term`):
 
-- `python -m sejmomat fetch`: what is due, as now. On an empty database: the current term's MPs and clubs and its
-  last 2 sittings, with their votes, prints, speeches and agendas (minutes, not hours).
+- `python -m sejmomat fetch`: what is due, as now. With `SEJMOMAT_DB` naming a database that does not exist: a new
+  one with the current term's MPs and clubs and its last 2 sittings, with all that belongs to them (minutes, not
+  hours). It is marked partial: later plain fetches go on from its first day, and no site is built from it.
 - `--sittings 68-71`, `--since 2026-11-01`, `--until …`: a period, with what belongs to it (votes, prints voted on,
   transcripts of its days, committee meetings in it, questions asked in it).
 - `--only votes,prints,speeches,committees,questions,acts,vetoes`: some kinds only.
 - `--term 9`: another term, the same way; the import of the earlier terms is this command.
 
-Each run records what it covered, so a later run fills the gaps without fetching anything twice, and the whole
-history is fetched only on the server (and by anyone who asks for it).
+What is stored says what was covered, so a later run fills the gaps without fetching anything twice (no separate log
+of runs is kept), and the whole history is fetched only on the server (and by anyone who asks for it). A period leaves
+what is outside it as stored, and also fetches again what was stored without its original record (7).
 
 **What it adds over the JSON files.**
 
@@ -365,8 +368,13 @@ ask for only what it needs, which is what keeps memory in hand once several term
   fine-grained token limited to commit statuses (made by the owner, kept in `/etc/sejmomat-site.env`). Only pull
   requests by the repository's collaborators are built (building runs the pull request's code on the VPS); others
   need a collaborator's label (`sprawdź`) first.
-- **Unknown fields:** every fetched record keeps the API's raw JSON in a column; `fetch` compares its keys with the
-  schema's and lists new ones in the daily report. A migration can then fill the new column from the stored JSON.
+- **Unknown fields:** every fetched record is also kept as the API gave it, in a table of its own (`raw`: kind, key,
+  compressed JSON; a column in each table would be lost whenever a list is replaced). `fetch` notes every field seen
+  (`raw_field`) and names the new ones at the end of its output, for the daily report. A migration can then fill a new
+  column from the stored JSON. Not kept: the HTML pages of the speeches and the PDFs. Records stored before December
+  2026 came from the files, which do not have the originals: the lists fetched whole (MPs, clubs, committees, their
+  meetings, questions, prints, bills) fill in at the next fetch; old votes, processes and speeches when
+  `fetch --sittings` asks for them.
 - **One writer:** only `fetch` writes fetched data, and it runs under `site.sh`'s lock (`flock`); the bot and the
   hand-kept data write to git, not to the database.
 
@@ -429,8 +437,9 @@ Each stage leaves the site working and is checked before the next.
    *First part done 18 December 2026:* the schema, the import with its three checks passed on the real data, the export,
    the data layer reading it (`SEJMOMAT_DB`). *Second part:* `fetch` writing into it through the same layer.
    *Parallel run:* `tools/vps/baza.sh` on the stream's VPS, a job of its own (`site.sh` would also commit and upload).
-   Left: fetching by period and the limited first fetch, the API's raw records kept (7), the
-   full-text index, the person table (with the terms plan), the stream.
+   *Third part:* fetching by period, the limited first fetch, the API's raw records kept (7).
+   Left: `--term` (with the terms plan: the data's lists and the code assume one term), the full-text index, the person
+   table (with the terms plan), the stream.
 4. **Sample dataset and tests** (4): tests and the pull requests' site job on the sample, the full checks in
    `site.sh`, the real-data checks of pull requests on the VPS (7).
 5. **The switch**, once the parallel run has matched for two sitting weeks: `update.yml` retired, the social posting

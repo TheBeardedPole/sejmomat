@@ -30,17 +30,20 @@ def _compact(q):
     }
 
 
-def fetch():
-    out = {}
+def fetch(period=None):
+    """Both lists, whole; of a `period`, the questions received in it are kept beside those stored."""
+    old, out = load(), {}
     for kind in KINDS:
         items, offset = [], 0
         while True:
             page = api.get(f"{kind}?limit={PAGE}&offset={offset}&sort_by=num") or []
-            items += [_compact(q) for q in page]
+            kept = [q for q in page if period is None or period.holds(q.get("receiptDate"))]
+            store.write_raw(kind, {q["num"]: q for q in kept})
+            items += [_compact(q) for q in kept]
             if len(page) < PAGE:
                 break
             offset += PAGE
-        out[kind] = items
+        out[kind] = items if period is None else sorted({q["num"]: q for q in [*old[kind], *items]}.values(), key=lambda q: q["num"])
     store.write_document("questions", out)
     print(f"questions: {len(out['interpellations'])} interpellations, {len(out['writtenQuestions'])} written questions")
 
