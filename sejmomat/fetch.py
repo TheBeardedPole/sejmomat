@@ -6,6 +6,7 @@ import re
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from difflib import SequenceMatcher
 from pathlib import Path
 
 from . import api, period as periods, store
@@ -103,12 +104,15 @@ def fetch_rcl(period=None):
     """Government bills' numbers at the Government Legislation Centre (RCL),
     where their work before the Sejm is published: {process number: {"num",
     "link"}}. Only a process's own record has them, so each government bill
-    is asked for once; a bill without one is kept as null and not asked again.
+    is asked for until it has one; without one it is kept as null, and asked again
+    while its record may still change (processes.may_change).
     RCL's own site is not fetched: it asks robots not to (robots.txt).
     Of a `period`, the bills brought in it."""
+    from .processes import may_change
     known = store.document("rcl", {})
     todo = [p["number"] for p in api.get("processes?limit=5000") or []
-            if (p.get("title") or "").startswith("Rządowy") and p["number"] not in known
+            if (p.get("title") or "").startswith("Rządowy")
+            and (p["number"] not in known or (known[p["number"]] is None and may_change(p)))
             and (period is None or period.holds(p.get("processStartDate")))]
 
     def one(num):
@@ -158,9 +162,9 @@ def _referenced_prints(period=None):
     return every | probed, probed
 
 
-def _download(num, name):
+def _download(num, name, again=False):
     path = CACHE / "prints" / num / name
-    if not path.exists():
+    if again or not path.exists():
         content = api.get(f"prints/{num}/{name}", binary=True)
         if content is None:
             return None
@@ -169,21 +173,67 @@ def _download(num, name):
     return path
 
 
-def _fetch_print(num, missing, lacks=lambda num: False):
-    """`lacks`: whether a stored print's original record is missing, and to be fetched."""
+PRINT_FIELDS = ("number", "title", "documentDate", "processPrint", "attachments")
+# Prints stored before December 2026 have no changeDate. The oldest of them were fetched by this day, so a later
+# change may be missing from ours: their files are read again once, and the date is kept from then on.
+FIRST_PRINTS = "2026-10-10"
+
+
+def _outdated(meta, record):
+    """Whether the Sejm's record of a stored print says it has changed: in what we keep, or in its files (replaced
+    under the same name, with a later changeDate)."""
+    return (any(record.get(k) != meta.get(k) for k in PRINT_FIELDS)
+            or (record.get("changeDate") or "") > (meta.get("changeDate") or FIRST_PRINTS))
+
+
+def _refresh_print(num, meta, record):
+    """A stored print the Sejm has changed: its files read again, and only then its record replaced, so that one whose
+    files do not come is tried again next time."""
+    attachments = record.get("attachments") or []
+    text, ocr = _read_print(num, attachments, again=True)
+    if text is None and any(a.lower().endswith((".pdf", ".docx")) for a in attachments):
+        raise ValueError("its files did not come")
+    stored = store.print_text(num)
+    # The same scan: the text we have is the better one where there is no OCR now, and where OCR reads it nearly the
+    # same, as each reading has its own misprints ("pkt 1", "pkt I") and some were put right by a better one.
+    same_file = _main_pdf(num, attachments) == _main_pdf(num, meta.get("attachments") or [])
+    keep = text is not None and stored and same_file and (
+        len(text.strip()) < MIN_TEXT_BYTES <= len(stored.strip()) or (ocr and _alike(stored, text) >= SAME_SCAN))
+    paragraphs = _senate_docx(num, record, again=True)
+    store.write_print(num, record)
+    if text is not None and text != stored and not keep:
+        store.write_print_text(num, text)
+        store.write_acts_scanned("")   # it may cite other acts: they are looked for again
+    if paragraphs is not None and paragraphs != store.print_docx(num):
+        store.write_print_docx(num, paragraphs)
+
+
+SAME_SCAN = 0.95   # of the words; the same scans read twice were 98-99% alike (December 2026)
+
+
+def _alike(a, b):
+    """The share of words two texts have in common, 0 to 1 (their order aside, so it is quick on long texts)."""
+    return SequenceMatcher(None, a.split(), b.split(), autojunk=False).quick_ratio()
+
+
+def _fetch_print(num, missing, again=lambda num: False):
+    """`again`: whether a stored print's record is to be asked for."""
     meta = store.print_meta(num)
     if meta is None and num in missing:
         return
-    raw = api.get(f"prints/{num}") if meta is None or lacks(num) else None
+    raw = api.get(f"prints/{num}") if meta is None or again(num) else None
     if meta is None and raw is None:
         missing.add(num)
         return
     if raw is not None:
         store.write_raw("print", {num: raw})
-        new = {k: raw.get(k) for k in ("number", "title", "documentDate", "processPrint", "attachments")}
-        if new != meta:
+        new = {k: raw.get(k) for k in (*PRINT_FIELDS, "changeDate") if k in PRINT_FIELDS or raw.get(k)}
+        if meta is None:
+            store.write_print(num, new)
             meta = new
-            store.write_print(num, meta)
+        elif _outdated(meta, new):
+            _refresh_print(num, meta, new)
+            return
     attachments = meta.get("attachments") or []
     stored = store.print_text(num)
     # Near-empty text means a scanned PDF; retry while it can be improved.
@@ -193,34 +243,47 @@ def _fetch_print(num, missing, lacks=lambda num: False):
         text = _print_text(num, attachments)
         if text is not None and text != stored:
             store.write_print_text(num, text)
-    # Senate resolutions: the amendment text lives in the .docx; the PDF is
-    # often only the Marshal's cover letter.
-    if (meta.get("title") or "").startswith("Uchwała Senatu") and store.print_docx(num) is None:
-        docs = [a for a in attachments if a.lower().endswith(".docx")]
-        if docs and (p := _download(num, docs[0])):
-            store.write_print_docx(num, docx_paragraphs(p))
+    if store.print_docx(num) is None and (paragraphs := _senate_docx(num, meta)) is not None:
+        store.write_print_docx(num, paragraphs)
+
+
+def _senate_docx(num, meta, again=False):
+    """Senate resolutions: the amendment text lives in the .docx; the PDF is often only the Marshal's cover letter."""
+    docs = [a for a in meta.get("attachments") or [] if a.lower().endswith(".docx")]
+    if docs and (meta.get("title") or "").startswith("Uchwała Senatu") and (p := _download(num, docs[0], again)):
+        return docx_paragraphs(p)
+    return None
 
 
 MIN_TEXT_BYTES = 300
 
 
-def _print_text(num, attachments):
-    """Text of a print: the PDF's text layer, else its .docx, else OCR."""
+def _main_pdf(num, attachments):
     pdfs = [a for a in attachments if a.lower().endswith(".pdf")]
+    return f"{num}.pdf" if f"{num}.pdf" in pdfs else (pdfs[0] if pdfs else None)
+
+
+def _print_text(num, attachments):
+    return _read_print(num, attachments)[0]
+
+
+def _read_print(num, attachments, again=False):
+    """(text of a print, whether OCR read it): the PDF's text layer, else its .docx, else OCR. `again`: its files are
+    downloaded anew."""
     docs = [a for a in attachments if a.lower().endswith(".docx")]
-    main = f"{num}.pdf" if f"{num}.pdf" in pdfs else (pdfs[0] if pdfs else None)
-    pdf = _download(num, main) if main else None
+    main = _main_pdf(num, attachments)
+    pdf = _download(num, main, again) if main else None
     text = pdf_text(pdf) if pdf else ""
     if len(text.strip()) >= MIN_TEXT_BYTES:
-        return text
+        return text, False
     # Scanned PDF: prefer a .docx with the same content (but not a Senate
     # resolution's docx attached to a cover letter, handled separately).
     same = [d for d in docs if d.lower().startswith(num.lower())]
-    if same and (p := _download(num, same[0])):
-        return docx_text(docx_paragraphs(p))
+    if same and (p := _download(num, same[0], again)):
+        return docx_text(docx_paragraphs(p)), False
     if pdf and ocr_available():
-        return ocr_pdf_text(pdf)
-    return text if pdf else None
+        return ocr_pdf_text(pdf), True
+    return (text if pdf else None), False
 
 
 # Reports and Senate resolutions that hold amendments still waiting for a
@@ -228,7 +291,7 @@ def _print_text(num, attachments):
 PENDING_PRINT_RE = re.compile(r"^(Dodatkowe sprawozdanie Komisji|Sprawozdanie Komisji|Uchwała Senatu w sprawie ustawy)")
 
 
-def _pending_prints():
+def _pending_prints(listed):
     """Reports and Senate resolutions (amendments not yet voted on), the
     first print of every open process (the signatures under MPs' bills, for
     frozen bills: sejmomat/pending.py), and the Presidium's motions on
@@ -236,30 +299,33 @@ def _pending_prints():
     (sejmomat/memberships.py)."""
     from .memberships import is_motion
     from .processes import load
-    listed = api.get("prints") or []
-    store.write_raw("print", {p["number"]: p for p in listed})
     reports = {p["number"] for p in listed
                if PENDING_PRINT_RE.match(p.get("title") or "") or is_motion(p.get("title") or "")}
     return reports | {n for n, p in load().items() if not p["closed"]}
 
 
 def fetch_prints(period=None):
-    """The prints votes cite, with those still waiting for one; of a `period`, the prints voted on in it. Returns the
-    first prints of their processes."""
+    """The prints votes cite, with those still waiting for one and the stored ones the Sejm has changed since; of a
+    `period`, the prints voted on in it. Returns the first prints of their processes."""
     every, probed = _referenced_prints(period)
-    lacks = store.lacks_raw("print") if period else lambda num: False
+    again, changed, listed = store.lacks_raw("print"), set(), {}
     try:
-        pending = set() if period else _pending_prints() - every
+        if period is None:
+            listed = {p["number"]: p for p in api.get("prints") or []}
+            store.write_raw("print", listed)
+            changed = {n for n in store.print_numbers() if n in listed and _outdated(store.print_meta(n), listed[n])}
+            again = changed.__contains__
+        pending = _pending_prints(listed.values()) - every if period is None else set()
     except Exception as e:  # the list of all prints is for amendments not yet voted on; votes come first
         print(f"prints: list of all prints not read ({e})")
-        pending = set()
-    every |= pending
+        pending, again = set(), changed.__contains__
+    every |= pending | changed
     todo = sorted(every, key=lambda n: (int(re.match(r"\d+", n)[0]), n))
     # Print numbers known not to exist (mostly probed "NNNN-A" candidates).
-    missing = set(store.missing_prints())
+    missing = set(store.missing_prints()) - set(listed)
     def one(n):
         try:
-            _fetch_print(n, missing, lacks)
+            _fetch_print(n, missing, again)
         except Exception as e:  # the API times out now and then: the print is tried again next time
             print(f"print {n}: not fetched ({e})")
 
@@ -272,7 +338,8 @@ def fetch_prints(period=None):
             roots.update((store.print_meta(n) or {}).get("processPrint") or [])
         list(pool.map(one, sorted(roots - every)))
     store.write_missing_prints(missing)
-    print(f"prints: {len(todo)} referenced (incl. {len(probed)} probed, {len(pending)} reports not yet voted on), "
+    print(f"prints: {len(todo)} referenced (incl. {len(probed)} probed, {len(pending)} reports not yet voted on, "
+          f"{len(changed)} changed by the Sejm), "
           f"{len(roots - every)} process roots")
     return roots
 

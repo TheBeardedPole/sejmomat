@@ -206,6 +206,7 @@ CREATE TABLE print (
     date TEXT,
     process TEXT NOT NULL,             -- JSON: the first prints of its processes
     attachments TEXT NOT NULL,         -- JSON
+    changed TEXT,                      -- the Sejm's changeDate; none for prints stored before December 2026
     PRIMARY KEY (term, number)
 ) WITHOUT ROWID;
 
@@ -372,4 +373,4 @@ CREATE TABLE raw_field (               -- every field seen in them: a new one is
     PRIMARY KEY (kind, field)
 ) WITHOUT ROWID;
 
-PRAGMA user_version = 2;
+PRAGMA user_version = 3;
