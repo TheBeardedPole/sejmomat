@@ -110,7 +110,8 @@ it and where things stand. Keep it free of personal data.
   President's signature), so open ones and those closed within `processes.SETTLED` days are fetched every time (573
   requests; with the prints' step, under 2 minutes). Government bills without an RCL number are asked again as long, and
   a print once noted as missing is dropped from that list when the Sejm lists it. Not noticed: a scan corrected by a
-  few words.
+  few words. A letter that comes in ("Wpłynęło stanowisko rządu") does not move a bill on the frozen bills page
+  (`pending.LETTERS`): until this it put 47 bills in the wrong place, 42 of them held in committee.
 - **The database's parallel run** (`tools/vps/baza.sh`, 18 December 2026; installed by `tools/vps/baza-setup.sh` into
   `/opt/sejmomat-baza`): on the VPS, 20 minutes after each broadcast ends and once a night (2:00-6:00 UTC) around
   sittings, it fetches into `/var/lib/sejmomat/baza/sejmomat.db` and compares that with the files on `main`
