@@ -151,6 +151,13 @@ def speech_days():
     return [_json(p) for p in sorted((DATA / "speeches").glob("*.json"))]
 
 
+def speech_days_on(day):
+    """The transcripts of one date: two when it belongs to two sittings (5 December 2025), in the order of the sittings."""
+    if DATABASE:
+        return database.speech_days(_db(), date=day)
+    return sorted((_json(p) for p in (DATA / "speeches").glob(f"{day}*.json")), key=lambda d: d["sitting"])
+
+
 def speech_dates():
     if DATABASE:
         return database.speech_dates(_db())

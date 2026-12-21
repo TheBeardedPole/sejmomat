@@ -470,9 +470,9 @@ def speech_dates(con):
     return [d for d, in con.execute("SELECT DISTINCT date FROM speech_day WHERE term = ? ORDER BY date", (TERM,))]
 
 
-def speech_days(con, only=None):
-    """Every stored sitting day, oldest first; or the `only` one (date, sitting)."""
-    which, args = ("date = ? AND sitting = ?", only) if only is not None else ("", ())
+def speech_days(con, only=None, date=None):
+    """Every stored sitting day, oldest first; or the `only` one (date, sitting); or those of one `date`."""
+    which, args = ("date = ? AND sitting = ?", only) if only is not None else ("date = ?", (date,)) if date else ("", ())
     days = {(d["date"], d["sitting"]): {**d, "statements": []} for _, d in _read(con, DAY, which, args, "date, sitting")}
     for key, s in _read(con, SPEECH, which, args, "date, sitting, num", "date, sitting"):
         days[key]["statements"].append(s)
