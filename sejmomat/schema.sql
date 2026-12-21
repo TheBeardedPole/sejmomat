@@ -373,4 +373,9 @@ CREATE TABLE raw_field (               -- every field seen in them: a new one is
     PRIMARY KEY (kind, field)
 ) WITHOUT ROWID;
 
-PRAGMA user_version = 3;
+-- full-text search (sejmomat/search.py): each word's dictionary forms, rowid = the speech's or the print text's; the
+-- texts themselves stay in their tables ("contentless"), and the writes in database.py keep these in step
+CREATE VIRTUAL TABLE speech_search USING fts5(words, content='', contentless_delete=1, tokenize='unicode61 remove_diacritics 2');
+CREATE VIRTUAL TABLE print_search USING fts5(words, content='', contentless_delete=1, tokenize='unicode61 remove_diacritics 2');
+
+PRAGMA user_version = 4;

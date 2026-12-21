@@ -122,6 +122,9 @@ def check(con, data):
         print(f"  {kind:18} {files[kind]:>9,} in files {tables[kind]:>9,} in the database{mark}")
         if mark:
             problems.append(f"{kind}: {files[kind]} in the files, {tables[kind]} in the database")
+    for text, index in (("speech", "speech_search"), ("print_text", "print_search")):
+        if (n := count_tables(con, [index])[index]) != tables.get(text):
+            problems.append(f"{index}: {n} in the search index, {tables.get(text)} {text}")
     left = fetched_files(data)
     same = reordered = 0
     for name, text in db.export(con):

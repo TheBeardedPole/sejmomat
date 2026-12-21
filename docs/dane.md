@@ -272,7 +272,9 @@ what is outside it as stored, and also fetches again what was stored without its
   and by day, votes by print). Measured today: one MP's speeches take 0.28 s, scanning all 215 transcript files.
   With the data layer (3), pages load only what they need, which keeps memory in hand once several terms are loaded.
 - **FTS5** over speeches and print texts, on the dictionary forms `speeches.lemmas()` already produces (Morfeusz 2),
-  so a search matches every form of a word.
+  so a search matches every form of a word. *Done 21 December 2026* (`sejmomat/search.py`, `python -m sejmomat szukaj`):
+  every reading of each word indexed, the texts not copied (contentless tables); +153 MB, the import 63 s instead of
+  20, a search 0.2 s.
 - **Ad hoc SQL** for questions about the data (the `sejmomat-qa` agent, DB Browser for SQLite).
 - **One file** to copy, back up and restore, instead of 10,600.
 - **`schema.sql`** documents every record and relation in one place.

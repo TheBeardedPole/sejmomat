@@ -18,7 +18,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import database
+from . import database, search as searching
 from .config import ACTS, DATA
 
 DATABASE = os.environ.get("SEJMOMAT_DB", "").strip()   # unset: the files
@@ -165,6 +165,20 @@ def speech_day(day, sitting):
         if (data := _json(path))["sitting"] == sitting:
             return data
     return None
+
+
+def search(query, prints=False, limit=20, **filters):
+    """Speeches or prints matching what a reader typed (sejmomat/search.py), best first; `filters`: mp, since, until.
+    Only in the database."""
+    if not DATABASE:
+        raise RuntimeError("search needs the database: set SEJMOMAT_DB")
+    return database.search(_db(), searching.match(query), "print" if prints else "speech", limit, **filters)
+
+
+def search_count(query, prints=False, **filters):
+    if not DATABASE:
+        raise RuntimeError("search needs the database: set SEJMOMAT_DB")
+    return database.search_count(_db(), searching.match(query), "print" if prints else "speech", **filters)
 
 
 def write_speech_day(data):
