@@ -599,13 +599,40 @@ def due_bills(items, posted, now):
     return out
 
 
+# GitHub's runners cannot always reach the hosting ("Network is unreachable", a 403 for a while: December 2026). The
+# workflow hands over the files its update built (SOCIAL_SITE_DIR, a copy of part of site/), and what is not there is
+# fetched with retries, waits RETRY_WAITS seconds apart.
+RETRY_WAITS = (30, 90, 180)
+_unreachable = False
+
+
+def _fetch(url, waits=RETRY_WAITS):
+    """The bytes at one of the site's addresses: from SOCIAL_SITE_DIR when it holds the file, else over the network,
+    tried again after each of `waits` (the last error raised)."""
+    base, local = SITE_URL or "https://sejmomat.pl/", os.environ.get("SOCIAL_SITE_DIR")
+    if local and url.startswith(base) and (path := Path(local) / url[len(base):].split("?")[0]).is_file():
+        return path.read_bytes()
+    global _unreachable
+    for wait in (*(() if _unreachable else waits), None):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                return r.read()
+        except (urllib.error.URLError, OSError) as e:
+            if isinstance(e, urllib.error.HTTPError) and e.code == 404:
+                raise
+            if wait is None:
+                _unreachable = True   # the rest are tried once: a day of 30 laws must not wait 5 minutes for each
+                raise
+            print(f"{url}: {e}; trying again in {wait} s", file=sys.stderr)
+            time.sleep(wait)
+
+
 def _images(b):
     """A law's images as PNG bytes (None for one that could not be fetched)."""
     out = []
     for url in b.get("images") or []:
         try:
-            with urllib.request.urlopen(url, timeout=60) as r:
-                out.append(r.read())
+            out.append(_fetch(url))
         except (urllib.error.URLError, ValueError) as e:
             print(f"{b['key']}: no image ({url}: {e})", file=sys.stderr)
             out.append(None)
@@ -617,8 +644,7 @@ def _image(s):
     if not s.get("image"):
         return None
     try:
-        with urllib.request.urlopen(s["image"], timeout=60) as r:
-            return r.read()
+        return _fetch(s["image"])
     except (urllib.error.URLError, ValueError) as e:
         print(f"{s['day']}: no image ({s['image']}: {e}); posting text only", file=sys.stderr)
         return None
@@ -701,9 +727,8 @@ def publish(items, env=os.environ, dry_run=False, now=None, state_path=STATE):
 def _published():
     url = (SITE_URL or "https://sejmomat.pl/") + "api/v1/summaries.json"
     try:
-        with urllib.request.urlopen(url, timeout=60) as r:
-            return json.load(r)
-    except (urllib.error.URLError, ValueError) as e:
+        return json.loads(_fetch(url))
+    except (urllib.error.URLError, OSError, ValueError) as e:
         sys.exit(f"cannot read {url}: {e}")
 
 
