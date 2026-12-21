@@ -24,6 +24,7 @@ on:
 
 permissions:
   contents: write
+  actions: read   # the update's files for the posts
 
 concurrency:
   group: social
@@ -47,8 +48,21 @@ jobs:
             /data/social.json
             /data/x_token.enc
 
+      # The summaries and images as the update built them: the update this run follows, else the latest that went
+      # through. Without them (kept 7 days) the script reads the published site, with retries.
+      - name: Get the update's summaries
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          run="${RUN:-$(gh run list -R "$GITHUB_REPOSITORY" -w update.yml -s success -L 1 --json databaseId -q '.[0].databaseId')}"
+          gh run download "$run" -R "$GITHUB_REPOSITORY" -n social -D "$RUNNER_TEMP/social"
+          ls -R "$RUNNER_TEMP/social" | head -5
+
       - name: Post what is due
         env:
+          SOCIAL_SITE_DIR: ${{ runner.temp }}/social
           SITE_URL: ${{ vars.SITE_URL }}
           SOCIAL_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish }}
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}

@@ -101,6 +101,16 @@ jobs:
           # Google Analytics 4 measurement id ("G-..."); unset, the site has no analytics.
           GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
 
+      # What the posting job (social.yml) needs, so that it does not have to reach the hosting for it
+      - name: Keep the summaries for the social posts
+        uses: actions/upload-artifact@v4
+        with:
+          name: social
+          path: |
+            site/api/v1/summaries.json
+            site/dane/podsumowania/
+          retention-days: 7
+
       # Index the Polish pages only: the English ones repeat the same legal
       # text, and every indexed page becomes one more file to upload. Search
       # on English pages falls back to the Polish index.
