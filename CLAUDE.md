@@ -154,6 +154,15 @@ it and where things stand. Keep it free of personal data.
   first line in `history.log`. On real data (23 December): a fetch of sitting 72 changed 18 entries (written
   questions answered: `late`, `sent`), 5 KB kept; the fetch's own work barely grew. Not yet: the daily report on
   Discord (with `site.sh`, at the switch).
+- **Backups** (stage 5 of `docs/dane.md`; 23 December 2026; `tools/vps/backup.sh`, `restore-test.sh`, set up by
+  `backup-setup.sh`, tests `tests/test_backup.py`): once a day from 0:00 UTC, never on air, under `site.sh`'s lock, the
+  database (until the switch the parallel run's) is copied (`sqlite3 .backup`, `quick_check`), compressed (zstd) and sent
+  with the site's SSH login to `domains/sejmomat.pl/backup/` on the hosting (outside `public_html`; the upload's
+  `--delete` never reaches it), the last 7 days and the first of each month for 12 months kept, at most
+  `BACKUP_LIMIT_MB` (3500). Once a week the latest is downloaded, checked whole (`integrity_check`), and the site built
+  from it in a checkout of main and checked (`check_site.py`, `check_data.py`; `--against` the published site only from
+  the switch, `RESTORE_AGAINST`). Failures, and each week's test, go to `/var/lib/sejmomat/reports/` for the Discord bot.
+  `check_data.py` reads the votes through the data layer, so it checks a build from the database too.
 - **The database's parallel run** (`tools/vps/baza.sh`, 18 December 2026; installed by `tools/vps/baza-setup.sh` into
   `/opt/sejmomat-baza`): on the VPS, 20 minutes after each broadcast ends and once a night (2:00-6:00 UTC) around
   sittings, it fetches into `/var/lib/sejmomat/baza/sejmomat.db` and compares that with the files on `main`
