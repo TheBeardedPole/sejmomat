@@ -8,10 +8,8 @@ set -eu
 
 apt-get update -q
 apt-get install -y -q git rsync poppler-utils tesseract-ocr tesseract-ocr-pol fonts-noto-core fontconfig \
-  python3-venv nodejs npm chromium
-# puppeteer-core for tools/check_pages.js (tools/vps/checks.sh), shared with pr-setup.sh
-install -d /opt/sejmomat-pr/pp
-npm install -q --prefix /opt/sejmomat-pr/pp --no-audit --no-fund puppeteer-core@23 >/dev/null
+  python3-venv nodejs npm
+sh /opt/sejmomat/tools/vps/chrome-setup.sh 2>/dev/null || sh "$(dirname "$0")/chrome-setup.sh"   # for checks.sh
 
 id sejmomat >/dev/null 2>&1 || useradd --system --create-home --home-dir /var/lib/sejmomat --shell /usr/sbin/nologin sejmomat
 HOME_DIR=$(getent passwd sejmomat | cut -d: -f6)

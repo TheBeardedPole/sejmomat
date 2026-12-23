@@ -136,7 +136,8 @@ it and where things stand. Keep it free of personal data.
   `site.sh`'s lock, idle priority, never while the stream is on air: a check under way stops and is done again after
   it), each open pull request's new head, merged with main, is built from the whole term in `/var/lib/sejmomat/pr/repo`
   and checked by `tools/vps/checks.sh` (the pull request's own copy): `check_site.py`, `check_data.py --against` the
-  published site, `tests/test_votes.py` on every vote, `check_pages.js` in Chromium. The result is the status "site
+  published site, `tests/test_votes.py` on every vote, `check_pages.js` in Chrome's headless build (`tools/vps/chrome-setup.sh`: Ubuntu's chromium is a snap, which the
+  `sejmomat` user may not run). The result is the status "site
   (real data)" on the head commit (token: `/etc/sejmomat-github-status.env`, root's, given to nothing the pull request
   runs); logs in `/var/lib/sejmomat/pr/logs/`. Only branches of this repository by its owner, members or collaborators
   are built (it runs their code); others get a "Not built" status. A pull request touching nothing the build reads
