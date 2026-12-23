@@ -131,6 +131,18 @@ it and where things stand. Keep it free of personal data.
   (`tests/conftest.py`), `SEJMOMAT_DATA=data pytest` the whole term. Remake it when a test or the build asks
   (`tests/test_sample.py`: every main Kompas question's vote). The pull requests' site job still builds the whole term
   until the VPS checks them with the real data (the second part).
+- **Pull requests checked with the real data** (stage 4, second part, 23 December 2026; `tools/vps/pr-check.sh`, set up
+  by `tools/vps/pr-setup.sh`, tests `tests/test_pr_check.py`): every 10 minutes on the VPS (`sejmomat-pr.timer`, under
+  `site.sh`'s lock, idle priority, never while the stream is on air: a check under way stops and is done again after
+  it), each open pull request's new head, merged with main, is built from the whole term in `/var/lib/sejmomat/pr/repo`
+  and checked by `tools/vps/checks.sh` (the pull request's own copy): `check_site.py`, `check_data.py --against` the
+  published site, `tests/test_votes.py` on every vote, `check_pages.js` in Chromium. The result is the status "site
+  (real data)" on the head commit (token: `/etc/sejmomat-github-status.env`, root's, given to nothing the pull request
+  runs); logs in `/var/lib/sejmomat/pr/logs/`. Only branches of this repository by its owner, members or collaborators
+  are built (it runs their code); others get a "Not built" status. A pull request touching nothing the build reads
+  (`tools/ci_scope.py`) passes at once; `pr-check.sh 64` builds one by hand. It builds from the data files on main
+  until the switch (the VPS's database is fetched only after the stream, so it trails the published site);
+  `PR_CHECK_DB` names a database. `site.sh` runs the same `checks.sh` before it uploads.
 - **The database's parallel run** (`tools/vps/baza.sh`, 18 December 2026; installed by `tools/vps/baza-setup.sh` into
   `/opt/sejmomat-baza`): on the VPS, 20 minutes after each broadcast ends and once a night (2:00-6:00 UTC) around
   sittings, it fetches into `/var/lib/sejmomat/baza/sejmomat.db` and compares that with the files on `main`

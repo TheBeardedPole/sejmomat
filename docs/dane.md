@@ -448,6 +448,11 @@ Each stage leaves the site working and is checked before the next.
    *First part done 23 December 2026:* `tests/sample/` (sittings 71 and 72, the Kompas's votes; 7 MB), the tests on
    it, the test job building the site from it with the link and data checks (`SEJMOMAT_DATA`). *Second part:* the
    full checks in `site.sh`, the real-data checks of pull requests on the VPS; then the site job builds the sample only.
+   *Second part, 23 December 2026:* `tools/vps/checks.sh` (all of the site job's checks and the vote rule on every
+   vote) run by `site.sh` and by `tools/vps/pr-check.sh`, which posts "site (real data)". Two changes to section 7's
+   plan: until the switch it builds from the files on main, not the database (fetched here only after the stream, it
+   trails the published site, and the comparison with it would fail); and pull requests from outside are not built at
+   all rather than on a collaborator's label (a label does not say which commit was looked at).
 5. **The switch**, once the parallel run has matched for two sitting weeks: `update.yml` retired, the social posting
    on the VPS, the history tables, daily report, backups and their weekly restore test running, the emergency update
    tried once; later, the fetched files removed from `data/` and added to `.gitignore`, the last commit with them

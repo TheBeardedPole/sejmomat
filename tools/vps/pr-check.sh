@@ -9,7 +9,7 @@
 # Building runs the pull request's code here, so only pull requests from this repository's own branches by its
 # owner, members or collaborators are built; any other gets a status saying so and is not built.
 #   pr-check.sh           every open pull request whose head has not been checked yet
-#   pr-check.sh 64        that one now, again if it was checked (unless the stream is on air)
+#   pr-check.sh 64        that one now, built even if nothing the build reads changed (unless the stream is on air)
 # Until the switch (stage 5) the build reads the data files on main, which GitHub's update keeps current; the
 # database here is fetched only after the stream, so a build from it would trail the published site. PR_CHECK_DB names
 # a database to build from instead. Set up by tools/vps/pr-setup.sh; the token in /etc/sejmomat-github-status.env.
@@ -98,7 +98,7 @@ check() {   # number sha
     status "$sha" failure "Conflicts with main: not built"
     touch "$WORK/done/$sha"; log "#$n: conflicts with main"; return 0
   fi
-  if [ "$(git diff --name-only origin/main HEAD | python3 tools/ci_scope.py || echo true)" = false ]; then
+  if [ -z "$ONLY" ] && [ "$(git diff --name-only origin/main HEAD | python3 tools/ci_scope.py || echo true)" = false ]; then
     status "$sha" success "Nothing the build reads changed"
     touch "$WORK/done/$sha"; log "#$n: nothing the build reads changed"; return 0
   fi
@@ -119,7 +119,11 @@ check() {   # number sha
   local checks="$TOOLS/checks.sh"
   [ ! -f tools/vps/checks.sh ] || checks=tools/vps/checks.sh   # the pull request's own, if it changes them
   if ! step "${db[@]}" env PY=.venv/bin/python bash "$checks" site --against "$SITE_URL" >> "$out" 2>&1; then
-    fail "$n" "$sha" "$(grep '^\[checks\]' "$out" | tail -1 | sed 's/^\[checks\] //') failed: $(grep -v '^\[checks\]' "$out" | grep -v '^ *$' | tail -1)"
+    # the check that failed, and the first two lines it wrote (the problem; a trace comes after it)
+    fail "$n" "$sha" "$(grep '^\[checks\]' "$out" | tail -1 | sed 's/^\[checks\] //') failed: $(awk '
+      /^\[checks\]/ { got = ""; n = 0; next }
+      NF && n < 2 { got = got (n ? " " : "") $0; n++ }
+      END { print got }' "$out" | tr -s ' ')"
     return 0
   fi
   local took=$(( ($(date +%s) - t0 + 59) / 60 ))
