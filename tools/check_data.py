@@ -23,6 +23,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 SEATS = (430, 460)          # seats a vote accounts for: 460, less any vacant; the term's lowest so far 434
 SITTING = (440, 460)        # MPs in office
 MAX_SEATS_MOVED = 3         # MPs in office gained or lost in one update (an MP leaving, a successor sworn in)
@@ -30,11 +31,17 @@ MAX_CLUB_CHANGE = 5         # members a club gains or loses in one update
 CODES = {"Y": "yes", "N": "no", "A": "abstain", "X": "notParticipating"}
 
 
-def check_votes(data):
-    """Part 1, on data/votings: problems as text, and the number of votes per sitting."""
+def check_votes(data=None):
+    """Part 1, on the votes (data/votings in `data`, else what the data layer reads: the files or the database):
+    problems as text, and the number of votes per sitting."""
     problems, per_sitting = [], {}
-    for f in sorted((data / "votings").glob("*.json"), key=lambda p: int(p.stem)):
-        d = json.loads(f.read_text(encoding="utf-8"))
+    if data is not None:
+        held = [json.loads(f.read_text(encoding="utf-8"))
+                for f in sorted((data / "votings").glob("*.json"), key=lambda p: int(p.stem))]
+    else:
+        from sejmomat import store
+        held = store.sittings()
+    for d in held:
         s = d["sitting"]
         per_sitting[s] = len(d["votings"])
         numbers = [v["votingNumber"] for v in d["votings"]]
@@ -143,11 +150,8 @@ def main():
     site = Path(args.site)
     if not (site / "api" / "v1" / "sittings.json").is_file():
         sys.exit(f"{site}: no built site here (python -m sejmomat build)")
-    sys.path.insert(0, str(ROOT))
     from sejmomat import store
-    if args.data:
-        store.DATA = Path(args.data)
-    problems, per_sitting = check_votes(store.DATA)
+    problems, per_sitting = check_votes(Path(args.data) if args.data else None)
     problems += check_site(site, per_sitting, whole=not store.is_sample())
     if args.against:
         problems += compare(site, args.against)

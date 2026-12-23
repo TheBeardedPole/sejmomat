@@ -1,0 +1,10 @@
+[Unit]
+Description=Sejmomat: see every hour whether the day's backup is due
+
+[Timer]
+OnBootSec=15min
+OnCalendar=*-*-* *:20:00
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

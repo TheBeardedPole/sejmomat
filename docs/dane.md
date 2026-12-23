@@ -461,6 +461,9 @@ Each stage leaves the site working and is checked before the next.
    list, a sitting, a day), so each unit is split into its entries before and after a write and only the entries that
    changed are kept (`sejmomat/history.py`, `database.keep_history`); an entry as of any moment is `store.as_of`, the
    changes of a period `python -m sejmomat zmiany`. The Sejm's own records keep only their latest version (`raw`).
+   *Backups, 23 December 2026:* `tools/vps/backup.sh` and `restore-test.sh` as in 2 and 7; until the switch they copy
+   the parallel run's database, and the weekly test does not compare its build with the published site (it trails it).
+   The account's free space cannot be read from its shell, so the backups' own total is capped (`BACKUP_LIMIT_MB`).
 6. **Earlier terms** (`docs/kadencje.md`, stage 5) imported straight into the database, never into git.
 
 **Order with the terms plan.** Its stages 1 to 3 (person register, name addresses, the term in addresses) do not

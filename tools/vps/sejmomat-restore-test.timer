@@ -1,0 +1,10 @@
+[Unit]
+Description=Sejmomat: see every hour whether the week's backup test is due
+
+[Timer]
+OnBootSec=25min
+OnCalendar=*-*-* *:40:00
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target
