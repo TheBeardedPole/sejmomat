@@ -2885,8 +2885,12 @@ msgid "Wesprzyj projekt"
 msgstr "Support the project"
 
 #: templates/base.html
-msgid "Współtwórcy"
-msgstr "Contributors"
+msgid "Twórca"
+msgstr "Created by"
+
+#: templates/base.html
+msgid "współtwórcy"
+msgstr "contributors"
 
 #: templates/base.html
 msgid "styl klasyczny"
