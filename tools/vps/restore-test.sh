@@ -85,6 +85,10 @@ if [ "$(cat "$STATE/requirements" 2>/dev/null)" != "$req" ]; then
   step .venv/bin/pip install -q -r requirements.txt >> "$STATE/test.log" 2>&1 || failed "requirements"
   echo "$req" > "$STATE/requirements"
 fi
+# a backup made before a change to the tables cannot be built by the code after it: say so plainly
+held=$(sqlite3 "$STATE/test.db" "PRAGMA user_version")
+need=$(sed -n 's/^PRAGMA user_version = \([0-9]*\);.*/\1/p' sejmomat/schema.sql)
+[ "$held" = "$need" ] || failed "$latest has the tables of version $held, main's code needs $need (the parallel run makes the database again at its next run)"
 t0=$(date +%s)
 step env SEJMOMAT_DB="$STATE/test.db" .venv/bin/python -m sejmomat build >> "$STATE/test.log" 2>&1 \
   || failed "the build: $(tail -1 "$STATE/test.log")"
