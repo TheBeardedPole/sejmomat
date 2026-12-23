@@ -21,9 +21,10 @@ from itertools import groupby
 from operator import itemgetter
 from pathlib import Path
 
+from . import search as searching
 from .config import TERM
 
-VERSION = 3
+VERSION = 4
 SCHEMA = Path(__file__).with_name("schema.sql")
 
 
@@ -459,10 +460,14 @@ def write_speech_day(con, day):
         return False
     con.execute("INSERT OR IGNORE INTO sitting VALUES (?, ?, 0)", (TERM, day["sitting"]))
     key = (TERM, day["date"], day["sitting"])
-    con.execute("DELETE FROM speech WHERE term = ? AND date = ? AND sitting = ?", key)
+    of_day = "FROM speech WHERE term = ? AND date = ? AND sitting = ?"
+    con.execute(f"DELETE FROM speech_search WHERE rowid IN (SELECT rowid {of_day})", key)
+    con.execute(f"DELETE {of_day}", key)
     con.execute("DELETE FROM speech_day WHERE term = ? AND date = ? AND sitting = ?", key)
     con.execute(DAY.sql, DAY.row((TERM,), day, ("statements",)))
     con.executemany(SPEECH.sql, [SPEECH.row(key, s) for s in day["statements"]])
+    con.executemany("INSERT INTO speech_search (rowid, words) VALUES (?, ?)",
+                    [(rowid, searching.words(text)) for rowid, text in con.execute(f"SELECT rowid, text {of_day}", key)])
     return True
 
 
@@ -493,7 +498,11 @@ def write_print(con, num, meta):
 
 
 def write_print_text(con, num, text):
-    con.execute("INSERT OR REPLACE INTO print_text VALUES (?, ?, ?, ?)", (TERM, num, text, len(text.encode())))
+    of_print = "FROM print_text WHERE term = ? AND number = ?"
+    con.execute(f"DELETE FROM print_search WHERE rowid IN (SELECT rowid {of_print})", (TERM, num))
+    con.execute(f"DELETE {of_print}", (TERM, num))
+    con.execute("INSERT INTO print_text VALUES (?, ?, ?, ?)", (TERM, num, text, len(text.encode())))
+    con.execute("INSERT INTO print_search (rowid, words) VALUES (last_insert_rowid(), ?)", (searching.words(text),))
 
 
 def write_print_docx(con, num, paragraphs):
@@ -646,6 +655,41 @@ def new_fields(con, since):
 
 
 # ------------------------------------------------------------------ the data as files
+
+# ------------------------------------------------------------------ full-text search (sejmomat/search.py)
+
+def _search(kind, mp=None, since=None, until=None):
+    """(FROM and WHERE, their arguments after the MATCH) for the speeches or the prints' texts."""
+    if kind == "print":
+        return ("FROM print_search JOIN print_text t ON t.rowid = print_search.rowid "
+                "JOIN print p ON p.term = t.term AND p.number = t.number WHERE print_search MATCH ? AND t.term = ?"
+                + (" AND p.date >= ?" if since else "") + (" AND p.date <= ?" if until else ""),
+                [TERM, *(x for x in (since, until) if x)])
+    where, args = ["speech_search MATCH ?", "s.term = ?"], [TERM]
+    for cond, value in (("s.mp = ?", mp), ("s.date >= ?", since), ("s.date <= ?", until)):
+        if value is not None:
+            where.append(cond)
+            args.append(value)
+    return "FROM speech_search JOIN speech s ON s.rowid = speech_search.rowid WHERE " + " AND ".join(where), args
+
+
+def search(con, match, kind="speech", limit=20, **filters):
+    """The best matches first (bm25), then the latest: speeches {"date", "sitting", "num", "mp", "name", "function",
+    "text"}, or prints {"number", "title", "date", "text"}."""
+    sql, args = _search(kind, **filters)
+    cols = ("p.number", "p.title", "p.date", "t.text") if kind == "print" else \
+           ("s.date", "s.sitting", "s.num", "s.mp", "s.name", "s.function", "s.text")
+    order = "rank, p.date DESC" if kind == "print" else "rank, s.date DESC"
+    rows = con.execute(f"SELECT {', '.join(cols)} {sql} ORDER BY {order}" + (" LIMIT ?" if limit else ""),
+                       [match, *args, *([limit] if limit else [])])
+    keys = [c.split(".")[1] for c in cols]
+    return [dict(zip(keys, r)) for r in rows]
+
+
+def search_count(con, match, kind="speech", **filters):
+    sql, args = _search(kind, **filters)
+    return con.execute(f"SELECT COUNT(*) {sql}", [match, *args]).fetchone()[0]
+
 
 def export(con):
     """(path in data/, its text) for every file the fetch keeps there: the database in the files' own shapes."""
