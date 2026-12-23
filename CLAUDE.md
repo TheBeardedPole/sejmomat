@@ -808,6 +808,11 @@ Waiting on the owner:
   young enough to post (`dane/podsumowania/glosowania/`, in `summaries.json` under each day's "bills"). Posted
   30 min after the law's last vote, 20 s apart, before the day's summary; recorded as "bill:<sitting>-<vote>".
   The workflow also runs after each data update (`workflow_run`). 19 November 2026 would have been 29 law posts.
+  **Without the hosting** (21 December 2026; GitHub's runners could not reach sejmomat.pl now and then: 6 of 60 runs
+  failed on reading `summaries.json`): update.yml keeps `api/v1/summaries.json` and `dane/podsumowania/` as the artifact
+  "social" (7 days), and social.yml reads them from the update it follows (else the latest that went through) through
+  `SOCIAL_SITE_DIR`; what is not there is fetched with retries (`social.RETRY_WAITS`, 30/90/180 s; once one address
+  has used them up, the rest are tried once). Tests: `tests/test_social_fetch.py`.
 - Scheduled data updates are paused until the date in the repository
   variable `PAUSE_SCHEDULED_UNTIL`.
 - **Analytics** (GA4 `G-134T088FZ4`, repository variable `GA_MEASUREMENT_ID`, on since 18 October 2026):
