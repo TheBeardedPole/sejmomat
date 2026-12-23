@@ -1074,4 +1074,584 @@ Brak
 
 
 10 Katarzyna Matuszczak, Józef Flizikowski „Zagadnienia ogólne dotyczące obciążenia środowiska w cyklu życia elektrowni wiatrowej”
-
+                            KANCELARIA SEJMU
+                            BIURO EKSPERTYZ I OCENY SKUTKÓW REGULACJI
+
+
+
+                                                                       Warszawa, 14 grudnia 2026 r.
+BEOS-WPEiM-3032/26
+
+                                                                  Pan
+                                                                  Włodzimierz Czarzasty
+                                                                  Marszałek Sejmu
+                                                                  Rzeczypospolitej Polskiej
+
+
+            Opinia w sprawie zgodności z prawem Unii Europejskiej
+    senackiego projektu ustawy o zmianie ustawy o inwestycjach w zakresie
+          elektrowni wiatrowych oraz ustawy – Prawo energetyczne
+         (przedstawiciel wnioskodawcy: senator Stanisław Gawłowski)
+
+       Na podstawie art. 34 ust. 9 uchwały Sejmu Rzeczypospolitej Polskiej z dnia 30 lipca
+1992 r. – Regulamin Sejmu Rzeczypospolitej Polskiej (Monitor Polski z 2026 r. poz. 573,
+ze zm.) sporządza się następującą opinię:
+
+       1. Przedmiot projektu ustawy
+       Projekt przewiduje zmianę ustawy z dnia 20 maja 2016 r. o inwestycjach
+w zakresie elektrowni wiatrowych 1 (dalej: u.e.w.; art. 1 projektu) oraz ustawy
+z dnia 10 kwietnia 1997 r. – Prawo energetyczne2 (dalej: u.P.e.; art. 2 projektu).
+       Proponowane zmiany u.e.w. dotyczą modernizacji elektrowni wiatrowych
+(dalej również: elektrownia), czyli procesu określanego także jako repowering.
+Zgodnie z wprowadzaną definicją pod pojęciem modernizacji należy rozumieć
+proces inwestycyjny dotyczący oddanej do użytkowania, w rozumieniu ustawy
+z dnia 7 lipca 1994 r. – Prawo budowlane 3 (dalej: u.P.b.), jednej lub kilku
+elektrowni wiatrowych stanowiących przedsięwzięcie lub przedsięwzięcia
+mogące znacząco oddziaływać na środowisko, dla których wyznacza się wspólny
+obszar oddziaływania, mogący prowadzić do zwiększenia łącznej mocy
+zainstalowanej tych elektrowni wiatrowych i nieprowadzący do zwiększenia
+liczby elektrowni wiatrowych objętych tym procesem (zmieniany art. 2 u.e.w.).
+       Projektowane zmiany u.e.w. dotyczą:
+       1) obowiązku uchwalenia planu miejscowego – w przypadku modernizacji
+elektrowni zlokalizowanej na podstawie: decyzji o warunkach zabudowy; planu
+miejscowego, określającego mniejsze wartości maksymalnej średnicy wirnika
+wraz z łopatami lub maksymalnej całkowitej wysokości elektrowni niż
+1
+  Dz. U. z 2024 r. poz. 317, ze zm.
+2
+  Dz. U. z 2026 r. poz. 43, ze zm.
+3
+  Dz. U. z 2026 r. poz. 524, ze zm.
+
+         Biuro Ekspertyz i Oceny Skutków Regulacji, Kancelaria Sejmu, ul. Wiejska 4/6/8, 00-902 Warszawa
+planowane do uzyskania w wyniku przeprowadzonej modernizacji (dodawany
+art. 5a u.e.w.);
+       2) warunków modernizacji elektrowni (w przypadku, gdy w jej wyniku
+maksymalna średnica wirnika elektrowni wraz z łopatami lub maksymalna
+całkowita jej wysokość będą nie większe niż określone w planie miejscowym lub
+gdy w planie miejscowym nie określono maksymalnych wartości tych
+parametrów) polegających na:
+       a) konieczności spełnienia określonych warunków związanych
+z przedłożeniem wniosku o wydanie decyzji o pozwoleniu na budowę elektrowni,
+m.in. dotyczących zachowania odległości nie mniejszej niż 700 m od budynku
+mieszkalnego lub budynku o funkcji mieszanej;
+       b) wyłączeniu zastosowania wymogów, o których mowa w art. 4 ust. 1,
+art. 4a ust. 1 i 2, art. 4c oraz art. 7 u.e.w. (dotyczących m.in. odległości elektrowni
+od określonych obiektów; zakazu lokalizowania elektrowni na obszarach
+chronionych przyrodniczo, czy też wymogów związanych z planem miejscowym);
+       c) w przypadku gdy inwestycja w zakresie elektrowni nie spełnia wymogu
+zachowania odległości nie mniejszej niż 700 m od budynku mieszkalnego
+lub budynku o funkcji mieszanej: zobowiązaniu organu prowadzącego
+postępowanie w przedmiocie wydania decyzji o środowiskowych
+uwarunkowaniach do odmowy zgody na realizację przedsięwzięcia;
+zobowiązaniu organu administracji architektoniczno-budowlanej do odmowy
+wydania pozwolenia na budowę (dodawany art. 5b u.e.w.);
+       3) obowiązku przedłożenia określonych dokumentów wraz z wnioskiem
+o wydanie decyzji o środowiskowych uwarunkowaniach – w przypadku gdy
+inwestor zamierza przeprowadzić modernizację kwalifikowaną do przedsięwzięć
+mogących znacząco oddziaływać na środowisko, której celem jest zwiększenie
+mocy zainstalowanej w stosunku do przedsięwzięcia, dla którego wydano decyzję
+o środowiskowych uwarunkowaniach. W projekcie wskazano jednocześnie, że
+przy przeprowadzaniu oceny oddziaływania na środowisko oraz określaniu
+postanowień decyzji o środowiskowych uwarunkowaniach, właściwe organy
+powinny brać pod uwagę wyłącznie zmiany negatywnego oddziaływania na
+środowisko wynikające z zakresu planowanej modernizacji (dodawany art. 5c
+u.e.w.);
+       4) wyłączeniu konieczności uzyskania decyzji o środowiskowych
+uwarunkowaniach – w przypadku modernizacji elektrowni, która skutkuje
+wyłącznie zmianą mocy zainstalowanej, bez zmian w zakresie całkowitej
+wysokości elektrowni, maksymalnej średnicy wirnika wraz z łopatami i jej
+lokalizacji, jeżeli modernizacja:
+       a) nie powoduje zmiany warunków eksploatacji przedsięwzięcia
+określonych w decyzji o środowiskowych uwarunkowaniach lub postanowieniu,
+o którym mowa w art. 90 ust. 1 ustawy z dnia 3 października 2008 r.
+o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa
+
+
+                                          2
+w ochronie środowiska oraz o ocenach oddziaływania na środowisko4, jeżeli było
+ono wydane;
+       b) nie prowadzi do zwiększenia dotychczasowego poziomu emisji hałasu;
+       c) nie powoduje zmiany lokalizacji turbiny wiatrowej5 (dodawany art. 5d
+u.e.w.);
+       5) określenia, że dotychczasowa decyzja o środowiskowych
+uwarunkowaniach pozostanie wiążąca w odniesieniu do postanowień
+dotyczących warunków eksploatacyjnych, analizy porealizacyjnej, kompensacji
+i monitoringu w zakresie, w jakim nie zostały one wykonane – w stosunku
+do elektrowni poddanej modernizacji, o której mowa w dodawanym art. 5d ust. 1
+u.e.w., lub modernizacji niespełniającej progów i kryteriów kwalifikacji
+do przedsięwzięć mogących znacząco oddziaływać na środowisko (dodawany
+art. 5e u.e.w.).
+       Proponowane zmiany u.P.e. dotyczą zasad poboru opłaty za przyłączenie
+do sieci (dalej: opłata) oraz wydania warunków przyłączenia (w tym ich terminów)
+w przypadku modernizacji elektrowni wiatrowej w rozumieniu u.e.w. (zmieniany
+art. 7 u.P.e.). W szczególności, w projekcie wskazano, że w przypadku
+modernizacji, która prowadzi do zwiększenia łącznej mocy zainstalowanej
+elektrycznej elektrowni wiatrowej lub elektrowni wiatrowych:
+       a) o nie więcej niż 50% łącznej mocy zainstalowanej elektrycznej
+elektrowni wiatrowej lub elektrowni wiatrowych przed tą modernizacją – opłata
+nie będzie pobierana;
+       b) o więcej niż 50% łącznej mocy zainstalowanej elektrycznej elektrowni
+wiatrowej lub elektrowni wiatrowych przed tą modernizacją – opłata zostanie
+ustalona na podstawie połowy rzeczywistych nakładów poniesionych
+na realizację przyłączenia.
+       Ponadto, wobec podmiotu ubiegającego się o przyłączenie elektrowni
+podlegającej modernizacji nie będzie stosowany wymóg wniesienia zaliczki
+na poczet tej opłaty.
+       Projekt zawiera przepisy przejściowe (art. 3 projektu).
+       Proponowana ustawa miałaby wejść w życie po upływie 14 dni od dnia
+ogłoszenia (art. 4 projektu).
+
+      2. Stan prawa Unii Europejskiej w materii objętej projektem ustawy
+      Ze względu na przedmiot projektu ustawy w analizie należy uwzględnić:
+      a) art. 194 Traktatu o funkcjonowaniu Unii Europejskiej, który określa cele
+polityki UE w dziedzinie energetyki. Zgodnie z ust. 1 lit. c tego artykułu,
+
+4
+ Dz. U. z 2026 r. poz. 670, ze zm.
+5
+ W takim przypadku modernizacja będzie wymagała zgłoszenia, o którym mowa w art. 30 u.P.b.,
+do którego powinien być dołączony opis prac modernizacyjnych, w tym informacje potwierdzające
+spełnienie warunków, o których mowa w omawianym przepisie wraz z analizą oddziaływania
+akustycznego planowanego przedsięwzięcia obejmującą stan przed i po przeprowadzeniu modernizacji.
+Jeśli organ administracji architektoniczno-budowlanej stwierdzi, że modernizacja elektrowni wiatrowej
+nie spełniała warunków, o których mowa w omawianym przepisie, powinien nałożyć (w drodze decyzji)
+obowiązek uzyskania decyzji o środowiskowych uwarunkowaniach i pozwolenia na budowę.
+                                                 3
+w ramach ustanawiania lub funkcjonowania rynku wewnętrznego
+oraz z uwzględnieniem potrzeby zachowania i poprawy stanu środowiska,
+polityka UE w dziedzinie energetyki ma na celu, w duchu solidarności między
+państwami      członkowskimi,      wspieranie    efektywności     energetycznej
+i oszczędności energii, jak również rozwoju nowych i odnawialnych form energii.
+       b) dyrektywę Parlamentu Europejskiego i Rady 2011/92/UE z dnia
+13 grudnia 2011 r. w sprawie oceny skutków wywieranych przez niektóre
+przedsięwzięcia publiczne i prywatne na środowisko 6 (dalej: dyrektywa
+2011/92/UE).
+       Zgodnie z art. 1 ust. 1 dyrektywy 2011/92/UE stosuje się ją do oceny
+skutków środowiskowych wywieranych przez przedsięwzięcia publiczne
+i prywatne, które mogą powodować znaczące skutki w środowisku.
+       Artykuł 2 ust. 1 dyrektywy 2011/92/UE stanowi, że państwa członkowskie
+przyjmują wszystkie niezbędne środki, aby zapewnić podleganie przedsięwzięć
+mogących powodować znaczące skutki w środowisku, między innymi z powodu
+ich charakteru, rozmiarów lub lokalizacji, wymogowi uzyskania zezwolenia
+na inwestycję 7 i oceny w odniesieniu do ich skutków na środowisko, przed
+udzieleniem zezwolenia. Przedsięwzięcia te określa art. 4 dyrektywy 2011/92/UE.
+       Artykuł 4 ust. 1 dyrektywy 2011/92/UE stanowi, że przedsięwzięcia
+wymienione w załączniku I podlegają ocenie zgodnie z art. 5-10 tej dyrektywy.
+       Artykuł 4 ust. 2 dyrektywy 2011/92/UE stanowi, że w odniesieniu
+do przedsięwzięć wymienionych w załączniku II państwa członkowskie ustalają,
+czy przedsięwzięcie podlega ocenie zgodnie z art. 5-10. Państwa członkowskie
+dokonują tego ustalenia za pomocą: a) badania indywidualnego lub b) progów
+lub kryteriów ustalonych przez państwo członkowskie. Państwa członkowskie
+mogą postanowić o stosowaniu obydwu procedur, o których mowa w lit. a i b.
+W załączniku II do dyrektywy 2011/92/UE wymieniono urządzenia
+wykorzystujące siłę wiatru do produkcji energii elektrycznej (farmy wiatrowe).
+       c) dyrektywę Parlamentu Europejskiego i Rady (UE) 2018/2001 z dnia
+11 grudnia 2018 r. w sprawie promowania stosowania energii ze źródeł
+odnawialnych8 (dalej: dyrektywa (UE) 2018/2001).
+       Zgodnie z art. 1 dyrektywy (UE) 2018/2001 ustanawia ona wspólne ramy
+dla promowania energii ze źródeł odnawialnych i określa wiążący unijny cel
+ogólny w odniesieniu do całkowitego udziału energii ze źródeł odnawialnych
+w końcowym zużyciu energii brutto w Unii Europejskiej w 2030 r., a także
+ustanawia zasady dotyczące m.in. wsparcia finansowego na rzecz energii
+elektrycznej ze źródeł odnawialnych oraz dotyczące prosumpcji takiej energii
+elektrycznej.
+       W myśl art. 2 pkt 1 dyrektywy (UE) 2018/2001 „energia ze źródeł
+
+6
+  Dz. Urz. UE L 26 z 28.1.2012, s. 1, ze zm.; ELI: http://data.europa.eu/eli/dir/2011/92/2014-05-15.
+7
+  Szczegółowe wymogi decyzji o udzieleniu zezwolenia na inwestycję określono w art. 8a dyrektywy
+2011/92/UE.
+8
+  Dz. Urz. UE L 328 z 21.12.2018, s. 82, ze zm.; ELI: http://data.europa.eu/eli/dir/2018/2001/2024-07-
+16.
+                                                  4
+odnawialnych” lub „energia odnawialna” oznacza energię z odnawialnych źródeł
+niekopalnych, a mianowicie energię wiatru, energię słoneczną (energię słoneczną
+termiczną i energię fotowoltaiczną) oraz energię geotermalną, energię dyfuzji,
+energię otoczenia, energię pływów, fal i inną energię oceanów, hydroenergię,
+biomasę oraz gaz pochodzący z wysypisk śmieci, oczyszczalni ścieków i ze
+źródeł biologicznych (biogaz).
+       Jak stanowi art. 3 ust. 1 zdanie pierwsze dyrektywy (UE) 2018/2001,
+państwa członkowskie wspólnie zapewniają, aby udział energii ze źródeł
+odnawialnych w Unii w końcowym zużyciu energii brutto w 2030 r. wynosił co
+najmniej 42,5%. Aby wspólnie zrealizować ten wiążący ogólny cel unijny na
+2030 r., państwa członkowskie określają wkłady krajowe w swoich
+zintegrowanych planach krajowych w dziedzinie energii i klimatu (ust. 2).
+Od dnia 1 stycznia 2021 r. udział energii ze źródeł odnawialnych w końcowym
+zużyciu energii brutto w każdym państwie członkowskim nie może być niższy
+niż udział bazowy wskazany w trzeciej kolumnie tabeli w części A załącznika I
+do dyrektywy (UE) 2018/2001. Państwa członkowskie wprowadzają konieczne
+środki w celu zapewnienia zgodności z tym poziomem bazowym (ust. 4).
+       d) rozporządzenie Parlamentu Europejskiego i Rady (UE) 2019/943 z dnia
+5 czerwca 2019 r. w sprawie rynku wewnętrznego energii elektrycznej9 (dalej:
+rozporządzenie (UE) 2019/943).
+       Wśród celów określonych w art. 1 rozporządzenia (UE) 2019/943
+wskazano na:
+− określenie podstaw efektywnego osiągnięcia celów unii energetycznej i celu
+    osiągnięcia neutralności klimatycznej najpóźniej do 2050 r.,
+    a w szczególności ram dotyczących klimatu i energii na 2030 r., przez
+    umożliwienie wysyłania sygnałów rynkowych z myślą o zwiększonej
+    efektywności, większym udziale energii odnawialnej źródeł, bezpieczeństwie
+    dostaw, elastyczności, integracji systemu energetycznego z uwzględnieniem
+    różnych nośników energii, zgodności z zasadami zrównoważonego rozwoju,
+    obniżaniu emisyjności oraz innowacyjności;
+− określenie podstawowych zasad dobrze funkcjonujących, zintegrowanych
+    rynków energii elektrycznej, które umożliwiają wszystkim dostawcom
+    zasobów i odbiorcom energii elektrycznej niedyskryminacyjny dostęp do
+    rynku, stwarzają warunki rozwoju rynków terminowych energii elektrycznej,
+    aby umożliwić dostawcom i odbiorcom zabezpieczanie się lub ochronę przed
+    ryzykiem przyszłej zmienności cen energii elektrycznej, wzmacniają i chronią
+    pozycję konsumentów, zapewniają konkurencyjność na rynku światowym,
+    zwiększają bezpieczeństwo dostaw i elastyczność poprzez odpowiedź
+    odbioru, magazynowanie energii i inne rozwiązania w zakresie elastyczności
+    niezwiązanej z paliwami kopalnymi, zapewniają efektywność energetyczną,
+    ułatwiają agregację rozproszonego popytu i podaży, a także umożliwiają
+    integrację rynkową i sektorową oraz oparte na zasadach rynkowych
+
+9
+    Dz. Urz. UE L 158 z 14.6.2019, s. 54, ze zm.; ELI: http://data.europa.eu/eli/reg/2019/943/2024-07-16.
+                                                     5
+    wynagradzanie energii elektrycznej wytwarzanej z energii odnawialnej;
+− wspieranie długoterminowych inwestycji w wytwarzanie energii ze źródeł
+    odnawialnych, elastyczność i sieci, tak aby rachunki konsumentów za energię
+    stały się przystępne i mniej zależne od wahań krótkoterminowych cen na
+    rynku energii elektrycznej, w szczególności cen paliw kopalnych
+    w perspektywie średnio- i długoterminowej.
+       W art. 3 rozporządzenia (UE) 2019/943 wymieniono zasady dotyczące
+funkcjonowania rynków energii elektrycznej, wskazano w szczególności, że:
+− ceny ustala się na podstawie popytu i podaży;
+− zasady rynkowe sprzyjają swobodnemu kształtowaniu cen i zapobiegają
+    działaniom uniemożliwiającym kształtowanie cen na podstawie popytu
+    i podaży;
+− zasady rynkowe ułatwiają rozwój bardziej elastycznego wytwarzania,
+    zrównoważonego wytwarzania niskoemisyjnego oraz bardziej elastycznego
+    popytu;
+− zasady       rynkowe       umożliwiają    obniżanie     emisyjności   systemu
+    elektroenergetycznego, a zatem gospodarki, w tym przez umożliwienie
+    integracji energii elektrycznej ze źródeł odnawialnych oraz wprowadzenie
+    zachęt do podnoszenia efektywności energetycznej;
+− zasady rynkowe dostarczają odpowiednich zachęt do inwestowania
+    w wytwarzanie,         w szczególności      do długofalowych      inwestycji
+    w bezemisyjny         i zrównoważony        system      elektroenergetyczny,
+    magazynowanie energii, efektywność energetyczną, odpowiedź odbioru, aby
+    zaspokajać zapotrzebowanie na rynku, oraz ułatwiają uczciwą konkurencję,
+    zapewniając tym samym bezpieczeństwo dostaw energii;
+− bezpieczne i zrównoważone wytwarzanie, magazynowanie energii
+    i odpowiedź odbioru uczestniczą w rynku na tych samych warunkach,
+    zgodnie z wymogami przewidzianymi w prawie Unii;
+− zasady rynkowe umożliwiają wejście na rynek i opuszczenie rynku
+    przedsiębiorstwom wytwarzającym energię elektryczną, magazynującym
+    energię i dostarczającym energię elektryczną, na podstawie ich własnej oceny
+    ekonomicznej i finansowej opłacalności swojej działalności.
+       W rozporządzeniu (UE) 2019/943 uregulowano m.in. zasady ustalania
+opłat za przyłączenie do sieci.
+
+        3. Analiza przepisów projektu ustawy pod kątem ustalonego stanu
+prawa Unii Europejskiej
+        3.1. Projekt wymaga oceny w świetle przepisów dyrektywy 2011/92/UE
+w zakresie, w którym stanowi, że brak jest konieczności uzyskania decyzji
+o środowiskowych uwarunkowaniach – w przypadku modernizacji elektrowni,
+która skutkuje wyłącznie zmianą mocy zainstalowanej, bez zmian w zakresie
+całkowitej wysokości elektrowni, maksymalnej średnicy wirnika wraz z łopatami
+i jej lokalizacji, po spełnieniu określonych warunków modernizacji (dodawany
+art. 5d w zw. z dodawanym art. 5e u.e.w.).
+                                       6
+      Zgodnie z art. 4 ust. 2 dyrektywy 2011/92/UE w zw. z pkt 3 lit. i oraz pkt
+13 lit. a załącznika II do tej dyrektywy w odniesieniu do urządzeń
+wykorzystujących siłę wiatru do produkcji energii elektrycznej (farm
+wiatrowych) państwa członkowskie ustalają, czy przedsięwzięcia takie podlegają
+ocenie zgodnie z art. 5-10 tego aktu – dotyczy to także wszelkich zmian, bądź
+rozbudowy przedsięwzięć już zatwierdzonych, zrealizowanych lub będących
+w trakcie realizacji, które mogą powodować znaczące niekorzystne skutki
+w środowisku. Państwa członkowskie dokonują tego ustalenia za pomocą:
+a) badania indywidualnego lub b) progów lub kryteriów ustalonych przez
+państwo członkowskie. Państwa członkowskie mogą postanowić o stosowaniu
+obydwu wymienionych procedur. Na podstawie art. 4 ust. 3 dyrektywy
+2011/92/UE podczas przeprowadzania badania indywidualnego lub ustalania
+progów lub kryteriów do celów ust. 2 uwzględnia się odpowiednie kryteria
+selekcji wskazane w załączniku III (dotyczące cech przedsięwzięć, ich lokalizacji,
+a także rodzaju i cech potencjalnego oddziaływania).
+      Uwzględniając przywołane regulacje dyrektywy 2011/92/UE, należy
+stwierdzić, iż dopuszcza ona możliwość wprowadzenia wyjątku w postaci
+rozwiązań takich jak brak konieczności sporządzenia decyzji o środowiskowych
+uwarunkowaniach w odniesieniu do modernizacji elektrowni wiatrowych przy
+zastosowaniu kryteriów ustalonych przez państwo członkowskie w oparciu
+o wymogi przewidziane w załączniku III tej dyrektywy. Należy ocenić, że
+kryteria zawarte w dodawanym art. 5d w zw. z dodawanym art. 5e u.e.w. nie są
+sprzeczne z wymogami określonymi w załączniku III. W związku z tym należy
+uznać, że dodawane art. 5d oraz art. 5e u.e.w. nie są sprzeczne z dyrektywą
+2011/92/UE.
+
+       3.2. Proponowana ustawa powinna zostać poddana ocenie co do zgodności
+z dyrektywą (UE) 2018/2001 w zakresie, w którym określa zasady modernizacji
+elektrowni wiatrowych (art. 1 projektu).
+       Na wstępie należy rozważyć ocenę zgodności dodawanego art. 5c u.e.w.
+Przepis ten dotyczy modernizacji elektrowni wiatrowej kwalifikowanej
+do przedsięwzięć mogących znacząco oddziaływać na środowisko, której celem
+jest zwiększenie mocy zainstalowanej w stosunku do przedsięwzięcia, dla którego
+wydano decyzję o środowiskowych uwarunkowaniach i stanowi, że przy
+przeprowadzaniu oceny oddziaływania na środowisko oraz określaniu
+postanowień decyzji o środowiskowych uwarunkowaniach, właściwe organy
+powinny brać pod uwagę wyłącznie zmiany negatywnego oddziaływania
+na środowisko wynikające z zakresu planowanej modernizacji. Ocena
+proponowanego rozwiązania powinna zostać dokonana w świetle art. 16c ust. 2
+dyrektywy (UE) 2018/2001. Analizowany przepis dotyczy rozbudowy źródła
+energii w elektrowniach wytwarzających energię odnawialną i odnosi się
+do następujących przypadków: a) rozbudowa podlega procedurze kontroli
+określonej w art. 16a ust. 4 dyrektywy (UE) 2018/2001; b) wymaga ustalenia, czy
+projekt podlega ocenie oddziaływania na środowisko; c) projekt podlega ocenie
+                                        7
+oddziaływania na środowisko zgodnie z art. 4 dyrektywy 2011/92/UE. Zgodnie
+z przywołanym przepisem UE taka kontrola, takie ustalenie lub taka ocena
+oddziaływania na środowisko ograniczają się do potencjalnego oddziaływania
+wynikającego ze zmiany lub rozszerzenia w porównaniu z pierwotnym projektem.
+Dodawany art. 5c u.e.w. dotyczy sytuacji gdy rozbudowa źródła energii podlega
+ocenie oddziaływania na środowisko zgodnie z art. 4 dyrektywy 2011/92/UE
+(zastosowanie tego przepisu wobec elektrowni wiatrowych omówiono w pkt 3.1
+niniejszej opinii). Analiza projektowanego przepisu, ograniczającego zakres
+oceny oddziaływania na środowisko wyłącznie do skutków wynikających
+z planowanej modernizacji, prowadzi do wniosku, że nie jest on sprzeczny z art.
+4 dyrektywy (UE) 2018/2001.
+       Pozostałe przepisy zawarte w art. 1 projektu ustawy dotyczą zagadnień
+mających związek z wypełnieniem celów określonych w dyrektywie (UE)
+2018/2001, gdyż wymogi związane z modernizacją elektrowni wiatrowych mogą
+mieć wpływ na wielkość produkowanej w nich energii elektrycznej pochodzącej
+ze źródeł odnawialnych. Również w tym zakresie projekt ustawy nie jest
+sprzeczny z dyrektywą (UE) 2018/2001.
+
+       3.3. Projekt podlega także ocenie co do zgodności z rozporządzeniem (UE)
+2019/943, w zakresie w którym określa wysokość opłat za przyłączenie do sieci
+(dodawany ust. 83 w art. 7 u.P.e.). Zgodnie z proponowana ustawą w przypadku
+modernizacji, która prowadzi do zwiększenia łącznej mocy zainstalowanej
+elektrycznej elektrowni wiatrowej lub elektrowni wiatrowych: a) o nie więcej niż
+50% łącznej mocy zainstalowanej elektrycznej elektrowni wiatrowej
+lub elektrowni wiatrowych przed tą modernizacją – opłata nie będzie pobierana;
+b) o więcej niż 50% łącznej mocy zainstalowanej elektrycznej elektrowni
+wiatrowej lub elektrowni wiatrowych przed tą modernizacją – opłata zostanie
+ustalona na podstawie połowy rzeczywistych nakładów poniesionych
+na realizację przyłączenia.
+       Projektowana regulacja u.P.e. wymaga oceny w świetle art. 18
+rozporządzenia (UE) 2019/943 określającego m.in. opłaty za dostęp do sieci.
+W ust. 1 tego przepisu wskazano, że opłaty za dostęp do sieci stosowane przez
+operatorów sieci, w tym opłaty za przyłączenie do sieci, opłaty za korzystanie
+z sieci oraz, w stosownych przypadkach, opłaty za odpowiednie wzmocnienie
+sieci, odzwierciedlają koszty, muszą być przejrzyste, uwzględniają potrzebę
+zapewnienia bezpieczeństwa i elastyczności sieci oraz odzwierciedlają
+rzeczywiście poniesione koszty w zakresie, w jakim odpowiadają one kosztom
+ponoszonym przez operatora sieci o porównywalnej efektywności i strukturze,
+oraz stosowane są w sposób niedyskryminacyjny. Opłaty te nie obejmują
+niepowiązanych kosztów wspierających niepowiązane cele strategiczne. W art.
+18 ust. 2 rozporządzenia (UE) 2019/943 wskazano, że metody ustalania taryf:
+odzwierciedlają koszty stałe ponoszone przez operatorów systemów
+przesyłowych i operatorów systemów dystrybucyjnych oraz uwzględniają
+zarówno nakłady inwestycyjne, jak i koszty operacyjne, aby zapewnić
+                                       8
+odpowiednie zachęty dla operatorów systemów przesyłowych i operatorów
+systemów dystrybucyjnych w krótko- i długoterminowej perspektywie, w tym
+inwestycje wyprzedzające, w celu zwiększenia efektywności, w tym
+efektywności energetycznej; zwiększają integrację rynku, integrację energii ze
+źródeł odnawialnych i bezpieczeństwo dostaw energii. Analiza art. 18
+rozporządzenia (UE) 2019/943 z uwzględnieniem celów i ogólnych zasad tego
+aktu prowadzi do wniosku, że mechanizmy opłat za przyłączenie do sieci
+powinny opierać się przede wszystkim na zasadach rynkowych i odzwierciedlać
+koszty poniesione w związku z tym procesem. Podstawą dla tego rozstrzygnięcia
+jest założenie, że to zasady rynkowe dostarczają odpowiednich zachęt do
+inwestowania w wytwarzanie energii, w szczególności do długofalowych
+inwestycji w bezemisyjny i zrównoważony system elektroenergetyczny.
+      W związku z powyższym należy uznać, że dodawany ust. 83 w art. 7 u.P.e.,
+w zakresie, w którym określa wysokość opłat za przyłączenie do sieci, może
+zostać uznany za niezgodny z art. 18 rozporządzenia (UE) 2019/943.
+Projektowany mechanizm w istotnym stopniu odbiega od zasad rynkowych.
+Wyłącza on bowiem możliwość poboru opłat (nawet w sytuacji poniesienia
+bardzo wysokich kosztów przyłączenia do sieci) w przypadku modernizacji
+prowadzącej do zwiększenia łącznej mocy zainstalowanej elektrowni o nie więcej
+niż 50% łącznej mocy zainstalowanej przed tą modernizacją, zaś w pozostałych
+przypadkach ogranicza istotnie wysokość opłaty, która powinna być ustalona
+jedynie na podstawie połowy rzeczywistych nakładów poniesionych na realizację
+przyłączenia.
+
+       4. Konkluzje
+       Senacki projekt ustawy o zmianie ustawy o inwestycjach w zakresie
+elektrowni wiatrowych oraz ustawy – Prawo energetyczne jest objęty zakresem
+regulacji prawa Unii Europejskiej.
+       Dodawany ust. 83 w art. 7 u.P.e., w zakresie, w którym określa wysokość
+opłat za przyłączenie do sieci, może zostać uznany za niezgodny z art. 18
+rozporządzenia (UE) 2019/943.
+
+Autor:
+Konrad Kuszel
+ekspert ds. legislacji
+w Biurze Ekspertyz
+i Oceny Skutków Regulacji
+                                           Akceptował:
+                                           Wicedyrektor Biura Ekspertyz
+                                           i Oceny Skutków Regulacji
+                                           Ziemowit Cieślik
+                                           /podpisano elektronicznie/
+
+                                      9
+                            KANCELARIA SEJMU
+                            BIURO EKSPERTYZ I OCENY SKUTKÓW REGULACJI
+
+
+                                                                        Warszawa, 14 grudnia 2026 r
+BEOS-WPEiM-3033/26
+
+
+
+                                                               Pan
+                                                               Włodzimierz Czarzasty
+                                                               Marszałek Sejmu
+                                                               Rzeczypospolitej Polskiej
+
+
+
+       Opinia w sprawie stwierdzenia, czy senacki projekt ustawy o zmianie
+     ustawy o inwestycjach w zakresie elektrowni wiatrowych oraz ustawy –
+     Prawo energetyczne (przedstawiciel wnioskodawcy: senator Stanisław
+    Gawłowski) jest projektem ustawy wykonującej prawo Unii Europejskiej
+                   w rozumieniu art. 95a regulaminu Sejmu
+
+
+       Projekt przewiduje zmianę ustawy z dnia 20 maja 2016 r. o inwestycjach
+w zakresie elektrowni wiatrowych 1 (dalej: u.e.w.; art. 1 projektu) oraz ustawy
+z dnia 10 kwietnia 1997 r. – Prawo energetyczne2 (dalej: u.P.e.; art. 2 projektu).
+       Proponowane zmiany u.e.w. dotyczą modernizacji elektrowni wiatrowych
+(dalej również: elektrownia), czyli procesu określanego także jako repowering.
+Zgodnie z wprowadzaną definicją pod pojęciem modernizacji należy rozumieć
+proces inwestycyjny dotyczący oddanej do użytkowania, w rozumieniu ustawy
+z dnia 7 lipca 1994 r. – Prawo budowlane 3 (dalej: u.P.b.), jednej lub kilku
+elektrowni wiatrowych stanowiących przedsięwzięcie lub przedsięwzięcia
+mogące znacząco oddziaływać na środowisko, dla których wyznacza się wspólny
+obszar oddziaływania, mogący prowadzić do zwiększenia łącznej mocy
+zainstalowanej tych elektrowni wiatrowych i nieprowadzący do zwiększenia
+liczby elektrowni wiatrowych objętych tym procesem (zmieniany art. 2 u.e.w.).
+       Projektowane zmiany u.e.w. dotyczą:
+       1) obowiązku uchwalenia planu miejscowego – w przypadku modernizacji
+elektrowni zlokalizowanej na podstawie: decyzji o warunkach zabudowy; planu
+
+1
+  Dz. U. z 2024 r. poz. 317, ze zm.
+2
+  Dz. U. z 2026 r. poz. 43, ze zm.
+3
+  Dz. U. z 2026 r. poz. 524, ze zm.
+
+
+         Biuro Ekspertyz i Oceny Skutków Regulacji, Kancelaria Sejmu, ul. Wiejska 4/6/8, 00-902 Warszawa
+miejscowego, określającego mniejsze wartości maksymalnej średnicy wirnika
+wraz z łopatami lub maksymalnej całkowitej wysokości elektrowni niż
+planowane do uzyskania w wyniku przeprowadzonej modernizacji (dodawany
+art. 5a u.e.w.);
+       2) warunków modernizacji elektrowni (w przypadku, gdy w jej wyniku
+maksymalna średnica wirnika elektrowni wraz z łopatami lub maksymalna
+całkowita jej wysokość będą nie większe niż określone w planie miejscowym lub
+gdy w planie miejscowym nie określono maksymalnych wartości tych
+parametrów) polegających na:
+       a) konieczności spełnienia określonych warunków związanych
+z przedłożeniem wniosku o wydanie decyzji o pozwoleniu na budowę elektrowni,
+m.in. dotyczących zachowania odległości nie mniejszej niż 700 m od budynku
+mieszkalnego lub budynku o funkcji mieszanej;
+       b) wyłączeniu zastosowania wymogów, o których mowa w art. 4 ust. 1,
+art. 4a ust. 1 i 2, art. 4c oraz art. 7 u.e.w. (dotyczących m.in. odległości elektrowni
+od określonych obiektów; zakazu lokalizowania elektrowni na obszarach
+chronionych przyrodniczo, czy też wymogów związanych z planem miejscowym);
+       c) w przypadku gdy inwestycja w zakresie elektrowni nie spełnia wymogu
+zachowania odległości nie mniejszej niż 700 m od budynku mieszkalnego
+lub budynku o funkcji mieszanej: zobowiązaniu organu prowadzącego
+postępowanie w przedmiocie wydania decyzji o środowiskowych
+uwarunkowaniach do odmowy zgody na realizację przedsięwzięcia;
+zobowiązaniu organu administracji architektoniczno-budowlanej do odmowy
+wydania pozwolenia na budowę (dodawany art. 5b u.e.w.);
+       3) obowiązku przedłożenia określonych dokumentów wraz z wnioskiem
+o wydanie decyzji o środowiskowych uwarunkowaniach – w przypadku gdy
+inwestor zamierza przeprowadzić modernizację kwalifikowaną do przedsięwzięć
+mogących znacząco oddziaływać na środowisko, której celem jest zwiększenie
+mocy zainstalowanej w stosunku do przedsięwzięcia, dla którego wydano decyzję
+o środowiskowych uwarunkowaniach. W projekcie wskazano jednocześnie, że
+przy przeprowadzaniu oceny oddziaływania na środowisko oraz określaniu
+postanowień decyzji o środowiskowych uwarunkowaniach, właściwe organy
+powinny brać pod uwagę wyłącznie zmiany negatywnego oddziaływania na
+środowisko wynikające z zakresu planowanej modernizacji (dodawany art. 5c
+u.e.w.);
+       4) wyłączeniu konieczności uzyskania decyzji o środowiskowych
+uwarunkowaniach – w przypadku modernizacji elektrowni, która skutkuje
+wyłącznie zmianą mocy zainstalowanej, bez zmian w zakresie całkowitej
+wysokości elektrowni, maksymalnej średnicy wirnika wraz z łopatami i jej
+lokalizacji, jeżeli modernizacja:
+       a) nie powoduje zmiany warunków eksploatacji przedsięwzięcia
+określonych w decyzji o środowiskowych uwarunkowaniach lub postanowieniu,
+o którym mowa w art. 90 ust. 1 ustawy z dnia 3 października 2008 r.
+
+                                          2
+o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa
+w ochronie środowiska oraz o ocenach oddziaływania na środowisko4, jeżeli było
+ono wydane;
+       b) nie prowadzi do zwiększenia dotychczasowego poziomu emisji hałasu;
+       c) nie powoduje zmiany lokalizacji turbiny wiatrowej5 (dodawany art. 5d
+u.e.w.);
+       5) określenia, że dotychczasowa decyzja o środowiskowych
+uwarunkowaniach pozostanie wiążąca w odniesieniu do postanowień
+dotyczących warunków eksploatacyjnych, analizy porealizacyjnej, kompensacji
+i monitoringu w zakresie, w jakim nie zostały one wykonane – w stosunku
+do elektrowni poddanej modernizacji, o której mowa w dodawanym art. 5d ust. 1
+u.e.w., lub modernizacji niespełniającej progów i kryteriów kwalifikacji
+do przedsięwzięć mogących znacząco oddziaływać na środowisko (dodawany
+art. 5e u.e.w.).
+       Proponowane zmiany u.P.e. dotyczą zasad poboru opłaty za przyłączenie
+do sieci (dalej: opłata) oraz wydania warunków przyłączenia (w tym ich terminów)
+w przypadku modernizacji elektrowni wiatrowej w rozumieniu u.e.w. (zmieniany
+art. 7 u.P.e.). W szczególności, w projekcie wskazano, że w przypadku
+modernizacji, która prowadzi do zwiększenia łącznej mocy zainstalowanej
+elektrycznej elektrowni wiatrowej lub elektrowni wiatrowych:
+       a) o nie więcej niż 50% łącznej mocy zainstalowanej elektrycznej
+elektrowni wiatrowej lub elektrowni wiatrowych przed tą modernizacją – opłata
+nie będzie pobierana;
+       b) o więcej niż 50% łącznej mocy zainstalowanej elektrycznej elektrowni
+wiatrowej lub elektrowni wiatrowych przed tą modernizacją – opłata zostanie
+ustalona na podstawie połowy rzeczywistych nakładów poniesionych
+na realizację przyłączenia.
+       Ponadto, wobec podmiotu ubiegającego się o przyłączenie elektrowni
+podlegającej modernizacji nie będzie stosowany wymóg wniesienia zaliczki
+na poczet tej opłaty.
+       Projekt zawiera przepisy przejściowe (art. 3 projektu).
+       Projekt ustawy nie zawiera przepisów mających na celu wykonanie prawa
+Unii Europejskiej.
+
+
+
+
+4
+ Dz. U. z 2026 r. poz. 670, ze zm.
+5
+ W takim przypadku modernizacja będzie wymagała zgłoszenia, o którym mowa w art. 30 u.P.b.,
+do którego powinien być dołączony opis prac modernizacyjnych, w tym informacje potwierdzające
+spełnienie warunków, o których mowa w omawianym przepisie wraz z analizą oddziaływania
+akustycznego planowanego przedsięwzięcia obejmującą stan przed i po przeprowadzeniu modernizacji.
+Jeśli organ administracji architektoniczno-budowlanej stwierdzi, że modernizacja elektrowni wiatrowej
+nie spełniała warunków, o których mowa w omawianym przepisie, powinien nałożyć (w drodze decyzji)
+obowiązek uzyskania decyzji o środowiskowych uwarunkowaniach i pozwolenia na budowę.
+                                                 3
+       Senacki projekt ustawy o zmianie ustawy o inwestycjach w zakresie
+elektrowni wiatrowych oraz ustawy – Prawo energetyczne nie jest projektem
+ustawy wykonującej prawo Unii Europejskiej w rozumieniu art. 95a
+regulaminu Sejmu.
+
+Autor:
+Konrad Kuszel
+ekspert ds. legislacji
+w Biurze Ekspertyz
+i Oceny Skutków Regulacji
+                                         Akceptował:
+                                         Wicedyrektor Biura Ekspertyz
+                                         i Oceny Skutków Regulacji
+                                         Ziemowit Cieślik
+                                         /podpisano elektronicznie/
+
+
+
+
+                                   4
+
