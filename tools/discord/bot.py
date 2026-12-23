@@ -19,6 +19,9 @@
   Opublikuj + przebuduj / Napisz od nowa / Odrzuć). Publishing commits data/kompas_sittings/<N>.json;
   the set shows on /kompas after the next build. The owner's /kompas <posiedzenie> does one by hand.
 
+- Reports of the VPS's jobs (backups and their weekly test; tools/discord/reports.py): every REPORTS_EVERY, each
+  new file in /var/lib/sejmomat/reports is posted to #bot-log once.
+
 Light on the stream's VPS: the service runs at Nice=15 with CPU and memory caps, and summaries
 approved while the stream is live wait until it ends (HOLD_WHILE_LIVE).
 
@@ -47,6 +50,7 @@ from discord.ext import tasks
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import reports  # noqa: E402
 import summarize  # noqa: E402
 
 ROOT = summarize.ROOT
@@ -66,6 +70,7 @@ FANTASY_EVERY = 900
 REMIND_BEFORE = 24 * 3600    # the league's reminder before squads lock
 KOMPAS_EVERY = 1800         # seconds between checks for a finished sitting
 KOMPAS_FROM_HOUR = 12       # on the day after the sitting's last day (transcripts and the build are in by then)
+REPORTS_EVERY = 300         # seconds between looks at the VPS jobs' reports (tools/discord/reports.py)
 INDICATOR = {True: "🔴 NA ŻYWO", False: "⚫ transmisja offline"}
 
 log = logging.getLogger("sejmomat-discord")
@@ -356,7 +361,7 @@ class Bot(discord.Client):
             app = await self.application_info()
             self.owner_id = app.owner.id
         log.info("ready as %s, owner %s", self.user, self.owner_id)
-        for loop in (self.live_loop, self.queue_loop, self.fantasy_loop, self.kompas_loop):
+        for loop in (self.live_loop, self.queue_loop, self.fantasy_loop, self.kompas_loop, self.reports_loop):
             if not loop.is_running():
                 loop.start()
         await self.pin_howto()
@@ -687,6 +692,21 @@ class Bot(discord.Client):
             for druk, r in list(self.state["requests"].items()):
                 if r.get("state") == "held":
                     await self.generate(druk)
+
+    # --- the VPS jobs' reports (backups, their weekly test) in #bot-log
+
+    @tasks.loop(seconds=REPORTS_EVERY)
+    async def reports_loop(self):
+        if "bot-log" not in self.server["channels"]:
+            return
+        channel = self.channel("bot-log")
+        for path, text in await asyncio.to_thread(reports.waiting):
+            try:
+                await channel.send(text or path.name, allowed_mentions=discord.AllowedMentions.none())
+            except discord.HTTPException as e:
+                log.warning("report %s: %s", path.name, e)
+                return   # again at the next look
+            await asyncio.to_thread(reports.sent, path)
 
     # --- Sejmowa liga
 
