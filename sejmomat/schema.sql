@@ -373,9 +373,24 @@ CREATE TABLE raw_field (               -- every field seen in them: a new one is
     PRIMARY KEY (kind, field)
 ) WITHOUT ROWID;
 
+-- what the fetch changed (docs/dane.md, B 7) -----------------------------------------------------------------------------
+-- Every write of the fetch replaces a unit (a list, a sitting's votes, a transcript day, a print, an act); each entry of
+-- it (an MP, a vote, a question, a statement; "" for a unit kept whole) that it changes or removes is kept here as it
+-- was, and one it adds is noted with no body. An entry as of any moment: the earliest row after it, else what the tables
+-- hold now. The import from the files writes none.
+CREATE TABLE history (
+    kind TEXT NOT NULL,                -- "mps", "questions", "votings", "speeches", "print", "print_text", "act", ...
+    key TEXT NOT NULL,                 -- which unit: a sitting, "2026-12-18/72", a print's number; "" for a list
+    entry TEXT NOT NULL,               -- inside it: "130", "interpellations/12345", "statements/17"; "" for all of it
+    until TEXT NOT NULL,               -- when this version stopped being the current one (UTC)
+    body BLOB,                         -- that version (JSON or text, zlib); NULL: there was none, it was added then
+    PRIMARY KEY (kind, key, entry, until)
+) WITHOUT ROWID;
+CREATE INDEX history_until ON history (until);
+
 -- full-text search (sejmomat/search.py): each word's dictionary forms, rowid = the speech's or the print text's; the
 -- texts themselves stay in their tables ("contentless"), and the writes in database.py keep these in step
 CREATE VIRTUAL TABLE speech_search USING fts5(words, content='', contentless_delete=1, tokenize='unicode61 remove_diacritics 2');
 CREATE VIRTUAL TABLE print_search USING fts5(words, content='', contentless_delete=1, tokenize='unicode61 remove_diacritics 2');
 
-PRAGMA user_version = 4;
+PRAGMA user_version = 5;

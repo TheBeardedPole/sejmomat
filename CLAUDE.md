@@ -144,6 +144,16 @@ it and where things stand. Keep it free of personal data.
   (`tools/ci_scope.py`) passes at once; `pr-check.sh 64` builds one by hand. It builds from the data files on main
   until the switch (the VPS's database is fetched only after the stream, so it trails the published site);
   `PR_CHECK_DB` names a database. `site.sh` runs the same `checks.sh` before it uploads.
+- **What the fetch changed** (stage 5 of `docs/dane.md`, its history; 23 December 2026; tests `tests/test_history.py`):
+  every write of the fetch through `store` (a list, a sitting's votes, a transcript day, a print, an act) keeps, in the
+  table `history`, each entry it changed or removed as it was (an MP, a vote, a question, a statement; lists of records
+  split by their ids, long lists inside them too, `database._split`), and each one it added; a unit not held before is
+  one row. `store.as_of(kind, key, entry, moment)` reads an entry as it was; `SEJMOMAT_DB=… python -m sejmomat zmiany
+  [--od …] [--do …]` lists what changed (default the last 24 h), with the fields of each record that did. The import
+  from the files writes none; times to the microsecond. The parallel run writes `changes.txt` after each fetch, its
+  first line in `history.log`. On real data (23 December): a fetch of sitting 72 changed 18 entries (written
+  questions answered: `late`, `sent`), 5 KB kept; the fetch's own work barely grew. Not yet: the daily report on
+  Discord (with `site.sh`, at the switch).
 - **The database's parallel run** (`tools/vps/baza.sh`, 18 December 2026; installed by `tools/vps/baza-setup.sh` into
   `/opt/sejmomat-baza`): on the VPS, 20 minutes after each broadcast ends and once a night (2:00-6:00 UTC) around
   sittings, it fetches into `/var/lib/sejmomat/baza/sejmomat.db` and compares that with the files on `main`

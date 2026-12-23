@@ -27,7 +27,7 @@ def vps(tmp_path):
     program("bin/pgrep", f"[ ! -e {tmp_path}/broken ] || exit 2\n[ -e {tmp_path}/air ]")
     program("bin/git", "[ \"$1\" != rev-parse ] || echo abc")
     program("repo/.venv/bin/python", f'echo "$@" >> {tmp_path}/calls\ncase "$*" in\n*import_json*) touch "$2";;\n'
-                                     f'*fetch*) [ ! -e {tmp_path}/down ] || {{ echo "The read operation timed out"; exit 1; }}; sleep "${{SLOW:-0}}"; echo fetched >> {tmp_path}/calls;;\n*compare_db*) echo "1 files the same, 0 differ";;\nesac')
+                                     f'*fetch*) [ ! -e {tmp_path}/down ] || {{ echo "The read operation timed out"; exit 1; }}; sleep "${{SLOW:-0}}"; echo fetched >> {tmp_path}/calls;;\n*compare_db*) echo "1 files the same, 0 differ";;\n*zmiany*) echo "2 added, 1 changed, 0 removed";;\nesac')
     (tmp_path / "repo/requirements.txt").write_text("")
     (tmp_path / "repo/sejmomat/schema.sql").write_text("")
     program("repo/.venv/bin/pip", "exit 0")
@@ -111,3 +111,10 @@ def test_a_failed_fetch_keeps_its_log(vps):
     kept = list((vps.path / "state").glob("failed-*-fetch.log"))
     assert len(kept) == 1 and "timed out" in kept[0].read_text()
     assert kept[0].name in (vps.path / "state/history.log").read_text()
+
+
+def test_what_the_fetch_changed_is_reported(vps):
+    out = vps("now")
+    assert "[baza] changed: 2 added, 1 changed, 0 removed" in out
+    assert (vps.path / "state/changes.txt").read_text().startswith("2 added")
+    assert "fetched: 2 added, 1 changed, 0 removed" in (vps.path / "state/history.log").read_text()

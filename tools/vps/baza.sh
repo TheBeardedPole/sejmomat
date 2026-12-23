@@ -11,7 +11,8 @@
 #   baza.sh          what is due
 #   baza.sh due      only says whether something is ("stream", "night" or "no")
 #   baza.sh now      now, unless the stream is on air
-# Results in $STATE: last.txt (the latest comparison), history.log (a line per run). Set up by tools/vps/baza-setup.sh.
+# Results in $STATE: last.txt (the latest comparison), changes.txt (what the latest fetch changed, from the database's
+# history), history.log (a line per run). Set up by tools/vps/baza-setup.sh.
 set -euo pipefail
 
 REPO=${BAZA_REPO:-/opt/sejmomat-site}          # the site job's own checkout (that job is off; they share its lock)
@@ -106,8 +107,12 @@ fi
 t1=$(date +%s)
 
 log "fetching into the database"
+since=$(date -u +%FT%T)
 step env SEJMOMAT_DB="$DB" $PY -m sejmomat fetch > "$STATE/fetch.log" 2>&1 || failed "fetch (see fetch.log)" fetch.log
 grep -E "not (updated|fetched)" "$STATE/fetch.log" | sed 's/^/[baza] /' || true
+# what this fetch changed (the database's history): changes.txt, and its first line in the log
+step env SEJMOMAT_DB="$DB" $PY -m sejmomat zmiany --od "$since" > "$STATE/changes.txt" 2>&1 || failed "the changes" changes.txt
+log "changed: $(head -1 "$STATE/changes.txt")"
 t2=$(date +%s)
 
 # GitHub may have committed newer files meanwhile
@@ -119,4 +124,4 @@ touch "$STATE/done"
 rm -f "$STATE/failed"
 sed 's/^/[baza] /' "$STATE/last.txt"
 log "done: import $((t1 - t0)) s, fetch $((t2 - t1)) s, comparison $(($(date +%s) - t2)) s"
-echo "$(date -u +%FT%TZ) $why, $(git rev-parse --short HEAD): $(head -1 "$STATE/last.txt")" >> "$STATE/history.log"
+echo "$(date -u +%FT%TZ) $why, $(git rev-parse --short HEAD): $(head -1 "$STATE/last.txt"); fetched: $(head -1 "$STATE/changes.txt")" >> "$STATE/history.log"
