@@ -5,6 +5,8 @@ Description=Sejmomat: look for pull requests to check every 10 minutes
 OnActiveSec=2min
 OnBootSec=7min
 OnUnitInactiveSec=10min
+# apart from sejmomat-baza.timer, also every 10 minutes, which takes the same lock for a moment
+RandomizedDelaySec=60
 
 [Install]
 WantedBy=timers.target

@@ -69,7 +69,18 @@ step() {
   done
   wait "$pid"
 }
-failed() { touch "$STATE/failed"; log "failed: $1"; echo "$(date -u +%FT%TZ) failed: $1" >> "$STATE/history.log"; exit 1; }
+failed() {   # a failed step's log is kept (the last 20), as the next run writes over it
+  local kept
+  touch "$STATE/failed"
+  if [ -n "${2:-}" ] && [ -f "$STATE/$2" ]; then
+    kept="failed-$(date -u +%Y%m%dT%H%M)-$2"; cp "$STATE/$2" "$STATE/$kept"
+    tail -3 "$STATE/$2" | sed 's/^/[baza]   /' >&3
+    ls -t "$STATE"/failed-*.log 2>/dev/null | tail -n +21 | xargs -r rm -f
+  fi
+  log "failed: $1${kept:+ (kept as $kept)}"
+  echo "$(date -u +%FT%TZ) failed: $1${kept:+ ($kept)}" >> "$STATE/history.log"
+  exit 1
+}
 latest() { step git fetch -q origin main && git reset -q --hard origin/main; }
 
 log "starting ($why)"
@@ -87,7 +98,7 @@ schema=$(sha256sum sejmomat/schema.sql | cut -d' ' -f1)
 if [ ! -f "$DB" ] || [ "$(cat "$STATE/schema" 2>/dev/null)" != "$schema" ]; then
   log "importing the files into a new database"
   rm -f "$STATE/new.db"*
-  step $PY tools/import_json.py "$STATE/new.db" > "$STATE/import.log" 2>&1 || failed "import (see import.log)"
+  step $PY tools/import_json.py "$STATE/new.db" > "$STATE/import.log" 2>&1 || failed "import (see import.log)" import.log
   rm -f "$DB-wal" "$DB-shm" "$STATE/seen.json"
   mv "$STATE/new.db" "$DB"
   echo "$schema" > "$STATE/schema"
@@ -95,14 +106,14 @@ fi
 t1=$(date +%s)
 
 log "fetching into the database"
-step env SEJMOMAT_DB="$DB" $PY -m sejmomat fetch > "$STATE/fetch.log" 2>&1 || failed "fetch (see fetch.log)"
+step env SEJMOMAT_DB="$DB" $PY -m sejmomat fetch > "$STATE/fetch.log" 2>&1 || failed "fetch (see fetch.log)" fetch.log
 grep -E "not (updated|fetched)" "$STATE/fetch.log" | sed 's/^/[baza] /' || true
 t2=$(date +%s)
 
 # GitHub may have committed newer files meanwhile
 latest || failed "git"
 step env PYTHONPATH="$REPO" $PY "$TOOLS/compare_db.py" "$DB" --seen "$STATE/seen.json" > "$STATE/last.new" 2> "$STATE/compare.log" \
-  || failed "comparison (see compare.log)"
+  || failed "comparison (see compare.log)" compare.log
 mv "$STATE/last.new" "$STATE/last.txt"
 touch "$STATE/done"
 rm -f "$STATE/failed"

@@ -10,8 +10,9 @@ WorkingDirectory=/var/lib/sejmomat/pr
 # the token, limited to commit statuses on the repository (read by systemd as root; the file stays root's)
 EnvironmentFile=/etc/sejmomat-github-status.env
 Environment=SITE_URL=https://sejmomat.pl/
-# never with the site job or the database's parallel run: one build at a time on this machine
-ExecStart=/usr/bin/flock -n /var/lib/sejmomat/site.lock /opt/sejmomat-pr/pr-check.sh
+Environment=CHROME_PATH=/opt/sejmomat-pr/chrome
+# never with the site job or the database's parallel run: one build at a time on this machine (busy: skipped, not failed)
+ExecStart=/usr/bin/flock -n -E 0 /var/lib/sejmomat/site.lock /opt/sejmomat-pr/pr-check.sh
 # as sejmomat-site.service: the stream first, whatever happens
 CPUSchedulingPolicy=idle
 Nice=19
