@@ -7,8 +7,8 @@ After=network-online.target
 Type=oneshot
 User=sejmomat
 WorkingDirectory=/opt/sejmomat-site
-# one at a time, and never with the site job, whose checkout it uses
-ExecStart=/usr/bin/flock -n /var/lib/sejmomat/site.lock /opt/sejmomat-baza/baza.sh
+# one at a time, and never with the site job, whose checkout it uses (busy: skipped this time, not a failure)
+ExecStart=/usr/bin/flock -n -E 0 /var/lib/sejmomat/site.lock /opt/sejmomat-baza/baza.sh
 # It runs only off air, and stops if the stream starts; these limits are for what else runs here (as sejmomat-site.service)
 CPUSchedulingPolicy=idle
 Nice=19
