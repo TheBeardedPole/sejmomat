@@ -27,7 +27,7 @@ def vps(tmp_path):
     program("bin/pgrep", f"[ ! -e {tmp_path}/broken ] || exit 2\n[ -e {tmp_path}/air ]")
     program("bin/git", "[ \"$1\" != rev-parse ] || echo abc")
     program("repo/.venv/bin/python", f'echo "$@" >> {tmp_path}/calls\ncase "$*" in\n*import_json*) touch "$2";;\n'
-                                     f'*fetch*) sleep "${{SLOW:-0}}"; echo fetched >> {tmp_path}/calls;;\n*compare_db*) echo "1 files the same, 0 differ";;\nesac')
+                                     f'*fetch*) [ ! -e {tmp_path}/down ] || {{ echo "The read operation timed out"; exit 1; }}; sleep "${{SLOW:-0}}"; echo fetched >> {tmp_path}/calls;;\n*compare_db*) echo "1 files the same, 0 differ";;\nesac')
     (tmp_path / "repo/requirements.txt").write_text("")
     (tmp_path / "repo/sejmomat/schema.sql").write_text("")
     program("repo/.venv/bin/pip", "exit 0")
@@ -102,3 +102,12 @@ def test_what_differs():
     assert f("x.json", '{"v": [1, 2]}', '{"v": [1]}') == "v: 2 in the file, 1 in the database; 1 only in the file, 0 only in the database"
     assert f("x.json", '[1, 2]', '[2, 1]') == "only the order"
     assert f("x.txt", "abc", "ab") == "3 characters in the file, 2 in the database"
+
+
+def test_a_failed_fetch_keeps_its_log(vps):
+    (vps.path / "down").touch()
+    out = vps("now")
+    assert "The read operation timed out" in out and "kept as failed-" in out
+    kept = list((vps.path / "state").glob("failed-*-fetch.log"))
+    assert len(kept) == 1 and "timed out" in kept[0].read_text()
+    assert kept[0].name in (vps.path / "state/history.log").read_text()
