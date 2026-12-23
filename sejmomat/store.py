@@ -57,11 +57,16 @@ def _write_json(path, obj):
 
 
 def _write_db(write, *args):
-    """One write in one transaction. Notes when the data last changed (a write that changes nothing returns False)."""
+    """One write in one transaction. Notes when the data last changed (a write that changes nothing returns False), and
+    keeps what it changed (database.keep_history)."""
     con = database.writer(DATABASE)
     with database.transaction(con):
+        before = database.unit(con, write, args)
         if write(con, *args) is not False:
-            database.set_meta(con, "changed", now())
+            # to the microsecond: one entry may change twice in a second, and each version must stay apart
+            at = datetime.now(timezone.utc).isoformat(timespec="microseconds")
+            if before is None or any(database.keep_history(con, before, database.unit(con, write, args), at).values()):
+                database.set_meta(con, "changed", now())
 
 
 # ------------------------------------------------------------------ for the fetch
@@ -189,6 +194,20 @@ def search(query, prints=False, limit=20, **filters):
     if not DATABASE:
         raise RuntimeError("search needs the database: set SEJMOMAT_DB")
     return database.search(_db(), searching.match(query), "print" if prints else "speech", limit, **filters)
+
+
+def changes(since, until="9999"):
+    """What the fetch changed between two moments (UTC, ISO): a few lines (database.report). Only in the database."""
+    if not DATABASE:
+        raise RuntimeError("the history is kept only in the database: set SEJMOMAT_DB")
+    return database.report(_db(), since, until)
+
+
+def as_of(kind, key, entry, at):
+    """An entry as it was at a moment (database.as_of): JSON or text, None if there was none."""
+    if not DATABASE:
+        raise RuntimeError("the history is kept only in the database: set SEJMOMAT_DB")
+    return database.as_of(_db(), kind, key, entry, at)
 
 
 def search_count(query, prints=False, **filters):

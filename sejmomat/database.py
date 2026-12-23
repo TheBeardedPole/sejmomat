@@ -24,7 +24,7 @@ from pathlib import Path
 from . import search as searching
 from .config import TERM
 
-VERSION = 4
+VERSION = 5
 SCHEMA = Path(__file__).with_name("schema.sql")
 
 
@@ -722,3 +722,168 @@ def export(con):
     scanned = get_meta(con, "acts_scanned")
     if scanned is not None:
         yield "acts/_scanned.txt", scanned
+
+
+# ------------------------------------------------------------------ what the fetch changed (table history)
+
+ID_FIELDS = ("id", "number", "code", "num", "votingNumber")
+SPLIT_FROM = 20   # a list of records this long in a list is kept entry by entry ("interpellations/123")
+
+
+def _ident(item):
+    if isinstance(item, dict) and item.get("number") == 0 and item.get("dates"):
+        return f"0/{item['dates'][0]}"   # a sitting only planned (the calendar's number 0), by its first day
+    return next((str(item[f]) for f in ID_FIELDS if isinstance(item, dict) and item.get(f) is not None), None)
+
+
+def _split(value, at=""):
+    """{entry: JSON} of a unit: a dict by its keys, a list of records by their ids, a long one inside them likewise."""
+    out = {}
+    if isinstance(value, dict):
+        items = value.items()
+    elif isinstance(value, list) and value and all(_ident(v) is not None for v in value) \
+            and len({_ident(v) for v in value}) == len(value):
+        items = ((_ident(v), v) for v in value)
+    else:
+        return {at: json.dumps(value, ensure_ascii=False, sort_keys=True)}
+    for k, v in items:
+        name = f"{at}/{k}" if at else str(k)
+        if at == "" and isinstance(v, list) and len(v) >= SPLIT_FROM and all(_ident(x) is not None for x in v) \
+                and len({_ident(x) for x in v}) == len(v):
+            out.update(_split(v, name))
+        else:
+            out[name] = json.dumps(v, ensure_ascii=False, sort_keys=True)
+    return out
+
+
+def unit(con, write, args):
+    """(kind, key, {entry: version}) of what a write replaces, as held now; None for writes with no history."""
+    name = write.__name__
+    if name == "write_document":
+        return args[0], "", _split(document(con, args[0])) if document(con, args[0]) is not None else {}
+    if name == "write_sitting":
+        s = args[0]["sitting"]
+        old = sittings(con, s)
+        return "votings", str(s), _split(old[0]["votings"]) if old else {}
+    if name == "write_speech_day":
+        d = args[0]
+        old = speech_day(con, d["date"], d["sitting"])
+        if old is None:
+            return "speeches", f"{d['date']}/{d['sitting']}", {}
+        rest = {k: v for k, v in old.items() if k != "statements"}
+        return "speeches", f"{d['date']}/{d['sitting']}", {**_split(rest), **_split(old["statements"], "statements")}
+    if name in ("write_print", "write_print_text", "write_print_docx"):
+        read = {"write_print": print_meta, "write_print_text": print_text, "write_print_docx": print_docx}[name]
+        old = read(con, args[0])
+        whole = old if isinstance(old, str) or old is None else json.dumps(old, ensure_ascii=False, sort_keys=True)
+        return name[6:], str(args[0]), {} if whole is None else {"": whole}
+    if name == "write_missing_prints":
+        return "missing_prints", "", {"": json.dumps(missing_prints(con))}
+    if name == "write_passed":
+        root = args[0]["process"]
+        meta, text = passed_meta(con, root), passed_text(con, root)
+        return "passed", str(root), {k: v for k, v in (("meta", meta and json.dumps(meta, sort_keys=True)),
+                                                        ("text", text)) if v is not None}
+    if name == "write_act":
+        meta = act_meta(con, args[0])
+        text = act_text(con, args[0]) if args[0] in act_ids(con) else None
+        return "act", args[0], {k: v for k, v in (("meta", meta and json.dumps(meta, sort_keys=True)),
+                                                   ("text", text)) if v is not None}
+    return None
+
+
+def keep_history(con, before, after, now):
+    """Notes what a write changed: the old version of each entry it changed or removed, and each one it added.
+    Returns {"added", "changed", "removed"} counts."""
+    kind, key, old = before
+    new = after[2]
+    rows, count = [], {"added": 0, "changed": 0, "removed": 0}
+    if not old and new:   # a unit not held before (a new sitting): one row for all of it
+        con.execute("INSERT OR REPLACE INTO history VALUES (?, ?, '', ?, NULL)", (kind, key, now))
+        count["added"] = len(new)
+        return count
+    for entry in old.keys() | new.keys():
+        was, now_is = old.get(entry), new.get(entry)
+        if was == now_is:
+            continue
+        count["added" if was is None else "removed" if now_is is None else "changed"] += 1
+        rows.append((kind, key, entry, now, None if was is None else zlib.compress(was.encode())))
+    con.executemany("INSERT OR REPLACE INTO history VALUES (?, ?, ?, ?, ?)", rows)
+    return count
+
+
+def as_of(con, kind, key, entry, at):
+    """An entry as it was at a moment (UTC, ISO): the text, or None if there was none then (or it is not held)."""
+    if entry and con.execute("SELECT 1 FROM history WHERE kind = ? AND key = ? AND entry = '' AND body IS NULL AND "
+                             "until > ?", (kind, str(key), at)).fetchone():
+        return None   # the whole unit came later
+    row = con.execute("SELECT body FROM history WHERE kind = ? AND key = ? AND entry = ? AND until > ? ORDER BY until "
+                      "LIMIT 1", (kind, str(key), entry, at)).fetchone()
+    if row is not None:
+        return None if row[0] is None else zlib.decompress(row[0]).decode()
+    return unit_entry(con, kind, key, entry)
+
+
+def unit_entry(con, kind, key, entry):
+    """An entry as held now."""
+    write = {"votings": write_sitting, "speeches": write_speech_day, "print": write_print, "print_text": write_print_text,
+             "print_docx": write_print_docx, "missing_prints": write_missing_prints, "passed": write_passed,
+             "act": write_act}.get(kind, write_document)
+    if write is write_document:
+        args = (kind,)
+    elif kind == "votings":
+        args = ({"sitting": int(key)},)
+    elif kind == "speeches":
+        date, sitting = key.split("/")
+        args = ({"date": date, "sitting": int(sitting)},)
+    elif kind == "passed":
+        args = ({"process": key},)
+    else:
+        args = (key,)
+    return unit(con, write, args)[2].get(entry)
+
+
+def changes(con, since, until):
+    """What the fetch changed between two moments: [(kind, key, entry, until, "added"/"changed"/"removed", fields)],
+    oldest first; `fields`: the top-level fields of a record that changed."""
+    out = []
+    for kind, key, entry, at, body in con.execute(
+            "SELECT kind, key, entry, until, body FROM history WHERE until >= ? AND until < ? ORDER BY until, kind, key, "
+            "entry", (since, until)):
+        newer = con.execute("SELECT body FROM history WHERE kind = ? AND key = ? AND entry = ? AND until > ? ORDER BY "
+                            "until LIMIT 1", (kind, key, entry, at)).fetchone()
+        after = (None if newer[0] is None else zlib.decompress(newer[0]).decode()) if newer \
+            else unit_entry(con, kind, key, entry)
+        before = None if body is None else zlib.decompress(body).decode()
+        if body is None and entry == "" and after is None:   # a unit added whole: its entries are its record
+            after = "{}"
+        what = "added" if before is None else "removed" if after is None else "changed"
+        fields = []
+        if what == "changed":
+            try:
+                a, b = json.loads(before), json.loads(after)
+            except ValueError:
+                a = b = None
+            if isinstance(a, dict) and isinstance(b, dict):
+                fields = sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k) or (k in a) != (k in b))
+        out.append((kind, key, entry, at, what, fields))
+    return out
+
+
+def report(con, since, until, most=8):
+    """What the fetch changed between two moments, in a few lines: per kind and unit, the entries added, changed (with
+    the fields) and removed."""
+    groups, total = {}, {"added": 0, "changed": 0, "removed": 0}
+    for kind, key, entry, _, what, fields in changes(con, since, until):
+        total[what] += 1
+        groups.setdefault((kind, key), {}).setdefault(what, []).append(
+            (entry or "whole") + (f" ({', '.join(fields)})" if fields else ""))
+    lines = [f"{total['added']} added, {total['changed']} changed, {total['removed']} removed"]
+    for (kind, key), whats in sorted(groups.items()):
+        parts = []
+        for what in ("added", "changed", "removed"):
+            items = list(dict.fromkeys(whats.get(what, [])))
+            if items:
+                parts.append(f"{what} " + ", ".join(items[:most]) + (f" and {len(items) - most} more" if len(items) > most else ""))
+        lines.append(f"{kind}{' ' + key if key else ''}: " + "; ".join(parts))
+    return lines
