@@ -439,7 +439,8 @@ Each stage leaves the site working and is checked before the next.
    *Parallel run:* `tools/vps/baza.sh` on the stream's VPS, a job of its own (`site.sh` would also commit and upload).
    *Third part:* fetching by period, the limited first fetch, the API's raw records kept (7).
    Left: `--term` (with the terms plan: the data's lists and the code assume one term), the full-text index, the person
-   table (with the terms plan), the stream.
+   table (with the terms plan). *The stream* reads through the data layer (21 December 2026); it is pointed at the
+   database at the switch, as the VPS's parallel database is not fetched while the stream is on air.
 4. **Sample dataset and tests** (4): tests and the pull requests' site job on the sample, the full checks in
    `site.sh`, the real-data checks of pull requests on the VPS (7).
 5. **The switch**, once the parallel run has matched for two sitting weeks: `update.yml` retired, the social posting

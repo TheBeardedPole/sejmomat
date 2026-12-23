@@ -55,6 +55,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from sejmomat import model  # noqa: E402
+from sejmomat import store  # noqa: E402  (the Sejm's data: the files, or the database SEJMOMAT_DB names)
 from sejmomat.model import link_amendments  # noqa: E402  (what an amendment changes, as on vote pages)
 from live_overlay import H, W, Overlay  # noqa: E402
 from live_speaker import BAND, PRESIDIUM, Recogniser, load_mps, read  # noqa: E402
@@ -113,16 +114,15 @@ def plenary(day):
 
 
 def day_statements(day):
-    """Every statement of that day (data/speeches; two files when it belongs to two sittings)."""
-    return [x for path in sorted((ROOT / "data" / "speeches").glob(f"{day}*.json"))
-            for x in json.loads(path.read_text(encoding="utf-8"))["statements"]]
+    """Every statement of that day (two transcripts when it belongs to two sittings)."""
+    return [x for d in store.speech_days_on(day) for x in d["statements"]]
 
 
 def load_transcript(day):
     """[{start, end, mp}] of the MPs' spoken speeches that day (data/speeches), longer than 15 s."""
     statements, out = day_statements(day), []
     if not statements:
-        sys.exit(f"No transcript for {day} in data/speeches.")
+        sys.exit(f"No transcript for {day}.")
     for x in statements:
         if x.get("mp") and x.get("function") == "Poseł" and not x.get("unspoken") and x.get("start") and x.get("end"):
             start, end = (datetime.fromisoformat(x[k]).replace(tzinfo=WARSAW) for k in ("start", "end"))
@@ -147,8 +147,8 @@ def clubs_on(day):
     """{MP id: club} on a day: as in that day's last vote (or the last one before it); every
     vote lists every MP under their club, absent ones too."""
     last = None
-    for f in sorted((ROOT / "data" / "votings").glob("*.json"), key=lambda f: int(f.stem)):
-        for v in json.loads(f.read_text(encoding="utf-8"))["votings"]:
+    for sitting in store.sittings():
+        for v in sitting["votings"]:
             if v["date"][:10] <= day and (not last or v["date"] > last["date"]):
                 last = v
     if not last:
@@ -252,10 +252,10 @@ def load_gov_parties():
 
 def sitting_day(n, when):
     """", dzień 2" for the day of a sitting of several days that `when` falls on (by the sitting's
-    dates in data/proceedings.json; a day running past midnight counts with the one it began),
+    dates in the Sejm's calendar; a day running past midnight counts with the one it began),
     else ""."""
     try:
-        data = json.loads((ROOT / "data" / "proceedings.json").read_text(encoding="utf-8"))
+        data = store.document("proceedings", [])
         items = data if isinstance(data, list) else data.get("proceedings", data)
         items = items if isinstance(items, list) else list(items.values())
         dates = next((p.get("dates") or [] for p in items if isinstance(p, dict) and str(p.get("number")) == str(n)), [])
@@ -367,9 +367,8 @@ def variant(url, quality):
 
 
 def districts():
-    """{MP id: "Okręg nr 5 (Toruń)"}: the constituency each MP was elected in (data/mps.json)."""
-    path = ROOT / "data" / "mps.json"
-    rows = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    """{MP id: "Okręg nr 5 (Toruń)"}: the constituency each MP was elected in."""
+    rows = store.document("mps", [])
     return {m["id"]: f"Okręg nr {m['districtNum']} ({m['districtName']})" for m in rows
             if m.get("districtNum") and m.get("districtName")}
 
@@ -984,7 +983,7 @@ def main():
     ap.add_argument("--demo", action="store_true", help="for a demo recording: a card every 13 s, the liveliest ones first, no cards about the site")
     ap.add_argument("--no-speakers", action="store_true", help="no speaker recognition (needs tesseract with Polish)")
     ap.add_argument("--no-lookahead", action="store_true", help="read the name caption from the picture itself, not a second reading of the stream ahead of it")
-    ap.add_argument("--transcript", action="store_true", help="replay: who speaks from the day's transcript (data/speeches), not the screen")
+    ap.add_argument("--transcript", action="store_true", help="replay: who speaks from the day's transcript, not the screen")
     ap.add_argument("--fast", action="store_true", help="to a file: as fast as the computer can, not in real time")
     ap.add_argument("--announce", action="store_true", help="a replay to the platform: tell the site it is on air too (live streams always do, with SEJMOMAT_LIVE_KEY set)")
     ap.add_argument("--no-chat", action="store_true", help="no vote links in the YouTube chat (tools/live_chat.py)")

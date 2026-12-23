@@ -5,14 +5,17 @@ import json
 import textwrap
 from pathlib import Path
 
+from sejmomat import store
+
 ROOT = Path(__file__).resolve().parent.parent
 NOTE = "streszczenie AI: napisał model językowy na podstawie druku projektu, bez ludzkiej weryfikacji"
 
 
 class Summaries:
     """{root print: summary}, found from any print of the bill: the print itself, a committee
-    report's process print (data/prints/N.json "processPrint"), or a bill considered jointly
-    (data/processes.json "prints"; the site keys a joint bill by one of them)."""
+    report's process print (its record's "processPrint"), or a bill considered jointly (the process's "prints"; the
+    site keys a joint bill by one of them). Prints and processes come through sejmomat/store.py: the files, or the
+    database SEJMOMAT_DB names; the summaries are ours, a file in `root`."""
 
     def __init__(self, root=ROOT):
         self.root = Path(root)
@@ -27,8 +30,8 @@ class Summaries:
         by_root = {k: v for k, v in got.items() if v.get("summary") and not v.get("insufficient")}
         alias = {}
         try:
-            procs = json.loads((self.root / "data" / "processes.json").read_text(encoding="utf-8"))
-        except (OSError, ValueError):
+            procs = store.document("processes", {})
+        except Exception:   # the stream goes on without the joint bills
             procs = {}
         for num, p in procs.items():
             group = [num] + [str(x) for x in p.get("prints") or []]
@@ -41,8 +44,8 @@ class Summaries:
 
     def _process_prints(self, num):
         try:
-            meta = json.loads((self.root / "data" / "prints" / f"{num}.json").read_text(encoding="utf-8"))
-        except (OSError, ValueError):
+            meta = store.print_meta(str(num)) or {}
+        except Exception:
             return []
         return [str(x) for x in meta.get("processPrint") or []]
 

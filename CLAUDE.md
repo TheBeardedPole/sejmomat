@@ -83,7 +83,9 @@ it and where things stand. Keep it free of personal data.
   its functions, never by a path in `data/`; new code does the same, adding a function there if it needs one. It uses
   the files, or the SQLite database that `SEJMOMAT_DB` names (next point). What we write or collected by hand
   (`data/ai/`, Kompas, tags, parties, interests, seating, schools, survey, election, geo, districts, social) is read
-  where it is used. The stream's tools still read the files.
+  where it is used. The stream (`tools/livestream.py`, `tools/live_ai.py`) reads the Sejm's data through it too (21
+  December 2026: a replay with the database gave the same picture as with the files, `tests/test_stream_store.py`); the
+  VPS's stream still reads the files, as nothing keeps a database fresh there during a sitting until the switch (stage 5).
 - **The database** (stage 3 of `docs/dane.md`, first part, 18 December 2026; not used by the live site yet):
   `python tools/import_json.py cache/sejmomat.db` moves the fetched data from `data/` into a new SQLite file (20 s,
   1.1 GB) and gives it that name only after counting every kind and writing every file back to compare; `--check`

@@ -4,6 +4,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import live_ai  # noqa: E402
+import pytest  # noqa: E402
+
+from sejmomat import store  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def files(tmp_path, monkeypatch):
+    """Prints and processes through the store: here the files of `make`."""
+    monkeypatch.setattr(store, "DATA", tmp_path / "data")
+    monkeypatch.setattr(store, "DATABASE", "")
 
 
 def make(tmp):
