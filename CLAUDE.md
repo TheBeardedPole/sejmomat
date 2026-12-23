@@ -161,7 +161,8 @@ it and where things stand. Keep it free of personal data.
   `--delete` never reaches it), the last 7 days and the first of each month for 12 months kept, at most
   `BACKUP_LIMIT_MB` (3500). Once a week the latest is downloaded, checked whole (`integrity_check`), and the site built
   from it in a checkout of main and checked (`check_site.py`, `check_data.py`; `--against` the published site only from
-  the switch, `RESTORE_AGAINST`). Failures, and each week's test, go to `/var/lib/sejmomat/reports/` for the Discord bot.
+  the switch, `RESTORE_AGAINST`). Failures, and each week's test, go to `/var/lib/sejmomat/reports/`; the Discord bot
+  posts each file there to #bot-log once (`tools/discord/reports.py`, every 5 minutes) and moves it to `sent/`.
   `check_data.py` reads the votes through the data layer, so it checks a build from the database too.
 - **The database's parallel run** (`tools/vps/baza.sh`, 18 December 2026; installed by `tools/vps/baza-setup.sh` into
   `/opt/sejmomat-baza`): on the VPS, 20 minutes after each broadcast ends and once a night (2:00-6:00 UTC) around
