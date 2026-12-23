@@ -11,8 +11,9 @@
 #   site.sh            what is due: fetch on the sitting-day schedule, build if anything changed
 #   site.sh rebuild    build and upload now, no fetch (as the workflow's "fetch" off)
 #   site.sh fetch      fetch now, then build and upload
-# Before anything is uploaded, tools/check_data.py checks the build: the data holds together, and nothing readers
-# see now on the published site disappears or changes sharply (as update.yml does). A build that fails it is not
+# Before anything is uploaded, tools/vps/checks.sh checks the build: every link and file, the data holds together and
+# nothing readers see now on the published site disappears or changes sharply (tools/check_data.py, as update.yml
+# does), the vote rule on every vote, a page of every kind in Chrome (as tests.yml's site job). A build that fails it is not
 # uploaded, and its commit is not built again; the next commit is. A large change that is real (a club splitting):
 #   sudo -u sejmomat touch /var/lib/sejmomat/site/skip-data-check   (the next run skips the comparison, once)
 # Settings in /etc/sejmomat-site.env (see tools/vps/site-setup.sh).
@@ -36,7 +37,7 @@ git reset -q --hard "origin/$BRANCH"   # this checkout is the job's own: data it
 req=$(sha256sum requirements.txt | cut -d' ' -f1)
 if [ "$(cat "$STATE/requirements" 2>/dev/null)" != "$req" ]; then
   log "installing requirements"
-  .venv/bin/pip install -q -r requirements.txt
+  .venv/bin/pip install -q -r requirements.txt pytest
   echo "$req" > "$STATE/requirements"
 fi
 PY=.venv/bin/python
@@ -100,9 +101,10 @@ if [ -f "$STATE/skip-data-check" ]; then
   against=()
   rm -f "$STATE/skip-data-check"
 fi
-if ! $PY tools/check_data.py site "${against[@]}" 2>&1 | sed 's/^/[site] /'; then
+# all of what tests.yml's site job checks, and the vote rule on every vote (tools/vps/checks.sh)
+if ! PY=$PY bash tools/vps/checks.sh site "${against[@]}" 2>&1 | sed 's/^/[site] /'; then
   echo "$head" > "$STATE/check-failed"
-  log "data check failed: $head not uploaded"
+  log "checks failed: $head not uploaded"
   exit 1
 fi
 rm -f "$STATE/check-failed"
