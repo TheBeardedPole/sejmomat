@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from conftest import SAMPLE
 from sejmomat import votes
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,7 +44,7 @@ def test_links():
 
 def term_votes():
     out = []
-    for f in sorted((ROOT / "data" / "votings").glob("*.json")):
+    for f in sorted((SAMPLE / "votings").glob("*.json")):
         out += [{k: v.get(k) for k in ("yes", "no", "abstain", "majorityType", "majorityVotes")}
                 for v in json.loads(f.read_text(encoding="utf-8"))["votings"]]
     return out
@@ -66,4 +67,4 @@ console.log(JSON.stringify({codes: V.CODES, api: V.API_CODE,
     want = [[votes.passed(v), votes.margin(v["yes"], v["no"], v["abstain"] or 0, v["majorityType"], v["majorityVotes"] or 0)]
             for v in cases]
     assert got == want
-    assert len(cases) > 5000
+    assert len(cases) > 300   # the sample has 369 votes; SEJMOMAT_DATA=data, the whole term

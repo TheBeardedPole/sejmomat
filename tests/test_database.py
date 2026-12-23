@@ -100,7 +100,6 @@ def test_everything_comes_back(data, moved, tmp_path):
 
 def test_the_store_reads_the_same_from_both(data, moved, monkeypatch):
     monkeypatch.setattr(store, "DATA", data)
-    monkeypatch.setattr(store, "ACTS", data / "acts")
 
     def everything():
         out = [store.document(n) for n in store.DOCUMENTS] + [store.sittings(), store.speech_days(), store.print_numbers()]

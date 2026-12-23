@@ -80,7 +80,6 @@ def both(monkeypatch, tmp_path, sejm):
     data = write(tmp_path / "data", content)
     assert import_json.main([str(tmp_path / "s.db"), "--data", str(data)]) == 0
     monkeypatch.setattr(store, "DATA", data)
-    monkeypatch.setattr(store, "ACTS", data / "acts")
 
     def run(f):
         monkeypatch.setattr(store, "DATABASE", "")

@@ -50,7 +50,8 @@ def facts(ctx, today=None):
     today = today or date.today()
     out = []
     mps = [r for r in ctx["mp_rows"] if r["mp"].get("active")]
-    steady = [r for r in mps if r["eligible"] >= 1000]
+    # MPs who could cast 1,000 votes (half the votes, on fewer: the sample the pull requests' build uses)
+    steady = [r for r in mps if r["eligible"] >= min(1000, max(r["eligible"] for r in mps) // 2)]
     who = lambda r: f"{r['mp']['firstLastName']} ({r['mp'].get('club') or 'niez.'})"
 
     r = max(mps, key=_speeches)

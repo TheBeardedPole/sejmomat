@@ -60,13 +60,15 @@ def read(site, name):
     return json.loads((site / "api" / "v1" / name).read_text(encoding="utf-8"))
 
 
-def check_site(site, per_sitting):
-    """Part 2, on the built site's api/v1."""
+def check_site(site, per_sitting, whole=True):
+    """Part 2, on the built site's api/v1. `whole`: the data is the whole term, not a sample (SEJMOMAT_DATA)."""
     problems = []
     sittings = read(site, "sittings.json")
     numbers = [x["sitting"] for x in sittings]
-    if numbers != list(range(1, len(numbers) + 1)):
+    if whole and numbers != list(range(1, len(numbers) + 1)):
         problems.append(f"sittings.json: sittings not numbered 1-{len(numbers)} in order")
+    elif not whole and numbers != sorted(per_sitting):
+        problems.append("sittings.json: not the sample's sittings in order")
     for x in sittings:
         s = x["sitting"]
         files = len(list((site / "api" / "v1" / "votes" / str(s)).glob("*.json")))
@@ -136,13 +138,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("site", nargs="?", default="site")
     ap.add_argument("--against", help="the published site's root, to compare with (update.yml: SITE_URL)")
-    ap.add_argument("--data", default=str(ROOT / "data"))
+    ap.add_argument("--data", help="the fetched files (default: what the data layer reads, data/ or SEJMOMAT_DATA)")
     args = ap.parse_args()
     site = Path(args.site)
     if not (site / "api" / "v1" / "sittings.json").is_file():
         sys.exit(f"{site}: no built site here (python -m sejmomat build)")
-    problems, per_sitting = check_votes(Path(args.data))
-    problems += check_site(site, per_sitting)
+    sys.path.insert(0, str(ROOT))
+    from sejmomat import store
+    if args.data:
+        store.DATA = Path(args.data)
+    problems, per_sitting = check_votes(store.DATA)
+    problems += check_site(site, per_sitting, whole=not store.is_sample())
     if args.against:
         problems += compare(site, args.against)
     if problems:

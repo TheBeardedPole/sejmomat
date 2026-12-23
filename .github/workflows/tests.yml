@@ -48,6 +48,16 @@ jobs:
       - name: Type check of the browser scripts
         run: npx --yes -p typescript@5 tsc -p .
 
+      # The site built from the sample of the Sejm's data (tests/sample, docs/dane.md B 4), with the checks the site
+      # job runs on the whole term: about 30 s. Keeps the sample able to build the site, as the whole term leaves git.
+      - name: The site from the sample
+        env:
+          SEJMOMAT_DATA: tests/sample/data
+        run: |
+          python -m sejmomat build
+          python tools/check_site.py site
+          python tools/check_data.py site
+
   # The whole site built as update.yml builds it (without fetching), then tools/check_site.py: every link and file
   # on every page points at something the build wrote; tools/check_data.py: the data holds together (update.yml also
   # compares it with the published site); tools/check_pages.js: a page of every kind opened in Chrome without script

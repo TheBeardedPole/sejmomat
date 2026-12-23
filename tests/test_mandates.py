@@ -2,7 +2,7 @@ import json
 import unittest
 
 from sejmomat import mandates
-from sejmomat.config import DATA
+from conftest import SAMPLE
 
 
 class Seats(unittest.TestCase):
@@ -11,7 +11,7 @@ class Seats(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.mps = json.loads((DATA / "mps.json").read_text(encoding="utf-8"))
+        cls.mps = json.loads((SAMPLE / "mps.json").read_text(encoding="utf-8"))
         cls.name = {m["id"]: m["firstLastName"] for m in cls.mps}
         cls.pairs = {cls.name[new]: cls.name[old] for new, old in mandates.pairs(cls.mps).items()}
 

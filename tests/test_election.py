@@ -2,6 +2,7 @@ import json
 import unittest
 from collections import Counter
 
+from conftest import SAMPLE
 from sejmomat import election
 from sejmomat.config import DATA
 
@@ -54,7 +55,7 @@ class Result2023(unittest.TestCase):
         self.assertEqual(dict(total), {"PiS": 194, "KO": 157, "TD": 65, "NL": 26, "Konf": 18})
 
     def test_every_mp_with_votes_is_found(self):
-        mps = json.loads((DATA / "mps.json").read_text(encoding="utf-8"))
+        mps = json.loads((SAMPLE / "mps.json").read_text(encoding="utf-8"))
         figures = election.figures(mps)
         for m in mps:
             if m.get("numberOfVotes"):
@@ -64,7 +65,7 @@ class Result2023(unittest.TestCase):
 
 
     def test_districts(self):
-        mps = json.loads((DATA / "mps.json").read_text(encoding="utf-8"))
+        mps = json.loads((SAMPLE / "mps.json").read_text(encoding="utf-8"))
         ds = election.districts(mps)
         self.assertEqual([d["num"] for d in ds], list(range(1, 42)))
         cands = [c for d in ds for l in d["lists"] for c in l["candidates"]]

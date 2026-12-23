@@ -445,6 +445,9 @@ Each stage leaves the site working and is checked before the next.
    database at the switch, as the VPS's parallel database is not fetched while the stream is on air.
 4. **Sample dataset and tests** (4): tests and the pull requests' site job on the sample, the full checks in
    `site.sh`, the real-data checks of pull requests on the VPS (7).
+   *First part done 23 December 2026:* `tests/sample/` (sittings 71 and 72, the Kompas's votes; 7 MB), the tests on
+   it, the test job building the site from it with the link and data checks (`SEJMOMAT_DATA`). *Second part:* the
+   full checks in `site.sh`, the real-data checks of pull requests on the VPS; then the site job builds the sample only.
 5. **The switch**, once the parallel run has matched for two sitting weeks: `update.yml` retired, the social posting
    on the VPS, the history tables, daily report, backups and their weekly restore test running, the emergency update
    tried once; later, the fetched files removed from `data/` and added to `.gitignore`, the last commit with them

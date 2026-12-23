@@ -19,13 +19,22 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import database, search as searching
-from .config import ACTS, DATA
+from . import config
 
 DATABASE = os.environ.get("SEJMOMAT_DB", "").strip()   # unset: the files
+# The folder of the fetched files: data/, or another holding the same layout (SEJMOMAT_DATA; tests/sample/data, the
+# sample the pull requests' build uses, docs/dane.md B 4). What is kept by hand is always read from data/.
+DATA = Path(os.environ.get("SEJMOMAT_DATA", "").strip() or config.DATA)
 
 # The kinds kept as one document each, by name: data/<name>.json.
 DOCUMENTS = ("mps", "clubs", "committees", "past_terms", "rcl", "consultations", "committee_sittings", "processes",
              "vetoes", "proceedings", "questions")
+
+
+def is_sample():
+    """Whether the files are the sample (tools/sample_data.py marks it): a part of the term, so what we keep by hand
+    may ask about votes it does not hold."""
+    return not DATABASE and (DATA / "_sample.json").exists()
 
 
 def _db():
@@ -322,7 +331,7 @@ def passed_roots():
 # ------------------------------------------------------------------ acts in force (ELI)
 
 def _act_base(eli_id):
-    return ACTS / eli_id.replace("/", "-")
+    return DATA / "acts" / eli_id.replace("/", "-")
 
 
 def act_text(eli_id):
@@ -364,7 +373,7 @@ def act_ids():
     """The acts whose text is stored."""
     if DATABASE:
         return database.act_ids(_db())
-    return sorted(p.stem.replace("-", "/") for p in ACTS.glob("*.txt") if not p.name.startswith("_"))
+    return sorted(p.stem.replace("-", "/") for p in (DATA / "acts").glob("*.txt") if not p.name.startswith("_"))
 
 
 def acts_scanned():
@@ -372,7 +381,7 @@ def acts_scanned():
     if DATABASE:
         got = database.get_meta(_db(), "acts_scanned")
     else:
-        path = ACTS / "_scanned.txt"
+        path = DATA / "acts" / "_scanned.txt"
         got = path.read_text() if path.exists() else None
     return got.strip() if got is not None else None
 
@@ -383,7 +392,7 @@ def write_acts_scanned(state):
         with database.transaction(con):
             database.set_meta(con, "acts_scanned", state + "\n")
         return
-    _write_text(ACTS / "_scanned.txt", state + "\n")
+    _write_text(DATA / "acts" / "_scanned.txt", state + "\n")
 
 
 def fingerprint():

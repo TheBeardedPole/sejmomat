@@ -22,6 +22,7 @@ import re
 from collections import Counter
 
 
+from . import store
 from .config import DATA
 from .i18n import polish_key
 from .refs import prints_in_title
@@ -303,6 +304,7 @@ def build(ctx, places=None, district_names=None, population=None):
     if not questions:
         return None
     by_id = ctx["by_id"]
+    sample = store.is_sample()
     active = {r["mp"]["id"]: r["mp"] for r in ctx["mp_rows"] if r["mp"].get("active")}
     ai = {root: b.get("ai") for root, b in ctx["bill_by_root"].items()}
     explain = explanations()
@@ -312,6 +314,8 @@ def build(ctx, places=None, district_names=None, population=None):
     for q in questions:
         s, n = q["id"].split("-")
         v = by_id.get((int(s), int(n)))
+        if not v and sample:
+            continue   # the sample (tests/sample) lacks a vote asked since it was made
         if not v:
             raise SystemExit(f"kompas: no vote {q['id']} (data/kompas.json)")
         item, pos = _question(v, q["id"], q["tier"], q["q"], q["short"], q.get("by"), q.get("note"), ai, explain.get(q["id"]))
@@ -326,11 +330,13 @@ def build(ctx, places=None, district_names=None, population=None):
     for doc in sittings():
         ids = []
         for q in doc["questions"]:
+            s, n = q["id"].split("-")
+            v = by_id.get((int(s), int(n)))
+            if not v and sample and q["id"] not in have:
+                continue
             ids.append(q["id"])
             if q["id"] in have:
                 continue
-            s, n = q["id"].split("-")
-            v = by_id.get((int(s), int(n)))
             if not v:
                 raise SystemExit(f"kompas: no vote {q['id']} (data/kompas_sittings/{doc['sitting']}.json)")
             item, pos = _question(v, q["id"], doc["sitting"], q["q"], q["short"], q.get("by"), None, ai, q.get("explain"))
@@ -340,7 +346,8 @@ def build(ctx, places=None, district_names=None, population=None):
             have.add(q["id"])
             qs.append(item)
             ballots.append(pos)
-        sets.append({"sitting": doc["sitting"], "dates": doc.get("dates") or [], "ids": ids})
+        if ids:
+            sets.append({"sitting": doc["sitting"], "dates": doc.get("dates") or [], "ids": ids})
 
     tiers = dict(TIER_SIZES)
     tiers.update({d["sitting"]: len(d["ids"]) for d in sets})

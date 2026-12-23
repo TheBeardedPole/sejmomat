@@ -1,0 +1,1612 @@
+Druk nr 3468
+
+SEJM
+RZECZYPOSPOLITEJ POLSKIEJ
+X kadencja
+
+SPRAWOZDANIE
+KOMISJI INFRASTRUKTURY
+
+o rządowym projekcie ustawy o zmianie ustawy
+o drogach publicznych oraz niektórych innych
+ustaw (druk nr 3461)
+
+Marszałek Sejmu, zgodnie z art. 37 ust. 1 i art. 40 ust. 1 regulaminu Sejmu skierował
+w dniu 15 grudnia 2026 r. powyższy projekt ustawy do Komisji Infrastruktury do pierwszego
+czytania.
+
+Komisja Infrastruktury po przeprowadzeniu pierwszego czytania oraz rozpatrzeniu tego
+projektu ustawy na posiedzeniu w dniu 17 grudnia 2026 r.
+
+wnosi:
+
+Wysoki Sejm uchwalić raczy załączony projekt ustawy.
+
+Warszawa, dnia 17 grudnia 2026 r.
+
+Przewodniczący Komisji
+i Sprawozdawca
+
+(-) Mirosław Suchoń
+
+Tłoczono z polecenia Marszałka Sejmu Rzeczypospolitej Polskiej SE JM
+
+Kaa
+
+Liczba stron : 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 1
+X kadencja/druk nr 3461
+
+Projekt
+USTAWA
+
+z dnia
+o zmianie ustawy o drogach publicznych oraz niektórych innych ustaw” ”
+Art. 1. W ustawie z dnia 21 marca 1985 r. o drogach publicznych (Dz. U. z 2025 r. poz.
+889 oraz z 2026 r. poz. 815 i 982) wprowadza się następujące zmiany:
+1) odnośnik nr I do tytułu ustawy otrzymuje brzmienie:
+„Niniejsza ustawa wdraża:
+1) dyrektywę Parlamentu Europejskiego i Rady (UE) 2019/520 z dnia 19 marca 2019 r.
+w sprawie interoperacyjności systemów elektronicznego poboru opłat drogowych
+i ułatwiania transgranicznej wymiany informacji na temat przypadków nieuiszczenia
+opłat drogowych w Unii (Dz. Urz. UE L 91 z 29.03.2019, str. 45, z późn. zm.);
+2) dyrektywę Parlamentu Europejskiego i Rady 2010/40/UE z dnia 7 lipca 2010 r.
+w sprawie ramm wdrażania inteligentnych systemów transportowych w obszarze
+transportu drogowego oraz interfejsów z innymi rodzajami transportu (Dz. Urz. UE L
+207 z 06.08.2010, str. 1, z późn. zm.).”;
+2) w art.4:
+a) pkt 26 otrzymuje brzmienie:
+„„26) transeuropejska sieć drogowa – sieć drogową na terytorium Rzeczypospolitej
+Polskiej określoną w załączniku I do rozporządzenia Parlamentu Europejskiego
+i Rady (UE) 2024/1679 z dnia 13 czerwca 2024 r. w sprawie unijnych
+wytycznych dotyczących rozwoju transeuropejskiej sieci transportowej,
+zmieniającego rozporządzenia (UE) 2021/1153 i (UE) nr 913/2010 oraz
+uchylającego rozporządzenie (UE) nr 1315/2013 (Dz. Urz. UE L 2024/1679
+z 28.06.2024, z późn. zm.), zwanego dalej „rozporządzeniem TEN-T
+2024/1679”;”,
+
+D_ Niniejsza ustawa wdraża dyrektywę Parlamentu Europejskiego i Rady (UE) 2023/2661 z dnia 22 listopada
+2023 r. w sprawie zmiany dyrektywy 2010/40/UE w sprawie ram wdrażania inteligentnych systemów
+transportowych w obszarze transportu drogowego oraz interfejsów z innymi rodzajami transportu (Dz. Urz.
+UE L 2023/2661 z 30.11.2023).
+
+Niniejszą ustawą zmienia się ustawy: ustawę z dnia 6 września 2001 r. o transporcie drogowym, ustawę z dnia
+16 grudnia 2010 r. o publicznym transporcie zbiorowym oraz ustawę z dnia 5 lipca 2018 r. o krajowym
+systemie cyberbezpieczeństwa.
+
+2
+Liczba stron: 35 Data: 2026-12-17  Nazwapliku : 3461-22222 2
+X kadencja/druk nr 3461
+
+b) uchyla się pkt 34,
+c) pkt 36 otrzymuje brzmienie:
+
+„36) usługa ITS – dostarczanie aplikacji [TS w określonych ramach organizacyjnych
+i operacyjnych w celu zwiększenia bezpieczeństwa i wygody uczestników
+ruchu drogowego lub zrównoważonej mobilności, efektywności, ułatwiania lub
+wspierania operacji transportowych i przewozowych na sieci drogowej;”,
+
+d) po pkt 36 dodaje się pkt 36a–36d w brzmieniu:
+
+„Jj6ajkrajowy punkt dostępu – interfejs cyfrowy utworzony przez państwo
+członkowskie Unii Europejskiej, który stanowi pojedynczy punkt dostępu do
+danych o drogach publicznych, danych o ruchu na tych drogach, w tym ruchu
+w czasie rzeczywistym, oraz danych o bezpiecznych i chronionych parkingach
+zdefiniowany w specyfikacjach określonych w przepisach wydanych na
+podstawie art. 6 ust. 8 dyrektywy Parlamentu Europejskiego i Rady 2010/40/UE
+z dnia 7 lipca 2010 r. w sprawie ram wdrażania inteligentnych systemów
+transportowych w obszarze transportu drogowego oraz interfejsów z innymi
+rodzajami transportu (Dz. Urz. UE L 207 z 06.08.2010, str. 1, z późn. zm.),
+zwanej dalej „dyrektywą ITS”;
+
+36b) dostawca usług ITS – podmiot publiczny lub prywatny, który świadczy usługę
+ITS;
+
+36c) obszary priorytetowe – obszary, o których mowa w załączniku I do dyrektywy
+ITS;
+
+36d) bezpieczny i chroniony parking – parking, o którym mowa w art. 2 pkt 1
+rozporządzenia delegowanego Komisji (UE) nr 885/2013 z dnia 15 maja 2013
+r. uzupełniającego dyrektywę w sprawie [TS Parlamentu Europejskiego i Rady
+2010/40/UE w odniesieniu do zapewniania usług informacyjnych o
+bezpiecznych i chronionych parkingach dla samochodów ciężarowych i
+pojazdów użytkowych (Dz. Urz. UE Ł 247 z 18.09.2013, str. 1), zwanego dalej
+„rozporządzeniem 885/2013”;;
+
+3) w art. 5 w ust. Ża wyrazy „rozporządzenia Parlamentu Europejskiego i Rady (UE) nr
+1315/2013 z dnia 11 grudnia 2013 r. w sprawie unijnych wytycznych dotyczących
+rozwoju transeuropejskiej sieci transportowej i uchylającego decyzję nr 661/2010/UE
+(Dz. Urz. UE L 348 z 20.12.2013, str. 1, z późn. zm.)” zastępuje się wyrazami
+„rozporządzenia TEN-T 2024/1679”;
+Liczba stron : 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 3
+X kadencja/druk nr 3461
+
+4)
+
+5)
+
+6)
+
+w art. 18 w ust. 2 w pkt 11 kropkę zastępuje się średnikiem i dodaje się pkt 12 w brzmieniu:
+„12) prowadzenie Krajowego Punktu Dostępu do danych o drogach publicznych, danych
+o ruchu na tych drogach, w tym ruchu w czasie rzeczywistym, oraz danych o
+bezpiecznych i chronionych parkingach, zwanego dalej „KPD GDDKiA”, na
+
+zasadach określonych w:
+
+a) art. 5 ust. 3 rozporządzenia 885/2013,
+
+b) art. 7 ust. 2 rozporządzenia delegowanego Komisji (UE) nr 886/2013 z dnia 15
+maja 2013 r. uzupełniającego dyrektywę Parlamentu Europejskiego i Rady
+2010/40/UE w odniesieniu do danych i procedur dotyczących dostarczania
+bezpłatnie użytkownikom, w miarę możliwości, minimalnych powszechnych
+informacji o ruchu związanych z bezpieczeństwem drogowym (Dz. Urz. UEL
+247 z 18.09.2013, str. 6), zwanego dalej „rozporządzeniem 886/2013”,
+
+c) art. 3 ust. 1 i 3 rozporządzenia delegowanego Komisji (UE) 2022/670 z dnia 2
+lutego 2022 r. uzupełniającego dyrektywę Parlamentu Europejskiego i Rady
+2010/40/UE w odniesieniu do świadczenia ogólnounijnych usług
+informacyjnych w czasie rzeczywistym dotyczących ruchu (Dz. Urz. UE L 122
+z 25.04.2022, str. 1), zwanego dalej „rozporządzeniem 2022/670”.”;
+
+w art. 20h w ust. 1 we wprowadzeniu do wyliczenia wyrazy „zadania, o którym mowa w
+art. 20 pkt 12” zastępuje się wyrazami „zadań, o których mowa w art. 18 ust. 2 pkt 6 oraz
+art. 20 pkt 4, 10, 12i 15;
+
+w art. 43a:
+
+a) ust. I otrzymuje brzmienie:
+
+„l. W przypadku podjęcia przez zainteresowane podmioty, w szczególności
+zarządców dróg publicznych poszczególnych kategorii, decyzji o wdrażaniu
+aplikacji ITS lub usług [TS podmioty te przy ich wdrażaniu stosują specyfikacje
+określone w przepisach wydanych na podstawie art. 6 ust. 8 dyrektywy ITS.”,
+
+b) wust.2:
+
+– wprowadzenie do wyliczenia otrzymuje brzmienie:
+
+„Podmioty, o których mowa w ust. 1, przy wyborze i wdrażaniu aplikacji ITS i
+usług ITS w obszarach priorytetowych stosują odpowiednio następujące
+
+zasady:”,
+Liczba stron : 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 4
+X kadencja/druk nr 3461
+
+– pkt 1 otrzymuje brzmienie:
+
+„1) skuteczności – rzeczywiste przyczynianie się do rozwiązania kluczowych
+wyzwań mających wpływ na transport drogowy w Europie, w
+szczególności zmniejszenia zatorów komunikacyjnych, radzenia sobie z
+sytuacjami nadzwyczajnymi i zjawiskami  meteorologicznymi,
+ograniczenia emisji spalin, zwiększenia efektywności energetycznej
+transportu, osiągnięcia wyższych poziomów bezpieczeństwa i ochrony
+uczestników ruchu drogowego, w tym szczególnie zagrożonych
+uczestników ruchu drogowego;”,
+
+– pkt 5-10 otrzymują brzmienie:
+
+„5) zapewniania interoperacyjności – zapewnianie, aby ITS, aplikacje ITS,
+usługi ITS oraz procesy gospodarcze będące ich podstawą miały zdolność
+do wymiany danych, informacji i wiedzy w znormalizowanym formacie, o
+którym mowa w przepisach wydanych na podstawie art. 6 ust. 8 dyrektywy
+ITS, w celu skutecznego świadczenia usług ITS;
+
+6) wspierania zgodności wstecznej – w uzasadnionych przypadkach
+zapewnianie zdolności ITS do współpracy z istniejącymi systemami
+służącymi temu samemu celowi bez utrudniania rozwoju nowych
+technologii oraz przy jednoczesnym wspieraniu, w stosownych
+przypadkach, komplementarności z nowymi technologiami lub
+przechodzenia na nowe technologie;
+
+7) poszanowania istniejącej infrastruktury krajowej i cech sieci drogowej –
+uwzględnianie naturalnych różnic między cechami sieci drogowych, w
+szczególności w zakresie natężenia ruchu oraz warunków drogowych
+związanych z pogodą, a także specyficznych cech infrastruktury;
+
+8) promowania równego dostępu – nieutrudnianie dostępu do aplikacji ITS i
+usług ITS szczególnie zagrożonym uczestnikom ruchu drogowego oraz ich
+niedyskryminowanie w zakresie tego dostępu, w tym zapewnianie tym
+uczestnikom oraz osobom o ograniczonej wiedzy cyfrowej dostępności
+zgodnie z wymaganiami dostępności określonymi w art. 7 ust. 1 ustawy z
+dnia 26 kwietnia 2024 r. o zapewnianiu spełniania wymagań dostępności
+niektórych produktów i usług przez podmioty gospodarcze (Dz. U. poz.
+731);
+Liczba stron: 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 5
+X kadencja/druk nr 3461
+
+7)
+
+9) wspierania dojrzałości – wykazywanie solidności innowacyjnych ITS
+osiągniętej dzięki odpowiedniemu poziomowi zaawansowania
+technicznego i wykorzystania operacyjnego – po dokonaniu oceny ryzyka
+u producentów pojazdów i urządzeń oraz dostawców infrastruktury, w tym,
+w uzasadnionych przypadkach, wykonaniu testów w warunkach
+rzeczywistych;
+
+10) zapewniania jakości określania czasu i położenia – zapewnianie zgodności
+aplikacji ITS i usług ITS, które opierają się na określaniu czasu lub
+położenia, co najmniej z usługami nawigacyjnymi oferowanymi przez
+system GALILEO w rozumieniu art. 2 lit. g umowy w sprawie
+promowania, użytkowania i świadczenia usług systemów nawigacji
+satelitarnej GALILEO i GPS oraz powiązanych z nimi aplikacji,
+sporządzonej w Dromoland Castle w dniu 26 czerwca 2004 r., oraz system
+EGNOS w rozumieniu art. 3 ust. 1 lit. b rozporządzenia Parlamentu
+Europejskiego i Rady (UE) 2021/696 z dnia 28 kwietnia 2021 r.
+ustanawiającego Unijny program kosmiczny i Agencję Unii Europejskiej
+ds. Programu Kosmicznego oraz uchylającego rozporządzenia (UE) nr
+912/2010, (UE) nr 1285/2013 i (UE) nr 377/2014 oraz decyzję nr
+541/2014/UE lub zapewnianie, aby w aplikacjach ITS i usługach ITS
+opierających się na danych z obserwacji Ziemi wykorzystywano dane,
+informacje lub usługi programu Copernicus, o którym mowa w art. 3 ust. 1
+lit. c tego rozporządzenia;”,
+
+– w pkt 12 kropkę zastępuje się średnikiem i dodaje się pkt 13 w brzmieniu:
+
+„l3) zapewniania przejrzystości i zaufania – zapewnianie przejrzystości
+informacji przy proponowaniu użytkownikom ITS form mobilności, w tym
+w odniesieniu do oddziaływania tych form mobilności na środowisko. ”,
+
+c) uchyla się ust. 3;
+w rozdziale 4a po art. 43a dodaje się art. 43b–43f w brzmieniu:
+
+„Art. 43b. 1. KPD GDDKiA jest prowadzony za pomocą systemu
+teleinformatycznego obsługującego zarządzanie ruchem na drogach.
+
+2. Minimalny zakres danych udostępnianych w KPD GDDKIA oraz drogi, których
+te dane dotyczą, a także terminy przekazywania i udostępniania tych danych są określone
+
+w załączniku nr 3 do ustawy.
+Liczba stron : 35 Data: 2026-12-17 Nazwa pliku: 3461- 22222 6
+X kadencja/druk nr 3461
+
+3. Generalny Dyrektor Dróg Krajowych i Autostrad świadczy bezpłatnie usługę ITS
+co najmniej w zakresie danych, o których mowa w kolumnie 2 Ip. 3 w pkt 3.1 załącznika
+nr 3 do ustawy, na drogach krajowych w transeuropejskiej sieci drogowej.
+
+4. Usługa ITS, o której mowa w ust. 3, jest świadczona co najmniej za pomocą
+znaków zmiennej treści lub strony internetowej urzędu obsługującego Generalnego
+Dyrektora Dróg Krajowych i Autostrad.
+
+5. Generalny Dyrektor Dróg Krajowych i Autostrad zbiera i udostępnia w KPD
+GDDKIA dane o zarządzanych przez siebie drogach krajowych w transeuropejskiej sieci
+drogowej oraz o autostradach i drogach ekspresowych poza transeuropejską siecią
+drogową zgodnie z art. 4 i art. 5 ust. 1 rozporządzenia 885/2013, art. 7 ust. 1
+rozporządzenia 886/2013 oraz art. 4 ust. 1, art. 5 ust. 1, art. 6 ust. 1 i 5 oraz art. 7 ust. 1i
+3 rozporządzenia 2022/670.
+
+6. Generalny Dyrektor Dróg Krajowych i Autostrad może zbierać i udostępniać w
+KPD GDDKIA również:
+
+1) dane o zarządzanych przez siebie drogach krajowych innych niż wymienione w ust.
+5;
+
+2) - dane w zakresie określonym w art. 4 rozporządzenia 885/2013, art. 3 rozporządzenia
+886/2013 oraz załączniku do rozporządzenia 2022/670.
+
+7. Generalny Dyrektor Dróg Krajowych i Autostrad do świadczenia usługi ITS, o
+której mowa w ust. 3, oraz do zbierania i udostępniania danych, o których mowa w ust. 5
+i 6, może wykorzystywać system teleinformatyczny, o którym mowa w ust. 1.
+
+8. W KPD GDDKIA udostępnia się dane przekazywane przez:
+
+1) zarządców dróg w miastach określonych jako miasta w centrum węzła miejskiego
+zgodnie z załącznikiem II do rozporządzenia TEN-T 2024/1679;
+
+2) zainteresowane podmioty, o których mowa w art. 43a ust. 1, z wyłączeniem
+zarządców dróg, o których mowa w pkt 1, jeżeli posiadają dane w formacie, o którym
+mowa w art. 5 ust. I zdanie drugie rozporządzenia 885/2013, art. 7 ust. 1 zdanie
+drugie rozporządzenia 886/2013 oraz art. 4 ust. 1 zdanie pierwsze, art. 5 ust. I zdanie
+pierwsze, art. 6 ust. | zdanie pierwsze i ust. 5 zdanie trzecie oraz art. 7 ust. 1 zdanie
+pierwsze i ust. 3 zdanie trzecie rozporządzenia 2022/670, lub aplikacje ITS lub usługi
+ITS w zakresie właściwości KPD GDDKiA.
+
+9. Zarządcy dróg, o których mowa w ust. 8 pkt 1, przekazują do KPD GDDKiA
+
+aktualne dane, o których mowa w załączniku nr 3 do ustawy.
+Liczba stron : 35 Data: 2026-12-17  Nazwapliku: 3461-22222 7
+X kadencja/druk nr 3461
+
+10. Zarządcy dróg przekazują do KPD GDDKIA aktualne dane, o których mowa w
+ust. 6 pkt 2, jeżeli posiadają te dane w formacie, o którym mowa w art. 5 ust. 1 zdanie
+drugie rozporządzenia 885/2013, art. 7 ust. 1 zdanie drugie rozporządzenia 886/2013 oraz
+art. 4 ust. I zdanie pierwsze, art. 5 ust. | zdanie pierwsze, art. 6 ust. 1 zdanie pierwsze i
+ust. 5 zdanie trzecie oraz art. 7 ust. 1 zdanie pierwsze i ust. 3 zdanie trzecie rozporządzenia
+2022/670, lub aplikacje ITS lub świadczą usługi ITS w zakresie właściwości KPD
+GDDKIA.
+
+11. Dane, o których mowa w ust. 5, 6 i 8, są niezwłocznie udostępniane w KPD
+GDDKIA.
+
+12. Dane, o których mowa w kolumnie 2 załącznika nr 3 do ustawy, utworzone lub
+zaktualizowane w dniu określonym w kolumnie 4 tego załącznika lub po tym dniu są
+niezwłocznie przekazywane do KPD GDDKiA i udostępniane w KPD GDDKIA od dnia
+ich przekazania.
+
+13. Dane, o których mowa w kolumnie 2 załącznika nr 3 do ustawy, inne niż
+określone w ust. 12, są przekazywane do KPD GDDKiA i udostępniane w KPD GDDKiA
+niezwłocznie po dniu określonym w kolumnie 5 tego załącznika.
+
+14. Podmioty, o których mowa w ust. 8, są obowiązane do złożenia deklaracji
+zgodności, o której mowa w art. 8 ust. 2 rozporządzenia 885/2013, art. 9 ust. 2
+rozporządzenia 886/2013 oraz art. 12 ust. 2 lit. b rozporządzenia 2022/670, Instytutowi
+Badawczemu Dróg i Mostów:
+
+1) przed przystąpieniem do przekazywania danych do KPD GDDKiA;
+2) niezwłocznie – w przypadku zmiany zakresu przekazywanych danych.
+
+15. Generalny Dyrektor Dróg Krajowych 1 Autostrad jest obowiązany do złożenia
+deklaracji zgodności, o której mowa w art. 8 ust. 2 rozporządzenia 885/2013, art. 9 ust. 2
+rozporządzenia 886/2013 oraz art. 12 ust. 2 lit. b rozporządzenia 2022/670, Instytutowi
+Badawczemu Dróg i Mostów:
+
+1) dla usługi ITS, o której mowa w ust. 3, zgodnie z art. 9 ust. 2 rozporządzenia
+
+886/2013;
+
+2) niezwłocznie – w przypadku zmiany zakresu przekazywanych danych.
+
+16. Dostawcy usług ITS są obowiązani do złożenia deklaracji zgodności, o której
+mowa w art. 8 ust. 2 rozporządzenia 885/2013, art. 9 ust. 2 rozporządzenia 886/2013 oraz
+art. 12 ust. 2 lit. b rozporządzenia 2022/670, Instytutowi Badawczemu Dróg i Mostów
+
+niezwłocznie po rozpoczęciu świadczenia.
+Liczba stron: 35 Data: 2026-12-17  Nazwapliku: 3461-22222 8
+X kadencja/druk nr 3461
+
+17. Przekazywanie danych do KPD GDDKiA przez podmioty, o których mowa w
+ust. 8, odbywa się zgodnie z art. 4 zdanie pierwsze i trzecie i art. 5 ust. 1 rozporządzenia
+885/2013, art. 7 ust. 1 rozporządzenia 886/2013 oraz art. 4 ust. 1, art. 5 ust. 1, art. 6 ust. 1
+i 5 oraz art. 7 ust. 1 i 3 rozporządzenia 2022/670.
+
+Art. 43c. 1. Generalny Dyrektor Dróg Krajowych i Autostrad zapewnia dostawcom
+usług ITS możliwość uzyskiwania danych zbieranych i udostępnianych w KPD GDDKiA
+w formacie, o którym mowa w art. 5 ust. 1 zdanie drugie rozporządzenia 885/2013, art. 7
+ust. 1 zdanie drugie rozporządzenia 886/2013 oraz art. 4 ust. | zdanie pierwsze, art. 5 ust.
+1 zdanie pierwsze, art. 6 ust. 1 zdanie pierwsze i ust. 5 zdanie trzecie oraz art. 7 ust. 1
+zdanie pierwsze i ust. 3 zdanie trzecie rozporządzenia 2022/670.
+
+2. Generalny Dyrektor Dróg Krajowych i Autostrad na wniosek podmiotów innych
+niż dostawcy usług ITS może udostępniać im dane zbierane i udostępniane w KPD
+GDDKIA, jeżeli są one niezbędne do realizacji zadań przez te podmioty.
+
+3. Generalny Dyrektor Dróg Krajowych i Autostrad może ograniczyć możliwość
+uzyskiwania danych zbieranych i udostępnianych w KPD GDDKIA oraz świadczenie
+usługi ITS, o której mowa w art. 43b ust. 3, jeżeli udostępnienie tych danych lub
+świadczenie tej usługi stanowiłoby zagrożenie dla bezpieczeństwa lub porządku
+publicznego. Generalny Dyrektor Dróg Krajowych i Autostrad informuje o wprowadzeniu
+ograniczenia na swojej stronie podmiotowej w Biuletynie Informacji Publicznej.
+
+4. Generalny Dyrektor Dróg Krajowych i Autostrad prowadzi współpracę
+międzynarodową w sprawach związanych z prowadzeniem krajowego punktu dostępu, w
+tym z podmiotami zarządzającymi krajowymi punktami dostępu utworzonymi w
+państwach członkowskich Unii Europejskiej w zakresie prowadzenia KPD GDDKIA.
+
+Art. 43d. 1. Instytut Badawczy Dróg i Mostów przeprowadza ocenę, czy Generalny
+Dyrektor Dróg Krajowych i Autostrad oraz podmioty, o których mowa w art. 43b ust. 8,
+spełniają wymagania określone odpowiednio w art. 4–7 rozporządzenia 885/2013, art. 3–
+8 rozporządzenia 886/2013 oraz art. 3-11 rozporządzenia 2022/670.
+
+2. Ocena, o której mowa w ust. 1, nie stanowi oceny zgodności w rozumieniu art. 2
+pkt 12 rozporządzenia Parlamentu Europejskiego i Rady (WE) nr 765/2008 z dnia 9 lipca
+2008 r. ustanawiającego wymagania w zakresie akredytacji i nadzoru rynku odnoszącego
+się do warunków wprowadzania produktów do obrotu i uchylającego rozporządzenie
+
+(EWG) nr 339/03.
+Liczba stron: 35 Data: 2026-12-17  Nazwapliku: 3461-22222 9
+X kadencja/druk nr 3461
+
+3. Instytut Badawczy Dróg i Mostów przeprowadza ocenę, o której mowa w ust. 1,
+w zakresie prawidłowości, kompletności oraz terminowości przekazywanych danych do
+KPD GDDKIA oraz świadczonej usługi ITS na podstawie deklaracji zgodności, o której
+mowa w art. 8 ust. 2 rozporządzenia 885/2013, art. 9 ust. 2 rozporządzenia 886/2013 oraz
+art. 12 ust. 2 lit. b rozporządzenia 2022/670.
+
+4. Ocena, o której mowa w ust. 1, jest przeprowadzana wyrywkowo.
+
+5. W trakcie przeprowadzania oceny Instytut Badawczy Dróg i Mostów może żądać
+od Generalnego Dyrektora Dróg Krajowych i Autostrad oraz podmiotów, o których mowa
+w art. 43b ust. 8:
+
+1) dokumentów oraz informacji potwierdzających zgodność z wymaganiami
+określonymi odpowiednio w art. 4–7 rozporządzenia 885/2013, art. 3-8
+rozporządzenia 886/2013 oraz art. 3–11 rozporządzenia 2022/670;
+
+2) opisu danych, opisu map cyfrowych lub opisu usług ITS lub informacji na temat
+jakości tych danych lub usług ITS oraz warunków ponownego wykorzystywania
+tych danych.
+
+6. Generalny Dyrektor Dróg Krajowych i Autostrad zapewnia Instytutowi
+Badawczemu Dróg i Mostów dostęp do danych zbieranych i udostępnianych w KPD
+GDDKIA.
+
+7. Z przeprowadzonej oceny, o której mowa w ust. 1, Instytut Badawczy Dróg i
+Mostów sporządza informację i przekazuje ją podmiotowi ocenianemu.
+
+8. Informacja, o której mowa w ust. 7, zawiera:
+
+1) nazwę i adres podmiotu ocenianego;
+
+2) datę rozpoczęcia i zakończenia oceny;
+
+3) zakres oceny;
+
+4) wyniki przeprowadzonej oceny ze wskazaniem ustaleń, na których zostały oparte;
+
+5) - zalecenia lub wnioski w przypadku stwierdzenia nieprawidłowości.
+
+9. Podmiot oceniany informuje Instytut Badawczy Dróg i Mostów o sposobie
+realizacji zaleceń lub wniosków albo przyczynach ich niezrealizowania – w terminie 30
+dni od dnia otrzymania informacji, o której mowa w ust. 7.
+
+10. W przypadku niezrealizowania zaleceń lub wniosków przez podmiot oceniany,
+o którym mowa w art. 43b ust. 8, Instytut Badawczy Dróg i Mostów informuje o tym
+Generalnego Dyrektora Dróg Krajowych i Autostrad, który może usunąć z KPD GDDKiA
+Liczba stron : 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 10
+X kadencja/druk nr 3461
+
+dane niezgodne z wymaganiami określonymi odpowiednio w art. 47 rozporządzenia
+885/2013, art. 3–8 rozporządzenia 886/2013 oraz art. 3-11 rozporządzenia 2022/670.
+
+11. Instytut Badawczy Dróg i Mostów udostępnia wzór deklaracji zgodności, o
+której mowa w art. 8 ust. 2 rozporządzenia 885/2013, art. 9 ust. 2 rozporządzenia 886/2013
+oraz art. 12 ust. 2 lit. b rozporządzenia 2022/670, w Biuletynie Informacji Publicznej na
+stronie podmiotowej Instytutu Badawczego Dróg i Mostów.
+
+12. Instytut Badawczy Dróg i Mostów przygotowuje i przedkłada ministrowi
+właściwemu do spraw transportu w terminie do dnia 15 lutego każdego roku sprawozdanie
+za rok poprzedni dotyczące złożonych deklaracji zgodności, o których mowa w art. 8 ust.
+2 rozporządzenia 885/2013, art. 9 ust. 2 rozporządzenia 886/2013 oraz art. 12 ust. 2 lit. b
+rozporządzenia 2022/670, i wyników ocen, o których mowa w ust. 1.
+
+13. Instytut Badawczy Dróg i Mostów w porozumieniu z ministrem właściwym do
+spraw transportu prowadzi współpracę międzynarodową w zakresie przeprowadzania
+oceny spełniania wymagań określonych odpowiednio w art. 4=7 rozporządzenia
+885/2013, art. 3–8 rozporządzenia 886/2013 oraz art. 3-11 rozporządzenia 2022/670 oraz
+praktyk odnoszących się do tej oceny.
+
+Art. 43e. 1. Minister właściwy do spraw transportu sporządza sprawozdanie:
+
+1) z wykonania przepisów dyrektywy ITS i przepisów wydanych na podstawie art. 6
+ust. 8 dyrektywy ITS;
+
+2) w sprawie głównych krajowych działań i projektów dotyczących obszarów
+priorytetowych;
+
+3) dotyczące przystępności i dostępności danych wymienionych w załączniku III do
+dyrektywy ITS;
+
+4) dotyczące usług ITS wymienionych w załączniku IV do dyrektywy ITS.
+
+2. Sprawozdanie jest sporządzane według wzoru określonego w przepisach
+wydanych na podstawie art. 17 ust. 2 dyrektywy ITS.
+
+3. Sprawozdanie jest sporządzane na podstawie informacji przekazanych przez
+Generalnego Dyrektora Dróg Krajowych i Autostrad, Instytut Badawczy Dróg i Mostów,
+podmioty, o których mowa w art. 43a ust. 1 i art. 43b ust. 8, KPD GDDKIA oraz KPD
+MMTTS w rozumieniu art. 4 ust. 1 pkt 4a ustawy z dnia 16 grudnia 2010 r. o publicznym
+transporcie zbiorowym (Dz. U. z 2026 r. poz. 1231), według stanu na dzień 31 grudnia
+
+roku kalendarzowego w terminie do dnia 31 stycznia roku następnego, co 3 lata.
+Liczba stron: 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 11
+X kadencja/druk nr 3461
+
+4. Informacje przekazane przez podmioty, zgodnie z ust. 3, dotyczą realizowanych
+działań dotyczących obszarów priorytetowych, z uwzględnieniem wskaźników
+skuteczności działania określonych w przepisach wydanych na podstawie art. 17 ust. 2
+dyrektywy ITS.
+
+5. Sprawozdanie, o którym mowa w ust. I, jest przekazywane przez ministra
+właściwego do spraw transportu Komisji Europejskiej co 3 lata, w terminie do dnia 21
+marca.
+
+Art. 43f. 1. Administratorem danych osobowych przetwarzanych w celu
+prowadzenia KPD GDDKIA jest Generalny Dyrektor Dróg Krajowych i Autostrad.
+
+2. Administratorem danych osobowych przetwarzanych w celu oceny spełniania
+wymagań określonych odpowiednio w art. 4-7 rozporządzenia 885/2013, art. 3–8
+rozporządzenia 886/2013 oraz art. 3-11 rozporządzenia 2022/670 jest Instytut Badawczy
+Dróg i Mostów.
+
+3. W ramach celu, o którym mowa w ust. 1, przetwarzaniu podlegają wyłącznie dane
+osobowe niezbędne do identyfikacji podmiotów obowiązanych do przekazywania danych
+do KPD GDDKIA i wnioskowania o nie, obejmujące:
+
+1) imię i nazwisko;
+2) numer telefonu;
+3) adres poczty elektronicznej.
+
+4. W ramach celu, o którym mowa w ust. 2, przetwarzaniu podlegają wyłącznie dane
+osobowe niezbędne do identyfikacji podmiotów obowiązanych do składania deklaracji
+zgodności, o których mowa w art. 8 ust. 2 rozporządzenia 885/2013, art. 9 ust. 2
+rozporządzenia 886/2013 oraz art. 12 ust. 2 lit. b rozporządzenia 2022/670, a także
+niezbędne do kontaktu z tymi podmiotami, obejmujące:
+
+1)  imięinazwisko;
+
+2) numer identyfikacji podatkowej (NIP) oraz numer identyfikacyjny REGON;
+
+3) adres stałego miejsca wykonywania działalności gospodarczej lub adres do
+doręczeń;
+
+4)  numertelefonu;
+
+5) adres poczty elektronicznej.
+
+5. Dane osobowe, o których mowa w ust. 3 i 4, są przechowywane przez okres
+niezbędny do realizacji celów, o których mowa w ust. 1 i 2, niedłużej jednak niż przez
+
+okres przekazywania danych do KPD GDDKiA, świadczenia usługi ITS oraz przez okres
+Liczba stron: 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 12
+X kadencja/druk nr 3461
+
+5 lat od dnia zaprzestania przekazywania danych do KPD GDDKiA lub zaprzestania
+świadczenia usługi ITS.”;
+8) dodaje się załącznik nr 3 do ustawy w brzmieniu określonym w załączniku do niniejszej
+
+ustawy.
+
+Art. 2. W ustawie z dnia 6 września 2001 r. o transporcie drogowym (Dz. U. z 2025 r.
+poz. 1490, 1676, 1795 i 1843 oraz z 2026 r. poz. 875 i 982) wprowadza się następujące zmiany:
+1)  wodnośniku nr 1 do tytułu ustawy po pkt 7a dodaje się pkt 7b w brzmieniu:
+
+„7b) dyrektywy Parlamentu Europejskiego i Rady 2010/40/UE z dnia 7 lipca 2010 r. w
+sprawie ram wdrażania inteligentnych systemów transportowych w obszarze
+transportu drogowego oraz interfejsów z innymi rodzajami transportu (Dz. Urz. UE
+L 207 z 06.08.2010, str. 1, z późn. zm.);”;
+
+2) w art. 1 wust. 2 w pkt 4 kropkę zastępuje się średnikiem i dodaje się pkt 5 w brzmieniu:
+
+„5) sposób realizacji obowiązków spoczywających na przewoźnikach drogowych
+polegających na zapewnianiu przystępności oraz dostępności danych o rozkładach
+jazdy opartych na posiadanych informacjach podstawowych, w zakresie określonym
+w załączniku do rozporządzenia delegowanego Komisji (UE) 2017/1926 z dnia 31
+maja 2017 r. uzupełniającego dyrektywę Parlamentu Europejskiego i Rady
+2010/40/UE w odniesieniu do Świadczenia ogólnounijnych usług w zakresie
+informacji o podróżach multimodalnych (Dz. Urz. UE L 272 z 21.10.2017, str. l, z
+późn. zm.) oraz w przepisach wydanych na podstawie art. 7 ust. 1a dyrektywy
+Parlamentu Europejskiego i Rady 2010/40/UE z dnia 7 lipca 2010 r. w sprawie ram
+wdrażania inteligentnych systemów transportowych w obszarze transportu
+drogowego oraz interfejsów z innymi rodzajami transportu (Dz. Urz. UE L 207 z
+06.08.2010, str. 1, z późn. zm.).”;
+
+3)  poart. 18b dodaje się art. 18c w brzmieniu:
+
+„Art. 1l8c. Przewoźnik drogowy niezwłocznie po uzyskaniu zezwolenia na
+wykonywanie przewozów regularnych w transporcie drogowym jest obowiązany do
+zapewnienia dostępności danych o rozkładzie jazdy w KPD MMTIS w rozumieniu art. 4
+ust. 1 pkt 4a ustawy z dnia 16 grudnia 2010 r. o publicznym transporcie zbiorowym, na
+zasadach określonych w art. 43a ust. 7-10 tej ustawy. ”;
+Liczba stron : 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 13
+X kadencja/druk nr 3461
+
+4) w art. 22:
+a)  wust. I pkt 1 otrzymuje brzmienie:
+
+„1) proponowany rozkład jazdy sporządzony zgodnie z właściwym profilem
+krajowym w rozumieniu art. 4 ust. 1 pkt 10b ustawy z dnia 16 grudnia 2010 r.
+o publicznym transporcie zbiorowym;”,
+
+b)  wust. 2 pkt I otrzymuje brzmienie:
+
+„1) rozkład jazdy sporządzony zgodnie z właściwym profilem krajowym w
+rozumieniu art. 4 ust. 1 pkt 10b ustawy z dnia 16 grudnia 2010 r. o publicznym
+transporcie zbiorowym, uzgodniony z zagranicznym przewoźnikiem
+drogowym przewidzianym do prowadzenia przewozów regularnych na danej
+linii regularnej;”;
+
+5) w art. 22a w ust. 1 pkt 1 otrzymuje brzmienie:
+„1) odmawiają udzielenia lub zmiany zezwolenia na wykonywanie przewozów
+regularnych w krajowym transporcie drogowym, w przypadku gdy wnioskodawca:
+
+a) nie jest w stanie świadczyć usług będących przedmiotem wniosku, korzystając
+z pojazdów pozostających w jego bezpośredniej dyspozycji, lub
+
+b) nie przedstawi rozkładu jazdy sporządzonego zgodnie z właściwym profilem
+krajowym w rozumieniu art. 4 ust. 1 pkt 10b ustawy z dnia 16 grudnia 2010r.
+o publicznym transporcie zbiorowym;”;
+
+6) w art. 23 wust. I w pkt 1 w lit. d średnik zastępuje się przecinkiem i dodaje się lit. e w
+brzmieniu:
+„e) wnioskodawca nie przedstawi rozkładu jazdy sporządzonego zgodnie z właściwym
+
+profilem krajowym w rozumieniu art. 4 ust. 1 pkt 1Ob ustawy z dnia 16 grudnia 2010
+
+r. o publicznym transporcie zbiorowym;”.
+
+Art. 3. W ustawie z dnia 16 grudnia 2010 r. o publicznym transporcie zbiorowym (Dz. U.
+z 2026 r. poz. 1231) wprowadza się następujące zmiany:
+1) odnośnik nr 1 do tytułu ustawy otrzymuje brzmienie:
+„Niniejsza ustawa wdraża:
+1) dyrektywę Parlamentu Europejskiego i Rady 2009/33/WE z dnia 23 kwietnia 2009 r.
+w sprawie promowania ekologicznie czystych pojazdów transportu drogowego w celu
+wsparcia mobilności niskoemisyjnej (Dz. Urz. UE L 120 z 15.05.2009, str. 5, z późn.
+
+zm.);
+Liczba stron: 35 Data: 2026-12-17  Nazwapliku: 3461-22222 14
+X kadencja/druk nr 3461
+
+2)
+
+3)
+
+4)
+
+2) dyrektywę Parlamentu Europejskiego i Rady 2010/40/UE z dnia 7 lipca 2010 r. w
+sprawie ram wdrażania inteligentnych systemów transportowych w obszarze
+transportu drogowego oraz interfejsów z innymi rodzajami transportu (Dz. Urz. UE L
+207 z 06.08.2010, str. 1, z późn. zm.).*”;
+
+w art. 1 ust. 2 otrzymuje brzmienie:
+
+„2. Ustawa określa także:
+
+I) zasady finansowania regularnego przewozu osób w publicznym transporcie
+zbiorowym, realizowanego na terytorium Rzeczypospolitej Polskiej w transporcie,
+o którym mowa w ust. 1;
+
+2) sposób realizacji obowiązków spoczywających na posiadaczach danych, w tym
+organizatorach publicznego transportu zbiorowego, operatorach publicznego
+transportu zbiorowego, przewoźnikach oraz właścicielach lub zarządzających
+przystankami komunikacyjnymi lub dworcami, w zakresie określonym w załączniku
+do rozporządzenia delegowanego Komisji (UE) 2017/1926 z dnia 31 maja 2017 r.
+uzupełniającego dyrektywę Parlamentu Europejskiego i Rady 2010/40/UE w
+odniesieniu do świadczenia ogólnounijnych usług w zakresie informacji o podróżach
+multimodalnych (Dz. Urz. UE L 272 z 21.10.2017, str. 1, z późn. zm.), zwanego
+dalej „rozporządzeniem 2017/1926”, oraz w przepisach wydanych na podstawie art.
+7 ust. 1a dyrektywy Parlamentu Europejskiego i Rady 2010/40/UE z dnia 7 lipca
+2010 r. w sprawie ram wdrażania inteligentnych systemów transportowych w
+obszarze transportu drogowego oraz interfejsów z innymi rodzajami transportu (Dz.
+Urz. UE L 207 z 06.08.2010, str. 1, z późn. zm.).”;
+
+w art. 2 wprowadzenie do wyliczenia otrzymuje brzmienie:
+
+„Przepisów ustawy, z wyłączeniem przepisów art. 18b, art. l8c, art. 25 ust. 5 pkt 1, art.
+
+28 ust. 1a, art. 43a-43c, art. 46 ust. 1 pkt 4 i art. 49 ust. I pkt 5, nie stosuje się do
+
+regularnego przewozu osób realizowanego w:*;
+
+w art. 3 w ust. 1 w pkt 9 kropkę zastępuje się średnikiem i dodaje się pkt 10-12 w
+
+brzmieniu:
+
+„10) rozporządzenia (WE) nr 261/2004 Parlamentu Europejskiego i Rady z dnia 11 lutego
+2004 r. ustanawiającego wspólne zasady odszkodowania i pomocy dla pasażerów w
+przypadku odmowy przyjęcia na pokład albo odwołania lub dużego opóźnienia
+lotów, uchylającego rozporządzenie (EWG) nr 295/91 (Dz. Urz. UE L 46 z
+Liczba stron : 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 15
+X kadencja/druk nr 3461
+
+17.02.2004, str. 1, z późn. zm. – Dz. Urz. UE Polskie wydanie specjalne, rozdz. 7, t.
+
+8, str. 10);
+
+11) rozporządzenia (WE) nr 1107/2006 Parlamentu Europejskiego i Rady z dnia 5 lipca
+2006 r. w sprawie praw osób niepełnosprawnych oraz osób o ograniczonej
+sprawności ruchowej podróżujących drogą lotniczą (Dz. Urz. UE L 204 z
+26.07.2006, str. 1);
+
+12) rozporządzenia 2017/1926.”;
+
+5) w art. 4wust. l:
+
+a) popkt 1 dodaje się pkt 1a-1c w brzmieniu:
+
+„1a) dane o podróży – podstawowe dane, takie jak rozkłady jazdy, ceny i taryfy,
+obowiązujące w publicznym transporcie zbiorowym, konieczne do dostarczenia
+informacji dla pasażera korzystającego z różnych rodzajów transportu, przed
+rozpoczęciem podróży i w jej trakcie, w celu ułatwienia planowania i rezerwacji
+tej podróży;
+
+1b) deklaracja zgodności – dokument, o którym mowa w art. 9 ust. 2 lit. c
+rozporządzenia 2017/1926;
+
+1e) dostępność danych – możliwość wnioskowania o dane i uzyskiwanie ich w
+formacie cyfrowym nadającym się do odczytu maszynowego; ”,
+
+b) po pkt 3 dodaje się pkt Ja w brzmieniu:
+
+„3a) informacje podstawowe – informacje istotne dla użytkowników końcowych,
+niezbędne do świadczenia usług w zakresie informacji o podróży;”,
+
+c) po pkt 4 dodaje się pkt 4a w brzmieniu:
+
+„4a) KPD MMIIS – krajowy punkt dostępu ustanowiony zgodnie z art. 3 ust. |
+zdanie pierwsze rozporządzenia 2017/1926;”,
+
+d) po pkt 5a dodaje się pkt 5b w brzmieniu:
+
+„5b) metadane – w rozumieniu art. 2 pkt 14 rozporządzenia 2017/1926;”,
+
+e) po pkt 10a dodaje się pkt 10b w brzmieniu:
+
+„10b) profil krajowy – sposób przedstawiania danych, o których mowa w
+załączniku do rozporządzenia 2017/1926;”,
+
+f) popkt 13 dodaje się pkt 13a w brzmieniu:
+
+„l3a) przystępność danych – przedstawienie danych w formacie cyfrowym
+
+nadającym się do odczytu maszynowego;”;
+Liczba stron : 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 16
+X kadencja/druk nr 3461
+
+6)  wdziale II w rozdziale 3 w oddziale 1 po art. 18a dodaje się art. 18bi art. 18c w brzmieniu:
+„Art. 18b. 1. Ogólnopolski rejestr przystanków komunikacyjnych i dworców, zwany
+dalej „rejestrem”, prowadzi podmiot, o którym mowa w art. 43a ust. I, w systemie
+teleinformatycznym.
+2. Podmiot, o którym mowa w art. 43a ust. 1, jest administratorem danych
+zgromadzonych w rejestrze.
+3. W rejestrze gromadzi się dane:
+1) o przystankach komunikacyjnych i dworcach;
+2) dotyczące portów lotniczych, na których odbywa się ruch pasażerski, zwanych dalej
+„lotniskami;
+3) o powiązaniach między węzłami dostępu w rozumieniu art. 2 pkt 25 rozporządzenia
+2017/1926, w szczególności gdy wspólnie stanowią one zintegrowany węzeł
+przesiadkowy.
+4. System teleinformatyczny, o którym mowa w ust. 1, umożliwia zapewnienie
+przystępności danych, dostępności danych i aktualizację danych, w zakresie danych, o
+których mowa w ust. 3, zgodnie z właściwym profilem krajowym, a także uzupełnianie
+metadanych opisujących te dane.
+5. Dane w rejestrze są jawne i udostępniane nieodpłatnie.
+6. Dane w rejestrze nie stanowią danych osobowych w rozumieniu art. 4 pkt 1
+rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia
+2016r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych
+osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy
+95/46/WE.
+Art. 18c. 1. Dane o przystankach komunikacyjnych i dworcach:
+1) obejmują co najmniej:
+a) nazwę obiektu,
+b) współrzędne geograficzne obiektu w Światowym Systemie Geodezyjnym 1984
+(WGS84) z dokładnością do 0,1”, co odpowiada około 3 m,
+
+c) informacje o właścicielu lub zarządzającym,
+
+d) datę udostępnienia obiektu lub datę zakończenia jego udostępniania dla
+operatorów lub przewoźników, jeżeli taka data została ustalona, przy czym w
+przypadku braku określenia daty zakończenia udostępniania obiektu ten obiekt
+
+uznaje się za dostępny do użytkowania bezterminowo,
+Liczba stron: 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 17
+X kadencja/druk nr 3461
+
+e) wynik audytu dostępności obiektu dla osób ze szczególnymi potrzebami, o
+którym mowa w art. 15 ust. 2 pkt I ustawy z dnia 19 lipca 2019r. o zapewnianiu
+dostępności osobom ze szczególnymi potrzebami (Dz. U. z 2024 r. poz. 1411),
+a w przypadku nieprzeprowadzenia takiego audytu – informację o nieznanej
+dostępności,
+
+f) informację o typie obiektu ze względu na rodzaj środka transportu,
+
+g) informację o dostępności albo braku dostępności asysty dla osób
+niepełnosprawnych lub osób o ograniczonej zdolności ruchowej – w
+odniesieniu do dworca,
+
+h) wodniesieniu do przystanków komunikacyjnych:
+
+– - informację o obsługiwanym rodzaju środka transportu,
+– piętro, na którym znajduje się dany przystanek komunikacyjny – w
+przypadku gdy znajduje się on w wielopoziomowym dworcu;
+2) mogą obejmować również:
+
+a) – numer obiektu,
+
+b) informację o dostępności ścieżek transportowych rozumianych jako trasy
+pozbawione przeszkód, prowadzących – w przypadku gdy występują, do:
+
+– węzłów dostępu w rozumieniu art. 2 pkt 25 rozporządzenia 2017/1926 na
+terenie zintegrowanego węzła przesiadkowego,
+
+– parkingów,
+
+– wejść i wyjść dostępnych dla osób niepełnosprawnych lub osób o
+ograniczonej zdolności ruchowej,
+
+– _ punktów informacyjnych dla podróżnych,
+
+– _ punktów informacji wizualnej i dźwiękowej,
+
+– _ kas i automatów biletowych,
+
+– _ punktów obsługi pasażera,
+
+–  poczekałni,
+
+– toalet,
+
+– _ peronów,
+
+c) informację o parkingu dostępnym dla podróżnych,
+
+d) informację o cenach i taryfach obowiązujących u organizatorów i
+przewoźników odpowiedzialnych za ustalenie tych cen i taryf obowiązujących
+
+w obiekcie,
+Liczba stron: 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 18
+X kadencja/druk nr 3461
+
+e) informację o sektorach w obrębie peronu – w przypadku dworców kolejowych
+
+– w przypadku gdy informacje podstawowe istnieją oraz są zgodne z profilem
+
+krajowym.
+
+2. Dane o lotniskach:
+
+1) obejmują co najmniej dane, o których mowa w ust. 1 pkt 1 it. a–f, oraz:
+
+a) informację o dostępności albo braku dostępności asysty dla osoby
+niepełnosprawnej lub osoby o ograniczonej sprawności ruchowej w rozumieniu
+art. 2 lit. a rozporządzenia (WE) nr 1107/2006 Parlamentu Europejskiego i Rady
+z dnia 5 lipca 2006 r. w sprawie praw osób niepełnosprawnych oraz osób o
+ograniczonej sprawności ruchowej podróżujących drogą lotniczą (Dz. Urz. UE
+L 204 z 26.07.2006, str. 1),
+
+b) kod lotniska nadany przez International Air Transport Association (1ATA);
+
+2) mogą obejmować również dane, o których mowa w ust. 1 pkt 2 lit. b oraz c, w
+przypadku gdy informacje podstawowe istnieją oraz są zgodne z profilem krajowym.
+3. Dane, o których mowa w ust. 1 i 2, wraz z metadanymi opisującymi te dane i
+deklaracją zgodności przekazuje do rejestru i na bieżąco aktualizuje właściciel obiektu
+lub, w przypadku gdy obiekt został przekazany w zarządzanie, zarządzający, za
+pośrednictwem systemu teleinformatycznego, o którym mowa w art. 18b ust. 1.
+
+4. Dane, o których mowa w art. 18b ust. 3 pkt 3, są na bieżąco aktualizowane przez
+organizatora, o którym mowa w art. 7 ust. 1 pkt 5.
+
+5. Dane w rejestrze poza danymi wymienionymi w ust. 1 i 2:
+
+1) obejmują identyfikator przystanku komunikacyjnego, dworca lub lotniska nadawany
+
+przez system teleinformatyczny, o którym mowa w art. 18b ust. 1;
+
+2) mogą obejmować, w zależności od potrzeb, również inne dane pochodzące z
+publicznych rejestrów.
+
+6. Dane z rejestru są ujawniane w KPD MMITIS.”;
+
+7) w art. 25 w ust. 5 pkt I otrzymuje brzmienie:
+„1) określa przystanki komunikacyjne lub dworce, których dane są ujawnione w
+rejestrze:
+
+a) o których mowa w art. 15 ust. I pkt 7,
+
+b) wskazane w uchwale, o której mowa w art. 15 ust. 2;”;
+Liczba stron: 35 Data: 2026-12-17  Nazwapliku: 3461-22222 19
+X kadencja/druk nr 3461
+
+8) w art. 28 po ust. 1 dodaje się ust. 1a w brzmieniu:
+
+„la. Wydanie zaświadczenia operatorowi jest poprzedzone zapewnieniem przez
+organizatora dostępu do danych o rozkładzie jazdy w KPD MMITIS, na zasadach
+określonych w art. 43a ust. 7–10.”;
+
+9)  poart. 43 dodaje się art. 43a–43c w brzmieniu:
+
+„Art. 43a. 1. Minister właściwy do spraw transportu albo podmiot przez niego
+wskazany prowadzi KPD MMITIIS za pomocą systemu  teleinformatycznego,
+administrując tym systemem.
+
+2. KPD MMTDS obejmuje dane:
+
+1)  októrych mowa w załączniku do rozporządzenia 2017/1926, oraz dane określone w
+przepisach wydanych na podstawie art. 7 ust. 1a dyrektywy Parlamentu
+Europejskiego i Rady 2010/40/UE z dnia 7 lipca 2010 r. w sprawie ram wdrażania
+inteligentnych systemów transportowych w obszarze transportu drogowego oraz
+interfejsów z innymi rodzajami transportu wraz z metadanymi opisującymi te dane;
+
+2) odnoszące się do terytorium Rzeczypospolitej Polskiej;
+
+3) przystępne.
+
+3. KPD MMIIS służy przetwarzaniu, standaryzacji, integrowaniu i zapewnianiu
+dostępności danych objętych KPD MMTIS.
+
+4. Podmiot, który prowadzi KPD MMIIS, określa i udostępnia na stronie
+podmiotowej tego podmiotu:
+
+1) profile krajowe;
+
+2) zakres i strukturę metadanych opisujących dane objęte KPD MMTIS;
+
+3) - wzory deklaracji zgodności.
+
+5. Podmiot, który prowadzi KPD MMTIS, może ograniczyć dostępność danych
+objętych KPD MMTIS w przypadku zagrożenia bezpieczeństwa lub porządku
+publicznego. Podmiot, który prowadzi KPD MMTIS, informuje o wprowadzeniu
+ograniczenia na swojej stronie podmiotowej w Biuletynie Informacji Publicznej.
+
+6. Posiadaczem danych objętych KPD MMTTS jest, w zakresie:
+
+1) przystanków komunikacyjnych i dworców – właściciel lub zarządzający obiektem;
+
+2) opłat lub taryf – właściwy organizator lub przewoźnik;
+
+3) rozkładów jazdy w przewozach regularnych w krajowym transporcie drogowym
+
+oraz przewozach regularnych w międzynarodowym transporcie drogowym, o
+Liczba stron: 35 Data: 2026-12-17  Nazwapliku: 3461-22222 20
+X kadencja/druk nr 3461
+
+których mowa w przepisach ustawy z dnia 6 września 2001 r. o transporcie
+
+drogowym – przewoźnik;
+
+4) rozkładów jazdy w przewozach o charakterze użyteczności publicznej – organizator,
+a w przypadku transportu kolejowego – zarządca infrastruktury w rozumieniu art. 4
+pkt 7 ustawy z dnia 28 marca 2003 r. o transporcie kolejowym;
+
+5) zezwoleń na wykonywanie przewozów regularnych w krajowym transporcie
+drogowym i przewozów regularnych w międzynarodowym transporcie drogowym
+oraz zaświadczeń na wykonywanie publicznego transportu zbiorowego – organy
+wydające te zezwolenia lub zaświadczenia;
+
+6) danych innych niż wymienione w pkt 1-5 – posiadacz tych danych będący osobą
+fizyczną, osobą prawną lub jednostką organizacyjną nieposiadającą osobowości
+prawnej, niebędącą organem administracji.
+
+7. Posiadacz danych jest obowiązany do:
+
+1) zapewnienia dostępności danych w KPD MMTIS zgodnie z właściwym profilem
+krajowym;
+
+2) udostępnienia w KPD MMIIS metadanych opisujących te dane;
+
+3) złożenia za pośrednictwem KPD MMIIS deklaracji zgodności.
+
+8. Posiadacz danych, w przypadku zmiany danych objętych KPD MMITS,
+niezwłocznie aktualizuje te dane wraz z opisującymi je metadanymi oraz deklaracją
+zgodności.
+
+9. Obowiązki posiadacza danych w zakresie zapewnienia dostępności danych oraz
+udostępnienia metadanych opisujących te dane w KPD MMTFIS, o których mowa w ust.
+7, mogą być wykonywane przez pełnomocnika.
+
+10. Podmiot świadczący usługi w zakresie informacji o podróży w rozumieniu art. 2
+pkt 23 rozporządzenia 2017/1926, niezwłocznie po rozpoczęciu świadczenia tych usług,
+zapewnia w KPD MMTIS dostępność danych w zakresie informacji o tych usługach,
+uzupełnia metadane opisujące te dane oraz składa deklarację zgodności.
+
+11. Minister właściwy do spraw transportu może wskazać do prowadzenia KPD
+MMTTIS podmiot, o którym mowa w ust. I, pod warunkiem zapewnienia przez ten
+podmiot:
+
+1)  rozliczalności i niezawodności prowadzenia KPD MMTIS;
+
+2) integralności, rozliczalności, dostępności, autentyczności i niezaprzeczalności
+
+danych objętych KPD MMTIS;
+Liczba stron : 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 21
+X kadencja/druk nr 3461
+
+3) - warunków organizacyjnych i technicznych zapewniających ochronę przetwarzanych
+danych osobowych, w szczególności zabezpieczenia danych przed nieuprawnionym
+dostępem, nielegalnym ujawnieniem lub pozyskaniem, a także przed ich
+modyfikacją, uszkodzeniem, zniszczeniem lub utratą – w przypadku zawarcia
+umowy, o której mowa w art. 28 ust. 3 rozporządzenia Parlamentu Europejskiego i
+Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych
+w związku z przetwarzaniem danych osobowych i w sprawie swobodnego
+przepływu takich danych oraz uchylenia dyrektywy 95/46/WE.
+
+12. Minister właściwy do spraw transportu przeprowadza kontrolę spełnienia
+warunków, o których mowa w ust. 11.
+
+13. Do przeprowadzania kontroli, o której mowa w ust. 12, stosuje się odpowiednio
+przepisy ustawy z dnia 15 lipca 2011 r. o kontroli w administracji rządowej (Dz. U. z 2026
+r. poz. 158).
+
+Art. 43b. 1. Instytut Badawczy Dróg i Mostów przeprowadza ocenę, czy posiadacze
+danych, o których mowa w art. 43a ust. 6, oraz podmioty świadczące usługi w zakresie
+informacji o podróży w rozumieniu art. 2 pkt 23 rozporządzenia 2017/1926 spełniają
+wymagania określone w przepisach tego rozporządzenia.
+
+2. Ocena, o której mowa w ust. 1, nie stanowi oceny zgodności w rozumieniu art. 2
+pkt 12 rozporządzenia Parlamentu Europejskiego i Rady (WE) nr 765/2008 z dnia 9 lipca
+2008 r. ustanawiającego wymagania w zakresie akredytacji i nadzoru rynku odnoszące się
+do warunków wprowadzania produktów do obrotu i uchylającego rozporządzenie (EWG)
+nr 339/93 (Dz. Urz. UE L 218 z 13.08.2008, str. 30, z późn. zm.).
+
+3. Instytut Badawczy Dróg i Mostów przeprowadza ocenę, o której mowa w ust. 1,
+przez weryfikację deklaracji zgodności złożonej za pośrednictwem KPD MMIIS z
+własnej inicjatywy albo na wniosek podmiotu, który prowadzi KPD MMTIS.
+
+4. Podmiot, który prowadzi KPD MMTI[S, na potrzeby weryfikacji, o której mowa
+w ust. 3, zapewnia dostęp do:
+
+1) danych objętych KPD MMIIS;
+
+2) metadanych opisujących te dane;
+
+3) złożonych deklaracji zgodności.
+
+5. Z przeprowadzonej oceny, o której mowa w ust. 1, Instytut Badawczy Dróg i
+
+Mostów sporządza informację i przekazuje ją podmiotowi ocenianemu.
+Liczba stron: 35 Data: 2026-12-17  Nazwapliku: 3461-22222 22
+X kadencja/druk nr 3461
+
+6. Informacja, o której mowa w ust. 5, obejmuje:
+1) nazwę ii adres podmiotu ocenianego;
+2) datę rozpoczęcia i zakończenia oceny;
+3) zakres oceny;
+4) wyniki przeprowadzonej oceny ze wskazaniem ustaleń, na których zostały oparte;
+5) zalecenia lub wnioski w przypadku stwierdzenia nieprawidłowości.
+
+7. Podmiot oceniany informuje Instytut Badawczy Dróg i Mostów o sposobie
+realizacji zaleceń lub wniosków albo przyczynach ich niezrealizowania w terminie 30 dni
+od dnia otrzymania informacji, o której mowa w ust. 5.
+
+8. W przypadku niezrealizowania zaleceń lub wniosków przez podmiot oceniany
+Instytut Badawczy Dróg i Mostów informuje podmiot, który prowadzi KPD MMTIS.
+Podmiot ten może usunąć dane z KPD MMTIS w przypadku stwierdzenia rażących
+nieprawidłowości.
+
+9. Instytut Badawczy Dróg i Mostów przygotowuje i przedkłada ministrowi
+właściwemu do spraw transportu w terminie do dnia 15 lutego każdego roku sprawozdanie
+za rok poprzedni dotyczące złożonych deklaracji zgodności i wyników oceny, o której
+mowa w ust. 1.
+
+10. Instytut Badawczy Dróg i Mostów w porozumieniu z podmiotem, który prowadzi
+KPD MMTIIS, prowadzi współpracę międzynarodową w zakresie przeprowadzania oceny
+spełniania wymagań określonych w przepisach rozporządzenia 2017/1926 oraz praktyk
+odnoszących się do tej oceny.
+
+Art. 43c. 1. Administratorem danych osobowych przetwarzanych w celu
+prowadzenia KPD MMTIS jest minister właściwy do spraw transportu albo podmiot przez
+niego wskazany na podstawie art. 43a ust. 11.
+
+2. Administratorem danych osobowych przetwarzanych w celu weryfikacji
+deklaracji zgodności jest Instytut Badawczy Dróg i Mostów.
+
+3. W ramach celów, o których mowa w ust. 1 i 2, przetwarzaniu podlegają wyłącznie
+dane osobowe niezbędne do identyfikacji podmiotów obowiązanych do udostępniania
+danych objętych KPD MMTÓTS i metadanych je opisujących oraz do składania deklaracji
+zgodności, a także niezbędne do kontaktu z tymi podmiotami, obejmujące:
+
+1) imię i nazwisko;
+
+2) - numer identyfikacji podatkowej (NIP) oraz numer identyfikacyjny REGON;
+Liczba stron : 35 Data: 2026-12-17  Nazwapliku: 3461-22222 23
+X kadencja/druk nr 3461
+
+3) adres stałego miejsca wykonywania działalności gospodarczej lub adres do
+doręczeń;
+
+4)  numertelefonu;
+
+5) adres poczty elektronicznej.
+
+4. Dane osobowe, o których mowa w ust. 3, są przechowywane przez okres
+niezbędny do realizacji celów, o których mowa w ust. 1 i 2, niedłużej jednak niż przez
+okres zapewniania dostępności danych w KPD MMTIS zgodnie z art. 43a ust. 7 oraz przez
+okres 5 lat od dnia wygaśnięcia tego obowiązku. ”;
+
+10) w art. 46 w ust. 1 pkt 4 otrzymuje brzmienie:
+„4) w rozkładzie jazdy uwzględnia się wyłącznie przystanki komunikacyjne i dworce,
+
+których dane są dostępne w rejestrze;”;
+
+11) w art. 49 w ust. 1 pkt 5 otrzymuje brzmienie:
+„5) liczbę dworców i przystanków na liniach komunikacyjnych, na których jest
+wykonywany publiczny transport zbiorowy, oraz liczbę tych obiektów, których dane
+
+są dostępne w rejestrze;”.
+
+Art. 4. W ustawie z dnia 5 lipca 2018 r. o krajowym systemie cyberbezpieczeństwa (Dz.
+U. z 2026 r. poz. 20, 252, 815, 1003 i 1206) w załączniku nr 1 w sektorze „Transport” w
+podsektorze „Transport drogowy” w rodzaju podmiotu wyrazy „Podmioty świadczące usługę
+ITS, o której mowa w art. 4 pkt 36 ustawy z dnia 21 marca 1985 r. o drogach publicznych”
+zastępuje się wyrazami „Dostawca usług ITS w rozumieniu art. 4 pkt 36b ustawy z dnia 21
+
+marca 1985 r. o drogach publicznych”.
+
+Art. 5. 1. Generalny Dyrektor Dróg Krajowych i Autostrad, Instytut Badawczy Dróg i
+Mostów, podmioty, o których mowa w art. 43a ust. 1 i art. 43b ust. 8 ustawy zmienianej w art.
+1, Krajowy Punkt Dostępu do danych o drogach publicznych, danych o ruchu na tych drogach,
+w tym ruchu w czasie rzeczywistym, oraz danych o bezpiecznych i chronionych parkingach
+oraz KPD MMIIS w rozumieniu art. 4 ust. I pkt 4a ustawy zmienianej w art. 3 przekazują po
+raz pierwszy informacje, zgodnie z art. 43e ust. 3 ustawy zmienianej w art. 1, w terminie do
+dnia 31 stycznia 2028 r.
+
+2. Instytut Badawczy Dróg i Mostów przygotowuje i przedkłada ministrowi właściwemu
+do spraw transportu pierwsze sprawozdanie, o którym mowa w art. 43d ust. 12 ustawy
+zmienianej w art. 1, za okres od dnia wejścia w życie niniejszej ustawy do dnia 31 grudnia
+
+2027 r., w terminie do dnia 15 lutego 2028 r.
+Liczba stron: 35 Data: 2026-12-17  Nazwapliku: 3461-22222 24
+X kadencja/druk nr 3461
+
+3. Minister właściwy do spraw transportu sporządza i przekazuje Komisji Europejskiej
+pierwsze sprawozdanie, o którym mowa w art. 43e ust. I ustawy zmienianej w art. 1, w terminie
+
+do dnia 21 marca 2028 r.
+
+Art. 6. Generalny Dyrektor Dróg Krajowych i Autostrad i podmioty, o których mowa w
+art. 43b ust. 8 ustawy zmienianej w art. 1, przekazujące dane do Krajowego Punktu Dostępu do
+danych o drogach publicznych, danych o ruchu na tych drogach, w tym ruchu w czasie
+rzeczywistym, oraz danych o bezpiecznych i chronionych parkingach przed dniem wejścia w
+życie niniejszej ustawy, składają Instytutowi Badawczemu Dróg i Mostów deklarację
+zgodności, o której mowa w art. 43b ust. 1416 ustawy zmienianej w art. 1, w terminie 6
+
+miesięcy od dnia wejścia w życie niniejszej ustawy.
+
+Art. 7. Podmioty, o których mowa w art. 43a ust. 1 ustawy zmienianej w art. 1,
+posiadające aplikacje ITS w rozumieniu art. 4 pkt 35 ustawy zmienianej w art. 1 lub świadczące
+usługi ITS w rozumieniu art. 4 pkt 36 ustawy zmienianej w art. I w brzmieniu dotychczasowym
+przed dniem wejścia w życie niniejszej ustawy – zapewniają ich zgodność ze specyfikacjami
+określonymi w przepisach wydanych na podstawie art. 6 ust. 8 dyrektywy Parlamentu
+Europejskiego i Rady 2010/40/UE z dnia 7 lipca 2010 r. w sprawie ram wdrażania
+inteligentnych systemów transportowych w obszarze transportu drogowego oraz interfejsów z
+innymi rodzajami transportu (Dz. Urz. UE L 207 z 06.08.2010, str. 1, z późn. zm.) w terminie
+
+12 miesięcy od dnia wejścia w życie niniejszej ustawy.
+
+Art. 8. 1. Dane, o których mowa w kolumnie 2 załącznika nr 3 do ustawy zmienianej w
+art. 1, dla których określono w kolumnie 4 tego załącznika dzień utworzenia lub
+zaktualizowania na dzień 31 grudnia 2025 r. albo 31 grudnia 2026 r., utworzone lub
+zaktualizowane przed dniem wejścia w życie niniejszej ustawy są przekazywane do Krajowego
+Punktu Dostępu do danych o drogach publicznych, danych o ruchu na tych drogach, w tym
+ruchu w czasie rzeczywistym, oraz danych o bezpiecznych i chronionych parkingach w
+terminie 30 dni od dnia wejścia w życie niniejszej ustawy i w nim niezwłocznie udostępniane.
+
+2. Dane, o których mowa w kolumnie 2 załącznika nr 3 do ustawy zmienianej w art. 1, dla
+których określono w kolumnie 5 tego załącznika dzień ich zaktualizowania na dzień 31 grudnia
+2026 r., zaktualizowane przed dniem wejścia w życie niniejszej ustawy są przekazywane do
+Krajowego Punktu Dostępu do danych o drogach publicznych, danych o ruchu na tych drogach,
+w tym ruchu w czasie rzeczywistym, oraz danych o bezpiecznych i chronionych parkingach, w
+
+terminie 30 dni od dnia wejścia w życie niniejszej ustawy i w nim niezwłocznie udostępniane.
+Liczba stron: 35 Data: 2026-12-17  Nazwapliku: 3461-22222 25
+X kadencja/druk nr 3461
+
+Art. 9. W terminie 30 dni od dnia wejścia w życie niniejszej ustawy Generalny Dyrektor
+Dróg Krajowych i Autostrad rozpoczyna świadczenie usługi ITS w zakresie danych, o których
+mowa w kolumnie 2 Ip. 3 w pkt 3.1 załącznika nr 3 do ustawy zmienianej w art. 1, na drogach
+
+krajowych w transeuropejskiej sieci drogowej.
+
+Art. 10. Do postępowań w sprawie udzielenia lub zmiany zezwoleń na wykonywanie
+przewozów regularnych w krajowym transporcie drogowym i zezwoleń na wykonywanie
+przewozów regularnych w międzynarodowym transporcie drogowym, o których mowa w art.
+18 ust. 1 ustawy zmienianej w art. 2, wszczętych i niezakończonych przed dniem 1 stycznia
+
+2029 r., stosuje się przepisy dotychczasowe.
+
+Art. 11. Zezwolenia na wykonywanie przewozów regularnych w krajowym transporcie
+drogowym i zezwolenia na wykonywanie przewozów regularnych w międzynarodowym
+transporcie drogowym, o których mowa w art. 18 ust. 1 ustawy zmienianej w art. 2, wydane
+przed dniem 1 stycznia 2029 r. zachowują ważność, z uwzględnieniem przepisów art. 24 ust. 3
+
+i 4 ustawy zmienianej w art. 2.
+
+Art. 12. Przepisy art. 18c ustawy zmienianej w art. 2 stosuje się w przypadku uzyskania
+zezwoleń na wykonywanie przewozów regularnych w krajowym transporcie drogowym lub
+zezwoleń na wykonywanie przewozów regularnych w międzynarodowym transporcie
+drogowym, o których mowa w art. 18 ust. I ustawy zmienianej w art. 2, po dniu 31 grudnia
+2028 r.
+
+Art. 13. Przepisy art. 28 ust. 1a ustawy zmienianej w art. 3 stosuje się do zaświadczeń, o
+
+których mowa w art. 28 ust. 1 ustawy zmienianej w art. 3, wydanych po dniu 31 grudnia 2028 r.
+
+Art. 14. Instytut Badawczy Dróg i Mostów przygotowuje i przedkłada ministrowi
+właściwemu do spraw transportu pierwsze sprawozdanie, o którym mowa w art. 43b ust. 9
+ustawy zmienianej w art. 3, za okres od dnia wejścia w życie niniejszej ustawy do dnia 31
+
+grudnia 2027 r., w terminie do dnia 15 lutego 2028 r.
+
+Art. 15. Do dnia 31 grudnia 2029 r. tymczasowy Krajowy Punkt Dostępu do informacji o
+podróżach multimodalnych prowadzony przez ministra właściwego do spraw transportu
+gromadzi dane określone w załączniku do rozporządzenia delegowanego Komisji (UE)
+2017/1926 z dnia 31 maja 2017r. uzupełniającego dyrektywę Parlamentu Europejskiego i Rady
+2010/40/UE w odniesieniu do świadczenia ogólnounijnych usług w zakresie informacji
+
+o podróżach multimodalnych (Dz. Urz. UE L 272 z 21.10.2017, str. 1, z późn. zm.) oraz w
+Liczba stron: 35 Data: 2026-12-17  Nazwapliku: 3461-22222 26
+X kadencja/druk nr 3461
+
+przepisach wydanych na podstawie art. 7 ust. 1a dyrektywy Parlamentu Europejskiego i Rady
+2010/40/UE z dnia 7 lipca 2010 r. w sprawie ram wdrażania inteligentnych systemów
+transportowych w obszarze transportu drogowego oraz interfejsów z innymi rodzajami
+transportu (Dz. Urz. UE L 207 z 06.08.2010, str. 1, z późn. zm.) nieobjęte żadnym z
+opublikowanych zgodnie z art. 43a ust. 4 pkt 1 ustawy zmienianej w art. 3 profili krajowych
+
+lub niespełniające wymagań właściwego profilu krajowego.
+
+Art. 16. 1. Zezwolenia, o których mowa w art. 18 ust. 1 ustawy zmienianej w art. 2, i
+zaświadczenia, o których mowa w art. 28 ust. 1 ustawy zmienianej w art. 3, wydane od dnia 1
+stycznia 2029 r. wprowadzają do KPD MMTIS organy wydające zezwolenia i zaświadczenia.
+Zezwolenia i zaświadczenia gromadzi się w formacie cyfrowym nadającym się do odczytu
+maszynowego w KPD MMTIS w rozumieniu art. 4 ust. 1 pkt 4a ustawy zmienianej w art. 3.
+
+2. W terminie do dnia 1 stycznia 2030 r. organy wydające zezwolenia, o których mowa w
+art. 18 ust. I ustawy zmienianej w art. 2, i organy wydające zaświadczenia, o których mowa w
+art. 28 ust. | ustawy zmienianej w art. 3, wprowadzają do KPD MMTIS w rozumieniu art. 4
+ust. I pkt 4a ustawy zmienianej w art. 3 odpowiednio zezwolenia i zaświadczenia wydane przed
+
+dniem 1 stycznia 2029 r. pozostające w obrocie prawnym.
+
+Art. 17. 1. Zadania, o których mowa w art. 43b ust. 9 ustawy zmienianej w art. 1,
+realizowane przez zarządców dróg w miastach określonych jako miasta w centrum węzła
+miejskiego zgodnie z załącznikiem II do rozporządzenia Parlamentu Europejskiego i Rady
+(UE) 2024/1679 z dnia 13 czerwca 2024 r. w sprawie unijnych wytycznych dotyczących
+rozwoju transeuropejskiej sieci transportowej, zmieniającego rozporządzenia (UE) 2021/1153
+i (UE) nr 913/2010 oraz uchylającego rozporządzenie (UE) nr 1315/2013 (Dz. Urz. UE L
+2024/1679 z 28.06.2024, z późn. zm.), zwanego dalej „rozporządzeniem TEN-T 2024/1679”,
+są finansowane w latach 2028 i 2029 z budżetu państwa.
+
+2. W latach 2028 i 2029 w budżecie państwa tworzy się rezerwę celową z przeznaczeniem
+na finansowanie zadań, o których mowa w art. 43b ust. 9 ustawy zmienianej w art. 1,
+realizowanych przez zarządców dróg w miastach określonych jako miasta w centrum węzła
+miejskiego zgodnie z załącznikiem II do rozporządzenia TEN-T 2024/1679.
+
+3. Rezerwą, o której mowa w ust. 2, dysponuje minister właściwy do spraw finansów
+
+publicznych w porozumieniu z ministrem właściwym do spraw transportu.
+Liczba stron : 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 27
+X kadencja/druk nr 3461
+
+4. Minister właściwy do spraw transportu udziela dotacji celowej ze środków
+pochodzących z rezerwy, o której mowa w ust. 2, na zadania, o których mowa w art. 43b ust. 9
+
+ustawy zmienianej w art. 1.
+
+Art. 18. W związku z realizacją zadań, o których mowa w art. 43d ustawy zmienianej w
+art. 1 oraz art. 43b ustawy zmienianej w art. 3, minister właściwy do spraw transportu może
+
+udzielić dotacji celowej na realizację tych zadań Instytutowi Badawczemu Dróg i Mostów.
+
+Art. 19.W przypadku wskazania przez ministra właściwego do spraw transportu
+podmiotu, o którym mowa w art. 43a ust. | ustawy zmienianej w art. 3, minister może udzielić
+temu podmiotowi dotacji celowej na prowadzenie KPD MMTIS w rozumieniu art. 4 ust. 1 pkt
+
+4a ustawy zmienianej w art. 3.
+
+Art. 20. 1. W latach 2027–2036 maksymalny limit wydatków budżetu państwa będących
+skutkiem finansowym ustawy wynosi:
+1) dla ministra właściwego do spraw transportu:
+a) wroku2027-0 zł,
+b) wroku 2028 –0 zł,
+c) wroku2029-–0 zł,
+d) wroku 2030 – 2 566 000 zł,
+e) wroku 2031 – 2 734 000 zł,
+f) wroku 2032 – 2 823 000 zł,
+g) wroku 2033 – 3 004 000 zł,
+h) wroku 2034 – 3 004 000 zł,
+i) wroku2035-–3 100 000 zł,
+j)  wroku 2036–-3 100 000 zł;
+2) dla Generalnego Dyrektora Dróg Krajowych i Autostrad:
+a) wroku 2027 -0 zł,
+b) wroku 2028 – 210 000 000 zł,
+c) wroku 2029 – 215 000 000 zł,
+d) wroku 2030 – 225 000 000 zł,
+e) wroku 2031 – 258 144 070 zł,
+f)  wroku 2032 – 358 050 070 zł,
+g) wroku 2033 – 363 050 070 zł,
+h) wroku 2034 – 486 144 070 zł,
+Liczba stron : 35 Data: 2026-12-17  Nazwapliku: 3461-22222 28
+X kadencja/druk nr 3461
+
+i)  wroku 2035 – 486 144 070 zł,
+
+j)  wroku 2036 – 486 144 070 zł;
+
+3) dla Instytutu Badawczego Dróg i Mostów:
+
+a) wroku 2027 –0zł,
+
+b) wroku 2028 – 831 037 zł,
+
+c) wroku 2029 – 838 118 zł,
+
+d) wroku 2030 – 845 198 zł,
+
+e) wroku 2031 –852 279 zł,
+
+f)  wroku 2032 – 859 360 zł,
+
+g) wroku 2033 – 859 360 zł,
+
+h) wroku 2034 – 859 360 zł,
+
+i)  wroku 2035 – 859 360 zł,
+
+j)  wroku 2036 – 859 360 zł;
+
+4) dla zarządców dróg w miastach określonych jako miasta w centrum węzła miejskiego
+
+zgodnie z załącznikiem II do rozporządzenia TEN-T 2024/1679:
+
+a) wroku2027-0zł,
+
+b) wroku 2028 – 205 000 000 zł,
+
+c) wroku 2029 – 205 000 000 zł,
+
+d) wroku2030–-0 zł,
+
+e) wroku 2031 -0 zł,
+
+f) wroku2032-0zżł,
+
+g) wroku 2033 –0 zł,
+
+h) wroku 2034-00 zł,
+
+i) wroku2035-0 zł,
+
+j)  wroku2036-0 zł.
+
+2. Minister właściwy do spraw transportu monitoruje wykorzystanie limitu wydatków, o
+którym mowa w ust. 1 pkt 1-3, oraz wdraża mechanizmy korygujące, o których mowa w ust.
+4.
+
+3. Minister właściwy do spraw transportu monitoruje wykorzystanie limitu wydatków, o
+którym mowa w ust. 1 pkt 4.
+
+4. W przypadku gdy wysokość wydatków, o których mowa w ust. 1 pkt 1-3, po pierwszym
+półroczu danego roku budżetowego wyniesie więcej niż 75 % limitu wydatków przewidzianych
+
+na dany rok, dysponent środków zmniejsza wysokość środków przeznaczonych na wydatki w
+Liczba stron: 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 29
+X kadencja/druk nr 3461
+
+drugim półroczu o kwotę stanowiącą różnicę pomiędzy wysokością tego limitu a kwotą
+przekroczenia wydatków.
+
+5. W przypadku gdy wysokość wydatków, o których mowa w ust. 1 pkt 4, po pierwszym
+półroczu danego roku budżetowego wyniesie więcej niż 75 % limitu wydatków przewidzianych
+na dany rok, zarządca drogi zmniejsza wysokość środków przeznaczonych na wydatki w
+drugim półroczu o kwotę stanowiącą różnicę pomiędzy wysokością tego limitu a kwotą
+przekroczenia wydatków.
+
+6. W przypadku gdy wysokość wydatków w poszczególnych miesiącach jest zgodna z
+
+planem finansowym, przepisów ust. 4 i 5 nie stosuje się.
+
+Art. 21. Ustawa wchodzi w życie po upływie 14 dni od dnia ogłoszenia, z wyjątkiem:
+1) art. 3 pkt 9 w zakresie art. 43a, który wchodzi w życie z dniem 1 stycznia 2028 r.;
+2) art. 2 pkt 3-6 oraz art. 3 pkt 7,8i 10, które wchodzą w życie z dniem 1 stycznia 2029 r.
+Liczba stron : 35 Data: 2026-12-17 Nazwa pliku: 3461- 22222 30
+X kadencja/druk nr 3461
+
+Załącznik do ustawy
+z dnia ...(Dz. U. poz. )
+
+MINIMALNY ZAKRES DANYCH UDOSTĘPNIANYCH W KRAJOWYM PUNKCIE DOSTĘPU DO DANYCH O DROGACH PUBLICZNYCH,
+DANYCH O RUCHU NA TYCH DROGACH, W TYM RUCHU W CZASIE RZECZYWISTYM,
+ORAZ DANYCH O BEZPIECZNYCH I CHRONIONYCH PARKINGACH ORAZ DROGI, KTÓRYCH TE DANE DOTYCZĄ,
+A TAKŻE TERMINY PRZEKAZYWANIA I UDOSTĘPNIANIA TYCH DANYCH
+
+Lp. Zakres danych Drogi, których dotyczą dane Dzień, o którym Dzień, o którym
+mowa w art. 43b mowa w art. 43b
+ust. 12 ust. 13
+1 2 b oma 3 4 5
+1. Dane dotyczące świadczenia usług informacyjnych i nawigacyjnych o ruchu drogowym
+1.1. Dane statyczne i dynamiczne, dotyczące:
+
+1) warunków dostępu do tuneli bazowa transeuropejska sieć drogowa na | 31 grudnia 2025r. | 31 grudnia 2027r.
+2) warunków dostępu do mostów terytorium RP określona w załączniku I do
+3) ograniczeń prędkości rozporządzenia Parlamentu Europejskiego i
+4) zakazu wyprzedzania dla pojazdów ciężarowych | Rady (UE) 2024/1679 z dnia 13 czerwca
+5) ograniczeń dotyczących 2024 r. w sprawie unijnych wytycznych
+wagi/długości/szerokości/wysokości dotyczących rozwoju transeuropejskiej sieci
+transportowej, zmieniającego
+
+rozporządzenia (UE) 2021/1153 i (UE) nr
+913/2010 oraz uchylającego rozporządzenie
+(UE) nr 1315/2013 (Dz. Urz. UE L
+2024/1679 z 28.06.2024, z późn. zm.),
+zwana dalej „bazową transeuropejską siecią
+| drogową”
+
+1) kompleksowa transeuropejska sieć 31 grudnia 2026r. | 31 grudnia 2028 r.
+drogowa na terytorium RP określona w
+załączniku I do rozporządzenia
+Parlamentu Europejskiego i Rady (UE)
+2024/1679 z dnia 13 czerwca 2024 r. w
+sprawie unijnych wytycznych
+
+Liczba stron : 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 31
+X kadencja/druk nr 3461
+
+dotyczących rozwoju transeuropejskiej
+sieci transportowej, zmieniającego
+rozporządzenia (UE) 2021/1153 i (UE)
+nr 913/2010 oraz uchylającego
+rozporządzenie (UE) nr 1315/2013,
+zwana dalej „kompleksową
+transeuropejską siecią drogową”
+
+2) autostrady i drogi ekspresowe poza
+transeuropejską siecią drogową, na
+których średni roczny ruch dzienny
+przekracza 8500 pojazdów
+
+3) drogi publiczne w miastach
+określonych jako miasta w centrum
+węzła miejskiego zgodnie z
+załącznikiem II do rozporządzenia
+Parlamentu Europejskiego i Rady (UE)
+2024/1679 z dnia 13 czerwca 2024 r. w
+sprawie unijnych wytycznych
+dotyczących rozwoju transeuropejskiej
+sieci transportowej, zmieniającego
+rozporządzenia (UE) 2021/1153 i (UE)
+nr 913/2010 oraz uchylającego
+rozporządzenie (UE) nr 1315/2013,
+zwanego dalej rozporządzeniem TEN-T
+2024/1679, w tym drogi publiczne
+zarządzane przez miasta, na których
+średni roczny ruch dzienny wynosi
+ponad 7000 pojazdów
+
+6) ulic jednokierunkowych drogi publiczne w miastach określonych 31 grudnia 2025 r. | 31 grudnia 2027 r.
+jako miasta w centrum węzła miejskiego
+
+zgodnie z załącznikiem II do rozporządzenia
+TEN-T 2024/1679
+
+7) warunków dostaw towarów drogi publiczne w miastach określonych | 31 grudnia 2026 r. | dzień określony w
+jako miasta w centrum węzła miejskiego przepisach
+wydanych na
+
+Liczba stron : 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 32
+X kadencja/druk nr 3461
+
+zgodnie z załącznikiem II do rozporządzenia podstawie art. 7 ust.
+TEN-T 2024/1679 la dyrektywy
+Parlamentu
+Europejskiego i
+Rady (UE)
+2010/40/UE z dnia
+7 lipca 2010 r. w
+sprawie ram
+wdrażania
+inteligentnych
+systemów
+transportowych w
+obszarze transportu
+drogowego oraz
+interfejsów z
+innymi rodzajami
+transportu (Dz. Urz.
+UE L 207 z |
+06.08.2010, str. 1, z
+późn. zm.), zwanej
+dalej „dyrektywą
+ITS"
+8) kierunku jazdy na pasach ruchu o zmiennym 1) bazowa i kompleksowa transeuropejska | 31 grudnia 2026r. | dzień określony w
+kierunku sieć drogowa przepisach
+2) autostrady i drogi ekspresowe poza wydanych na
+transeuropejską siecią drogową, na podstawie art. 7 ust.
+których średni roczny ruch dzienny la dyrektywy ITS
+przekracza 8500 pojazdów
+3) drogi publiczne w miastach
+określonych jako miasta w centrum
+węzła miejskiego zgodnie z
+załącznikiem II do rozporządzenia
+TEN-T 2024/1679, w tym drogi
+publiczne zarządzane przez miasta, na
+których średni roczny ruch dzienny
+wynosi ponad 7000 pojazdów
+
+Liczba stron: 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 33
+
+X kadencja/druk nr 3461
+9) projektów organizacji ruchu 1) bazowa i kompleksowa transeuropejska | 31 grudnia 2028r. | dzień określony w
+
+sieć drogowa przepisach
+
+2) autostrady i drogi ekspresowe poza wydanych na
+transeuropejską siecią drogową, na podstawie art. 7 ust.
+których średni roczny ruch dzienny la dyrektywy ITS
+przekracza 8500 pojazdów
+
+3) drogi publiczne w miastach
+określonych jako miasta w centrum
+węzła miejskiego zgodnie z
+załącznikiem II do rozporządzenia
+TEN-T 2024/1679, w tym drogi
+publiczne zarządzane przez miasta, na
+których średni roczny ruch dzienny
+wynosi ponad 7000 pojazdów
+
+10) stałych ograniczeń dostępu 1) bazowa i kompleksowa transeuropejska | 31 grudnia 2026r. | dzień określony w
+
+sieć drogowa przepisach
+
+2) autostrady i drogi ekspresowe poza wydanych na
+transeuropejską siecią drogową, na podstawie art. 7 ust.
+których średni roczny ruch dzienny 1a dyrektywy ITS
+
+przekracza 8500 pojazdów
+
+3) drogi publiczne w miastach
+określonych jako miasta w centrum
+węzła miejskiego zgodnie z
+załącznikiem II do rozporządzenia
+TEN-T 2024/1679, w tym drogi
+publiczne zarządzane przez miasta, na
+których średni roczny ruch dzienny
+wynosi ponad 7000 pojazdów
+
+11) granic ograniczeń lub zakazów obowiązujących | 1) bazowa i kompleksowa transeuropejska | 31 grudnia 2026r. | dzień określony w
+
+w strefach ograniczonego ruchu, a także sieć drogowa przepisach
+
+aktualny status dostępu i warunki poruszania się | 2) autostrady i drogi ekspresowe poza wydanych na
+
+w tych strefach transeuropejską siecią drogową, na podstawie art. 7 ust.
+których średni roczny ruch dzienny 1a dyrektywy ITS
+
+przekracza 8500 pojazdów
+
+Liczba stron : 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 34
+X kadencja/druk nr 3461
+
+3) drogi publiczne w miastach
+określonych jako miasta w centrum
+węzła miejskiego zgodnie z
+załącznikiem II do rozporządzenia
+TEN-T 2024/1679, w tym drogi
+publiczne zarządzane przez miasta, na
+których średni roczny ruch dzienny
+wynosi ponad 7000 pojazdów
+
+| 1.2 Dane dotyczące stanu sieci drogowej:
+
+| 1) zamknięcie drogi bazowa transeuropejska sieć drogowa 31 grudnia 2025 r. | nie dotyczy
+2) zamknięcie pasa ruchu kompleksowa transeuropejska sieć drogowa | 31 grudnia 2026 r. | nie dotyczy
+3) roboty drogowe
+4) czasowe środki zarządzania ruchem bazowa i kompleksowa transeuropejska sieć | 31 grudnia 2028 r. | nie dotyczy
+drogowa
+2. Dane dotyczące usług w zakresie informacji o bezpiecznych i chronionych parkingach oraz rezerwacji miejsc postojowych na tych parkingach
+
+2.1 Dane statyczne: bazowa transeuropejska sieć drogowa 31 grudnia 2025 r. | 31 grudnia 2026r.
+
+1) dotyczące bezpiecznych i chronionych parkingów, o
+których mowa w art. 4 ust. 1 rozporządzenia kompleksowa transeuropejska sieć drogowa | 31 grudnia 2026r. | 31 grudnia 2027r.
+
+delegowanego Komisji (UE) nr 885/2013 z dnia 15
+maja 2013 r. uzupełniającego dyrektywę w sprawie
+ITS Parlamentu Europejskiego i Rady 2010/40/UE
+w odniesieniu do zapewniania usług informacyjnych
+o bezpiecznych i chronionych parkingach dla
+samochodów ciężarowych i pojazdów użytkowych
+(Dz. Urz. UE L 247 z 18.09.2013, str. 1), zwanego
+dalej „rozporządzeniem 885/2013”
+
+2) informacje na temat bezpieczeństwa i wyposażenia
+bezpiecznego i chronionego parkingu, o których
+mowa w art. 4 ust. 2 rozporządzenia 885/2013
+
+2.2 Dane dynamiczne: bazowa i kompleksowa transeuropejska sieć | 31 grudnia 2027r. | nie dotyczy
+1) dane na temat dostępności stanowisk postojowych, o | drogowa
+
+których mowa w art. 4 ust. 3 rozporządzenia
+
+885/2013
+
+3. Dane dotyczące wykrytych zdarzeń lub warunków związanych z bezpieczeństwem ruchu drogowego
+
+Liczba stron: 35 Data: 2026-12-17 Nazwa pliku: 3461-22222 35
+
+X kadencja/druk nr 3461
+3.1 Dane dynamiczne: I) bazowa i kompleksowa 31 grudnia 2025 r. | nie dotyczy
+1) czasowo śliska droga transeuropejska sieć drogowa
+2) zwierzęta, ludzie, przeszkody, szczątki na 2) autostrady niezaliczone do tej sieci
+drodze
+
+3)  niezabezpieczone miejsce wypadku
+4) krótkotrwałe roboty drogowe
+
+5) pojazd jadący pod prąd
+
+6) _niekontrolowana blokada drogi
+
+7) zmniejszona widoczność 1) bazowa i kompleksowa 31 grudnia 2026 r. | nie dotyczy
+8) wyjątkowe warunki pogodowe transeuropejska sieć drogowa
+
+2)_ autostrady niezaliczone do tej sieci
+
