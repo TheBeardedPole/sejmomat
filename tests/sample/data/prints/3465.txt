@@ -1,0 +1,2204 @@
+                                                                         Druk nr 3465
+          SEJM
+RZECZYPOSPOLITEJ POLSKIE J
+            X kadencja
+
+
+
+                                     SPRAWOZDANIE
+            KOMISJI CYFRYZACJI, INNOWACYJNOŚCI I NOWOCZESNYCH
+                                          TECHNOLOGII
+
+
+    o rządowym projekcie ustawy o zmianie ustawy
+    o usługach zaufania oraz identyfikacji
+    elektronicznej oraz niektórych innych ustaw
+    (druk nr 3400)
+
+          Marszałek Sejmu, zgodnie z art. 37 ust. 1 i art. 40 ust. 1 regulaminu Sejmu
+    skierował w dniu 24 listopada 2026 r. powyższy projekt ustawy do Komisji Cyfryzacji,
+    Innowacyjności i Nowoczesnych Technologii do pierwszego czytania.
+
+
+          Komisja Cyfryzacji, Innowacyjności i Nowoczesnych Technologii po przeprowadzeniu
+    pierwszego czytania oraz rozpatrzeniu tego projektu ustawy na posiedzeniu w dniu
+    16 grudnia 2026 r.
+
+         wnosi:
+
+         W y s o k i S e j m uchwalić raczy załączony projekt ustawy.
+
+
+
+    Warszawa, dnia 16 grudnia 2026 r.
+
+
+
+                    Sprawozdawca                               Przewodniczący Komisji
+
+
+                  (-) Paweł Bliźniuk                              (-) Bartłomiej Pejo
+
+
+
+
+                  Tłoczono z polecenia Marszałka Sejmu Rzeczypospolitej Polskiej
+Liczba stron : 61     Data : 2026-12-17       Nazwa pliku : 1871-2.NK                                          1
+X kadencja/druk nr 3400
+
+
+
+                                                                                                        Projekt
+                                                 U S T AWA
+
+                                                     z dnia
+
+            o zmianie ustawy o usługach zaufania oraz identyfikacji elektronicznej
+                                     oraz niektórych innych ustaw1)
+
+
+       Art. 1. W ustawie z dnia 5 września 2016 r. o usługach zaufania oraz identyfikacji
+elektronicznej (Dz. U. z 2024 r. poz. 1725 oraz z 2026 r. poz. 252) wprowadza się następujące
+zmiany:
+1)     w art. 1 w ust. 1 w pkt 7 kropkę zastępuje się średnikiem i dodaje się pkt 8–14 w brzmieniu:
+       „8) zasady i sposób prowadzenia rejestru stron ufających europejskim portfelom
+              tożsamości cyfrowej;
+       9)     dopasowywanie tożsamości osób fizycznych używających notyfikowanych środków
+              identyfikacji elektronicznej lub europejskich portfeli tożsamości cyfrowej;
+       10) środki umożliwiające kwalifikowanym dostawcom usług zaufania, którzy
+              dostarczają kwalifikowane elektroniczne poświadczenia atrybutów, weryfikację
+              tych atrybutów drogą elektroniczną, na żądanie użytkownika;
+       11) zasady wydawania elektronicznych poświadczeń atrybutów, w tym w imieniu
+              podmiotów sektora publicznego odpowiedzialnych za źródła autentyczne;
+       12) zasady wnioskowania o włączenie atrybutów do katalogu atrybutów prowadzonego
+              przez Komisję Europejską;
+       13) zasady wnioskowania o włączenie schematów poświadczania atrybutów do katalogu
+              schematów poświadczania atrybutów prowadzonego przez Komisję Europejską lub
+              o zmianę tych schematów;
+       14) zasady i sposób prowadzenia krajowego katalogu schematów poświadczania
+              atrybutów.”;
+2)     w art. 2 pkt 2 otrzymuje brzmienie:
+
+
+1)
+     Niniejszą ustawą zmienia się ustawy: ustawę z dnia 29 czerwca 1995 r. o statystyce publicznej, ustawę z dnia
+     20 sierpnia 1997 r. o Krajowym Rejestrze Sądowym, ustawę z dnia 17 lutego 2005 r. o informatyzacji
+     działalności podmiotów realizujących zadania publiczne, ustawę z dnia 1 marca 2018 r. o przeciwdziałaniu
+     praniu pieniędzy oraz finansowaniu terroryzmu, ustawę z dnia 18 listopada 2020 r. o doręczeniach
+     elektronicznych, ustawę z dnia 26 maja 2023 r. o aplikacji mObywatel oraz ustawę z dnia 12 lipca 2024 r. –
+     Prawo komunikacji elektronicznej.
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                              2
+X kadencja/druk nr 3400
+
+     „2) zaufane listy;”;
+3)   w art. 3 w ust. 4:
+     a)    po pkt 2 dodaje się pkt 2a–2c w brzmieniu:
+           „2a) adres poczty elektronicznej służący do kontaktu w sprawach związanych
+                    ze świadczonymi usługami zaufania;
+           2b) adres strony internetowej;
+           2c) numer telefonu służący do kontaktu z użytkownikami i organem nadzoru, jeżeli
+                    został podany;”,
+     b)    po pkt 3 dodaje się pkt 3a w brzmieniu:
+           „3a) numer w Katalogu Podmiotów Publicznych, o którym mowa w art. 20u ust. 1
+                    ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów
+                    realizujących zadania publiczne (Dz. U. z 2026 r. poz. 1241), zwanym dalej
+                    „Katalogiem Podmiotów Publicznych” – w przypadku dostawców usług
+                    zaufania wpisanych do tego rejestru;”;
+4)   w art. 4:
+     a)    w ust. 1:
+           –     pkt 1 i 2 otrzymują brzmienie:
+                 „1) dostawcy usług zaufania, który zamierza świadczyć kwalifikowane usługi
+                        zaufania,
+                 2)     kwalifikowanej usługi zaufania,”,
+           –     dodaje się pkt 3–6 w brzmieniu:
+                 „3) usługi wydawania certyfikatów dostępu strony ufającej portfelowi oraz
+                        certyfikatów rejestracji strony ufającej portfelowi, o których mowa w
+                        rozporządzeniu wykonawczym Komisji (UE) 2025/848 z dnia 6 maja
+                        2025 r. ustanawiającym zasady stosowania rozporządzenia Parlamentu
+                        Europejskiego i Rady (UE) nr 910/2014 w odniesieniu do rejestracji stron
+                        ufających portfela (Dz. Urz. UE L 2025/848 z 07.05.2025, z późn. zm.),
+                        zwanym dalej „rozporządzeniem 2025/848”, przez kwalifikowanego
+                        dostawcę usług zaufania wydającego kwalifikowane certyfikaty podpisu
+                        elektronicznego i kwalifikowane certyfikaty pieczęci elektronicznej,
+                 4)     usługi wydawania niekwalifikowanych podpisów elektronicznych lub
+                        niekwalifikowanych pieczęci elektronicznych tworzonych na odległość,
+Liczba stron : 61        Data : 2026-12-17   Nazwa pliku : 1871-2.NK                               3
+X kadencja/druk nr 3400
+
+                5)        usługi wydawania do europejskiego portfela tożsamości cyfrowej
+                          niekwalifikowanych elektronicznych poświadczeń atrybutów, o których
+                          mowa w art. 3 pkt 44 rozporządzenia Parlamentu Europejskiego i Rady
+                          (UE) nr 910/2014 z dnia 23 lipca 2014 r. w sprawie identyfikacji
+                          elektronicznej i usług zaufania w odniesieniu do transakcji elektronicznych
+                          na rynku wewnętrznym oraz uchylającego dyrektywę 1999/93/WE (Dz.
+                          Urz. UE L 257 z 28.08.2014, str. 73, z późn. zm.), zwanego dalej
+                          „rozporządzeniem 910/2014”, innych niż określone w art. 3 pkt 46 tego
+                          rozporządzenia;
+                6)        usługi wydawania elektronicznych poświadczeń atrybutów, o których
+                          mowa w art. 3 pkt 46 rozporządzenia 910/2014”,
+     b)    ust. 4 otrzymuje brzmienie:
+                    „4. Do wniosku o wpis, o którym mowa w ust. 1, dołącza się w postaci
+           elektronicznej:
+           1)       w przypadku, o którym mowa w ust. 1 pkt 1 lub 2:
+                    a)     raport z oceny zgodności, o którym mowa w art. 21 ust. 1 rozporządzenia
+                           910/2014, wydany przez jednostkę oceniającą zgodność,
+                    b)     politykę świadczenia usług objętych wnioskiem, zgodnie z którą mają być
+                           świadczone usługi zaufania, oraz adres strony internetowej, na której jest
+                           zamieszczona ta polityka,
+                    c)     plan zakończenia działalności, o którym mowa w art. 24 ust. 2
+                           lit. i rozporządzenia 910/2014,
+                    d)     odpowiednio do zakresu wniosku:
+                           –   dane niezbędne do wystawienia certyfikatu, o którym mowa w art. 10
+                               ust. 1 pkt 1, lub
+                           –   w przypadku usług wydawania kwalifikowanych elektronicznych
+                               poświadczeń atrybutów oraz kwalifikowanych usług walidacji
+                               podpisów i pieczęci elektronicznych – kwalifikowany certyfikat
+                               dostawcy usługi zaufania powiązany z usługą, której dotyczy wpis, lub
+                           –   w przypadku usług wydawania przez kwalifikowanego dostawcę
+                               usług zaufania wydającego kwalifikowane certyfikaty podpisu
+                               elektronicznego i kwalifikowane certyfikaty pieczęci elektronicznej,
+                               certyfikatów dostępu strony ufającej portfelowi oraz certyfikatów
+Liczba stron : 61        Data : 2026-12-17   Nazwa pliku : 1871-2.NK                                  4
+X kadencja/druk nr 3400
+
+                                rejestracji strony ufającej portfelowi – certyfikat, o którym mowa w
+                                ust. 4 pkt 1 lit. g załącznika II do rozporządzenia wykonawczego
+                                Komisji (UE) 2024/2980 z dnia 28 listopada 2024 r. ustanawiającego
+                                zasady stosowania rozporządzenia Parlamentu Europejskiego i Rady
+                                (UE) nr 910/2014 w odniesieniu do notyfikowania Komisji w związku
+                                z ekosystemem europejskiego portfela tożsamości cyfrowej (Dz. Urz.
+                                UE L 2024/2980 z 04.12.2024);
+           2)       w przypadku, o którym mowa w ust. 1 pkt 4 lub 5 – politykę świadczenia usług
+                    objętych wnioskiem, zgodnie z którą mają być świadczone usługi zaufania,
+                    spełniającą wymagania, o których mowa w art. 19a ust. 1 rozporządzenia
+                    910/2014, oraz adres strony internetowej, na której jest zamieszczona ta
+                    polityka;
+           3)       w przypadku, o którym mowa w ust. 1 pkt 6:
+                    a)     politykę świadczenia usług objętych wnioskiem, zgodnie z którą mają być
+                           świadczone usługi zaufania, spełniającą wymagania, o których mowa
+                           w art. 19a ust. 1 rozporządzenia 910/2014, oraz adres strony internetowej,
+                           na której jest zamieszczona ta polityka,
+                    b)     raport z oceny zgodności wydany przez jednostkę oceniającą zgodność, o
+                           którym mowa w art. 45f ust. 3 rozporządzenia 910/2014,
+                    c)     kwalifikowany certyfikat dostawcy usługi zaufania powiązany z usługą,
+                           której dotyczy wpis.”,
+     c)    w ust. 6 w pkt 2 kropkę zastępuje się średnikiem i dodaje się pkt 3–6 w brzmieniu:
+           „3) usługi wydawania przez kwalifikowanego dostawcę usług zaufania,
+                    wydającego        kwalifikowane     certyfikaty     podpisu     elektronicznego   i
+                    kwalifikowane certyfikaty pieczęci elektronicznej, certyfikatów dostępu strony
+                    ufającej portfelowi oraz certyfikatów rejestracji strony ufającej portfelowi;
+           4)       usługi wydawania niekwalifikowanych podpisów elektronicznych lub
+                    niekwalifikowanych pieczęci elektronicznych tworzonych na odległość;
+           5)       usługi      wydawania    do     europejskiego     portfela    tożsamości   cyfrowej
+                    niekwalifikowanych elektronicznych poświadczeń atrybutów, o których mowa
+                    w art. 3 pkt 44 rozporządzenia 910/2014, innych niż określone w art. 3 pkt 46
+                    tego rozporządzenia;
+Liczba stron : 61     Data : 2026-12-17    Nazwa pliku : 1871-2.NK                                 5
+X kadencja/druk nr 3400
+
+           6)       usługi   wydawania      do      europejskiego   portfela   tożsamości   cyfrowej
+                    elektronicznych poświadczeń atrybutów, o których mowa w art. 3 pkt 46
+                    rozporządzenia 910/2014.”;
+5)   w art. 5:
+     a)    ust. 1 otrzymuje brzmienie:
+                    „1. Decyzja, o której mowa w art. 4 ust. 6 pkt 2–5, jest podstawą dokonania
+           wpisu na zaufaną listę, a w przypadku kwalifikowanych usług zaufania oznacza
+           nadanie statusu kwalifikowanego dostawcy usług zaufania lub świadczonej przez
+           niego usłudze.”,
+     b)    po ust. 1 dodaje się ust. 1a w brzmieniu:
+                    „1a. Decyzja, o której mowa w art. 4 ust. 6 pkt 2–4, jest podstawą wydania
+           certyfikatu, o którym mowa w art. 10 ust. 1 pkt 1.”;
+6)   w art. 6:
+     a)    w ust. 1 pkt 2 otrzymuje brzmienie:
+           „2) niekwalifikowanej usługi zaufania, z wyłączeniem usług, o których mowa
+                    w art. 4 ust. 1 pkt 3–6”,
+     b)    dodaje się ust. 3 w brzmieniu:
+                    „3. Do zgłoszenia niekwalifikowanej usługi zaufania, o której mowa w ust. 1
+           pkt 2, dołącza się w postaci elektronicznej politykę świadczenia usług objętych
+           zgłoszeniem, spełniającą wymagania, o których mowa w art. 19a ust. 1
+           rozporządzenia 910/2014, oraz adres strony internetowej, na której jest zamieszczona
+           ta polityka.”;
+7)   w art. 7 w pkt 2 skreśla się wyraz „kwalifikowanych”;
+8)   w art. 8:
+     a)    ust. 1 otrzymuje brzmienie:
+                    „1. Minister właściwy do spraw informatyzacji wykreśla z rejestru, w drodze
+           decyzji:
+           1)       kwalifikowanego dostawcę usług zaufania;
+           2)       kwalifikowaną usługę zaufania;
+           3)       świadczoną przez kwalifikowanego dostawcę usług zaufania usługę wydawania
+                    certyfikatów dostępu strony ufającej portfelowi oraz certyfikatów rejestracji
+                    strony ufającej portfelowi.”,
+     b)    po ust. 1 dodaje się ust. 1a w brzmieniu:
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                              6
+X kadencja/druk nr 3400
+
+                    „1a. Minister właściwy do spraw informatyzacji wykreśla z rejestru, w drodze
+           decyzji, niekwalifikowanego dostawcę usług zaufania lub świadczoną przez niego
+           niekwalifikowaną usługę zaufania, o której mowa w art. 4 ust. 1 pkt 4–6.”,
+     c)    po ust. 3 dodaje się ust. 3a i 3b w brzmieniu:
+                    „3a. Decyzja o wykreśleniu z rejestru usługi wydawania certyfikatów dostępu
+           strony ufającej portfelowi oraz certyfikatów rejestracji strony ufającej portfelowi
+           oznacza odebranie kwalifikowanemu dostawcy usług zaufania uprawnienia do
+           wydawania takich certyfikatów.
+                    3b. Decyzja o wykreśleniu z rejestru niekwalifikowanego dostawcy usług
+           zaufania lub świadczonej przez niego niekwalifikowanej usługi zaufania, o której
+           mowa w art. 4 ust. 1 pkt 4–6, oznacza odebranie temu dostawcy możliwości
+           świadczenia tej usługi.”,
+     d)    ust. 5 i 6 otrzymują brzmienie:
+                    „5. Decyzja o wykreśleniu, o której mowa w ust. 1 lub 1a, jest podstawą
+           wykreślenia dostawcy usług zaufania z zaufanej listy oraz może być
+           podstawą unieważnienia certyfikatów, o których mowa w art. 10 ust. 1 pkt 1.
+                    6. Minister właściwy do spraw informatyzacji wykreśla niekwalifikowanego
+           dostawcę usług zaufania z rejestru w przypadku:
+           1)       ustalenia, że dostawca ten zaprzestał świadczenia usług zaufania;
+           2)       złożenia przez tego dostawcę wniosku o wykreślenie z rejestru;
+           3)       ustalenia, że certyfikaty, o których mowa w art. 10 ust. 1 pkt 1, są
+                    wykorzystywane w sposób wykraczający poza zakres ich stosowania;
+           4)       ustalenia, że dostawca ten działa niezgodnie z wymogami określonymi w art.
+                    19a rozporządzenia 910/2014.”;
+9)   w art. 9 ust. 1 otrzymuje brzmienie:
+           „1. Decyzja o wykreśleniu dostawcy usług zaufania z rejestru oraz decyzja o
+     wykreśleniu wpisu usługi zaufania z rejestru podlegają natychmiastowemu wykonaniu.
+     Przepisu art. 61 § 2 pkt 1 ustawy z dnia 30 sierpnia 2002 r. – Prawo o postępowaniu przed
+     sądami administracyjnymi (Dz. U. z 2026 r. poz. 143 i 846) nie stosuje się.”;
+10) w art. 10 w ust. 1 pkt 1 otrzymuje brzmienie:
+     „1) tworzy i wydaje kwalifikowanym dostawcom usług zaufania oraz dostawcom usług
+           zaufania, o których mowa w art. 4 ust. 6 pkt 3 i 4, certyfikaty służące do weryfikacji
+           zaawansowanych podpisów elektronicznych lub pieczęci elektronicznych, o których
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                              7
+X kadencja/druk nr 3400
+
+           mowa w lit. g załącznika I, w lit. g załącznika III i lit. h załącznika IV do
+           rozporządzenia 910/2014, oraz certyfikaty służące do weryfikacji innych usług
+           zaufania świadczonych przez dostawców usług zaufania wpisanych na zaufaną listę,
+           zwane dalej „certyfikatami dostawcy usług zaufania”;”;
+11) w art. 16:
+     a)    w pkt 2 skreśla się wyraz „kwalifikowanych”,
+     b)    w pkt 3 skreśla się wyraz „kwalifikowanych”;
+12) w art. 21a:
+     a)    w ust. 1 w pkt 2 w lit. b średnik zastępuje się przecinkiem i dodaje się lit. c
+           w brzmieniu:
+           „c) system scentralizowany, o którym mowa w rozporządzeniu wykonawczym
+                 Komisji (UE) 2025/846 z dnia 6 maja 2025 r. ustanawiającym zasady
+                 stosowania rozporządzenia Parlamentu Europejskiego i Rady (UE) nr 910/2014
+                 w odniesieniu do transgranicznego dopasowywania tożsamości osób fizycznych
+                 (Dz. Urz. UE L 2025/846 z 07.05.2025);”,
+     b)    uchyla się ust. 6,
+     c)    po ust. 6 dodaje się ust. 6a w brzmieniu:
+                    „6a. Minister właściwy do spraw informatyzacji przetwarza dane osobowe
+           osób, którym wydano środki identyfikacji elektronicznej, obejmujące:
+           1)       dane identyfikujące osobę, o których mowa w załączniku do rozporządzenia
+                    wykonawczego Komisji (UE) 2015/1501 z dnia 8 września 2015 r. w sprawie
+                    ram interoperacyjności na podstawie art. 12 ust. 8 rozporządzenia Parlamentu
+                    Europejskiego i Rady (UE) nr 910/2014 w sprawie identyfikacji elektronicznej
+                    i usług zaufania w odniesieniu do transakcji elektronicznych na rynku
+                    wewnętrznym (Dz. Urz. UE L 235 z 09.09.2015, z późn. zm.),
+           2)       dane identyfikujące osobę, o których mowa w załączniku do rozporządzenia
+                    wykonawczego Komisji (UE) 2024/2977 z dnia 28 listopada 2024 r. w sprawie
+                    ustanowienia zasad stosowania rozporządzenia Parlamentu Europejskiego
+                    i Rady (UE) nr 910/2014 w odniesieniu do danych identyfikujących osobę
+                    i elektronicznych poświadczeń atrybutów wydawanych europejskim portfelom
+                    tożsamości cyfrowej (Dz. Urz. UE L 2024/2977 z 04.12.2024, z późn. zm.),
+           3)       imiona rodziców osoby, której dotyczą dane, o których mowa w pkt 1 i 2, oraz
+                    rodzaj, serię i numer dokumentu potwierdzającego tożsamość tej osoby,
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                             8
+X kadencja/druk nr 3400
+
+           4)       identyfikator profilu zaufanego osoby fizycznej powiązanego z profilem
+                    zaufanym, o którym mowa w art. 20ad ust. 1b ustawy z dnia 17 lutego 2005 r.
+                    o informatyzacji działalności podmiotów realizujących zadania publiczne
+           – w celu uwierzytelnienia z wykorzystaniem węzła krajowego.”;
+13) po art. 21a dodaje się art. 21aa w brzmieniu:
+           „Art. 21aa. 1. Minister właściwy do spraw informatyzacji zapewnia, za
+     pośrednictwem węzła krajowego, użytkownikom środków identyfikacji elektronicznej
+     wydanych w systemie identyfikacji elektronicznej przyłączonym do węzła krajowego
+     usługę, która umożliwia zapoznanie się z historią użycia tych środków, zapisaną w
+     dziennikach systemów.
+           2. Usługa, o której mowa w ust. 1, umożliwia użytkownikom uzyskanie danych
+     obejmujących:
+     1)    dane identyfikujące usługę online, z której skorzystał użytkownik;
+     2)    nazwę środka identyfikacji elektronicznej, z którego skorzystał użytkownik;
+     3)    datę i czas użycia środka identyfikacji elektronicznej.
+           3. Dane, o których mowa w ust. 2, są udostępniane użytkownikowi, którego te dane
+     dotyczą, po uwierzytelnieniu z wykorzystaniem środka identyfikacji elektronicznej
+     zapewniającego wysoki poziom bezpieczeństwa wydanego w systemie identyfikacji
+     elektronicznej przyłączonym do węzła krajowego.
+           4. Usługa, o której mowa w ust. 1, umożliwia użytkownikowi pobranie dokumentu
+     elektronicznego zawierającego imię, nazwisko, numer PESEL oraz dane, o których mowa
+     w ust. 2, opatrzonego zaawansowaną pieczęcią elektroniczną weryfikowaną za pomocą
+     kwalifikowanego certyfikatu ministra właściwego do spraw informatyzacji.”;
+14) po art. 21v dodaje się art. 21va w brzmieniu:
+           „Art. 21va. 1. Minister właściwy do spraw informatyzacji udostępnia usługi online
+     umożliwiające składanie wniosków o przyłączenie systemu teleinformatycznego, w
+     którym są udostępniane usługi online, do węzła krajowego.
+           2. Minister właściwy do spraw informatyzacji może udostępnić usługi online
+     umożliwiające składanie wniosków:
+     1)    o których mowa w art. 22d;
+     2)    o przyłączenie systemu teleinformatycznego, w którym są udostępniane usługi
+           online, do systemu, w którym są świadczone usługi, o których mowa w art. 20aa
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                              9
+X kadencja/druk nr 3400
+
+           ust. 2 i 3 ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów
+           realizujących zadania publiczne.”;
+15) po art. 22 dodaje się art. 22a–22k w brzmieniu:
+           „Art. 22a. 1. Minister właściwy do spraw informatyzacji zapewnia funkcjonowanie
+     systemu scentralizowanego, o którym mowa w rozporządzeniu wykonawczym Komisji
+     (UE) 2025/846 z dnia 6 maja 2025 r. ustanawiającym zasady stosowania rozporządzenia
+     Parlamentu Europejskiego i Rady (UE) nr 910/2014 w odniesieniu do transgranicznego
+     dopasowywania tożsamości           osób   fizycznych, umożliwiającego dopasowywanie
+     tożsamości, o którym mowa w art. 11a rozporządzenia 910/2014.
+           2. System scentralizowany zapewnia w szczególności:
+     1)    dopasowywanie tożsamości osoby fizycznej do danych gromadzonych w rejestrze
+           PESEL, w przypadku gdy ta osoba po raz pierwszy występuje z wnioskiem o
+           udzielenie dostępu do usługi online świadczonej przez stronę ufającą będącą osobą
+           fizyczną lub osobą prawną, która polega na europejskim portfelu tożsamości
+           cyfrowej lub notyfikowanym środku identyfikacji elektronicznej, zwaną dalej
+           „stroną ufającą”, a ta strona ufająca wymaga podania numeru PESEL w celu
+           ustalenia, czy osoba fizyczna ma już nadany numer PESEL;
+     2)    możliwość żądania przez stronę ufającą od osoby fizycznej podania dodatkowych
+           danych, o których mowa w ust. 3 pkt 3, i przekazania przez nią tych danych w celu
+           jednoznacznego      dopasowania      tożsamości,   w   przypadku   gdy dopasowanie
+           tożsamości jest niejednoznaczne;
+     3)    możliwość zachowania wyników dopasowywania tożsamości, w szczególności
+           numeru PESEL, w celu uniknięcia ponownego dopasowywania tożsamości tej samej
+           osoby wykorzystującej ten sam środek identyfikacji elektronicznej.
+           3. W systemie scentralizowanym są przetwarzane dane osobowe obejmujące:
+     1)    dane identyfikujące osobę fizyczną, o których mowa w załączniku do
+           rozporządzenia wykonawczego Komisji (UE) 2015/1501 z dnia 8 września 2015 r.
+           w sprawie ram interoperacyjności na podstawie art. 12 ust. 8 rozporządzenia
+           Parlamentu Europejskiego i Rady (UE) nr 910/2014 w sprawie identyfikacji
+           elektronicznej i usług zaufania w odniesieniu do transakcji elektronicznych na rynku
+           wewnętrznym – w przypadku osoby fizycznej posługującej się notyfikowanym
+           środkiem identyfikacji elektronicznej;
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                         10
+X kadencja/druk nr 3400
+
+     2)    dane identyfikujące osobę fizyczną, o których mowa w załączniku do
+           rozporządzenia wykonawczego Komisji (UE) 2024/2977 z dnia 28 listopada 2024 r.
+           w sprawie ustanowienia zasad stosowania rozporządzenia Parlamentu Europejskiego
+           i Rady (UE) nr 910/2014 w odniesieniu do danych identyfikujących osobę
+           i elektronicznych poświadczeń atrybutów wydawanych europejskim portfelom
+           tożsamości cyfrowej – w przypadku osoby fizycznej posługującej się europejskim
+           portfelem tożsamości cyfrowej;
+     3)    imiona rodziców, rodzaj, serię i numer dokumentu potwierdzającego tożsamość lub
+           numer PESEL – w przypadku potrzeby podania dodatkowych danych w celu
+           jednoznacznego dopasowania tożsamości osoby fizycznej do danych gromadzonych
+           w rejestrze PESEL lub danych znajdujących się w systemie teleinformatycznym
+           strony ufającej.
+           4. W przypadku dopasowania tożsamości osoby fizycznej do danych gromadzonych
+     w rejestrze PESEL za pomocą systemu scentralizowanego:
+     1)    użytkownik usługi online jest informowany o dopasowaniu i o możliwości wysłania
+           ustalonego numeru PESEL do strony ufającej;
+     2)    za zgodą użytkownika usługi online dane identyfikujące osobę, o których mowa w
+           ust. 3 pkt 1 lub 2, wraz z ustalonym numerem PESEL są wysyłane do strony ufającej.
+           5. W przypadku niedopasowania tożsamości do danych gromadzonych w rejestrze
+     PESEL za pomocą systemu scentralizowanego:
+     1)    użytkownik usługi online jest informowany o niedopasowaniu;
+     2)    za zgodą użytkownika usługi online do strony ufającej są wysyłane:
+           a)       dane identyfikujące osobę, o których mowa w ust. 3 pkt 1 lub 2, wraz
+                    z informacją o nieudanej próbie dopasowania tych danych do danych
+                    gromadzonych w rejestrze PESEL lub
+           b)       seria i numer dokumentu potwierdzającego tożsamość tego użytkownika
+                    podane przez tego użytkownika.
+           6. Dane identyfikujące osobę fizyczną są wysyłane za pomocą systemu
+     scentralizowanego w formacie zgodnym z formatem danych wysyłanych przez węzeł
+     krajowy.
+           7. Strony ufające korzystają z dopasowywania tożsamości za pomocą systemu
+     scentralizowanego, jeżeli system teleinformatyczny, w którym udostępniane są ich usługi
+     online wymagające takiego dopasowania, jest przyłączony do węzła krajowego.
+Liczba stron : 61       Data : 2026-12-17     Nazwa pliku : 1871-2.NK                                   11
+X kadencja/druk nr 3400
+
+           8. Strony ufające będące podmiotami publicznymi są obowiązane przyłączyć system
+     teleinformatyczny, w którym są udostępniane ich usługi online wymagające dopasowania
+     tożsamości, do węzła krajowego.
+           9. Strony ufające niebędące podmiotami publicznymi mogą przyłączyć system
+     teleinformatyczny, w którym udostępniane są ich usługi online wymagające dopasowania
+     tożsamości, do węzła krajowego.
+           Art. 22b. 1. Minister właściwy do spraw informatyzacji prowadzi, przy użyciu
+     systemu teleinformatycznego, rejestr stron ufających europejskiemu portfelowi
+     tożsamości cyfrowej, o którym mowa w art. 3 ust. 1 rozporządzenia 2025/848, zwany
+     dalej „rejestrem stron ufających”, oraz zapewnia utrzymanie i rozwój tego rejestru, w tym:
+     1)    zapewnia ochronę przed nieuprawnionym dostępem do rejestru;
+     2)    zapewnia integralność danych przetwarzanych w rejestrze;
+     3)    zapewnia dostępność systemu teleinformatycznego, przy użyciu którego jest
+           prowadzony rejestr;
+     4)    przeciwdziała uszkodzeniom systemu teleinformatycznego, przy użyciu którego jest
+           prowadzony rejestr;
+     5)    określa zasady bezpieczeństwa przetwarzanych danych, w tym danych osobowych;
+     6)    określa zasady zgłaszania naruszenia ochrony danych osobowych;
+     7)    zapewnia rozliczalność działań dokonywanych na danych w rejestrze;
+     8)    zapewnia poprawność danych przetwarzanych w rejestrze.
+           2. Do rejestru stron ufających wpisuje się strony ufające portfelowi mające siedzibę
+     na terytorium Rzeczypospolitej Polskiej.
+           3. Wpis do rejestru stron ufających i zmiany we wpisie następują na wniosek złożony
+     w postaci elektronicznej do ministra właściwego do spraw informatyzacji:
+     1)    z wykorzystaniem formularza elektronicznego udostępnionego przez ministra
+           właściwego do spraw informatyzacji, po uwierzytelnieniu strony ufającej portfelowi:
+           a)       w przypadku osób fizycznych za pomocą:
+                    –    środka identyfikacji elektronicznej osoby fizycznej zapewniającego wysoki
+                         poziom bezpieczeństwa,
+                    –    danych     weryfikowanych       za    pomocą       kwalifikowanego        podpisu
+                         elektronicznego,      jeżeli   te    dane      pozwalają    na     identyfikację
+                         i uwierzytelnienie     wymagane      w      celu   realizacji    usługi    online
+                         umożliwiającej wpis do rejestru stron ufających,
+Liczba stron : 61       Data : 2026-12-17   Nazwa pliku : 1871-2.NK                           12
+X kadencja/druk nr 3400
+
+           b)       w przypadku osób prawnych za pomocą:
+                    –    środka identyfikacji elektronicznej osoby prawnej zapewniającego wysoki
+                         poziom bezpieczeństwa lub
+                    –    zaawansowanej pieczęci elektronicznej weryfikowanej kwalifikowanym
+                         certyfikatem;
+     2)    za pośrednictwem kwalifikowanego dostawcy usług zaufania świadczącego usługę
+           wydawania certyfikatów dostępu strony ufającej portfelowi lub certyfikatów
+           rejestracji strony ufającej portfelowi.
+           4. Wniosek złożony w sposób, o którym mowa w ust. 3 pkt 2, opatruje się
+     kwalifikowanym podpisem elektronicznym osoby fizycznej albo kwalifikowanym
+     podpisem elektronicznym osoby fizycznej upoważnionej do reprezentowania osoby
+     prawnej, w której imieniu ten wniosek jest składany, oraz zaawansowaną pieczęcią
+     elektroniczną weryfikowaną kwalifikowanym certyfikatem kwalifikowanego dostawcy
+     usług zaufania, za pośrednictwem którego jest składany. Przed opatrzeniem wniosku tą
+     pieczęcią kwalifikowany dostawca usług zaufania weryfikuje uprawnienia osoby
+     fizycznej do reprezentowania osoby prawnej w sposób zgodny z krajową polityką, o której
+     mowa w ust. 15 pkt 2.
+           5. Wniosek zawiera dane i informacje określone w załączniku I do rozporządzenia
+     2025/848 oraz adres do doręczeń elektronicznych wpisany do bazy adresów
+     elektronicznych, o której mowa w art. 25 ust. 1 ustawy z dnia 18 listopada 2020 r. o
+     doręczeniach elektronicznych (Dz. U. z 2026 r. poz. 3 i 507).
+           6. Formularz elektroniczny, o którym mowa w ust. 3 pkt 1, umożliwia,
+     po uwierzytelnieniu strony ufającej portfelowi, pobranie danych z rejestrów, o których
+     mowa w ust. 7, w celu wstępnego automatycznego uzupełnienia wniosku.
+           7. Minister właściwy do spraw informatyzacji weryfikuje zgodność danych
+     zawartych we wniosku z danymi wpisanymi:
+     1)    do Centralnej Ewidencji i Informacji o Działalności Gospodarczej;
+     2)    do Krajowego Rejestru Sądowego;
+     3)    do Katalogu Podmiotów Publicznych;
+     4)    na zaufaną listę;
+     5)    do rejestru PESEL – w przypadku gdy wniosek o wpis składa osoba fizyczna
+           nieprowadząca działalności gospodarczej.
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                               13
+X kadencja/druk nr 3400
+
+           8. W przypadku gdy wniosek zawiera wskazanie pośrednika, o którym mowa w
+     ust. 14 i 15 załącznika I do rozporządzenia 2025/848, wpisanego do rejestru stron
+     ufających, wpis do tego rejestru następuje po potwierdzeniu tego wskazania przez
+     pośrednika uwierzytelnionego w systemie teleinformatycznym, przy użyciu którego jest
+     prowadzony ten rejestr. Minister właściwy do spraw informatyzacji zapewnia w systemie
+     teleinformatycznym, przy użyciu którego jest prowadzony ten rejestr, możliwość
+     potwierdzenia, o którym mowa w zdaniu pierwszym.
+           9. W przypadku gdy wniosek zawiera wskazanie pośrednika, o którym mowa w ust.
+     14 i 15 załącznika I do rozporządzenia 2025/848, wpisanego do rejestru stron ufających
+     europejskim portfelom tożsamości cyfrowej prowadzonego w innym państwie
+     członkowskim Unii Europejskiej, do wniosku załącza się sporządzone przez notariusza,
+     w języku polskim, elektroniczne poświadczenie zgodności odpisu umowy na świadczenie
+     usług pośrednictwa, o których mowa w ust. 14 i 15 załącznika I do rozporządzenia
+     2025/848, zawierające:
+     1)    określenie stron umowy pozwalające na ich jednoznaczną identyfikację;
+     2)    wskazanie strony umowy, która pełni rolę pośrednika, o którym mowa w ust. 14 i 15
+           załącznika I do rozporządzenia 2025/848, oraz adresu elektronicznego wpisu
+           w rejestrze stron ufających europejskim portfelom tożsamości cyfrowej właściwym
+           dla jego siedziby;
+     3)    wskazanie usług, w których ten pośrednik pośredniczy.
+           10. Wpis do rejestru stron ufających stanowi czynność materialno-techniczną i
+     następuje po zweryfikowaniu kompletności danych zawartych we wniosku zgodnie z ust.
+     7–9, o czym strona ufająca portfelowi jest niezwłocznie powiadamiana na adres poczty
+     elektronicznej, o którym mowa w ust. 7 lit. c załącznika I do rozporządzenia 2025/848.
+           11. W przypadku braku kompletności danych lub braku zgodności, o której mowa w
+     ust. 7, minister właściwy do spraw informatyzacji zwraca wniosek, wskazując jego braki,
+     z pouczeniem, że ich usunięcie wymaga złożenia ponownego wniosku. Wniosek
+     zawierający braki nie podlega rozpoznaniu.
+           12. Certyfikaty dostępu strony ufającej portfelowi oraz certyfikaty rejestracji strony
+     ufającej portfelowi, o których mowa w rozporządzeniu 2025/848, wydawane są przez
+     kwalifikowanych dostawców usług zaufania, którzy uzyskali wpis do rejestru, o którym
+     mowa w art. 2 pkt 1.
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                             14
+X kadencja/druk nr 3400
+
+           13. Certyfikaty rejestracji strony ufającej portfelowi dla podmiotów sektora
+     publicznego w rozumieniu art. 3 pkt 7 rozporządzenia 910/2014, wpisanych do Katalogu
+     Podmiotów Publicznych, mogą być wydawane przez ministra właściwego do spraw
+     informatyzacji.
+           14. System teleinformatyczny, przy użyciu którego jest prowadzony rejestr stron
+     ufających, zapewnia:
+     1)    uwierzytelnianie użytkowników w sposób określony w ust. 3 oraz za pomocą
+           certyfikatu dostępu strony ufającej portfelowi;
+     2)    wydawanie uwierzytelnionym użytkownikom będącym podmiotami sektora
+           publicznego w rozumieniu art. 3 pkt 7 rozporządzenia 910/2014, wpisanym do
+           Katalogu Podmiotów Publicznych, certyfikatów rejestracji strony ufającej
+           portfelowi       odpowiadających     dokonanym         wpisom   odnoszącym   się   do
+           poszczególnych usług;
+     3)    automatyczne unieważnianie certyfikatów rejestracji strony ufającej portfelowi
+           wydanych w sposób, o którym mowa w pkt 2, w związku z zaistniałymi we wpisie
+           do rejestru stron ufających zmianami danych, które zostały umieszczone w tych
+           certyfikatach;
+     4)    mechanizm informowania kwalifikowanych dostawców usług zaufania o:
+           a)       konieczności unieważnienia wydanych przez nich certyfikatów dostępu strony
+                    ufającej portfelowi oraz certyfikatów rejestracji strony ufającej portfelowi
+                    w związku z zaistniałymi we wpisie do rejestru stron ufających zmianami
+                    danych, które zostały umieszczone w tych certyfikatach,
+           b)       dokonaniu wpisu do rejestru stron ufających na wniosek, o którym mowa w
+                    ust. 3 pkt 2, złożony za ich pośrednictwem.
+           15. Minister właściwy do spraw informatyzacji określa i udostępnia w Biuletynie
+     Informacji Publicznej na swojej stronie podmiotowej:
+     1)    krajową politykę rejestracji w rejestrze stron ufających, o której mowa w art. 4 ust.
+           1 rozporządzenia 2025/848;
+     2)    krajową politykę certyfikacji i oświadczenia dotyczące praktyk certyfikacji
+           w odniesieniu do certyfikatów dostępu strony ufającej portfelowi, o których mowa
+           w art. 7 ust. 3 rozporządzenia 2025/848;
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                              15
+X kadencja/druk nr 3400
+
+     3)    krajową politykę certyfikacji i oświadczenia dotyczące praktyk certyfikacji
+           w odniesieniu do certyfikatów rejestracji strony ufającej portfelowi, o których mowa
+           w art. 8 ust. 2 lit. c rozporządzenia 2025/848.
+           16. Podmioty wydające certyfikaty dostępu strony ufającej portfelowi oraz
+     certyfikaty rejestracji strony ufającej portfelowi stosują się do krajowych polityk, o
+     których mowa w ust. 15.
+           17. Minister właściwy do spraw informatyzacji udostępni w Biuletynie Informacji
+     Publicznej na swojej stronie podmiotowej specyfikację techniczną wniosku, o którym
+     mowa w ust. 3.
+           18. Wniosek o cofnięcie rejestracji strony ufającej portfelowi, o którym mowa w
+     art. 9 ust. 3 rozporządzenia 2025/848, podmioty, których dotyczy wpis do rejestru stron
+     ufających, składają do ministra właściwego do spraw informatyzacji.
+           19. Minister właściwy do spraw informatyzacji może, w drodze decyzji, z urzędu
+     cofnąć rejestrację strony ufającej portfelowi, rejestrację usługi lub rejestrację przypadku
+     zamierzonego użycia, o którym mowa w ust. 9 i 10 załącznika I do rozporządzenia
+     2025/848, z powodów, o których mowa w art. 9 ust. 2 tego rozporządzenia.
+           20. Decyzja o cofnięciu rejestracji strony ufającej portfelowi              podlega
+     natychmiastowemu wykonaniu. Przepisu art. 61 § 2 pkt 1 ustawy z dnia 30 sierpnia 2002 r.
+     – Prawo o postępowaniu przed sądami administracyjnymi nie stosuje się.
+           21. W przypadku cofnięcia rejestracji strony ufającej portfelowi we wpisie do
+     rejestru stron ufających umieszcza się adnotację o cofnięciu rejestracji oraz o dacie i
+     godzinie cofnięcia rejestracji.
+           Art. 22c. 1. Podmioty sektora publicznego w rozumieniu art. 3 pkt 7 rozporządzenia
+     910/2014, odpowiedzialne na poziomie krajowym za źródła autentyczne, o których mowa
+     w załączniku VI do tego rozporządzenia, zapewniają kwalifikowanym dostawcom usług
+     zaufania, którzy dostarczają kwalifikowane elektroniczne poświadczenia atrybutów,
+     możliwość weryfikacji tych atrybutów drogą elektroniczną, na żądanie użytkownika,
+     zgodnie z art. 45e ust. 1 tego rozporządzenia.
+           2. Podmioty inne niż podmioty sektora publicznego w rozumieniu art. 3 pkt 7
+     rozporządzenia 910/2014, odpowiedzialne na poziomie krajowym za źródła autentyczne,
+     o których mowa w załączniku VI do tego rozporządzenia, mogą zapewnić
+     kwalifikowanym dostawcom usług zaufania, którzy dostarczają kwalifikowane
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                              16
+X kadencja/druk nr 3400
+
+     elektroniczne poświadczenia atrybutów, możliwość weryfikacji tych atrybutów drogą
+     elektroniczną, na żądanie użytkownika, zgodnie z art. 45e ust. 1 tego rozporządzenia.
+           Art. 22d. 1. Podmiot odpowiedzialny za źródło autentyczne w rozumieniu art. 3
+     pkt 47 rozporządzenia 910/2014, które zapewnia weryfikację drogą elektroniczną
+     autentyczności atrybutów wymienionych w załączniku VI do tego rozporządzenia, składa
+     do ministra właściwego do spraw informatyzacji na piśmie utrwalonym w postaci
+     elektronicznej wniosek o zgłoszenie przez tego ministra atrybutów do katalogu atrybutów
+     prowadzonego przez Komisję Europejską, o którym mowa w art. 7 ust. 1 rozporządzenia
+     wykonawczego Komisji (UE) 2025/1569 z dnia 29 lipca 2025 r. w sprawie ustanowienia
+     zasad stosowania rozporządzenia Parlamentu Europejskiego i Rady (UE) nr 910/2014
+     w odniesieniu do kwalifikowanych elektronicznych poświadczeń atrybutów oraz
+     elektronicznych poświadczeń atrybutów wydanych przez podmiot sektora publicznego
+     odpowiedzialny za źródło autentyczne lub w jego imieniu (Dz. Urz. UE L 2025/1569 z
+     30.07.2025, z późn. zm.), zwanego dalej „rozporządzeniem 2025/1569”, dotyczące
+     atrybutów, których dotyczy to źródło. Wniosek zawiera informacje, o których mowa w
+     art. 7 ust. 5 rozporządzenia 2025/1569.
+           2. Podmiot odpowiedzialny za źródło autentyczne w rozumieniu art. 3 pkt 47
+     rozporządzenia 910/2014, inne niż umożliwiające weryfikację drogą elektroniczną
+     autentyczności atrybutów wymienionych w załączniku VI do tego rozporządzenia, może
+     składać do ministra właściwego do spraw informatyzacji na piśmie utrwalonym w postaci
+     elektronicznej wniosek o zgłoszenie przez tego ministra atrybutów do katalogu atrybutów
+     prowadzonego przez Komisję Europejską, o którym mowa w art. 7 ust. 1 rozporządzenia
+     2025/1569. Wniosek zawiera informacje, o których mowa w art. 7 ust. 5 rozporządzenia
+     2025/1569.
+           3. Podmiot odpowiedzialny za źródło autentyczne w rozumieniu art. 3 pkt 47
+     rozporządzenia 910/2014 może składać do ministra właściwego do spraw informatyzacji
+     na piśmie utrwalonym w postaci elektronicznej wniosek o zgłoszenie przez tego ministra
+     schematów poświadczania atrybutów do katalogu schematów poświadczania atrybutów
+     prowadzonego przez Komisję Europejską, o którym mowa w art. 8 ust. 1 rozporządzenia
+     2025/1569, dotyczące atrybutów, których dotyczy to źródło. Wniosek zawiera informacje,
+     o których mowa w art. 8 ust. 3 rozporządzenia 2025/1569.
+           Art. 22e. 1. Minister właściwy do spraw informatyzacji składa wnioski o włączenie
+     atrybutów wymienionych w załączniku VI do rozporządzenia 910/2014 do katalogu
+Liczba stron : 61   Data : 2026-12-17    Nazwa pliku : 1871-2.NK                             17
+X kadencja/druk nr 3400
+
+     atrybutów prowadzonego przez Komisję Europejską, o którym mowa w art. 7 ust. 1
+     rozporządzenia 2025/1569, oraz o modyfikację atrybutów w tym katalogu.
+           2. Minister właściwy do spraw informatyzacji składa wnioski o włączenie atrybutów
+     niewymienionych w załączniku VI do rozporządzenia 910/2014 do katalogu atrybutów
+     prowadzonego przez Komisję Europejską, o którym mowa w art. 7 ust. 1 rozporządzenia
+     2025/1569, oraz o modyfikację atrybutów w tym katalogu.
+           3. Minister właściwy do spraw informatyzacji składa wnioski o włączenie schematu
+     poświadczania        atrybutów     do   katalogu   schematów     poświadczania   atrybutów
+     prowadzonego przez Komisję Europejską, o którym mowa w art. 8 ust. 1 rozporządzenia
+     2025/1569, oraz o modyfikację schematu w tym katalogu.
+           4. W przypadku gdy minister właściwy do spraw informatyzacji jest podmiotem
+     odpowiedzialnym za źródło autentyczne, o którym mowa w załączniku VI
+     do rozporządzenia 910/2014, składa z urzędu wnioski, o których mowa w ust. 1 i 2.
+           5. W przypadku gdy minister właściwy do spraw informatyzacji jest podmiotem,
+     który wydaje elektroniczne poświadczenia atrybutów, o których mowa w art. 45f
+     rozporządzenia 910/2014, wykorzystujące atrybuty pochodzące ze źródła autentycznego,
+     za które jest odpowiedzialny, składa z urzędu wniosek, o którym mowa w ust. 3.
+           6. W przypadku gdy minister właściwy do spraw informatyzacji nie jest podmiotem
+     odpowiedzialnym za źródło autentyczne, o którym mowa w załączniku VI do
+     rozporządzenia 910/2014, składa wnioski, o których mowa w ust. 1 i 2, na wniosek
+     podmiotu, o którym mowa w art. 22d ust. 1 i 2.
+           7. W przypadku gdy minister właściwy do spraw informatyzacji jest podmiotem,
+     który wydaje elektroniczne poświadczenia atrybutów, o których mowa w art. 45f
+     rozporządzenia 910/2014, wykorzystujące atrybuty pochodzące ze źródła autentycznego,
+     za które nie jest odpowiedzialny, wnioski, o których mowa w ust. 3, składa na wniosek
+     podmiotu, o którym mowa w art. 22d ust. 3.
+           8. Schematy poświadczania atrybutów do katalogu schematów poświadczania
+     atrybutów prowadzonego przez Komisję Europejską mogą zgłaszać:
+     1)    podmioty odpowiedzialne za źródła autentyczne w rozumieniu art. 3 pkt 47
+           rozporządzenia 910/2014;
+     2)    kwalifikowani      dostawcy       usług   zaufania   świadczący   usługi   wydawania
+           kwalifikowanych elektronicznych poświadczeń atrybutów;
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                           18
+X kadencja/druk nr 3400
+
+     3)    dostawcy usług online wpisani do rejestru stron ufających w zakresie
+           elektronicznych poświadczeń atrybutów wykorzystujących wpisane do tego rejestru
+           dane, poświadczenia lub atrybuty, o których mowa w ust. 9 załącznika I
+           do rozporządzenia 2025/848.
+           Art. 22f. 1. Podmioty odpowiedzialne za źródła autentyczne mogą wydawać
+     elektroniczne poświadczenia atrybutów, o których mowa w art. 3 pkt 44 lub 46
+     rozporządzenia 910/2014, po złożeniu wniosku, o którym mowa w art. 4 ust. 1 pkt 5 lub 6,
+     i uzyskaniu wpisu do rejestru.
+           2. Minister właściwy do spraw informatyzacji może wydawać elektroniczne
+     poświadczenia atrybutów, o których mowa w art. 45f rozporządzenia 910/2014, w imieniu
+     podmiotów odpowiedzialnych za źródła autentyczne, na wniosek, o którym mowa
+     w art. 22i ust. 1.
+           3. Przy ministrze właściwym do spraw wewnętrznych i ministrze właściwym do
+     spraw informatyzacji działa Komisja do spraw dokumentów elektronicznych będąca
+     organem opiniodawczo-doradczym tych ministrów w zakresie planowania, wdrażania i
+     wykorzystywania dokumentów elektronicznych, które będą miały taki sam skutek prawny
+     jak dokumenty publiczne, o których mowa w art. 5 ust. 2–4 ustawy z dnia 22 listopada
+     2018 r. o dokumentach publicznych (Dz. U. z 2026 r. poz. 1208).
+           4. Pracami Komisji do spraw dokumentów elektronicznych kierują jej
+     współprzewodniczący, którymi są przedstawiciele ministra właściwego do spraw
+     wewnętrznych oraz przedstawiciele ministra właściwego do spraw informatyzacji.
+           5. Obsługę prac Komisji do spraw dokumentów elektronicznych zapewnia minister
+     właściwy do spraw wewnętrznych.
+           Art. 22g. 1. Minister właściwy do spraw informatyzacji udostępnia w Biuletynie
+     Informacji Publicznej na swojej stronie podmiotowej krajowy katalog schematów
+     poświadczania atrybutów.
+           2. Minister właściwy do spraw informatyzacji zamieszcza w krajowym katalogu
+     schematów poświadczania atrybutów schematy poświadczania atrybutów odnoszące się
+     do elektronicznych poświadczeń atrybutów w rozumieniu art. 3 pkt 44–46 rozporządzenia
+     910/2014, mające zastosowanie do wydawania elektronicznych poświadczeń atrybutów
+     do europejskiego portfela tożsamości cyfrowej, o którym mowa w ustawie z dnia 26 maja
+     2023 r. o aplikacji mObywatel (Dz. U. z 2026 r. poz. 1232 i ….), na wniosek złożony na
+     piśmie utrwalonym w postaci elektronicznej przez podmiot odpowiedzialny za źródło
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                         19
+X kadencja/druk nr 3400
+
+     autentyczne w rozumieniu art. 3 pkt 47 rozporządzenia 910/2014, w zakresie
+     elektronicznych poświadczeń atrybutów wykorzystujących atrybuty pochodzące ze źródeł
+     autentycznych, za które ten podmiot jest odpowiedzialny.
+           3. Wniosek, o którym mowa w ust. 2, zawiera informacje, o których mowa w art. 8
+     ust. 3 lit. a–h rozporządzenia 2025/1569, oraz wskazanie, czy elektroniczne
+     poświadczenia atrybutów, do których odnosi się schemat poświadczania atrybutów, mogą
+     być wydawane jako elektroniczne poświadczenie atrybutów, o którym mowa w art. 3 pkt
+     44–46 rozporządzenia 910/2014.
+           4. Minister właściwy do spraw informatyzacji ocenia wniosek, o którym mowa
+     w ust. 2, uwzględniając, czy:
+     1)    elektroniczne poświadczenie atrybutów objęte wnioskiem przyczyni się do
+           bezpiecznej i niezagrażającej prywatności komunikacji elektronicznej między
+           osobami fizycznymi, przedsiębiorcami i podmiotami publicznymi;
+     2)    elektroniczne poświadczenie atrybutów objęte wnioskiem spełnia zasady
+           interoperacyjności;
+     3)    spodziewany zakres wykorzystania elektronicznego poświadczenia atrybutów
+           objętego wnioskiem uzasadnia jego uwzględnienie.
+           5. W przypadku uwzględnienia wniosku, o którym mowa w ust. 2, minister właściwy
+     do spraw informatyzacji zamieszcza schemat poświadczania atrybutów w krajowym
+     katalogu schematów poświadczania atrybutów.
+           6. W przypadku niespełnienia warunków, o których mowa w ust. 4, minister
+     właściwy do spraw informatyzacji odmawia, w drodze decyzji, uwzględnienia wniosku,
+     o którym mowa w ust. 2.
+           7. Minister właściwy do spraw informatyzacji zamieszcza z urzędu w krajowym
+     katalogu schematów poświadczania atrybutów schematy poświadczania atrybutów
+     odnoszące się do źródeł autentycznych, za które jest odpowiedzialny.
+           Art. 22h. 1. Minister właściwy do spraw informatyzacji może wydawać
+     użytkownikowi europejskiego portfela tożsamości cyfrowej, o którym mowa w ustawie
+     z dnia 26 maja 2023 r. o aplikacji mObywatel, elektroniczne poświadczenia atrybutów
+     w rozumieniu art. 3 pkt 44 rozporządzenia 910/2014, zgodne ze schematem
+     poświadczania atrybutów, o którym mowa w art. 22i ust. 2 pkt 1, w formacie danych
+     określonym w art. 8 rozporządzenia wykonawczego Komisji (UE) 2024/2979 z dnia 28
+     listopada 2024 r. ustanawiającego zasady stosowania rozporządzenia Parlamentu
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                            20
+X kadencja/druk nr 3400
+
+     Europejskiego i Rady (UE) nr 910/2014 w odniesieniu do integralności i podstawowych
+     funkcji europejskich portfeli tożsamości cyfrowej (Dz. Urz. UE L 2024/2979 z
+     04.12.2024, z późn. zm.), oraz opatrzone zaawansowaną pieczęcią elektroniczną
+     weryfikowaną         kwalifikowanym    certyfikatem   ministra   właściwego   do   spraw
+     informatyzacji.
+           2. Elektroniczne poświadczenie atrybutów, o którym mowa w ust. 1, wywołuje taki
+     sam skutek prawny jak dokument wydany na podstawie przepisów prawa powszechnie
+     obowiązującego, potwierdzający dany stan prawny lub uprawnienia osób posługujących
+     się nim, w tym dokument publiczny, o którym mowa w art. 2 ust. 1 pkt 2 ustawy z dnia
+     22 listopada 2018 r. o dokumentach publicznych, zaświadczenie w rozumieniu ustawy z
+     dnia 14 czerwca 1960 r. – Kodeks postępowania administracyjnego (Dz. U. z 2025 r.
+     poz. 1691) lub dokument mobilny, o którym mowa w art. 2 pkt 7 ustawy z dnia 26 maja
+     2023 r. o aplikacji mObywatel.
+           Art. 22i. 1. Wniosek o wydanie przez ministra właściwego do spraw informatyzacji
+     użytkownikowi europejskiego portfela tożsamości cyfrowej, o którym mowa w ustawie z
+     dnia 26 maja 2023 r. o aplikacji mObywatel, elektronicznych poświadczeń atrybutów
+     mogą składać na piśmie utrwalonym w postaci elektronicznej podmioty, o których mowa
+     w art. 22d, w zakresie elektronicznych poświadczeń atrybutów wykorzystujących
+     atrybuty pochodzące ze źródeł autentycznych, za które te podmioty są odpowiedzialne.
+           2. Wniosek, o którym mowa w ust. 1, zawiera:
+     1)    wskazanie odpowiedniego schematu poświadczania atrybutów w katalogu, o którym
+           mowa w art. 8 rozporządzenia 2025/1569, lub w krajowym katalogu schematów
+           poświadczania atrybutów, o którym mowa w art. 22g ust. 1;
+     2)    wskazanie, czy elektroniczne poświadczenie atrybutów ma być wydawane jako
+           elektroniczne poświadczenie atrybutów, o którym mowa w art. 3 pkt 44
+           rozporządzenia 910/2014, czy jako elektroniczne poświadczenie atrybutów, o
+           którym mowa w art. 3 pkt 46 tego rozporządzenia.
+           3. Minister właściwy do spraw informatyzacji ocenia wniosek, o którym mowa
+     w ust. 1 lub w art. 22d, uwzględniając w szczególności, czy:
+     1)    elektroniczne poświadczenie atrybutów objęte wnioskiem przyczyni się do
+           bezpiecznej i niezagrażającej prywatności komunikacji elektronicznej między
+           osobami fizycznymi, przedsiębiorcami i podmiotami publicznymi;
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                          21
+X kadencja/druk nr 3400
+
+     2)    elektroniczne poświadczenie atrybutów objęte wnioskiem spełnia zasady
+           interoperacyjności;
+     3)    spodziewany zakres wykorzystania elektronicznego poświadczenia atrybutów
+           objętego wnioskiem uzasadnia jego uwzględnienie.
+           4. W przypadku pozytywnej oceny wniosku, o którym mowa w:
+     1)    art. 22d – minister właściwy do spraw informatyzacji składa odpowiednio wniosek
+           o włączenie atrybutów lub schematów poświadczania atrybutów do odpowiednich
+           katalogów prowadzonych przez Komisję Europejską;
+     2)    ust. 1 – minister właściwy do spraw informatyzacji wyraża zgodę na wydanie przez
+           tego ministra użytkownikowi europejskiego portfela tożsamości cyfrowej, o którym
+           mowa w ustawie z dnia 26 maja 2023 r. o aplikacji mObywatel, elektronicznych
+           poświadczeń atrybutów objętych wnioskiem.
+           5. W przypadku negatywnej oceny wniosku, o którym mowa w ust. 1 oraz art. 22d,
+     minister właściwy do spraw informatyzacji odmawia, w drodze decyzji, uwzględnienia
+     tego wniosku.
+           6. Wyrażenie zgody, o której mowa w ust. 4 pkt 2, stanowi czynność materialno-
+     techniczną.
+           7. W przypadku wyrażenia zgody, o której mowa w ust. 4 pkt 2, minister właściwy
+     do spraw informatyzacji zawiera z podmiotem, o którym mowa w art. 22d, porozumienie,
+     w którym określa się wymagania techniczne i organizacyjne umożliwiające wydawanie
+     przez ministra elektronicznych poświadczeń atrybutów w europejskim portfelu
+     tożsamości cyfrowej, o którym mowa w ustawie z dnia 26 maja 2023 r. o aplikacji
+     mObywatel.
+           Art. 22j. 1. Minister właściwy do spraw informatyzacji:
+     1)    opracowuje, utrzymuje i udostępnia w Biuletynie Informacji Publicznej na swojej
+           stronie podmiotowej krajowy program certyfikacji, o którym mowa w art. 3
+           rozporządzenia wykonawczego Komisji (UE) 2024/2981 z dnia 28 listopada 2024 r.
+           ustanawiającego zasady stosowania rozporządzenia Parlamentu Europejskiego
+           i Rady (UE) nr 910/2014 w odniesieniu do certyfikacji europejskich portfeli
+           tożsamości cyfrowej (Dz. Urz. UE L 2024/2981 z 04.12.2024), w szczególności
+           sporządza i utrzymuje program certyfikacji europejskiego portfela tożsamości
+           cyfrowej, o którym mowa w ustawie z dnia 26 maja 2023 r. o aplikacji mObywatel;
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                              22
+X kadencja/druk nr 3400
+
+     2)      wyznacza jednostkę certyfikującą, o której mowa w art. 2 pkt 9 rozporządzenia
+             wykonawczego Komisji (UE) 2024/2981 z dnia 28 listopada 2024 r.
+             ustanawiającego zasady stosowania rozporządzenia Parlamentu Europejskiego
+             i Rady (UE) nr 910/2014 w odniesieniu do certyfikacji europejskich portfeli
+             tożsamości cyfrowej;
+     3)      jest organem nadzoru, o którym mowa w art. 46a ust. 1 rozporządzenia 910/2014,
+             oraz przekazuje Komisji Europejskiej odpowiednie informacje w tym zakresie.
+             2. Polskie Centrum Akredytacji udziela akredytacji jednostce oceniającej zgodność,
+     o której mowa w art. 3 pkt 18 rozporządzenia 910/2014.
+             3. Do akredytacji jednostki oceniającej zgodność, o której mowa w art. 3 pkt 18
+     rozporządzenia 910/2014, stosuje się odpowiednio przepisy rozdziału 4 ustawy z dnia 13
+     kwietnia 2016 r. o systemach oceny zgodności i nadzoru rynku (Dz. U. z 2025 r. poz.
+     568).
+             4. Polskie Centrum Akredytacji uzgadnia z ministrem właściwym do spraw
+     informatyzacji program akredytacji określający zasady i procesy akredytacji jednostek
+     oceniających zgodność, o których mowa w art. 3 pkt 18 rozporządzenia 910/2014.
+             5. Minister właściwy do spraw informatyzacji i Polskie Centrum Akredytacji mogą
+     zawrzeć porozumienie o współpracy w zakresie monitorowania działalności jednostek
+     oceniających zgodność, o których mowa w art. 3 pkt 18 rozporządzenia 910/2014, oraz o
+     wzajemnym przekazywaniu informacji dotyczących tych jednostek.
+             Art. 22k. Zadania ministra właściwego do spraw informatyzacji, o których mowa
+     w art. 14a ustawy z dnia 26 maja 2023 r. o aplikacji mObywatel, nie mogą być realizowane
+     przez tę samą komórkę organizacyjną w urzędzie obsługującym tego ministra, która
+     realizuje zadania, o których mowa w art. 22j, sprawuje nadzór nad dostawcami usług
+     zaufania, o którym mowa w art. 27 ust. 1, lub sprawuje nadzór nad krajowym schematem
+     identyfikacji elektronicznej, o którym mowa w art. 39a.”;
+16) art. 23 otrzymuje brzmienie:
+             „Art. 23. Minister właściwy do spraw informatyzacji:
+     1)      koordynuje działania na poziomie krajowym na rzecz współpracy z państwami
+             członkowskimi Unii Europejskiej w sprawach dotyczących systemów identyfikacji
+             elektronicznej, prowadzonej zgodnie z art. 46e rozporządzenia 910/2014;
+     2)      po uzyskaniu opinii CSIRT GOV, CSIRT MON i CSIRT NASK, o których mowa
+             w art. 2 pkt 1–3 ustawy z dnia 5 lipca 2018 r. o krajowym systemie
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                              23
+X kadencja/druk nr 3400
+
+           cyberbezpieczeństwa, udostępnia w Biuletynie Informacji Publicznej na swojej
+           stronie podmiotowej kod źródłowy poszczególnych komponentów oprogramowania
+           europejskiego portfela tożsamości cyfrowej, o którym mowa w ustawie z dnia 26
+           maja 2023 r. o aplikacji mObywatel, z wyłączeniem informacji, których ujawnienie
+           mogłoby zagrozić bezpieczeństwu portfela, bezpieczeństwu państwa lub ciągłości
+           świadczenia usług, w szczególności danych konfiguracyjnych, mechanizmów
+           ochrony przed nadużyciami oraz komponentów zawierających informacje niejawne;
+     3)    informuje użytkowników europejskich portfeli tożsamości cyfrowej o wszelkich
+           naruszeniach bezpieczeństwa zgodnie z art. 5a ust. 6 rozporządzenia 910/2014;
+     4)    zapewnia nieodpłatne mechanizmy walidacji, o których mowa w art. 5a ust. 8
+           rozporządzenia 910/2014;
+     5)    przekazuje Komisji Europejskiej informacje, o których mowa w art. 5a ust. 18
+           rozporządzenia 910/2014;
+     6)    udostępnia publicznie informacje, o których mowa w art. 5b ust. 2 rozporządzenia
+           910/2014, w postaci elektronicznej, umożliwiając ich automatyczne przetwarzanie,
+           elektroniczne podpisanie lub opatrzenie pieczęcią elektroniczną, oraz zapewnia
+           mechanizm umożliwiający identyfikację i uwierzytelnianie strony ufającej
+           portfelowi, o którym mowa w art. 5b ust. 7 tego rozporządzenia;
+     7)    wyznacza właściwe jednostki oceniające zgodność europejskich portfeli tożsamości
+           cyfrowej, o których mowa w art. 5c ust. 1 rozporządzenia 910/2014, oraz przekazuje
+           Komisji Europejskiej ich nazwy i adresy zgodnie z art. 5c ust. 7 tego rozporządzenia;
+     8)    przekazuje projekt krajowego programu certyfikacji, o którym mowa w art. 22j ust.
+           1 pkt 1, Grupie Współpracy na rzecz Europejskiej Tożsamości Cyfrowej, o której
+           mowa w art. 46e ust. 1 rozporządzenia 910/2014, zwanej dalej „grupą współpracy”;
+     9)    informuje Komisję Europejską oraz grupę współpracy o wszelkich zmianach
+           związanych z europejskimi portfelami tożsamości cyfrowej, o których mowa w
+           art. 5d ust. 1 rozporządzenia 910/2014;
+     10) wyznacza właściwe jednostki oceniające zgodność systemów identyfikacji
+           elektronicznej, o których mowa w art. 12a ust. 1 rozporządzenia 910/2014,
+           oraz przekazuje Komisji Europejskiej ich nazwy i adresy zgodnie z art. 12a ust. 6
+           tego rozporządzenia;
+     11) uzyskuje dodatkowe informacje na temat systemów identyfikacji elektronicznej,
+           o których mowa w art. 12a ust. 4 rozporządzenia 910/2014;
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                            24
+X kadencja/druk nr 3400
+
+     12) przekazuje Komisji Europejskiej informacje o jednostkach oceniających zgodność,
+           o których mowa w art. 20 ust. 1b rozporządzenia 910/2014;
+     13) wyznacza podmioty certyfikujące urządzenia do składania podpisu elektronicznego,
+           o których mowa w art. 30 ust. 1 rozporządzenia 910/2014, oraz przekazuje Komisji
+           Europejskiej ich nazwy i adresy zgodnie z art. 30 ust. 2 tego rozporządzenia oraz
+           informacje o urządzeniach certyfikowanych przez te podmioty zgodnie z art. 31 ust.
+           1 tego rozporządzenia;
+     14) notyfikuje Komisji Europejskiej podmioty sektora publicznego, o których mowa w
+           art. 3 pkt 46 rozporządzenia 910/2014, zgodnie z art. 45f ust. 3 tego rozporządzenia;
+     15) wyznacza przedstawicieli do grupy współpracy;
+     16) zapewnia możliwość unieważnienia europejskiego portfela tożsamości cyfrowej
+           w przypadkach, o których mowa w art. 5a ust. 9 rozporządzenia 910/2014;
+     17) wykonuje zadania, o których mowa w art. 5e ust. 1–3 rozporządzenia 910/2014;
+     18) wyznacza pojedynczy punkt kontaktowy do spraw usług zaufania, europejskich
+           portfeli     tożsamości    cyfrowej    i   notyfikowanych   systemów    identyfikacji
+           elektronicznej, o którym mowa w art. 46c ust. 1 rozporządzenia 910/2014;
+     19) podaje do wiadomości publicznej oraz bez zbędnej zwłoki przekazuje Komisji
+           Europejskiej nazwę i adres pojedynczego punktu kontaktowego do spraw usług
+           zaufania, europejskich portfeli tożsamości cyfrowej i notyfikowanych systemów
+           identyfikacji elektronicznej, o którym mowa w art. 46c ust. 1 rozporządzenia
+           910/2014, oraz informacje o zmianach w tym zakresie;
+     20) wykonuje obowiązki, o których mowa w art. 48a rozporządzenia 910/2014.”;
+17) po art. 23 dodaje się art. 23a w brzmieniu:
+           „Art. 23a. Zadania ministra właściwego do spraw informatyzacji, o których mowa
+     w art. 22f ust. 2 i art. 22h, nie mogą być realizowane przez tę samą komórkę organizacyjną
+     w urzędzie obsługującym tego ministra, która sprawuje nadzór nad dostawcami usług
+     zaufania, o którym mowa w art. 27 ust. 1, lub sprawuje nadzór nad krajowym schematem
+     identyfikacji elektronicznej, o którym mowa w art. 39a.”;
+18) w art. 24:
+     a)    w ust. 2 po wyrazach „rozporządzenia 910/2014” dodaje się wyrazy „oraz dokument
+           potwierdzający certyfikację, o której mowa w art. 12a ust. 1 tego rozporządzenia”,
+     b)    ust. 3 i 4 otrzymują brzmienie:
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                            25
+X kadencja/druk nr 3400
+
+                    „3. Minister właściwy do spraw informatyzacji może zgłosić system
+           identyfikacji elektronicznej do przeprowadzenia wzajemnej oceny, o której mowa
+           w art. 12 ust. 5 rozporządzenia 910/2014, oraz do notyfikacji, o której mowa w art. 9
+           ust. 1 tego rozporządzenia, po pozytywnym zweryfikowaniu wniosku, o którym
+           mowa w ust. 1, biorąc pod uwagę warunki kwalifikowania się systemu
+           do notyfikowania wskazane w art. 7 tego rozporządzenia oraz politykę państwa
+           w zakresie identyfikacji elektronicznej.
+                    4. Minister właściwy do spraw informatyzacji zgłasza systemy identyfikacji
+           elektronicznej do notyfikacji, o której mowa w art. 9 ust. 1 rozporządzenia 910/2014,
+           i zmiany w tych systemach oraz realizuje zadania, o których mowa w rozporządzeniu
+           wykonawczym Komisji (UE) 2025/1568 z dnia 29 lipca 2025 r. ustanawiającym
+           zasady stosowania rozporządzenia Parlamentu Europejskiego i Rady (UE)
+           nr 910/2014 w odniesieniu do ustaleń proceduralnych dotyczących wzajemnych
+           ocen systemów identyfikacji elektronicznej i współpracy w zakresie organizacji
+           takich przeglądów w ramach grupy współpracy oraz uchylającym decyzję
+           wykonawczą Komisji (UE) 2015/296 (Dz. Urz. UE L 2025/1568 z 30.07.2025).”;
+19) po art. 24 dodaje się art. 24a w brzmieniu:
+           „Art. 24a. 1. Wniosek o uznanie europejskiego portfela tożsamości cyfrowej
+     wydawanego niezależnie od państwa członkowskiego Unii Europejskiej, o którym mowa
+     w art. 5a ust. 2 lit. c rozporządzenia 910/2014, składa do ministra właściwego do spraw
+     informatyzacji dostawca takiego portfela.
+           2. Wniosek zawiera informacje, o których mowa w:
+     1)    art. 5a ust. 18 lit. d oraz e oraz art. 5d ust. 2 rozporządzenia 910/2014;
+     2)    ust. 2 pkt 1 lit. a–g oraz ust. 3 pkt 1 lit. a–g załącznika II do rozporządzenia
+           wykonawczego Komisji (UE) 2024/2980 z dnia 28 listopada 2024 r.
+           ustanawiającego zasady stosowania rozporządzenia Parlamentu Europejskiego i
+           Rady (UE) nr 910/2014 w odniesieniu do notyfikowania Komisji w związku z
+           ekosystemem europejskiego portfela tożsamości cyfrowej.
+           3. Minister właściwy do spraw informatyzacji, rozpatrując wniosek, bierze pod
+     uwagę warunki kwalifikowania się europejskiego portfela tożsamości cyfrowej i systemu
+     identyfikacji elektronicznej, w ramach którego ten portfel jest zapewniany, do notyfikacji,
+     o której mowa w art. 5a ust. 18 lit. b–e rozporządzenia 910/2014, oraz politykę państwa
+     w zakresie identyfikacji elektronicznej.
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                              26
+X kadencja/druk nr 3400
+
+           4. Po pozytywnym rozpatrzeniu wniosku minister właściwy do spraw informatyzacji
+     wydaje decyzję o uznaniu europejskiego portfela tożsamości cyfrowej, o którym mowa w
+     art. 5a ust. 2 lit. c rozporządzenia 910/2014, i informuje o tym Komisję Europejską i grupę
+     współpracy oraz przekazuje Komisji Europejskiej informacje, o których mowa w art. 5a
+     ust. 18 tego rozporządzenia.
+           5. Odmowa uwzględnienia wniosku następuje w drodze decyzji.”;
+20) uchyla się art. 37;
+21) w art. 46 pkt 1 otrzymuje brzmienie:
+     „1) narusza przepisy art. 24 ust. 1–1b lub ust. 2 lit. fa i fb rozporządzenia 910/2014;”;
+22) po art. 46 dodaje się art. 46a w brzmieniu:
+           „Art. 46a. Niekwalifikowany dostawca usług zaufania, który narusza przepisy art.
+     19a ust. 1 rozporządzenia 910/2014, podlega karze pieniężnej.”;
+23) w art. 47:
+     a)    ust. 1 otrzymuje brzmienie:
+                    „1. Kary pieniężne, o których mowa w art. 46, art. 46a, art. 47a i art. 47b,
+           nakłada, w drodze decyzji, minister właściwy do spraw informatyzacji.”,
+     b)    po ust. 1 dodaje się ust. 1a i 1b w brzmieniu:
+                    „1a. Wysokość kary pieniężnej, o której mowa w art. 46a, wynosi niewięcej niż:
+           1)       w przypadku gdy dostawca usług zaufania jest podmiotem, o którym mowa w
+                    art. 16 ust. 2 lit. a rozporządzenia 910/2014 – równowartość w złotych
+                    nieprzekraczającą 5 000 000 euro lub
+           2)       w przypadku gdy dostawca usług zaufania jest podmiotem, o którym mowa w
+                    art. 16 ust. 2 lit. b rozporządzenia 910/2014 – równowartość w złotych
+                    nieprzekraczającą 5 000 000 euro lub 1 % całkowitego rocznego światowego
+                    obrotu przedsiębiorstwa, do którego należał dostawca usług zaufania, w roku
+                    obrotowym poprzedzającym rok, w którym miało miejsce naruszenie – w
+                    zależności od tego, która z tych wartości jest wyższa.
+                    1b. Przeliczenia kwot wyrażonych w ustawie w euro dokonuje się według
+           średniego kursu waluty ogłoszonego przez Narodowy Bank Polski obowiązującego
+           w dniu wydania decyzji o nałożeniu kary pieniężnej.”,
+     c)    w ust. 2 pkt 1 otrzymuje brzmienie:
+           „1) pkt 2–9 i 12, wynosi do 50 000 zł;”;
+24) art. 48 otrzymuje brzmienie:
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                              27
+X kadencja/druk nr 3400
+
+           „Art. 48. Przy ustalaniu wysokości kar pieniężnych, o których mowa w art. 46 i
+     art. 46a, minister właściwy do spraw informatyzacji uwzględnia zakres, czas trwania i
+     skutki naruszenia wymagań, o których mowa w przepisach o usługach zaufania.”.
+
+     Art. 2. W ustawie z dnia 29 czerwca 1995 r. o statystyce publicznej (Dz. U. z 2026 r.
+poz. 851) w art. 42a w ust. 2 w pkt 8 w lit. b kropkę zastępuje się średnikiem i dodaje się pkt 9
+w brzmieniu:
+     „9) informacji o adresie do doręczeń elektronicznych przekazywanej automatycznie za
+           pośrednictwem bazy adresów elektronicznych, o której mowa w art. 25 ust. 1 ustawy
+           z dnia 18 listopada 2020 r. o doręczeniach elektronicznych (Dz. U. z 2026 r. poz. 3
+           i 507).”.
+
+     Art. 3. W ustawie z dnia 20 sierpnia 1997 r. o Krajowym Rejestrze Sądowym (Dz. U.
+z 2026 r. poz. 1505) w art. 20 w ust. 1c pkt 3 otrzymuje brzmienie:
+     „3) ministra właściwego do spraw informatyzacji w celu:
+           a)       dokonania wpisu adresu do doręczeń elektronicznych do bazy adresów
+                    elektronicznych lub dokonania aktualizacji danych,
+           b)       prowadzenia Katalogu Podmiotów Publicznych, o którym mowa w art. 20u
+                    ust. 1 ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów
+                    realizujących zadania publiczne.”.
+
+     Art. 4. W ustawie z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów
+realizujących zadania publiczne (Dz. U. z 2026 r. poz. 1241) wprowadza się następujące
+zmiany:
+1)   w art. 3 pkt 14 otrzymuje brzmienie:
+     „14) profil zaufany – środek identyfikacji elektronicznej zawierający zestaw danych:
+           a)       identyfikujących i opisujących osobę fizyczną, która posiada pełną albo
+                    ograniczoną zdolność do czynności prawnych – który został wydany w sposób,
+                    o którym mowa w art. 20c albo art. 20cb, lub
+           b)       identyfikujących i opisujących podmiot publiczny wpisany do Katalogu
+                    Podmiotów Publicznych – który został wydany w sposób, o którym mowa
+                    w art. 20cc, lub
+           c)       identyfikujących i opisujących osobę fizyczną reprezentującą podmiot
+                    publiczny wpisany do Katalogu Podmiotów Publicznych – który został wydany
+                    w sposób, o którym mowa w art. 20cd;”;
+Liczba stron : 61        Data : 2026-12-17   Nazwa pliku : 1871-2.NK                             28
+X kadencja/druk nr 3400
+
+2)   w art. 20aa w ust. 1:
+     a)    w pkt 1 w lit. c średnik zastępuje się przecinkiem i dodaje się lit. d w brzmieniu:
+           „d) europejski portfel tożsamości cyfrowej, o którym mowa w ustawie z dnia
+                26 maja 2023 r. o aplikacji mObywatel;”,
+     b)    w pkt 2 w lit. b średnik zastępuje się przecinkiem i dodaje się lit. c w brzmieniu:
+           „c) złożenie wniosku, o którym mowa w art. 20cc ust. 1;”;
+3)   w art. 20ac w ust. 2:
+     a)    w pkt 1:
+           –   we wprowadzeniu do wyliczenia po wyrazie „osoby” dodaje się wyraz
+               „fizycznej”,
+           –   w lit. f średnik zastępuje się przecinkiem i dodaje się lit. g–k w brzmieniu:
+               „g) miejsce urodzenia,
+               h)         obywatelstwo,
+               i)         płeć,
+               j)         nazwisko rodowe,
+               k)         fotografię obejmującą wizerunek twarzy użytkownika europejskiego
+                          portfela tożsamości cyfrowej, o którym mowa w ustawie z dnia 26 maja
+                          2023 r. o aplikacji mObywatel;”,
+     b)    po pkt 1 dodaje się pkt 1a–1d w brzmieniu:
+           „1a) podmiotu publicznego, któremu wydano profil zaufany, obejmujące:
+                    a)     nazwę zgodną z nazwą zawartą w Katalogu Podmiotów Publicznych,
+                    b)     numer w Katalogu Podmiotów Publicznych;
+           1b) osoby fizycznej, której wydano profil zaufany osoby reprezentującej podmiot
+                    publiczny, obejmujące:
+                    a)     imię (imiona),
+                    b)     nazwisko,
+                    c)     datę urodzenia,
+                    d)     numer PESEL,
+                    e)     nazwę reprezentowanego podmiotu publicznego zgodną z nazwą zawartą
+                           w Katalogu Podmiotów Publicznych,
+                    f)     numer reprezentowanego podmiotu publicznego w Katalogu Podmiotów
+                           Publicznych,
+Liczba stron : 61        Data : 2026-12-17   Nazwa pliku : 1871-2.NK                          29
+X kadencja/druk nr 3400
+
+                    g)     identyfikator profilu zaufanego osoby fizycznej powiązanego z tym
+                           profilem zaufanym w sposób, o którym mowa w art. 20cd ust. 2;
+           1c) administratora profilu zaufanego wydanego podmiotowi publicznemu
+                    obejmujące:
+                    a)     imię (imiona),
+                    b)     nazwisko,
+                    c)     datę urodzenia,
+                    d)     numer PESEL,
+                    e)     nazwę reprezentowanego podmiotu publicznego zgodną z nazwą zawartą
+                           w Katalogu Podmiotów Publicznych,
+                    f)     numer reprezentowanego podmiotu publicznego w Katalogu Podmiotów
+                           Publicznych,
+                    g)     identyfikator profilu zaufanego osoby fizycznej powiązanego z tym
+                           profilem zaufanym w sposób, o którym mowa w art. 20cd ust. 2;
+           1d) o których mowa w art. 14a ust. 3 ustawy z dnia 26 maja 2023 r. o aplikacji
+                    mObywatel;”;
+4)   w art. 20ad:
+     a)    w ust. 1 we wprowadzeniu do wyliczenia po wyrazach „Profil zaufany” dodaje się
+           wyrazy „osoby fizycznej”,
+     b)    po ust. 1 dodaje się ust. 1a i 1b w brzmieniu:
+                    „1a. Profil zaufany podmiotu publicznego zawiera dane identyfikujące podmiot
+           publiczny obejmujące:
+           1)       nazwę zgodną z nazwą zawartą w Katalogu Podmiotów Publicznych;
+           2)       numer w Katalogu Podmiotów Publicznych.
+                    1b. Profil zaufany osoby fizycznej reprezentującej podmiot publiczny zawiera
+           dane obejmujące:
+           1)       imię (imiona);
+           2)       nazwisko;
+           3)       nazwę reprezentowanego podmiotu publicznego zgodną z nazwą zawartą w
+                    Katalogu Podmiotów Publicznych;
+           4)       numer reprezentowanego podmiotu publicznego w Katalogu Podmiotów
+                    Publicznych;
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                           30
+X kadencja/druk nr 3400
+
+           5)       identyfikator profilu zaufanego osoby fizycznej powiązanego z tym profilem
+                    zaufanym w sposób, o którym mowa w art. 20cd ust. 2.”,
+     c)    w ust. 2 po wyrazach „profilu zaufanego” dodaje się wyrazy „osoby fizycznej”,
+     d)    po ust. 2 dodaje się ust. 2a w brzmieniu:
+                    „2a. W procedurze potwierdzania profilu zaufanego osoby fizycznej
+           reprezentującej podmiot publiczny dane, o których mowa w ust. 1b, są pobierane
+           automatycznie z profilu zaufanego osoby fizycznej wskazywanej w sposób, o którym
+           mowa w art. 20cd, oraz z profilu zaufanego podmiotu publicznego, za pomocą
+           którego potwierdzono profil zaufany osoby fizycznej reprezentującej podmiot
+           publiczny.”;
+5)   w art. 20c w ust. 1 we wprowadzeniu do wyliczenia po wyrazach „profilu zaufanego”
+     dodaje się wyrazy „osoby fizycznej”;
+6)   po art. 20cb dodaje się art. 20cc i art. 20cd w brzmieniu:
+           „Art. 20cc. 1. Profil zaufany podmiotu publicznego potwierdza minister właściwy
+     do spraw informatyzacji na wniosek podmiotu publicznego złożony za pomocą usługi
+     online udostępnianej w ramach systemu teleinformatycznego, o którym mowa w art. 20aa
+     ust. 1.
+           2. Wniosek, o którym mowa w ust. 1, zawiera:
+     1)    nazwę wnioskującego podmiotu publicznego, dla którego ma być wydany profil
+           zaufany podmiotu publicznego, zgodną z nazwą tego podmiotu zawartą w Katalogu
+           Podmiotów Publicznych, i numer tego podmiotu w Katalogu Podmiotów
+           Publicznych;
+     2)    imię (imiona), nazwisko i numer PESEL administratora wskazanego do zarządzania
+           profilem zaufanym podmiotu publicznego.
+           3. Wniosek, o którym mowa w ust. 1, opatruje się kwalifikowanym podpisem
+     elektronicznym osoby lub organu, które zgodnie z obowiązującymi przepisami lub
+     umową są uprawnione do zarządzania podmiotem publicznym, z wyłączeniem
+     pełnomocników ustanowionych przez ten podmiot.
+           4. Wniosek, o którym mowa w ust. 1, może wskazywać więcej niż jednego
+     administratora.
+           5. Odwołanie lub zmiana administratora następują na wniosek, o którym mowa w
+     ust. 1, lub są realizowane w systemie, o którym mowa w art. 20aa ust. 1, przez
+     administratora.
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                             31
+X kadencja/druk nr 3400
+
+           6. Profil zaufany podmiotu publicznego jest powiązany z profilami zaufanymi osób
+     fizycznych wskazanych jako administratorzy we wniosku, o którym mowa w ust. 1,
+     lub w sposób, o którym mowa w ust. 5, i jest wykorzystywany przy użyciu ich profili
+     zaufanych, z wykorzystaniem mechanizmów uwierzytelniania polegających na profilu
+     osobistym lub kwalifikowanym certyfikacie podpisu elektronicznego.
+           Art. 20cd. 1. Profil zaufany osoby fizycznej reprezentującej podmiot publiczny jest
+     potwierdzany za pomocą profilu zaufanego podmiotu publicznego.
+           2. Profil zaufany osoby fizycznej reprezentującej podmiot publiczny jest powiązany
+     z profilem zaufanym osoby fizycznej tej osoby. Użycie profilu zaufanego osoby fizycznej
+     reprezentującej podmiot publiczny jest możliwe przy użyciu profilu zaufanego osoby
+     fizycznej tej osoby.
+           3. Usunięcie powiązania, o którym mowa w ust. 2, oznacza unieważnienie profilu
+     zaufanego osoby fizycznej reprezentującej podmiot publiczny i może być wykonane przy
+     użyciu:
+     1)    profilu zaufanego podmiotu publicznego;
+     2)    profilu zaufanego osoby fizycznej powiązanego z profilem zaufanym osoby
+           fizycznej tej osoby reprezentującej podmiot publiczny.”;
+7)   po rozdziale 3b dodaje się rozdział 3c w brzmieniu:
+                                             „Rozdział 3c
+
+                                   Katalog Podmiotów Publicznych
+
+           Art. 20u. 1. Minister właściwy do spraw informatyzacji prowadzi w systemie
+     teleinformatycznym Katalog Podmiotów Publicznych, w którym są przetwarzane dane o
+     podmiotach publicznych, w tym o podmiotach, o których mowa w art. 2 ust. 3, będący
+     rejestrem publicznym, oraz zapewnia jego utrzymanie i rozwój, w tym:
+     1)    zapewnia ochronę przed nieuprawnionym dostępem do Katalogu Podmiotów
+           Publicznych;
+     2)    zapewnia integralność danych przetwarzanych w Katalogu Podmiotów Publicznych;
+     3)    zapewnia dostępność systemu teleinformatycznego, w którym prowadzony jest
+           Katalog Podmiotów Publicznych;
+     4)    przeciwdziała uszkodzeniom systemu teleinformatycznego, w którym prowadzony
+           jest Katalog Podmiotów Publicznych;
+     5)    określa zasady bezpieczeństwa przetwarzanych danych, w tym danych osobowych;
+Liczba stron : 61       Data : 2026-12-17   Nazwa pliku : 1871-2.NK                             32
+X kadencja/druk nr 3400
+
+     6)    określa zasady zgłaszania naruszenia ochrony danych osobowych;
+     7)    zapewnia rozliczalność działań dokonywanych na danych w Katalogu Podmiotów
+           Publicznych;
+     8)    zapewnia poprawność danych przetwarzanych w Katalogu Podmiotów Publicznych.
+           2. Prowadzenie Katalogu Podmiotów Publicznych ma na celu przetwarzanie
+     kompletnych, aktualnych i ustandaryzowanych danych o podmiotach publicznych.
+           3. W Katalogu Podmiotów Publicznych przetwarza się następujące dane:
+     1)    podmiotów publicznych:
+           a)       nazwę, pod którą podmiot działa,
+           b)       numer identyfikacyjny REGON, jeżeli został nadany,
+           c)       numer identyfikacji podatkowej (NIP), jeżeli został nadany, lub informację
+                    o jego unieważnieniu lub uchyleniu,
+           d)       numer KRS, jeżeli został nadany,
+           e)       numer w Katalogu Podmiotów Publicznych,
+           f)       oznaczenie formy prawnej,
+           g)       adres siedziby, jeżeli podmiot ją posiada,
+           h)       adres do korespondencji,
+           i)       formę własności,
+           j)       datę rozpoczęcia działalności,
+           k)       datę zawieszenia działalności,
+           l)       datę wznowienia działalności,
+           m) datę zakończenia działalności,
+           n)       wykonywaną działalność, w tym przedmiot przeważającej działalności,
+           o)       dane kontaktowe podmiotu publicznego:
+                    –    adres poczty elektronicznej,
+                    –    numer telefonu,
+                    –    adres strony internetowej,
+                    –    adres elektronicznej skrzynki podawczej,
+                    –    adres do doręczeń elektronicznych, w tym główny adres do doręczeń
+                         elektronicznych, o którym mowa w art. 32 ust. 4 ustawy z dnia 18 listopada
+                         2020 r. o doręczeniach elektronicznych,
+           p)       identyfikatory i nazwy jednostek podziału terytorialnego,
+           q)       identyfikatory i nazwy miejscowości,
+Liczba stron : 61     Data : 2026-12-17      Nazwa pliku : 1871-2.NK                               33
+X kadencja/druk nr 3400
+
+           r)       nazwy ulic i ich identyfikatory,
+           s)       oznaczenie organu uprawnionego do reprezentowania podmiotu publicznego
+                    oraz osób wchodzących w jego skład, ze wskazaniem sposobu reprezentacji,
+           t)       dane o akcie prawnym będącym podstawą działalności,
+           u)       identyfikator odbiorcy płatności na platformie, o której mowa w art. 7 ust. 1
+                    ustawy z dnia 9 listopada 2018 r. o elektronicznym fakturowaniu w
+                    zamówieniach publicznych, koncesjach na roboty budowlane lub usługi oraz
+                    partnerstwie publiczno-prywatnym (Dz. U. z 2026 r. poz. 276),
+           v)       numer szkoły lub placówki oświatowej oraz numer zespołu szkół i placówek
+                    oświatowych, o których mowa odpowiednio w art. 7 ust. 1 pkt 29 oraz ust. 1a
+                    pkt 10 ustawy z dnia 15 kwietnia 2011 r. o systemie informacji oświatowej (Dz.
+                    U. z 2026 r. poz. 803),
+           w) informacje o wszystkich siedzibach podmiotu publicznego oraz komórkach
+                    organizacyjnych tego podmiotu, w tym dane kontaktowe, informacje o
+                    organizacji pracy w tych siedzibach i komórkach, a także o zakresie
+                    przedmiotowym      ich     działania   oraz   o    ich   dostępności   dla   osób
+                    niepełnosprawnych,
+           x)       strukturę organizacyjną oraz jeżeli występują jednostki obsługujące podmiot
+                    publiczny – zakres nadrzędności i podrzędności podmiotów względem siebie,
+           y)       informacje o jednostkach lokalnych w zakresie danych, o których mowa
+                    w lit. a–x – w zakresie, w jakim podmioty publiczne posiadają te dane;
+     2)    osób fizycznych, które są uprawnione do zarządzania podmiotem publicznym, oraz
+           osób fizycznych, które administrują kontem podmiotu publicznego w Katalogu
+           Podmiotów Publicznych:
+           a)       imię i nazwisko,
+           b)       numer PESEL,
+           c)       numer telefonu oraz adres poczty elektronicznej wykorzystywane do realizacji
+                    obowiązków służbowych;
+     3)    administratora skrzynki doręczeń podmiotu publicznego:
+           a)       imię i nazwisko,
+           b)       adres poczty elektronicznej,
+           c)       numer PESEL, a jeżeli nie został nadany – niepowtarzalny identyfikator nadany
+                    przez jedno z państw członkowskich Unii Europejskiej dla celów
+Liczba stron : 61     Data : 2026-12-17    Nazwa pliku : 1871-2.NK                                 34
+X kadencja/druk nr 3400
+
+                    transgranicznej    identyfikacji,    o   którym     mowa     w rozporządzeniu
+                    wykonawczym Komisji (UE) 2015/1501 z dnia 8 września 2015 r. w sprawie
+                    ram interoperacyjności na podstawie art. 12 ust. 8 rozporządzenia Parlamentu
+                    Europejskiego i Rady (UE) nr 910/2014 w sprawie identyfikacji elektronicznej
+                    i usług zaufania w odniesieniu do transakcji elektronicznych na rynku
+                    wewnętrznym (Dz. Urz. UE L 235 z 09.09.2015, str. 1, z późn. zm.), albo
+                    osobisty numer identyfikacyjny, o którym mowa w tabeli 2 załącznika do
+                    rozporządzenia wykonawczego Komisji (UE) 2024/2977 z dnia 28 listopada
+                    2024 r. w sprawie ustanowienia zasad stosowania rozporządzenia Parlamentu
+                    Europejskiego     i Rady   (UE)     nr 910/2014    w odniesieniu   do     danych
+                    identyfikujących osobę i elektronicznych poświadczeń atrybutów wydawanych
+                    europejskim portfelom tożsamości cyfrowej (Dz. Urz. UE L 2024/2977 z
+                    04.12.2024), albo numer dokumentu, o którym mowa w tabeli 5 załącznika do
+                    tego rozporządzenia.
+           4. Przepisów ust. 3 pkt 1 lit. w oraz x nie stosuje się do podmiotów podległych
+     Ministrowi Obrony Narodowej.
+           5. Podmioty publiczne zamieszczają w Katalogu Podmiotów Publicznych
+     informacje dotyczące ich organizacji i funkcjonowania oraz aktualizują je niepóźniej niż
+     w terminie 5 dni roboczych od dnia zmiany tych informacji.
+           6. Minister właściwy do spraw informatyzacji usuwa z Katalogu Podmiotów
+     Publicznych dane osobowe niezwłocznie po ich aktualizacji, wycofaniu albo wycofaniu
+     podmiotu publicznego z Katalogu Podmiotów Publicznych.
+           7. Minister właściwy do spraw informatyzacji jest administratorem danych
+     przetwarzanych w Katalogu Podmiotów Publicznych.
+           Art. 20w. 1. Do Katalogu Podmiotów Publicznych po utworzeniu konta podmiotu
+     publicznego        są   przekazywane       automatycznie,    za    pośrednictwem       interfejsu
+     programistycznego aplikacji danego systemu, następujące dane dotyczące podmiotów
+     publicznych:
+     1)    z krajowego rejestru urzędowego podmiotów gospodarki narodowej, o którym mowa
+           w art. 41 ust. 1 pkt 1 ustawy z dnia 29 czerwca 1995 r. o statystyce publicznej (Dz.
+           U. z 2026 r. poz. 851):
+           a)       numer identyfikacyjny REGON, jeżeli został nadany,
+           b)       nazwa,
+Liczba stron : 61     Data : 2026-12-17       Nazwa pliku : 1871-2.NK                           35
+X kadencja/druk nr 3400
+
+           c)       forma własności,
+           d)       forma prawna – podstawowa i szczególna,
+           e)       numer identyfikacji podatkowej (NIP), jeżeli został nadany, oraz informacje o
+                    jego unieważnieniu lub uchyleniu,
+           f)       data rozpoczęcia działalności,
+           g)       data zawieszenia działalności,
+           h)       data wznowienia działalności,
+           i)       data zakończenia działalności, jeżeli została zgłoszona, oraz data skreślenia z
+                    ewidencji lub rejestru,
+           j)       adres siedziby,
+           k)       wykonywana działalność, w tym przedmiot przeważającej działalności według
+                    Polskiej Klasyfikacji Działalności (PKD),
+           l)       numer telefonu, adres poczty elektronicznej oraz strony internetowej, jeżeli
+                    podmiot je posiada,
+           m) nazwa organu rejestrowego lub ewidencyjnego, nazwa rejestru lub ewidencji i
+                    nadany przez ten organ numer, o ile został nadany,
+           n)       informacje dotyczące jednostek lokalnych podmiotu w zakresie określonym w
+                    lit. a, b oraz e–m;
+     2)    z krajowego rejestru urzędowego podziału terytorialnego kraju, o którym mowa
+           w art. 41 ust. 1 pkt 2 ustawy z dnia 29 czerwca 1995 r. o statystyce publicznej:
+           a)       identyfikatory i nazwy jednostek podziału terytorialnego,
+           b)       identyfikatory i nazwy miejscowości,
+           c)       nazwy ulic i ich identyfikatory;
+     3)    z bazy adresów elektronicznych, o której mowa w art. 25 ust. 1 ustawy z dnia 18
+           listopada 2020 r. o doręczeniach elektronicznych:
+           a)       adres do doręczeń elektronicznych, w tym główny adres do doręczeń
+                    elektronicznych, o którym mowa w art. 32 ust. 4 ustawy z dnia 18 listopada
+                    2020 r. o doręczeniach elektronicznych,
+           b)       imię i nazwisko administratora skrzynki doręczeń podmiotu publicznego, o
+                    którym mowa w art. 20u ust. 3 pkt 3, jego adres poczty elektronicznej oraz
+                    numer PESEL, a jeżeli nie został nadany – niepowtarzalny identyfikator nadany
+                    przez państwo członkowskie Unii Europejskiej dla celów transgranicznej
+                    identyfikacji, o którym mowa w rozporządzeniu wykonawczym Komisji (UE)
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                              36
+X kadencja/druk nr 3400
+
+                    2015/1501 z dnia 8 września 2015 r. w sprawie ram interoperacyjności na
+                    podstawie art. 12 ust. 8 rozporządzenia Parlamentu Europejskiego i Rady (UE)
+                    nr 910/2014 w sprawie identyfikacji elektronicznej i usług zaufania w
+                    odniesieniu do transakcji elektronicznych na rynku wewnętrznym;
+     4)    z elektronicznej platformy usług administracji publicznej – adresy elektronicznych
+           skrzynek podawczych.
+           2. Do Katalogu Podmiotów Publicznych po utworzeniu konta podmiotu publicznego
+     są przekazywane, za pośrednictwem interfejsu programistycznego aplikacji (API),
+     zgodnie z art. 20 ust. 1c pkt 3 lit. b ustawy z dnia 20 sierpnia 1997 r. o Krajowym Rejestrze
+     Sądowym (Dz. U. z 2026 r. poz. 1505) – dane dotyczące oznaczenia organu uprawnionego
+     do reprezentowania podmiotu publicznego oraz osób wchodzących w jego skład, ze
+     wskazaniem sposobu reprezentacji.
+           Art. 20x. Minister właściwy do spraw informatyzacji może przetwarzać, w tym
+     wprowadzać, wycofywać lub aktualizować, dane, o których mowa w art. 20u ust. 3 pkt 1
+     lit. a, g–i, n–r, t–v, x oraz y, o podmiotach publicznych na podstawie danych
+     udostępnionych w Biuletynie Informacji Publicznej podmiotu publicznego lub w portalu
+     danych, lub w innym systemie teleinformatycznym podmiotu publicznego, w trybie
+     ustawy z dnia 11 sierpnia 2021 r. o otwartych danych i ponownym wykorzystywaniu
+     informacji sektora publicznego, a także prostować oczywiste błędy i omyłki pisarskie.
+           Art. 20y. 1. Minister właściwy do spraw informatyzacji na wniosek podmiotu
+     publicznego złożony w terminie 30 dni od dnia utworzenia tego podmiotu tworzy w
+     systemie teleinformatycznym, przy użyciu którego prowadzony jest Katalog Podmiotów
+     Publicznych, z wykorzystaniem usługi online udostępnionej przez ministra właściwego
+     do spraw informatyzacji, konto podmiotu publicznego w Katalogu Podmiotów
+     Publicznych, które zawiera dane opisujące ten podmiot, o których mowa w art. 20u ust. 3.
+           2. Wniosek, o którym mowa w ust. 1, zawiera:
+     1)    nazwę;
+     2)    numer identyfikacyjny REGON, jeżeli został nadany;
+     3)    numer identyfikacji podatkowej (NIP), jeżeli został nadany, lub informację o jego
+           unieważnieniu lub uchyleniu;
+     4)    numer KRS, jeżeli został nadany;
+     5)    oznaczenie formy prawnej;
+     6)    adres siedziby, jeżeli podmiot publiczny ją posiada;
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                            37
+X kadencja/druk nr 3400
+
+     7)    adres do korespondencji;
+     8)    informacje o formie własności;
+     9)    dane kontaktowe podmiotu publicznego:
+           a)       adres poczty elektronicznej,
+           b)       numer telefonu,
+           c)       adres strony internetowej,
+           d)       adres do doręczeń elektronicznych, w tym główny adres do doręczeń
+                    elektronicznych, o którym mowa w art. 32 ust. 4 ustawy z dnia 18 listopada
+                    2020 r. o doręczeniach elektronicznych,
+           e)       adres elektronicznej skrzynki podawczej.
+           3. Do wniosku, o którym mowa w ust. 1, dołącza się:
+     1)    dokument potwierdzający reprezentację podmiotu publicznego,
+     2)    pełnomocnictwo do złożenia wniosku w imieniu podmiotu publicznego, jeżeli
+           pełnomocnik został ustanowiony
+     – albo ich kopię potwierdzoną za zgodność z oryginałem przez wnioskodawcę, notariusza
+     albo przez pełnomocnika wnioskodawcy będącego adwokatem, radcą prawnym,
+     rzecznikiem patentowym lub doradcą podatkowym, jeżeli wniosek nie został opatrzony
+     kwalifikowaną pieczęcią elektroniczną.
+           4. Jeżeli podmiot publiczny nie złoży w terminie wniosku, o którym mowa w ust. 1,
+     minister właściwy do spraw informatyzacji tworzy z urzędu temu podmiotowi konto
+     podmiotu publicznego w Katalogu Podmiotów Publicznych na podstawie danych z
+     rejestrów i systemów, o których mowa w art. 20w i art. 20x, albo innych danych i
+     informacji udostępnianych przez podmiot publiczny na jego stronie podmiotowej w
+     Biuletynie Informacji Publicznej, a jeżeli podmiot ten nie prowadzi takiej strony – na jego
+     stronie internetowej. Minister właściwy do spraw informatyzacji powiadamia
+     niezwłocznie podmiot publiczny o utworzeniu mu konta podmiotu publicznego
+     w Katalogu Podmiotów Publicznych.
+           5. Wniosek, o którym mowa w ust. 1, opatruje się kwalifikowaną pieczęcią
+     elektroniczną podmiotu publicznego lub kwalifikowanym podpisem elektronicznym,
+     podpisem zaufanym albo podpisem osobistym osoby fizycznej uprawnionej do złożenia
+     wniosku.
+           6. Jeżeli wniosek, o którym mowa w ust. 1, zawiera braki lub nieprawidłowe dane,
+     minister właściwy do spraw informatyzacji zwraca wniosek, wskazując jego braki lub
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                          38
+X kadencja/druk nr 3400
+
+     nieprawidłowe dane, z pouczeniem, że ich usunięcie wymaga złożenia ponownego
+     wniosku, a wniosek zawierający braki lub nieprawidłowe dane nie podlega rozpoznaniu.
+     Zwrot wniosku następuje za pośrednictwem usługi online, z wykorzystaniem której został
+     złożony.
+           7. Utworzenie konta podmiotu publicznego w Katalogu Podmiotów Publicznych
+     stanowi czynność materialno-techniczną i wywołuje skutki prawne od dnia jej dokonania.
+           8. Minister właściwy do spraw informatyzacji odmawia, w drodze decyzji,
+     utworzenia konta podmiotu publicznego, jeżeli podmiot nie jest podmiotem publicznym.
+           9. Minister właściwy do spraw informatyzacji wycofuje z urzędu z Katalogu
+     Podmiotów Publicznych podmiot publiczny w przypadku zniesienia albo likwidacji tego
+     podmiotu.
+           10. Wycofanie, o którym mowa w ust. 9, stanowi czynność materialno-techniczną i
+     wywołuje skutki prawne od dnia jej dokonania. Minister właściwy do spraw
+     informatyzacji niezwłocznie powiadamia podmiot publiczny o jego wycofaniu z Katalogu
+     Podmiotów Publicznych.
+           11. Podmiotowi publicznemu po utworzeniu konta podmiotu publicznego w
+     Katalogu Podmiotów Publicznych jest nadawany automatycznie numer w Katalogu
+     Podmiotów Publicznych.
+           12. Podmioty publiczne są administratorami konta podmiotu publicznego w
+     Katalogu Podmiotów Publicznych w zakresie jego zarządzania i obsługi.
+           13. Uwierzytelnienie w Katalogu Podmiotów Publicznych następuje w sposób
+     określony w art. 20a ust. 1.
+           Art. 20z. 1. Minister właściwy do spraw informatyzacji na wniosek podmiotu
+     publicznego tworzy konto administratora podmiotu publicznego służące do zarządzania
+     kontem tego podmiotu publicznego w Katalogu Podmiotów Publicznych i danymi
+     opisującymi ten podmiot, o których mowa w art. 20u ust. 3, w tym do nadawania,
+     modyfikacji i cofania zakresu uprawnień do zarządzania kontem tego podmiotu
+     publicznego w Katalogu Podmiotów Publicznych i danymi opisującymi ten podmiot.
+           2. Wniosek, o którym mowa w ust. 1, zawiera:
+     1)    nazwę;
+     2)    imię, nazwisko, numer PESEL oraz wykorzystywane do realizacji obowiązków
+           służbowych numer telefonu i adres poczty elektronicznej osoby fizycznej, która
+Liczba stron : 61   Data : 2026-12-17    Nazwa pliku : 1871-2.NK                                    39
+X kadencja/druk nr 3400
+
+           będzie administrowała kontem podmiotu publicznego w Katalogu Podmiotów
+           Publicznych;
+     3)    numer identyfikacyjny REGON, jeżeli został nadany;
+     4)    numer identyfikacji podatkowej (NIP), jeżeli został nadany, lub informację o jego
+           unieważnieniu lub uchyleniu;
+     5)    numer KRS, jeżeli został nadany;
+     6)    oznaczenie formy prawnej.
+           3. Do wniosku, o którym mowa w ust. 1, dołącza się:
+     1)    dokument potwierdzający reprezentację podmiotu publicznego,
+     2)    pełnomocnictwo do złożenia wniosku w imieniu podmiotu publicznego, jeżeli
+           pełnomocnik został ustanowiony
+     – albo ich kopię potwierdzoną za zgodność z oryginałem przez wnioskodawcę, notariusza
+     albo przez pełnomocnika wnioskodawcy będącego adwokatem, radcą prawnym,
+     rzecznikiem patentowym lub doradcą podatkowym, jeżeli wniosek nie został opatrzony
+     kwalifikowaną pieczęcią elektroniczną.
+           4. Wniosek, o którym mowa w ust. 1, może zostać złożony:
+     1)    jednocześnie z wnioskiem, o którym mowa w art. 20y ust. 1, albo
+     2)    po utworzeniu konta podmiotu publicznego w Katalogu Podmiotów Publicznych –
+           w takim przypadku wniosek zawiera dodatkowo numer w Katalogu Podmiotów
+           Publicznych.
+           5. Do postępowania o utworzenie konta administratora podmiotu publicznego
+     stosuje się przepisy art. 20y ust. 5 i 6.
+           Art. 20za. 1. Dane, o których mowa w art. 20u ust. 3 pkt 1 i 2, które nie zostały
+     automatycznie przekazane z rejestrów, o których mowa w art. 20w ust. 1 pkt 1 i 2, do
+     Katalogu Podmiotów Publicznych, wprowadzają podmioty publiczne w terminie 5 dni
+     roboczych od dnia odebrania korespondencji informującej o utworzeniu konta podmiotu
+     publicznego w Katalogu Podmiotów Publicznych.
+           2. Dane, o których mowa w art. 20u ust. 3 pkt 1 lit. a, f–h, k, l, n, lit. o tiret pierwsze–
+     czwarte oraz lit. u, w–y i pkt 2, podmioty publiczne aktualizują w terminie 5 dni
+     roboczych od dnia zmiany tych danych w zakresie, w jakim dotyczą tych podmiotów.
+           Art. 20zb. 1. Dane, o których mowa w art. 20u ust. 3 pkt 1, są udostępniane
+     podmiotom publicznym za pośrednictwem interfejsu programistycznego aplikacji
+Liczba stron : 61   Data : 2026-12-17    Nazwa pliku : 1871-2.NK                             40
+X kadencja/druk nr 3400
+
+     w rozumieniu art. 2 pkt 9 ustawy z dnia 11 sierpnia 2021 r. o otwartych danych
+     i ponownym wykorzystywaniu informacji sektora publicznego.
+           2. Minister właściwy do spraw informatyzacji cofa z urzędu, w drodze decyzji,
+     dostęp do danych, o których mowa w art. 20u ust. 3 pkt 1, udostępnionych w sposób, o
+     którym mowa w ust. 1, w przypadku naruszenia przez podmiot publiczny zasad
+     bezpieczeństwa przetwarzania danych, o których mowa w art. 20u ust. 1 pkt 5.
+           3. Decyzja o cofnięciu dostępu do danych, o których mowa w art. 20u ust. 3 pkt 1,
+     udostępnionych w sposób, o którym mowa w ust. 1, podlega natychmiastowemu
+     wykonaniu.
+           Art. 20zc. Minister właściwy do spraw informatyzacji określi, w drodze
+     rozporządzenia, szczegółowy zakres danych, o których mowa w art. 20u ust. 3 pkt 1 lit. w,
+     mając na uwadze konieczność zapewnienia jednego kompleksowego systemu
+     zawierającego        informacje    dotyczące   podmiotów      publicznych,   ich   komórek
+     organizacyjnych oraz sposobu organizacji ich pracy, z uwzględnieniem ich dostępności
+     osobom niepełnosprawnym.”.
+
+     Art. 5. W ustawie z dnia 1 marca 2018 r. o przeciwdziałaniu praniu pieniędzy
+oraz finansowaniu terroryzmu (Dz. U. z 2025 r. poz. 644 i 1669 oraz z 2026 r. poz. 875 i 1206)
+w art. 36 w ust. 1 w pkt 1 lit. d otrzymuje brzmienie:
+     „d) serii i numeru dokumentu stwierdzającego tożsamość osoby lub niepowtarzalnego
+           identyfikatora nadanego przez jedno z państw członkowskich Unii Europejskiej
+           dla celów transgranicznej identyfikacji, o którym mowa w rozporządzeniu
+           wykonawczym Komisji (UE) 2015/1501 z dnia 8 września 2015 r. w sprawie ram
+           interoperacyjności na podstawie art. 12 ust. 8 rozporządzenia Parlamentu
+           Europejskiego i Rady (UE) nr 910/2014 w sprawie identyfikacji elektronicznej
+           i usług zaufania w odniesieniu do transakcji elektronicznych na rynku wewnętrznym
+           (Dz. Urz. UE L 235 z 09.09.2015, str. 1, z późn. zm.), albo osobistego numeru
+           identyfikacyjnego, o którym mowa w tabeli 2 załącznika do rozporządzenia
+           wykonawczego Komisji (UE) 2024/2977 z dnia 28 listopada 2024 r. w sprawie
+           ustanowienia zasad stosowania rozporządzenia Parlamentu Europejskiego i Rady
+           (UE) nr 910/2014 w odniesieniu do danych identyfikujących osobę i elektronicznych
+           poświadczeń atrybutów wydawanych europejskim portfelom tożsamości cyfrowej
+           (Dz. Urz. UE L 2024/2977 z 04.12.2024), albo numeru dokumentu, o którym mowa
+           w tabeli 5 załącznika do tego rozporządzenia,”.
+Liczba stron : 61     Data : 2026-12-17    Nazwa pliku : 1871-2.NK                                41
+X kadencja/druk nr 3400
+
+     Art. 6. W ustawie z dnia 18 listopada 2020 r. o doręczeniach elektronicznych (Dz. U.
+z 2026 r. poz. 3 i 507) wprowadza się następujące zmiany:
+1)   w art. 11 w pkt 2 w lit. b kropkę zastępuje się średnikiem i dodaje się pkt 3 w brzmieniu:
+     „3) w przypadku podmiotów publicznych wpisanych do Katalogu Podmiotów
+           Publicznych, o którym mowa w art. 20u ust. 1 ustawy z dnia 17 lutego 2005 r.
+           o informatyzacji działalności podmiotów realizujących zadania publiczne (Dz. U. z
+           2026 r. poz. 1241), zwanego dalej „Katalogiem Podmiotów Publicznych”,
+           automatycznie po otrzymaniu z tego katalogu:
+           a)       danych, o których mowa w art. 20u ust. 3 pkt 1 lit. a–e, g, h oraz u ustawy z
+                    dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących
+                    zadania publiczne,
+           b)       imienia i nazwiska osoby fizycznej, która administruje kontem podmiotu
+                    publicznego    w Katalogu      Podmiotów      Publicznych,   która    staje   się
+                    administratorem skrzynki doręczeń, jej numeru PESEL, a jeżeli nie został
+                    nadany – niepowtarzalnego identyfikatora nadanego przez jedno z państw
+                    członkowskich Unii Europejskiej dla celów transgranicznej identyfikacji, o
+                    którym mowa w rozporządzeniu wykonawczym Komisji (UE) 2015/1501 z
+                    dnia 8 września 2015 r. w sprawie ram interoperacyjności na podstawie art. 12
+                    ust. 8 rozporządzenia Parlamentu Europejskiego i Rady (UE) nr 910/2014 w
+                    sprawie identyfikacji elektronicznej i usług zaufania w odniesieniu do
+                    transakcji elektronicznych na rynku wewnętrznym (Dz. Urz. UE L 235 z
+                    09.09.2015, str. 1, z późn. zm.), zwanym dalej „rozporządzeniem
+                    wykonawczym          Komisji    2015/1501”,      albo    osobistego     numeru
+                    identyfikacyjnego, o którym mowa w tabeli 2 załącznika do rozporządzenia
+                    wykonawczego Komisji (UE) 2024/2977 z dnia 28 listopada 2024 r. w sprawie
+                    ustanowienia zasad stosowania rozporządzenia Parlamentu Europejskiego i
+                    Rady (UE) nr 910/2014 w odniesieniu do danych identyfikujących osobę i
+                    elektronicznych poświadczeń atrybutów wydawanych europejskim portfelom
+                    tożsamości cyfrowej (Dz. Urz. UE L 2024/2977 z 04.12.2024), albo numeru
+                    dokumentu, o którym mowa w tabeli 5 załącznika do tego rozporządzenia,
+                    oraz jej adresu poczty elektronicznej.”;
+2)   w art. 12 w ust. 2:
+     a)    pkt 2 otrzymuje brzmienie:
+Liczba stron : 61     Data : 2026-12-17    Nazwa pliku : 1871-2.NK                           42
+X kadencja/druk nr 3400
+
+           „2) numer identyfikacyjny REGON, a jeżeli nie został nadany – numer w Katalogu
+                    Podmiotów Publicznych;”,
+     b)    pkt 7 otrzymuje brzmienie:
+           „7) imię i nazwisko administratora skrzynki doręczeń, jego adres poczty
+                    elektronicznej oraz numer PESEL, a jeżeli nie został nadany – niepowtarzalny
+                    identyfikator nadany przez państwo członkowskie Unii Europejskiej dla celów
+                    transgranicznej identyfikacji, o którym mowa w rozporządzeniu wykonawczym
+                    Komisji 2015/1501.”;
+3)   w art. 26 w pkt 1 po lit. a dodaje się lit. aa w brzmieniu:
+     „aa) numer w Katalogu Podmiotów Publicznych,”;
+4)   po art. 27 dodaje się art. 27a i art. 27b w brzmieniu:
+           „Art. 27a. W przypadku zmiany danych w Katalogu Podmiotów Publicznych dane
+     te są automatycznie aktualizowane w bazie adresów elektronicznych.
+           Art. 27b. Prezes Głównego Urzędu Statystycznego udostępnia ministrowi
+     właściwemu do spraw informatyzacji w drodze teletransmisji danych dane, o których
+     mowa w art. 20w ust. 1 pkt 1 ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności
+     podmiotów realizujących zadania publiczne, zawarte w krajowym rejestrze urzędowym
+     podmiotów gospodarki narodowej, o którym mowa w art. 41 ust. 1 pkt 1 ustawy z dnia 29
+     czerwca 1995 r. o statystyce publicznej (Dz. U z 2026 r. poz. 851).”;
+5)   w art. 60 w ust. 1 w pkt 1 w lit. a dodaje się tiret dziesiąte w brzmieniu:
+     „– numeru w Katalogu Podmiotów Publicznych, jeżeli został nadany,”.
+
+     Art. 7. W ustawie z dnia 26 maja 2023 r. o aplikacji mObywatel (Dz. U. z 2026 r.
+poz. 1232) wprowadza się następujące zmiany:
+1)   w art. 1 w pkt 5 kropkę zastępuje się średnikiem i dodaje się pkt 6–8 w brzmieniu:
+     „6) sposób zapewnienia przez ministra właściwego do spraw informatyzacji
+           europejskiego portfela tożsamości cyfrowej oraz sposób jego funkcjonowania;
+     7)    warunki i sposób pobierania przez użytkownika europejskiego portfela tożsamości
+           cyfrowej, zapewnianego przez ministra właściwego do spraw informatyzacji,
+           danych dotyczących tego użytkownika, pochodzących z rejestrów publicznych,
+           rejestrów       niepublicznych     lub systemów     teleinformatycznych   podmiotów
+           publicznych lub podmiotów niepublicznych;
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                             43
+X kadencja/druk nr 3400
+
+     8)    warunki opracowywania, udostępniania i świadczenia usług w europejskim portfelu
+           tożsamości cyfrowej, zapewnianym przez ministra właściwego do spraw
+           informatyzacji.”;
+2)   w art. 2 po pkt 8 dodaje się pkt 8a w brzmieniu:
+     „8a) europejski portfel tożsamości cyfrowej – europejski portfel tożsamości cyfrowej,
+           o którym mowa w art. 3 pkt 42 rozporządzenia Parlamentu Europejskiego i Rady
+           (UE) nr 910/2014 z dnia 23 lipca 2014 r. w sprawie identyfikacji elektronicznej
+           i usług zaufania w odniesieniu do transakcji elektronicznych na rynku wewnętrznym
+           oraz uchylającego dyrektywę 1999/93/WE (Dz. Urz. UE L 257 z 28.08.2014, str. 73,
+           z późn. zm.), zwanego dalej „rozporządzeniem 910/2014”;”;
+3)   w art. 3:
+     a)    w ust. 1 pkt 2 otrzymuje brzmienie:
+           „2) przechowywanie, prezentację lub przekazanie do weryfikacji, przy użyciu
+                    urządzenia mobilnego, dokumentu mobilnego zawierającego dane, o których
+                    mowa w pkt 1, lub dane dotyczące tego użytkownika zgodne z zakresem danych
+                    określonym     w   schemacie     poświadczania   atrybutów   zamieszczonym
+                    w krajowym katalogu schematów poświadczania atrybutów, o którym mowa w
+                    art. 22g ust. 1 ustawy z dnia 5 września 2016 r. o usługach zaufania oraz
+                    identyfikacji elektronicznej (Dz. U. z 2024 r. poz. 1725 oraz z 2026 r.
+                    poz. 252);”,
+     b)    w ust. 2 w pkt 3 kropkę zastępuje się średnikiem i dodaje się pkt 4 w brzmieniu:
+           „4) zgodne z zakresem danych określonym w schemacie poświadczania atrybutów
+                    zamieszczonym w krajowym katalogu schematów poświadczania atrybutów, o
+                    którym mowa w art. 22g ust. 1 ustawy z dnia 5 września 2016 r. o usługach
+                    zaufania oraz identyfikacji elektronicznej.”;
+4)   po art. 14 dodaje się art. 14a–14h w brzmieniu:
+           „Art. 14a. 1. Minister właściwy do spraw informatyzacji zapewnia europejski portfel
+     tożsamości cyfrowej, w tym:
+     1)    oprogramowanie przeznaczone dla urządzeń mobilnych umożliwiające korzystanie
+           przez użytkownika z tego portfela, zapewniające w szczególności instancję portfela,
+           o której mowa w art. 2 pkt 10 rozporządzenia wykonawczego Komisji (UE)
+           2024/2979 z dnia 28 listopada 2024 r. ustanawiającego zasady stosowania
+           rozporządzenia Parlamentu Europejskiego i Rady (UE) nr 910/2014 w odniesieniu
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                         44
+X kadencja/druk nr 3400
+
+           do integralności i podstawowych funkcji europejskich portfeli tożsamości cyfrowej
+           (Dz. Urz. UE L 2024/2979 z 04.12.2024, z późn. zm.), zwanego dalej
+           „rozporządzeniem 2024/2979”;
+     2)    bezpieczną aplikację kryptograficzną portfela, o której mowa w art. 2 pkt 1
+           rozporządzenia 2024/2979;
+     3)    bezpieczne urządzenie kryptograficzne portfela, o którym mowa w art. 2 pkt 12
+           rozporządzenia 2024/2979;
+     4)    dane identyfikujące osobę, o których mowa w ust. 2, i powiązanie tych danych
+           z europejskim portfelem tożsamości cyfrowej.
+           2. Europejski portfel tożsamości cyfrowej zawiera zestaw danych identyfikujących
+     osobę fizyczną obejmujący:
+     1)    imię (imiona);
+     2)    nazwisko;
+     3)    datę urodzenia;
+     4)    miejsce urodzenia;
+     5)    numer PESEL;
+     6)    obywatelstwo;
+     7)    płeć;
+     8)    nazwisko rodowe, jeżeli występuje w rejestrze PESEL;
+     9)    fotografię obejmującą wizerunek twarzy użytkownika europejskiego portfela
+           tożsamości cyfrowej zgodną z wymaganiami określonymi w załączniku do
+           rozporządzenia wykonawczego Komisji (UE) 2024/2977 z dnia 28 listopada 2024 r.
+           w sprawie ustanowienia zasad stosowania rozporządzenia Parlamentu Europejskiego
+           i Rady (UE) nr 910/2014 w odniesieniu do danych identyfikujących osobę i
+           elektronicznych poświadczeń atrybutów wydawanych europejskim portfelom
+           tożsamości cyfrowej (Dz. Urz. UE L 2024/2977 z 04.12.2024).
+           3. Europejski portfel tożsamości cyfrowej zawiera zestaw danych identyfikujących
+     osobę prawną lub osobę fizyczną prowadzącą działalność gospodarczą obejmujący:
+     1)    nazwę (firmę) zgodną z odpowiednim wpisem do:
+           a)       Centralnej Ewidencji i Informacji o Działalności Gospodarczej,
+           b)       Krajowego Rejestru Sądowego,
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                              45
+X kadencja/druk nr 3400
+
+           c)       Katalogu Podmiotów Publicznych, o którym mowa w art. 20u ust. 1 ustawy
+                    z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących
+                    zadania publiczne, zwanego dalej „Katalogiem Podmiotów Publicznych”;
+     2)    numer identyfikacji podatkowej (NIP);
+     3)    numer KRS, jeżeli został nadany;
+     4)    numer w Katalogu Podmiotów Publicznych, jeżeli został nadany.
+           4. Europejski portfel tożsamości cyfrowej zawiera zestaw metadanych dotyczących
+     zestawu danych identyfikujących osobę fizyczną, osobę prawną lub osobę fizyczną
+     prowadzącą działalność gospodarczą obejmujący:
+     1)    datę i godzinę wygaśnięcia ważności danych identyfikujących daną osobę;
+     2)    nazwę organu, który wydał dane identyfikujące daną osobę;
+     3)    dwuznakowy kod ISO 3166-1 dla Rzeczypospolitej Polskiej;
+     4)    numer danych identyfikujących daną osobę nadany przez organ, o którym mowa
+           w pkt 2.
+           5. Dane, o których mowa w ust. 2:
+     1)    pkt 1–8 – są pobierane automatycznie z rejestru PESEL,
+     2)    pkt 9 – są pobierane automatycznie z Rejestru Dowodów Osobistych, a jeżeli nie jest
+           to możliwe – z dokumentu potwierdzającego tożsamość spełniającego zalecenia
+           Organizacji Międzynarodowego Lotnictwa Cywilnego określone w dokumencie –
+           Doc 9303 Machine Readable Travel Documents część 10, 11 i 12
+     – po potwierdzeniu tożsamości w sposób określony w art. 14b ust. 1.
+           6. Minister właściwy do spraw informatyzacji przetwarza dane osobowe
+     użytkowników europejskiego portfela tożsamości cyfrowej przez okres:
+     1)    20 lat od dnia unieważnienia europejskiego portfela tożsamości cyfrowej – w
+           przypadku danych, które są przetwarzane w celu rejestracji użytkownika i pobrania
+           z rejestru publicznego danych identyfikujących osobę prawną lub osobę fizyczną
+           prowadzącą działalność gospodarczą, lub w celu unieważnienia europejskiego
+           portfela tożsamości cyfrowej, o którym mowa w art. 5a ust. 2 lit. a rozporządzenia
+           910/2014, obejmujących:
+           a)       dane, o których mowa w ust. 2–4,
+           b)       sposób potwierdzenia tożsamości i niezbędne dowody potwierdzające
+                    poprawność procesu potwierdzania tożsamości,
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                            46
+X kadencja/druk nr 3400
+
+           c)       przyczynę, datę i godzinę unieważnienia, jeżeli unieważnienie nastąpiło
+                    z przyczyn, o których mowa w art. 5a ust. 9 rozporządzenia 910/2014,
+           d)       niezbędne dowody potwierdzające zasadność unieważnienia;
+     2)    2 lat – w przypadku pozostałych danych niezbędnych do świadczenia usługi
+           europejskiego portfela tożsamości cyfrowej.
+           7. Za dane niezbędne do świadczenia usługi europejskiego portfela tożsamości
+     cyfrowej uznaje się:
+     1)    dane umożliwiające użytkownikowi odtworzenie na nowym urządzeniu, na którym
+           został zarejestrowany jego europejski portfel tożsamości cyfrowej, rejestru
+           transakcji, o których mowa w art. 5a ust. 4 lit. d rozporządzenia 910/2014,
+           przeprowadzonych z wykorzystaniem jego europejskiego portfela tożsamości
+           cyfrowej;
+     2)    dane umożliwiające użytkownikowi odtworzenie konfiguracji europejskiego
+           portfela tożsamości cyfrowej na nowym urządzeniu, na którym został
+           zarejestrowany jego europejski portfel tożsamości cyfrowej, w szczególności
+           wskazanie, jakimi elektronicznymi poświadczeniami atrybutów dysponował ten
+           użytkownik.
+           8. Europejski portfel tożsamości cyfrowej może być unieważniony:
+     1)    w przypadkach, o których mowa w art. 5a ust. 9 lit. a oraz b rozporządzenia 910/2014
+           – w sposób określony w krajowym programie certyfikacji, o którym mowa w art. 22j
+           ust. 1 pkt 1 ustawy z dnia 5 września 2016 r. o usługach zaufania oraz identyfikacji
+           elektronicznej;
+     2)    w przypadku, o którym mowa w art. 5a ust. 9 lit. c rozporządzenia 910/2014,
+           automatycznie gdy:
+           a)       w rejestrze PESEL został odnotowany zgon osoby fizycznej będącej
+                    użytkownikiem europejskiego portfela tożsamości cyfrowej,
+           b)       w Centralnej Ewidencji i Informacji o Działalności Gospodarczej, w Krajowym
+                    Rejestrze Sądowym lub w Katalogu Podmiotów Publicznych zostało
+                    odnotowane zakończenie działalności podmiotu, któremu wydano europejski
+                    portfel tożsamości cyfrowej.
+           Art. 14b. 1. Użytkownikiem europejskiego portfela tożsamości cyfrowej może
+     zostać osoba fizyczna, która została uwierzytelniona w jeden z następujących sposobów:
+     1)    za pomocą profilu osobistego albo
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                            47
+X kadencja/druk nr 3400
+
+     2)    za pomocą wydawanego w Polsce środka identyfikacji elektronicznej, dla którego
+           potwierdzono spełnienie wymagań dla średniego poziomu bezpieczeństwa,
+           z dodatkową      weryfikacją    tożsamości    spełniającą   wymagania    określone
+           w rozporządzeniu wykonawczym Komisji (UE) 2026/798 z dnia 7 kwietnia 2026 r.
+           ustanawiającym zasady stosowania rozporządzenia Parlamentu Europejskiego
+           i Rady (UE) nr 910/2014 w odniesieniu do norm referencyjnych i specyfikacji
+           dotyczących zdalnej rejestracji użytkowników w europejskich portfelach tożsamości
+           cyfrowej za pomocą środków identyfikacji elektronicznej zgodnych ze średnim
+           poziomem bezpieczeństwa w połączeniu z dodatkowymi procedurami zdalnej
+           rejestracji, jeżeli połączenie to spełnia wymogi wysokiego poziomu bezpieczeństwa
+           (Dz. Urz. UE L 2026/798 z 08.04.2026), określoną w przepisach wydanych na
+           podstawie ust. 10, albo
+     3)    w punkcie potwierdzającym tożsamość podczas obecności fizycznej osoby
+           ubiegającej się o wydanie europejskiego portfela tożsamości cyfrowej po okazaniu
+           dokumentu stwierdzającego tożsamość i obywatelstwo, który zawiera dowody
+           identyfikacji fotograficznej lub biometrycznej, o których mowa w załączniku
+           do rozporządzenia wykonawczego Komisji (UE) 2015/1502 z dnia 8 września
+           2015 r. w sprawie ustanowienia minimalnych specyfikacji technicznych i procedur
+           dotyczących poziomów bezpieczeństwa w zakresie środków identyfikacji
+           elektronicznej na podstawie art. 8 ust. 3 rozporządzenia Parlamentu Europejskiego i
+           Rady (UE) nr 910/2014 w sprawie identyfikacji elektronicznej i usług zaufania w
+           odniesieniu do transakcji elektronicznych na rynku wewnętrznym (Dz. Urz. UE L
+           235 z 09.09.2015, str. 7, z późn. zm.), zwanego dalej „rozporządzeniem 2015/1502”,
+           umożliwiające potwierdzenie deklarowanej tożsamości, w celu porównania
+           co najmniej jednej cechy fizycznej osoby, której tożsamość jest weryfikowana, albo
+     4)    z wykorzystaniem innej metody weryfikacji tożsamości, określonej w przepisach
+           wydanych na podstawie ust. 11.
+           2. Funkcję punktu potwierdzającego tożsamość, o którym mowa w ust. 1 pkt 3:
+     1)    pełni wojewoda;
+     2)    może pełnić, za zgodą ministra właściwego do spraw informatyzacji:
+Liczba stron : 61     Data : 2026-12-17      Nazwa pliku : 1871-2.NK                                        48
+X kadencja/druk nr 3400
+
+             a)     bank krajowy, o którym mowa w art. 4 ust. 1 pkt 1 ustawy z dnia 29 sierpnia
+                    1997 r. – Prawo bankowe (Dz. U. z 2026 r. poz. 38, z późn. zm.2)),
+             b)     organ gminy lub organ miasta na prawach powiatu.
+             3. Punkt potwierdzający tożsamość, o którym mowa w ust. 1 pkt 3, spełnia warunki
+       organizacyjno-techniczne pozwalające na jednoznaczne ustalenie tożsamości osoby
+       fizycznej okazującej dokument potwierdzający tożsamość.
+             4. W przypadku wątpliwości dotyczących autentyczności okazywanego dokumentu
+       potwierdzającego        tożsamość,     danych      zawartych      w    okazywanym        dokumencie
+       potwierdzającym tożsamość lub wątpliwości dotyczących uprawnienia do posługiwania
+       się tym dokumentem punkt potwierdzający tożsamość, o którym mowa w ust. 1 pkt 3, nie
+       potwierdza tożsamości osoby fizycznej.
+             5. Punkt potwierdzający tożsamość, o którym mowa w ust. 1 pkt 3, przechowuje
+       wnioski o rejestrację w europejskim portfelu tożsamości cyfrowej.
+             6. Minister właściwy do spraw informatyzacji przechowuje dokumenty oraz dane w
+       postaci elektronicznej odnoszące się do procesu weryfikacji tożsamości osoby fizycznej
+       przedstawione w celu rejestracji użytkownika europejskiego portfela tożsamości
+       cyfrowej.
+             7. Dokumenty oraz dane, o których mowa w ust. 5 i 6, przechowuje się przez okres
+       20 lat od chwili potwierdzenia tożsamości w celu rejestracji użytkownika europejskiego
+       portfela tożsamości cyfrowej.
+             8. Organ lub jednostka organizacyjna przejmująca zadania, funkcje i dokumenty
+       punktu potwierdzającego, o którym mowa w ust. 1 pkt 3, którego działalność ustała,
+       przechowuje wnioski o rejestrację w europejskim portfelu tożsamości cyfrowej. W
+       przypadku braku następcy prawnego tego punktu wnioski te przechowuje minister
+       właściwy do spraw informatyzacji.
+             9. Minister właściwy do spraw informatyzacji określi, w drodze rozporządzenia,
+       szczegółowe warunki organizacyjno-techniczne, jakie spełnia punkt potwierdzający
+       tożsamość, o którym mowa w ust. 1 pkt 3, oraz szczegółowe przypadki, w których ten
+       punkt nie potwierdza tożsamości, mając na uwadze zapewnienie odpowiedniego poziomu
+       bezpieczeństwa i pewności w procesie potwierdzania tożsamości oraz poufności
+       kluczowych elementarnych czynności.
+
+2)
+     Zmiany tekstu jednolitego wymienionej ustawy zostały ogłoszone w Dz. U. z 2026 r. poz. 176, 331, 340, 644,
+     846 i 1206.
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                         49
+X kadencja/druk nr 3400
+
+           10. Minister właściwy do spraw informatyzacji może określić, w drodze
+     rozporządzenia, wymagania dotyczące weryfikacji tożsamości, o której mowa w ust. 1
+     pkt 2, mając na uwadze specyfikację techniczną ETSI TS 119 461 oraz wymogi określone
+     w rozporządzeniu 2015/1502.
+           11. Minister właściwy do spraw informatyzacji może określić, w drodze
+     rozporządzenia, wymagania dotyczące weryfikacji tożsamości, o której mowa w ust. 1
+     pkt 4, mając na uwadze specyfikację techniczną ETSI TS 119 461 oraz wymogi określone
+     w rozporządzeniu 2015/1502.
+           Art. 14c. 1. Użytkownikiem europejskiego portfela tożsamości cyfrowej osoby
+     prawnej może zostać:
+     1)    osoba fizyczna po uwierzytelnieniu za pomocą europejskiego portfela tożsamości
+           cyfrowej wydanego tej osobie oraz kwalifikowanego elektronicznego poświadczenia
+           atrybutów poświadczającego pełnomocnictwo tej osoby do posługiwania się
+           europejskim portfelem tożsamości cyfrowej osoby prawnej;
+     2)    osoba fizyczna wskazana we wniosku osoby prawnej złożonym do ministra
+           właściwego do spraw informatyzacji za pomocą usługi online udostępnianej przez
+           tego ministra;
+     3)    osoba fizyczna prowadząca działalność gospodarczą po uwierzytelnieniu za pomocą
+           europejskiego portfela tożsamości cyfrowej.
+           2. Wniosek, o którym mowa w ust. 1 pkt 2, zawiera:
+     1)    nazwę i odpowiednio numer KRS lub numer w Katalogu Podmiotów Publicznych
+           wnioskującej osoby prawnej, dla której ma być wydany europejski portfel
+           tożsamości cyfrowej;
+     2)    imię (imiona), nazwisko i numer PESEL osoby fizycznej uprawnionej
+           do dysponowania europejskim portfelem tożsamości cyfrowej osoby prawnej.
+           3. Wniosek, o którym mowa w ust. 1 pkt 2, opatruje się kwalifikowanym podpisem
+     elektronicznym osoby lub osób, które są uprawnione do zarządzania osobą prawną.
+           4. Minister właściwy do spraw informatyzacji umożliwia użytkownikowi
+     europejskiego portfela tożsamości cyfrowej, za pomocą którego została potwierdzona
+     tożsamość, pobranie danych identyfikujących osobę prawną lub osobę fizyczną
+     prowadzącą działalność gospodarczą odpowiednio z Krajowego Rejestru Sądowego,
+     Katalogu Podmiotów Publicznych lub Centralnej Ewidencji i Informacji o Działalności
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                            50
+X kadencja/druk nr 3400
+
+     Gospodarczej oraz zapewnia kryptograficzne powiązanie tych danych z europejskim
+     portfelem tożsamości cyfrowej.
+           5. Europejski portfel tożsamości cyfrowej osoby prawnej jest powiązany z
+     europejskim portfelem tożsamości cyfrowej osoby fizycznej dysponującej tym portfelem
+     w taki sposób, że użycie europejskiego portfela tożsamości cyfrowej osoby prawnej
+     wymaga uprzedniego uwierzytelnienia użytkownika europejskiego portfela tożsamości
+     cyfrowej osoby fizycznej, który jest powiązany z tym portfelem.
+           6. Powiązanie, o którym mowa w ust. 5, może być cofnięte:
+     1)    przez osobę fizyczną, której europejski portfel tożsamości cyfrowej jest powiązany
+           z tym europejskim portfelem tożsamości cyfrowej osoby prawnej;
+     2)    przez ministra właściwego do spraw informatyzacji:
+           a)       na wniosek osoby prawnej, dla której wydano europejski portfel tożsamości
+                    cyfrowej osoby prawnej,
+           b)       w przypadku unieważnienia poświadczeń jednostki portfela, o którym mowa w
+                    art. 7 rozporządzenia 2024/2979,
+           c)       w przypadkach, o których mowa w art. 5a ust. 9 lit. b oraz c rozporządzenia
+                    910/2014,
+           d)       na żądanie unieważnienia, przez użytkownika europejskiego portfela
+                    tożsamości cyfrowej osoby prawnej, poświadczeń jednostki tego portfela, o
+                    którym mowa w art. 6 ust. 3 lit. c rozporządzenia 2024/2979.
+           7. Minister właściwy do spraw informatyzacji określi, w drodze rozporządzenia,
+     szczegółowy sposób powiązania, o którym mowa w ust. 5, oraz szczegółowy sposób
+     cofnięcia takiego powiązania, o którym mowa w ust. 6, mając na uwadze konieczność
+     zapewnienia bezpieczeństwa przetwarzanych danych oraz niezawodności powiązań.
+           Art. 14d. 1. Jeżeli z przepisu prawa wynika obowiązek stwierdzenia tożsamości
+     lub obywatelstwa na podstawie dokumentu tożsamości podczas wzajemnej fizycznej
+     obecności stron, w szczególności na podstawie dowodu osobistego lub paszportu,
+     obowiązek ten uznaje się za spełniony w przypadku stwierdzenia tożsamości
+     lub obywatelstwa na podstawie zweryfikowanego kryptograficznie pełnego zestawu
+     danych identyfikujących osobę fizyczną określonego w art. 14a ust. 2, jaki zawiera
+     europejski portfel tożsamości cyfrowej.
+           2. Minister właściwy do spraw informatyzacji zapewnia usługę weryfikacji danych,
+     o których mowa w art. 14a ust. 2 i 3.
+Liczba stron : 61    Data : 2026-12-17   Nazwa pliku : 1871-2.NK                         51
+X kadencja/druk nr 3400
+
+           Art. 14e. 1. Minister właściwy do spraw informatyzacji udostępnia usługę, która
+     umożliwia użytkownikom aplikacji mObywatel oraz europejskiego portfela tożsamości
+     cyfrowej nieodpłatne składanie kwalifikowanych podpisów elektronicznych, zgodnie z
+     art. 5a ust. 5 lit. g rozporządzenia 910/2014, w celach innych niż profesjonalne.
+           2. W celu zapewnienia usługi, o której mowa w ust. 1, minister właściwy do spraw
+     informatyzacji na wniosek kwalifikowanego dostawcy usług zaufania, wpisanego
+     do rejestru, o którym mowa w art. 2 pkt 1 ustawy z dnia 5 września 2016 r. o usługach
+     zaufania oraz identyfikacji elektronicznej, świadczącego kwalifikowane usługi zaufania
+     w zakresie zarządzania urządzeniami do składania kwalifikowanego podpisu
+     elektronicznego na odległość, może, w drodze decyzji, wyrazić zgodę na świadczenie
+     usługi, o której mowa w ust. 1.
+           3. Wniosek, o którym mowa w ust. 2, zawiera:
+     1)    imię i nazwisko lub firmę (nazwę), adres siedziby i miejsca wykonywania
+           działalności, numer KRS, a w przypadku gdy podmiot nie ma takiego numeru –
+           numer identyfikacji podatkowej (NIP);
+     2)    oświadczenie o zapewnieniu stosowania wytycznych, o których mowa w ust. 8.
+           4. Minister właściwy do spraw informatyzacji wydaje decyzję, o której mowa w
+     ust. 2, po przeprowadzeniu testów integracyjnych zakończonych pozytywnym wynikiem,
+     potwierdzających interoperacyjność świadczonej usługi z aplikacją mObywatel oraz
+     europejskim portfelem tożsamości cyfrowej.
+           5. Kwalifikowanym dostawcom usług zaufania świadczącym nieodpłatną usługę,
+     o której mowa w ust. 1, przysługuje rekompensata.
+           6. Rekompensata przysługuje:
+     1)    za każdy pełny miesiąc kalendarzowy świadczenia usługi, o której mowa w ust. 1,
+           począwszy od następnego miesiąca, w którym dany dostawca rozpoczął świadczenie
+           usługi;
+     2)    w kwocie obliczonej zgodnie ze wzorem
+                             𝐾𝑀𝑊 = 𝑆𝑂𝐺/12 + (𝐿𝑈𝑃 × 𝑆𝑂𝑈/𝐿𝐷/12)
+           – gdzie poszczególne symbole oznaczają:
+           a)        KMW – kwotę miesięcznej rekompensaty dla kwalifikowanego dostawcy
+                     usług zaufania, wynikającą z nieodpłatnego świadczenia użytkownikom
+                     aplikacji mObywatel oraz europejskiego portfela tożsamości cyfrowej
+                     usługi, o której mowa w ust. 1, na odległość,
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                               52
+X kadencja/druk nr 3400
+
+           b)       LUP – liczbę osób fizycznych, które co najmniej raz skorzystały w okresie
+                    ostatnich 12 miesięcy z usługi, o której mowa w ust. 1, ustalaną na ostatni
+                    dzień danego miesiąca, za który jest przyznawana rekompensata, z
+                    zastrzeżeniem, że w przypadku gdy parametr ten wyniesie więcej niż 10 000
+                    000, przyjmuje się dla tego parametru wartość równą 10 000 000,
+           c)       SOU – stawkę opłaty za każdą osobę fizyczną, która w okresie ostatnich 12
+                    miesięcy skorzystała z usługi, o której mowa w ust. 1, co najmniej raz,
+           d)       SOG – opłatę za utrzymywanie gotowości do świadczenia usługi, o której
+                    mowa w ust. 1,
+           e)       LD – liczbę dostawców usług zaufania, którzy świadczyli usługę, o której
+                    mowa w ust. 1, w danym miesiącu.
+           7. Kwalifikowani dostawcy usług zaufania świadczą usługę, o której mowa w ust. 1,
+     zgodnie z wytycznymi świadczenia tej usługi udostępnionymi przez ministra właściwego
+     do spraw informatyzacji w Biuletynie Informacji Publicznej na jego stronie podmiotowej.
+           8. Wytyczne świadczenia usługi, o której mowa w ust. 1, określają:
+     1)    sposób weryfikacji tożsamości użytkowników;
+     2)    obsługiwane formaty podpisów;
+     3)    szczególne wymagania dotyczące wydawanych certyfikatów kwalifikowanego
+           podpisu elektronicznego;
+     4)    sposób     oznaczania    podpisanych    dokumentów     elektronicznych    informacją
+           o opatrzeniu ich nieodpłatnym kwalifikowanym podpisem elektronicznym
+           złożonym w celach innych niż profesjonalne.
+           9. Rekompensatę wypłaca się na wniosek podmiotu uprawnionego złożony do
+     ministra właściwego do spraw informatyzacji do 25. dnia miesiąca następującego po
+     miesiącu, za który przysługuje rekompensata.
+           10. Wniosek o wypłatę rekompensaty zawiera:
+     1)    imię i nazwisko lub firmę (nazwę), adres siedziby i miejsca wykonywania
+           działalności, numer KRS, a w przypadku gdy podmiot nie ma takiego numeru –
+           numer identyfikacji podatkowej (NIP);
+     2)    wskazanie przedmiotu wniosku;
+     3)    proponowaną kwotę rekompensaty;
+     4)    oznaczenie miesiąca i roku, za który przysługuje rekompensata.
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                           53
+X kadencja/druk nr 3400
+
+           11. Minister właściwy do spraw informatyzacji weryfikuje wniosek o wypłatę
+     rekompensaty pod względem prawidłowości dokonanych obliczeń i kompletności
+     danych.
+           12. W przypadku pozytywnej weryfikacji minister właściwy do spraw
+     informatyzacji zatwierdza wniosek o wypłatę rekompensaty i dokonuje wypłaty
+     rekompensaty w terminie 14 dni od dnia otrzymania wniosku.
+           13. W przypadku gdy wniosek o wypłatę rekompensaty zawiera braki formalne lub
+     błędy obliczeniowe, minister właściwy do spraw informatyzacji wzywa, w terminie 7 dni
+     od dnia otrzymania wniosku, podmiot uprawniony do usunięcia braków formalnych lub
+     błędów obliczeniowych w terminie 7 dni od dnia otrzymania wezwania do ich usunięcia.
+           14. W przypadku nieusunięcia braków formalnych lub błędów obliczeniowych
+     zawartych we wniosku o wypłatę rekompensaty w terminie 7 dni od dnia otrzymania
+     wezwania do ich usunięcia minister właściwy do spraw informatyzacji odmawia
+     zatwierdzenia wniosku, informując podmiot uprawniony o przyczynie tej odmowy.
+     Odmowa zatwierdzenia wniosku o wypłatę rekompensaty nie wymaga wydania decyzji
+     administracyjnej.
+           15. Odmowa, o której mowa w ust. 14, nie pozbawia podmiotu uprawnionego
+     możliwości ponownego złożenia wniosku o wypłatę rekompensaty. Przepisy ust. 9–14
+     stosuje się odpowiednio.
+           16. Minister właściwy do spraw informatyzacji określi, w drodze rozporządzenia,
+     wysokość kwot, o których mowa w ust. 6 pkt 2 lit. c oraz d, mając na uwadze zapewnienie
+     użytkownikom, o których mowa w ust. 1, nieprzerwanej usługi składania
+     kwalifikowanego podpisu elektronicznego na odległość w celach innych niż
+     profesjonalne, liczbę tych użytkowników i spodziewany zakres korzystania przez tych
+     użytkowników         z   nieodpłatnej   usługi   składania   kwalifikowanych   podpisów
+     elektronicznych.
+           17. Minister właściwy do spraw informatyzacji udostępnia w Biuletynie Informacji
+     Publicznej na swojej stronie podmiotowej dane będące podstawą do obliczenia
+     rekompensaty, o których mowa w ust. 6 pkt 2 lit. b oraz e.
+           Art. 14f. 1. Przez cel składania kwalifikowanego podpisu elektronicznego inny niż
+     profesjonalny rozumie się składanie tego podpisu w celu złożenia oświadczenia woli w
+     swoim imieniu lub imieniu innej osoby fizycznej, w celu załatwienia sprawy prywatnej,
+     niezwiązanej z wykonywanym zawodem, prowadzoną działalnością gospodarczą lub
+Liczba stron : 61       Data : 2026-12-17     Nazwa pliku : 1871-2.NK                          54
+X kadencja/druk nr 3400
+
+     działalnością osoby prawnej albo jednostki organizacyjnej nieposiadającej osobowości
+     prawnej, którą składający to oświadczenie reprezentuje.
+           2. Dokumenty elektroniczne opatrzone nieodpłatnym kwalifikowanym podpisem
+     elektronicznym, udostępnianym w ramach usługi, o której mowa w art. 14e ust. 1, oznacza
+     się w sposób umożliwiający stwierdzenie użycia takiego podpisu.
+           Art. 14g. 1. W europejskim portfelu tożsamości cyfrowej mogą być udostępniane
+     usługi umożliwiające użytkownikowi tego portfela:
+     1)    pobranie następujących danych pochodzących ze źródła autentycznego wskazanego
+           w krajowym katalogu schematów poświadczania atrybutów, o którym mowa w
+           art. 22g ust. 1 ustawy z dnia 5 września 2016 r. o usługach zaufania oraz identyfikacji
+           elektronicznej:
+           a)       danych osobowych tego użytkownika niezbędnych do realizacji usługi,
+           b)       danych dotyczących sytuacji prawnej tego użytkownika lub praw mu
+                    przysługujących,
+           c)       danych umożliwiających identyfikację rzeczy związanej z tym użytkownikiem,
+           d)       danych dotyczących sytuacji prawnej osoby niepełnoletniej lub praw
+                    przysługujących tej osobie, jeżeli użytkownik portfela jest:
+                    –    rodzicem osoby niepełnoletniej, z wyłączeniem rodzica, którego sąd
+                         pozbawił władzy rodzicielskiej lub któremu sąd ograniczył władzę
+                         rodzicielską przez umieszczenie dziecka w pieczy zastępczej, albo
+                    –    opiekunem prawnym osoby niepełnoletniej, z wyłączeniem rodzica
+                         zastępczego lub prowadzącego rodzinny dom dziecka, w przypadku gdy
+                         sąd orzekł o odebraniu mu dziecka z uwagi na niewłaściwe sprawowanie
+                         pieczy zastępczej;
+     2)    uzyskanie elektronicznego poświadczenia atrybutów wystawionego przez ministra
+           właściwego do spraw informatyzacji, zawierającego dane, o których mowa w pkt 1;
+     3)    korzystanie z usług online, o których mowa w art. 19aa i art. 19ab ustawy z dnia 17
+           lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania
+           publiczne;
+     4)    użycie urządzenia mobilnego w celu obsługi jednego z czynników uwierzytelniania
+           profilu zaufanego, o którym mowa w art. 3 pkt 14 ustawy z dnia 17 lutego 2005 r.
+           o informatyzacji działalności podmiotów realizujących zadania publiczne;
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                            55
+X kadencja/druk nr 3400
+
+     5)    otrzymywanie komunikatów dotyczących usług świadczonych w innych systemach
+           teleinformatycznych na rzecz użytkownika europejskiego portfela tożsamości
+           cyfrowej;
+     6)    dokonywanie        płatności   elektronicznych    związanych   z   usługami   online
+           świadczonymi na rzecz użytkownika europejskiego portfela tożsamości cyfrowej;
+     7)    opatrywanie dokumentu elektronicznego podpisem zaufanym, podpisem osobistym
+           oraz kwalifikowanym podpisem elektronicznym oraz weryfikację tych podpisów.
+           2. W europejskim portfelu tożsamości cyfrowej można udostępniać inne usługi niż
+     określone w ust. 1, świadczone przez podmioty publiczne lub podmioty niepubliczne
+     prowadzące rejestry publiczne, rejestry niepubliczne lub systemy teleinformatyczne.
+           Art. 14h. Dostęp do aplikacji mObywatel i do europejskiego portfela tożsamości
+     cyfrowej w pełnym albo ograniczonym zakresie funkcjonalności może być zapewniany
+     przez ministra właściwego do spraw informatyzacji w ramach jednego rozwiązania
+     techniczno-organizacyjnego po uwierzytelnieniu osoby fizycznej w sposób, o którym
+     mowa w art. 14b ust. 1, lub osoby prawnej w sposób, o którym mowa w art. 14c ust. 1.”;
+5)   w art. 16:
+     a)    ust. 1 otrzymuje brzmienie:
+                    „1. Podmiot zainteresowany świadczeniem nowej usługi w aplikacji
+           mObywatel lub w ramach europejskiego portfela tożsamości cyfrowej może
+           wystąpić do ministra właściwego do spraw informatyzacji z wnioskiem
+           o opracowanie, udostępnienie oraz umożliwienie temu podmiotowi świadczenia
+           takiej usługi.”,
+     b)    w ust. 2 w pkt 2 w lit. b po wyrazach „aplikacji mObywatel” dodaje się wyrazy „lub
+           użytkownika europejskiego portfela tożsamości cyfrowej”,
+     c)    w ust. 6:
+           –   wprowadzenie do wyliczenia otrzymuje brzmienie:
+                       „6. Minister właściwy do spraw informatyzacji wyraża zgodę na
+               opracowanie, udostępnienie i świadczenie odpowiednio w aplikacji mObywatel
+               lub europejskim portfelu tożsamości cyfrowej nowej usługi, uwzględniając w
+               szczególności:”,
+           –   pkt 2 otrzymuje brzmienie:
+Liczba stron : 61     Data : 2026-12-17    Nazwa pliku : 1871-2.NK                             56
+X kadencja/druk nr 3400
+
+               „2) odpowiednio bezpieczeństwo aplikacji mObywatel, systemu mObywatel
+                       i użytkowników aplikacji mObywatel lub bezpieczeństwo europejskiego
+                       portfela tożsamości cyfrowej i jego użytkowników;”,
+     d)    w ust. 7 po wyrazach „aplikacji mObywatel” dodaje się wyrazy „lub europejskim
+           portfelu tożsamości cyfrowej”,
+     e)    ust. 11 otrzymuje brzmienie:
+                    „11. Minister właściwy do spraw informatyzacji cofa, w drodze decyzji
+           administracyjnej, zgodę na opracowanie, udostępnienie i świadczenie odpowiednio
+           w aplikacji mObywatel lub europejskim portfelu tożsamości cyfrowej nowej usługi
+           w przypadku naruszenia przez podmiot wnioskujący zakresu lub warunków
+           współpracy określonych w tym porozumieniu.”;
+6)   w art. 21:
+     a)    w ust. 1:
+           –   po pkt 1 dodaje się pkt 1a w brzmieniu:
+               „1a) regulamin korzystania z europejskiego portfela tożsamości cyfrowej;”,
+           –   pkt 3 otrzymuje brzmienie:
+               „3) informacje w zakresie aplikacji mObywatel dotyczące:
+                       a)   udostępnianych usług,
+                       b)   usług czasowo zawieszonych,
+                       c)   potwierdzania     autentyczności,    ważności,   integralności   oraz
+                            pochodzenia     dokumentów      mobilnych,   w   tym    zabezpieczeń
+                            wizualnych tych dokumentów,
+                       d)   udostępnianych metod unieważnienia certyfikatów użytkownika
+                            aplikacji mObywatel,
+                       e)   ogólnych warunków świadczenia usług w aplikacji mObywatel, o
+                            których mowa w art. 15 ust. 3, oraz listy usług świadczonych na tej
+                            podstawie;”,
+           –   dodaje się pkt 4 w brzmieniu:
+               „4) informacje w zakresie europejskiego portfela tożsamości cyfrowej
+                       dotyczące:
+                       a)   udostępnianych usług,
+                       b)   usług czasowo zawieszonych.”,
+     b)    po ust. 3 dodaje się ust. 3a w brzmieniu:
+Liczba stron : 61     Data : 2026-12-17   Nazwa pliku : 1871-2.NK                                 57
+X kadencja/druk nr 3400
+
+                    „3a. Regulamin korzystania z europejskiego portfela tożsamości cyfrowej
+           określa co najmniej:
+           1)       warunki bezpiecznego korzystania z tego portfela;
+           2)       warunki licencyjne korzystania z tego portfela;
+           3)       wymagania techniczne pozwalające na korzystanie z tego portfela;
+           4)       politykę określającą warunki i ramy czasowe unieważniania poświadczeń
+                    jednostki portfela, o której mowa w art. 7 ust. 2 rozporządzenia 2024/2979;
+           5)       politykę oraz warunki dostawcy portfela, które mają zastosowanie w zakresie
+                    portfela i korzystania z tego rozwiązania, o której mowa w ust. 2 pkt 1 lit. g
+                    załącznika II do rozporządzenia wykonawczego Komisji (UE) 2024/2980 z
+                    dnia 28 listopada 2024 r. ustanawiającego zasady stosowania rozporządzenia
+                    Parlamentu Europejskiego i Rady (UE) nr 910/2014 w odniesieniu do
+                    notyfikowania Komisji w związku z ekosystemem europejskiego portfela
+                    tożsamości cyfrowej (Dz. Urz. UE L 2024/2980 z 04.12.2024);
+           6)       politykę oraz warunki dostawcy danych identyfikujących osobę mające
+                    zastosowanie do dostarczania i wykorzystywania danych identyfikujących
+                    osobę, o której mowa w ust. 3 pkt 1 lit. g załącznika II do rozporządzenia
+                    wykonawczego Komisji (UE) 2024/2980 z dnia 28 listopada 2024 r.
+                    ustanawiającego zasady stosowania rozporządzenia Parlamentu Europejskiego
+                    i Rady (UE) nr 910/2014 w odniesieniu do notyfikowania Komisji w związku
+                    z ekosystemem europejskiego portfela tożsamości cyfrowej.”,
+     c)    dodaje się ust. 6 w brzmieniu:
+                    „6. Użytkownik europejskiego portfela tożsamości cyfrowej w celu
+           prawidłowego korzystania z tego portfela postępuje zgodnie z regulaminem
+           korzystania z europejskiego portfela tożsamości cyfrowej.”.
+
+     Art. 8. W ustawie z dnia 12 lipca 2024 r. – Prawo komunikacji elektronicznej (Dz. U. poz.
+1221, z 2025 r. poz. 637 i 820 oraz z 2026 r. poz. 252, 815 i 1296) w art. 296 w ust. 3 w pkt 2
+w lit. f kropkę zastępuje się przecinkiem i dodaje się lit. g w brzmieniu:
+     „g) europejskiego portfela tożsamości cyfrowej, o którym mowa w art. 3 pkt 42
+           rozporządzenia Parlamentu Europejskiego i Rady (UE) nr 910/2014 z dnia 23 lipca
+           2014 r. w sprawie identyfikacji elektronicznej i usług zaufania w odniesieniu do
+           transakcji elektronicznych na rynku wewnętrznym oraz uchylającego dyrektywę
+           1999/93/WE (Dz. Urz. UE L 257 z 28.08.2014, str. 73, z późn. zm.).”.
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                               58
+X kadencja/druk nr 3400
+
+     Art. 9. Europejski portfel tożsamości cyfrowej, o którym mowa w ustawie zmienianej
+w art. 7, do czasu uzyskania certyfikacji, o której mowa w art. 5c rozporządzenia Parlamentu
+Europejskiego i Rady (UE) nr 910/2014 z dnia 23 lipca 2014 r. w sprawie identyfikacji
+elektronicznej i usług zaufania w odniesieniu do transakcji elektronicznych na rynku
+wewnętrznym oraz uchylającego dyrektywę 1999/93/WE (Dz. Urz. UE L 257 z 28.08.2014, z
+późn. zm.), może być wykorzystywany w celu uwierzytelniania użytkowników systemów
+teleinformatycznych, w których są udostępniane usługi online, przyłączonych do węzła
+krajowego     identyfikacji   elektronicznej,   wymagających      użycia   środka   identyfikacji
+elektronicznej zapewniającego średni poziom bezpieczeństwa.
+
+     Art. 10. System teleinformatyczny podmiotu publicznego zapewnia możliwość
+dopasowywania tożsamości osób fizycznych z użyciem notyfikowanych środków identyfikacji
+elektronicznej lub europejskich portfeli tożsamości cyfrowej, o którym mowa w art. 11a ust. 1
+rozporządzenia Parlamentu Europejskiego i Rady (UE) nr 910/2014 z dnia 23 lipca 2014 r. w
+sprawie identyfikacji elektronicznej i usług zaufania w odniesieniu do transakcji
+elektronicznych na rynku wewnętrznym oraz uchylającego dyrektywę 1999/93/WE, z
+wykorzystaniem systemu scentralizowanego, o którym mowa w art. 22a ust. 1 ustawy
+zmienianej w art. 1, najpóźniej od dnia 31 grudnia 2028 r.
+
+     Art. 11. 1. Minister właściwy do spraw informatyzacji tworzy z urzędu konto podmiotu
+publicznego, o którym mowa w art. 2 ust. 1 ustawy zmienianej w art. 4, w tym podmiotu, o
+którym mowa w art. 2 ust. 3 tej ustawy, w Katalogu Podmiotów Publicznych, o którym mowa
+w art. 20u ust. 1 tej ustawy, w terminie 24 miesięcy od dnia wejścia w życie niniejszej ustawy,
+na podstawie danych z rejestrów lub systemów, o których mowa w art. 20w ustawy zmienianej
+w art. 4, albo innych danych udostępnionych w Biuletynie Informacji Publicznej na stronie
+podmiotowej podmiotu publicznego lub w portalu danych, lub w innym systemie
+teleinformatycznym podmiotu publicznego w trybie ustawy z dnia 11 sierpnia 2021 r. o
+otwartych danych i ponownym wykorzystywaniu informacji sektora publicznego (Dz. U. z
+2023 r. poz. 1524).
+     2. W przypadku jednostek resortu obrony narodowej, jeżeli nie jest możliwe utworzenie
+tym jednostkom konta w sposób, o którym mowa w ust. 1, minister właściwy do spraw
+informatyzacji może utworzyć na wniosek jednostki resortu obrony narodowej konto podmiotu
+publicznego, o którym mowa w art. 2 ust. 1 ustawy zmienianej w art. 4, w Katalogu Podmiotów
+Publicznych, o którym mowa w art. 20u ust. 1 tej ustawy.
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                           59
+X kadencja/druk nr 3400
+
+     3. Wniosek, o którym mowa w ust. 2, zawiera:
+1)   nazwę, pod którą jednostka resortu obrony narodowej działa;
+2)   numer identyfikacyjny REGON, jeżeli został nadany;
+3)   numer identyfikacji podatkowej (NIP), jeżeli został nadany, lub informację o jego
+     unieważnieniu lub uchyleniu;
+4)   numer KRS, jeżeli został nadany;
+5)   oznaczenie formy prawnej;
+6)   adres siedziby, jeżeli jednostka resortu obrony narodowej ją posiada;
+7)   adres do korespondencji;
+8)   informacje o formie własności;
+9)   dane kontaktowe jednostki resortu obrony narodowej: adres poczty elektronicznej, numer
+     telefonu lub adres strony internetowej.
+     4. Do wniosku, o którym mowa w ust. 2, dołącza się:
+1)   dokument potwierdzający reprezentację jednostki resortu obrony narodowej,
+2)   pełnomocnictwo do złożenia wniosku w imieniu jednostki resortu obrony narodowej,
+     jeżeli pełnomocnik został ustanowiony
+– albo ich kopię potwierdzoną za zgodność z oryginałem przez wnioskodawcę, notariusza albo
+przez pełnomocnika wnioskodawcy będącego adwokatem, radcą prawnym, rzecznikiem
+patentowym lub doradcą podatkowym, jeżeli wniosek nie został opatrzony kwalifikowaną
+pieczęcią elektroniczną.
+     5. Minister właściwy do spraw informatyzacji zamieszcza na swojej stronie internetowej
+informację o utworzeniu podmiotom, o których mowa w ust. 1 i 2, konta podmiotu publicznego
+w Katalogu Podmiotów Publicznych.
+
+     Art. 12. 1. Maksymalny limit wydatków z budżetu państwa dla części budżetowej 27 –
+Informatyzacja, będących skutkiem finansowym wejścia w życie niniejszej ustawy, wynosi:
+1)   w 2027 r. – 48,94 mln zł;
+2)   w 2028 r. – 51,56 mln zł;
+3)   w 2029 r. – 69,77 mln zł;
+4)   w 2030 r. – 73,97 mln zł;
+5)   w 2031 r. – 76,10 mln zł;
+6)   w 2032 r. – 77,80 mln zł;
+7)   w 2033 r. – 66,65 mln zł;
+8)   w 2034 r. – 68,55 mln zł;
+Liczba stron : 61   Data : 2026-12-17     Nazwa pliku : 1871-2.NK                                      60
+X kadencja/druk nr 3400
+
+9)   w 2035 r. – 84,11 mln zł;
+10) w 2036 r. – 30,45 mln zł.
+     2. Maksymalny limit wydatków z budżetu państwa dla części budżetowej 42 – Sprawy
+wewnętrzne, będących skutkiem finansowym wejścia w życie niniejszej ustawy, wynosi:
+1)   w 2027 r. – 0 mln zł;
+2)   w 2028 r. – 2 mln zł;
+3)   w 2029 r. – 1,25 mln zł;
+4)   w 2030 r. – 0 mln zł;
+5)   w 2031 r. – 0 mln zł;
+6)   w 2032 r. – 0 mln zł;
+7)   w 2033 r. – 0 mln zł;
+8)   w 2034 r. – 0 mln zł;
+9)   w 2035 r. – 0 mln zł;
+10) w 2036 r. – 0 mln zł.
+     3. W przypadku przekroczenia lub zagrożenia przekroczeniem przyjętego na dany rok
+budżetowy maksymalnego limitu wydatków określonego w ust. 1 i 2 stosuje się mechanizm
+korygujący polegający na ograniczeniu kosztów związanych z realizacją zadań wynikających
+z niniejszej ustawy.
+     4. Organem właściwym do monitorowania wykorzystania limitu wydatków, o którym
+mowa w ust. 1, oraz wdrożenia mechanizmu korygującego, o którym mowa w ust. 3,
+jest minister właściwy do spraw informatyzacji.
+     5. Organem właściwym do monitorowania wykorzystania limitu wydatków, o którym
+mowa w ust. 2, oraz wdrożenia mechanizmu korygującego, o którym mowa w ust. 3, jest
+minister właściwy do spraw wewnętrznych.
+
+     Art. 13. Ustawa wchodzi w życie po upływie 30 dni od dnia ogłoszenia, z wyjątkiem:
+1)   art. 1 pkt 2–11, które wchodzą w życie z dniem następującym po dniu ogłoszenia;
+2)   art. 1 pkt 15 w zakresie art. 22a i art. 2, które wchodzą w życie z dniem 31 grudnia 2027 r.;
+3)   art. 4 pkt 1, pkt 3 lit. b, pkt 4 lit. b oraz d i pkt 6, które wchodzą w życie z dniem 30
+     czerwca 2028 r.;
+4)   art. 4 pkt 7 w zakresie art. 20u ust. 3 pkt 1 lit. k oraz l, lit. o tiret pierwsze, lit. s, w, x oraz
+     y oraz pkt 2 i 3, art. 20w ust. 1 pkt 1 lit. g oraz h, lit. l w zakresie adresu poczty
+     elektronicznej, pkt 3 lit. b oraz ust. 2, art. 20y ust. 1–9, art. 20z, art. 20za–20zc oraz art. 6
+     pkt 1 i 4, które wchodzą w życie po upływie 24 miesięcy od dnia ogłoszenia;
+Liczba stron : 61   Data : 2026-12-17   Nazwa pliku : 1871-2.NK                               61
+X kadencja/druk nr 3400
+
+5)   art. 7 pkt 4 w zakresie art. 14a ust. 3 i art. 14c, które wchodzą w życie z dniem 31 grudnia
+     2029 r.;
+6)   art. 7 pkt 4 w zakresie art. 14b ust. 1 pkt 3 i ust. 2–9, które wchodzą w życie po upływie
+     10 miesięcy od dnia ogłoszenia;
+7)   art. 7 pkt 4 w zakresie art. 14d i art. 14h, które wchodzą w życie z dniem 24 grudnia
+     2027 r.
+

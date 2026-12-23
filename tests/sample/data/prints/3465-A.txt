@@ -1,0 +1,246 @@
+                                                                Druk nr 3465-A
+          SEJM
+RZECZYPOSPOLITEJ POLSKIE J
+            X kadencja
+
+                         DODATKOWE SPRAWOZDANIE
+                         KOMISJI CYFRYZACJI, INNOWACYJNOŚCI
+                            I NOWOCZESNYCH TECHNOLOGII
+
+
+    o rządowym projekcie ustawy o zmianie ustawy
+    o usługach zaufania oraz identyfikacji
+    elektronicznej oraz niektórych innych ustaw
+    (druk nr 3400)
+         Sejm na 72. posiedzeniu w dniu 17 grudnia 2026 r., zgodnie z art. 47 ust. 1 regulaminu
+    Sejmu, skierował ponownie projekt ustawy zawarty w druku nr 3465 do Komisji Cyfryzacji,
+    Innowacyjności i Nowoczesnych Technologii w celu rozpatrzenia poprawek zgłoszonych
+    w drugim czytaniu.
+
+         Komisja Cyfryzacji, Innowacyjności i Nowoczesnych Technologii po rozpatrzeniu
+    poprawek na posiedzeniu w dniu 18 grudnia 2026 r.
+
+         wnosi:
+
+         W y s o k i S e j m raczy następujące poprawki:
+
+
+
+     1) w art. 1 w pkt 13 w art. 21aa dodać ust. 5 w brzmieniu:
+         „5. Zabrania się wykorzystywania danych, o których mowa w ust. 2, do profilowania
+               użytkowników w celach innych niż zapewnienie bezpieczeństwa identyfikacji
+               elektronicznej, chyba że obowiązek takiego przetwarzania wynika z odrębnych
+               przepisów prawa.”;
+     – KP PiS
+                                                                                 – odrzucić
+
+     2) w art. 1 w pkt 15 w art. 22a dodać ust. 10 i 11 w brzmieniu:
+        „10. Minister właściwy do spraw informatyzacji zapewnia rejestrowanie operacji dostępu
+            do danych osobowych przetwarzanych w systemie scentralizowanym oraz ochronę
+            tych danych przed nieuprawnionym dostępem.
+         11. Dane osobowe przetwarzane w systemie scentralizowanym mogą być
+            wykorzystywane wyłącznie w celach związanych z dopasowywaniem tożsamości i
+            zapewnieniem bezpieczeństwa tego procesu, chyba że obowiązek ich przetwarzania
+            wynika z odrębnych przepisów prawa.”;
+     – KP PiS
+                                                                                   – odrzucić
+ 3) w art. 1 w pkt 15 w art. 22k dotychczasową treść oznaczyć jako ust. 1 i dodać ust. 2–4 w
+    brzmieniu:
+     „2. Minister właściwy do spraw informatyzacji zapewnia, nie rzadziej niż raz na 12
+        miesięcy, przeprowadzenie niezależnego audytu bezpieczeństwa europejskiego
+        portfela tożsamości cyfrowej zapewnianego przez tego ministra.
+     3. Audyt przeprowadza podmiot niezależny organizacyjnie od podmiotu
+        odpowiedzialnego za projektowanie, rozwój i utrzymanie europejskiego portfela
+        tożsamości cyfrowej, nieuczestniczący w realizacji tych zadań.
+     4. Minister właściwy do spraw informatyzacji udostępnia w Biuletynie Informacji
+        Publicznej podsumowanie wyników audytu oraz informację o realizacji zaleceń
+        pokontrolnych, z wyłączeniem informacji, których ujawnienie mogłoby zagrozić
+        bezpieczeństwu państwa, użytkowników lub europejskiego portfela tożsamości
+        cyfrowej .”;
+– KP PiS
+                                                                                 – odrzucić
+
+ 4) w art. 4 w pkt 3 w lit. b w zakresie art. 20ac w ust. 2 w pkt 1b w lit. g oraz w pkt 1c w lit.
+    g skreślić wyrazy „w sposób, o którym mowa w art. 20cd ust. 2”;
+ – KP Lewica
+                                                                                       – przyjąć
+ Uwaga: Poprawki nr 4–6 należy głosować łącznie.
+
+ 5) w art. 4 w pkt 4 w lit. d skreślić wyrazy „wskazywanej w sposób, o którym mowa w art.
+    20cd,”;
+ – KP Lewica
+                                                                                – przyjąć
+
+ 6) w art. 4 w pkt 6 w zakresie art. 20cc w ust. 6 skreślić wyrazy „we wniosku, o którym
+    mowa w ust. 1, lub w sposób, o którym mowa w ust. 5,”;
+ – KP Lewica
+                                                                               – przyjąć
+
+ 7) w art. 7 w pkt 4 w art. 14a dodać ust. 9 w brzmieniu:
+     „9. Podmioty publiczne świadczące usługi wymagające identyfikacji użytkownika
+        zapewniają osobom niekorzystającym z europejskiego portfela tożsamości cyfrowej
+        możliwość korzystania z tych usług przy zastosowaniu innych sposobów
+        identyfikacji przewidzianych przepisami prawa.”;
+– KP PiS
+                                                                            – odrzucić
+
+ 8) w art. 7 w pkt 4 art. 14h nadać brzmienie:
+     „Art. 14h. 1. Minister właściwy do spraw informatyzacji zapewnia dostęp do
+                     europejskiego portfela tożsamości cyfrowej w aplikacji mObywatel, w
+                     sposób umożliwiający korzystanie z jego funkcjonalności bez
+                     konieczności instalowania lub uruchamiania odrębnej aplikacji, z
+                     zachowaniem wymagań dotyczących uwierzytelnienia określonych w art.
+                     14b ust. 1 oraz art. 14c ust. 1, w zakresie, w jakim przepisy te mają
+                     zastosowanie.
+                2. Europejski portfel tożsamości cyfrowej udostępnia się w aplikacji
+                   mObywatel w postaci technicznie wyodrębnionego modułu, z
+                   zapewnieniem logicznego oddzielenia danych przetwarzanych w związku
+                   z funkcjonowaniem tego portfela od danych przetwarzanych w związku z
+                   pozostałymi usługami aplikacji mObywatel oraz z zachowaniem wymagań
+                bezpieczeństwa i ochrony danych wynikających z rozporządzenia
+                910/2014.
+             3. Minister właściwy do spraw informatyzacji bez zbędnej zwłoki podejmuje
+                i prowadzi prace niezbędne do udostępnienia europejskiego portfela
+                tożsamości cyfrowej w aplikacji mObywatel oraz uzyskania wymaganej
+                certyfikacji rozwiązania zintegrowanego.
+             4. Udostępnienie europejskiego portfela tożsamości cyfrowej w sposób
+                określony w ust. 1 i 2 następuje nie później niż w terminie 3 miesięcy od
+                dnia uzyskania certyfikacji, o której mowa w art. 5c rozporządzenia
+                910/2014, obejmującej rozwiązanie zintegrowane z aplikacją
+                mObywatel.”;
+– KP Rozwój Plus
+                                                                               – odrzucić
+
+ 9) art. 9 nadać brzmienie:
+      „Art. 9. Przed publikacją notyfikowanych informacji w wykazach, o których mowa w
+               art. 5 ust. 1 i 2 rozporządzenia wykonawczego Komisji (UE) 2024/2980 z dnia
+               28 listopada 2024 r. ustanawiającego zasady stosowania rozporządzenia
+               Parlamentu Europejskiego i Rady (UE) nr 910/2014 w odniesieniu
+               do notyfikowania Komisji w związku z ekosystemem europejskiego portfela
+               tożsamości cyfrowej (Dz. Urz. UE L 2024/2980 z 04.12.2024), europejski
+               portfel tożsamości cyfrowej, o którym mowa w ustawie zmienianej w art. 7,
+               może być wykorzystywany w celu uwierzytelniania użytkowników systemów
+               teleinformatycznych, w których są udostępniane usługi online, przyłączonych
+               do węzła krajowego identyfikacji elektronicznej, wymagających użycia środka
+               identyfikacji elektronicznej zapewniającego średni poziom bezpieczeństwa.”;
+ – KP Lewica
+                                                                                  – przyjąć
+
+10) po art. 9 dodać art. … w brzmieniu:
+     „Art. ... Minister właściwy do spraw informatyzacji:
+                 1) po uzyskaniu certyfikacji, o której mowa w art. 5c rozporządzenia
+                    Parlamentu Europejskiego i Rady (UE) nr 910/2014 z dnia 23 lipca 2014 r.
+                    w sprawie identyfikacji elektronicznej i usług zaufania w odniesieniu do
+                    transakcji elektronicznych na rynku wewnętrznym oraz uchylającego
+                    dyrektywę 1999/93/WE (Dz. Urz. UE L 257 z 28.08.2014, str. 73, z późn.
+                    zm.), bez zbędnej zwłoki informuje Komisję Europejską oraz grupę
+                    współpracy ustanowioną na podstawie art. 46e ust. 1 tego rozporządzenia,
+                    o europejskim portfelu tożsamości cyfrowej, o którym mowa w ustawie
+                    zmienianej w art. 7;
+                 2) po publikacji informacji o europejskim portfelu tożsamości cyfrowej, o
+                    którym mowa w ustawie zmienianej w art. 7, w wykazie certyfikowanych
+                    europejskich portfeli tożsamości cyfrowej, o którym mowa w art. 5d ust. 3
+                    rozporządzenia Parlamentu Europejskiego i Rady (UE) nr 910/2014 z dnia
+                    23 lipca 2014 r. w sprawie identyfikacji elektronicznej i usług zaufania w
+                    odniesieniu do transakcji elektronicznych na rynku wewnętrznym oraz
+                    uchylającego dyrektywę 1999/93/WE, bez zbędnej zwłoki notyfikuje w
+                    bezpiecznym elektronicznym systemie notyfikacji, o którym mowa w art.
+                    3 rozporządzenia wykonawczego Komisji (UE) 2024/2980 z dnia 28
+                    listopada 2024 r. ustanawiającego zasady stosowania rozporządzenia
+                    Parlamentu Europejskiego i Rady (UE) nr 910/2014 w odniesieniu
+                    do notyfikowania Komisji w związku z ekosystemem europejskiego
+                    portfela tożsamości cyfrowej, informacje na temat podmiotów i
+                 mechanizmów, o których mowa w art. 5a ust. 18 rozporządzenia
+                 Parlamentu Europejskiego i Rady (UE) nr 910/2014 z dnia 23 lipca 2014 r.
+                 w sprawie identyfikacji elektronicznej i usług zaufania w odniesieniu do
+                 transakcji elektronicznych na rynku wewnętrznym oraz uchylającego
+                 dyrektywę 1999/93/WE;
+              3) po publikacji notyfikowanych informacji w wykazach, o których mowa w
+                 art. 5 ust. 1 i 2 rozporządzenia wykonawczego Komisji (UE) 2024/2980 z
+                 dnia 28 listopada 2024 r. ustanawiającego zasady stosowania
+                 rozporządzenia Parlamentu Europejskiego i Rady (UE) nr 910/2014 w
+                 odniesieniu do notyfikowania Komisji w związku z ekosystemem
+                 europejskiego portfela tożsamości cyfrowej, zapewnia wyświetlanie przez
+                 jednostki europejskiego portfela tożsamości cyfrowej, o którym mowa w
+                 ustawie zmienianej w art. 7, unijnego znaku zaufania, o którym mowa w
+                 art. 14a ust. 1 rozporządzenia wykonawczego Komisji (UE) 2024/2979 z
+                 dnia 28 listopada 2024 r. ustanawiającego zasady stosowania
+                 rozporządzenia Parlamentu Europejskiego i Rady (UE) nr 910/2014 w
+                 odniesieniu do integralności i podstawowych funkcji europejskich portfeli
+                 tożsamości cyfrowej (Dz. Urz. UE. L. 2024/2979 z 4.12.2024, z późn.
+                 zm.).”;
+– KP Lewica
+                                                                                – przyjąć
+
+11) po art. 9 dodać art. … w brzmieniu:
+    „Art. …. 1. Do czasu udostępnienia europejskiego portfela tożsamości cyfrowej w
+                   aplikacji mObywatel zgodnie z art. 14h ustawy zmienianej w art. 7
+                   minister właściwy do spraw informatyzacji może zapewniać dostęp do
+                   tego portfela w odrębnej aplikacji, z zachowaniem wymagań i terminów
+                   wynikających z prawa Unii Europejskiej.
+                2. Po udostępnieniu europejskiego portfela tożsamości cyfrowej w aplikacji
+                   mObywatel odrębna aplikacja może być utrzymywana przez okres
+                   niezbędny do zapewnienia użytkownikom możliwości przejścia do
+                   rozwiązania zintegrowanego, z zachowaniem bezpieczeństwa i ciągłości
+                   świadczonych usług.
+                3. W terminie 60 dni od dnia wejścia w życie niniejszej ustawy minister
+                   właściwy do spraw informatyzacji przedstawia Sejmowi Rzeczypospolitej
+                   Polskiej:
+                     1) harmonogram prac nad integracją europejskiego portfela tożsamości
+                        cyfrowej z aplikacją mObywatel, obejmujący w szczególności
+                        przewidywane terminy zakończenia prac technicznych, uzyskania
+                        wymaganej certyfikacji, udostępnienia rozwiązania zintegrowanego
+                        oraz zakończenia utrzymywania odrębnej aplikacji;
+                     2) informację o poniesionych i przewidywanych kosztach równoległego
+                        utrzymywania i rozwoju obu aplikacji oraz przewidywanych kosztach
+                        ich integracji.
+                4. W przypadku niedotrzymania któregokolwiek z terminów określonych w
+                   harmonogramie, o którym mowa w ust. 3 pkt 1, lub terminu określonego w
+                   art. 14h ust. 4 ustawy zmienianej w art. 7 minister właściwy do spraw
+                   informatyzacji, w terminie 14 dni od dnia upływu danego terminu,
+                   przedstawia Sejmowi Rzeczypospolitej Polskiej informację o przyczynach
+                   opóźnienia, działaniach podejmowanych w celu jego usunięcia oraz
+                   nowym przewidywanym terminie realizacji.
+             5. Przedstawienie informacji, o której mowa w ust. 4, nie zwalnia ministra
+                właściwego do spraw informatyzacji z obowiązku dochowania terminu
+                określonego w art. 14h ust. 4 ustawy zmienianej w art. 7.”;
+ – KP Rozwój Plus
+                                                                            – odrzucić
+
+ 12) po art. 12 dodać art. 12a w brzmieniu:
+    „Art. 12a. 1. Minister właściwy do spraw informatyzacji, w porozumieniu z ministrem
+                   właściwym do spraw wewnętrznych, przedstawia Sejmowi, w terminie do
+                   dnia 31 marca każdego roku, sprawozdanie z realizacji ustawy za rok
+                   poprzedni.
+                 2. Sprawozdanie, o którym mowa w ust. 1, zawiera w szczególności
+                   informacje o:
+                     1) wysokości poniesionych wydatków;
+                     2) liczbie użytkowników europejskiego portfela tożsamości cyfrowej;
+                     3) wysokości rekompensat wypłaconych dostawcom usług zaufania;
+                     4) liczbie i charakterze incydentów bezpieczeństwa, w zakresie
+                        niezagrażającym bezpieczeństwu państwa lub użytkowników;
+                     5) stopniu realizacji celów ustawy.”;
+– KP PiS
+                                                                                – odrzucić
+
+ 13) w art. 13 pkt 7 nadać brzmienie:
+     „7) art. 7 pkt 4 w zakresie art. 14d, który wchodzi w życie z dniem 24 grudnia 2027 r.”.
+– KP Rozwój Plus
+                                                                                   – odrzucić
+
+
+
+
+Warszawa, dnia 18 grudnia 2026 r.
+
+
+                Sprawozdawca                               Przewodniczący Komisji
+
+
+              (-) Paweł Bliźniuk                              (-) Bartłomiej Pejo
+
+
+
+
+              Tłoczono z polecenia Marszałka Sejmu Rzeczypospolitej Polskiej
+

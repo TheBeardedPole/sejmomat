@@ -120,6 +120,17 @@ it and where things stand. Keep it free of personal data.
   speech's or the print text's), kept in step by `database.write_speech_day` and `write_print_text`; the import's check
   compares their counts. `SEJMOMAT_DB=… python -m sejmomat szukaj szpital [--druki] [--posel ID] [--od D] [--do D]
   [--kto]`, or `store.search`. Not on the site yet.
+- **The sample** (stage 4 of `docs/dane.md`, first part, 23 December 2026; `tests/sample/`): sittings 71 and 72 whole
+  (votes, transcripts, the prints and processes they name, that fortnight's committee meetings and questions), the
+  votes the Kompas asks about from other sittings, the small lists whole; 7 MB, made by `python tools/sample_data.py`
+  (from the files or the database), never edited by hand. `SEJMOMAT_DATA=tests/sample/data python -m sejmomat build`
+  builds the site from it in about 15 s; the test job does so and runs `check_site.py` and `check_data.py` on it. The
+  data layer reads the fetched files from `SEJMOMAT_DATA` (default `data/`); what is kept by hand always from `data/`.
+  `_sample.json` marks it (`store.is_sample()`): a Kompas question whose vote it lacks is left out rather than stopping
+  the build, and `check_data.py` allows gaps between sittings. Tests needing the Sejm's data read `SAMPLE`
+  (`tests/conftest.py`), `SEJMOMAT_DATA=data pytest` the whole term. Remake it when a test or the build asks
+  (`tests/test_sample.py`: every main Kompas question's vote). The pull requests' site job still builds the whole term
+  until the VPS checks them with the real data (the second part).
 - **The database's parallel run** (`tools/vps/baza.sh`, 18 December 2026; installed by `tools/vps/baza-setup.sh` into
   `/opt/sejmomat-baza`): on the VPS, 20 minutes after each broadcast ends and once a night (2:00-6:00 UTC) around
   sittings, it fetches into `/var/lib/sejmomat/baza/sejmomat.db` and compares that with the files on `main`

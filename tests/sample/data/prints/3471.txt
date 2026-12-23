@@ -1,0 +1,2382 @@
+                                                                     Druk nr 3471
+          SEJM
+RZECZYPOSPOLITEJ POLSKIEJ
+             X kadencja
+
+
+
+
+                                    SPRAWOZDANIE
+                     KOMISJI ADMINISTRACJI I SPRAW WEWNĘTRZNYCH
+
+      o rządowym projekcie ustawy o udziale
+      Rzeczypospolitej Polskiej w europejskim
+      systemie informacji o podróży oraz zezwoleń
+      na podróż (ETIAS) (druk nr 3371)
+       Marszałek Sejmu, zgodnie z art. 37 ust. 1 i art. 40 ust. 1 regulaminu Sejmu – po
+   zasięgnięciu opinii Prezydium Sejmu – skierował w dniu 17 listopada 2026 r. powyższy projekt
+   ustawy do Komisji Administracji i Spraw Wewnętrznych do pierwszego czytania.
+       Komisja Administracji i Spraw Wewnętrznych po przeprowadzeniu pierwszego czytania
+   oraz rozpatrzeniu tego projektu ustawy na posiedzeniach w dniach 3 oraz 16 grudnia
+   2026 r.
+
+       wnosi:
+
+       W y s o k i S e j m uchwalić raczy załączony projekt ustawy.
+
+
+
+
+   Warszawa, dnia 16 grudnia 2026 r.
+
+
+
+
+                 Sprawozdawca                                    Przewodnicząca Komisji
+
+
+                (-) Artur Jarosław Łącki                       (-) Maria Małgorzata Janyska
+
+
+
+
+                  Tłoczono z polecenia Marszałka Sejmu Rzeczypospolitej Polskiej
+Liczba stron : 65       Data : 2026-12-16      Nazwa pliku : V15_2742-0.PK 1
+X kadencja/druk nr 3371
+
+                                                                                                          Projekt
+                                                  U S T AWA
+
+                                                       z dnia
+
+     o udziale Rzeczypospolitej Polskiej w europejskim systemie informacji o podróży oraz
+                                       zezwoleń na podróż (ETIAS)1)
+
+
+                                                    Rozdział 1
+
+                                                Przepisy ogólne
+
+        Art. 1. Ustawa określa zasady i sposób realizacji udziału Rzeczypospolitej Polskiej
+w europejskim systemie informacji o podróży oraz zezwoleń na podróż, zwanym dalej
+„ETIAS”, w tym:
+1)      obowiązki i uprawnienia organów i służb w zakresie przetwarzania danych zawartych
+        w ETIAS poprzez Krajowy System Informatyczny do spraw ETIAS, zwany dalej „KSI
+        ETIAS”;
+2)      właściwy organ, o którym mowa w art. 8 ust. 1 rozporządzenia Parlamentu Europejskiego
+        i Rady (UE) 2018/1240 z dnia 12 września 2018 r. ustanawiającego europejski system
+        informacji o podróży oraz zezwoleń na podróż (ETIAS) i zmieniającego rozporządzenia
+        (UE) nr 1077/2011, (UE) nr 515/2014, (UE) 2016/399, (UE) 2016/1624 i (UE)
+        2017/2226 (Dz. Urz. UE L 236 z 19.09.2018, str. 1, z późn. zm.), zwanego dalej
+        „rozporządzeniem 2018/1240”;
+3)      organ pełniący         rolę    centralnego      punktu     dostępu, o którym          mowa w art. 50
+        ust. 2 rozporządzenia 2018/1240, zwanego dalej „centralnym punktem dostępu”;
+
+
+
+
+1)    Niniejszą ustawą zmienia się ustawy: ustawę z dnia 12 października 1990 r. o Straży Granicznej, ustawę z dnia
+      24 maja 2000 r. o Krajowym Rejestrze Karnym, ustawę z dnia 13 czerwca 2003 r. o udzielaniu cudzoziemcom
+      ochrony na terytorium Rzeczypospolitej Polskiej, ustawę z dnia 14 lipca 2006 r. o wjeździe na terytorium
+      Rzeczypospolitej Polskiej, pobycie oraz wyjeździe z tego terytorium obywateli państw członkowskich Unii
+      Europejskiej i członków ich rodzin, ustawę z dnia 16 listopada 2006 r. o opłacie skarbowej, ustawę z dnia
+      24 sierpnia 2007 r. o udziale Rzeczypospolitej Polskiej w Systemie Informacyjnym Schengen oraz Wizowym
+      Systemie Informacyjnym, ustawę z dnia 5 grudnia 2008 r. o zapobieganiu oraz zwalczaniu zakażeń i chorób
+      zakaźnych u ludzi, ustawę z dnia 2 kwietnia 2009 r. o obywatelstwie polskim, ustawę z dnia 12 grudnia 2013 r.
+      o cudzoziemcach, ustawę z dnia 25 czerwca 2015 r. – Prawo konsularne, ustawę z dnia 20 marca 2025 r.
+      o rynku pracy i służbach zatrudnienia, ustawę z dnia 20 marca 2025 r. o warunkach dopuszczalności
+      powierzania pracy cudzoziemcom na terytorium Rzeczypospolitej Polskiej, ustawę z dnia 13 lutego 2026 r.
+      o zmianie ustawy o Krajowym Rejestrze Karnym oraz niektórych innych ustaw oraz ustawę z dnia 15 maja
+      2026 r. o udziale Rzeczypospolitej Polskiej w systemie Eurodac.
+Liczba stron : 65   Data : 2026-12-16    Nazwa pliku : V15_2742-0.PK 2
+X kadencja/druk nr 3371
+
+4)   zakres i sposób przeprowadzania konsultacji krajowych, w tym w przypadku ręcznego
+     przetwarzania     wniosków       o wydanie      zezwolenia   na   podróż,     o którym   mowa
+     w art. 26 rozporządzenia 2018/1240;
+5)   właściwy organ oraz sposób prowadzenia postępowania odwoławczego, o którym mowa
+     w art. 37 ust. 3, art. 40 ust. 3 i art. 41 ust. 7 rozporządzenia 2018/1240;
+6)   organ odpowiedzialny za wprowadzanie danych na listę ostrzegawczą ETIAS, o którym
+     mowa w art. 34 ust. 3 rozporządzenia 2018/1240, podmioty uprawnione do występowania
+     z wnioskiem o wpis na listę ostrzegawczą ETIAS oraz sposób postępowania w tych
+     sprawach.
+
+     Art. 2. Ilekroć w ustawie jest mowa o:
+1)   adresie poczty elektronicznej – rozumie się przez to adres e-mail podany przez
+     wnioskodawcę zgodnie z art. 15 ust. 3 rozporządzenia 2018/1240;
+2)   agencji eu-LISA – rozumie się przez to Agencję Unii Europejskiej ds. Zarządzania
+     Operacyjnego Wielkoskalowymi Systemami Informatycznymi w Przestrzeni Wolności,
+     Bezpieczeństwa          i Sprawiedliwości,     ustanowioną   rozporządzeniem       Parlamentu
+     Europejskiego i Rady (UE) 2018/1726 z dnia 14 listopada 2018 r. w sprawie Agencji Unii
+     Europejskiej      ds.      Zarządzania       Operacyjnego    Wielkoskalowymi       Systemami
+     Informatycznymi w Przestrzeni Wolności, Bezpieczeństwa i Sprawiedliwości (eu-LISA),
+     zmiany rozporządzenia (WE) nr 1987/2006 i decyzji Rady 2007/533/WSiSW oraz
+     uchylenia rozporządzenia (UE) nr 1077/2011 (Dz. Urz. UE L 295 z 21.11.2018, str. 99,
+     z późn. zm.);
+3)   aplikacji WWW ETIAS – rozumie się przez to komponent KSI ETIAS umożliwiający
+     użytkownikom indywidualnym dostęp do danych ETIAS i funkcjonalności związanych
+     z ETIAS bez konieczności integracji KSI ETIAS z systemami teleinformatycznymi
+     organów uprawnionych do przetwarzania danych ETIAS;
+4)   bezpośrednim dostępie – rozumie się przez to dostęp do danych ETIAS poprzez KSI
+     ETIAS realizowany samodzielnie przez organy i służby, o których mowa w art. 3 ust. 1,
+     zgodnie z ich uprawnieniami;
+5)   cudzoziemcu – rozumie się przez to obywatela państwa trzeciego, o którym mowa w art. 2
+     ust. 1 rozporządzenia 2018/1240;
+6)   danych ETIAS – rozumie się przez to dane przetwarzane w systemie informacyjnym
+     ETIAS;
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 3
+X kadencja/druk nr 3371
+
+7)   europejskim oprogramowaniu dla jednostek krajowych ETIAS – rozumie się przez to
+     oprogramowanie, o którym mowa w art. 6 ust. 2 lit. m rozporządzenia 2018/1240;
+8)   granicy zewnętrznej – rozumie się przez to granicę zewnętrzną, o której mowa w art. 2
+     pkt 2 rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/399 z dnia 9 marca
+     2016 r. w sprawie unijnego kodeksu zasad regulujących przepływ osób przez granice
+     (kodeks graniczny Schengen) (Dz. Urz. UE L 77 z 23.03.2016, str. 1, z późn. zm.);
+9)   jednolitym interfejsie krajowym – rozumie się przez to interfejs, o którym mowa w art. 6
+     ust. 2 lit. b rozporządzenia 2018/1240;
+10) jednostce krajowej ETIAS – rozumie się przez to jednostkę, o której mowa w art. 8
+     ust. 1 rozporządzenia 2018/1240;
+11) jednostce operacyjnej – rozumie się przez to jednostkę, o której mowa w art. 50
+     ust. 3 rozporządzenia 2018/1240, wyznaczoną przez organ lub służbę, o których mowa
+     w art. 4 ust. 1, działającą w ich strukturze;
+12) krajowej infrastrukturze granicznej – rozumie się przez to wszelkie urządzenia, sieci
+     teleinformatyczne lub sprzęt służące ochronie granicy państwowej i kontroli ruchu
+     granicznego, posiadające funkcjonalności niezbędne do udziału Rzeczypospolitej Polskiej
+     w ETIAS;
+13) krajowym oprogramowaniu dla jednostki krajowej ETIAS – rozumie się przez to krajowe
+     oprogramowanie informatyczne wykorzystywane w ramach KSI ETIAS, umożliwiające
+     realizację zadań jednostki krajowej ETIAS;
+14) KSI ETIAS – rozumie się przez to system teleinformatyczny, o którym mowa w art. 3
+     pkt 3 ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów
+     realizujących zadania publiczne (Dz. U. z 2026 r. poz. 1241), spełniający wymagania
+     niezbędne do udziału Rzeczypospolitej Polskiej w ETIAS, umożliwiający realizację
+     zadań wynikających z tego udziału;
+15) ochronie porządku publicznego – rozumie się przez to ochronę porządku publicznego,
+     o której mowa w art. 3 ust. 1 pkt 2 rozporządzenia 2018/1240;
+16) organach uprawnionych do przetwarzania danych ETIAS – rozumie się przez to organy
+     i służby, o których mowa w art. 3 ust. 1 i art. 4 ust. 1, uprawnione do dostępu do KSI
+     ETIAS oraz przetwarzania danych poprzez KSI ETIAS;
+17) państwie członkowskim – rozumie się przez to państwo, które stosuje przepisy
+     rozporządzenia 2018/1240;
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 4
+X kadencja/druk nr 3371
+
+18) pliku wniosku – rozumie się przez to plik wniosku, o którym mowa w art. 19
+     ust. 2 rozporządzenia 2018/1240;
+19) pośrednim dostępie – rozumie się przez to wgląd organów i służb, o których mowa
+     w art. 4 ust. 1, do danych ETIAS poprzez KSI ETIAS, realizowany za pośrednictwem
+     centralnego punktu dostępu zgodnie z art. 50 ust. 1 rozporządzenia 2018/1240;
+20) rozpatrywaniu wniosków o wydanie zezwolenia na podróż – rozumie się przez to ręczne
+     przetwarzanie przez jednostkę krajową ETIAS zgodnie z art. 26 rozporządzenia
+     2018/1240 wniosków o wydanie zezwolenia na podróż;
+21) ryzyku dla bezpieczeństwa – rozumie się przez to ryzyko, o którym mowa w art. 3 ust. 1
+     pkt 6 rozporządzenia 2018/1240;
+22) ryzyku nielegalnej imigracji – rozumie się przez to ryzyko, o którym mowa w art. 3 ust. 1
+     pkt 7 rozporządzenia 2018/1240;
+23) systemie centralnym ETIAS – rozumie się przez to system centralny, o którym mowa
+     w art. 3 ust. 1 pkt 25 rozporządzenia 2018/1240;
+24) systemie informacyjnym ETIAS – rozumie się przez to system informacyjny, o którym
+     mowa w art. 6 ust. 1 rozporządzenia 2018/1240;
+25) trafieniu – rozumie się przez to trafienie, o którym mowa w art. 3 ust. 1
+     pkt 14 rozporządzenia 2018/1240;
+26) użytkowniku indywidualnym – rozumie się przez to funkcjonariusza lub pracownika,
+     którzy w ramach organu uprawnionego do przetwarzania danych ETIAS są upoważnieni
+     do dostępu do KSI ETIAS oraz do przetwarzania danych poprzez KSI ETIAS
+     z wykorzystaniem aplikacji WWW ETIAS;
+27) użytkowniku końcowym – rozumie się przez to funkcjonariusza lub pracownika, którzy
+     w ramach organu uprawnionego do przetwarzania danych ETIAS są upoważnieni do
+     dostępu do KSI ETIAS oraz do przetwarzania danych poprzez KSI ETIAS
+     z wykorzystaniem systemu teleinformatycznego tego organu;
+28) wprowadzaniu danych – rozumie się przez to czynności polegające na zapisywaniu
+     danych ETIAS w systemie centralnym ETIAS, obejmujące rejestrowanie danych w pliku
+     wniosku lub wprowadzanie ich na listę ostrzegawczą ETIAS;
+29) wysokim ryzyku epidemicznym – rozumie się przez to ryzyko, o którym mowa w art. 3
+     ust. 1 pkt 8 rozporządzenia 2018/1240;
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 5
+X kadencja/druk nr 3371
+
+30) zezwoleniu na podróż – rozumie się przez to zezwolenie na podróż, o którym mowa
+     w art. 3 ust. 1 pkt 5 rozporządzenia 2018/1240, w tym o ograniczonej ważności
+     terytorialnej zgodnie z art. 44 ust. 1 tego rozporządzenia.
+
+                                           Rozdział 2
+
+                    Organy uprawnione do przetwarzania danych ETIAS
+
+     Art. 3. 1. Bezpośredni dostęp w celu:
+1)   weryfikacji statusu zezwolenia na podróż cudzoziemca, który przekracza granicę
+     państwową stanowiącą granicę zewnętrzną zgodnie z art. 47 rozporządzenia 2018/1240 –
+     przysługuje Straży Granicznej;
+2)   weryfikacji, czy spełnione są warunki wjazdu lub pobytu na terytorium Rzeczypospolitej
+     Polskiej zgodnie z art. 49 rozporządzenia 2018/1240 – przysługuje Straży Granicznej,
+     wojewodzie, Szefowi Urzędu do Spraw Cudzoziemców, Policji i Krajowej Administracji
+     Skarbowej;
+3)   przekazywania danych ETIAS państwom trzecim zgodnie z art. 65 ust. 3 rozporządzenia
+     2018/1240 – przysługuje Straży Granicznej;
+4)   podejmowania decyzji w sprawie wniosku o wydanie wizy lub dokumentu pobytowego
+     zgodnie z art. 49a rozporządzenia 2018/1240 – przysługuje Straży Granicznej,
+     wojewodzie, Szefowi Urzędu do Spraw Cudzoziemców, Radzie do Spraw Uchodźców,
+     ministrowi właściwemu do spraw wewnętrznych, ministrowi właściwemu do spraw
+     zagranicznych i konsulowi;
+5)   przekazywania informacji, które są podstawą do usunięcia pliku wniosku cudzoziemca
+     posiadającego ważne zezwolenie na podróż zgodnie z art. 55 ust. 5 i 6 rozporządzenia
+     2018/1240 – przysługuje Straży Granicznej, wojewodzie, Szefowi Urzędu do Spraw
+     Cudzoziemców, Radzie do Spraw Uchodźców, ministrowi właściwemu do spraw
+     wewnętrznych, ministrowi właściwemu do spraw zagranicznych i konsulowi;
+6)   wprowadzania danych, ich zmiany lub usunięcia – przysługuje Straży Granicznej.
+     2. Komendantowi Głównemu Straży Granicznej przysługuje dostęp do informacji
+z rejestru operacji przetwarzania danych, o którym mowa w art. 45 ust. 7 rozporządzenia
+2018/1240. Informacje te mogą zostać wykorzystane w toku postępowania prowadzonego
+na podstawie art. 462 ustawy z dnia 12 grudnia 2013 r. o cudzoziemcach (Dz. U. z 2025 r.
+poz. 1079 i 1794 oraz z 2026 r. poz. 203 i …).
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 6
+X kadencja/druk nr 3371
+
+     3. Dostęp do przeglądania danych wyłącznie do celów sporządzania sprawozdań
+i statystyk, zgodnie z art. 84 ust. 1 rozporządzenia 2018/1240, przysługuje Straży Granicznej,
+wojewodzie, Szefowi Urzędu do Spraw Cudzoziemców, ministrowi właściwemu do spraw
+wewnętrznych, ministrowi właściwemu do spraw zagranicznych i konsulowi.
+     4. Komendant Główny Straży Granicznej zapewnia zgodność z prawem, dokładność
+i aktualność danych wprowadzanych do systemu centralnego ETIAS oraz w razie potrzeby ich
+zmianę lub usunięcie zgodnie z procedurami, o których mowa w art. 55 rozporządzenia
+2018/1240.
+     5. Organ uprawniony do przetwarzania danych ETIAS niezwłocznie informuje
+Komendanta Głównego Straży Granicznej o okolicznościach wskazujących, że dane ETIAS
+mogą wymagać zmiany lub usunięcia, gdyż są niezgodne z prawdą lub były przetwarzane przez
+system centralny ETIAS z naruszeniem przepisów rozporządzenia 2018/1240.
+     6. Jeżeli okoliczności wskazują, że dane ETIAS mogą wymagać zmiany lub usunięcia,
+gdyż są niezgodne z prawdą lub były przetwarzane przez system centralny ETIAS
+z naruszeniem przepisów rozporządzenia 2018/1240, Komendant Główny Straży Granicznej
+może wystąpić o informacje lub dokumenty do innych organów administracji publicznej w celu
+weryfikacji tych okoliczności i danych. Organy administracji publicznej są obowiązane do
+udzielenia odpowiedzi w terminie 7 dni roboczych.
+
+     Art. 4. 1. Pośredni dostęp przysługuje:
+1)   prokuratorowi;
+2)   sądowi;
+3)   Policji;
+4)   Straży Granicznej;
+5)   Krajowej Administracji Skarbowej;
+6)   Agencji Bezpieczeństwa Wewnętrznego;
+7)   Agencji Wywiadu;
+8)   Centralnemu Biuru Antykorupcyjnemu;
+9)   Służbie Ochrony Państwa;
+10) Służbie Kontrwywiadu Wojskowego;
+11) Służbie Wywiadu Wojskowego;
+12) Żandarmerii Wojskowej.
+     2. Organy i służby, o których mowa w ust. 1:
+1)   niezwłocznie wyznaczają jednostki operacyjne;
+Liczba stron : 65   Data : 2026-12-16    Nazwa pliku : V15_2742-0.PK 7
+X kadencja/druk nr 3371
+
+2)   zawiadamiają w formie pisemnej, w postaci papierowej lub elektronicznej, Komendanta
+     Głównego Straży Granicznej o wyznaczonych jednostkach operacyjnych i ich danych
+     teleadresowych, w szczególności o adresie, numerze telefonu, adresie e-mail, a także
+     o wszelkich zmianach dotyczących tych danych.
+     3. Pośredni dostęp jest realizowany przez Komendanta Głównego Straży Granicznej na
+wniosek     jednostki     operacyjnej,   jeżeli   są   spełnione   warunki   określone   w art. 52
+ust. 1 rozporządzenia 2018/1240.
+     4. Wniosek, o którym mowa w ust. 3, jest przekazywany w postaci elektronicznej,
+z wykorzystaniem aplikacji WWW ETIAS albo systemu teleinformatycznego organu lub
+służby, o których mowa w ust. 1. W wyjątkowych przypadkach, po wcześniejszym ustaleniu
+z Komendantem Głównym Straży Granicznej, wniosek może zostać przekazany za
+pośrednictwem alternatywnego kanału wymiany informacji, zapewniającego bezpieczne
+warunki przekazywania danych i informacji.
+     5. Komendant Główny Straży Granicznej niezwłocznie dokonuje sprawdzeń danych
+ETIAS oraz informuje wnioskującą jednostkę operacyjną o ich wynikach albo o braku
+możliwości dokonania sprawdzeń tych danych oraz o jego przyczynach.
+     6. W przypadkach, o których mowa w art. 51 ust. 4 rozporządzenia 2018/1240, jednostki
+operacyjne niezwłocznie, jednak niepóźniej niż w terminie 3 dni od dnia otrzymania
+informacji, że uzyskanie danych ETIAS było nieuzasadnione, powiadamiają Komendanta
+Głównego Straży Granicznej o usunięciu danych ETIAS uzyskanych w wyniku pośredniego
+dostępu.
+     7. Organy i służby, o których mowa w ust. 1, są właściwe do przekazania danych ETIAS
+uzyskanych w wyniku pośredniego dostępu państwu trzeciemu na zasadach określonych
+w art. 65 ust. 5 rozporządzenia 2018/1240.
+     8. Minister właściwy do spraw wewnętrznych określi, w drodze rozporządzenia, wzór
+wniosku o pośredni dostęp, przekazywanego za pośrednictwem alternatywnego kanału
+wymiany informacji, mając na względzie konieczność zapewnienia bezpiecznego
+i efektywnego przekazywania danych oraz bezpieczeństwo i ochronę danych przetwarzanych
+poprzez KSI ETIAS.
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 8
+X kadencja/druk nr 3371
+
+                                           Rozdział 3
+
+     Jednostka krajowa ETIAS i Centralny Organ Techniczny Krajowego Systemu
+                                    Informatycznego ETIAS
+
+     Art. 5. 1. Komendant Główny Straży Granicznej jest jednostką krajową ETIAS.
+     2. Do zadań Komendanta Głównego Straży Granicznej należy również:
+1)   pełnienie roli centralnego punktu dostępu;
+2)   rozpatrywanie wniosków o ponowne rozpatrzenie sprawy w przypadku wydania decyzji
+     o odmowie wydania zezwolenia na podróż;
+3)   rozpatrywanie wniosków o ponowne rozpatrzenie sprawy w przypadku wydania decyzji
+     o unieważnieniu albo cofnięciu zezwolenia na podróż;
+4)   prowadzenie konsultacji krajowych z właściwymi organami krajowymi w przypadku:
+     a)    rozpatrywania wniosków o wydanie zezwolenia na podróż,
+     b)    unieważnienia albo cofnięcia zezwolenia na podróż,
+     c)    prowadzenia postępowań o ponowne rozpatrzenie sprawy;
+5)   prowadzenie konsultacji z jednostkami krajowymi ETIAS innych państw członkowskich
+     oraz właściwymi organami krajowymi – w zakresie wpisu na listę ostrzegawczą ETIAS;
+6)   prowadzenie ewidencji osób posiadających upoważnienia w ramach centralnego punktu
+     dostępu, o których mowa w art. 50 ust. 4 rozporządzenia 2018/1240;
+7)   zarządzanie dostępem użytkowników indywidualnych, w tym nadawanie i cofanie
+     uprawnień do dostępu do KSI ETIAS oraz do przetwarzania danych poprzez KSI ETIAS
+     z wykorzystaniem aplikacji WWW ETIAS, a także prowadzenie ewidencji uprawnień
+     tych użytkowników;
+8)   prowadzenie       wykazu     jednostek    operacyjnych,    o którym   mowa    w art. 50
+     ust. 3 rozporządzenia 2018/1240;
+9)   realizowanie czynności, o których mowa w art. 55 ust. 7 rozporządzenia 2018/1240;
+10) prowadzenie rejestrów operacji przetwarzania danych, o których mowa w art. 70
+     ust. 2 rozporządzenia 2018/1240;
+11) powiadamianie Komisji Europejskiej, zgodnie z art. 87 ust. 1 rozporządzenia 2018/1240,
+     o organie uznawanym za administratora, o którym mowa w art. 57 ust. 2 tego
+     rozporządzenia;
+Liczba stron : 65   Data : 2026-12-16     Nazwa pliku : V15_2742-0.PK 9
+X kadencja/druk nr 3371
+
+12) powiadamianie         Komisji       Europejskiej   i agencji   eu-LISA,   zgodnie   z art. 87
+     ust. 2 rozporządzenia     2018/1240,      o właściwych    organach   wskazanych    w art. 13
+     ust. 5 tego rozporządzenia;
+13) powiadamianie         Komisji       Europejskiej   i agencji   eu-LISA,   zgodnie   z art. 87
+     ust. 3 rozporządzenia 2018/1240, o wyznaczonych organach i centralnym punkcie
+     dostępu, o których mowa w art. 50 ust. 1 i 2 tego rozporządzenia;
+14) przygotowywanie informacji, o których mowa w art. 92 ust. 6 rozporządzenia 2018/1240,
+     oraz sprawozdań, o których mowa w art. 92 ust. 8 tego rozporządzenia;
+15) współpraca z Komisją Europejską w celu przyjęcia podręcznika praktycznego zgodnie
+     z art. 93 rozporządzenia 2018/1240.
+     3. Komendantowi Głównemu Straży Granicznej przysługuje dostęp do KSI ETIAS w celu
+realizacji zadań związanych z udziałem Rzeczypospolitej Polskiej w ETIAS.
+     4. Komendant Główny Straży Granicznej może upoważnić funkcjonariuszy lub
+pracowników Straży Granicznej do udzielania i cofania w jego imieniu upoważnień, o których
+mowa w art. 50 ust. 4 rozporządzenia 2018/1240.
+     5. Komendant Główny Straży Granicznej zapewnia funkcjonariuszom lub pracownikom
+Straży Granicznej szkolenia dotyczące zasad bezpieczeństwa danych i praw podstawowych,
+w szczególności ochrony danych zgodnie z art. 76 ust. 1 lit. g i ust. 3 rozporządzenia
+2018/1240.
+
+     Art. 6. 1. Komendant Główny Straży Granicznej pełni rolę Centralnego Organu
+Technicznego Krajowego Systemu Informatycznego do spraw ETIAS, zwanego dalej „COT
+KSI ETIAS”, odpowiedzialnego od strony technicznej za właściwe funkcjonowanie,
+eksploatację, rozwój i utrzymanie KSI ETIAS.
+     2. Do zadań COT KSI ETIAS należy:
+1)   zapewnienie, pod względem technicznym, integracji krajowej infrastruktury granicznej
+     usytuowanej w Komendzie Głównej Straży Granicznej w celu jej połączenia z jednolitym
+     interfejsem krajowym usytuowanym w Komendzie Głównej Policji oraz w Komendzie
+     Stołecznej Policji zgodnie z art. 76 ust. 1 lit. a rozporządzenia 2018/1240;
+2)   zapewnienie połączenia centralnego punktu dostępu z jednolitym interfejsem krajowym
+     w ramach istniejącej sieci łączności zgodnie z art. 76 ust. 1 lit. c rozporządzenia
+     2018/1240;
+Liczba stron : 65   Data : 2026-12-16     Nazwa pliku : V15_2742-0.PK 10
+X kadencja/druk nr 3371
+
+3)   zapewnienie pod względem technicznym możliwości stosowania automatycznych
+     procesów wyszukiwania w systemie centralnym ETIAS na granicy państwowej
+     stanowiącej granicę zewnętrzną;
+4)   zapewnienie organom uprawnionym do przetwarzania danych ETIAS środków
+     technicznych służących do dostępu do danych ETIAS przez:
+     a)    dostarczenie, rozwój i utrzymanie interfejsów programistycznych, będących
+           elementem      krajowej      infrastruktury   granicznej,    umożliwiających   integrację
+           systemów teleinformatycznych organów uprawnionych do przetwarzania danych
+           ETIAS,
+     b)    rozwój i utrzymanie aplikacji WWW ETIAS;
+5)   zapewnienie wydajności technicznej i dostępności infrastruktury KSI ETIAS;
+6)   zapewnienie bezpiecznych rozwiązań technicznych mających na celu ochronę danych
+     ETIAS oraz innych danych przetwarzanych poprzez KSI ETIAS;
+7)   przyjęcie niezbędnych środków w odniesieniu do krajowej infrastruktury granicznej,
+     w tym planu bezpieczeństwa oraz planu ciągłości działania i przywrócenia gotowości do
+     pracy po wystąpieniu sytuacji nadzwyczajnej, w celach, o których mowa w art. 59
+     ust. 3 rozporządzenia 2018/1240;
+8)   zapewnienie na poziomie krajowym interoperacyjności KSI ETIAS z krajowymi
+     systemami teleinformatycznymi, rejestrami i bazami danych oraz innymi systemami
+     informacyjnymi Unii Europejskiej oraz z danymi Europolu, o których mowa w art. 3
+     ust. 1 pkt 17 rozporządzenia 2018/1240;
+9)   odbieranie     i przetwarzanie       powiadomień,      o których     mowa    w art. 46   ust. 1
+     i 3 rozporządzenia 2018/1240;
+10) odbieranie      i przetwarzanie       powiadomień,      o których     mowa    w art. 48   ust. 1
+     i 2 rozporządzenia 2018/1240;
+11) opracowywanie krajowych planów awaryjnych w przypadku braku technicznej
+     możliwości uzyskania dostępu do danych ETIAS na granicy państwowej stanowiącej
+     granicę zewnętrzną, o których mowa w art. 48 ust. 4 rozporządzenia 2018/1240;
+12) powiadamianie podmiotów wskazanych w art. 60 ust. 3 rozporządzenia 2018/1240
+     o incydentach bezpieczeństwa, o których mowa w art. 60 ust. 1 tego rozporządzenia;
+13) odbieranie i przetwarzanie przekazywanych przez agencję eu-LISA informacji
+     o incydentach     bezpieczeństwa,       o których    mowa     w art. 60   ust. 4 rozporządzenia
+     2018/1240;
+Liczba stron : 65    Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 11
+X kadencja/druk nr 3371
+
+14) współpraca z podmiotami wskazanymi w art. 60 ust. 5 rozporządzenia 2018/1240 –
+     w przypadku zaistnienia incydentu bezpieczeństwa.
+     3. Organ uprawniony do bezpośredniego dostępu niezwłocznie informuje COT KSI
+ETIAS      o zaistnieniu      incydentów     bezpieczeństwa,    o których    mowa      w art. 60
+ust. 1 rozporządzenia 2018/1240.
+     4. W przypadku zaistnienia incydentów bezpieczeństwa, o których mowa w art. 60
+ust. 1 rozporządzenia 2018/1240, COT KSI ETIAS ma prawo ograniczyć lub wyłączyć dostęp
+do krajowej infrastruktury granicznej organowi uprawnionemu do bezpośredniego dostępu –
+do czasu usunięcia stwierdzonych nieprawidłowości. COT KSI ETIAS o stwierdzonych
+nieprawidłowościach działania lub zabezpieczenia KSI ETIAS niezwłocznie powiadamia
+organ uprawniony do bezpośredniego dostępu.
+     5. COT KSI ETIAS o przypadkach, o których mowa w ust. 4, powiadamia ministra
+właściwego do spraw wewnętrznych oraz ministra właściwego do spraw informatyzacji.
+
+     Art. 7. W celu właściwego funkcjonowania KSI ETIAS Komendant Główny Policji:
+1)   zapewnia całodobową dostępność obsługi, zasilanie i bezpieczeństwo fizyczne elementów
+     jednolitego interfejsu krajowego oraz jego łączność z systemem centralnym ETIAS;
+2)   zapewnia podłączenie krajowej infrastruktury granicznej do jednolitego interfejsu
+     krajowego w ramach ośrodka podstawowego i zapasowego;
+3)   zapewnia niezbędną liczbę kluczowych elementów systemu, tak aby w razie awarii
+     jednego z nich element zapasowy natychmiast przejął jego rolę bez zatrzymywania
+     procesu produkcyjnego, i wydajną łączność na potrzeby KSI ETIAS;
+4)   współpracuje z COT KSI ETIAS w zakresie doprowadzenia sieci łączności do jednolitego
+     interfejsu krajowego w celu podłączenia krajowej infrastruktury granicznej.
+
+                                            Rozdział 4
+
+                    Rozpatrywanie wniosków o wydanie zezwolenia na podróż
+
+     Art. 8. 1. Komendant Główny Straży Granicznej rozpatruje wnioski o wydanie
+zezwolenia na podróż za pośrednictwem europejskiego oprogramowania dla jednostek
+krajowych ETIAS, a dodatkowo może wykonywać czynności w tym zakresie także za
+pośrednictwem krajowego oprogramowania dla jednostki krajowej ETIAS.
+     2. Językiem używanym podczas rozpatrywania wniosków o wydanie zezwolenia na
+podróż w zakresie wymiany informacji oraz kontaktu z cudzoziemcem, który złożył wniosek,
+jest język polski lub język angielski. Używanie innych języków, zgodnie z art. 27 ust. 2 i 8 oraz
+Liczba stron : 65     Data : 2026-12-16      Nazwa pliku : V15_2742-0.PK 12
+X kadencja/druk nr 3371
+
+art. 44     ust. 3 rozporządzenia      2018/1240,      jest   możliwe      po    uprzednim      uzgodnieniu
+z Komendantem Głównym Straży Granicznej.
+
+       Art. 9. 1. Wnioski o wydanie zezwolenia na podróż rozpatruje się na zasadach
+określonych w rozporządzeniu 2018/1240.
+       2. Zapis rozmowy z cudzoziemcem przeprowadzonej z wykorzystaniem środków
+komunikacji audiowizualnej na odległość, zgodnie z art. 27 ust. 8 rozporządzenia 2018/1240,
+przechowuje się w krajowym oprogramowaniu dla jednostki krajowej ETIAS.
+       3. W przypadku, o którym mowa w art. 27 ust. 4 rozporządzenia 2018/1240, Komendant
+Główny Straży Granicznej niezwłocznie zwraca się do konsula o przeprowadzenie rozmowy
+z cudzoziemcem.         Sporządzoną       opinię     z rozmowy       z cudzoziemcem         przekazuje     się
+niezwłocznie Komendantowi Głównemu Straży Granicznej za pośrednictwem kanału wymiany
+informacji, który zapewnia bezpieczne warunki przekazywania danych i informacji, w celu
+zapisu w pliku wniosku zgodnie z art. 27 ust. 8 rozporządzenia 2018/1240. Jeżeli konsul
+dokonał zapisu rozmowy z cudzoziemcem, jej zapis przekazuje się wraz ze sporządzoną opinią.
+       4. W celu indywidualnej oceny ryzyka dla bezpieczeństwa, ryzyka nielegalnej imigracji
+lub wysokiego ryzyka epidemicznego Komendant Główny Straży Granicznej, przeprowadzając
+kompleksową weryfikację dotyczącą cudzoziemca, który złożył wniosek o wydanie zezwolenia
+na podróż, może:
+1)     dokonywać sprawdzeń:
+       a)    z wykorzystaniem rejestrów, systemów teleinformatycznych i baz danych Straży
+             Granicznej, w szczególności Centralnego Systemu Informatycznego Straży
+             Granicznej (CSI SG) oraz Krajowego Rejestru Cudzoziemców, o których mowa
+             odpowiednio w art. 2b ust. 1 i art. 2c ust. 1 ustawy z dnia 12 października 1990 r.
+             o Straży Granicznej (Dz. U. z 2026 r. poz. 367, z późn. zm.2)),
+       b)    w innych systemach informacyjnych Unii Europejskiej, o których mowa w art. 3
+             ust. 1 pkt 28 rozporządzenia 2018/1240, oraz innych krajowych systemach
+             teleinformatycznych, bazach danych i rejestrach, do których posiada dostęp lub
+             z których może uzyskiwać dane i informacje w związku z realizacją zadań;
+2)     przeprowadzać konsultacje krajowe, jeżeli zaistnieje potrzeba uzyskania od innych
+       organów opinii o cudzoziemcu, czy zachodzą okoliczności, które uzasadniają odmowę
+
+
+2)
+     Zmiany tekstu jednolitego wymienionej ustawy zostały ogłoszone w Dz. U. z 2026 r. poz. 646, 815, 821, 864,
+     1123, 1281 i ….
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 13
+X kadencja/druk nr 3371
+
+     wydania zezwolenia na podróż, związane z ryzykiem dla bezpieczeństwa, ryzykiem
+     nielegalnej imigracji lub wysokim ryzykiem epidemicznym – w tym uzyskiwać
+     dodatkowe informacje lub dokumenty;
+3)   dokonywać ustaleń dotyczących przedstawionych informacji lub dokumentów.
+     5. W ramach sprawdzeń, o których mowa w ust. 4 pkt 1 lit. b, w celu indywidualnej oceny
+ryzyka dla bezpieczeństwa Komendant Główny Straży Granicznej może uzyskiwać dane
+sprawdzanego cudzoziemca zgromadzone w Krajowym Rejestrze Karnym.
+     6. Przepis ust. 4 stosuje się odpowiednio do osoby sprawującej władzę rodzicielską lub
+opiekuna prawnego albo firmy lub organizacji w przypadku trafień w wyniku weryfikacji albo
+porównania, o których mowa w art. 20 ust. 2 lit. m i ust. 4 rozporządzenia 2018/1240.
+
+     Art. 10. 1. W przypadku konsultacji krajowych, o których mowa w art. 9 ust. 4 pkt 2,
+Komendant Główny Straży Granicznej może zwrócić się do:
+1)   sądu;
+2)   prokuratora;
+3)   Komendanta Głównego Policji;
+4)   Szefa Agencji Bezpieczeństwa Wewnętrznego;
+5)   Szefa Agencji Wywiadu;
+6)   Komendanta Głównego Żandarmerii Wojskowej;
+7)   Komendanta Służby Ochrony Państwa;
+8)   Szefa Centralnego Biura Antykorupcyjnego;
+9)   Szefa Krajowej Administracji Skarbowej;
+10) Szefa Służby Kontrwywiadu Wojskowego;
+11) Szefa Służby Wywiadu Wojskowego;
+12) Szefa Urzędu do Spraw Cudzoziemców;
+13) ministra właściwego do spraw zagranicznych;
+14) ministra właściwego do spraw wewnętrznych;
+15) Głównego Inspektora Sanitarnego;
+16) innych organów niż wymienione w pkt 1–15 – w razie potrzeby.
+     2. Organy, o których mowa w ust. 1, przekazują, w zakresie swojej właściwości,
+uzasadnioną pozytywną albo negatywną opinię o cudzoziemcu w terminie 48 godzin od
+otrzymania wniosku w tej sprawie. W pilnych przypadkach Komendant Główny Straży
+Granicznej może wyznaczyć termin przekazania opinii o cudzoziemcu krótszy niż 48 godzin.
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 14
+X kadencja/druk nr 3371
+
+     3. Nieprzekazanie opinii o cudzoziemcu w wyznaczonym terminie traktuje się jako
+pozytywną opinię o cudzoziemcu.
+     4. Opinia:
+1)   pozytywna – oznacza, że nie stwierdzono istnienia przesłanek faktycznych ani
+     wynikających z takich przesłanek uzasadnionych podstaw, żeby uznać, że obecność
+     cudzoziemca na terytorium państw członkowskich stwarza lub stworzy ryzyko dla
+     bezpieczeństwa, ryzyko nielegalnej imigracji lub wysokie ryzyko epidemiczne;
+2)   negatywna – oznacza, że stwierdzono istnienie przesłanek faktycznych lub wynikających
+     z takich przesłanek uzasadnionych podstaw, żeby uznać, że obecność cudzoziemca na
+     terytorium państw członkowskich stwarza lub stworzy ryzyko dla bezpieczeństwa, ryzyko
+     nielegalnej imigracji lub wysokie ryzyko epidemiczne.
+     5. Organy, o których mowa w ust. 1 pkt 1–15, wyznaczają punkt kontaktowy właściwy
+w sprawach konsultacji krajowych oraz niezwłocznie zawiadamiają w formie pisemnej,
+w postaci papierowej lub elektronicznej, Komendanta Głównego Straży Granicznej
+o wyznaczonym punkcie kontaktowym oraz o jego danych teleadresowych, w szczególności
+o adresie, numerze telefonu i adresie e-mail.
+     6. Organy, o których mowa w ust. 1 pkt 1–15, niezwłocznie zawiadamiają w formie
+pisemnej, w postaci papierowej lub elektronicznej, Komendanta Głównego Straży Granicznej
+o każdej zmianie dotyczącej wyznaczonego punktu kontaktowego.
+     7. Dla organów, o których mowa w ust. 1 pkt 1 i 2, Minister Sprawiedliwości prowadzi
+jeden wspólny punkt kontaktowy właściwy w sprawach konsultacji krajowych dla tych
+organów.
+     8. Wymiana informacji między organami, o których mowa w ust. 1, a Komendantem
+Głównym Straży Granicznej odbywa się w formie elektronicznej. W przypadku organów,
+o których mowa w ust. 1 pkt 1–15, wymiana informacji następuje za pośrednictwem punktów
+kontaktowych, o których mowa w ust. 5 i 7. W wyjątkowych przypadkach wniosek oraz opinia
+o cudzoziemcu mogą zostać przekazane za pośrednictwem alternatywnego kanału wymiany
+informacji, zapewniającego bezpieczne warunki przekazywania danych i informacji.
+     9. Jeżeli wystąpią nowe okoliczności lub pojawią się dalsze wątpliwości dotyczące
+cudzoziemca, Komendant Główny Straży Granicznej może ponownie zwrócić się do organów,
+o których mowa w ust. 1, o wydanie opinii o cudzoziemcu.
+
+     Art. 11. 1. Jeżeli jednostka krajowa ETIAS innego państwa członkowskiego zwróci się,
+zgodnie z art. 28 lub art. 44 ust. 1 rozporządzenia 2018/1240, o opinię w sprawie wniosku
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 15
+X kadencja/druk nr 3371
+
+o wydanie     zezwolenia    na   podróż,   Komendant      Główny     Straży   Granicznej   przed
+przedstawieniem opinii może dokonać sprawdzeń, przeprowadzić konsultacje krajowe lub
+dokonać ustaleń dotyczących przedstawionych informacji lub dokumentów, o których mowa
+w art. 9 ust. 4. Do konsultacji krajowych stosuje się przepisy art. 10.
+     2. Na negatywną opinię Komendanta Głównego Straży Granicznej w sprawie wniosku
+o wydanie zezwolenia na podróż, o której mowa w art. 28 ust. 3 lit. b rozporządzenia
+2018/1240, cudzoziemcowi przysługuje skarga do sądu administracyjnego w terminie 30 dni
+od dnia wysłania na adres poczty elektronicznej przez jednostkę krajową ETIAS innego
+państwa członkowskiego decyzji o odmowie wydania zezwolenia na podróż zgodnie z art. 28
+ust. 7 rozporządzenia 2018/1240.
+
+                                           Rozdział 5
+
+                    Zezwolenie na podróż i ponowne rozpatrzenie sprawy
+
+     Art. 12. Komendant Główny Straży Granicznej wydaje zezwolenie na podróż, odmawia
+wydania zezwolenia na podróż, cofa albo unieważnia zezwolenie na podróż na zasadach
+określonych w rozporządzeniu 2018/1240.
+
+     Art. 13. 1. Organ administracji publicznej, który powziął informacje, że warunki wydania
+zezwolenia na podróż nie były spełnione w momencie jego wydania, albo że cudzoziemiec
+przestał spełniać te warunki, przekazuje niezwłocznie te informacje wraz z uzasadnieniem
+Komendantowi Głównemu Straży Granicznej. Wymiana informacji w tych sprawach między
+organami administracji publicznej a Komendantem Głównym Straży Granicznej odbywa się
+w formie elektronicznej. W przypadku organów, o których mowa w art. 10 ust. 1 pkt 1–15,
+wymiana informacji następuje za pośrednictwem punktów kontaktowych, o których mowa
+w art. 10 ust. 5 i 7. W wyjątkowych przypadkach informacje mogą zostać przekazane za
+pośrednictwem alternatywnego kanału wymiany informacji, zapewniającego bezpieczne
+warunki przekazywania danych i informacji.
+     2. Komendant Główny Straży Granicznej przed unieważnieniem albo cofnięciem
+zezwolenia na podróż, w szczególności w przypadku konieczności weryfikacji otrzymanych
+informacji, o których mowa w ust. 1, może wykonywać czynności w tym zakresie za
+pośrednictwem europejskiego oprogramowania dla jednostek krajowych ETIAS oraz
+dodatkowo za pośrednictwem krajowego oprogramowania dla jednostki krajowej ETIAS,
+a także dokonać sprawdzeń, przeprowadzić konsultacje krajowe lub dokonać ustaleń
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 16
+X kadencja/druk nr 3371
+
+dotyczących przedstawionych informacji lub dokumentów, o których mowa w art. 9 ust. 4.
+Do konsultacji krajowych stosuje się przepisy art. 10.
+     3. Językiem używanym podczas czynności unieważnienia albo cofnięcia zezwolenia na
+podróż w zakresie wymiany informacji oraz kontaktu z cudzoziemcem jest język polski lub
+język angielski. Używanie innych języków, zgodnie z art. 27 ust. 2 i 8 oraz art. 44
+ust. 3 rozporządzenia 2018/1240, jest możliwe po uprzednim uzgodnieniu z Komendantem
+Głównym Straży Granicznej.
+
+     Art. 14. 1. Decyzje w sprawach, o których mowa w art. 12, są wydawane w postaci
+elektronicznej, za pośrednictwem europejskiego oprogramowania dla jednostek krajowych
+ETIAS oraz doręczane na adres poczty elektronicznej w formie powiadomień, o których mowa
+w art. 38 ust. 1 i 2, art. 42 oraz art. 44 ust. 7 rozporządzenia 2018/1240.
+     2. Decyzje o odmowie wydania, unieważnieniu albo cofnięciu zezwolenia na podróż są
+wydawane z wykorzystaniem standardowego formularza, o którym mowa w art. 38
+ust. 3 rozporządzenia 2018/1240.
+
+     Art. 15. 1. Od decyzji o odmowie wydania, unieważnieniu albo cofnięciu zezwolenia na
+podróż, z wyjątkiem decyzji wydanej na wniosek cudzoziemca, o której mowa w art. 41
+ust. 8 rozporządzenia 2018/1240, przysługuje wniosek o ponowne rozpatrzenie sprawy.
+     2. Wniosek o ponowne rozpatrzenie sprawy cudzoziemiec składa do Komendanta
+Głównego Straży Granicznej w terminie 7 dni od dnia doręczenia na adres poczty
+elektronicznej powiadomienia, o którym mowa w art. 38 ust. 2 lub art. 42 rozporządzenia
+2018/1240.
+     3. Wniosek o ponowne rozpatrzenie sprawy może złożyć pełnomocnik upoważniony
+przez cudzoziemca, a w przypadku małoletnich wniosek składa osoba sprawująca władzę
+rodzicielską lub opiekun prawny.
+     4. Wniosek o ponowne rozpatrzenie sprawy zawiera:
+1)   numer wniosku, o którym mowa w art. 19 ust. 2 rozporządzenia 2018/1240;
+2)   dane, o których mowa w art. 17 ust. 2 lit. a, aa oraz d–g rozporządzenia 2018/1240;
+3)   informacje o treści rozstrzygnięcia i dacie wydania decyzji, której dotyczy wniosek;
+4)   dane osoby sprawującej władzę rodzicielską lub opiekuna prawnego, o których mowa
+     w art. 17 ust. 2 lit. k rozporządzenia 2018/1240 – w przypadku, o którym mowa w ust. 3;
+5)   uzasadnienie.
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 17
+X kadencja/druk nr 3371
+
+      5. Do wniosku o ponowne rozpatrzenie sprawy dołącza się w postaci elektronicznej
+odwzorowanie cyfrowe:
+1)    wszystkich stron dokumentu podróży, o którym mowa w art. 17 ust. 2 lit. d
+      rozporządzenia 2018/1240;
+2)    pisemnego oświadczenia podpisanego przez osobę składającą wniosek, że podane we
+      wniosku informacje i przedstawione dokumenty są kompletne, autentyczne i prawidłowe,
+      zawierającego klauzulę o następującej treści: „Podane we wniosku informacje
+      i przedstawione dokumenty są kompletne, autentyczne i prawidłowe. Jestem świadomy (-
+      a) odpowiedzialności karnej za złożenie fałszywego oświadczenia.”;
+3)    pełnomocnictwa wraz z dowodem wniesienia opłaty skarbowej – w przypadkach
+      określonych w ustawie z dnia 16 listopada 2006 r. o opłacie skarbowej (Dz. U. z 2026 r.
+      poz. 1395 i …) – oraz wskazuje się dane, o których mowa w art. 17 ust. 2 lit. m
+      rozporządzenia 2018/1240 – w przypadku, o którym mowa w ust. 3;
+4)    innych dokumentów – w przypadku gdy cudzoziemiec je posiada.
+      6. Oświadczenie, o którym mowa w ust. 5             pkt 2, składa się   pod rygorem
+odpowiedzialności karnej za złożenie fałszywego oświadczenia. Klauzula, o której mowa
+w ust. 5 pkt 2, zastępuje pouczenie organu uprawnionego do odebrania oświadczenia
+o odpowiedzialności karnej za złożenie fałszywego oświadczenia.
+      7. Wniosek o ponowne rozpatrzenie sprawy wraz z informacjami lub dokumentami składa
+się   w języku      polskim,    w postaci   elektronicznej,   za   pośrednictwem   narzędzia
+teleinformatycznego Straży Granicznej, po dokonaniu uwierzytelnienia na podstawie danych,
+o których mowa w ust. 4 pkt 1–3.
+      8. Za przyjęcie i rozpatrzenie przez Komendanta Głównego Straży Granicznej wniosku
+o ponowne rozpatrzenie sprawy pobiera się opłatę, która stanowi dochód budżetu państwa.
+Opłaty nie pobiera się od cudzoziemca, który w dniu składania wniosku o ponowne
+rozpatrzenie sprawy nie ukończył lat osiemnastu albo ukończył lat siedemdziesiąt, a także od
+cudzoziemca, o którym mowa w art. 2 ust. 1 lit. c rozporządzenia 2018/1240.
+      9. Cudzoziemiec uiszcza opłatę, o której mowa w ust. 8, podczas składania, za
+pośrednictwem narzędzia teleinformatycznego Straży Granicznej, wniosku o ponowne
+rozpatrzenie sprawy. Brak uiszczenia opłaty skutkuje niezłożeniem wniosku o ponowne
+rozpatrzenie sprawy.
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 18
+X kadencja/druk nr 3371
+
+     10. Jeżeli narzędzie teleinformatyczne Straży Granicznej jest niedostępne, informacja
+o tym oraz informacja o przywróceniu dostępności są niezwłocznie publikowane na stronie
+internetowej Komendy Głównej Straży Granicznej.
+     11. W przypadku, o którym mowa w ust. 10, termin złożenia wniosku o ponowne
+rozpatrzenie sprawy ulega zawieszeniu do czasu przywrócenia dostępności narzędzia
+teleinformatycznego Straży Granicznej.
+     12. Dokumenty lub informacje sporządzone w języku obcym, które służą za dowód
+w postępowaniu o ponowne rozpatrzenie sprawy, składa się wraz z ich tłumaczeniem na język
+polski, zawierającym imię i nazwisko, adres, numer telefonu kontaktowego i podpis tłumacza,
+który dokonał przekładu, a także datę sporządzenia przekładu.
+     13. Komendant Główny Straży Granicznej może w razie wątpliwości żądać
+elektronicznego poświadczenia zgodności z oryginałem:
+1)   udzielonego pełnomocnictwa lub
+2)   podpisu pełnomocnictwa przez cudzoziemca, lub
+3)   dokumentu potwierdzającego sprawowanie władzy rodzicielskiej lub pozostawanie
+     opiekunem prawnym, lub
+4)   innego dokumentu dołączonego do wniosku o ponowne rozpatrzenie sprawy.
+     14. Adwokat, radca prawny, rzecznik patentowy, a także doradca podatkowy mogą sami
+poświadczyć za zgodność z oryginałem dokument udzielonego im pełnomocnictwa, dokument
+potwierdzający sprawowanie władzy rodzicielskiej lub pozostawanie opiekunem prawnym lub
+inny dokument dołączony do wniosku o ponowne rozpatrzenie sprawy. Jeżeli dokument został
+sporządzony na piśmie utrwalonym w postaci elektronicznej, to jego zgodność z oryginałem
+poświadcza się za pomocą kwalifikowanego podpisu elektronicznego, podpisu zaufanego lub
+podpisu osobistego. Dokumenty poświadczane elektronicznie są sporządzane w formatach
+danych określonych w przepisach wydanych na podstawie art. 18 pkt 1 ustawy z dnia 17 lutego
+2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne.
+     15. Przepis ust. 14 stosuje się odpowiednio do dokumentów złożonych w toku
+postępowania o ponowne rozpatrzenie sprawy.
+     16. Wniosek o ponowne rozpatrzenie sprawy cudzoziemiec może wycofać przed
+wydaniem decyzji w tej sprawie przez Komendanta Głównego Straży Granicznej.
+     17. Minister właściwy do spraw wewnętrznych w porozumieniu z ministrem właściwym
+do spraw finansów publicznych określi, w drodze rozporządzenia, wysokość opłaty, o której
+mowa w ust. 8, oraz sposób uiszczania tej opłaty. Opłata nie może być niższa niż 100 złotych
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 19
+X kadencja/druk nr 3371
+
+ani wyższa niż 6,01 % przeciętnego miesięcznego wynagrodzenia w gospodarce narodowej
+w roku poprzednim lub w drugim półroczu roku poprzedniego, ogłaszanego przez Prezesa
+Głównego Urzędu Statystycznego na podstawie ustawy z dnia 4 marca 1994 r. o zakładowym
+funduszu świadczeń socjalnych (Dz. U. z 2024 r. poz. 288 oraz z 2026 r. poz. 25 i 1123), a jej
+wysokość powinna uwzględniać nakład pracy i uzasadnione koszty postępowania w sprawie
+wniosku o ponowne rozpatrzenie sprawy, zaś sposób jej uiszczenia powinien uwzględniać
+formę, w jakiej jest prowadzone to postępowanie.
+
+     Art. 16. 1. Jeżeli wniosek o ponowne rozpatrzenie sprawy, o którym mowa w art. 15 ust.
+1, nie spełnia wymogów formalnych, Komendant Główny Straży Granicznej wzywa
+cudzoziemca do usunięcia braków w terminie 7 dni od dnia doręczenia wezwania na adres
+poczty elektronicznej, pod rygorem pozostawienia wniosku bez rozpoznania.
+     2. Przepis ust. 1 stosuje się odpowiednio do informacji i dokumentów dołączonych do
+wniosku o ponowne rozpatrzenie sprawy.
+     3. Wniosek o ponowne rozpatrzenie sprawy rozpatruje się w terminie 90 dni. Jeżeli
+wniosek nie spełnia wymogów formalnych, termin załatwienia sprawy biegnie od dnia
+usunięcia braków wniosku o ponowne rozpatrzenie sprawy, a także informacji lub
+dokumentów dołączonych do tego wniosku. W uzasadnionych przypadkach Komendant
+Główny Straży Granicznej powiadamia cudzoziemca o nowym terminie załatwienia sprawy
+oraz wskazuje powody niezałatwienia sprawy w terminie. Powiadomienie doręcza się na adres
+poczty elektronicznej.
+     4. Złożenie wniosku o ponowne rozpatrzenie sprawy nie skutkuje wstrzymaniem lub
+zawieszeniem wykonania decyzji.
+     5. Informacje dotyczące ponownego rozpatrzenia sprawy Komendant Główny Straży
+Granicznej zapisuje w pliku wniosku.
+     6. Do postępowania o ponowne rozpatrzenie sprawy stosuje się odpowiednio przepisy
+art. 9 ust. 2–6 i art. 10, a także przepisy art. 25a–29, art. 36, art. 37, art. 40, art. 41
+i art. 44 rozporządzenia 2018/1240 w zakresie rozpatrywania wniosków o wydanie zezwolenia
+na podróż, unieważnienia albo cofnięcia zezwolenia na podróż.
+     7. Cudzoziemiec oraz osoba, o której mowa w art. 15 ust. 3, mają obowiązek niezwłocznie
+zawiadomić Komendanta Głównego Straży Granicznej o każdej zmianie danych, o których
+mowa w art. 17 ust. 2 rozporządzenia 2018/1240, zawartych w pliku wniosku, w tym
+o zmianie adresu poczty elektronicznej. Jeżeli obowiązek ten nie zostanie dopełniony,
+doręczenie na dotychczasowy adres poczty elektronicznej uważa się za dokonane.
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 20
+X kadencja/druk nr 3371
+
+     Art. 17. 1. W przypadku gdy przed upływem terminu złożenia wniosku o ponowne
+rozpatrzenie sprawy lub terminu rozpatrzenia wniosku, o którym mowa w art. 16 ust. 3:
+1)   cudzoziemcowi wydano zezwolenie na podróż w wyniku rozpatrzenia odrębnego
+     wniosku lub
+2)   usunięto plik wniosku w związku z okolicznościami, o których mowa w art. 54 ust. 1 lit. b
+     rozporządzenia 2018/1240, lub
+3)   usunięto plik wniosku w związku z okolicznościami, o których mowa w art. 55 ust. 5–
+     7 rozporządzenia 2018/1240
+– wniosek o ponowne rozpatrzenie sprawy pozostawia się bez rozpoznania.
+     2. Przepis ust. 1 stosuje się odpowiednio, jeżeli cudzoziemiec nie usunął w terminie
+braków formalnych wniosku o ponowne rozpatrzenie sprawy, cofnął wniosek o ponowne
+rozpatrzenie sprawy, a także gdy postępowanie było albo stało się bezprzedmiotowe.
+     3. O pozostawieniu wniosku o ponowne rozpatrzenie sprawy bez rozpoznania
+w przypadkach, o których mowa w ust. 1 i 2, powiadamia się cudzoziemca i wskazuje się
+przyczyny pozostawienia tego wniosku bez rozpoznania. Powiadomienie doręcza się na adres
+poczty elektronicznej.
+
+     Art. 18. Po upływie terminu złożenia wniosku o ponowne rozpatrzenie sprawy albo
+uprzednim złożeniu takiego wniosku cudzoziemiec po dokonaniu uwierzytelnienia, o którym
+mowa w art. 15 ust. 7, otrzymuje za pośrednictwem narzędzia teleinformatycznego Straży
+Granicznej informację o braku możliwości złożenia wniosku o ponowne rozpatrzenie sprawy.
+
+     Art. 19. 1. W przypadku złożenia wniosku o ponowne rozpatrzenie sprawy dotyczącego
+decyzji o unieważnieniu albo o cofnięciu zezwolenia na podróż cudzoziemcowi udostępnia się
+na jego wniosek informacje zawarte w pliku wniosku związane odpowiednio z unieważnieniem
+albo cofnięciem zezwolenia na podróż, z wyjątkiem przypadku, gdy informacje te są dostępne
+dla cudzoziemca za pośrednictwem ogólnodostępnej strony internetowej lub aplikacji na
+urządzenia mobilne, o których mowa w art. 16 rozporządzenia 2018/1240.
+     2. Wniosek o udostępnienie informacji zawartych w pliku wniosku składa się w języku
+polskim wraz z wnioskiem o ponowne rozpatrzenie sprawy, o którym mowa w ust. 1.
+     3. Informacje zawarte w pliku wniosku doręcza się na adres poczty elektronicznej
+w terminie 14 dni od dnia otrzymania wniosku o udostępnienie informacji zawartych w pliku
+wniosku.
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 21
+X kadencja/druk nr 3371
+
+       4. W uzasadnionych przypadkach Komendant Główny Straży Granicznej może nie
+uwzględnić wniosku o udostępnienie informacji zawartych w pliku wniosku, o czym informuje
+wnioskodawcę w formie powiadomienia.
+       5.   Powiadomienie     zawiera   wskazanie     przyczyny    nieuwzględnienia      wniosku
+o udostępnienie informacji zawartych w pliku wniosku. W powiadomieniu można odstąpić od
+wskazania przyczyn nieuwzględnienia wniosku, jeżeli wymagają tego względy obronności lub
+bezpieczeństwa państwa lub ochrony bezpieczeństwa i porządku publicznego lub stosunki
+międzynarodowe któregokolwiek z państw członkowskich.
+       6. Powiadomienie doręcza się na adres poczty elektronicznej.
+
+       Art. 20. 1. W wyniku ponownego rozpatrzenia sprawy dotyczącej decyzji o odmowie
+wydania zezwolenia na podróż Komendant Główny Straży Granicznej wydaje decyzję,
+w której:
+1)     utrzymuje w mocy zaskarżoną decyzję albo
+2)     uchyla zaskarżoną decyzję i wydaje zezwolenie na podróż.
+       2. Decyzję, o której mowa w ust. 1, doręcza się na adres poczty elektronicznej.
+
+       Art. 21. 1. W wyniku     ponownego      rozpatrzenia    sprawy     dotyczącej      decyzji
+o unieważnieniu albo cofnięciu zezwolenia na podróż Komendant Główny Straży Granicznej
+wydaje decyzję, w której:
+1)     utrzymuje w mocy zaskarżoną decyzję albo
+2)     uchyla zaskarżoną decyzję.
+       2. Decyzję, o której mowa w ust. 1, doręcza się na adres poczty elektronicznej.
+
+       Art. 22. 1. Na decyzje, o których mowa w art. 20 ust. 1 pkt 1 oraz art. 21 ust. 1 pkt 1,
+przysługuje skarga do sądu administracyjnego w terminie 30 dni od dnia doręczenia decyzji
+na adres poczty elektronicznej. Przepisu art. 52 § 3 ustawy z dnia 30 sierpnia 2002 r. – Prawo
+o postępowaniu przed sądami administracyjnymi (Dz. U. z 2026 r. poz. 143 i 846) nie stosuje
+się.
+       2. Decyzje, o których mowa w art. 20 ust. 1 pkt 1 oraz art. 21 ust. 1 pkt 1, zawierają
+oznaczenie organu, oznaczenie strony, numer wniosku, o którym mowa w art. 19
+ust. 2 rozporządzenia 2018/1240, rozstrzygnięcie, oznaczenie decyzji, która jest utrzymywana
+w mocy, podstawę prawną oraz powody rozstrzygnięcia, datę wydania decyzji, podpis
+pracownika działającego w imieniu organu z podaniem imienia, nazwiska oraz zajmowanego
+stanowiska, a w przypadku funkcjonariusza – także stopnia służbowego, a ponadto pouczenie
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 22
+X kadencja/druk nr 3371
+
+o dopuszczalności i trybie wniesienia skargi do sądu administracyjnego oraz o wysokości
+opłaty od wpisu stałego od skargi, albo o podstawie do wyliczenia opłaty od wpisu
+stosunkowego, a także o możliwości ubiegania się przez stronę o zwolnienie od kosztów
+sądowych albo przyznanie prawa pomocy. W decyzji można odstąpić od wskazania powodów
+rozstrzygnięcia, jeżeli wymagają tego względy obronności lub bezpieczeństwa państwa lub
+ochrony bezpieczeństwa i porządku publicznego lub stosunki międzynarodowe któregokolwiek
+z państw członkowskich. Decyzje wydaje się w postaci elektronicznej.
+     3. Decyzje, o których mowa w art. 20 ust. 1 pkt 2 oraz art. 21 ust. 1 pkt 2, zawierają
+oznaczenie organu, oznaczenie strony, numer wniosku, o którym mowa w art. 19
+ust. 2 rozporządzenia 2018/1240, rozstrzygnięcie, oznaczenie decyzji, która jest uchylana,
+podstawę prawną oraz powody rozstrzygnięcia, datę wydania decyzji, podpis pracownika
+działającego w imieniu organu z podaniem imienia, nazwiska oraz zajmowanego stanowiska,
+a w przypadku funkcjonariusza – także stopnia służbowego. W decyzjach można odstąpić od
+wskazania powodów rozstrzygnięcia, gdy uwzględnia ona w całości żądanie strony. Decyzje
+wydaje się w postaci elektronicznej.
+
+     Art. 23. 1. Za dzień doręczenia decyzji, wezwań oraz powiadomień, o których mowa
+w niniejszym rozdziale, uznaje się dzień ich wysłania na adres poczty elektronicznej.
+     2. Wymiana informacji oraz kontakt z cudzoziemcem i jego przedstawicielami odbywają
+się w języku polskim, za pośrednictwem adresu poczty elektronicznej. Podania (żądania,
+wyjaśnienia, wnioski) wniesione w inny sposób niż zgodnie z wymaganiami określonymi
+w przepisach ustawy lub rozporządzenia 2018/1240 pozostawia się bez rozpoznania.
+     3. Postępowanie o ponowne rozpatrzenie sprawy Komendant Główny Straży Granicznej
+prowadzi w formie elektronicznej, za pośrednictwem krajowego oprogramowania dla jednostki
+krajowej ETIAS.
+
+     Art. 24. Do postępowania o ponowne rozpatrzenie sprawy nie stosuje się przepisów
+ustawy z dnia 14 czerwca 1960 r. – Kodeks postępowania administracyjnego (Dz. U. z 2025 r.
+poz. 1691), z wyjątkiem art. 14 § 1a zdanie trzecie, art. 32, art. 33 § 1–3 oraz działu IV.
+Liczba stron : 65   Data : 2026-12-16    Nazwa pliku : V15_2742-0.PK 23
+X kadencja/druk nr 3371
+
+                                            Rozdział 6
+
+                                   Lista ostrzegawcza ETIAS
+
+     Art. 25. 1. Komendant Główny Straży Granicznej wprowadza dane na listę ostrzegawczą
+ETIAS, aktualizuje je albo usuwa z tej listy, zgodnie z art. 34 i art. 35 rozporządzenia
+2018/1240, a także jest odpowiedzialny za:
+1)   zarządzanie krajowymi wpisami na tej liście;
+2)   prowadzenie konsultacji, o których mowa w art. 9 ust. 2 lit. b rozporządzenia 2018/1240.
+     2. Dane są wprowadzane na listę ostrzegawczą ETIAS, aktualizowane albo usuwane z tej
+listy na wniosek organu, który posiada informacje dotyczące przestępstw terrorystycznych lub
+innych    poważnych       przestępstw,   zgodnie   z art. 34   ust. 2 rozporządzenia   2018/1240.
+Aktualizacja danych lub ich usunięcie z listy ostrzegawczej ETIAS następują wyłącznie na
+wniosek organu, który wnioskował o wprowadzenie tych danych na listę.
+     3. Wniosek o wprowadzenie danych na listę ostrzegawczą ETIAS albo ich aktualizację
+zawiera dane zgodnie z zakresem określonym w art. 34 ust. 4 rozporządzenia 2018/1240,
+uzasadnienie wprowadzenia lub aktualizacji danych oraz datę początkową i datę końcową
+okresu ważności wpisu na liście ostrzegawczej ETIAS.
+     4. Wnioski, o których mowa w ust. 2, są przekazywane w formie elektronicznej,
+z wykorzystaniem aplikacji WWW ETIAS albo systemu teleinformatycznego organu lub
+służby, o których mowa w art. 26. W wyjątkowych przypadkach, po wcześniejszym ustaleniu
+z Komendantem Głównym Straży Granicznej, wniosek może zostać przekazany za
+pośrednictwem alternatywnego kanału wymiany informacji, zapewniającego bezpieczne
+warunki przekazywania danych i informacji.
+     5. Nie udostępnia się informacji dotyczących danych wprowadzanych na listę
+ostrzegawczą ETIAS w związku z realizacją praw, o których mowa w rozdziale 4 ustawy
+z dnia 14 grudnia 2018 r. o ochronie danych osobowych przetwarzanych w związku
+z zapobieganiem i zwalczaniem przestępczości (Dz. U. z 2023 r. poz. 1206), osoby, której te
+dane dotyczą.
+     6. Minister właściwy do spraw wewnętrznych określi, w drodze rozporządzenia, wzór
+wniosku o wprowadzenie danych na listę ostrzegawczą ETIAS, ich aktualizację albo usunięcie
+z tej listy, przekazywanego za pośrednictwem alternatywnego kanału wymiany informacji,
+mając na względzie zapewnienie sprawności zarządzania krajowymi wpisami na liście
+ostrzegawczej ETIAS.
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 24
+X kadencja/druk nr 3371
+
+     Art. 26. Uprawnienie do występowania z wnioskiem o wprowadzenie danych na listę
+ostrzegawczą ETIAS, ich aktualizację lub usunięcie z tej listy przysługuje:
+1)   ministrowi właściwemu do spraw wewnętrznych;
+2)   ministrowi właściwemu do spraw zagranicznych;
+3)   prokuratorowi;
+4)   Straży Granicznej;
+5)   Policji;
+6)   Krajowej Administracji Skarbowej;
+7)   Szefowi Urzędu do Spraw Cudzoziemców;
+8)   Agencji Bezpieczeństwa Wewnętrznego;
+9)   Agencji Wywiadu;
+10) Centralnemu Biuru Antykorupcyjnemu;
+11) Służbie Ochrony Państwa;
+12) Służbie Kontrwywiadu Wojskowego;
+13) Służbie Wywiadu Wojskowego;
+14) Żandarmerii Wojskowej.
+
+     Art. 27. 1. Organ:
+1)   występując z wnioskiem o wprowadzenie danych na listę ostrzegawczą ETIAS lub ich
+     aktualizację lub
+2)   w okresie obowiązywania wpisu na liście ostrzegawczej ETIAS
+– jest odpowiedzialny za weryfikację, czy dane zawarte we wniosku o wprowadzenie lub
+aktualizację lub obowiązujący wpis na tej liście nie odpowiadają wpisowi dokonanemu
+w Systemie Informacyjnym Schengen, żeby uniknąć powielenia wpisów danych zgodnie
+z art. 35 ust. 3 rozporządzenia 2018/1240.
+     2. Jeżeli zostanie stwierdzone powielenie wpisów, o którym mowa w ust. 1, nie
+wprowadza się na listę ostrzegawczą ETIAS danych ani nie aktualizuje się ich, a wprowadzone
+dane usuwa się.
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 25
+X kadencja/druk nr 3371
+
+     Art. 28. 1. Komendant Główny Straży Granicznej w zakresie wprowadzania danych na
+listę ostrzegawczą ETIAS, ich aktualizacji lub usunięcia z tej listy, a także zarządzania
+krajowymi wpisami na tej liście jest uprawniony do:
+1)   oceny wniosku o wprowadzenie danych na listę ostrzegawczą ETIAS, ich aktualizację lub
+     usunięcie z tej listy – w zakresie warunków określonych w art. 35 ust. 1 rozporządzenia
+     2018/1240;
+2)   wystąpienia      o przekazanie     dodatkowych      informacji      dotyczących   wniosku
+     o wprowadzenie danych na listę ostrzegawczą ETIAS, ich aktualizację lub usunięcie z tej
+     listy lub informacji dotyczących wpisów obowiązujących na tej liście;
+3)   nieuwzględnienia wniosku o wprowadzenie danych na listę ostrzegawczą ETIAS, ich
+     aktualizację lub usunięcie z tej listy w wyniku dokonanej oceny, o której mowa w pkt 1.
+     2. W przypadku, o którym mowa w ust. 1 pkt 3, Komendant Główny Straży Granicznej
+powiadamia organ wnioskujący o przyczynach nieuwzględnienia wniosku.
+     3. W przypadku, o którym mowa w ust. 1 pkt 2, udzielenie odpowiedzi następuje
+w terminie 7 dni od dnia, w którym Komendant Główny Straży Granicznej wystąpił do
+wnioskującego organu o przekazanie dodatkowych informacji.
+
+     Art. 29. 1. Organ, na którego wniosek dane zostały wprowadzone na listę ostrzegawczą
+ETIAS, odpowiada za terminową weryfikację danych wprowadzonych na tę listę, w tym ocenę
+ich aktualności oraz prawdziwości, zgodnie z art. 35 ust. 4 i 6 rozporządzenia 2018/1240.
+     2. Weryfikacja, o której mowa w ust. 1, jest dokonywana:
+1)   nierzadziej niż raz na 12 miesięcy – w przypadku wpisów na liście ostrzegawczej ETIAS
+     ważnych powyżej 12 miesięcy lub
+2)   przed upływem terminu ważności wpisu na liście ostrzegawczej ETIAS – w przypadku
+     wpisów ważnych 12 miesięcy albo poniżej 12 miesięcy
+– zgodnie z art. 35 ust. 5 rozporządzenia 2018/1240.
+     3. Organ, na którego wniosek dane zostały wprowadzone na listę ostrzegawczą ETIAS,
+niezwłocznie powiadamia Komendanta Głównego Straży Granicznej o wyniku weryfikacji,
+o której mowa w ust. 1, w celu aktualizacji danych wprowadzonych na listę ostrzegawczą
+ETIAS lub ich usunięcia z tej listy.
+     4. Brak powiadomienia o wyniku dokonanej weryfikacji, o której mowa w ust. 1,
+w terminach, o których mowa w ust. 2, skutkuje usunięciem wpisu z listy ostrzegawczej
+ETIAS.
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 26
+X kadencja/druk nr 3371
+
+     Art. 30. 1. Komendant Główny Straży Granicznej w przypadku:
+1)   trafienia w wyniku porównania, o którym mowa w art. 20 ust. 4 rozporządzenia
+     2018/1240, albo
+2)   powiadomienia, o którym mowa w art. 35a ust. 1 rozporządzenia 2018/1240, albo
+3)   weryfikacji zapytania, o którym mowa w art. 8 ust. 2 lit. h rozporządzenia 2018/1240
+– dotyczących krajowego wpisu na liście ostrzegawczej ETIAS może przeprowadzić
+dodatkowe czynności, o których mowa w art. 9 ust. 4, w tym konsultacje z organem, na którego
+wniosek dane zostały wprowadzone na listę ostrzegawczą ETIAS, oraz uzyskać szczegółowe
+informacje i dokumenty uzasadniające wpis na tej liście.
+     2. Organy, o których mowa w art. 26, wyznaczają punkty kontaktowe do konsultacji
+prowadzonych zgodnie z ust. 1 oraz niezwłocznie zawiadamiają w formie pisemnej, w postaci
+papierowej lub elektronicznej, Komendanta Głównego Straży Granicznej o wyznaczonych
+punktach kontaktowych i ich danych teleadresowych, w szczególności o adresie, numerze
+telefonu, adresie e-mail, a także o wszelkich zmianach dotyczących tych danych.
+     3. Do konsultacji prowadzonych zgodnie z ust. 1 oraz ich terminów stosuje się
+odpowiednio przepisy art. 10 ust. 2–4, 8 i 9.
+
+                                           Rozdział 7
+
+                                  Bezpieczeństwo KSI ETIAS
+
+     Art. 31. Organy uprawnione do przetwarzania danych ETIAS są obowiązane, w zakresie
+swojej właściwości, współpracować z Komendantem Głównym Straży Granicznej w celu
+realizacji zadań związanych z udziałem Rzeczypospolitej Polskiej w ETIAS, w tym udzielać
+informacji, przekazywać dokumenty oraz aktualne i niezbędne dane do prowadzenia wykazu
+jednostek operacyjnych, o którym mowa w art. 50 ust. 3 rozporządzenia 2018/1240, oraz
+przekazywać wykaz organów, o którym mowa w art. 13 ust. 5 rozporządzenia 2018/1240,
+a także niezwłocznie zgłaszać ujawnione incydenty bezpieczeństwa i nieprawidłowości
+w związku z dostępem do KSI ETIAS oraz przetwarzaniem danych poprzez KSI ETIAS.
+
+     Art. 32. Komendant Główny Straży Granicznej w terminie do dnia 31 marca każdego
+roku przedstawia ministrowi właściwemu do spraw wewnętrznych sprawozdanie dotyczące
+oceny funkcjonowania KSI ETIAS w poprzednim roku kalendarzowym.
+
+     Art. 33. 1. Minister właściwy do spraw wewnętrznych sprawuje                 nadzór nad
+funkcjonowaniem KSI ETIAS.
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 27
+X kadencja/druk nr 3371
+
+     2. Minister właściwy do spraw wewnętrznych w celu sprawowania nadzoru ma prawo do:
+1)   dostępu do informacji, o których mowa w art. 59 ust. 3 lit. k rozporządzenia 2018/1240;
+2)   sprawdzania, czy KSI ETIAS spełnia wymagania techniczne niezbędne do udziału
+     Rzeczypospolitej Polskiej w ETIAS;
+3)   sprawdzania, czy osoby mające dostęp do KSI ETIAS posiadają ważne upoważnienie do
+     dostępu do KSI ETIAS oraz przetwarzania danych poprzez KSI ETIAS, a także
+     zaświadczenie o przeszkoleniu w zakresie zasad bezpieczeństwa danych, ich ochrony
+     oraz w zakresie praw podstawowych;
+4)   sprawdzania, czy opis zadań i funkcji osób mających dostęp do KSI ETIAS jest
+     prawidłowy;
+5)   sprawdzania, czy organy mające bezpośredni dostęp do KSI ETIAS zapewniają jego
+     odpowiednią        ochronę     fizyczną,   w szczególności     uniemożliwiają   osobom
+     nieuprawnionym dostęp do KSI ETIAS.
+
+     Art. 34. Minister właściwy do spraw wewnętrznych, sprawując nadzór, o którym mowa
+w art. 33 ust. 1, może:
+1)   żądać przedłożenia informacji w zakresie niezbędnym do ustalenia stanu faktycznego;
+2)   przeprowadzać, w godzinach urzędowania danego organu, oględziny urządzeń, nośników
+     oraz systemów informatycznych włączonych do KSI ETIAS w ramach danego organu;
+3)   zlecać sporządzanie ekspertyz i opinii;
+4)   żądać zablokowania bezpośredniego dostępu do KSI ETIAS do czasu usunięcia
+     stwierdzonych nieprawidłowości.
+
+     Art. 35. 1. Organy uprawnione do przetwarzania danych ETIAS współpracują
+z Komendantem Głównym Straży Granicznej na podstawie pisemnego porozumienia, które
+dotyczy realizacji wymagań technicznych i organizacyjnych w zakresie przygotowania
+i podłączenia do KSI ETIAS, dostępu do tego systemu oraz zapewnienia bezpieczeństwa KSI
+ETIAS – niezbędnych do wypełnienia obowiązków Rzeczypospolitej Polskiej wynikających
+z udziału w ETIAS.
+     2. Porozumienie, o którym mowa w ust. 1, Komendant Główny Straży Granicznej zawiera
+z organem centralnym, jeżeli inne organy lub podmioty w ramach danej służby lub instytucji
+korzystają z tych samych systemów teleinformatycznych.
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 28
+X kadencja/druk nr 3371
+
+                                           Rozdział 8
+
+                          Ochrona danych osobowych w KSI ETIAS
+
+     Art. 36. 1. Organy uprawnione do przetwarzania danych ETIAS, każdy we własnym
+zakresie, udzielają użytkownikowi indywidualnemu lub użytkownikowi końcowemu
+upoważnienia do dostępu do KSI ETIAS oraz przetwarzania danych poprzez KSI ETIAS oraz
+cofają to upoważnienie, a także prowadzą ewidencję tych upoważnień.
+     2. Warunkiem udzielenia upoważnienia, o którym mowa w ust. 1, jest odbycie szkolenia
+dotyczącego dostępu do KSI ETIAS oraz przetwarzania danych poprzez KSI ETIAS,
+w szczególności w zakresie zasad bezpieczeństwa danych oraz ich ochrony, a także w zakresie
+praw podstawowych.
+     3. Organ uprawniony do przetwarzania danych ETIAS zapewnia szkolenie, o którym
+mowa w ust. 2.
+     4. Szkolenie, o którym mowa w ust. 2, jest prowadzone na podstawie programu szkolenia
+opracowanego i zatwierdzonego przez Komendanta Głównego Straży Granicznej. Szkolenie
+kończy się uzyskaniem zaświadczenia o jego ukończeniu.
+     5. Upoważnienie, o którym mowa w ust. 1, zawiera:
+1)   imię i nazwisko użytkownika indywidualnego lub użytkownika końcowego;
+2)   numer PESEL użytkownika indywidualnego lub użytkownika końcowego;
+3)   zakres upoważnienia użytkownika indywidualnego lub użytkownika końcowego;
+4)   okres, na który udziela się upoważnienia;
+5)   nazwę organu uprawnionego do przetwarzania danych ETIAS;
+6)   informację o odbyciu szkolenia, o którym mowa w ust. 2;
+7)   adres e-mail użytkownika indywidualnego lub użytkownika końcowego;
+8)   numer     telefonu   kontaktowego     użytkownika    indywidualnego   lub   użytkownika
+     końcowego;
+9)   numer upoważnienia;
+10) imię, nazwisko, stanowisko służbowe i podpis osoby upoważnionej do udzielenia
+     upoważnienia;
+11) datę i miejsce wydania upoważnienia.
+     6. Użytkownik indywidualny oraz użytkownik końcowy składają dołączane do
+upoważnienia, o którym mowa w ust. 1, oświadczenie o zobowiązaniu do zapewnienia
+bezpieczeństwa danych osobowych, w tym ochrony przed niedozwolonym lub niezgodnym
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 29
+X kadencja/druk nr 3371
+
+z prawem przetwarzaniem danych osobowych oraz ich przypadkową utratą, zniszczeniem lub
+uszkodzeniem.
+     7. Organ uprawniony do przetwarzania danych ETIAS może upoważnić podległych mu
+funkcjonariuszy lub pracowników do udzielania i cofania w jego imieniu upoważnień,
+o których mowa w ust. 1.
+     8. Komendant Główny Straży Granicznej, na wniosek organu uprawnionego do
+przetwarzania danych ETIAS, nadaje albo zmienia użytkownikowi indywidualnemu
+uprawnienie do dostępu do KSI ETIAS oraz przetwarzania danych poprzez KSI ETIAS
+z wykorzystaniem aplikacji WWW ETIAS i w tym celu przydziela temu użytkownikowi
+spersonalizowany identyfikator i hasło. Jeżeli zmieni się zakres uprawnień, użytkownikowi
+indywidualnemu nie przydziela się ponownie spersonalizowanego identyfikatora ani hasła.
+     9. Wniosek, o którym mowa w ust. 8, zawiera:
+1)   imię i nazwisko użytkownika indywidualnego;
+2)   numer PESEL użytkownika indywidualnego;
+3)   zakres uprawnień, które nadaje się albo zmienia użytkownikowi indywidualnemu;
+4)   okres, na który nadaje się albo zmienia uprawnienia użytkownikowi indywidualnemu;
+5)   nazwę organu uprawnionego do przetwarzania danych ETIAS;
+6)   informację o wydaniu upoważnienia, o którym mowa w ust. 1, w tym załączone
+     odwzorowanie cyfrowe tego upoważnienia;
+7)   informację o odbyciu szkolenia, o którym mowa w ust. 2;
+8)   adres e-mail użytkownika indywidualnego;
+9)   numer telefonu kontaktowego użytkownika indywidualnego.
+     10. Zakres wnioskowanych uprawnień, o których mowa w ust. 9 pkt 3, nie może być
+szerszy niż zakres upoważnienia udzielonego użytkownikowi indywidualnemu wskazany
+w ust. 5 pkt 3.
+     11. Komendant Główny Straży Granicznej cofa użytkownikowi indywidualnemu
+uprawnienie do dostępu do KSI ETIAS oraz przetwarzania danych poprzez KSI ETIAS
+z wykorzystaniem aplikacji WWW ETIAS – na wniosek organu, który wystąpił o nadanie
+uprawnień użytkownikowi indywidualnemu, zawierający:
+1)   imię i nazwisko użytkownika indywidualnego;
+2)   numer PESEL użytkownika indywidualnego;
+3)   nazwę organu uprawnionego do przetwarzania danych ETIAS;
+4)   spersonalizowany identyfikator.
+Liczba stron : 65     Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 30
+X kadencja/druk nr 3371
+
+     12. Wnioski, o których mowa w ust. 8 i 11, składa się w formie elektronicznej,
+z wykorzystaniem aplikacji WWW ETIAS.
+     13.     Jeżeli      wniosek,    o którym     mowa     w ust. 8   lub 11,   zawiera   braki
+formalne, w szczególności jest niekompletny, zawiera niepoprawne informacje lub jest
+niezasadny, Komendant Główny Straży Granicznej nie uwzględnia wniosku o nadanie, zmianę
+albo cofnięcie uprawnień użytkownikowi indywidualnemu oraz informuje organ uprawniony
+do przetwarzania danych ETIAS o przyczynach nieuwzględnienia wniosku.
+     14. Organ uprawniony do przetwarzania danych ETIAS wyznacza podległych
+funkcjonariuszy lub pracowników, którzy w ramach organu są upoważnieni do:
+1)   składania wniosków o nadanie, zmianę lub cofnięcie uprawnień, o których mowa w ust. 8
+     i 11, z wykorzystaniem aplikacji WWW ETIAS;
+2)   przeglądania ewidencji, o której mowa w art. 5 ust. 2 pkt 7, w zakresie zgodnym
+     z przypisaniem użytkownika indywidualnego do struktury organizacyjnej danego organu
+     uprawnionego do przetwarzania danych ETIAS określonej w słownikach systemowych
+     KSI ETIAS;
+3)   aktualizowania słowników systemowych KSI ETIAS w zakresie udostępnionym
+     w aplikacji WWW ETIAS.
+     15. Organ uprawniony do przetwarzania danych ETIAS informuje w formie pisemnej,
+w postaci papierowej lub elektronicznej, Komendanta Głównego Straży Granicznej
+o wyznaczonych osobach, o których mowa w ust. 14, w celu nadania im uprawnień do aplikacji
+WWW ETIAS oraz przydzielenia spersonalizowanego identyfikatora i hasła oraz przekazuje
+informacje i dane o tych osobach, a także o każdej zmianie dotyczącej tych informacji i danych.
+Do zakresu przekazywanych informacji i danych przepisy ust. 9 pkt 1, 2, 4, 5 i 7–9 stosuje się
+odpowiednio.
+     16. Komendant Główny Straży Granicznej może upoważnić funkcjonariuszy lub
+pracowników Straży Granicznej do nadawania i cofania w jego imieniu uprawnień, o których
+mowa w ust. 8 i 15.
+     17. Ewidencja upoważnień, o której mowa w ust. 1, zawiera elementy wymienione
+w ust. 5 pkt 1–5 i 7–9, a także datę udzielenia lub cofnięcia upoważnienia. Ewidencja
+upoważnień może być prowadzona w formie elektronicznej.
+     18. Ewidencja, o której mowa w art. 5 ust. 2 pkt 7, zawiera elementy wymienione w ust. 9
+oraz spersonalizowany identyfikator użytkownika indywidualnego lub osób, o których mowa
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 31
+X kadencja/druk nr 3371
+
+w ust. 14, i datę nadania lub cofnięcia uprawnień. Ewidencja ta może być prowadzona w formie
+elektronicznej.
+     19. Administratorem danych przetwarzanych w KSI ETIAS jest Komendant Główny
+Straży Granicznej.
+     20. Minister właściwy do spraw wewnętrznych określi, w drodze rozporządzenia:
+1)   wzór upoważnienia do dostępu do KSI ETIAS oraz przetwarzania danych poprzez KSI
+     ETIAS, o którym mowa w ust. 1,
+2)   wzór oświadczenia, o którym mowa w ust. 6,
+3)   sposób przekazywania informacji o przydzielonym spersonalizowanym identyfikatorze
+     i przydzielonym haśle
+– mając na względzie zapewnienie bezpieczeństwa danych oraz prawidłową realizację przez
+Rzeczpospolitą Polską obowiązków wynikających z udziału w ETIAS.
+
+     Art. 37. 1. Prezes Urzędu Ochrony Danych Osobowych jest organem nadzorczym
+w rozumieniu art. 66 rozporządzenia 2018/1240.
+     2. Prezes Urzędu Ochrony Danych Osobowych w ramach sprawowanego nadzoru,
+o którym mowa w art. 66 rozporządzenia 2018/1240:
+1)   monitoruje, czy dane osobowe są przetwarzane w KSI ETIAS zgodnie z prawem;
+2)   publikuje co roku, do dnia 31 marca, na stronie internetowej Urzędu Ochrony Danych
+     Osobowych informacje, o których mowa w art. 64 ust. 6 rozporządzenia 2018/1240,
+     przekazywane przez Komendanta Głównego Straży Granicznej, na temat:
+     a)    liczby wniosków o sprostowanie, uzupełnienie, usunięcie lub ograniczenie
+           przetwarzania danych,
+     b)    działań podjętych w ramach odpowiedzi na wnioski,
+     c)    liczby sprostowań, uzupełnień, usunięć i ograniczeń przetwarzania dokonanych
+           w odpowiedzi na wnioski zainteresowanych osób.
+     3. Do monitoringu oraz kontroli operacji przetwarzania danych, o których mowa
+odpowiednio w art. 66 ust. 3 i 4 rozporządzenia 2018/1240, w zakresie nieuregulowanym
+w ustawie stosuje się odpowiednio przepisy rozdziału 9 ustawy z dnia 10 maja 2018 r.
+o ochronie danych osobowych (Dz. U. z 2019 r. poz. 1781 oraz z 2026 r. poz. 252, 548 i 1003)
+albo art. 6 ustawy z dnia 14 grudnia 2018 r. o ochronie danych osobowych przetwarzanych
+w związku z zapobieganiem i zwalczaniem przestępczości.
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 32
+X kadencja/druk nr 3371
+
+     Art. 38. 1. Do rozpatrywania wniosków cudzoziemców, które dotyczą realizacji praw,
+o których mowa w art. 64 rozporządzenia 2018/1240, nie stosuje się przepisów ustawy z dnia
+14 czerwca 1960 r. – Kodeks postępowania administracyjnego.
+     2. Wnioski, o których mowa w ust. 1, składa się za pośrednictwem ogólnodostępnej
+strony internetowej lub aplikacji na urządzenia mobilne, o których mowa w art. 16 ust. 1
+rozporządzenia 2018/1240, a w przypadku ich niedostępności wniosek składa się w postaci
+elektronicznej, za pośrednictwem narzędzia teleinformatycznego Straży Granicznej.
+W przypadku małoletnich wniosek składa osoba sprawująca władzę rodzicielską lub opiekun
+prawny.
+     3. Wniosek składany za pośrednictwem narzędzia teleinformatycznego Straży Granicznej
+zawiera:
+1)   numer wniosku, o którym mowa w art. 19 ust. 2 rozporządzenia 2018/1240;
+2)   dane cudzoziemca, o których mowa w art. 17 ust. 2 lit. a, aa oraz d–g rozporządzenia
+     2018/1240;
+3)   informacje o rodzaju wniosku w sprawie dostępu do danych osobowych, ich
+     sprostowania, uzupełnienia, usunięcia lub ograniczenia przetwarzania;
+4)   uzasadnienie;
+5)   dane osoby sprawującej władzę rodzicielską lub opiekuna prawnego, o których mowa
+     w art. 17 ust. 2 lit. k rozporządzenia 2018/1240 – w przypadku, o którym mowa w ust. 2
+     zdanie drugie;
+6)   odwzorowanie cyfrowe pełnomocnictwa wraz z dowodem wniesienia opłaty skarbowej w
+     przypadkach określonych w ustawie z dnia 16 listopada 2006 r. o opłacie skarbowej oraz
+     dane, o których mowa w art. 17 ust. 2 lit. m rozporządzenia 2018/1240 – w przypadku,
+     gdy wniosek składa pełnomocnik;
+7)   odwzorowanie cyfrowe innych dokumentów – w przypadku gdy cudzoziemiec je posiada;
+8)   odwzorowanie cyfrowe podpisanego przez osobę składającą wniosek pisemnego
+     oświadczenia, że podane we wniosku informacje i przedstawione dokumenty są
+     kompletne, autentyczne i prawidłowe, zawierającego klauzulę o następującej treści:
+     „Podane we wniosku informacje i przedstawione dokumenty są kompletne, autentyczne
+     i prawidłowe. Jestem świadomy (-a) odpowiedzialności karnej za złożenie fałszywego
+     oświadczenia.”.
+     4. Oświadczenie, o którym mowa w ust. 3              pkt 8, składa się   pod rygorem
+odpowiedzialności karnej za złożenie fałszywego oświadczenia. Klauzula, o której mowa
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 33
+X kadencja/druk nr 3371
+
+w ust. 3 pkt 8, zastępuje pouczenie organu uprawnionego do odebrania oświadczenia
+o odpowiedzialności karnej za złożenie fałszywego oświadczenia.
+     5. Złożenie wniosku za pośrednictwem narzędzia teleinformatycznego Straży Granicznej
+następuje w języku polskim, po dokonaniu uwierzytelnienia na podstawie danych, o których
+mowa w ust. 3 pkt 1 i 2.
+     6. Dokumenty lub informacje sporządzone w języku obcym, które służą za dowód
+w postępowaniu dotyczącym realizacji praw, o których mowa w art. 64 rozporządzenia
+2018/1240, składa się wraz z ich tłumaczeniem na język polski, zawierającym imię i nazwisko,
+adres, numer telefonu kontaktowego i podpis tłumacza, który dokonał przekładu, a także datę
+sporządzenia przekładu.
+     7. Informacja o przyczynie odmowy, o której mowa w art. 64 ust. 3 rozporządzenia
+2018/1240, jest sporządzana w postaci elektronicznej przez Komendanta Głównego Straży
+Granicznej      i opatrywana     podpisem      elektronicznym    dostępnym   w europejskim
+oprogramowaniu dla jednostek krajowych ETIAS albo kwalifikowanym podpisem
+elektronicznym, podpisem zaufanym, podpisem osobistym, kwalifikowaną pieczęcią
+elektroniczną upoważnionego pracownika lub funkcjonariusza, ze wskazaniem w treści pisma
+osoby opatrującej pismo pieczęcią, o których mowa w ustawie z dnia 17 lutego 2005 r.
+o informatyzacji działalności podmiotów realizujących zadania publiczne, oraz doręczana na
+adres poczty elektronicznej.
+     8. W przypadku, o którym mowa w ust. 7, cudzoziemcowi przysługuje prawo wniesienia
+skargi do Prezesa Urzędu Ochrony Danych Osobowych lub sprawy do sądu powszechnego.
+Cudzoziemca poucza się o sposobie wniesienia skargi lub sprawy oraz informuje na temat
+pomocy, o której mowa w art. 64 ust. 4 rozporządzenia 2018/1240.
+     9. Komendant Główny Straży Granicznej prowadzi rejestr złożonych wniosków i sposobu
+ich rozpatrzenia zgodnie z art. 64 ust. 6 rozporządzenia 2018/1240. Rejestr prowadzi się
+w formie elektronicznej.
+     10. Komendant Główny Straży Granicznej przekazuje Prezesowi Urzędu Ochrony
+Danych Osobowych informacje z rejestru, o którym mowa w ust. 9, w terminie wskazanym
+w art. 64 ust. 6 rozporządzenia 2018/1240.
+Liczba stron : 65     Data : 2026-12-16    Nazwa pliku : V15_2742-0.PK 34
+X kadencja/druk nr 3371
+
+                                               Rozdział 9
+
+                                          Zmiany w przepisach
+
+       Art. 39. W ustawie z dnia 12 października 1990 r. o Straży Granicznej (Dz. U. z 2026 r.
+poz. 367, z późn. zm.3)) wprowadza się następujące zmiany:
+1)     po art. 2b dodaje się art. 2c w brzmieniu:
+             „Art. 2c. 1. Komendant Główny Straży Granicznej tworzy, prowadzi, rozwija
+       i utrzymuje Krajowy Rejestr Cudzoziemców, zwany dalej „KRC”, w celu:
+       1)    identyfikowania       i weryfikowania        danych   cudzoziemców       za    pomocą
+             zaawansowanych algorytmów porównywania tych danych;
+       2)    umożliwiania organom administracji publicznej oraz innym podmiotom, które
+             realizują zadania publiczne, weryfikacji danych cudzoziemców w celu zapewnienia
+             właściwej jakości oraz poprawności tych danych;
+       3)    zapewniania funkcjonowania wyspecjalizowanego narzędzia teleinformatycznego
+             wykorzystywanego do:
+             a)     ochrony bezpieczeństwa i porządku publicznego w Rzeczypospolitej Polskiej,
+             b)     przeciwdziałania nielegalnej migracji, wsparcia monitorowania i analizowania
+                    zjawisk migracyjnych, w tym rozpoznawania zagrożeń migracyjnych,
+             c)     wspierania realizacji działań umożliwiających przeciwdziałanie nadużyciom
+                    w zakresie korzystania przez cudzoziemców z pomocy udzielanej ze środków
+                    publicznych, w tym pomocy społecznej,
+             d)     wspierania realizacji obowiązków wynikających z udziału Rzeczypospolitej
+                    Polskiej w wielkoskalowych systemach informacyjnych Unii Europejskiej
+                    w celu zapewnienia wysokiego poziomu bezpieczeństwa w ramach unijnej
+                    przestrzeni wolności, bezpieczeństwa i sprawiedliwości,
+             e)     wspierania realizacji czynności administracyjnych podejmowanych wobec
+                    cudzoziemców przez organy administracji publicznej i inne podmioty, które
+                    realizują zadania publiczne,
+             f)     wspierania wymiany informacji na podstawie umów międzynarodowych
+                    w kontekście nielegalnej imigracji.
+
+
+
+
+3)
+     Zmiany tekstu jednolitego wymienionej ustawy zostały ogłoszone w Dz. U. z 2026 r. poz. 646, 815,
+     821, 864, 1123, 1281 i ….
+Liczba stron : 65   Data : 2026-12-16     Nazwa pliku : V15_2742-0.PK 35
+X kadencja/druk nr 3371
+
+            2. KRC jest prowadzony w systemie teleinformatycznym w rozumieniu art. 3 pkt 3
+       ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących
+       zadania publiczne.
+            3. KRC w zakresie przetwarzanych danych i informacji o cudzoziemcach jest
+       zasilany w drodze teletransmisji przez systemy teleinformatyczne, w tym rejestry i bazy
+       danych prowadzone przez:
+       1)   ministra właściwego do spraw wewnętrznych – na podstawie przepisów art. 59
+            ust. 1 ustawy z dnia 2 kwietnia 2009 r. o obywatelstwie polskim (Dz. U. z 2025 r.
+            poz. 1611 oraz z 2026 r. poz. …) oraz art. 34 ust. 1 ustawy z dnia 9 listopada 2000 r.
+            o repatriacji (Dz. U. z 2026 r. poz. 90),
+       2)   ministra właściwego do spraw zagranicznych – na podstawie przepisów art. 23
+            ust. 3 ustawy z dnia 7 września 2007 r. o Karcie Polaka (Dz. U. z 2026 r. poz. 76),
+       3)   ministra właściwego do spraw informatyzacji – na podstawie przepisów art. 6 ust. 1
+            i art. 44c ust. 1 ustawy z dnia 24 września 2010 r. o ewidencji ludności (Dz. U.
+            z 2026 r. poz. 384 i 1206),
+       4)   ministra właściwego do spraw pracy – na podstawie przepisów art. 26 ust. 1 ustawy
+            z dnia 20 marca 2025 r. o rynku pracy i służbach zatrudnienia (Dz. U. poz. 620,
+            z późn. zm.4)),
+       5)   ministra właściwego do spraw szkolnictwa wyższego i nauki – na podstawie
+            przepisów art. 342 ust. 1 ustawy z dnia 20 lipca 2018 r. – Prawo o szkolnictwie
+            wyższym i nauce (Dz. U. z 2026 r. poz. 1362),
+       6)   ministra właściwego do spraw zabezpieczenia społecznego – na podstawie
+            przepisów art. 23 ust. 4a ustawy z dnia 12 marca 2004 r. o pomocy społecznej
+            (Dz. U. z 2026 r. poz. 639, 974 i 986),
+       7)   Szefa Urzędu do Spraw Cudzoziemców – na podstawie przepisów art. 449
+            ust. 1 ustawy z dnia 12 grudnia 2013 r. o cudzoziemcach w zakresie danych,
+            o których mowa w art. 449 ust. 2 pkt 1–7, 8–12, 16, 17 i 19 tej ustawy,
+       8)   Komendanta Głównego Straży Granicznej – na podstawie przepisów art. 2b,
+       9)   Dyrektora Generalnego Służby Więziennej – na podstawie przepisów art. 2 ust. 2
+            pkt 7a ustawy z dnia 9 kwietnia 2010 r. o Służbie Więziennej (Dz. U. z 2025 r.
+            poz. 1750 i 1823 oraz z 2026 r. poz. 1123),
+
+4)
+     Zmiany wymienionej ustawy zostały ogłoszone w Dz. U. z 2025 r. poz. 1746 i 1794 oraz z 2026 r.
+     poz. 451, 507, 734, 1123 i ....
+Liczba stron : 65     Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 36
+X kadencja/druk nr 3371
+
+     10) Zakład Ubezpieczeń Społecznych – na podstawie przepisów art. 33 ust. 1 pkt 3 i
+           4 ustawy z dnia 13 października 1998 r. o systemie ubezpieczeń społecznych
+           (Dz. U. z 2026 r. poz. 1474)
+     – zwane dalej „systemami źródłowymi”.
+           4. Cudzoziemcowi, którego dane są przetwarzane w KRC, jest nadawany Główny
+     Identyfikator Cudzoziemca, zwany dalej „GIC”.
+           5.   GIC       jest   symbolem      alfanumerycznym   identyfikującym   cudzoziemca,
+     generowanym automatycznie, przy wsparciu algorytmów porównywania danych
+     alfanumerycznych.
+           6. W KRC przetwarza się następujące dane i informacje dotyczące cudzoziemca:
+     1)    imię (imiona);
+     2)    nazwisko (nazwiska);
+     3)    imiona poprzednie;
+     4)    nazwiska poprzednie;
+     5)    data urodzenia;
+     6)    płeć;
+     7)    imię (imiona) ojca;
+     8)    imię (imiona) matki;
+     9)    kraj urodzenia;
+     10) miejsce urodzenia;
+     11) obywatelstwa;
+     12) narodowość;
+     13) informacje o wydanych cudzoziemcowi lub posiadanych przez cudzoziemca
+           dokumentach:
+           a)       rodzaj dokumentu,
+           b)       seria i numer dokumentu,
+           c)       data wydania dokumentu,
+           d)       data ważności dokumentu,
+           e)       kraj wydania dokumentu,
+           f)       organ wydający dokument,
+           g)       miejsce wydania dokumentu;
+     14) odciski linii papilarnych;
+     15) wizerunek twarzy;
+Liczba stron : 65     Data : 2026-12-16    Nazwa pliku : V15_2742-0.PK 37
+X kadencja/druk nr 3371
+
+     16) GIC;
+     17) numer PESEL, o ile został nadany;
+     18) inne krajowe lub zagraniczne numery identyfikacyjne, o ile zostały nadane;
+     19) identyfikatory cudzoziemca w systemie źródłowym, jeśli istnieją;
+     20) identyfikator systemu źródłowego, jeśli istnieje;
+     21) informacje o: wnioskach, postanowieniach, decyzjach, wyrokach sądów, kontrolach,
+           czynnościach w zakresie wydania, odmowy wydania, unieważnienia lub cofnięcia
+           dokumentów          oraz    o innych    rozstrzygnięciach   lub   czynnościach,   w tym
+           czynnościach materialno-technicznych obejmujących w szczególności wpis lub
+           rejestrację, dotyczących cudzoziemca, przetwarzanych w systemie źródłowym,
+           zwanych dalej „zdarzeniami”, obejmujące:
+           a)       oznaczenie systemu źródłowego,
+           b)       identyfikator zdarzenia,
+           c)       nazwę organu rejestrującego zdarzenie,
+           d)       nazwę zdarzenia,
+           e)       datę zdarzenia,
+           f)       identyfikator sprawy, jeśli istnieje.
+           7. Organ lub podmiot, o których mowa w ust. 3 pkt 1–7 oraz 9 i 10, informują
+     niezwłocznie Komendanta Głównego Straży Granicznej o każdej zmianie w zakresie
+     danych i informacji dotyczących cudzoziemca, przetwarzanych w systemie źródłowym,
+     a także innych zasad i sposobu prowadzenia systemu źródłowego mogących mieć wpływ
+     na ciągłość zasilania KRC.
+           8. Organ lub podmiot, o których mowa w ust. 3 pkt 1–7 oraz 9 i 10, współdziałają z
+     Komendantem Głównym Straży Granicznej w przypadku awarii KRC lub systemu
+     źródłowego mających wpływ na ciągłość zasilania KRC.
+           9. Dane i informacje dotyczące cudzoziemca, przetwarzane w KRC udostępnia się
+     wyłącznie w drodze teletransmisji, w zakresie niezbędnym do realizacji ustawowych
+     zadań, następującym organom i podmiotom:
+     1)    ministrowi właściwemu do spraw wewnętrznych;
+     2)    ministrowi właściwemu do spraw zagranicznych;
+     3)    ministrowi właściwemu do spraw pracy;
+     4)    ministrowi właściwemu do spraw rodziny;
+     5)    ministrowi właściwemu do spraw zabezpieczenia społecznego;
+Liczba stron : 65     Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 38
+X kadencja/druk nr 3371
+
+     6)    ministrowi właściwemu do spraw szkolnictwa wyższego i nauki;
+     7)    Szefowi Urzędu do Spraw Cudzoziemców;
+     8)    Straży Granicznej;
+     9)    Policji;
+     10) Krajowej Administracji Skarbowej;
+     11) Agencji Bezpieczeństwa Wewnętrznego;
+     12) Agencji Wywiadu;
+     13) Centralnemu Biuru Antykorupcyjnemu;
+     14) Służbie Ochrony Państwa;
+     15) Służbie Kontrwywiadu Wojskowego;
+     16) Służbie Wywiadu Wojskowego;
+     17) Żandarmerii Wojskowej;
+     18) konsulom;
+     19) wojewodom;
+     20) Państwowej Inspekcji Pracy;
+     21) Zakładowi Ubezpieczeń Społecznych;
+     22) Radzie do Spraw Uchodźców;
+     23) innym organom administracji publicznej realizującym czynności administracyjne
+           dotyczące cudzoziemców.
+           10. Dane oraz informacje, o których mowa w ust. 6 pkt 12, 14, 15 i 19–21, są
+     udostępniane, jeżeli organy i podmioty, o których mowa w ust. 9, posiadają na podstawie
+     odrębnych przepisów uprawnienia do dostępu do tych danych lub informacji
+     przetwarzanych w systemach źródłowych.
+           11. Organy i podmioty, o których mowa w ust. 9 pkt 1–7 i 9–23, w celu uzyskania
+     danych przetwarzanych w KRC spełniają łącznie następujące warunki:
+     1)    posiadają        urządzenia      umożliwiające    odnotowanie      w ich   systemie
+           teleinformatycznym, kto, kiedy, w jakim celu oraz jakie dane uzyskał,
+     2)    posiadają       zabezpieczenia     techniczne    i organizacyjne   uniemożliwiające
+           wykorzystanie danych niezgodnie z celem ich uzyskania
+     – uzgodnione z Komendantem Głównym Straży Granicznej w drodze pisemnego
+     porozumienia.
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 39
+X kadencja/druk nr 3371
+
+           12. Dane przetwarzane w KRC są przechowywane przez okres ich przechowywania
+     w systemach źródłowych określony w odrębnych przepisach dotyczących tych systemów.
+     Po upływie tego okresu dane są automatycznie usuwane z KRC.
+           13. Komendant Główny Straży Granicznej jest administratorem danych
+     przetwarzanych w KRC.
+           14. Komendant Główny Straży Granicznej zapewnia właściwą eksploatację
+     techniczną i bezpieczeństwo funkcjonowania KRC oraz ochronę danych przetwarzanych
+     w KRC.
+           15. Komendant Główny Straży Granicznej stosuje środki techniczne i organizacyjne
+     w celu skutecznej ochrony danych osobowych, odpowiednie do zagrożeń oraz do
+     kategorii danych objętych ochroną. Środki te w szczególności zapewniają, aby dane
+     osobowe nie były udostępniane nieupoważnionym osobom fizycznym lub innym
+     nieupoważnionym podmiotom.
+           16. Jeżeli Komendant Główny Straży Granicznej, inny organ administracji
+     publicznej lub inny podmiot realizujący zadania publiczne posiadają informacje, że dane
+     przetwarzane w systemie źródłowym są niezgodne z prawdą lub nieaktualne, informują
+     o tym w formie elektronicznej organ lub podmiot, które prowadzą system źródłowy.
+     Właściwy organ lub podmiot, które prowadzą system źródłowy, dokonują weryfikacji
+     danych i w przypadku potwierdzenia, że dane są niezgodne z prawdą lub nieaktualne,
+     dokonują odpowiednich zmian danych przetwarzanych w systemie źródłowym oraz
+     zawiadamiają o tym organ lub podmiot, które przekazały informacje.
+           17. Minister właściwy do spraw wewnętrznych uczestniczy w realizacji zadań
+     związanych z rozwojem i utrzymaniem KRC.
+           18. Minister właściwy do spraw wewnętrznych określi, w drodze rozporządzenia,
+     warunki techniczne umożliwiające integrację systemów źródłowych z KRC w celu jego
+     zasilania w zakresie danych i informacji przetwarzanych w tych systemach, a także
+     terminy oraz sposób postępowania w przypadku awarii KRC lub systemu źródłowego,
+     mając na względzie zapewnienie bezpieczeństwa i ochrony danych.”;
+2)   w art. 3a w pkt 13 kropkę zastępuje się średnikiem i dodaje się pkt 14 w brzmieniu:
+     „14) pełnienie funkcji jednostki krajowej ETIAS, o której mowa w art. 8 ust.
+           1 rozporządzenia Parlamentu Europejskiego i Rady (UE) 2018/1240 z dnia
+           12 września 2018 r. ustanawiającego europejski system informacji o podróży oraz
+           zezwoleń na podróż (ETIAS) i zmieniającego rozporządzenia (UE) nr 1077/2011,
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 40
+X kadencja/druk nr 3371
+
+           (UE) nr 515/2014, (UE) 2016/399, (UE) 2016/1624 i (UE) 2017/2226 (Dz. Urz. UE
+           L 236 z 19.09.2018, str. 1, z późn. zm.).”.
+
+     Art. 40. W ustawie z dnia 24 maja 2000 r. o Krajowym Rejestrze Karnym (Dz. U.
+z 2024 r. poz. 276, z 2025 r. poz. 1235 oraz z 2026 r. poz. 252, 421 i 760) w art. 6 w ust. 1:
+1)   w pkt 7 po wyrazach „w ustawie” dodaje się wyrazy „lub w przepisach prawa Unii
+     Europejskiej”;
+2)   w pkt 9 po wyrazach „w ustawie” dodaje się wyrazy „lub w przepisach prawa Unii
+     Europejskiej”;
+3)   w pkt 10 po wyrazach „z przepisów ustawy” dodaje się wyrazy „lub z przepisów prawa
+     Unii Europejskiej”;
+4)   w pkt 10a po wyrazach „z przepisów ustawy” dodaje się wyrazy „lub z przepisów prawa
+     Unii Europejskiej”.
+
+     Art. 41. W ustawie z dnia 13 czerwca 2003 r. o udzielaniu cudzoziemcom ochrony
+na terytorium Rzeczypospolitej Polskiej (Dz. U. z 2026 r. poz. 862) wprowadza się następujące
+zmiany:
+1)   w art. 88b w ust. 1 zdanie pierwsze otrzymuje brzmienie:
+     „Sąd rejonowy właściwy ze względu na siedzibę wnioskującego organu Straży Granicznej
+     wydaje postanowienie o umieszczeniu wnioskodawcy lub osoby, w której imieniu
+     wnioskodawca występuje, w strzeżonym ośrodku lub o zastosowaniu wobec nich aresztu
+     dla cudzoziemców.”;
+2)   w art. 89n dodaje się ust. 4 i 5 w brzmieniu:
+           „4. Szef Urzędu niezwłocznie informuje Komendanta Głównego Straży Granicznej
+     o wydaniu      dokumentu      podróży    przewidzianego     w    Konwencji      Genewskiej
+     cudzoziemcowi posiadającemu ważne zezwolenie na podróż, o którym mowa w art. 36
+     ust. 1 lub art. 44 ust. 1 rozporządzenia Parlamentu Europejskiego i Rady (UE)
+     2018/1240 z dnia 12 września 2018 r. ustanawiającego europejski system informacji
+     o podróży oraz zezwoleń na podróż (ETIAS) i zmieniającego rozporządzenia (UE)
+     nr 1077/2011, (UE) nr 515/2014, (UE) 2016/399, (UE) 2016/1624 i (UE) 2017/2226 (Dz.
+     Urz. UE L 236 z 19.09.2018, str. 1, z późn. zm.).
+           5. W przypadku, o którym mowa w art. 55 ust. 6 rozporządzenia Parlamentu
+     Europejskiego i Rady (UE) 2018/1240 z dnia 12 września 2018 r. ustanawiającego
+     europejski system informacji o podróży oraz zezwoleń na podróż (ETIAS)
+Liczba stron : 65   Data : 2026-12-16    Nazwa pliku : V15_2742-0.PK 41
+X kadencja/druk nr 3371
+
+     i zmieniającego rozporządzenia (UE) nr 1077/2011, (UE) nr 515/2014, (UE) 2016/399,
+     (UE) 2016/1624 i (UE) 2017/2226, Szef Urzędu po wydaniu cudzoziemcowi karty
+     pobytu, jej wymianie lub wydaniu kolejnej przekazuje niezwłocznie, na wniosek
+     cudzoziemca, Komendantowi Głównemu Straży Granicznej informacje o posiadaniu
+     przez tego cudzoziemca ważnego zezwolenia na podróż, o którym mowa w art. 36 ust. 1
+     lub art. 44 ust. 1 tego rozporządzenia.”.
+
+     Art. 42. W ustawie z dnia 14 lipca 2006 r. o wjeździe na terytorium Rzeczypospolitej
+Polskiej, pobycie oraz wyjeździe z tego terytorium obywateli państw członkowskich Unii
+Europejskiej i członków ich rodzin (Dz. U. z 2026 r. poz. 1065) wprowadza się następujące
+zmiany:
+1)   po art. 8c dodaje się art. 8d w brzmieniu:
+           „Art. 8d. Wojewoda, który wydał kartę pobytową lub kartę stałego pobytu, wymienił
+     je lub wydał nowe albo który wydał zaświadczenie o zarejestrowaniu pobytu lub
+     dokument potwierdzający prawo stałego pobytu, wymienił je lub wydał nowe
+     obywatelowi Zjednoczonego Królestwa, niezwłocznie informuje Komendanta Głównego
+     Straży Granicznej o wydaniu tego dokumentu cudzoziemcowi posiadającemu ważne
+     zezwolenie na podróż, o którym mowa w art. 36 ust. 1 lub art. 44 ust. 1 rozporządzenia
+     Parlamentu      Europejskiego      i Rady   (UE)   2018/1240 z dnia   12 września   2018 r.
+     ustanawiającego europejski system informacji o podróży oraz zezwoleń na podróż
+     (ETIAS) i zmieniającego rozporządzenia (UE) nr 1077/2011, (UE) nr 515/2014, (UE)
+     2016/399, (UE) 2016/1624 i (UE) 2017/2226 (Dz. Urz. UE L 236 z 19.09.2018, str. 1,
+     z późn. zm.), zwanego dalej „rozporządzeniem 2018/1240”.”;
+2)   w art. 9 dodaje się ust. 4 w brzmieniu:
+           „4. Członek rodziny niebędący obywatelem UE, o którym mowa w ust. 3 pkt 1,
+     może wjechać na terytorium Rzeczypospolitej Polskiej, o ile posiada ważne zezwolenie
+     na podróż, o którym mowa w art. 36 ust. 1 lub art. 44 ust. 1 rozporządzenia 2018/1240,
+     uprawniające do wjazdu na terytorium Rzeczypospolitej Polskiej, jeżeli jest wymagane.”;
+3)   w art. 11 w ust. 1 pkt 3 otrzymuje brzmienie:
+     „3) nie posiada dokumentu, o którym mowa odpowiednio w art. 9 ust. 1 lub 2, lub
+           zezwolenia na podróż, o którym mowa w art. 36 ust. 1 lub art. 44 ust. 1
+           rozporządzenia 2018/1240, chyba że udowodni w inny, niebudzący wątpliwości
+           sposób, że jest uprawniony do korzystania ze swobody przepływu osób, lub”;
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 42
+X kadencja/druk nr 3371
+
+4)   art. 12 otrzymuje brzmienie:
+           „Art. 12. Komendant placówki Straży Granicznej umożliwia obywatelowi UE lub
+     członkowi rodziny niebędącemu obywatelem UE, przez okres niedłuższy niż 72 godziny
+     przed wydaniem decyzji o odmowie wjazdu na terytorium Rzeczypospolitej Polskiej,
+     podjęcie działań zmierzających do uzyskania dokumentów, o których mowa odpowiednio
+     w art. 9 ust. 1 lub 2, lub zezwolenia na podróż, o którym mowa w art. 36 ust. 1 lub
+     art. 44 ust. 1 rozporządzenia 2018/1240, albo do udowodnienia w inny, niebudzący
+     wątpliwości sposób, że osoby te są uprawnione do korzystania ze swobody przepływu
+     osób.”;
+5)   w art. 78e ust. 2 otrzymuje brzmienie:
+           „2. Postanowienie, o którym mowa w ust. 1, wydaje, na wniosek organu Straży
+     Granicznej, sąd rejonowy właściwy ze względu na siedzibę wnioskującego organu Straży
+     Granicznej.”.
+
+     Art. 43. W ustawie z dnia 16 listopada 2006 r. o opłacie skarbowej (Dz. U. z 2026 r.
+poz. 1395) w załączniku do ustawy wprowadza się następujące zmiany:
+1)   w części I po ust. 52d dodaje się ust. 52e w brzmieniu:
+          52e. Decyzja      w sprawie    cofnięcia   zakazu
+               ponownego wjazdu:
+               1) na terytorium Rzeczypospolitej Polskiej       350 zł
+
+               2) na terytorium Rzeczypospolitej Polskiej
+                    i innych państw obszaru Schengen
+
+2)   w części III w kolumnie 3:
+     a)    w ust. 6:
+           –   w pkt 1 wyrazy „40 euro” zastępuje się wyrazami „45 euro”,
+           –   w pkt 2 wyrazy „80 euro” zastępuje się wyrazami „90 euro”,
+     b)    w ust. 6a wyrazy „120 lub 160 euro” zastępuje się wyrazami „135 lub 180 euro”.
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 43
+X kadencja/druk nr 3371
+
+     Art. 44. W ustawie z dnia 24 sierpnia 2007 r. o udziale Rzeczypospolitej Polskiej
+w Systemie Informacyjnym Schengen oraz Wizowym Systemie Informacyjnym (Dz. U.
+z 2026 r. poz. 1061) wprowadza się następujące zmiany:
+1)   w art. 4 po ust. 1 dodaje się ust. 1a w brzmieniu:
+           „1a.     Uprawnienie    do   bezpośredniego    dostępu      do   Krajowego   Systemu
+     Informatycznego (KSI) w celu wglądu do danych SIS przysługuje Straży Granicznej
+     również w związku z rozpatrywaniem wniosku o wydanie zezwolenia na podróż,
+     unieważnieniem albo cofnięciem zezwolenia na podróż zgodnie z art. 8 ust. 2 lit. a, d, e
+     albo g rozporządzenia Parlamentu Europejskiego i Rady (UE) 2018/1240 z dnia
+     12 września 2018 r. ustanawiającego europejski system informacji o podróży oraz
+     zezwoleń na podróż (ETIAS) i zmieniającego rozporządzenia (UE) nr 1077/2011, (UE)
+     nr 515/2014, (UE) 2016/399, (UE) 2016/1624 i (UE) 2017/2226 (Dz. Urz. UE L
+     236 z 19.09.2018, str. 1, z późn. zm.).”;
+2)   w art. 6 po pkt 8 dodaje się pkt 8a w brzmieniu:
+     „8a) rozpatrzenia wniosku o wydanie zezwolenia na podróż, unieważnienia albo
+           cofnięcia zezwolenia na podróż, zgodnie z art. 8 ust. 2 lit. a, d, e albo g
+           rozporządzenia     Parlamentu    Europejskiego     i Rady     (UE)   2018/1240 z dnia
+           12 września 2018 r. ustanawiającego europejski system informacji o podróży oraz
+           zezwoleń na podróż (ETIAS) i zmieniającego rozporządzenia (UE) nr 1077/2011,
+           (UE) nr 515/2014, (UE) 2016/399, (UE) 2016/1624 i (UE) 2017/2226, przysługuje
+           Straży Granicznej;”.
+
+     Art. 45. W ustawie z dnia 5 grudnia 2008 r. o zapobieganiu oraz zwalczaniu zakażeń
+i chorób zakaźnych u ludzi (Dz. U. z 2025 r. poz. 1675 oraz z 2026 r. poz. 26 i 791) wprowadza
+się następujące zmiany:
+1)   po art. 25 dodaje się art. 25a i art. 25b w brzmieniu:
+           „Art. 25a. 1. Główny Inspektor Sanitarny, państwowi wojewódzcy inspektorzy
+     sanitarni oraz państwowi graniczni inspektorzy sanitarni tworzą Wspólny Punkt
+     Kontaktowy Państwowej Inspekcji Sanitarnej, zwany dalej „Wspólnym Punktem
+     Kontaktowym”, właściwy w sprawach zagrożeń transgranicznych, w szczególności
+     w zakresie współpracy z właściwymi organami Straży Granicznej.
+           2. Współpraca, o której mowa w ust. 1, obejmuje w szczególności wydawanie opinii
+     w ramach konsultacji krajowych, o których mowa w art. 10 ustawy z dnia … o udziale
+Liczba stron : 65    Data : 2026-12-16      Nazwa pliku : V15_2742-0.PK 44
+X kadencja/druk nr 3371
+
+     Rzeczypospolitej Polskiej w europejskim systemie informacji o podróży oraz zezwoleń
+     na podróż (ETIAS) (Dz. U. poz. …).
+           3.    W ramach         działalności   Wspólnego      Punktu   Kontaktowego   państwowi
+     wojewódzcy inspektorzy sanitarni oraz państwowi graniczni inspektorzy sanitarni
+     posiadają dostęp do danych przetwarzanych w rejestrze, o którym mowa w art. 30 ust. 1,
+     niezależnie od swojej właściwości miejscowej.
+           4. Główny Inspektor Sanitarny określi, w drodze zarządzenia, ogłaszanego
+     w dzienniku urzędowym ministra właściwego do spraw zdrowia organizację Wspólnego
+     Punktu Kontaktowego, sposób jego funkcjonowania i realizacji zadań.
+           Art. 25b. 1. Jeżeli w toku kontroli granicznej jest konieczne zasięgnięcie opinii
+     Wspólnego Punktu Kontaktowego z powodu zagrożenia dla zdrowia publicznego, jakie
+     może stanowić wjazd lub pobyt cudzoziemca na terytorium Rzeczypospolitej Polskiej,
+     w tym wysokiego ryzyka epidemicznego związanego z markerem, o którym mowa
+     w art. 47      ust. 2    lit. b   rozporządzenia    Parlamentu   Europejskiego   i Rady   (UE)
+     2018/1240 z dnia 12 września 2018 r. ustanawiającego europejski system informacji
+     o podróży oraz zezwoleń na podróż (ETIAS) i zmieniającego rozporządzenia (UE)
+     nr 1077/2011, (UE) nr 515/2014, (UE) 2016/399, (UE) 2016/1624 i (UE) 2017/2226 (Dz.
+     Urz. UE L 236 z 19.09.2018, str. 1, z późn. zm.), komendant placówki Straży Granicznej
+     występuje o przedstawienie takiej opinii.
+           2. Komendant placówki Straży Granicznej przekazuje Wspólnemu Punktowi
+     Kontaktowemu            dokumenty,     informacje    lub   wyjaśnienia   przedstawione    przez
+     cudzoziemca w toku kontroli granicznej, aby Wspólny Punkt Kontaktowy zweryfikował
+     i ocenił, czy cudzoziemiec stwarza zagrożenie dla zdrowia publicznego, w tym wysokie
+     ryzyko epidemiczne.
+           3. Wspólny Punkt Kontaktowy przekazuje komendantowi placówki Straży
+     Granicznej opinię, o której mowa w ust. 1, niezwłocznie, niepóźniej niż w ciągu
+     12 godzin od momentu wystąpienia o jej przedstawienie.
+           4. Nieprzekazanie opinii w wyznaczonym terminie, o którym mowa w ust. 3,
+     traktuje się jako pozytywną opinię o cudzoziemcu – uznaje się, że nie stwarza on
+     zagrożenia dla zdrowia publicznego, w tym wysokiego ryzyka epidemicznego.”;
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 45
+X kadencja/druk nr 3371
+
+2)   w art. 30 po ust. 4 dodaje się ust. 4a w brzmieniu:
+           „4a. Zgromadzone w rejestrze chorób zakaźnych dane cudzoziemców w zakresie,
+     o którym mowa w ust. 2 pkt 1–8, a także aktualne dane o:
+     1)    poddaniu cudzoziemca izolacji lub izolacji w warunkach domowych lub naruszeniu
+           przez niego tego obowiązku,
+     2)    przebywaniu cudzoziemca na kwarantannie lub naruszeniu przez niego tego
+           obowiązku,
+     3)    obowiązku leczenia lub naruszeniu tego obowiązku
+     – są udostępniane, w drodze teletransmisji, właściwym organom Straży Granicznej
+     w związku z prowadzonymi przez nie czynnościami realizowanymi w celu weryfikacji
+     zagrożenia dla zdrowia publicznego, w tym wysokiego ryzyka epidemicznego, o którym
+     mowa w rozporządzeniu Parlamentu Europejskiego i Rady (UE) 2018/1240 z dnia
+     12 września 2018 r. ustanawiającym europejski system informacji o podróży oraz
+     zezwoleń na podróż (ETIAS) i zmieniającym rozporządzenia (UE) nr 1077/2011, (UE)
+     nr 515/2014, (UE) 2016/399, (UE) 2016/1624 i (UE) 2017/2226.”.
+
+     Art. 46. W ustawie z dnia 2 kwietnia 2009 r. o obywatelstwie polskim (Dz. U. z 2025 r.
+poz. 1611) wprowadza się następujące zmiany:
+1)   po art. 4 dodaje się art. 4a w brzmieniu:
+           „Art. 4a. Wojewoda lub minister właściwy do spraw wewnętrznych, w zakresie
+     swojej właściwości, niezwłocznie informuje Komendanta Głównego Straży Granicznej
+     o nabyciu obywatelstwa polskiego przez osobę posiadającą ważne zezwolenie na podróż,
+     o którym mowa w art. 36 ust. 1 lub art. 44 ust. 1 rozporządzenia Parlamentu
+     Europejskiego i Rady (UE) 2018/1240 z dnia 12 września 2018 r. ustanawiającego
+     europejski system informacji o podróży oraz zezwoleń na podróż (ETIAS)
+     i zmieniającego rozporządzenia (UE) nr 1077/2011, (UE) nr 515/2014, (UE) 2016/399,
+     (UE) 2016/1624 i (UE) 2017/2226 (Dz. Urz. UE L 236 z 19.09.2018, str. 1, z późn.
+     zm.).”;
+2)   po art. 55 dodaje się art. 55a w brzmieniu:
+           „Art. 55a. Wojewoda lub minister właściwy do spraw wewnętrznych, w zakresie
+     swojej właściwości, niezwłocznie informuje Komendanta Głównego Straży Granicznej
+     o potwierdzeniu, na podstawie art. 55, że osoba posiadająca ważne zezwolenie na podróż,
+     o którym mowa w art. 36 ust. 1 lub art. 44 ust. 1 rozporządzenia Parlamentu
+     Europejskiego i Rady (UE) 2018/1240 z dnia 12 września 2018 r. ustanawiającego
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 46
+X kadencja/druk nr 3371
+
+     europejski system informacji o podróży oraz zezwoleń na podróż (ETIAS)
+     i zmieniającego rozporządzenia (UE) nr 1077/2011, (UE) nr 515/2014, (UE) 2016/399,
+     (UE) 2016/1624 i (UE) 2017/2226, posiada obywatelstwo polskie.”.
+
+     Art. 47. W ustawie z dnia 12 grudnia 2013 r. o cudzoziemcach (Dz. U. z 2025 r.
+poz. 1079 i 1794 oraz z 2026 r. poz. 203) wprowadza się następujące zmiany:
+1)   w art. 28 w ust. 1 po pkt 7 dodaje się pkt 7a w brzmieniu:
+     „7a) jego wjazd następuje w okresie obowiązywania zakazu ponownego wjazdu na
+           terytorium Rzeczypospolitej Polskiej i innych państw obszaru Schengen albo zakazu
+           ponownego wjazdu tylko na terytorium Rzeczypospolitej Polskiej, lub”;
+2)   po art. 79b dodaje się art. 79c w brzmieniu:
+           „Art. 79c. W przypadku, o którym mowa w art. 55 ust. 6 rozporządzenia Parlamentu
+     Europejskiego i Rady (UE) 2018/1240 z dnia 12 września 2018 r. ustanawiającego
+     europejski system informacji o podróży oraz zezwoleń na podróż (ETIAS)
+     i zmieniającego rozporządzenia (UE) nr 1077/2011, (UE) nr 515/2014, (UE) 2016/399,
+     (UE) 2016/1624 i (UE) 2017/2226 (Dz. Urz. UE L 236 z 19.09.2018, str. 1, z późn. zm.),
+     zwanego dalej „rozporządzeniem 2018/1240”, organ, który wydał wizę Schengen lub
+     wizę krajową, przekazuje niezwłocznie Komendantowi Głównemu Straży Granicznej, na
+     wniosek cudzoziemca, informacje o wydaniu tej wizy cudzoziemcowi posiadającemu
+     ważne zezwolenie na podróż, o którym mowa w art. 36 ust. 1 lub art. 44 ust.
+     1 rozporządzenia 2018/1240.”;
+3)   w art. 85 w ust. 1 po wyrazach „Rzeczypospolitej Polskiej” dodaje się wyrazy „na
+     podstawie tej wizy”;
+4)   w art. 99 w ust. 1 po pkt 8 dodaje się pkt 8a w brzmieniu:
+     „8a) przebywa na terytorium Rzeczypospolitej Polskiej w ramach ruchu bezwizowego
+           i posiada zezwolenie na podróż, o którym mowa w art. 44 ust. 1 rozporządzenia
+           2018/1240, lub”;
+5)   w art. 100 w ust. 1 w pkt 9 kropkę zastępuje się przecinkiem, dodaje się wyraz „lub” oraz
+     dodaje się pkt 10 w brzmieniu:
+     „10) złożył wniosek podczas pobytu na terytorium Rzeczypospolitej Polskiej bez
+           ważnego zezwolenia na podróż, o którym mowa w art. 36 ust. 1 rozporządzenia
+           2018/1240, jeżeli było ono wymagane zgodnie z tym rozporządzeniem, lub
+           przebywa na tym terytorium bez tego zezwolenia, jeżeli jest ono wymagane.”;
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 47
+X kadencja/druk nr 3371
+
+6)   w art. 105 ust. 1 otrzymuje brzmienie:
+           „1. Cudzoziemiec składa wniosek o udzielenie mu zezwolenia na pobyt czasowy
+     niepóźniej niż w ostatnim dniu jego legalnego pobytu na terytorium Rzeczypospolitej
+     Polskiej oraz niepóźniej niż w ostatnim dniu ważności zezwolenia na podróż, o którym
+     mowa w art. 36 ust. 1 rozporządzenia 2018/1240, jeżeli jest ono wymagane zgodnie z tym
+     rozporządzeniem.”;
+7)   użyte w art. 132 we wprowadzeniu do wyliczenia, w art. 137c, w art. 147 w ust. 1 we
+     wprowadzeniu do wyliczenia i w ust. 2, w art. 154 w ust. 1–3, w art. 157d w ust. 1 we
+     wprowadzeniu do wyliczenia i w ust. 2, w art. 157j w ust. 1 we wprowadzeniu do
+     wyliczenia i w ust. 2, w art. 164 oraz w art. 165 w ust. 1a wyrazy „art. 100 ust. 1 pkt 1–5,
+     8 i 9” zastępuje się wyrazami „art. 100 ust. 1 pkt 1–5 i 8–10”;
+8)   w art. 139f w ust. 2 pkt 3 otrzymuje brzmienie:
+     „3) wniosek o udzielenie tego zezwolenia został złożony podczas nielegalnego pobytu
+           na terytorium Rzeczypospolitej Polskiej cudzoziemca, któremu ma być ono
+           udzielone, albo podczas pobytu tego cudzoziemca na terytorium Rzeczypospolitej
+           Polskiej bez ważnego zezwolenia na podróż, o którym mowa w art. 36
+           ust. 1 rozporządzenia 2018/1240, jeżeli było ono wymagane zgodnie z tym
+           rozporządzeniem.”;
+9)   w art. 139l ust. 1 otrzymuje brzmienie:
+           „1. Jednostka przyjmująca składa wniosek o udzielenie kolejnego zezwolenia,
+     o którym mowa w art. 139a ust. 1, niepóźniej niż w ostatnim dniu legalnego pobytu
+     cudzoziemca na terytorium Rzeczypospolitej Polskiej na podstawie tego zezwolenia.”;
+10) w art. 139s w ust. 1 pkt 5 otrzymuje brzmienie:
+     „5) wniosek o udzielenie zezwolenia na pobyt czasowy został złożony podczas
+           nielegalnego pobytu na terytorium Rzeczypospolitej Polskiej cudzoziemca, któremu
+           ma być ono udzielone, albo podczas pobytu tego cudzoziemca na terytorium
+           Rzeczypospolitej Polskiej bez ważnego zezwolenia na podróż, o którym mowa
+           w art. 36 ust. 1 rozporządzenia 2018/1240, jeżeli było ono wymagane zgodnie z tym
+           rozporządzeniem.”;
+11) w art. 139t ust. 1 otrzymuje brzmienie:
+           „1. Jednostka przyjmująca składa wniosek o udzielenie zezwolenia, o którym mowa
+     w art. 139o ust. 1, cudzoziemcowi, który przebywa na terytorium Rzeczypospolitej
+     Polskiej, niepóźniej niż w ostatnim dniu jego legalnego pobytu na tym terytorium oraz
+Liczba stron : 65     Data : 2026-12-16    Nazwa pliku : V15_2742-0.PK 48
+X kadencja/druk nr 3371
+
+     niepóźniej niż w ostatnim dniu ważności zezwolenia na podróż, o którym mowa w art. 36
+     ust. 1 rozporządzenia       2018/1240,     jeżeli   jest   ono   wymagane   zgodnie   z tym
+     rozporządzeniem.”;
+12) w art. 141 wyrazy „Przepisu art. 100 ust. 1 pkt 9” zastępuje się wyrazami „Przepisów
+     art. 100 ust. 1 pkt 9 i 10”;
+13) w art. 165:
+     a)     ust. 3 otrzymuje brzmienie:
+                    „3. Cudzoziemcowi, o którym mowa w art. 158 ust. 1 pkt 2 lub art. 160 pkt 2,
+            nie można odmówić udzielenia zezwolenia na pobyt czasowy, w przypadku gdy
+            wyłączną przyczyną odmowy byłby nielegalny pobyt tego cudzoziemca na
+            terytorium Rzeczypospolitej Polskiej albo pobyt tego cudzoziemca na terytorium
+            Rzeczypospolitej Polskiej bez ważnego zezwolenia na podróż, o którym mowa
+            w art. 36 ust. 1 rozporządzenia 2018/1240, jeżeli było ono wymagane zgodnie z tym
+            rozporządzeniem.”,
+     b)     w ust. 4 wyrazy „przepisu art. 100 ust. 1 pkt 9” zastępuje się wyrazami „przepisów
+            art. 100 ust. 1 pkt 9 i 10”;
+14) w art. 178 wyrazy „art. 100 ust. 1 pkt 2, 3 i 6–9” zastępuje się wyrazami „art. 100 ust. 1
+     pkt 2, 3 i 6–10”;
+15) w art. 185b wyrazy „art. 100 ust. 1 pkt 2–9” zastępuje się wyrazami „art. 100 ust. 1 pkt 2–
+     10”;
+16) w art. 187:
+     a)     w pkt 6 po wyrazach „cudzoziemiec przebywa na terytorium Rzeczypospolitej
+            Polskiej nielegalnie” dodaje się wyrazy „albo bez ważnego zezwolenia na podróż,
+            o którym mowa w art. 36 ust. 1 rozporządzenia 2018/1240, jeżeli jest ono wymagane
+            zgodnie z tym rozporządzeniem”,
+     b)     w pkt 7 po wyrazach „cudzoziemiec przebywa na terytorium Rzeczypospolitej
+            Polskiej nielegalnie” dodaje się wyrazy „albo bez ważnego zezwolenia na podróż,
+            o którym mowa w art. 36 ust. 1 rozporządzenia 2018/1240, jeżeli jest ono wymagane
+            zgodnie z tym rozporządzeniem”;
+17) w art. 191:
+     a)     w ust. 1:
+            –   w pkt 1 wyrazy „art. 100 ust. 1 pkt 9” zastępuje się wyrazami „art. 100 ust. 1
+                pkt 9 i 10”,
+Liczba stron : 65     Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 49
+X kadencja/druk nr 3371
+
+           –   w pkt 4 wyrazy „art. 100 ust. 1 pkt 2 i 3 oraz 6–9” zastępuje się wyrazami
+               „art. 100 ust. 1 pkt 2 i 3 oraz 6–10”,
+     b)    ust. 2 otrzymuje brzmienie:
+                    „2. Cudzoziemcowi, który osiągnął pełnoletność w trakcie pobytu na
+           terytorium Rzeczypospolitej Polskiej i złożył wniosek o udzielenie mu zezwolenia
+           na pobyt czasowy ze względu na inne okoliczności, w ciągu 1 roku od dnia,
+           w którym osiągnął pełnoletność, nie można odmówić udzielenia tego zezwolenia,
+           gdy przemawia za tym szczególnie ważny interes cudzoziemca, a wyłączną podstawą
+           odmowy byłby jego nielegalny pobyt na terytorium Rzeczypospolitej Polskiej albo
+           jego pobyt na tym terytorium bez ważnego zezwolenia na podróż, o którym mowa
+           w art. 36 ust. 1 rozporządzenia 2018/1240, jeżeli jest ono wymagane zgodnie z tym
+           rozporządzeniem.”;
+18) w art. 196:
+     a)    w ust. 1 w pkt 1:
+           –   po lit. a dodaje się lit. aa w brzmieniu:
+               „aa) bez ważnego zezwolenia na podróż, o którym mowa                  w art. 36
+                       ust. 1 rozporządzenia 2018/1240, jeżeli było ono wymagane zgodnie z tym
+                       rozporządzeniem, lub”,
+           –   dodaje się lit. e w brzmieniu:
+               „e) w ramach ruchu bezwizowego i posiada zezwolenie na podróż, o którym
+                       mowa w art. 44 ust. 1 rozporządzenia 2018/1240, lub”,
+     b)    w ust. 3 wyrazy „Przepisu ust. 1 pkt 1 lit. a” zastępuje się wyrazami „Przepisów
+           ust. 1 pkt 1 lit. a, aa oraz e”;
+19) w art. 202 ust. 1 otrzymuje brzmienie:
+           „1. Cudzoziemiec składa wniosek o udzielenie mu zezwolenia na pobyt stały
+     niepóźniej niż w ostatnim dniu jego legalnego pobytu na terytorium Rzeczypospolitej
+     Polskiej oraz niepóźniej niż w ostatnim dniu ważności zezwolenia na podróż, o którym
+     mowa w art. 36 ust. 1 rozporządzenia 2018/1240, jeżeli jest ono wymagane zgodnie z tym
+     rozporządzeniem.”;
+20) w art. 206 w ust. 1 wprowadzenie do wyliczenia otrzymuje brzmienie:
+     „Jeżeli termin na złożenie wniosku o udzielenie cudzoziemcowi zezwolenia na pobyt stały
+     został zachowany i wniosek nie zawiera braków formalnych lub braki formalne zostały
+     uzupełnione w terminie:”;
+Liczba stron : 65     Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 50
+X kadencja/druk nr 3371
+
+21) w art. 213 w ust. 1 w pkt 1:
+     a)    po lit. a dodaje się lit. aa w brzmieniu:
+           „aa) bez      ważnego     zezwolenia    na    podróż,   o którym   mowa   w art. 36
+                ust. 1 rozporządzenia 2018/1240, jeżeli jest ono wymagane zgodnie z tym
+                rozporządzeniem, lub”,
+     b)    dodaje się lit. i w brzmieniu:
+           „i) w ramach ruchu bezwizowego oraz posiada zezwolenie na podróż, o którym
+                mowa w art. 44 ust. 1 rozporządzenia 2018/1240, lub”;
+22) w art. 218a ust. 1 otrzymuje brzmienie:
+           „1. Cudzoziemiec składa wniosek o udzielenie mu zezwolenia na pobyt rezydenta
+     długoterminowego UE niepóźniej niż w ostatnim dniu jego legalnego pobytu na
+     terytorium Rzeczypospolitej Polskiej oraz niepóźniej niż w ostatnim dniu ważności
+     zezwolenia na podróż, o którym mowa w art. 36 ust. 1 rozporządzenia 2018/1240, jeżeli
+     jest ono wymagane zgodnie z tym rozporządzeniem.”;
+23) w art. 222a w ust. 1 wprowadzenie do wyliczenia otrzymuje brzmienie:
+     „Jeżeli termin na złożenie wniosku o udzielenie cudzoziemcowi zezwolenia na pobyt
+     rezydenta długoterminowego UE został zachowany i wniosek nie zawiera braków
+     formalnych lub braki formalne zostały uzupełnione w terminie:”;
+24) po art. 248a dodaje się art. 248b w brzmieniu:
+           „Art. 248b. W przypadku, o którym mowa w art. 55 ust. 6 rozporządzenia
+     2018/1240, organ, który wydał lub wymienił kartę pobytu, przekazuje niezwłocznie
+     Komendantowi Głównemu Straży Granicznej, na wniosek cudzoziemca, informacje
+     o wydaniu lub wymianie karty pobytu cudzoziemcowi posiadającemu ważne zezwolenie
+     na podróż, o którym mowa w art. 36 ust. 1 lub art. 44 ust. 1 rozporządzenia 2018/1240.”;
+25) w art. 299:
+     a)    po ust. 2 dodaje się ust. 2a w brzmieniu:
+                    „2a. Cudzoziemiec jest obowiązany opuścić terytorium Rzeczypospolitej
+           Polskiej przed upływem okresu ważności zezwolenia na podróż uprawniającego do
+           wjazdu i pobytu na terytorium Rzeczypospolitej Polskiej, jeżeli jest ono wymagane
+           zgodnie z rozporządzeniem 2018/1240.”,
+     b)    ust. 7 i 8 otrzymują brzmienie:
+                    „7. Pobyt cudzoziemca na terytorium Rzeczypospolitej Polskiej w okresie,
+           o którym mowa w ust. 6 i 6a, uważa się za legalny, chyba że wniosek o przedłużenie
+Liczba stron : 65     Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 51
+X kadencja/druk nr 3371
+
+           cudzoziemcowi wizy Schengen lub wizy krajowej lub o udzielenie mu zezwolenia
+           na pobyt czasowy, zezwolenia na pobyt stały lub zezwolenia na pobyt rezydenta
+           długoterminowego UE został złożony po upływie okresu legalnego pobytu
+           cudzoziemca na tym terytorium lub po upływie ważności zezwolenia na podróż,
+           jeżeli było ono wymagane zgodnie z rozporządzeniem 2018/1240.
+                    8. Przepisów ust. 1, 2 i 5–6a nie stosuje się, w przypadku gdy cudzoziemiec
+           posiada ważny dokument uprawniający go do pobytu na terytorium Rzeczypospolitej
+           Polskiej lub z niniejszej ustawy, z innych ustaw lub aktów prawa Unii Europejskiej
+           wynika, że pobyt cudzoziemca na tym terytorium uważa się za legalny, oraz gdy
+           posiada on ważne zezwolenie na podróż, jeżeli jest ono wymagane zgodnie
+           z rozporządzeniem 2018/1240.”,
+     c)    po ust. 8a dodaje się ust. 8b w brzmieniu:
+                    „8b. Przepisu ust. 2a nie stosuje się, jeżeli cudzoziemiec posiada ważny
+           dokument uprawniający go do pobytu na terytorium Rzeczypospolitej Polskiej lub
+           z niniejszej ustawy, z innych ustaw lub aktów prawa Unii Europejskiej wynika, że
+           pobyt cudzoziemca na tym terytorium uważa się za legalny, z wyłączeniem pobytu,
+           o którym mowa w ust. 2.”,
+     d)    w ust. 9 pkt 2 otrzymuje brzmienie:
+           „2) decyzja o odmowie nadania statusu uchodźcy lub udzielenia ochrony
+                    uzupełniającej lub o uznaniu wniosku o udzielenie ochrony międzynarodowej
+                    za niedopuszczalny, lub o umorzeniu postępowania w sprawie udzielenia
+                    ochrony międzynarodowej została wydana w związku ze złożeniem kolejnego
+                    wniosku o udzielenie ochrony międzynarodowej, lub”;
+26) w art. 300:
+     a)    ust. 2 otrzymuje brzmienie:
+                    „2. Cudzoziemiec składa wniosek o przedłużenie okresu pobytu w ramach
+           ruchu bezwizowego na terytorium Rzeczypospolitej Polskiej osobiście, niepóźniej
+           niż w ostatnim dniu roboczym jego legalnego pobytu na tym terytorium w ramach
+           ruchu bezwizowego oraz niepóźniej niż w ostatnim dniu ważności zezwolenia na
+           podróż, jeżeli jest ono wymagane zgodnie z rozporządzeniem 2018/1240, i uzasadnia
+           ten wniosek.”,
+Liczba stron : 65     Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 52
+X kadencja/druk nr 3371
+
+     b)    po ust. 2 dodaje się ust. 2a w brzmieniu:
+                    „2a. Cudzoziemcowi odmawia się przedłużenia okresu pobytu w ramach ruchu
+           bezwizowego na terytorium Rzeczypospolitej Polskiej, w przypadku gdy przebywa
+           lub w dniu złożenia wniosku przebywał na tym terytorium bez ważnego zezwolenia
+           na podróż, jeżeli było ono wymagane zgodnie z rozporządzeniem 2018/1240, lub
+           przebywa na tym terytorium bez tego zezwolenia, jeżeli jest wymagane.”;
+27) w art. 302:
+     a)    w ust. 1:
+           –   po pkt 1 dodaje się pkt 1a w brzmieniu:
+               „1a) przebywa lub przebywał na terytorium Rzeczypospolitej Polskiej bez
+                       ważnego zezwolenia na podróż uprawniającego do wjazdu na to terytorium
+                       i pobytu na nim, jeżeli jest lub było ono wymagane zgodnie
+                       z rozporządzeniem 2018/1240, lub”,
+           –   po pkt 7 dodaje się pkt 7a w brzmieniu:
+               „7a) obowiązuje zakaz ponownego wjazdu cudzoziemca na terytorium
+                       Rzeczypospolitej Polskiej i innych państw obszaru Schengen albo zakaz
+                       ponownego wjazdu tylko na terytorium Rzeczypospolitej Polskiej, lub”,
+     b)    po ust. 3 dodaje się ust. 3a w brzmieniu:
+                    „3a. Przepisu ust. 1 pkt 1a nie stosuje się w przypadkach, o których mowa
+           w art. 299 ust. 8b.”;
+28) w art. 314 ust. 1 otrzymuje brzmienie:
+           „1. Organ właściwy do wydania decyzji o zobowiązaniu cudzoziemca do powrotu
+     w przypadkach, o których mowa w art. 302 ust. 1 pkt 1–8 i 10–16, poucza cudzoziemca
+     posiadającego zezwolenie na pobyt lub inne zezwolenie uprawniające go do pobytu,
+     udzielone przez państwo stosujące dyrektywę 2008/115/WE, lub zezwolenie na podróż,
+     o którym mowa w art. 44 ust. 1 rozporządzenia 2018/1240, które nie uprawnia do wjazdu
+     i pobytu na terytorium Rzeczypospolitej Polskiej, o obowiązku niezwłocznego wyjazdu
+     na terytorium państwa, które wydało to zezwolenie na pobyt lub inne zezwolenie
+     uprawniające go do pobytu, lub na terytorium państwa, do wjazdu na które i pobytu na
+     którym uprawnia to zezwolenie na podróż.”;
+Liczba stron : 65     Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 53
+X kadencja/druk nr 3371
+
+29) w art. 320:
+     a)    ust. 1 otrzymuje brzmienie:
+                    „1. Organ, który w pierwszej instancji wydał decyzję o zobowiązaniu
+           cudzoziemca do powrotu, może na wniosek cudzoziemca cofnąć zakaz, o którym
+           mowa w art. 318, w drodze decyzji, jeżeli cudzoziemiec wykaże, że wykonał
+           obowiązki wynikające z decyzji o zobowiązaniu cudzoziemca do powrotu, w
+           szczególności gdy ponowny wjazd cudzoziemca na terytorium Rzeczypospolitej
+           Polskiej lub innych państw obszaru Schengen ma nastąpić ze względu na
+           uzasadnione okoliczności, zwłaszcza ze względów humanitarnych.”,
+     b)    dodaje się ust. 4 w brzmieniu:
+                    „4. W sprawach o cofnięcie zakazu ponownego wjazdu nie stosuje się przepisu
+           art. 261 § 4 Kodeksu postępowania administracyjnego.”;
+30) w art. 321 dodaje się ust. 3 i 4 w brzmieniu:
+           „3. Załatwienie sprawy w postępowaniu odwoławczym następuje niepóźniej niż
+     w terminie 6 miesięcy od dnia otrzymania odwołania. Jeżeli odwołanie nie spełnia
+     wymogów przewidzianych przepisami prawa, termin załatwienia sprawy biegnie od dnia
+     uzupełnienia braków.
+           4. W sprawach, o których mowa w ust. 1, obowiązek, o którym mowa w art. 54
+     § 2 ustawy z dnia 30 sierpnia 2002 r. – Prawo o postępowaniu przed sądami
+     administracyjnymi (Dz. U. z 2026 r. poz. 143 i 846), właściwy organ realizuje w terminie
+     90 dni od dnia otrzymania skargi.”;
+31) w art. 334:
+     a)    w ust. 2:
+           –   pkt 7 otrzymuje brzmienie:
+               „7) przebywającemu na terytorium Rzeczypospolitej Polskiej po zakończeniu
+                        korzystania z ochrony czasowej, lub”,
+           –   dodaje się pkt 8 w brzmieniu:
+               „8) na wniosek którego zostało umorzone postępowanie o udzielenie mu
+                        zezwolenia na pobyt czasowy, zezwolenia na pobyt stały lub zezwolenia na
+                        pobyt rezydenta długoterminowego UE.”,
+     b)    w ust. 5 po pkt 1 dodaje się pkt 1a w brzmieniu:
+           „1a) w terminie 7 dni przed upływem terminu, o którym mowa w art. 299 ust. 6
+                    pkt 1 lit. a – w przypadku, o którym mowa w ust. 2 pkt 8;”;
+Liczba stron : 65     Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 54
+X kadencja/druk nr 3371
+
+32) w art. 397 w ust. 1 pkt 2 otrzymuje brzmienie:
+     „2) Straż Graniczna – występuje do sądu rejonowego właściwego ze względu na
+           siedzibę wnioskującego organu Straży Granicznej z wnioskiem o umieszczenie
+           małoletniego        cudzoziemca      w placówce     opiekuńczo-wychowawczej     lub
+           w strzeżonym ośrodku.”;
+33) w art. 401 ust. 2 otrzymuje brzmienie:
+           „2. Postanowienie, o którym mowa w ust. 1, wydaje, na wniosek organu Straży
+     Granicznej, sąd rejonowy właściwy ze względu na siedzibę wnioskującego organu Straży
+     Granicznej.”;
+34) w art. 428 w ust. 1 pkt 6 otrzymuje brzmienie:
+     „6) rejestr pouczeń udzielonych cudzoziemcom posiadającym ważne zezwolenie na
+           pobyt lub inne zezwolenie uprawniające do pobytu, udzielone przez państwo
+           stosujące dyrektywę 2008/115/WE, lub zezwolenie na podróż, o którym mowa
+           w art. 44 ust. 1 rozporządzenia 2018/1240, które nie uprawnia do wjazdu i pobytu na
+           terytorium Rzeczypospolitej Polskiej, o obowiązku niezwłocznego wyjazdu na
+           terytorium tego państwa;”;
+35) w art. 430 ust. 8 otrzymuje brzmienie:
+           „8. W rejestrze, o którym mowa w art. 428 ust. 1 pkt 6, przechowuje się dane
+     cudzoziemców,         którzy   zostali   pouczeni   o obowiązku   niezwłocznego   wyjazdu
+     z terytorium Rzeczypospolitej Polskiej na terytorium państwa członkowskiego Unii
+     Europejskiej, które udzieliło im zezwolenia na pobyt lub innego zezwolenia
+     uprawniającego do pobytu, lub zezwolenia na podróż, o którym mowa w art. 44 ust. 1
+     rozporządzenia 2018/1240.”;
+36) w art. 459 w ust. 1 po wyrazach „wymaganą wizę” dodaje się wyrazy „ , ważne
+     zezwolenie na podróż, jeżeli jest ono wymagane zgodnie z rozporządzeniem 2018/1240,”;
+37) w art. 462:
+     a)    w ust. 1 po wyrazach „wymaganej wizy” dodaje się wyrazy „ , ważnego zezwolenia
+           na podróż, jeżeli jest ono wymagane zgodnie z rozporządzeniem 2018/1240,”,
+     b)    po ust. 2 dodaje się ust. 2a w brzmieniu:
+                    „2a. Organ prowadzący postępowanie administracyjne w sprawie nałożenia
+           kary administracyjnej, o której mowa w ust. 1, może wystąpić do Komendanta
+           Głównego Straży Granicznej o udostępnienie danych z operacji przetwarzania
+Liczba stron : 65     Data : 2026-12-16      Nazwa pliku : V15_2742-0.PK 55
+X kadencja/druk nr 3371
+
+             danych przeprowadzonych przez przewoźnika w ramach portalu dla przewoźników,
+             o którym mowa w art. 6 ust. 2 lit. k rozporządzenia 2018/1240.”,
+       c)    w ust. 3 w pkt 2 kropkę zastępuje się średnikiem i dodaje się pkt 3 w brzmieniu:
+             „3) z powodu braku technicznej możliwości spowodowanego awarią części
+                    systemu informacyjnego ETIAS, o którym mowa w art. 6 ust. 1 rozporządzenia
+                    2018/1240, nie mógł dokonać zapytania i uzyskać dostępu do danych dla
+                    przewoźników, o którym mowa w art. 45 ust. 1 rozporządzenia 2018/1240.”.
+
+       Art. 48. W ustawie z dnia 25 czerwca 2015 r. – Prawo konsularne (Dz. U. z 2026 r.
+poz. 711) w art. 34 po pkt 3 dodaje się pkt 3a w brzmieniu:
+       „3a) przeprowadza rozmowę z cudzoziemcem w sprawach dotyczących zezwolenia na
+             podróż, sporządza i przekazuje opinię z tej rozmowy, a jeżeli dokonał zapisu
+             rozmowy, przekazuje także jej zapis;”.
+
+       Art. 49. W ustawie z dnia 20 marca 2025 r. o rynku pracy i służbach zatrudnienia (Dz. U.
+poz. 620, z późn. zm.5)) w art. 47:
+1)     w ust. 2 w pkt 22 kropkę zastępuje się średnikiem i dodaje się pkt 23 w brzmieniu:
+       „23) Główny Identyfikator Cudzoziemca, o którym mowa w art. 2c ust. 4 ustawy z dnia
+             12 października 1990 r. o Straży Granicznej (Dz. U. z 2026 r. poz. 367,
+             z późn. zm.6)).”;
+2)     w ust. 3:
+       a)    w pkt 1 wyrazy „ust. 2 pkt 1–11, 13–15 i 20–22” zastępuje się wyrazami „ust. 2
+             pkt 1–11, 13–15 i 20–23”,
+       b)    w pkt 2 we wprowadzeniu do wyliczenia wyrazy „ust. 2 pkt 1–13, pkt 14 lit. e,
+             pkt 15, 20 i 22” zastępuje się wyrazami „ust. 2 pkt 1–13, pkt 14 lit. e, pkt 15, 20, 22
+             i 23”,
+       c)    w pkt 3 wyrazy „ust. 2 pkt 1, 3, 4, pkt 5 lit. a, pkt 6 i 20” zastępuje się wyrazami „ust.
+             2 pkt 1, 3, 4, pkt 5 lit. a, pkt 6, 20 i 23”,
+       d)    w pkt 4 wyrazy „ust. 2 pkt 1–3, 7, pkt 8 lit. a i b, pkt 10 i 17” zastępuje się wyrazami
+             „ust. 2 pkt 1–3, 7, pkt 8 lit. a i b, pkt 10, 17 i 23”,
+
+
+
+
+5)
+     Zmiany wymienionej ustawy zostały ogłoszone w Dz. U. z 2025 r. poz. 1746 i 1794 oraz z 2026 r. poz. 451,
+     507, 734 i 1123.
+6)
+     Zmiany tekstu jednolitego wymienionej ustawy zostały ogłoszone w Dz. U. z 2026 r. poz. 646, 815, 821, 864,
+     1123, 1281 i …).
+Liczba stron : 65     Data : 2026-12-16      Nazwa pliku : V15_2742-0.PK 56
+X kadencja/druk nr 3371
+
+       e)    w pkt 6 we wprowadzeniu do wyliczenia wyrazy „ust. 2 pkt 1–7, 11, pkt 15
+             lit. a i pkt 21” zastępuje się wyrazami „ust. 2 pkt 1–7, 11, pkt 15 lit. a, pkt 21 i 23”,
+       f)    w pkt 9 wyrazy „ust. 2 pkt 1, 7, 8 i 10” zastępuje się wyrazami „ust. 2 pkt 1, 7, 8, 10
+             i 23”,
+       g)    w pkt 10 wyrazy „ust. 2 pkt 1, 3 i 7” zastępuje się wyrazami „ust. 2 pkt 1, 3, 7 i 23”.
+
+       Art. 50. W ustawie z dnia 20 marca 2025 r. o warunkach dopuszczalności powierzania
+pracy cudzoziemcom na terytorium Rzeczypospolitej Polskiej (Dz. U. poz. 621 i 1794 oraz
+z 2026 r. poz. 203, 473 i 734) wprowadza się następujące zmiany:
+1)     w art. 3:
+       a)    w ust. 3 w pkt 6 po wyrazach „ruchu bezwizowego” dodaje się wyrazy „oraz posiada
+             ważne zezwolenie na podróż, o którym mowa w rozporządzeniu Parlamentu
+             Europejskiego i Rady (UE) 2018/1240 z dnia 12 września 2018 r. ustanawiającego
+             europejski system informacji o podróży oraz zezwoleń na podróż (ETIAS)
+             i zmieniającego rozporządzenia (UE) nr 1077/2011, (UE) nr 515/2014, (UE)
+             2016/399, (UE) 2016/1624 i (UE) 2017/2226 (Dz. Urz. UE L 236 z 19.09.2018,
+             str. 1, z późn. zm.), jeżeli jest ono wymagane”,
+       b)    w ust. 5 we wprowadzeniu do wyliczenia po wyrazach „ruchu bezwizowego” dodaje
+             się wyrazy „oraz który posiada ważne zezwolenie na podróż, o którym mowa w
+             rozporządzeniu Parlamentu Europejskiego i Rady (UE) 2018/1240 z dnia 12
+             września 2018 r. ustanawiającego europejski system informacji o podróży oraz
+             zezwoleń na podróż (ETIAS) i zmieniającego rozporządzenia (UE) nr 1077/2011,
+             (UE) nr 515/2014, (UE) 2016/399, (UE) 2016/1624 i (UE) 2017/2226, jeżeli jest ono
+             wymagane”;
+2)     w art. 73 ust. 4–6 otrzymują brzmienie:
+             „4. W rejestrze spraw dotyczących zezwoleń na pracę przetwarza się dane, o których
+       mowa w art. 9 ust. 1, Główny Identyfikator Cudzoziemca, o którym mowa w art. 2c
+       ust. 4 ustawy z dnia 12 października 1990 r. o Straży Granicznej (Dz. U. z 2026 r.
+       poz. 367, z późn. zm.7)), jak również informacje o dokumentach dołączanych
+       w postępowaniu, postanowieniach, decyzjach administracyjnych i orzeczeniach sądu –
+
+
+
+
+7)
+     Zmiany tekstu jednolitego wymienionej ustawy zostały ogłoszone w Dz. U. z 2026 r. poz. 646, 815, 821, 864,
+     1123, 1281 i ….
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 57
+X kadencja/druk nr 3371
+
+     w celu prowadzenia postępowań w sprawach zezwoleń na pracę oraz udostępniania
+     danych uprawnionym organom i instytucjom.
+           5. W rejestrze spraw dotyczących zezwoleń na pracę sezonową przetwarza się dane,
+     o których mowa w art. 9 ust. 1 i art. 47, Główny Identyfikator Cudzoziemca, o którym
+     mowa w art. 2c ust. 4 ustawy z dnia 12 października 1990 r. o Straży Granicznej, jak
+     również informacje o dokumentach dołączanych w postępowaniu, postanowieniach,
+     wpisach do ewidencji wniosków, zaświadczeniach, decyzjach administracyjnych
+     i orzeczeniach sądu – w celu prowadzenia postępowań w sprawach zezwoleń na pracę
+     sezonową oraz udostępniania danych uprawnionym organom i instytucjom.
+           6. W rejestrze spraw dotyczących oświadczeń o powierzeniu pracy cudzoziemcowi
+     przetwarza się dane, o których mowa w art. 62 ust. 1–3 i art. 70 ust. 1, 2 i 5, Główny
+     Identyfikator     Cudzoziemca,     o którym    mowa     w art. 2c   ust. 4 ustawy   z dnia
+     12 października 1990 r. o Straży Granicznej, jak również informacje o dokumentach
+     dołączanych w postępowaniu, postanowieniach, wpisach do ewidencji oświadczeń,
+     decyzjach administracyjnych i orzeczeniach sądu – w celu prowadzenia postępowań
+     w sprawach oświadczeń o powierzeniu pracy cudzoziemcowi oraz udostępniania danych
+     uprawnionym organom i instytucjom.”;
+3)   w art. 75 po ust. 4 dodaje się ust. 4a w brzmieniu:
+           „4a. Organ prowadzący postępowanie w sprawie zezwolenia na pracę lub
+     oświadczenia o powierzeniu pracy cudzoziemcowi wykorzystuje uzyskane z Krajowego
+     Rejestru Cudzoziemców dane i informacje dotyczące cudzoziemca, o których mowa
+     w art. 2c ust. 6 ustawy z dnia 12 października 1990 r. o Straży Granicznej.”.
+
+     Art. 51. W ustawie z dnia 13 lutego 2026 r. o zmianie ustawy o Krajowym Rejestrze
+Karnym oraz niektórych innych ustaw (Dz. U. poz. 421) w art. 1 w pkt 16 lit. b otrzymuje
+brzmienie:
+     „b) ust. 1aa otrzymuje brzmienie:
+                           „1aa. Jeżeli przepisy szczególne nie ograniczają zakresu udzielonej
+                     informacji, podmioty wymienione w art. 6 ust. 1 pkt 4–7 i 8 mogą
+                     uzyskiwać informacje o osobie lub informacje o podmiocie zbiorowym na
+                     podstawie danych zgromadzonych w Rejestrze także na żądanie,
+                     z wyjątkiem przypadku, gdy występują o informację o osobie, która jest
+                     obywatelem państwa trzeciego lub obywatelem państwa członkowskiego
+                     Unii Europejskiej i która posiada co najmniej jedno obywatelstwo państwa
+Liczba stron : 65   Data : 2026-12-16      Nazwa pliku : V15_2742-0.PK 58
+X kadencja/druk nr 3371
+
+                       trzeciego – w celach, o których mowa w art. 7 ust. 1 rozporządzenia
+                       2019/816, chyba że wystąpienie o informację następuje po uprzednim
+                       sprawdzeniu osoby w systemie ECRIS-TCN albo podmiot występujący
+                       o informację odstąpił od skorzystania z systemu ECRIS-TCN.”,”.
+
+      Art. 52. W ustawie z dnia 15 maja 2026 r. o udziale Rzeczypospolitej Polskiej
+w systemie Eurodac (Dz. U. poz. 760) wprowadza się następujące zmiany:
+1)    w art. 3:
+      a)   w ust. 1 skreśla się wyrazy „w tym celu”,
+      b)   w ust. 2 wyrazy „COT Eurodac” zastępuje się wyrazami „komórki organizacyjnej,
+           o której mowa w ust. 1”;
+2)    w art. 5 w ust. 12 po wyrazach „dotyczących tych organów” dodaje się wyrazy
+      „i jednostek”;
+3)    w art. 17 w ust. 5 po wyrazach „art. 26 ust. 1” dodaje się wyrazy „rozporządzenia
+      2024/1358”;
+4)    w art. 22 w ust. 4 po wyrazach „w tym” dodaje się wyraz „dotyczących”;
+5)    w art. 26 ust. 1 otrzymuje brzmienie:
+            „1. Osoba, której dane dotyczą, może zwrócić się z wnioskiem o dostęp do danych
+      osobowych zapisanych w systemie Eurodac lub o ich sprostowanie, uzupełnienie,
+      usunięcie lub ograniczenie ich przetwarzania, na podstawie art. 43 ust. 1 lub
+      2 rozporządzenia 2024/1358, do organu, który pobrał jej dane zgodnie z art. 9–15.”.
+
+                                              Rozdział 10
+
+                         Przepisy przejściowe, dostosowujące i końcowe
+
+      Art. 53. 1. Okres przejściowy oraz okres karencji w zakresie wymogu posiadania
+ważnego zezwolenia na podróż stosuje się, na zasadach określonych w art. 83 rozporządzenia
+2018/1240, od daty uruchomienia systemu ETIAS zgodnie z art. 88 ust. 5 rozporządzenia
+2018/1240.
+      2. W okresie przejściowym, o którym mowa w art. 83 ust. 1 rozporządzenia 2018/1240,
+nie stosuje się przepisów art. 99 ust. 1 pkt 8a, art. 100 ust. 1 pkt 10, art. 105 ust. 1, art. 132,
+art. 137c, art. 139f ust. 2 pkt 3, art. 139s ust. 1 pkt 5, art. 139t ust. 1, art. 141, art. 147 ust. 1 i 2,
+art. 154 ust. 1–3, art. 157d ust. 1 i 2, art. 157j ust. 1 i 2, art. 164, art. 165 ust. 1a i 4, art. 178,
+art. 185b, art. 187 pkt 6 i 7, art. 191 ust. 1 pkt 1 i 4 oraz ust. 2, art. 196 ust. 1 pkt 1 lit. aa oraz e
+oraz ust. 3, art. 202 ust. 1, art. 213 ust. 1 pkt 1 lit. aa oraz i, art. 218a ust. 1, art. 248b, art. 299
+Liczba stron : 65   Data : 2026-12-16      Nazwa pliku : V15_2742-0.PK 59
+X kadencja/druk nr 3371
+
+ust. 2a, 7, 8 i 8b, art. 300 ust. 2 i 2a, art. 302 ust. 1 pkt 1a oraz ust. 3a, art. 314 ust. 1, art. 428
+ust. 1 pkt 6, art. 430 ust. 8, art. 459 ust. 1, art. 462 ust. 1, 2a i ust. 3 pkt 3 ustawy zmienianej
+w art. 47, w brzmieniu nadanym niniejszą ustawą.
+      3. Jeżeli w okresie karencji, o którym mowa w art. 83 ust. 3 zdanie pierwsze
+rozporządzenia 2018/1240, zezwolono cudzoziemcowi na przekroczenie granicy zewnętrznej
+w przypadku, o którym mowa w art. 83 ust. 3 zdanie trzecie rozporządzenia 2018/1240, nie
+stosuje się do niego przepisów art. 99 ust. 1 pkt 8a, art. 100 ust. 1 pkt 10, art. 105 ust. 1,
+art. 132, art. 137c, art. 139f ust. 2 pkt 3, art. 139s ust. 1 pkt 5, art. 139t ust. 1, art. 141, art. 147
+ust. 1 i 2, art. 154 ust. 1–3, art. 157d ust. 1 i 2, art. 157j ust. 1 i 2, art. 164, art. 165 ust. 1a i 4,
+art. 178, art. 185b, art. 187 pkt 6 i 7, art. 191 ust. 1 pkt 1 i 4 oraz ust. 2, art. 196 ust. 1 pkt 1
+lit. aa oraz e oraz ust. 3, art. 202 ust. 1, art. 213 ust. 1 pkt 1 lit. aa oraz i, art. 218a ust. 1,
+art. 248b, art. 299 ust. 2a, 7, 8 i 8b, art. 300 ust. 2 i 2a, art. 302 ust. 1 pkt 1a oraz ust. 3a, art. 314
+ust. 1, art. 428 ust. 1 pkt 6, art. 430 ust. 8, art. 459 ust. 1, art. 462 ust. 1, 2a i ust. 3 pkt 3 ustawy
+zmienianej w art. 47, w brzmieniu nadanym niniejszą ustawą – w okresie jego pobytu na
+terytorium Rzeczypospolitej Polskiej następującego po tym przekroczeniu.
+
+      Art. 54. Straż Graniczna i konsulowie współpracują z Komisją Europejską w celu
+realizacji    kampanii     informacyjnej,      zgodnie     z art. 72   w związku       z art. 83   ust. 2–
+5 rozporządzenia 2018/1240.
+
+      Art. 55. Komendant        Główny       Straży      Granicznej     współpracuje       z podmiotami
+wymienionymi w art. 88 ust. 2 rozporządzenia 2018/1240 w zakresie przeprowadzenia
+kompleksowego testu ETIAS.
+
+      Art. 56. 1. Przed uruchomieniem KSI ETIAS Komendant Główny Straży Granicznej
+występuje do Prezesa Urzędu Ochrony Danych Osobowych z wnioskiem o przeprowadzenie
+kontroli w zakresie spełniania przez KSI ETIAS wymogów określonych w przepisach
+o ochronie danych osobowych.
+      2.     Wniosek,    o którym    mowa      w ust. 1,    zawiera    opis    środków      technicznych
+i organizacyjnych, w szczególności w zakresie zapobiegania dostępowi osób nieuprawnionych
+do KSI ETIAS.
+      3. Komendant Główny Straży Granicznej współpracuje z Prezesem Urzędu Ochrony
+Danych Osobowych w celu przeprowadzenia kontroli, o której mowa w ust. 1, w szczególności
+w zakresie udzielania informacji i wyjaśnień.
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 60
+X kadencja/druk nr 3371
+
+     4. W celu realizacji kontroli, o której mowa w ust. 1, Prezes Urzędu Ochrony Danych
+Osobowych, zastępca Prezesa Urzędu Ochrony Danych Osobowych lub upoważnieni przez
+niego pracownicy Urzędu Ochrony Danych Osobowych mają prawo do:
+1)   wstępu do pomieszczenia, w którym zlokalizowany jest KSI ETIAS, i przeprowadzania
+     niezbędnych badań lub innych czynności kontrolnych – w godzinach od 6.00 do 22.00
+     i za okazaniem imiennego upoważnienia oraz legitymacji służbowej;
+2)   żądania złożenia w wyznaczonym terminie pisemnych lub ustnych wyjaśnień oraz
+     wzywania i przyjmowania oświadczeń osób w zakresie niezbędnym do ustalenia stanu
+     faktycznego;
+3)   przetwarzania informacji, wglądu do dokumentów i dostępu do danych mających
+     bezpośredni związek z przedmiotem kontroli oraz sporządzania kopii dokumentów;
+4)   przeprowadzania oględzin poszczególnych elementów KSI ETIAS, w tym urządzeń lub
+     oprogramowania;
+5)   zlecania sporządzania ekspertyz i opinii.
+     5. Po przeprowadzeniu kontroli, o której mowa w ust. 1, Prezes Urzędu Ochrony Danych
+Osobowych przedstawia Komendantowi Głównemu Straży Granicznej pisemną opinię
+dotyczącą spełnienia przez KSI ETIAS wymogów określonych w przepisach o ochronie
+danych osobowych, a w przypadku stwierdzenia nieprawidłowości w KSI ETIAS – przekazuje
+Komendantowi Głównemu Straży Granicznej zalecenia pokontrolne w formie pisemnej.
+     6. Jeżeli Prezes Urzędu Ochrony Danych Osobowych przedstawi zalecenia pokontrolne,
+Komendant Główny Straży Granicznej ma prawo zgłosić na piśmie umotywowane zastrzeżenia
+dotyczące przekazanych zaleceń pokontrolnych – w terminie 7 dni od dnia otrzymania tych
+zaleceń.
+     7. W przypadku zgłoszenia zastrzeżeń, o których mowa w ust. 6, Prezes Urzędu Ochrony
+Danych Osobowych może:
+1)   uznać zgłoszone zastrzeżenia za niezasadne i podtrzymać zalecenia pokontrolne;
+2)   uwzględnić zgłoszone zastrzeżenia w części, a w pozostałym zakresie – podtrzymać
+     zalecenia pokontrolne;
+3)   uwzględnić zgłoszone zastrzeżenia w całości i wydać pozytywną opinię w tej sprawie.
+     8. Jeżeli Komendant Główny Straży Granicznej nie zgłosi zastrzeżeń lub Prezes Urzędu
+Ochrony Danych Osobowych nie uwzględni zastrzeżeń, Komendant Główny Straży Granicznej
+jest obowiązany wykonać zalecenia pokontrolne, a następnie wystąpić z wnioskiem do organu,
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 61
+X kadencja/druk nr 3371
+
+który przedstawił zalecenia pokontrolne, o ponowne przeprowadzenie kontroli, o której mowa
+w ust. 1.
+
+      Art. 57. Przed uruchomieniem KSI ETIAS Komendant Główny Straży Granicznej
+informuje ministra właściwego do spraw wewnętrznych o gotowości do uruchomienia
+produkcyjnego KSI ETIAS.
+
+      Art. 58. Przed uruchomieniem KSI ETIAS minister właściwy do spraw wewnętrznych
+sprawdza gotowość do prawidłowej eksploatacji KSI ETIAS przez poszczególne organy
+uprawnione do przetwarzania danych ETIAS. W celu sprawdzenia gotowości ministrowi
+właściwemu do spraw wewnętrznych przysługują uprawnienia, o których mowa w art. 33 ust. 2
+i art. 34.
+
+      Art. 59. Od dnia wejścia w życie art. 39 pkt 1 Komendant Główny Straży Granicznej
+zapewnia zasilanie, w drodze teletransmisji, Krajowego Rejestru Cudzoziemców, o którym
+mowa w art. 2c ust. 1 ustawy zmienianej w art. 39, zwanego dalej „KRC”, danymi
+i informacjami przez system teleinformatyczny prowadzony na podstawie art. 2b ustawy
+zmienianej w art. 39.
+
+      Art. 60. 1. Organy lub podmioty, o których mowa w art. 2c ust. 3 pkt 1–7 oraz 9
+i 10 ustawy zmienianej w art. 39, współpracują z Komendantem Głównym Straży Granicznej
+w zakresie niezbędnym do integracji ich własnych systemów teleinformatycznych z KRC,
+w celu zapewnienia zasilania KRC danymi i informacjami na podstawie art. 2c ust. 3 tej
+ustawy.
+      2. Organy lub podmioty, o których mowa w art. 2c ust. 3 pkt 1–7 oraz 9 i 10 ustawy
+zmienianej w art. 39:
+1)    przygotowują prowadzony przez siebie system teleinformatyczny lub systemy
+      teleinformatyczne do integracji z KRC na podstawie dokumentacji technicznej
+      opracowanej przez Komendanta Głównego Straży Granicznej;
+2)    występują do Komendanta Głównego Straży Granicznej o sprawdzenie i potwierdzenie
+      poprawnej integracji.
+      3. Integracja systemów teleinformatycznych prowadzonych przez organy lub podmioty,
+o których mowa w art. 2c ust. 3 pkt 1–7 oraz 9 i 10 ustawy zmienianej w art. 39, z KRC
+następuje w terminie 24 miesięcy od dnia wejścia w życie art. 39 pkt 1.
+      4. Komendant Główny Straży Granicznej informuje ministra właściwego do spraw
+wewnętrznych o zakończeniu integracji danego systemu teleinformatycznego prowadzonego
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 62
+X kadencja/druk nr 3371
+
+przez organ lub podmiot, o których mowa w art. 2c ust. 3 pkt 1–7 oraz 9 i 10 ustawy zmienianej
+w art. 39, a w przypadku gdy taki organ lub podmiot prowadzą więcej niż jeden system
+teleinformatyczny podlegający integracji z KRC – o zakończeniu integracji ze wszystkimi
+systemami teleinformatycznymi prowadzonymi przez ten organ lub podmiot.
+
+     Art. 61. 1. Przepis art. 2c ustawy zmienianej w art. 39 w zakresie obowiązku zasilania
+KRC, w drodze teletransmisji, danymi i informacjami stosuje się do danego organu lub
+podmiotu, o których mowa w art. 2c ust. 3 pkt 1–7 oraz 9 i 10 tej ustawy, od dnia określonego
+w komunikacie, o którym mowa w art. 62.
+     2. Przepis art. 2c ustawy zmienianej w art. 39 stosuje się od momentu pierwszego
+zasilenia KRC danymi i informacjami na podstawie art. 2c ust. 3 ustawy zmienianej w art. 39
+– w zakresie udostępniania, w drodze teletransmisji, danych i informacji przetwarzanych
+w KRC.
+
+     Art. 62. Minister właściwy do spraw wewnętrznych ogłosi w Dzienniku Urzędowym
+Rzeczypospolitej Polskiej „Monitor Polski” komunikat określający dzień rozpoczęcia zasilania
+KRC, w drodze teletransmisji, danymi i informacjami z systemu teleinformatycznego lub
+systemów teleinformatycznych jednego lub kilku organów lub podmiotów, o których mowa
+w art. 2c ust. 3 pkt 1–7 oraz 9 i 10 ustawy zmienianej w art. 39.
+
+     Art. 63. Wysokość opłaty skarbowej ustalonej w części I w ust. 52e załącznika do ustawy
+zmienianej w art. 43 stosuje się do składanych od dnia wejścia w życie art. 43 wniosków
+o cofnięcie zakazu ponownego wjazdu na terytorium Rzeczypospolitej Polskiej oraz na
+terytorium Rzeczypospolitej Polskiej i innych państw obszaru Schengen.
+
+     Art. 64. Do czasu zapewnienia rozwiązań technicznych i organizacyjnych, które
+umożliwią właściwym organom Straży Granicznej udostępnianie, w drodze teletransmisji,
+danych zgromadzonych w rejestrze chorób zakaźnych, o którym mowa w art. 30 ust. 4a ustawy
+zmienianej w art. 45:
+1)   Komendant Główny Straży Granicznej, przeprowadzając konsultacje krajowe, zwraca się
+     jednocześnie do organu, o którym mowa w art. 10 ust. 1 pkt 15,
+2)   komendant placówki Straży Granicznej, występując o przedstawienie opinii, o której
+     mowa w art. 25b ust. 1 ustawy zmienianej w art. 45, zwraca się jednocześnie do
+     Wspólnego Punktu Kontaktowego, o którym mowa w art. 25a ust. 1 ustawy zmienianej w
+     art. 45
+– o dokonanie sprawdzenia w tym rejestrze.
+Liczba stron : 65   Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 63
+X kadencja/druk nr 3371
+
+     Art. 65. 1. W latach 2027–2036 maksymalny limit wydatków budżetu państwa będących
+skutkiem finansowym ustawy wynosi dla Komendanta Głównego Straży Granicznej
+174 956 tys. zł, z czego w:
+1)   2027 r. – 1 062 tys. zł;
+2)   2028 r. – 12 478 tys. zł;
+3)   2029 r. – 23 040 tys. zł;
+4)   2030 r. – 30 750 tys. zł;
+5)   2031 r. – 7 175 tys. zł;
+6)   2032 r. – 22 038 tys. zł;
+7)   2033 r. – 0 zł;
+8)   2034 r. – 12 300 tys. zł;
+9)   2035 r. – 66 113 tys. zł;
+10) 2036 r. – 0 zł.
+     2. Komendant Główny Straży Granicznej monitoruje wykorzystanie limitu wydatków,
+o którym mowa w ust. 1, a w przypadku zagrożenia przekroczeniem przyjętego na dany rok
+budżetowy maksymalnego limitu wydatków, o którym mowa w ust. 1, wdraża mechanizm
+korygujący, polegający na zmniejszeniu wydatków budżetu państwa, które są skutkiem
+finansowym ustawy, do poziomu zgodnego z limitem wydatków przyjętym dla danego roku
+budżetowego oraz kolejnych lat przez:
+1)   rozłożenie wymiany sprzętu na kolejne lata – w przypadku wymiany sprzętu;
+2)   zakup wsparcia do licencji na krótszy okres – w przypadku zakupu wsparcia do licencji.
+
+     Art. 66. 1. W latach 2027–2036 maksymalny limit wydatków budżetu państwa będących
+skutkiem finansowym ustawy wynosi dla Szefa Urzędu do Spraw Cudzoziemców
+14 059 tys. zł, z czego w:
+1)   2027 r. – 6 385 tys. zł;
+2)   2028 r. – 1 881 tys. zł;
+3)   2029 r. – 662 tys. zł;
+4)   2030 r. – 679 tys. zł;
+5)   2031 r. – 696 tys. zł;
+6)   2032 r. – 713 tys. zł;
+7)   2033 r. – 731 tys. zł;
+8)   2034 r. – 749 tys. zł;
+9)   2035 r. – 768 tys. zł;
+Liczba stron : 65    Data : 2026-12-16   Nazwa pliku : V15_2742-0.PK 64
+X kadencja/druk nr 3371
+
+10) 2036 r. – 795 tys. zł.
+        2. Szef Urzędu do Spraw Cudzoziemców monitoruje wykorzystanie limitu wydatków,
+o którym mowa w ust. 1, i dokonuje oceny wykorzystania tego limitu według stanu na koniec
+każdego kwartału, a w przypadku IV kwartału – według stanu na dzień 20 listopada danego
+roku.
+        3. Jeżeli wielkość wydatków, o których mowa w ust. 1, po trzech kwartałach wyniesie
+łącznie więcej niż 75 % limitu przewidzianego na ten rok, wielkość wydatków w IV kwartale
+obniża się o kwotę przekroczenia, określając zakres ograniczeń dla poszczególnych zadań
+realizowanych na podstawie ustawy.
+
+        Art. 67. 1. W latach 2027–2036 maksymalny limit wydatków budżetu państwa będących
+skutkiem finansowym ustawy wynosi dla Komendanta Głównego Policji 140 tys. zł,
+z czego w:
+1)      2027 r. – 140 tys. zł;
+2)      2028 r. – 0 zł;
+3)      2029 r. – 0 zł;
+4)      2030 r. – 0 zł;
+5)      2031 r. – 0 zł;
+6)      2032 r. – 0 zł;
+7)      2033 r. – 0 zł;
+8)      2034 r. – 0 zł;
+9)      2035 r. – 0 zł;
+10) 2036 r. – 0 zł.
+        2. Komendant Główny Policji monitoruje wykorzystanie limitu wydatków, o którym
+mowa w ust. 1, i dokonuje oceny wykorzystania tego limitu według stanu na koniec każdego
+kwartału, a w przypadku IV kwartału – według stanu na dzień 20 listopada danego roku.
+        3. Jeżeli wielkość wydatków, o których mowa w ust. 1, po trzech kwartałach wyniesie
+łącznie więcej niż 75 % limitu przewidzianego na ten rok, wielkość wydatków w IV kwartale
+obniża się o kwotę przekroczenia, określając zakres ograniczeń dla poszczególnych zadań
+realizowanych na podstawie ustawy.
+Liczba stron : 65   Data : 2026-12-16     Nazwa pliku : V15_2742-0.PK 65
+X kadencja/druk nr 3371
+
+     Art. 68. Ustawa wchodzi w życie z dniem określonym w decyzji Komisji Europejskiej,
+zgodnie z art. 88 ust. 1 rozporządzenia 2018/1240, z wyjątkiem:
+1)   art. 3 ust. 1 pkt 4 i art. 30 ust. 1 pkt 3, które wchodzą w życie z dniem określonym
+     w decyzji Komisji Europejskiej, zgodnie z art. 11 ust. 1 rozporządzenia Parlamentu
+     Europejskiego i Rady (UE) 2021/1134 z dnia 7 lipca 2021 r. w sprawie zmiany
+     rozporządzeń Parlamentu Europejskiego i Rady (WE) nr 767/2008, (WE) nr 810/2009,
+     (UE) 2016/399, (UE) 2017/2226, (UE) 2018/1240, (UE) 2018/1860, (UE) 2018/1861,
+     (UE) 2019/817 i (UE) 2019/1896 oraz uchylenia decyzji Rady 2004/512/WE i (WE)
+     nr 2008/633/WSiSW w celu zreformowania Wizowego Systemu Informacyjnego
+     (Dz. Urz. UE L 248 z 13.07.2021, str. 11);
+2)   art. 6 ust. 1 i ust. 2 pkt 1, 3–6 i 8, art. 7, art. 31, art. 33 ust. 2 i art. 34 w zakresie, o którym
+     mowa w art. 58, art. 35, art. 36, art. 39 pkt 1, art. 40, art. 41 pkt 1, art. 42 pkt 5, art. 43,
+     art. 47 pkt 1, 3, pkt 25 lit. d, pkt 27 lit. a tiret drugie i pkt 29–33, art. 49, art. 50 pkt 2 i 3,
+     art. 51, art. 52, art. 54–63 oraz art. 65–67, które wchodzą w życie po upływie 14 dni od
+     dnia ogłoszenia.
+
