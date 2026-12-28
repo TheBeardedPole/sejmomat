@@ -206,7 +206,7 @@ it and where things stand. Keep it free of personal data.
   MP of the year (`?posel=<id>`, from `dane/wrapped-<year>.json`; linked from MP pages). Each card is also a 1080x1350 PNG
   drawn in the browser from the card's own text. Everything is counted, nothing picked by hand or written by a model: "most
   important" laws are those with most speeches in the chamber. `wrapped.YEARS` lists the years with a page (add 2027
-  there); the home page links it in December and January. An MP's headline is the figure where most MPs are below them.
+  there and in the Narzędzia menu, `templates/_header.html`); the home page links it in December and January. An MP's headline is the figure where most MPs are below them.
 
 ## The new look (December 2026), in Polish
 

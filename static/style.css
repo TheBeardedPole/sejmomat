@@ -2493,6 +2493,7 @@ td.fig-cell .vfig { width: 1em; height: 1em; vertical-align: -.12em; }
 .hall-focus-svg rect[data-mp] { cursor: pointer; }
 .hall-focus-svg rect.dim { opacity: .2; }
 .hall-me-ring { fill: none; stroke: var(--text); stroke-width: 2.5; }
+.hall-me-line { stroke: var(--text); stroke-width: 2; }
 .hall-me-label { fill: var(--text); font: 700 26px var(--font-ui); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
 .hall-note { font-size: .88rem; }
 .hall-note .vfig { width: 1em; height: 1em; }
@@ -4627,12 +4628,18 @@ a.am-against-tile:hover { text-decoration: none; background: var(--accent-bg); }
 /* the actions: round icons with their names as tips; each panel opens under them */
 .mp-icons { position: relative; margin: 0; gap: 6px; justify-content: flex-end; flex-wrap: nowrap; }
 .mp-icons .share-open-row { display: contents; margin: 0; }
-.mp-icons .btn2, .mp-icons .pg-act > summary, .mp-icons .versus > summary { display: inline-grid; place-items: center; width: 38px; height: 38px;
+/* (.page-actions too: over the general buttons' size in frame.css, which had squared most of them and pushed two icons aside) */
+.page-actions.mp-icons :is(.btn2, .pg-act > summary, .versus > summary) { display: inline-grid; place-items: center; width: 38px; height: 38px;
   min-height: 0; padding: 0; gap: 0; border-radius: 50%; }
 .mp-icons .btn2 > span, .mp-icons .icon-label, .mp-icons .versus > summary > span { position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap; }
 .mp-icons .btn2 svg, .mp-icons .pg-act > summary svg, .mp-icons .versus > summary svg { width: 18px; height: 18px; }
 .mp-icons .pg-act > summary::after { display: none; }
+/* the year's number as an icon: to the MP's card on the Wrapped page */
+.mp-year { display: inline-grid; place-items: center; height: 38px; padding: 0 12px; border-radius: 99px; background: var(--accent); color: var(--on-accent, #fff);
+  font-size: .92rem; font-weight: 900; line-height: 1; }
+.mp-year:hover { text-decoration: none; filter: brightness(1.1); }
+.mp-year:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .mp-icons .btn2:focus-visible, .mp-icons summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .mp-icons .pg-act-panel { left: auto; right: 0; }
 .mp-icons .versus { position: relative; }

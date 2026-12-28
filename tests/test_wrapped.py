@@ -44,3 +44,10 @@ def test_laws_decided():
              {"title": "Rządowy projekt ustawy o B", "votings": [_final(2, 1, "2025-12-01")]},          # another year
              {"title": "Poselski projekt uchwały w sprawie C", "votings": [_final(1, 6, "2026-02-01")]}]   # a resolution
     assert [v["votingNumber"] for _, v in wrapped._decided(bills, "2026")] == [5]
+
+
+def test_menu_links_the_latest_year():
+    """The header is also put into Sejmdle's pages without the build, so its link to the year is written out there."""
+    from sejmomat.config import TEMPLATES
+    header = (TEMPLATES / "_header.html").read_text(encoding="utf-8")
+    assert f'("wrapped/{wrapped.YEARS[-1]}.html", "Wrapped {wrapped.YEARS[-1]}"' in header

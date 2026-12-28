@@ -94,16 +94,16 @@
 {%- if facts %}
 <p class="muted mp-line">{{ facts | join(" · ") }}</p>
 {%- endif %}
-{%- for year, x in wrapped.items() if r.mp.id in x.ids %}
-<p class="mp-line"><a href="{{ root }}wrapped/{{ year }}.html?posel={{ r.mp.id }}">Wrapped {{ year }} →</a></p>
-{%- endfor %}
   </div>
   <div class="mp-head-side">
   {%- if geo and r.mp.districtNum %}
   <a class="mp-loc" href="{{ root }}okreg/{{ r.mp.districtNum }}.html" title="{{ _('Okręg nr') }} {{ r.mp.districtNum }} ({{ r.mp.districtName }})">{{ locator(r.mp.districtNum) }}</a>
   {%- endif %}
-  {#- what the reader can do with the profile, as round icons with tips: compare, pin, images, feed, cite #}
+  {#- what the reader can do with the profile, as round icons with tips: their year (Wrapped), compare, pin, images, feed, cite #}
   <div class="page-actions mp-icons">
+{%- for year, x in wrapped.items() if r.mp.id in x.ids %}
+<a class="mp-year" href="{{ root }}wrapped/{{ year }}.html?posel={{ r.mp.id }}" title="Wrapped {{ year }}" aria-label="Wrapped {{ year }}: {{ r.mp.firstLastName }}">{{ year }}</a>
+{%- endfor %}
 {{ versus("mp", r.mp.id, r.mp.firstLastName, none, _("Porównaj z innym posłem")) }}
 {{ pin_button(r) }}
 {{ mp_cards(r) }}

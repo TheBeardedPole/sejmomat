@@ -126,7 +126,7 @@ h3 { font-size: 1.06rem; }
   /* the rail scrolls on short screens, and would cut off what opens out of it: these are placed by the window */
   :root[data-uklad="pulpit"] .top .sub { position: fixed; top: auto; left: calc(var(--rail-w) - 5px); align-self: flex-start; margin-top: -6px; }
   :root[data-uklad="pulpit"] .top .sub::before { left: -14px; top: 0; bottom: 0; right: auto; width: 14px; height: auto; }
-  @media (max-height: 51em) {   /* Narzędzia is taller than what is left below its item: up from the bottom, still beside the item */
+  @media (max-height: 53.5em) {   /* Narzędzia is taller than what is left below its item: up from the bottom, still beside the item */
     :root[data-uklad="pulpit"] .top .sub-groups { bottom: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
   }
   :root[data-uklad="pulpit"] .top .my-mps { order: 3; margin: 6px 18px 0; flex-wrap: wrap; }
