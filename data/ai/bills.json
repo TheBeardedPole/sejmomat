@@ -2464,5 +2464,215 @@
   "insufficient": false,
   "model": "Claude Sonnet 5.5",
   "date": "2026-12-10"
+ },
+ "2452": {
+  "summary": "Projekt złożyła grupa posłów z różnych klubów, a ich przedstawicielką jest posłanka Paulina Matysiak. Pozwala on obywatelom popierać projekty obywatelskie przez internet, w portalu poparcia, za pomocą podpisu kwalifikowanego, zaufanego lub osobistego. Autorzy wskazują, że ma to zwiększyć możliwości korzystania z obywatelskiej inicjatywy ustawodawczej, a dotychczasowe zbieranie podpisów na papierze zostaje.",
+  "points": [
+   "W portalu poparcia (z Kodeksu wyborczego) powstaje usługa, w której obywatel może poprzeć projekt ustawy. Pełnomocnik komitetu może w niej wnieść projekt do Marszałka Sejmu i złożyć sprawozdanie finansowe o źródłach funduszy. Wymaga to zalogowania i uwierzytelnienia oraz podpisu kwalifikowanego, zaufanego lub osobistego.",
+   "Komitet nadal powstaje na papierze. Zawiadomienie o jego utworzeniu wymaga jak dotąd 1000 własnoręcznych podpisów. Marszałek Sejmu ma w ciągu 3 dni od przyjęcia zawiadomienia (albo od doręczenia mu uwzględniającego skargę postanowienia Sądu Najwyższego) umożliwić obywatelom poparcie projektu w portalu. W tym samym terminie ma tam zamieścić informację o przystąpieniu obywatela do komitetu.",
+   "Pełnomocnik może wnieść projekt z papierowym wykazem podpisów albo przez portal. Jeśli w portalu zebrano za mało poparć, dołącza wykaz papierowy w dniu wniesienia projektu. Termin 3 miesięcy na wniesienie projektu pozostaje bez zmian. O wymaganej liczbie poparć decyduje stan na datę, godzinę i minutę wniesienia.",
+   "Jeśli w portalu zebrano wymaganą liczbę poparć, papierowych podpisów nie sprawdza się pod kątem wymagań ustawy. W razie wątpliwości Marszałek Sejmu ma 14 dni na zwrócenie się do Państwowej Komisji Wyborczej, a ta ma 21 dni na czynności sprawdzające. Pełnomocnik komitetu może w nich uczestniczyć jako obserwator.",
+   "Dane z portalu (m.in. imię, nazwisko, PESEL, adres, czas udzielenia poparcia) mają być przechowywane 12 miesięcy od rozwiązania komitetu, a potem usuwane przez Szefa KBW. Logi systemu mają być przechowywane 5 lat. Dostęp mają m.in. PKW, KBW i Marszałek Sejmu, a na żądanie także sądy, prokuratura i Policja. Pełnomocnik komitetu widzi dane komitetu i liczbę poparć, ale nie dane popierających. Informacje o komitetach i liczbie poparć będą publiczne, bez logowania.",
+   "Minister właściwy do spraw informatyzacji ma w 12 miesięcy przygotować system, w uzgodnieniu z PKW, i udostępnić jej kod źródłowy. Ustawa wchodzi w życie po 12 miesiącach od ogłoszenia, a przepis o ministrze po 14 dniach. Autorzy szacują dodatkowe koszty na nie więcej niż 3 mln zł w roku utworzenia usługi i 0,3 mln zł w kolejnych latach."
+  ],
+  "who": "Projekt dotyczy najbardziej obywateli z prawem wybierania do Sejmu oraz pełnomocników komitetów inicjatywy ustawodawczej, a także Marszałka Sejmu, PKW, Krajowego Biura Wyborczego i ministra właściwego do spraw informatyzacji.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-28"
+ },
+ "2823": {
+  "summary": "Rządowy projekt ustawy nakłada na Dyrekcję Generalną Lasów Państwowych obowiązek kwartalnych wpłat na rzecz Narodowego Funduszu Ochrony Środowiska i Gospodarki Wodnej (NFOŚiGW), w wysokości 2% przychodów ze sprzedaży drewna w nadleśnictwach. Autorzy projektu wskazują, że ochronie przyrody brakuje pieniędzy, także na wkład własny potrzebny do pozyskania funduszy unijnych, a wpłaty mają to zmienić.",
+  "points": [
+   "Dyrekcja Generalna Lasów Państwowych ma co kwartał wpłacać do NFOŚiGW równowartość 2% przychodów Lasów Państwowych ze sprzedaży drewna w nadleśnictwach. Wpłata jest należna do 30. dnia pierwszego miesiąca po zakończeniu kwartału.",
+   "Pierwsza wpłata nastąpi za kwartał następujący po kwartale, w którym ustawa wejdzie w życie. Ustawa wchodzi w życie po 14 dniach od ogłoszenia.",
+   "Wpłaty zostają dopisane do listy przychodów NFOŚiGW w Prawie ochrony środowiska (art. 401 ust. 7 pkt 23).",
+   "Fundusz ma przeznaczać na ochronę przyrody środki w wysokości co najmniej kwoty tych wpłat, po odjęciu kosztów obsługi, nie więcej niż 0,2% wpłat. Pieniądze trafią do parków narodowych, do województw na rzecz parków krajobrazowych i ich zespołów oraz do Generalnego i regionalnych dyrektorów ochrony środowiska.",
+   "Z finansowania wyłączone są przedsięwzięcia, których bezpośrednim celem jest gospodarcze wykorzystanie pozyskanego drewna.",
+   "Limit wydatków NFOŚiGW wynikających z ustawy rośnie od 226 mln zł w 2027 r. do 282,243 mln zł w 2036 r. Jeśli po pierwszym półroczu wydatki przekroczą 65% rocznego limitu, dysponent środków obniża wydatki w drugim półroczu."
+  ],
+  "who": "Projekt dotyczy najbardziej Lasów Państwowych jako płatnika oraz parków narodowych, województw odpowiedzialnych za parki krajobrazowe, a także Generalnego i regionalnych dyrektorów ochrony środowiska jako odbiorców środków.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-28"
+ },
+ "3089": {
+  "summary": "Grupa posłów, których przedstawicielem jest Zbigniew Kuźmiuk, proponuje czasowe obniżenie podatków od paliw silnikowych od 3 lipca do 30 września 2026 r. Zmiana obejmuje VAT, akcyzę i podatek od sprzedaży detalicznej. Autorzy projektu wskazują, że ceny paliw rosły po wygaśnięciu 1 lipca 2026 r. wcześniejszych przepisów, a rząd nie przedłużył obniżek. Według nich zmiany mają ograniczyć koszty gospodarstw domowych i firm.",
+  "points": [
+   "VAT na benzyny, oleje napędowe, biokomponenty będące samoistnymi paliwami oraz skroplone gazy do napędu silników spalinowych wynosi 8% w okresie od 3 lipca do 30 września 2026 r. Stawka obejmuje też mieszanki tych paliw z biokomponentami.",
+   "Akcyza w tym okresie: 1239 zł/1000 litrów dla benzyn, 880 zł/1000 litrów dla olejów napędowych, 880 zł/1000 litrów dla biokomponentów będących samoistnymi paliwami oraz 364 zł/1000 kilogramów dla skroplonych gazów do napędu silników.",
+   "Sprzedaż detaliczna benzyn, olejów napędowych, biokomponentów będących samoistnymi paliwami i gazów do napędu silników spalinowych nie podlega w tym czasie podatkowi od sprzedaży detalicznej.",
+   "Sprzedawcy paliw muszą umieścić przy kasie rejestrującej czytelną informację o obniżonym VAT do 8% i braku podatku od sprzedaży detalicznej w okresie od 3 lipca do 30 września 2026 r.",
+   "Autorzy szacują, że budżet państwa straci około 3,8 mld zł z VAT, około 800 mln zł z akcyzy i około 100 mln zł z podatku od sprzedaży detalicznej. Wskazują, że część strat może zostać zrekompensowana wyższymi wpływami z podatków dochodowych.",
+   "Ustawa ma wejść w życie 3 lipca 2026 r. Autorzy uzasadniają to potrzebą szybkiego ograniczenia skutków wzrostu cen paliw."
+  ],
+  "who": "Projekt dotyczy najbardziej kierowców i gospodarstw domowych kupujących paliwa, firm (zwłaszcza transportowych) oraz stacji paliw, które muszą umieścić przy kasie informację o obniżkach.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-28"
+ },
+ "3124": {
+  "summary": "Projekt złożyła grupa posłów, a ich przedstawicielem jest poseł Szymon Pogoda. Przewiduje on rekompensatę z budżetu państwa dla firm z branży turystycznej w gminach Wleń i Lwówek Śląski, które straciły przychody w związku z sytuacją ekologiczną na rzece Bóbr. Autorzy wskazują, że na przełomie czerwca i lipca 2026 r. doszło tam do katastrofy ekologicznej, a wojewoda dolnośląski zakazał korzystania z wód rzeki. Ich zdaniem zakaz ten odebrał przedsiębiorcom dochody i grozi im utratą płynności.",
+  "points": [
+   "Rekompensatę mogą dostać przedsiębiorcy i rolnicy świadczący usługi hotelarskie oraz przedsiębiorcy z branży gastronomicznej, którzy prowadzą działalność w gminach Wleń i Lwówek Śląski w okresie od 1 lipca do 30 września 2026 r. Dotyczy to też organizatorów turystyki, pilotów wycieczek, przewodników oraz wypożyczalni sprzętu turystycznego i rekreacyjnego.",
+   "Rekompensata wynosi 100% przychodu z tej działalności w gminach Wleń i Lwówek Śląski za okres od 1 lipca do 30 września 2025 r. Jeśli ograniczenia lub brak możliwości działania potrwają dłużej, kwotę ustala się proporcjonalnie do czasu ich trwania.",
+   "Wniosek składa się do wojewody, nie później niż 4 miesiące po zakończeniu miesiąca, którego dotyczy. Trzeba w nim złożyć oświadczenie pod rygorem odpowiedzialności karnej, że przychód w 2026 r. był niższy niż w 2025 r., i dołączyć dokumenty o przychodzie. Wojewoda wydaje decyzję w 14 dni, a kontrola jest obowiązkowa, gdy rekompensata przekracza 65 000 zł.",
+   "Za zgodą ministra właściwego do spraw administracji publicznej wojewoda może w szczególnie uzasadnionych przypadkach przyznać rekompensatę także innym podmiotom działającym na tym obszarze. Chodzi o sytuacje, w których wymagają tego względy słuszności, np. wysokie straty lub ciężkie położenie materialne.",
+   "Od decyzji można w 30 dni wnieść skargę do sądu administracyjnego bez opłat, ale skarga nie wstrzymuje wykonania decyzji. Nienależnie pobraną rekompensatę trzeba zwrócić z odsetkami ustawowymi za opóźnienie. Roszczenie o rekompensatę przedawnia się po roku od dowiedzenia się o stracie, najpóźniej po 3 latach.",
+   "Rekompensata nie jest przychodem w rozumieniu przepisów o PIT i CIT. Projekt przewiduje też świadczenie postojowe, umorzenie zaległości podatkowych i zwolnienie ze składek na ubezpieczenia społeczne i zdrowotne oraz na fundusze. Autorzy szacują wydatki budżetu państwa na ok. 3 mln zł, a ubytek dochodów samorządów na ok. 80 tys. zł. Ustawa ma wejść w życie dzień po ogłoszeniu."
+  ],
+  "who": "Projekt dotyczy najbardziej firm z branży turystycznej, hotelarskiej i gastronomicznej w gminach Wleń i Lwówek Śląski oraz rolników świadczących usługi hotelarskie, którzy stracili przychody przez zakaz korzystania z rzeki Bóbr.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-28"
+ },
+ "3145": {
+  "summary": "Rząd przedstawił projekt zmian w ustawie o zdrowiu publicznym, który przenosi obowiązek zapłaty opłaty od słodzonych napojów (tzw. opłaty cukrowej) z etapu sprzedaży detalicznej na początek łańcucha dostaw: powiązano go z pierwszą sprzedażą napoju w kraju. Projekt zmienia też definicję napoju i dodaje nowe zwolnienia dla napojów z sokiem. Autorzy projektu wskazują, że celem jest uproszczenie poboru opłaty oraz usunięcie wątpliwości interpretacyjnych i sporów z organami podatkowymi.",
+  "points": [
+   "Opłacie podlega pierwsza sprzedaż w kraju napojów nabytych wewnątrzwspólnotowo, importowanych lub wyprodukowanych w Polsce. Dotychczas opłata była powiązana z wprowadzeniem napoju na rynek krajowy.",
+   "Obowiązek zapłaty ciąży na producencie, podmiocie zamawiającym produkcję napoju o określonym składzie, nabywcy wewnątrzwspólnotowym i importerze, a nie na podmiotach sprzedających napoje detalistom lub konsumentom. Producentem nie jest podmiot wytwarzający napoje wyłącznie w ramach usług gastronomicznych (dział 56 PKWiU).",
+   "Za sprzedaż uznaje się też m.in. zamianę, darowiznę, przekazanie na reklamę lub reprezentację oraz przekazanie na potrzeby osobiste właściciela, wspólników czy pracowników. Wyjątkiem jest darowizna na cele charytatywne organizacji pożytku publicznego. Lokal gastronomiczny płaci opłatę, jeśli sam importuje napoje lub nabywa je wewnątrzwspólnotowo.",
+   "Napój to płyn do bezpośredniego spożycia lub syrop z pozycji 2009, 2101, 2106 i 2202 Nomenklatury Scalonej (CN), z dodatkiem cukrów, środków spożywczych z cukrami, substancji słodzących, kofeiny lub tauryny. CN zastępuje odesłanie do PKWiU, a coroczne zmiany CN nie zmieniają zakresu opłaty, o ile nie wprowadzi ich ustawa.",
+   "Rozszerzono zwolnienia: napoje z co najmniej 20% soku i cukrami do 5 g na 100 ml będą zwolnione także wtedy, gdy jest to sok warzywno-owocowy. Zwolnione mają być też napoje złożone wyłącznie z wody i soku bez dodatków oraz nektary z owoców o wysokiej kwasowości z wykazu (np. porzeczki, wiśnie, maliny, truskawki, cytryny) z cukrami do 13 g na 100 ml i bez substancji słodzących, kofeiny i tauryny.",
+   "Projekt przewiduje zwrot opłaty za napoje wywiezione w ramach eksportu lub dostawy wewnątrzwspólnotowej. Obejmuje opłatą napoje sprzedawane przez zakłady pracy chronionej i zakłady aktywności zawodowej, a odsetki od zaległych opłat pozwala płacić z rachunku VAT."
+  ],
+  "who": "Projekt dotyczy przede wszystkim producentów, importerów i nabywców wewnątrzwspólnotowych napojów słodzonych, z kofeiną lub tauryną, a także podmiotów zamawiających ich produkcję i lokali gastronomicznych importujących napoje.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-28"
+ },
+ "3399": {
+  "summary": "Rząd przedstawił projekt nowej ustawy o wyrobach zawierających azbest, która ma zastąpić obowiązującą ustawę z 1997 r. o zakazie stosowania takich wyrobów. Autorzy projektu wskazują, że ustawa wdraża dyrektywę UE 2023/2668 i porządkuje przepisy rozproszone dziś w kilku aktach oraz rozporządzeniach. Ich zdaniem ma też przyspieszyć usuwanie azbestu, które według kontroli NIK jest zbyt wolne, by osiągnąć cel na koniec 2032 r.",
+  "points": [
+   "Użytkujący wyroby z azbestem (właściciel, a w jego braku posiadacz samoistny lub zarządca) ma przeprowadzić inwentaryzację i złożyć deklarację. Deklarację składa się do marszałka województwa, a osoba fizyczna niebędąca przedsiębiorcą składa ją do wójta, burmistrza lub prezydenta miasta. Według uzasadnienia termin na to wynosi 12 miesięcy od wejścia ustawy w życie.",
+   "Deklaracja jest składana nie co roku, jak obecnie, lecz po zmianie danych: nową deklarację trzeba złożyć w ciągu 30 dni od zmiany. Wójt, burmistrz, prezydent miasta lub marszałek województwa będzie mógł wezwać do złożenia deklaracji lub wyjaśnień, a samorządy mają porównywać dane z bazą azbestową i ją aktualizować.",
+   "Wykonawcy prac przy usuwaniu lub zabezpieczaniu azbestu będą potrzebować zezwolenia starosty. Obejmuje ono weryfikację szkoleń, możliwości technicznych i organizacyjnych oraz sposobu gospodarowania odpadami. Starosta wpisuje je do rejestru w bazie azbestowej, a odwołania rozpatruje samorządowe kolegium odwoławcze.",
+   "Projekt wprowadza administracyjne kary pieniężne za naruszanie przepisów i rozszerza kompetencje organów kontrolnych. Wymieniono nadzór budowlany, Państwową Inspekcję Pracy, Państwową Inspekcję Sanitarną i wojskowe ośrodki medycyny prewencyjnej.",
+   "Ochrona obejmuje szerszy krąg osób narażonych na azbest: nie tylko pracowników, ale też osoby pracujące na innej podstawie niż etat, prowadzące własną działalność, funkcjonariuszy, żołnierzy i strażaków ratowników OSP. Podmioty odpowiedzialne mają m.in. oceniać ryzyko zawodowe i zapewniać szkolenia (podstawowe, a dla pracujących przy usuwaniu lub zabezpieczaniu rozszerzone; strażaków te przepisy obejmują tylko częściowo).",
+   "Dopuszczono zabezpieczanie zamiast usuwania w wybranych przypadkach, np. dla płyt zabudowanych w ścianach osłonowych budynków lub w konstrukcji stropodachów oraz dla części podziemnych instalacji. Rozszerzono też grupę byłych pracowników uprawnionych do bezpłatnych badań profilaktycznych o osoby zatrudnione przy azbeście do 31 grudnia 2004 r. w innych podmiotach niż wymienione w załączniku."
+  ],
+  "who": "Projekt dotyczy najbardziej właścicieli i zarządców obiektów, urządzeń i instalacji z azbestem, firm usuwających azbest, pracodawców i służb, których pracownicy lub funkcjonariusze są na niego narażeni, oraz samorządów.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-28"
+ },
+ "3414": {
+  "summary": "Projekt złożyła grupa posłów (przedstawiciel wnioskodawców: Witold Tumanowicz). Zmienia Kodeks wykroczeń i Prawo o zgromadzeniach tak, by na zgromadzeniach wolno było mieć przy sobie wyroby pirotechniczne klas F1, F2, T1 i P1, a zakaz obejmował pozostałe. Autorzy projektu wskazują, że obecny zakaz jest w praktyce nieprzestrzegany, nieproporcjonalny i wynika z motywacji politycznych z 2012 r.",
+  "points": [
+   "Zakaz uczestniczenia w zgromadzeniach z bronią, materiałami wybuchowymi lub innymi niebezpiecznymi materiałami i narzędziami zostaje, ale z tego przepisu znikają wyroby pirotechniczne. Zmiana dotyczy art. 4 ust. 2 Prawa o zgromadzeniach i art. 52 § 1 Kodeksu wykroczeń.",
+   "Nowy zakaz dotyczy wyrobów pirotechnicznych, z wyjątkiem osób mających przy sobie wyłącznie wyroby klas F1, F2, T1 i P1. Autorzy podają, że to wyroby o bardzo niskim lub niskim stopniu zagrożenia, np. zimne ognie, rzymskie ognie, flary, sygnalizatory dymne. Zakaz obejmuje więc m.in. klasy F3, F4, T2 i P2.",
+   "Przewodniczący zgromadzenia ma żądać opuszczenia zgromadzenia przez osobę, która używa wyrobów pirotechnicznych i zagraża przy tym życiu, zdrowiu albo mieniu w znacznych rozmiarach, powoduje istotne zagrożenie w ruchu drogowym, narusza przepisy lub usiłuje udaremnić zgromadzenie.",
+   "Gdy osoba nie wykona żądania, przewodniczący zwraca się o pomoc do Policji lub straży gminnej (miejskiej).",
+   "Kto odmawia opuszczenia zgromadzenia mimo takiego żądania, popełnia wykroczenie. Grozi za nie areszt do 14 dni, ograniczenie wolności albo grzywna.",
+   "Za udział w zgromadzeniu z zakazanymi wyrobami pirotechnicznymi grożą te same kary: areszt do 14 dni, ograniczenie wolności albo grzywna. Ustawa ma wejść w życie po 14 dniach od ogłoszenia."
+  ],
+  "who": "Projekt dotyczy najbardziej uczestników i organizatorów zgromadzeń publicznych, zwłaszcza przewodniczących zgromadzeń, a także Policji i straży gminnych (miejskich).",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-28"
+ },
+ "3416": {
+  "summary": "Projekt złożyła grupa posłów, a ich przedstawicielką jest posłanka Anna Maria Żukowska. Projekt wprowadza zasady postępowania z godłem i flagą państwową wycofanymi z użytkowania oraz dodaje do Kodeksu karnego karę za publiczne znieważenie hymnu. Autorzy wskazują, że obecne przepisy nie regulują tego, co dzieje się z symbolami po zakończeniu ich używania, a art. 137 § 1 Kodeksu karnego nie wymienia hymnu wprost, co rodzi wątpliwości interpretacyjne.",
+  "points": [
+   "Do ustawy o godle, barwach i hymnie dodany zostaje art. 15a. Organy państwowe i samorządowe oraz ich jednostki organizacyjne mają zapewnić, by wycofane z użytkowania flagi państwowe i przedmioty z godłem, służące do jego urzędowego eksponowania, były przechowywane i usuwane z poszanowaniem symboli państwa.",
+   "Przed przekazaniem takich przedmiotów jako odpadów trzeba je trwale pozbawić cech umożliwiających rozpoznanie godła lub flagi.",
+   "Te organy i jednostki nie mogą wrzucać godeł i flag do pojemników na odpady bez wcześniejszego pozbawienia ich tych cech.",
+   "Autorzy podkreślają, że projekt nie nakazuje niszczenia wycofanych symboli. Mogą one być zachowane lub przekazane do dalszego przechowywania, np. ze względu na wartość historyczną lub archiwalną. Obowiązek dotyczy tylko przedmiotów przeznaczonych do usunięcia jako odpady.",
+   "W art. 137 Kodeksu karnego dodany zostaje § 1a: kto publicznie znieważa hymn Rzeczypospolitej Polskiej, podlega tej samej karze co za znieważenie innych znaków państwowych, czyli grzywnie, ograniczeniu wolności albo pozbawieniu wolności do roku.",
+   "Nowe obowiązki dotyczące godła i flag nie mają własnych sankcji karnych. Według autorów ich naruszenie będzie można oceniać na podstawie obowiązujących przepisów Kodeksu wykroczeń. Ustawa ma wejść w życie po 14 dniach od ogłoszenia."
+  ],
+  "who": "Projekt dotyczy przede wszystkim organów państwowych i samorządowych oraz ich jednostek organizacyjnych, a w sprawie hymnu każdego, kto publicznie go znieważa.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-28"
+ },
+ "3445": {
+  "summary": "Rząd proponuje zmiany w ustawie o infrastrukturze informacji przestrzennej, dotyczące głównie Rady Infrastruktury Informacji Przestrzennej: jej zadań, składu, zastępowania członków i nadzoru ministra nad jej pracą. Autorzy projektu wskazują, że Rada w praktyce nie realizuje obecnych zadań, a jej posiedzenia nie odpowiadają randze określonej w przepisach. Projekt wprowadza też udostępnianie ewidencji zbiorów i usług danych przestrzennych przez API.",
+  "points": [
+   "Informacje z ewidencji zbiorów oraz usług danych przestrzennych ma udostępniać Główny Geodeta Kraju przez interfejs programistyczny aplikacji (API). Autorzy wskazują, że zapewni to otwarty, bezkosztowy i automatyczny dostęp do aktualnych danych.",
+   "Zadania Rady zostają zmienione: zamiast opiniowania projektów aktów prawnych i dokumentów na wniosek ministra Rada ma formułować opinie i wnioski o rozwoju infrastruktury, kierunkowych założeniach jej rozwoju oraz dostosowaniu do horyzontalnych regulacji UE. Zostaje możliwość występowania z inicjatywami usprawnienia infrastruktury.",
+   "Wprowadzony zostaje roczny plan pracy Rady zatwierdzany przez ministra właściwego do spraw budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa. Przewodniczący przekazuje projekt planu do 30 listopada, a minister zatwierdza go do 31 grudnia roku poprzedzającego. Sprawozdanie za rok poprzedni trzeba przekazać do 31 stycznia, a plan i sprawozdanie mają być publikowane w BIP.",
+   "W Radzie zasiądą przedstawiciele wskazanych w ustawie ministrów, w randze dyrektora lub zastępcy dyrektora komórki organizacyjnej, wyznaczani przez tych ministrów. Dziś administrację rządową reprezentują sekretarze i podsekretarze stanu wyznaczani przez Prezesa Rady Ministrów. Członek Rady będzie mógł też pisemnie upoważnić inną osobę do udziału w posiedzeniu i głosowaniu.",
+   "Ustawa wprost wskazuje, że przewodniczącym Rady jest Główny Geodeta Kraju, a wiceprzewodniczącego powołuje minister na jego wniosek. Obsługę administracyjną Rady zapewnia Główny Urząd Geodezji i Kartografii.",
+   "Przepisy przejściowe: z dniem wejścia w życie wygasają obecne powołania przewodniczącego i wiceprzewodniczącego. W ciągu 30 dni ministrowie, Komisja Wspólna Rządu i Samorządu Terytorialnego oraz minister właściwy mają wyznaczyć lub powołać przedstawicieli. Plan pracy na 2027 r. przewodniczący przekazuje w 3 miesiące, a minister zatwierdza w miesiąc. Dotychczasowe przepisy wykonawcze tracą moc najpóźniej po 6 miesiącach. Ustawa wejdzie w życie po 14 dniach od ogłoszenia."
+  ],
+  "who": "Projekt dotyczy najbardziej członków Rady Infrastruktury Informacji Przestrzennej, ministra właściwego do spraw budownictwa i planowania przestrzennego oraz Głównego Geodety Kraju i Głównego Urzędu Geodezji i Kartografii.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-28"
+ },
+ "3446": {
+  "summary": "Rządowy projekt zmienia Kodeks postępowania karnego, tak aby sąd mógł zakazać oskarżonemu opuszczania terytorium Unii Europejskiej oraz samodzielnie zatrzymać mu paszport, unieważnić go albo zakazać jego wydania. Autorzy projektu wskazują, że obecne przepisy nie pozwalają na samodzielne stosowanie środków dotyczących paszportu, a administracyjne unieważnienie paszportu na wniosek prokuratora podlega tylko formalnej kontroli sądu administracyjnego, co budzi wątpliwości konstytucyjne, na które zwrócił uwagę Rzecznik Praw Obywatelskich. Zmiany w ustawach o cudzoziemcach i o dokumentach paszportowych mają według nich charakter wynikowy.",
+  "points": [
+   "Art. 277 § 1 k.p.k. wymienia osobne środki zapobiegawcze, stosowane przy uzasadnionej obawie ucieczki: zakaz opuszczania kraju, zakaz opuszczania terytorium UE oraz zatrzymanie paszportu lub innego dokumentu uprawniającego do przekroczenia granicy, jego unieważnienie albo zakaz wydania. Według uzasadnienia środki dotyczące dokumentu będzie można stosować samodzielnie, także wobec osoby, która już opuściła kraj.",
+   "Sąd, który prowadzi postępowanie karne, skarbowe, w sprawie nieletniego lub cywilne, oraz organ prowadzący postępowanie przygotowawcze albo wykonujący orzeczenie, będą mogły same unieważnić paszport (nowy art. 70a ustawy o dokumentach paszportowych). Z katalogu unieważnień przez organ administracji znika podstawa oparta na wniosku prokuratora lub sądu (uchylony art. 70 ust. 2 pkt 11).",
+   "Sąd lub organ, który unieważnił paszport, niezwłocznie zawiadamia wojewodę, podając serię i numer dokumentu. Wojewoda niezwłocznie zmienia status paszportu w Rejestrze Dokumentów Paszportowych, a ta zmiana jest czynnością materialno-techniczną.",
+   "Rozszerzono zwolnienie z opłaty za paszport: dotyczy osób z prawomocnym orzeczeniem sądu uchylającym unieważnienie paszportu, wydane przez sąd albo przez organ prowadzący postępowanie przygotowawcze lub wykonujący orzeczenie. Autorzy wskazują, że chodzi o to, by te osoby nie ponosiły kosztu ponownego wydania dokumentu.",
+   "W ustawie o cudzoziemcach (art. 330 ust. 1 pkt 7 i art. 386 pkt 6) odesłania do środka zapobiegawczego z art. 277 § 1 k.p.k. obejmują teraz wszystkie środki z tego przepisu. Zmieniono też zakres danych w Rejestrze Dokumentów Paszportowych, zgodnie z nowym podziałem kompetencji.",
+   "Zakazy opuszczania kraju z zatrzymaniem lub zakazem wydania dokumentów, orzeczone przed wejściem w życie ustawy, zostają w mocy do uchylenia, zmiany albo upływu terminu. Wnioski o odmowę wydania lub unieważnienie paszportu złożone i nierozpatrzone do tego dnia będą rozpoznane na dotychczasowych zasadach. Ustawa ma wejść w życie 1 października 2027 r."
+  ],
+  "who": "Projekt dotyczy najbardziej oskarżonych i podejrzanych w sprawach karnych, wobec których stosuje się środki zapobiegawcze związane z wyjazdem z kraju i paszportem, a także sądów, prokuratorów i wojewodów, którzy mają zmieniać status paszportu w rejestrze.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-28"
+ },
+ "3460": {
+  "summary": "Rządowy projekt ustawy zmienia ustawę o systemach homologacji pojazdów oraz kilka innych ustaw. Wprowadza zasady dopuszczania do ruchu pojazdów sprowadzanych spoza UE, w tym używanych ciągników rolniczych, i rozszerza nadzór rynku sprawowany przez Dyrektora Transportowego Dozoru Technicznego (TDT). Rząd uzasadnia to wykonaniem prawa UE, wyrokiem TSUE C-513/15, wątpliwościami organów rejestrujących oraz poprawą bezpieczeństwa ruchu drogowego.",
+  "points": [
+   "Używane ciągniki rolnicze z krajów spoza UE, a także przyczepy i wymienne urządzenia ciągnięte do nich, mają przechodzić procedurę krajowego indywidualnego dopuszczenia, jak pojazdy nowe. Autorzy powołują się na wyrok TSUE C-513/15 i stanowisko Komisji Europejskiej.",
+   "Pozostałe używane pojazdy z państw trzecich, zarejestrowane po raz pierwszy ponad 12 miesięcy wcześniej, mają przechodzić krajowe dopuszczenie indywidualne w nowej procedurze. Realizuje ją uprawniony diagnosta w stacji kontroli pojazdów, a w określonych sytuacjach także służba techniczna.",
+   "Dyrektor TDT zostaje organem nadzoru rynku w zakresie rozporządzeń 167/2013, 168/2013 i 2018/858 oraz aktów z nimi związanych. Obejmuje to też krajowe dopuszczenia pojazdów oraz warunki techniczne rowerów i wózków rowerowych z napędem elektrycznym do 250 W, hulajnóg elektrycznych i urządzeń transportu osobistego. Projekt dodaje do ustawy przepisy o administracyjnych karach pieniężnych dla producentów, importerów i dystrybutorów oraz o źródle finansowania tego nadzoru.",
+   "Organy administracji rządowej i samorządowej oraz państwowe i samorządowe jednostki mają współdziałać z Dyrektorem TDT i nieodpłatnie udostępniać mu informacje w sprawach indywidualnych. Projekt przewiduje też zlecanie badań próbek laboratoriom oraz zasięganie opinii ekspertów, na przykład rzeczoznawców samochodowych.",
+   "W Prawie o ruchu drogowym policja i straże gminne (miejskie) zyskują możliwość używania przyrządów do pomiaru prędkości i mocy pojazdów, w szczególności hulajnóg i rowerów elektrycznych. Dyrektor TDT może zawierać z nimi porozumienia o przekazaniu takich przyrządów.",
+   "Zmiany w Prawie o ruchu drogowym obejmują też: czasowe dopuszczanie do ruchu samochodów osobowych przeznaczonych do zawodów sportowych, badania techniczne ciągników rolniczych poza stanowiskiem kontrolnym stacji, rejestrację pojazdu z państwa trzeciego w terminie 30 dni od złożenia wniosku o zezwolenie na pobyt przez cudzoziemca, wymagania przy wyrejestrowaniu pojazdu skradzionego i dane na liście rzeczoznawców samochodowych."
+  ],
+  "who": "Projekt dotyczy najbardziej importerów i właścicieli pojazdów sprowadzanych spoza UE (zwłaszcza ciągników rolniczych), producentów i sprzedawców pojazdów, hulajnóg i rowerów elektrycznych, stacji kontroli pojazdów oraz organów rejestrujących i kontrolnych.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-28"
+ },
+ "3477": {
+  "summary": "Rząd proponuje, by w latach 2027–2036 budżet państwa przeznaczył na finansowanie Polskiej Agencji Inwestycji i Handlu S.A. (PAIH) maksymalnie 1,485 mld zł. Autorzy projektu wskazują, że środki z dokapitalizowania z 2021 r. (300 mln zł) się wyczerpują, a Agencja potrzebuje stabilnego finansowania swoich zadań: promocji eksportu i przyciągania inwestycji. Dotacje mają wzrosnąć z dotychczasowych 75 mln zł rocznie do 135 mln zł w 2027 r. i 150 mln zł rocznie w kolejnych latach.",
+  "points": [
+   "Do ustawy o PAIH dodany zostaje art. 12c z limitem wydatków budżetu państwa na lata 2027–2036 w łącznej wysokości 1 485 000 000 zł.",
+   "Limit wynosi 135 mln zł w 2027 r. oraz po 150 mln zł rocznie w latach 2028–2036.",
+   "Według autorów dodatkowy skutek dla budżetu to 60 mln zł w 2027 r. i 75 mln zł rocznie w latach 2028–2036, czyli różnica wobec dotychczasowych 75 mln zł dotacji rocznie.",
+   "Jeśli limit na dany rok zostanie przekroczony lub będzie to groziło, ma zadziałać mechanizm korygujący: obniżenie kosztów bieżącej działalności Agencji przy zachowaniu ciągłości promocji gospodarki.",
+   "Minister właściwy do spraw gospodarki monitoruje wykorzystanie limitu i wdraża mechanizm korygujący.",
+   "Autorzy planują podział: 70,8 mln zł rocznie dotacji podmiotowej na działalność bieżącą oraz 64,2 mln zł (2027 r.) i 79,2 mln zł (od 2028 r.) dotacji celowej na promocję. Dotacja na 2027 r. zakłada wykorzystanie 15 mln zł pozostałych z dokapitalizowania; jeśli będzie ich więcej, dotacja zostanie pomniejszona."
+  ],
+  "who": "Projekt dotyczy przede wszystkim Polskiej Agencji Inwestycji i Handlu S.A. oraz budżetu państwa, a pośrednio przedsiębiorców korzystających ze wsparcia eksportowego i inwestycyjnego Agencji.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-28"
+ },
+ "3479": {
+  "summary": "Rada Ministrów wnosi do Sejmu o zgodę na przedłużenie od 16 stycznia 2027 r. o kolejne 60 dni czasowego ograniczenia prawa do złożenia wniosku o udzielenie ochrony międzynarodowej na granicy z Białorusią. Rząd wskazuje, że przyczyny wprowadzenia ograniczenia nie ustały: nadal ma miejsce instrumentalizacja migracji, a dotychczasowe środki okazały się niewystarczające.",
+  "points": [
+   "Wniosek dotyczy przedłużenia ograniczenia z dniem 16 stycznia 2027 r. na czas oznaczony 60 dni, czyli na maksymalny okres dopuszczalny przez art. 33a ust. 3 ustawy o udzielaniu cudzoziemcom ochrony. Ograniczenie obejmuje całą granicę z Białorusią, na której zostało wprowadzone w marcu 2025 r.",
+   "Rada Ministrów wskazuje, że od 1 stycznia do 6 grudnia 2026 r. odnotowano na granicy z Białorusią 483 próby nielegalnego przekroczenia, wobec 29 468 w porównywalnym okresie 2025 r. Jej zdaniem spadek ten nie oznacza trwałego ustania instrumentalizacji.",
+   "Rząd powołuje się na granicę z Litwą: w tym samym okresie odnotowano tam 1077 prób nielegalnego przekroczenia, wobec 606 rok wcześniej (wzrost o ok. 78%). Od początku 2026 r. zatrzymano tam 89 pomocników lub organizatorów przekroczenia granicy.",
+   "Autorzy wniosku opisują ataki na polskie patrole, niszczenie zapory i udział białoruskich służb. Wspominają też o tunelach, w tym o próbie użycia tunelu przez 186 osób 11 grudnia 2025 r.",
+   "Według danych z wniosku od 27 marca 2025 r. do 6 grudnia 2026 r. nie przyjęto wniosków od 505 cudzoziemców, a przyjęto wnioski od 228 cudzoziemców z grup wrażliwych. Rząd uznaje, że ograniczenie działa prewencyjnie.",
+   "Rząd przypomina, że ograniczenie było już przedłużane rozporządzeniami Rady Ministrów po zgodzie Sejmu, ostatnio 13 listopada 2026 r. Do przedstawiania stanowiska rządu w pracach parlamentarnych upoważniono Ministra Spraw Wewnętrznych i Administracji."
+  ],
+  "who": "Wniosek dotyczy przede wszystkim cudzoziemców, którzy chcą złożyć wniosek o ochronę międzynarodową na granicy z Białorusią, oraz służb chroniących tę granicę.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-28"
+ },
+ "3499": {
+  "summary": "Projekt złożyła grupa posłów (przedstawiciel wnioskodawców: Krzysztof Szczucki). Rozszerza on ochronę prawną pamięci ofiar zbrodni OUN-B, UPA i innych ukraińskich formacji kolaborujących z Niemcami: dodaje nową definicję tych zbrodni, karę za ich pochwalanie, zakaz upamiętniania w nazwach i pomnikach, zakaz finansowania ze środków publicznych oraz skutki w prawie cudzoziemców. Autorzy wskazują, że państwo uznało Zbrodnię Wołyńską za ludobójstwo w aktach symbolicznych, ale brakuje przepisów, które chroniłyby tę pamięć, a wyrok Trybunału Konstytucyjnego K 1/18 z 2019 r. osłabił obecną definicję.",
+  "points": [
+   "Ustawa o IPN: nowy art. 2a wymienia z nazwy OUN-B i UPA oraz inne ukraińskie organizacje kolaborujące z Trzecią Rzeszą. Za ludobójstwo uznaje eksterminację ludności polskiej i obywateli II RP innych narodowości w latach 1943–1945 na obszarze sześciu wymienionych województw. Inne czyny z lat 1921–1950 (m.in. zabójstwa, pozbawienie wolności, przymusowe wysiedlenia) opisano w zamkniętym katalogu.",
+   "Art. 55 ustawy o IPN: dotychczasowa kara za zaprzeczanie zbrodniom (grzywna lub do 3 lat więzienia) zostaje. Taką samą karę ma grozić za publiczne pochwalanie tych zbrodni oraz przedstawianie osoby jako wzoru ze względu na jej udział w nich. Wyłączona jest działalność naukowa, edukacyjna i artystyczna prowadzona w innym celu.",
+   "Kodeks karny: art. 256 § 1a i 2 wprost wymieniają ideologię i symbolikę OUN-B oraz UPA obok nazistowskiej, komunistycznej i faszystowskiej. Autorzy piszą, że dziś ich objęcie przepisem zależy od wykładni, co prowadzi do niejednolitej praktyki.",
+   "Nazwy i pomniki: nowy rozdział 2a w ustawie z 2016 r. zakazuje upamiętniania w nazwach i pomnikach tych organizacji, ich kierowników i uczestników zbrodni. Zakaz obejmuje też daty i wydarzenia symbolizujące ich działalność lub te zbrodnie, w sposób, który je gloryfikuje. Według uzasadnienia na zmianę nazw i usunięcie pomników ma być 12 miesięcy, a wyjątki dla pomników są takie jak w obecnej ustawie (np. cmentarze, zabytki).",
+   "Finanse publiczne: nowy art. 44a zakazuje przeznaczania dotacji i innych środków publicznych, także za granicą i w ramach współpracy rozwojowej, na propagowanie ideologii OUN-B i UPA, pochwalanie zbrodni lub zakazane upamiętnianie. Umowy mają zawierać zobowiązanie do przestrzegania zakazu, a środki wydane wbrew niemu podlegają zwrotowi. Wyjątek dotyczy działalności naukowej, edukacyjnej, muzealnej, archiwalnej i artystycznej prowadzonej w innym celu.",
+   "Cudzoziemcy: prawomocne skazanie za te przestępstwa ma być nową przesłanką zobowiązania do powrotu. Za takie zachowania wpis do wykazu cudzoziemców o niepożądanym pobycie ma być możliwy także bez skazania, jeśli wjazd lub pobyt zagrażałby porządkowi publicznemu, na maksymalnie 5 lat. Zgodnie z uzasadnieniem nowe przesłanki nie mają działać wobec czynów sprzed wejścia ustawy w życie."
+  ],
+  "who": "Projekt dotyczy najbardziej osób publicznie wypowiadających się o OUN-B i UPA, samorządów (nazwy i pomniki), podmiotów korzystających ze środków publicznych oraz cudzoziemców przebywających w Polsce.",
+  "insufficient": false,
+  "model": "Claude Sonnet 5.5",
+  "date": "2026-12-28"
  }
 }
