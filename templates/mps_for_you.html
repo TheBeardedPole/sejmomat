@@ -2,8 +2,9 @@
 {% from "_macros.html" import crumbs %}
 {% from "_section_nav.html" import section_nav with context %}
 {% from "_for_you.html" import for_you with context %}
-{# Every suggested MP in the reader's topics, three to a row (static/home.js, page "mps");
-   the home page shows one per club in a row that scrolls. #}
+{# The MPs who work on the reader's topics (static/home.js, page "mps", drawn by static/topics.js): the hall, darker the
+   more they do, and a table of the clubs, largest first, with each one's best three; the home page shows one per club
+   in a row that scrolls. #}
 {% block title %}{{ _("Posłowie, którzy mogą Cię zainteresować") }}{% endblock %}
 {% block description %}{{ _("Posłowie każdego klubu, którzy najwięcej pracują nad tematami, które obserwujesz: w komisjach, interpelacjach i projektach ustaw.") }}{% endblock %}
 {% block content %}
@@ -13,5 +14,6 @@
 <noscript><p>{{ _("Ta strona działa w przeglądarce: tematy, które obserwujesz, zostają tylko u Ciebie. Włącz JavaScript, by ją zobaczyć.") }}</p></noscript>
 {{ for_you("mps") }}
 <script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
+<script src="{{ site_root }}static/topics.js?v={{ static_version('topics.js') }}" defer></script>
 <script src="{{ site_root }}static/home.js?v={{ static_version('home.js') }}" defer></script>
 {% endblock %}

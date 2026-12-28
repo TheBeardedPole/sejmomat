@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{#- An amendment on a page of its own (December 2026 series sejmomat-poprawka-ux, "Osobna strona poprawki"): the
+    wording open above the comparison, the votes on it, the amendment before and after it in the same print. Only
+    amendments compared with their bill have one (sejmomat/build.py _pages); the card on the print's page links here. #}
+{% from "_macros.html" import result_badge, counts, law_changes, crumbs, print_link, club_names %}
+{% import "_amend.html" as amend with context %}
+{% set id = anchor(kind, it.number) %}
+{% set label = _(KIND_LABEL[kind]) ~ " " ~ _("nr") ~ " " ~ it.number %}
+{% block title %}{{ label }} · {{ _("druk nr") }} {{ src }}{% endblock %}
+{% block description %}{{ label }}, {{ _("druk nr") }} {{ src }}: {{ it.text | truncate(160) }}{% endblock %}
+{% block main_attrs %} data-pagefind-body{% endblock %}
+{% block content %}
+{{ crumbs(root, [(root ~ "druk/" ~ src ~ ".html#" ~ id, _("Druk nr") ~ " " ~ src)], label) }}
+<h1>{{ label }}</h1>
+<p class="muted">
+  {% if it.authors %}{{ _("Zgłaszający") }}: {{ club_names(it.authors, root) }}{% endif %}
+  {% if it.recommendation %} · {{ _("rekomendacja komisji") }}: <strong>{{ _(it.recommendation) }}</strong>{% endif %}
+  · {{ print_link(src, root, printed, id, _("druk nr") ~ " " ~ src) }} (<a href="{{ print_url(src) }}">{{ _("oficjalnie") }}</a>)
+</p>
+
+<section class="card amendment{% if it.recommendation %} rec-{{ it.recommendation }}{% endif %}" id="{{ id }}">
+  <h2 class="av-h">{{ _("Treść poprawki") }}</h2>
+  <div class="text av-text" lang="pl" data-av-clamp>{{ it.text }}</div>
+  <h2 class="av-h">{{ _("Co zmienia") }}</h2>
+  {{ amend.viewer(it.bill_diff, id, root, printed) }}
+  {% if it.law %}<p class="note"><strong>{{ _("Zmiany w obowiązującym prawie") }}</strong></p>{{ law_changes(it.law) }}{% endif %}
+  {% for n in it.notes %}<p class="note">{{ _("Uwaga") }}: <span lang="pl">{{ n }}</span></p>{% endfor %}
+</section>
+
+{% for v in decided.get((src, id), []) %}
+{% if loop.first %}<h2>{{ _("Głosowanie") }}</h2>{% endif %}
+<p class="note"><a href="{{ vote_url(v, root) }}">{{ sitting_name(v.sitting) }}, {{ _("nr") }} {{ v.votingNumber }}</a> · {{ result_badge(v) }} {{ counts(v) }}</p>
+{% else %}
+{% if src in pending_prints %}<p class="note"><span class="badge warn">{{ _("Czeka na głosowanie") }}</span></p>
+{% else %}<p class="note">{{ _("Nie głosowano osobno (np. głosowana łącznie z inną poprawką lub bezprzedmiotowa).") }}</p>{% endif %}
+{% endfor %}
+
+<nav class="av-pn" aria-label="{{ _('Inne poprawki z tego druku') }}">
+  {% if prev %}<a rel="prev" href="{{ root }}poprawka/{{ src }}-{{ anchor(kind, prev.number) }}.html">← {{ _("poprzednia") }}: {{ prev.number }}</a>{% else %}<span></span>{% endif %}
+  <span class="muted">{{ position[0] }} / {{ position[1] }}</span>
+  {% if next %}<a rel="next" href="{{ root }}poprawka/{{ src }}-{{ anchor(kind, next.number) }}.html">{{ _("następna") }}: {{ next.number }} →</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endblock %}

@@ -7,6 +7,7 @@
 // nothing is sent to the server unless the reader asks to keep them on their account (Google sign-in, the
 // Sejmowa liga's account: server/fantasy.php ?a=kompas); from then on each change is saved there too and the
 // newer copy (state.t, ms of the last change) wins when the page opens.
+// By voice ("Odpowiadaj głosem", static/voice.js): the page reads the question and takes the answer; see `talk`.
 (() => {
   const root = document.getElementById("kompas");
   if (!root) return;
@@ -46,6 +47,8 @@
 
   let data, state, fromLink = false;
   const blank = () => ({ len: null, answers: {}, imp: {}, i: 0, done: false });
+  // a reload on a question returns to it: `asking` is set while the questions are on screen and cleared on the start screen
+  const remember = () => { if (fromLink) return; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage unavailable */ } };
   const save = () => {
     if (fromLink) return;
     state.t = Date.now();
@@ -62,6 +65,11 @@
     : SITTING(len) ? ((data.sittings || []).find((d) => d.sitting === len)?.ids || []).map((id) => data.questions[idx.get(id)])
     : data.questions.filter((q) => q.tier <= len));
   const set = () => questionsFor(state.len);
+  // the ids of a length's questions (the long set's from the main file's list, so it needs no second file), and how many of them
+  // the reader has already answered or skipped: answers are kept by question, so a bigger set starts with what a smaller one holds
+  const idsOf = (len) => (len === BUDGET ? data.budget : len === LONG ? (data.long || []).filter(Boolean)
+    : SITTING(len) ? ((data.sittings || []).find((d) => d.sitting === len)?.ids || []) : data.questions.filter((q) => q.tier <= len).map((q) => q.id));
+  const haveOf = (len) => (fromLink ? 0 : idsOf(len).filter((id) => "YNAS".includes(state.answers[id] || "-")).length);
   // a link's places: the questions in order, and in the long set also its empty places (null: a question no longer
   // asked keeps its letter, so the ones after it keep theirs; sejmomat/kompas.py ordered)
   const places = (len) => (len === LONG ? data.long : questionsFor(len).map((q) => q.id));
@@ -181,6 +189,10 @@
     const draw = () => {
       bar.replaceChildren();
       bar.hidden = !API || !me || !me.configured || fromLink;
+      // the page's sentence about the account, only where the account answers (static copies without the
+      // hosting's PHP: neither the sentence nor the button)
+      const note = document.querySelector("[data-kp-account-note]");
+      if (note) note.hidden = !API || !me || !me.configured;
       if (bar.hidden) return;
       if (!me.user) {
         const go = h("button", { type: "button", className: "btn2", textContent: L.accountSignIn });
@@ -231,54 +243,107 @@
   addEventListener("pagehide", () => account.flush());
 
   // ---- views ----
+  // ---- the start screen (series ux/wybory/sejmomat-kompas-ux.json: tabs for the groups of sets, the saved answers on top) ----
+  let tabSel = null;
+  const groupOf = (len) => (SITTING(len) ? "sittings" : len === BUDGET ? "budget" : len === LONG ? "long" : "quick");
+  const attr = (node, attrs) => { for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v); return node; };
+  const resume = () => ready(state.len).then(() => {
+    if (state.done) return results("saved");
+    measure("kompas_resume", counts(set()));
+    ask();
+  });
+  const resumeBar = () => {
+    const info = state.done ? fmt(L.resumeDone, { name: lenName(state.len) })
+      : fmt(L.resumeInfo, { name: lenName(state.len), got: haveOf(state.len), n: data.tiers[state.len] });
+    const go = h("button", { type: "button", className: "btn", textContent: state.done ? L.finish : L.resumeGo });
+    go.onclick = resume;
+    const fresh = h("button", { type: "button", className: "btn2", textContent: L.restart });
+    fresh.onclick = () => {
+      if (!confirm(L.restartConfirm)) return;
+      state = blank(); save(); history.replaceState(null, "", location.pathname); status.textContent = ""; start();
+    };
+    return h("div", { className: "kp-resumebar" }, [h("div", {}, [h("b", { textContent: L.resumeTitle }), h("span", { className: "muted", textContent: info })]), go, fresh]);
+  };
+  // a length picked keeps the answers already given (by question, so a longer set starts with what a shorter one holds),
+  // and opens at the first question still open; only "Zacznij od nowa" clears them. A shared link's answers are never carried over.
+  const pickSet = (len) => ready(len).then(() => {
+    const own = fromLink ? blank() : state;
+    adopt();
+    state = { ...blank(), len, answers: { ...own.answers }, imp: { ...own.imp } };
+    state.i = firstOpen();
+    save();
+    measure("kompas_start", { total_count: set().length });
+    if (answered(set()).length === set().length) { state.done = true; save(); results("new"); } else ask();
+  });
   const start = () => {
+    leaveFocus();
+    if (state.asking) { state.asking = false; remember(); }
     body.replaceChildren();
     const any = Object.keys(state.answers).length;
+    if (any && state.len && data.tiers[state.len]) body.append(resumeBar());
     body.append(h("h2", { textContent: L.pick }));
-    const grid = h("div", { className: "kp-lengths" });
     const card = (t, n, note) => {
       const m = Math.max(2, Math.round(n * 0.4));
       const b = h("button", { type: "button", className: "kp-length" }, [
         h("b", { textContent: lenName(Number(t)) }),
         h("span", { textContent: `${fmt(few(n) ? L.lenN2 : L.lenN, { n })} · ${m >= 120 ? fmt(L.lenHours, { h: Math.round(m / 60) }) : fmt(L.lenTime, { m })}` }),
       ]);
-      // a length picked here is a fresh start; earlier answers are kept only by "resume" and by extending a result
-      b.onclick = () => ready(Number(t)).then(() => { adopt(); state = { ...blank(), len: Number(t) }; save(); ask();
-        measure("kompas_start", { total_count: set().length }); });
+      b.onclick = () => pickSet(Number(t));
       if (note) b.append(h("span", { textContent: note }));
+      const have = haveOf(Number(t));
+      if (have) b.append(h("span", { className: "kp-have", textContent: fmt(L.haveSome, { k: have, n }) }));
       return b;
     };
-    for (const [t, n] of Object.entries(data.tiers)) if (Number(t) <= 3) grid.append(card(t, n));
-    body.append(grid);
     const sets = data.sittings || [];
-    if (sets.length) {
-      body.append(h("h3", { textContent: L.sittingsTitle }), h("p", { className: "muted", textContent: L.sittingsIntro }),
-        h("div", { className: "kp-lengths" }, sets.map((d) => card(d.sitting, d.ids.length,
-          d.dates.length ? d.dates.map((x) => x.slice(8, 10) + "." + x.slice(5, 7)).join(", ") + "." + d.dates[0].slice(0, 4) : null))));
+    const groups = [{ id: "quick", label: L.tabQuick, intro: null,
+      cards: () => Object.entries(data.tiers).filter(([t]) => Number(t) <= 3).map(([t, n]) => card(t, n)) }];
+    if (sets.length) groups.push({ id: "sittings", label: L.tabSittings, intro: L.sittingsIntro,
+      cards: () => sets.map((d) => card(d.sitting, d.ids.length, d.dates.length ? d.dates.map((x) => x.slice(8, 10) + "." + x.slice(5, 7)).join(", ") + "." + d.dates[0].slice(0, 4) : null)) });
+    if (data.tiers[BUDGET]) groups.push({ id: "budget", label: L.tabBudget, intro: L.budgetIntro, cards: () => [card(BUDGET, data.tiers[BUDGET])] });
+    if (data.tiers[LONG] && root.dataset.srcLong) groups.push({ id: "long", label: L.tabLong, intro: fmt(L.longIntro, { n: data.tiers[LONG] }), cards: () => [card(LONG, data.tiers[LONG])] });
+    // the tab of the set in progress first, so "resume" and its set are side by side
+    const want = any && state.len ? groupOf(state.len) : tabSel;
+    tabSel = groups.some((g) => g.id === want) ? want : "quick";
+    const tabs = attr(h("div", { className: "kp-tabs" }), { role: "tablist" });
+    const panel = attr(h("div", { className: "kp-tabpanel" }), { role: "tabpanel" });
+    const show = (id) => {
+      tabSel = id;
+      for (const b of tabs.children) {
+        const on = b.dataset.id === id;
+        b.setAttribute("aria-selected", String(on));
+        b.tabIndex = on ? 0 : -1;
+        b.classList.toggle("on", on);
+      }
+      const g = groups.find((x) => x.id === id);
+      panel.replaceChildren(...(g.intro ? [h("p", { className: "muted", textContent: g.intro })] : []), h("div", { className: "kp-lengths" }, g.cards()));
+    };
+    for (const g of groups) {
+      const b = attr(h("button", { type: "button", className: "kp-tab", textContent: g.label }), { role: "tab" });
+      b.dataset.id = g.id;
+      b.onclick = () => show(g.id);
+      b.onkeydown = (e) => {
+        const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!k) return;
+        e.preventDefault();
+        const next = tabs.children[(groups.findIndex((x) => x.id === tabSel) + k + groups.length) % groups.length];
+        next.click(); next.focus();
+      };
+      tabs.append(b);
     }
-    if (data.tiers[BUDGET]) {
-      body.append(h("h3", { textContent: L.budgetTitle }), h("p", { className: "muted", textContent: L.budgetIntro }),
-        h("div", { className: "kp-lengths" }, card(BUDGET, data.tiers[BUDGET])));
-    }
-    if (data.tiers[LONG] && root.dataset.srcLong) {
-      body.append(h("h3", { textContent: L.longTitle }), h("p", { className: "muted", textContent: fmt(L.longIntro, { n: data.tiers[LONG] }) }),
-        h("div", { className: "kp-lengths" }, card(LONG, data.tiers[LONG])));
-    }
-    if (any && state.len) {
-      const r = h("button", { type: "button", className: "btn2 kp-resume", textContent: L.resume });
-      r.onclick = () => ready(state.len).then(() => {
-        if (state.done) return results("saved");
-        measure("kompas_resume", counts(set()));
-        ask();
-      });
-      body.append(r);
-    }
+    if (groups.length > 1) body.append(tabs);
+    body.append(panel);
+    show(tabSel);
+    talk.at({ kind: "start" });
   };
   const firstOpen = () => {
     const qs = set();
     const k = qs.findIndex((q) => !state.answers[q.id]);
     return k < 0 ? qs.length - 1 : k;
   };
+
+  // what AI wrote carries a visible mark beside its heading, folded or not (series ux/wybory/sejmomat-narzedzia-ux.json,
+  // step "objasnienie": the AI mark); the note inside says more
+  const aiMark = () => h("span", { className: "ai-mark", textContent: L.aiMark || L.aiExplainBadge });
 
   // each club group folded too: only "clubs: their line" shows until opened (the page's CSS styles .kp-why-g; the
   // summary's look is set here so the change needs no rebuild)
@@ -287,86 +352,336 @@
     h("ul", {}, g.why.map((t) => h("li", { textContent: t }))),
   ]));
   const stancesBox = (q, cls) => h("details", { className: cls }, [
-    h("summary", {}, [L.whyTitle, h("span", { className: "badge", textContent: L.aiExplainBadge })]),
+    h("summary", {}, [L.whyTitle, aiMark()]),
     ...stanceGroups(q), h("p", { className: "muted", textContent: L.whyNote }),
   ]);
+  // ---- the questions: one full-screen view, the question in the middle, answers at the bottom, the explanation and
+  // (once the reader has answered) how the clubs voted in a sidebar; keys answer (series ux/wybory/sejmomat-kompas-ux.json) ----
+  const GLYPH = { Y: "✓", N: "✗", A: "~" };
+  let focusOn = false, helpOpen = false, sheetOpen = false, cur = null;
+  const FINE = !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+  const KEYS = { t: "Y", 1: "Y", n: "N", 2: "N", w: "A", 3: "A", p: "S", 4: "S" };
+  const onKey = (e) => {
+    if (!cur || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+    if (talk.on() && e.key === "Escape") { e.preventDefault(); talk.stop(); return; }   // the voice first, then the questions
+    if (t?.closest?.(".vc")) return;   // the voice panel's own buttons
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    const press = (fn) => { e.preventDefault(); fn(); };
+    if (key === "Escape") return press(() => (helpOpen ? cur.help(false) : sheetOpen ? cur.sheet(false) : cur.exit()));
+    if (key === "?") return press(() => cur.help(!helpOpen));
+    if (helpOpen) return;
+    if (KEYS[key]) return press(() => cur.answer(KEYS[key]));
+    if ((key === "Enter" || key === "ArrowRight") && cur.revealed) {
+      if (t && t.tagName === "BUTTON" && key === "Enter") return;   // a focused button answers to Enter itself
+      return press(cur.forward);
+    }
+    if (key === "ArrowLeft" || key === "Backspace") return press(cur.back);
+    if (key === "i") return press(cur.important);
+  };
+  const enterFocus = () => {
+    if (focusOn) return;
+    focusOn = true;
+    root.classList.add("kp-focus");
+    document.documentElement.classList.add("kp-lock");
+    document.addEventListener("keydown", onKey);
+  };
+  const leaveFocus = () => {
+    if (!focusOn) return;
+    focusOn = false; helpOpen = false; sheetOpen = false; cur = null;
+    root.classList.remove("kp-focus", "kp-sheet-open");
+    document.documentElement.classList.remove("kp-lock");
+    document.removeEventListener("keydown", onKey);
+  };
+  // the clubs' votes on a question as groups of chips; the group that matches the reader's answer is marked
+  const clubGroups = (q, mine) => {
+    const k = idx.get(q.id);
+    const box = h("div", { className: "kp-groups" });
+    for (const a of ["Y", "N", "A"]) {
+      const cs = data.clubs.filter((c) => c.pos[k] === a);
+      if (!cs.length) continue;
+      box.append(h("div", { className: `kp-grp ${a}${a === mine ? " me" : ""}` }, [
+        h("b", { className: "kp-grp-t", textContent: `${GLYPH[a]} ${LETTER[a]}${a === mine ? ` · ${L.sameAsYou}` : ""}` }),
+        h("span", { className: "kp-chips" }, cs.map((c) => h("span", { className: "kp-chip" }, [h("i", { className: "kp-dot", style: `--club:${clubVar(c.id)}` }), c.name]))),
+      ]));
+    }
+    return box;
+  };
+
+  // ---- by voice: the page reads the question, listens, says back what it saved ----
+  // One start is enough for the whole Kompas: the set, the questions, "dalej", the result. Nothing is saved from a
+  // doubtful reading (static/voice-words.js kompasStep), and the clubs' votes are said only after the answer.
+  // The view tells `talk` where it is (`at`), whether the reader got there by voice, a key or a tap.
+  const S = {
+    label: gettext("Odpowiadaj głosem"),
+    setsResume: gettext("Masz zapisane odpowiedzi: {info}. Powiedz „wróć”, by do nich wrócić, albo wybierz długość: krótki, średni albo pełny."),
+    sets: gettext("Wybierz długość. Krótki: {a}, średni: {b}, pełny: {c}."), number: gettext("Pytanie {i} z {n}."),
+    how: gettext("Powiedz: tak, nie, wstrzymuję się albo pomiń."), saved: gettext("Zapisane: {a}."), next: gettext("Powiedz „dalej”."), nextLast: gettext("To było ostatnie pytanie. Powiedz „dalej”, by usłyszeć wynik."),
+    more: gettext("Możesz też powiedzieć „kluby” albo „zmień”."), have: gettext("Masz tu odpowiedź: {a}. Powiedz „dalej” albo „zmień”."),
+    stays: gettext("Zostaje: {a}."), change: gettext("Masz zapisane: {a}. Zmienić na: {b}? Powiedz „zmień” albo „zostaw”."), renew: gettext("Podaj nową odpowiedź."),
+    unsure: gettext("Nie mam pewności, co słyszę, więc nic nie zapisuję."), unknown: gettext("Nie rozumiem."), first: gettext("Tu nie ma jeszcze odpowiedzi."),
+    later: gettext("Głosy klubów usłyszysz po swojej odpowiedzi."), wait: gettext("Na wynik jest za wcześnie: odpowiedz na co najmniej {n} pytań."),
+    explain: gettext("Wyjaśnienie napisane przez AI."), noExplain: gettext("To pytanie nie ma wyjaśnienia."), starOn: gettext("Oznaczone jako ważne."), starOff: gettext("Już nie jest oznaczone jako ważne."),
+    help: gettext("Możesz powiedzieć: tak, nie, wstrzymuję się, pomiń, dalej, wstecz, powtórz, wyjaśnij, kluby, wynik albo stop."), start: gettext("To pierwsze pytanie."),
+    amendYes: gettext("„Tak” to głos za poprawką."), pickSet: gettext("Powiedz: krótki, średni albo pełny."), end: gettext("Koniec. Odpowiedzi zostają w tej przeglądarce."),
+  };
+  const talk = (() => {
+    const lang = SM_VOICE.lang;
+    let view = null, mode = "open", pending = null, driving = false, told = false, lastQ = null, lastMine = null;
+    // the questions and what AI wrote are in Polish on both versions of the site
+    const pl = (text) => ({ text, lang: "pl-PL" });
+    const how = () => (view.kind === "start" ? [S.pickSet] : mode === "open" ? [S.how] : mode === "change" ? [fmt(S.change, { a: LETTER[view.mine], b: LETTER[pending] })] : [S.next]);
+    const question = () => {
+      const { q, qs } = view;
+      const lines = [fmt(S.number, { i: state.i + 1, n: qs.length }), pl(q.q)];
+      if (q.amend) lines.push(S.amendYes); else if (!told && !q.note) lines.push(L.hintYes);
+      if (q.note) lines.push(pl(q.note));
+      if (view.mine && mode === "done") lines.push(fmt(S.have, { a: LETTER[view.mine] }));
+      else if (!told) lines.push(S.how);
+      told = true;
+      return lines;
+    };
+    const sets = () => {
+      const saved = Object.keys(state.answers).length && state.len && data.tiers[state.len];
+      if (saved) return [fmt(S.setsResume, { info: state.done ? fmt(L.resumeDone, { name: lenName(state.len) }) : fmt(L.resumeInfo, { name: lenName(state.len), got: haveOf(state.len), n: data.tiers[state.len] }) })];
+      const count = (n) => fmt(few(n) ? L.lenN2 : L.lenN, { n });
+      return [fmt(S.sets, { a: count(data.tiers[1]), b: count(data.tiers[2]), c: count(data.tiers[3]) })];
+    };
+    const clubs = () => {
+      const k = idx.get(view.q.id);
+      return ["Y", "N", "A"].flatMap((a) => { const names = data.clubs.filter((c) => c.pos[k] === a).map((c) => c.name); return names.length ? [`${LETTER[a]}: `, pl(`${names.join(", ")}.`)] : []; });
+    };
+    // says where the reader is now; an answer just given is said back instead of the question again
+    const tell = () => {
+      if (view.kind === "start") { panel.say(sets()); return; }
+      if (view.kind === "result") { panel.finish(view.lines); return; }
+      const same = view.q.id === lastQ, changed = view.mine !== lastMine;
+      lastQ = view.q.id; lastMine = view.mine;
+      mode = view.mine ? "done" : "open"; pending = null;
+      if (same && view.mine && changed) panel.say([fmt(S.saved, { a: LETTER[view.mine] }), view.last ? S.nextLast : S.next, ...(tell.more ? [] : [S.more])]);
+      else { panel.say(question()); return; }
+      tell.more = true;
+    };
+    const drive = (fn) => { driving = true; try { fn(); } finally { driving = false; } };
+    const heard = (alts) => {
+      const h1 = SM_WORDS.hear(alts, lang);
+      if (h1.cmd === "stop") { panel.stop(S.end); return; }
+      if (view.kind === "result") { panel.stop(); return; }
+      if (view.kind === "start") {
+        const len = h1.sure && /^len[123]$/.test(h1.cmd) ? Number(h1.cmd[3]) : 0;
+        if (len && data.tiers[len]) { panel.understood(); drive(() => pickSet(len)); }
+        else if (h1.sure && h1.cmd === "back" && state.len && data.tiers[state.len]) { panel.understood(); drive(resume); }
+        else if (h1.cmd === "repeat") panel.say(sets());
+        else panel.again([S.unknown, S.pickSet]);
+        return;
+      }
+      const step = SM_WORDS.kompasStep({ mode, answer: view.mine, pending }, h1);
+      if (step.act !== "unknown" && !step.act.startsWith("unsure")) panel.understood();
+      const say = (...lines) => panel.say(lines);
+      switch (step.act) {
+        case "answer":
+          if (mode === "open" && view.mine === step.value) { mode = "done"; say(fmt(S.stays, { a: LETTER[view.mine] }), S.next); break; }
+          lastMine = null;
+          drive(() => cur.answer(step.value));
+          break;
+        case "skip": drive(() => cur.answer("S")); break;
+        case "next": drive(cur.forward); break;
+        case "back": if (state.i > 0) drive(cur.back); else say(S.start, ...how()); break;
+        case "repeat": told = false; say(...question()); break;
+        case "answer-first": say(S.first, S.how); break;
+        case "ask-change": mode = "change"; pending = step.value; say(...how()); break;
+        case "unsure-change": panel.again(how()); break;
+        case "reopen": mode = "open"; say(S.renew, S.how); break;
+        case "keep": mode = view.mine ? "done" : "open"; pending = null; if (view.mine) say(fmt(S.stays, { a: LETTER[view.mine] }), S.next); else say(S.how); break;
+        case "clubs-later": say(S.later, S.how); break;
+        case "clubs": if (view.mine) say(...clubs(), ...how()); else say(S.later, S.how); break;
+        case "explain": if (view.why) say(S.explain, pl(view.why), ...how()); else say(S.noExplain, ...how()); break;
+        case "star": cur.important(); say(state.imp[view.q.id] ? S.starOn : S.starOff, ...how()); break;
+        case "result": if (answered(view.qs).length >= least(view.qs)) drive(cur.finish); else say(fmt(S.wait, { n: least(view.qs) }), ...how()); break;
+        case "help": say(S.help); break;
+        case "unsure": panel.again([S.unsure, ...how()]); break;
+        default: panel.again([S.unknown, ...how()]);
+      }
+    };
+    const panel = SM_VOICE.panel({
+      scope: "kompas", label: S.label, heard, remind: () => how(),
+      begin: () => { told = false; lastQ = null; if (view) tell(); },
+      ended: () => place(),
+    });
+    // the panel belongs to choosing a set and answering; the result has none, once it has been read
+    const holder = h("div", { className: "kp-voice", hidden: true }, panel.node);
+    root.insertBefore(holder, body);
+    const place = () => {
+      const show = !!view && (panel.on || (view.kind !== "result" && !fromLink));
+      if (!show && panel.holdsFocus()) { const head = body.querySelector("h2"); if (head) { head.tabIndex = -1; head.focus({ preventScroll: true }); } }
+      holder.hidden = !show;
+    };
+    SM_VOICE.entry({ when: () => !holder.hidden && !document.querySelector("dialog[open]"), toggle: () => { panel.button.focus({ preventScroll: true }); panel.toggle(); } }, true);
+    return {
+      at: (v) => { view = v; place(); if (panel.on) tell(); },
+      on: () => panel.on,
+      stop: () => { if (panel.on) panel.stop(); },
+      // spoken to, the page redraws without moving the reader's screen reader to the new question: it is being read aloud
+      keepsFocus: () => panel.on && (driving || panel.holdsFocus()),
+      focus: () => { if (!panel.holdsFocus()) panel.button.focus({ preventScroll: true }); },
+    };
+  })();
+
   const ask = () => {
     const qs = set();
     state.i = Math.max(0, Math.min(state.i, qs.length - 1));
     const q = qs[state.i];
-    const card = h("div", { className: "kp-card" });
-    const prog = h("div", { className: "kp-progress" }, h("i"));
-    prog.firstChild.style.width = `${(100 * state.i) / qs.length}%`;
-    card.append(prog, h("p", { className: "kp-count", textContent: fmt(L.of, { i: state.i + 1, n: qs.length }) }));
-    card.append(h("p", { className: "kp-short", textContent: q.short }), h("h2", { className: "kp-q", textContent: q.q }));
-    const [y, m, d] = q.date.split("-");
-    card.append(h("p", { className: "kp-meta" }, [
-      ...(q.amend ? [h("b", { textContent: q.flip ? L.senateAmend : q.by ? fmt(q.budget ? L.budgetBy : L.amendBy, { by: q.by }) : (q.budget ? L.budgetAmend : L.amend) }), ` (${L.amendYes}) · `] : []),
-      `${fmt(L.vote, { date: `${Number(d)}.${m}.${y}` })}${q.flip ? ` · ${q.amend ? L.flipSenate : L.flipNote}` : ""} · `,
-      h("a", { href: `${SITE}glosowanie/${q.id}.html`, target: "_blank", rel: "noopener", textContent: L.seeVote }),
-    ]));
-    if (q.note) card.append(h("p", { className: "kp-note", textContent: q.note }));   // the owner's note on a question (data/kompas.json)
-    // the amendment's own text (the long set's budget amendments), from the Sejm's print, not AI
-    if (q.text) card.append(h("details", { className: "kp-ai" }, [h("summary", {}, L.amendText), h("p", { textContent: q.text })]));
-    // the AI explanation of this vote (data/ai/kompas.json); the bill's AI summary only where there is none (they overlap)
-    if (q.explain) {
-      card.append(h("details", { className: "kp-ai" }, [
-        h("summary", {}, [L.aiExplain, h("span", { className: "badge", textContent: L.aiExplainBadge })]),
-        h("p", { textContent: q.explain }), h("p", { className: "muted", textContent: L.aiExplainNote }),
-      ]));
-    } else if (q.ai) {
-      card.append(h("details", { className: "kp-ai" }, [
-        h("summary", {}, [L.aiSummary, h("span", { className: "badge", textContent: L.aiBadge })]),
-        h("p", { textContent: q.ai }), h("p", { className: "muted", textContent: L.aiNote }),
-      ]));
-    }
-    // how the clubs voted and why (data/ai/kompas_stances.json), folded so the reader opens it only if they want to
-    if (q.stances && q.stances.length) card.append(stancesBox(q, "kp-ai kp-why-card"));
-    const ans = h("div", { className: "kp-answers" });
-    for (const a of ["Y", "N", "A", "S"]) {
-      const b = h("button", { type: "button", className: a === "S" ? "btn2" : `btn kp-${a}`, textContent: LETTER[a] });
-      if (state.answers[q.id] === a) b.classList.add("on");
-      b.onclick = () => {
-        const before = answered(qs).length;
-        state.answers[q.id] = a;
-        const count = counts(qs);
-        if (!fromLink && count.answered_count > before) {
-          if (!before && !state.firstAnswered) measure("kompas_first_answer", count);
-          state.firstAnswered = true;
-          for (const milestone of [25, 50, 75, 100]) {
-            if (milestone > (state.progress || 0) && count.answered_count * 100 >= milestone * qs.length) {
-              state.progress = milestone;
-              measure("kompas_progress", { ...count, milestone });
-            }
+    const mine = state.answers[q.id];
+    const revealed = "YNA".includes(mine || "-");
+    const last = state.i === qs.length - 1;
+    enterFocus();
+    sheetOpen = false; root.classList.remove("kp-sheet-open");
+    if (!state.asking) { state.asking = true; remember(); }
+    const finish = (type) => { state.done = true; save(); results("new", type); };
+    const forward = () => { if (!last) { state.i += 1; save(); ask(); } else finish("last_question"); };
+    const back = () => { if (state.i > 0) { state.i -= 1; save(); ask(); } };
+    const exit = () => { talk.stop(); start(); };
+    const answer = (a) => {
+      const before = answered(qs).length;
+      state.answers[q.id] = a;
+      const count = counts(qs);
+      if (!fromLink && count.answered_count > before) {
+        if (!before && !state.firstAnswered) measure("kompas_first_answer", count);
+        state.firstAnswered = true;
+        for (const milestone of [25, 50, 75, 100]) {
+          if (milestone > (state.progress || 0) && count.answered_count * 100 >= milestone * qs.length) {
+            state.progress = milestone;
+            measure("kompas_progress", { ...count, milestone });
           }
         }
-        if (state.i < qs.length - 1) { state.i += 1; save(); ask(); }
-        else { state.done = true; save(); results("new", "last_question"); }
-      };
-      ans.append(b);
+      }
+      // a skip goes straight on; an answer shows how the clubs voted and waits for "Dalej" (Enter)
+      if (a === "S") forward(); else { save(); ask(); }
+    };
+    const starOn = () => !!state.imp[q.id];
+    const starText = () => `${starOn() ? "★" : "☆"} ${L.important}`;
+    const star = h("button", { type: "button", className: `kp-star${starOn() ? " on" : ""}`, textContent: starText() });
+    star.setAttribute("aria-pressed", String(starOn()));
+    const important = () => {
+      if (starOn()) delete state.imp[q.id]; else state.imp[q.id] = 1;
+      save();
+      star.classList.toggle("on", starOn()); star.textContent = starText(); star.setAttribute("aria-pressed", String(starOn()));
+    };
+    star.onclick = important;
+
+    // the bar: out, the set, how far (a counter and a thin bar), help
+    const prog = attr(h("div", { className: "kp-progress" }, h("i", { style: `width:${(100 * state.i) / qs.length}%` })),
+      { role: "progressbar", "aria-valuemin": "1", "aria-valuemax": String(qs.length), "aria-valuenow": String(state.i + 1), "aria-label": `${state.i + 1} / ${qs.length}` });
+    const helpBtn = h("button", { type: "button", className: "kp-help-btn", textContent: "?" });
+    helpBtn.setAttribute("aria-label", L.helpTitle);
+    const bar = h("div", { className: "kp-fbar" }, [
+      h("button", { type: "button", className: "kp-exit", textContent: `‹ ${L.exit}`, onclick: exit }),
+      h("b", { className: "kp-fset", textContent: lenName(state.len) }),
+      h("span", { className: "kp-fcount muted", textContent: fmt(L.of, { i: state.i + 1, n: qs.length }) }),
+      prog, helpBtn,
+    ]);
+
+    // the question
+    const col = h("div", { className: "kp-fq", tabIndex: -1 });
+    const [y, m, d] = q.date.split("-");
+    const top = h("div", { className: "kp-qtop" });   // everything above the answers: they keep their height whatever the question's length
+    top.append(
+      h("div", { className: "kp-fhead" }, [h("p", { className: "kp-short", textContent: q.short }), star]),
+      h("h2", { className: "kp-q", textContent: q.q }),
+      h("p", { className: "kp-meta" }, [
+        ...(q.amend ? [h("b", { textContent: q.flip ? L.senateAmend : q.by ? fmt(q.budget ? L.budgetBy : L.amendBy, { by: q.by }) : (q.budget ? L.budgetAmend : L.amend) }), ` (${L.amendYes}) · `] : []),
+        `${fmt(L.vote, { date: `${Number(d)}.${m}.${y}` })}${q.flip ? ` · ${q.amend ? L.flipSenate : L.flipNote}` : ""} · `,
+        h("a", { href: `${SITE}glosowanie/${q.id}.html`, target: "_blank", rel: "noopener", textContent: L.seeVote }),
+      ]),
+    );
+    if (!q.amend && !q.note) top.append(h("p", { className: "kp-qhint", textContent: L.hintYes }));
+    if (q.note) top.append(h("p", { className: "kp-note", textContent: q.note }));   // the owner's note on a question (data/kompas.json)
+    // the amendment's own text (the long set's budget amendments), from the Sejm's print, not AI
+    if (q.text) top.append(h("details", { className: "kp-ai" }, [h("summary", {}, L.amendText), h("p", { textContent: q.text })]));
+    col.append(top);
+
+    // the answers, right under the question: Tak, Nie, Wstrzymuję się, and a fourth card that is "Pomiń" until the reader
+    // has answered and "Dalej" (or "Zobacz wynik") after it, so the row never changes shape
+    const ans = h("div", { className: "kp-inans", role: "group" });
+    const cards = {};
+    for (const a of ["Y", "N", "A"]) {
+      const b = h("button", { type: "button", className: `kp-ab kp-${a}${mine === a ? " on" : ""}` }, [h("i", { className: "kp-gl", textContent: GLYPH[a] }), LETTER[a]]);
+      b.setAttribute("aria-pressed", String(mine === a));
+      b.onclick = () => answer(a);
+      ans.append(b); cards[a] = b;
     }
-    card.append(ans);
-    const imp = h("input", { type: "checkbox", checked: !!state.imp[q.id] });
-    imp.onchange = () => { if (imp.checked) state.imp[q.id] = 1; else delete state.imp[q.id]; save(); };
-    const row = h("div", { className: "kp-row" }, [h("label", { className: "kp-imp" }, [imp, L.important])]);
-    const nav = h("span", { className: "kp-actions" });
-    if (state.i > 0) {
-      const back = h("button", { type: "button", className: "btn2", textContent: L.back });
-      back.onclick = () => { state.i -= 1; save(); ask(); };
-      nav.append(back);
+    const fourth = h("button", { type: "button", className: `kp-ab ${revealed ? "kp-D" : "kp-S"}`, textContent: revealed ? (last ? L.finish : `${L.next} →`) : L.skip });
+    fourth.onclick = revealed ? forward : () => answer("S");
+    ans.append(fourth);
+    col.append(ans);
+
+    // the sidebar: the AI explanation of this vote (data/ai/kompas.json; the bill's AI summary only where there is none,
+    // as they overlap), and how the clubs voted, only after the reader has answered so it cannot steer them
+    const side = h("aside", { className: `kp-side${revealed ? " rev" : ""}` });
+    const sheetShut = h("button", { type: "button", className: "kp-grab", "aria-label": L.sheetClose });
+    side.append(sheetShut);
+    const why = q.explain || q.ai;
+    if (why) {
+      const expl = h("section", { className: "kp-expl" }, [
+        h("h3", {}, [q.explain ? L.aiExplain : L.aiSummary, aiMark()]),
+        h("p", { className: "kp-ex-text", textContent: why }),
+      ]);
+      const more = h("button", { type: "button", className: "kp-more", textContent: L.moreExpl });
+      more.onclick = () => { const o = expl.classList.toggle("open"); more.textContent = o ? L.lessExpl : L.moreExpl; };
+      expl.append(more, h("p", { className: "muted kp-ex-note", textContent: q.explain ? L.aiExplainNote : L.aiNote }));
+      side.append(expl);
     }
-    if (answered(qs).length >= least(qs)) {
-      const fin = h("button", { type: "button", className: "btn2", textContent: L.finish });
-      fin.onclick = () => { state.done = true; save(); results("new", "early"); };
-      nav.append(fin);
+    const clubs = h("section", { className: "kp-clubs" }, h("h3", { textContent: L.clubVotes }));
+    if (revealed) {
+      clubs.append(clubGroups(q, mine));
+      if (q.stances && q.stances.length) clubs.append(stancesBox(q, "kp-ai kp-why-card"));
+    } else clubs.append(h("p", { className: "kp-locked muted", textContent: L.clubsLocked }));
+    side.append(clubs);
+
+    // the sheet (a narrow screen): the sidebar slides up over the question; its bar above the dock says what is in it
+    const yes = data.clubs.filter((c) => c.pos[idx.get(q.id)] === "Y").length, no = data.clubs.filter((c) => c.pos[idx.get(q.id)] === "N").length;
+    const sheetBtn = h("button", { type: "button", className: "kp-sheetbar" }, [revealed ? fmt(L.sheetClubs, { y: yes, n: no }) : L.sheetAsk, h("b", { textContent: "⌃" })]);
+    const setSheet = (on) => { sheetOpen = on; root.classList.toggle("kp-sheet-open", on); sheetBtn.setAttribute("aria-expanded", String(on)); };
+    sheetBtn.setAttribute("aria-expanded", "false");
+    sheetBtn.onclick = () => setSheet(true);
+    sheetShut.onclick = () => setSheet(false);
+    const backdrop = h("div", { className: "kp-backdrop", onclick: () => setSheet(false) });
+
+    // the dock: back, the keys (for a mouse) and early finish; the answers are with the question
+    const dock = h("div", { className: "kp-fdock" });
+    const drow = h("div", { className: "kp-drow" });
+    drow.append(state.i > 0 ? h("button", { type: "button", className: "kp-link", textContent: `‹ ${L.back}`, onclick: back }) : h("span"));
+    if (FINE) {
+      const keys = [["T", L.yes], ["N", L.no], ["W", L.abstain], ["P", L.skip], ["↵", L.next], ["?", ""]];
+      drow.append(h("p", { className: "kp-keys", title: L.helpTitle }, keys.flatMap(([k, t], n) => [n ? " · " : "", h("kbd", { className: "kp-kbd", textContent: k }), t && ` ${t}`])));
     }
-    row.append(nav);
-    card.append(row);
-    body.replaceChildren(card);
-    card.querySelector(".kp-answers button").focus({ preventScroll: true });
+    drow.append(!last && answered(qs).length >= least(qs) ? h("button", { type: "button", className: "kp-link", textContent: L.finish, onclick: () => finish("early") }) : h("span"));
+    dock.append(drow);   // always there, so the answers keep their height from the first question on
+
+    // the shortcuts, on request
+    const rows = [["T · 1", L.yes], ["N · 2", L.no], ["W · 3", L.abstain], ["P · 4", L.skip], ["↵ · →", L.next], ["← · ⌫", L.back], ["I", L.important], ["Esc", L.exit], ["?", L.helpTitle]];
+    const help = h("div", { className: "kp-help", hidden: !helpOpen }, [
+      h("b", { textContent: L.helpTitle }),
+      h("dl", {}, rows.flatMap(([k, t]) => [h("dt", {}, h("kbd", { className: "kp-kbd", textContent: k })), h("dd", { textContent: t })])),
+      h("button", { type: "button", className: "btn2", textContent: L.helpClose }),
+    ]);
+    const showHelp = (on) => { helpOpen = on; help.hidden = !on; };
+    helpBtn.onclick = () => showHelp(!helpOpen);
+    help.lastChild.onclick = () => showHelp(false);
+
+    cur = { answer, forward, back, exit, important, revealed, help: showHelp, sheet: setSheet, finish: () => finish("early") };
+    const spoken = talk.keepsFocus();   // before what holds the focus goes
+    body.replaceChildren(bar, h("div", { className: "kp-fscroll" }, h("div", { className: "kp-fmain" }, [col, side])), sheetBtn, dock, backdrop, help);
+    if (spoken) talk.focus();
+    else if (revealed) fourth.focus({ preventScroll: true }); else col.focus({ preventScroll: true });
+    talk.at({ kind: "ask", q, qs, mine: revealed ? mine : null, last, why });
   };
 
   const results = (source, completion_type) => {
+    leaveFocus();
+    // the result's section links and headings clear the site's sticky header
+    root.style.setProperty("--kp-top", `${document.querySelector(".top")?.offsetHeight || 0}px`);
     const qs = set();
     const done = answered(qs);
     body.replaceChildren();
@@ -376,6 +691,7 @@
       const go = h("button", { type: "button", className: "btn", textContent: L.back });
       go.onclick = () => { state.done = false; state.i = firstOpen(); ask(); };
       body.append(go);
+      talk.at({ kind: "result", lines: [qs.length < 5 ? L.tooFewAll : L.tooFew] });
       return;
     }
     if (fromLink) {
@@ -383,7 +699,12 @@
       own.onclick = leaveLink;
       body.append(h("p", { className: "kp-own" }, [own]));
     }
-    body.append(h("h2", { textContent: L.resultTitle }));
+    const h2 = h("h2", { textContent: L.resultTitle });
+    body.append(h2);
+    // the hall and the clubs side by side on a wide screen (one column on a phone); a row of links to the sections, filled in at the end
+    const spis = attr(h("nav", { className: "kp-spis" }), { "aria-label": L.navLabel });
+    const salaSec = h("div", { className: "kp-sala" }), klubSec = h("div", { className: "kp-kluby" });
+    body.append(spis, h("div", { className: "kp-top" }, [salaSec, klubSec]));
 
     const clubs = data.clubs.map((c) => ({ ...c, ...match(c.pos, qs) })).filter((c) => c.pct !== null && c.cnt >= 3)
       .sort((a, b) => b.pct - a.pct || b.size - a.size);
@@ -405,20 +726,20 @@
     const detail = new Map(scored.map((m) => [m.i, { pct: m.pct, cnt: m.cnt, rank: place.get(m.i), of: ranked.length }]));
 
     // the hall: the reader's seat beside the MP who voted most like them
-    body.append(h("h3", { textContent: fromLink ? L.hallTitleLink : L.hallTitle }));
+    salaSec.append(h("h3", { id: "kp-sala", textContent: fromLink ? L.hallTitleLink : L.hallTitle }));
     if (best) {
       const vars = { mp: best.n, club: SM.clubName(best.c, SITE, { link: false, label: clubName(best.c) }), pct: `${Math.round(best.pct * 100)}%` };
       const line = [...rich(fromLink ? L.seatLineLink : L.seatLine, vars)];
       if (clubs[0]) line.push(document.createTextNode(" "), ...rich(L.clubLine, { club: SM.clubName(clubs[0].id, SITE, { link: false, label: clubs[0].name }), pct: `${Math.round(clubs[0].pct * 100)}%` }));
-      body.append(h("p", { className: "kp-seat" }, line));
+      salaSec.append(h("p", { className: "kp-seat" }, line));
     }
     if (foe) {
       const tpl = anti ? (fromLink ? A.lineLink : A.line) : fromLink ? (foe.f ? L.foeLineLinkF : L.foeLineLinkM) : foe.f ? L.foeLineF : L.foeLineM;
-      body.append(h("p", { className: "kp-seat kp-foe" }, rich(tpl, { mp: foe.n, club: SM.clubName(foe.c, SITE, { link: false, label: clubName(foe.c) }), pct: `${Math.round(foe.pct * 100)}%` })));
-      if (!anti) body.append(h("p", { className: "muted kp-note kp-foe-note", textContent: A.note }));   // the note is about the arcywróg
+      salaSec.append(h("p", { className: "kp-seat kp-foe" }, rich(tpl, { mp: foe.n, club: SM.clubName(foe.c, SITE, { link: false, label: clubName(foe.c) }), pct: `${Math.round(foe.pct * 100)}%` })));
+      if (!anti) salaSec.append(h("p", { className: "muted kp-note kp-foe-note", textContent: A.note }));   // the note is about the arcywróg
     }
     const hallBox = h("div", { className: "kp-hall" });
-    body.append(hallBox, h("p", { className: "muted kp-note", textContent: anti ? A.hall : L.hallNote }));
+    salaSec.append(hallBox, h("p", { className: "muted kp-note", textContent: anti ? A.hall : L.hallNote }));
     loadPlan().then((p) => {
       if (!p) { hallBox.remove(); return; }
       hallBox.replaceChildren(hallSvg(p, scores, info, best, foe, detail));
@@ -490,10 +811,10 @@
       catch { shareResult("link", "error"); history.replaceState(null, "", url); status.textContent = L.copyFail; }
     };
     shareRow.append(png, copy);
-    body.append(shareRow, h("p", { className: "kp-scope", textContent: L.scopeNote }));
+    salaSec.append(shareRow, h("p", { className: "kp-scope", textContent: L.scopeNote }));
 
     // clubs
-    body.append(h("h3", { textContent: L.clubsTitle }));
+    klubSec.append(h("h3", { id: "kp-kluby", textContent: L.clubsTitle }));
     const rank = h("ol", { className: "kp-rank" });
     for (const c of clubs) {
       const bar = h("span", { className: "kp-bar" }, h("i"));
@@ -505,13 +826,13 @@
         bar, h("span", { className: "pct", textContent: `${Math.round(c.pct * 100)}%` }),
       ]));
     }
-    body.append(rank, h("p", { className: "muted", textContent: L.clubsNote }));
+    klubSec.append(rank, h("p", { className: "muted", textContent: L.clubsNote }));
 
     // MPs
-    body.append(h("h3", { textContent: L.mpsTitle }), mpList(mpScores.slice(0, 5)));
+    body.append(h("h3", { id: "kp-poslowie", textContent: L.mpsTitle }), mpList(mpScores.slice(0, 5)));
 
     // by town
-    body.append(h("h3", { textContent: L.townTitle }));
+    body.append(h("h3", { id: "kp-okreg", textContent: L.townTitle }));
     const town = h("input", { type: "search", className: "kp-town", placeholder: L.townPlaceholder });
     town.setAttribute("aria-label", L.townTitle);
     const townOut = h("div");
@@ -532,28 +853,29 @@
     };
     body.append(town, townOut);
 
-    // answers vs clubs
-    body.append(h("h3", { textContent: L.answersTitle }));
-    const shown = data.clubs;   // every sitting club, small ones too (Razem, KKP)
-    const table = h("table", { className: "kp-table" });
-    table.append(h("thead", {}, h("tr", {}, [h("th", { textContent: L.question }), h("th", { textContent: L.yourAnswer }),
-      ...shown.map((c) => h("th", {}, SM.clubName(c.id, SITE, { label: c.name, link: false })))])));
-    const tb = h("tbody");
-    const cell = (a) => h("td", { className: "YNA".includes(a || "-") ? a : "x", textContent: "YNA".includes(a || "-") ? LETTER[a] : "—" });
+    // answers vs clubs: a row per question, opening to how every club voted (built when opened: the long set has over a thousand)
+    body.append(h("h3", { id: "kp-odpowiedzi", textContent: L.answersTitle }));
+    const rows = h("div", { className: "kp-qs" });
     for (const q of qs) {
       const u = state.answers[q.id];
-      tb.append(h("tr", {}, [
-        h("td", {}, h("a", { href: `${SITE}glosowanie/${q.id}.html`, textContent: q.short + (state.imp[q.id] ? " ★" : "") })),
-        cell(u === "S" ? null : u), ...shown.map((c) => cell(c.pos[idx.get(q.id)])),
+      const said = "YNA".includes(u || "-");
+      const det = h("details", { className: "kp-qr" }, h("summary", {}, [
+        h("b", { textContent: q.short + (state.imp[q.id] ? " ★" : "") }),
+        h("span", { className: `kp-you ${said ? u : "S"}`, textContent: said ? `${L.you}: ${GLYPH[u]} ${LETTER[u]}` : `${L.you}: ${u === "S" ? L.skipped : L.noAnswer}` }),
       ]));
+      det.addEventListener("toggle", () => {
+        if (!det.open || det.dataset.done) return;
+        det.dataset.done = "1";
+        det.append(clubGroups(q, said ? u : null), h("a", { className: "kp-qlink", href: `${SITE}glosowanie/${q.id}.html`, textContent: L.seeVote }));
+      });
+      rows.append(det);
     }
-    table.append(tb);
-    body.append(h("div", { className: "kp-table-wrap" }, table));
+    body.append(rows);
 
     // why the clubs voted as they did (data/ai/kompas_stances.json): only here, after the answers, so it cannot steer them
     const why = qs.filter((q) => q.stances && q.stances.length);
     if (why.length) {
-      body.append(h("h3", { textContent: L.whyTitle }), h("p", { className: "muted", textContent: L.whyNote }));
+      body.append(h("h3", { id: "kp-dlaczego", textContent: L.whyTitle }), h("p", { className: "muted", textContent: L.whyNote }));
       const list = h("div", { className: "kp-why" });
       for (const q of why) {
         const u = state.answers[q.id];
@@ -563,6 +885,11 @@
         ]));
       }
       body.append(list);
+    }
+
+    // the links to the sections that exist
+    for (const [id, label] of [["kp-sala", L.navHall], ["kp-kluby", L.navClubs], ["kp-poslowie", L.navMps], ["kp-okreg", L.navTown], ["kp-odpowiedzi", L.navAnswers], ["kp-dlaczego", L.navWhy]]) {
+      if (body.querySelector(`#${id}`)) spis.append(h("button", { type: "button", textContent: label, onclick: () => body.querySelector(`#${id}`).scrollIntoView({ behavior: "smooth", block: "start" }) }));
     }
 
     // actions
@@ -595,9 +922,12 @@
       act.append(sw);
     }
     body.append(act);
+    // a result just reached starts at its heading, not under the page's introduction
+    if (source === "new") scrollTo(0, Math.max(0, h2.getBoundingClientRect().top + scrollY - (document.querySelector(".top")?.offsetHeight || 0) - 12));
     // Only a rendered result counts. The foe label can repaint the same screen.
     if (source === "new" && !fromLink) measure("kompas_complete", { ...counts(qs), completion_type });
     if (source) measure("kompas_result_view", { result_source: source });
+    talk.at({ kind: "result", lines: [L.resultTitle + ".", ...[...salaSec.querySelectorAll(".kp-seat")].map((p) => p.textContent)] });
   };
   // a result opened from a link becomes the reader's own once they carry on with it
   // leaving someone else's result for one's own: the page opens afresh without the link, so this browser's answers
@@ -660,7 +990,7 @@
   const hallSvg = (p, scores, info, best, foe, detail = new Map()) => {
     // the seats and the rostrum (static/hall.js), 40 on top for the "Ty" label over a front seat; each MP's seat a link
     const shade = shader(scores);
-    const { svg: g, rects, G } = SejmHall.draw(p, { padTop: 40, size: SEAT, className: "kp-hall-plan", label: L.hallTitle,
+    const { svg: g, rects, G } = SejmHall.draw(p, { padTop: 40, size: SEAT, className: "kp-hall-plan", role: "group", label: L.hallTitle,
       rostrumLabel: L.rostrum, has: (mp) => info.has(mp) });
     for (const r of rects) {
       if (!r.dataset.mp) continue;
@@ -908,9 +1238,11 @@
     };
     if (acc !== "late") take(acc);
     if (state.len && !data.tiers[state.len]) state = blank();
+    const wasAsking = !!state.asking && !fromLink && !!state.len && !state.done;   // reloaded on a question: go back to it
     start();
     // back from signing in: straight back to the answers or the result the reader left
     if (acc !== "late" && acc?.ask === "zapisz" && state.len) ready(state.len).then(() => (state.done ? results("saved") : ask()));
+    else if (wasAsking) ready(state.len).then(() => { if (!state.done) ask(); });
     if (acc === "late") {
       accountReady.then((a) => {
         if (take(a) && body.querySelector(".kp-lengths")) start();   // still on the start screen: show the account's answers

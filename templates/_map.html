@@ -1,14 +1,17 @@
+{% from "_district.html" import seat_dots with context %}
 {#- Maps of the constituencies (sejmomat/geo.py; shapes from GUGiK, data/geo/okregi.json). Drawn as inline SVG, so
     they show without scripts and follow the reader's theme; static/map.js switches the country map's measure. -#}
 
 {#- a measure's value as text: a share, a number, or a list with its share -#}
 {% macro value_text(layer, v) -%}
-{%- if layer.kind == "pct" %}{{ v | pct }}{% elif layer.kind == "list" %}{{ v.name }} ({{ v.share | pct }}){% else %}{{ v | num }}{% endif %}
+{%- if layer.kind == "pct" %}{{ v | pct }}{% elif layer.kind == "list" %}{{ v.name }} ({{ v.share | pct }}){% elif layer.kind == "club" %}{{ v.name }} ({{ v.n }}/{{ v.of }}){% else %}{{ v | num }}{% endif %}
 {%- endmacro %}
 
 {#- the map of all 41 constituencies, each a link to its page, coloured by `layers` (geo.layers), the first shown;
-    Warszawa and Łódź also enlarged in the bottom left corner -#}
-{% macro country_map(root, layers, districts) -%}
+    Warszawa and Łódź also enlarged in the bottom left corner. Beside it: a card of the constituency under the
+    pointer (static/map.js), the legend of the measure shown and, for a number, its lowest and highest. `voivodeships`:
+    the choice for the select that narrows the table and lights those constituencies (static/constituencies.js). -#}
+{% macro country_map(root, layers, districts, voivodeships=[]) -%}
 {%- set g = geo %}
 {%- if g and layers %}
 {%- set first = layers[0] %}
@@ -20,35 +23,81 @@
   <path d="{{ path }}" style="fill: {{ first.fill[n | int] }}"/></a>
 {%- endmacro %}
 <figure class="dmap" data-map>
-  <div class="dmap-layers" role="group" aria-label="{{ _('Co pokazuje mapa') }}" hidden>
-    {%- for l in layers %}<button type="button" data-layer="{{ l.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ _(l.label) }}</button>{% endfor %}
+  <div class="dmap-bar" hidden>
+    {%- if voivodeships %}
+    <select class="dmap-voiv" data-voiv-select aria-label="{{ _('Województwo') }}">
+      <option value="">{{ _("Województwo: wszystkie") }}</option>
+      {%- for w in voivodeships %}<option value="{{ w }}">{{ w }}</option>{% endfor %}
+    </select>
+    {%- endif %}
+    <div class="dmap-layers" role="group" aria-label="{{ _('Co pokazuje mapa') }}">
+      {%- for l in layers %}<button type="button" data-layer="{{ l.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" title="{{ _(l.label) }}">{{ _(l.short) }}</button>{% endfor %}
+    </div>
   </div>
-  <svg class="dmap-svg" viewBox="{{ g.viewBox | join(' ') }}" role="group" aria-label="{{ _('Mapa okręgów wyborczych') }}">
-    {%- for n, d in g.districts.items() %}{{ area(n, d, d.d) }}{% endfor %}
-    {%- for n, d in g.districts.items() if n not in g.insets | map(attribute="num") %}
-    <text class="dmap-num" x="{{ d.label[0] }}" y="{{ d.label[1] }}">{{ n }}</text>
-    {%- endfor %}
-    {%- for i in g.insets %}{% set d = g.districts[i.num] %}
-    <g class="dmap-inset">
-      <rect x="{{ i.x }}" y="{{ i.y }}" width="{{ i.size }}" height="{{ i.size }}" rx="8"/>
-      <g transform="{{ i.transform }}">{{ area(i.num, d, d.zoom) }}</g>
-      <text class="dmap-num" x="{{ i.x + 8 }}" y="{{ i.y + 18 }}" text-anchor="start">{{ i.num }}</text>
-    </g>
-    {%- endfor %}
-  </svg>
-  {%- for l in layers %}
-  <div class="dmap-legend" data-legend="{{ l.key }}"{% if not loop.first %} hidden{% endif %}>
-    <span class="dmap-legend-title">{{ _(l.label) }}:</span>
-    {%- for s in l.legend %}
-    <span class="dmap-key"><i style="background: {{ s.fill }}"></i>
-      {%- if l.kind == "list" %}{{ s.name }} ({{ s.count }}){% elif l.kind == "pct" %}{{ s.low | pct }}–{{ s.high | pct }}{% else %}{{ s.low | round | int | num }}–{{ s.high | round | int | num }}{% endif %}</span>
-    {%- endfor %}
+  <div class="dmap-body">
+    <svg class="dmap-svg" viewBox="{{ g.viewBox | join(' ') }}" role="group" aria-label="{{ _('Mapa okręgów wyborczych') }}">
+      {%- for n, d in g.districts.items() %}{{ area(n, d, d.d) }}{% endfor %}
+      {%- for n, d in g.districts.items() if n not in g.insets | map(attribute="num") %}
+      <text class="dmap-num" x="{{ d.label[0] }}" y="{{ d.label[1] }}">{{ n }}</text>
+      {%- endfor %}
+      {%- for i in g.insets %}{% set d = g.districts[i.num] %}
+      <g class="dmap-inset">
+        <rect x="{{ i.x }}" y="{{ i.y }}" width="{{ i.size }}" height="{{ i.size }}" rx="8"/>
+        <g transform="{{ i.transform }}">{{ area(i.num, d, d.zoom) }}</g>
+        <text class="dmap-num" x="{{ i.x + 8 }}" y="{{ i.y + 18 }}" text-anchor="start">{{ i.num }}</text>
+      </g>
+      {%- endfor %}
+    </svg>
+    <div class="dmap-side">
+      <div class="dmap-cards" aria-live="polite">
+        {%- for d in districts %}{{ district_card(root, d, dx.by_num[d.num]) }}{% endfor %}
+      </div>
+      {%- for l in layers %}
+      <div class="dmap-legend" data-legend="{{ l.key }}"{% if not loop.first %} hidden{% endif %}>
+        <span class="dmap-legend-title">{{ _(l.label) }}:</span>
+        {%- for s in l.legend %}
+        <span class="dmap-key"><i style="background: {{ s.fill }}"></i>
+          {%- if l.kind in ("list", "club") %}{{ s.name }} ({{ s.count }}){% elif l.kind == "pct" %}{{ s.low | pct }}–{{ s.high | pct }}{% else %}{{ s.low | round | int | num }}–{{ s.high | round | int | num }}{% endif %}</span>
+        {%- endfor %}
+        {%- if l.kind in ("pct", "num") %}
+        {%- set ranked = l.value | dictsort(by="value") %}
+        <span class="dmap-ext">{{ _("Od {low} ({low_name}) do {high} ({high_name}).") | replace("{low}", value_text(l, ranked[0][1])) | replace("{low_name}", names[ranked[0][0]]) | replace("{high}", value_text(l, ranked[-1][1])) | replace("{high_name}", names[ranked[-1][0]]) }}</span>
+        {%- endif %}
+      </div>
+      {%- endfor %}
+    </div>
   </div>
-  {%- endfor %}
-  <p class="dmap-info muted" aria-live="polite"></p>
   <figcaption class="note">{{ _("Warszawa (19) i Łódź (9) powiększone w lewym dolnym rogu.") }}</figcaption>
 </figure>
 {%- endif %}
+{%- endmacro %}
+
+{#- the card beside the country map for one constituency: its name and what it covers, seats, turnout, the list with
+    most votes and its lead, the sitting MPs by club; shown by static/map.js when the pointer or focus is on its area -#}
+{% macro district_card(root, d, dd) -%}
+{%- set cv = dd.covers %}
+{%- set lead = d.lists[0] if d.lists else none %}
+<div class="dsc" data-card="{{ d.num }}" hidden>
+  <p class="dsc-k">{{ _("Okręg nr") }} {{ d.num }} · {{ d.voivodeship }}</p>
+  <h3>{{ d.name }}</h3>
+  <p class="muted dsc-s">
+    {%- if cv.cities %}{{ cv.cities[:3] | join(", ") }}{% if cv.cities | length > 3 %}…{% endif %}{% if cv.powiats %} + {% endif %}{% endif %}
+    {%- if cv.powiats %}{{ cv.powiats }} {{ cv.powiats | plural(_("powiat"), _("powiaty"), _("powiatów")) }}{% endif %}</p>
+  <dl>
+    <div><dt>{{ _("Mandaty") }}</dt><dd>{{ d.seats }}</dd></div>
+    <div><dt>{{ _("Frekwencja") }}</dt><dd>{{ d.turnout | pct }}</dd></div>
+    {%- if lead %}
+    <div><dt>{{ _("Lista z największą liczbą głosów") }}</dt><dd>{{ lead.name }} {{ lead.share | pct }}</dd></div>
+    {%- if d.lists | length > 1 %}{% set gap = lead.votes - d.lists[1].votes %}
+    <div><dt>{{ _("Przewaga nad drugą listą") }}</dt><dd>{{ gap | num }} {{ gap | plural(_("głos"), _("głosy"), _("głosów")) }}</dd></div>{% endif %}
+    {%- endif %}
+  </dl>
+  {%- if dd.seats %}
+  <p class="dsc-l muted">{{ _("Posłowie dziś") }}</p>
+  {{ seat_dots(dd.seats) }}
+  {%- endif %}
+  <a class="dsc-a" href="{{ root }}okreg/{{ d.num }}.html">{{ _("Strona okręgu") }} →</a>
+</div>
 {%- endmacro %}
 
 {#- Poland with one constituency marked; a small constituency also gets a ring around it -#}

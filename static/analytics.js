@@ -107,7 +107,7 @@
   delete window.smPending;
 
   // Stable controls instead of visible text. Do not infer choices from a button, row or URL.
-  const EXCLUDE = "#kompas, #liga, #pred, #tierlist, #ankieta, #dla-ciebie, .interest-chips, .interests-form, .interests-note, .feed-card, .sim-chamber, #sim, #game, #grafiki, .sm-choice, .share, .pagefind-ui__result";
+  const EXCLUDE = "#kompas, .mp-search, #liga, #pred, #tierlist, #ankieta, #dla-ciebie, .interest-chips, .interests-form, .interests-note, .feed-card, .sim-chamber, #sim, #game, #grafiki, .sm-choice, .share, .pagefind-ui__result";
   const regionOf = (el) => el?.closest?.("header") ? "header" : el?.closest?.("footer") ? "footer"
     : el?.closest?.("dialog") ? "popup" : el?.closest?.(".tab-panel") ? "panel" : "page";
   const kindOf = (el) => el.closest(".tab-bar") ? "tab" : el.getAttribute("role") || el.tagName.toLowerCase();

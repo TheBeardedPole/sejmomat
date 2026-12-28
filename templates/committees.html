@@ -1,34 +1,54 @@
 {% extends "base.html" %}
 {% from "_macros.html" import crumbs %}
 {% from "_section_nav.html" import section_nav with context %}
+{% set groups = (("stała", _("Stałe"), "stale"), ("nadzwyczajna", _("Nadzwyczajne"), "nadzwyczajne"), ("śledcza", _("Śledcze"), "sledcze")) %}
 {% block title %}{{ _("Komisje sejmowe") }}{% endblock %}
 {% block description %}{{ _("Komisje Sejmu: członkowie, posiedzenia z porządkiem obrad, nagraniami i stenogramami oraz projekty ustaw, którymi się zajmowały.") }}{% endblock %}
+
+{#- the axis (Dziennik, Pulpit): the three groups and the changes page #}
+{% block axis %}
+<nav class="km-nav" aria-label="{{ _('Rodzaje komisji') }}">
+  <p class="km-nav-h">{{ _("Rodzaje komisji") }}</p>
+  <ul>
+    {%- for t, label, slug in groups %}<li><a href="#{{ slug }}">{{ label }} <span class="muted">{{ committee_rows | selectattr("type", "equalto", t) | list | length }}</span></a></li>{% endfor %}
+  </ul>
+</nav>
+{% endblock %}
+
+{% block side %}
+<section class="km-card" data-mine-card hidden>
+  <h2>{{ _("Twoi posłowie w komisjach") }}</h2>
+  <div data-mine-list></div>
+</section>
+<section class="km-card">
+  <h2>{{ _("Najwięcej posiedzeń") }}</h2>
+  <ul class="km-list km-top">{% for c in committee_rows | sort(attribute="n_held", reverse=true) %}{% if loop.index <= 5 %}<li><b>{{ c.held | length }}</b> <a href="{{ root }}komisja/{{ c.code }}.html" lang="pl" title="{{ c.name }}">{{ c.short }}</a></li>{% endif %}{% endfor %}</ul>
+</section>
+{% endblock %}
+
 {% block content %}
+<script src="{{ site_root }}static/committees-mine.js?v={{ static_version('committees-mine.js') }}" data-src="{{ site_root }}dane/komisje.json" data-root="{{ root }}" defer></script>
 {{ crumbs(root, [], _("Komisje")) }}
-{{ section_nav("committees", "komisje.html") }}
 <h1>{{ _("Komisje sejmowe") }}</h1>
 <p class="muted">{{ _("Członkowie, posiedzenia z porządkiem obrad, nagraniami i stenogramami oraz projekty ustaw, którymi zajmowała się każda komisja.") }}</p>
-<div class="table-scroll">
-<table>
-  <thead><tr>
-    <th data-sort="text">{{ _("Komisja") }}</th><th data-sort="text">{{ _("Rodzaj") }}</th>
-    <th class="num" data-sort="num">{{ _("Członkowie") }}</th>
-    <th class="num" data-sort="num">{{ _("Posiedzenia") }}</th>
-    <th class="num" data-sort="num">{{ _("Projekty ustaw") }}</th>
-    <th data-sort="text">{{ _("Ostatnie posiedzenie") }}</th>
-  </tr></thead>
-  <tbody>
-  {% for c in committee_rows %}
-  <tr>
-    <td data-v="{{ c.name }}"><a href="{{ root }}komisja/{{ c.code }}.html" lang="pl">{{ c.name }}</a></td>
-    <td>{{ _(c.type) }}</td>
-    <td class="num" data-v="{{ c.members | length }}">{{ c.members | length }}</td>
-    <td class="num" data-v="{{ c.held | length }}">{{ c.held | length }}</td>
-    <td class="num" data-v="{{ c.bills | length }}">{{ c.bills | length }}</td>
-    <td data-v="{{ c.held[0].date if c.held else '' }}" style="white-space:nowrap">{% if c.held %}{{ c.held[0].date | date_pl }}{% endif %}</td>
-  </tr>
-  {% endfor %}
-  </tbody>
-</table>
+<p class="km-note">{{ _("Nazwy bez słowa „Komisja”; komisje nadzwyczajne i śledcze pod naszymi krótkimi nazwami ze słów nazwy oficjalnej, którą widać po wskazaniu i na stronie komisji. Liczba to posiedzenia w tej kadencji.") }}</p>
+<div class="km-groups">
+  {%- for t, label, slug in groups %}
+  {%- set group = committee_rows | selectattr("type", "equalto", t) | list %}
+  {%- if group %}
+  <section class="km-group" id="{{ slug }}">
+    <h2>{{ label }} <span class="km-n">{{ group | length }}</span></h2>
+    <ul class="km-glist">
+      {%- for c in group | sort(attribute="short") %}
+      <li data-code="{{ c.code }}">
+        <span class="km-gn"><a href="{{ root }}komisja/{{ c.code }}.html" lang="pl" title="{{ c.name }}">{{ c.short }}</a><span class="km-mark" data-mine-mark></span></span>
+        <b title="{{ _('posiedzenia w tej kadencji') }}">{{ c.held | length }}</b>
+        <span class="km-sub">{{ c.members | length }} {{ c.members | length | plural(_("członek"), _("członków"), _("członków")) }}{% if c.bills %} · {{ c.bills | length }} {{ c.bills | length | plural(_("projekt"), _("projekty"), _("projektów")) }}{% endif %}{% if c.held %} · {{ _("ostatnie") }} {{ c.held[0].date | date_pl }}{% endif %}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+  {%- endfor %}
 </div>
 {% endblock %}

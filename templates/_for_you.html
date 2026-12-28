@@ -6,10 +6,14 @@
    Shown only with scripts; the choice stays in the browser. #}
 <div id="dla-ciebie" class="for-you" hidden data-page="{{ page }}" data-root="{{ root }}" data-src="{{ site_root }}dane/zainteresowania.json" data-sala="{{ site_root }}dane/sala.json"
   data-photo="{{ site_root }}static/foto/{id}.jpg"
-  data-interests="{{ interest_list | tojson | forceescape }}"
+  {#- the dział's name, three of its bills' topics as examples and its events of the last days (the survey) #}
+  {%- set survey = [] %}{% for i in interest_list %}{% set _x = survey.append({"id": i.id, "pl": i.pl, "en": i.en, "ex": i.ex,
+      "n": interest_pages[i.id].events if interest_pages is defined else none, "d": interest_data.days if interest_data is defined else 30}) %}{% endfor %}
+  data-interests="{{ survey | tojson | forceescape }}"
   data-labels="{{ {"askTitle": _("Co Cię interesuje?"),
                    "askText": _("Wybierz tematy, które chcesz śledzić. Pokażemy Ci wydarzenia i głosowania z tych obszarów."),
                    "askHint": _("Możesz wybrać kilka tematów"),
+                   "askShort": _("Wybierz tematy, a pokażemy wydarzenia i głosowania z tych obszarów."),
                    "save": _("Zapisz moje zainteresowania"), "skip": _("Pomiń na razie"), "cancel": _("Anuluj"),
                    "count0": _("Nie wybrano jeszcze tematów"), "count1": _("Wybrano 1 temat"),
                    "countFew": _("Wybrano {n} tematy"), "countMany": _("Wybrano {n} tematów"),
@@ -57,6 +61,8 @@
                    "bills": _("Wśród autorów projektów w temacie {topic} ({n}), ostatnio"),
                    "moreReasons": _("i {n} więcej na profilu posła"),
                    "salaTitle": _("Sala posiedzeń"), "salaViews": _("Widok sali"),
+                   "salaGroupYou": _("Dla Ciebie"), "salaGroupPolitics": _("Polityka"), "salaGroupWork": _("Praca"), "salaGroupWho": _("Kim są"),
+                   "salaMine": _("Twoi posłowie: obwódka i nazwisko"),
                    "salaTopics": _("Twoje tematy"), "salaClubs": _("Kluby"), "salaTurnout": _("Frekwencja"), "salaSpeeches": _("Wystąpienia"),
                    "salaQuestions": _("Interpelacje"), "salaRebels": _("Wyłamania"), "salaTerms": _("Kadencje"),
                    "salaProfessions": _("Zawody"), "salaProfession": _("Zawód"), "salaNoProfession": _("brak danych"),
@@ -79,5 +85,23 @@
                    "salaSource": _("układ miejsc według planu sali Kancelarii Sejmu"),
                    "allMps": _("Pokaż wszystkich"), "prev": _("Poprzedni"), "next": _("Następni"),
                    "mpsAllText": _("Z każdego klubu i koła do trzech posłów, którzy najwięcej pracują nad Twoimi tematami. Kolejność zmienia się przy każdej wizycie."),
-                   "profile": _("Zobacz więcej")} | tojson | forceescape }}"></div>
+                   "profile": _("Zobacz więcej"),
+                   "examples": _("np."),
+                   "pickMoves": [_("{n} wydarzenie w {d} dniach"), _("{n} wydarzenia w {d} dniach"), _("{n} wydarzeń w {d} dniach")],
+                   "linked": _("Tematy z linku"), "linkFollow": _("Obserwuj te tematy"),
+                   "adopted": _("przyjęto {k}"),
+                   "fTopics": _("Tematy"), "fKinds": _("Rodzaj zdarzenia"),
+                   "fKind": {"vote": _("Głosowania"), "stage": _("Etapy prac"), "agenda": _("Porządek obrad"), "amend": _("Poprawki")},
+                   "fDecisive": _("Tylko rozstrzygnięcia"),
+                   "fDecisiveNote": _("Rozstrzygnięcia to głosowania nad całością i kroki kończące sprawę (uchwalenie, odrzucenie, podpis, weto): {n} z {m}."),
+                   "fBills": [_("{n} sprawa"), _("{n} sprawy"), _("{n} spraw")],
+                   "fEvents": [_("{n} wydarzenie"), _("{n} wydarzenia"), _("{n} wydarzeń")],
+                   "fWindow": _("ostatnie {n} dni"),
+                   "fNone": _("Nic nie zostało: włącz któryś temat albo rodzaj zdarzenia."),
+                   "linkText": _("Ten adres otwiera stronę z Twoimi tematami na innym urządzeniu albo u kogoś, komu go wyślesz."),
+                   "linkLabel": _("Link z Twoimi tematami"), "linkCopy": _("Kopiuj link"), "linkCopied": _("Skopiowano"),
+                   "viewsLabel": _("Widok"), "viewHall": _("Sala"), "viewTable": _("Tabela klubów"),
+                   "mpsViewsText": _("Posłowie, którzy pracują nad Twoimi tematami w komisjach, interpelacjach i projektach ustaw: na sali albo w tabeli klubów, od największego."),
+                   "tableLabel": _("Posłowie według klubów"), "tableMps": _("Do trzech posłów, którzy najwięcej pracują nad Twoimi tematami"),
+                   "salaBest": _("najaktywniejsi w każdym klubie"), "namesTitle": _("Według klubów"), "namesMore": _("i jeszcze {n}")} | tojson | forceescape }}"></div>
 {% endmacro %}

@@ -1,0 +1,41 @@
+{# The tools' shared parts (series ux/wybory/sejmomat-narzedzia-ux.json: "rama" = a shared tool bar; "objasnienie" =
+   the paragraphs with "Jak liczymy?", hints beside the elements and a visible mark on what AI wrote). The tools are
+   listed in sejmomat/tools.py (TOOLS, TOOL_GROUPS, TOOL_ICONS). Import with context:
+   {% from "_tools.html" import tool_bar, tool_icon, tool_href with context %} #}
+{% from "_macros.html" import crumbs %}
+
+{#- a tool's icon, drawn with a stroke in the text's colour #}
+{% macro tool_icon(name) -%}
+<svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true">{{ TOOL_ICONS[name] | safe }}</svg>
+{%- endmacro %}
+
+{#- where a tool's link goes from this page: Sejmdle from the site's root (it has no English copy), an outside
+    address as it is, the rest from the language's root #}
+{% macro tool_href(t) -%}
+{%- if t.href.startswith("https://") %}{{ t.href }}{% elif t.href == "sejmdle/" %}{{ site_root }}{{ t.href }}{% else %}{{ root }}{{ t.href }}{% endif -%}
+{%- endmacro %}
+
+{#- the bar over every tool: a row of the tools with their icons (this one marked), the way back to the tools'
+    page, the title, the tool's actions and one sentence on what it does. `actions`: any of "undo", "clear",
+    "share", as buttons the tool's script wires up (data-tool-act; static/tools.js), off until it does #}
+{% macro tool_bar(key, intro, actions=()) -%}
+{%- set me = TOOLS | selectattr("key", "equalto", key) | first %}
+<nav class="tool-tabs" aria-label="{{ _("Narzędzia") }}"><ul>
+  {%- for t in TOOLS if t.bar %}
+  <li>{% if t.href == "#grafiki" %}<button type="button" data-share-open aria-haspopup="dialog" aria-controls="grafiki">{{ tool_icon(t.icon) }}<span>{{ t.short if t.name else _(t.short) }}</span></button>
+  {%- else %}<a href="{{ tool_href(t) }}"{% if t.key == key %} aria-current="page"{% endif %}{% if t.href.startswith("https://") %} rel="noopener" title="{{ _(t.note) }}"{% endif %}>{{ tool_icon(t.icon) }}<span>{{ t.short if t.name else _(t.short) }}</span></a>{% endif %}</li>
+  {%- endfor %}
+</ul></nav>
+{{ crumbs(root, [(root ~ "narzedzia.html", _("Narzędzia"))], _(me.label)) }}
+<div class="tool-head">
+  <h1>{{ _(me.label) }}</h1>
+  {%- if actions %}
+  <div class="tool-actions js-only" role="toolbar" aria-label="{{ _("Działania") }}">
+    {%- if "undo" in actions %}<button type="button" class="btn2" data-tool-act="undo" disabled><svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>{{ _("Cofnij") }}</button>{% endif %}
+    {%- if "clear" in actions %}<button type="button" class="btn2" data-tool-act="clear" disabled><svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>{{ _("Wyczyść") }}</button>{% endif %}
+    {%- if "share" in actions %}<button type="button" class="btn" data-tool-act="share" disabled><svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>{{ _("Udostępnij") }}</button>{% endif %}
+  </div>
+  {%- endif %}
+</div>
+<p class="tool-intro">{{ intro }}</p>
+{%- endmacro %}

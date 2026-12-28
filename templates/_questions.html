@@ -1,4 +1,40 @@
-{# Interpellations and written questions, on MP pages and the overview. Import "with context". #}
+{# Interpellations and written questions: the fate bar (what became of the questions, in five states:
+   sejmomat/questions.py STATES), the row of a question with its deadline bar and the card it opens into, and the MP
+   page's tab. Shared by interpelacje.html, interpelacje-lista.html (whose rows static/questions-list.js draws the
+   same way) and the MP's page (rows after the first QUESTIONS_SHOWN: static/questions.js). Import "with context". #}
+{% from "_follow.html" import actions, follow, cite with context %}
+
+{#- the five states' names, in the bars' order #}
+{% macro state_label(st) -%}
+{{ {"ontime": _("odpowiedź w terminie"), "late": _("odpowiedź po terminie"), "prolonged": _("termin przedłużony"),
+    "waiting": _("czeka, termin trwa"), "overdue": _("bez odpowiedzi po terminie")}[st] }}
+{%- endmacro %}
+
+{#- states: [(state, n), ...]. A bar of the five states; with `legend`, the counts under it #}
+{% macro fate_bar(states, legend=true, cls="") -%}
+{%- set total = states | sum(attribute=1) %}
+<div class="qfate{% if cls %} {{ cls }}{% endif %}">
+  <div class="qfate-bar" role="img" aria-label="{% for st, n in states %}{{ state_label(st) }}: {{ n }}{{ '; ' if not loop.last }}{% endfor %}">
+    {%- for st, n in states %}{% if n %}<i class="qs-{{ st }}" style="flex:{{ n }}" title="{{ state_label(st) }}: {{ n }} ({{ (n / total) | pct }})"></i>{% endif %}{% endfor -%}
+  </div>
+  {%- if legend %}
+  <ul class="qfate-legend">
+    {%- for st, n in states %}
+    <li><i class="qs-{{ st }}"></i>{{ state_label(st) }} <b>{{ n | num }}</b>{% if total %} <span class="muted">{{ (n / total) | pct }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</div>
+{%- endmacro %}
+
+{#- the states' colours and names alone, beside bars drawn without their own legend #}
+{% macro fate_legend() -%}
+<ul class="qfate-legend">
+  {%- for st in ("ontime", "late", "prolonged", "waiting", "overdue") %}<li><i class="qs-{{ st }}"></i>{{ state_label(st) }}</li>{% endfor %}
+</ul>
+{%- endmacro %}
+
+{#- a question's state as a badge, for the MP page's "Ostatnio" list (the older fields: answered, late, overdue, prolonged) #}
 {% macro status(i) -%}
 {% if i.answered %}<span class="badge {{ 'warn' if i.late else 'adopted' }}">{{ _("odpowiedź po") }} {{ i.days }} {{ _("dn.") }}{% if i.late %} · {{ _("po terminie") }}{% endif %}</span>
 {%- elif i.overdue %}<span class="badge rejected">{{ _("brak odpowiedzi po terminie") }}</span>
@@ -8,28 +44,141 @@
 
 {% macro kind(k) -%}{{ _("interpelacja") if k == "int" else _("zapytanie") }}{%- endmacro %}
 
-{# `src`: where the whole list is, when there are more than the page shows #}
+{#- the deadline bar: days from sending, 0 to three times the deadline, a tick at the deadline, the dot where the
+    answer came or where the question stands today; and the same in words #}
+{% macro deadline(i) -%}
+{%- set limit = QUESTION_DEADLINE * 3 %}
+{%- set d = i.days if i.answered else i.waited %}
+{%- if d is not none %}
+<span class="qdl qs-{{ i.state }}" aria-hidden="true"><i class="qdl-run" style="width:{{ '%.1f' | format([d, limit] | min / limit * 100) }}%"></i><i class="qdl-tick"></i><i class="qdl-dot{% if d > limit %} over{% endif %}" style="left:{{ '%.1f' | format([d, limit] | min / limit * 100) }}%"></i></span>
+{%- endif %}
+<span class="qdl-words">
+{%- if i.answered %}{{ _("odpowiedź po") }} {{ i.days }} {{ i.days | plural(_("dniu"), _("dniach"), _("dniach")) }}{% if i.late_days %}, {{ i.late_days }} {{ i.late_days | plural(_("dzień"), _("dni"), _("dni")) }} {{ _("po terminie") }}{% endif %}
+{%- elif i.state == "prolonged" %}{{ _("termin przedłużony") }}{% if d is not none %}, {{ d }} {{ d | plural(_("dzień"), _("dni"), _("dni")) }} {{ _("od wysłania") }}{% endif %}
+{%- elif i.state == "overdue" %}{{ _("bez odpowiedzi") }}, {{ d - QUESTION_DEADLINE }} {{ (d - QUESTION_DEADLINE) | plural(_("dzień"), _("dni"), _("dni")) }} {{ _("po terminie") }}
+{%- else %}{{ _("czeka") }}{% if d is not none %} {{ d }} {{ d | plural(_("dzień"), _("dni"), _("dni")) }}, {{ _("termin") }} {{ i.due | date_pl }}{% endif %}{% endif -%}
+</span>
+{%- endmacro %}
+
+{#- who asked: the MPs' names, linked, with their club on the day #}
+{% macro authors(i) -%}
+{%- for mp in i["from"] %}{% set r = mp_by_id.get(mp) %}{% if r %}<a href="{{ root }}posel/{{ mp }}.html#interpelacje">{{ r.mp.firstLastName }}</a>{% else %}{{ mp }}{% endif %}{{ ", " if not loop.last }}{% endfor %}
+{%- if i.clubs %} <span class="muted">({% for c in i.clubs %}{{ _("niezrzeszeni") if c == "niez." else c | club_label }}{{ ", " if not loop.last }}{% endfor %})</span>{% endif %}
+{%- endmacro %}
+
+{#- a ready citation of the question (the card's "Cytuj") #}
+{% macro citation(i) -%}
+{%- for mp in i["from"] %}{% set r = mp_by_id.get(mp) %}{{ r.mp.firstLastName if r else mp }}{{ ", " if not loop.last }}{% endfor %}, {{ kind(i.kind) }} {{ _("nr") }} {{ i.num }} {{ _("do adresata") }}: {{ i.to | join(", ") }}, „{{ i.title }}”{% if i.date %}, {{ _("wysłana") if i.kind == "int" else _("wysłane") }} {{ i.date | date_pl }}{% endif %}{% if i.answer %}, {{ _("odpowiedź") }} {{ i.answer | date_pl }}{% endif %}. Sejm RP, {{ term_name }}, {{ i.web }}
+{%- endmacro %}
+
+{#- one question: a row that opens into its card, with a lasting link to it on the list of all questions #}
+{% macro row(i) -%}
+{%- set id = "i-" ~ i.kind ~ "-" ~ i.num %}
+<details class="q-row qs-{{ i.state }}" id="{{ id }}" data-text="{{ i.title }} {{ i.to | join(' ') }} {{ i.num }}">
+  <summary>
+    <span class="q-date">{{ i.date | date_pl if i.date else "" }}</span>
+    <span class="q-main"><span class="q-kind">{{ kind(i.kind) }} {{ i.num }}</span>
+      <span class="q-title" lang="pl">{{ i.title | replace("Interpelacja w sprawie ", "W sprawie ") | replace("Zapytanie w sprawie ", "W sprawie ") }}</span>
+      <span class="q-to" lang="pl">{% for n in i.to %}<span title="{{ n | cap }}">{{ n | short_recipient }}</span>{{ ", " if not loop.last }}{% endfor %}</span></span>
+    <span class="q-due">{{ deadline(i) }}</span>
+  </summary>
+  <div class="q-card">
+    <dl class="q-facts">
+      <dt>{{ _("Autor") if i["from"] | length < 2 else _("Autorzy") }}</dt><dd>{{ authors(i) }}</dd>
+      <dt>{{ _("Adresat") }}</dt><dd lang="pl">{{ i.to | map("cap") | join(", ") }}</dd>
+      {%- if i.received %}<dt>{{ _("Wpłynęło") }}</dt><dd>{{ i.received | date_pl }}</dd>{% endif %}
+      {%- if i.sent %}<dt>{{ _("Wysłane do adresata") }}</dt><dd>{{ i.sent | date_pl }}</dd>{% endif %}
+      {%- if i.due %}<dt>{{ _("Termin odpowiedzi") }}</dt><dd>{{ i.due | date_pl }} <span class="muted">({{ QUESTION_DEADLINE }} {{ _("dni") }})</span></dd>{% endif %}
+      {%- for x in i.replies | sort(attribute="date") %}
+      <dt>{{ _("Przedłużenie terminu") if x.prolongation else _("Odpowiedź") }}</dt><dd>{{ x.date | date_pl if x.date else "" }}{% if x["from"] %}, <span lang="pl">{{ x["from"] }}</span>{% endif %}</dd>
+      {%- endfor %}
+      <dt>{{ _("Stan") }}</dt><dd>{{ state_label(i.state) }}</dd>
+    </dl>
+    <div class="q-card-links"><a href="{{ i.web }}" target="_blank" rel="noopener">{{ _("Treść pytania i odpowiedzi na stronie Sejmu") }} →</a>
+      {{ cite(citation(i), (SITE_URL or site_root) ~ "interpelacje-lista.html#" ~ id) }}</div>
+  </div>
+</details>
+{%- endmacro %}
+
+{#- the words static/questions.js and static/questions-list.js need to draw rows as the template does #}
+{% macro question_labels() -%}
+{{- {
+  "int": _("interpelacja"), "zap": _("zapytanie"), "lang": lang, "failed": _("Nie udało się wczytać listy."),
+  "states": {"ontime": _("odpowiedź w terminie"), "late": _("odpowiedź po terminie"), "prolonged": _("termin przedłużony"),
+             "waiting": _("czeka, termin trwa"), "overdue": _("bez odpowiedzi po terminie")},
+  "answerAfter": _("odpowiedź po"), "dayIn": [_("dniu"), _("dniach"), _("dniach")], "day": [_("dzień"), _("dni"), _("dni")],
+  "late": _("po terminie"), "fromSent": _("od wysłania"), "noAnswer": _("bez odpowiedzi"), "waits": _("czeka"), "due": _("termin"),
+  "author": _("Autor"), "authors": _("Autorzy"), "to": _("Adresat"), "received": _("Wpłynęło"), "sent": _("Wysłane do adresata"),
+  "dueDay": _("Termin odpowiedzi"), "days": _("dni"), "prolongation": _("Przedłużenie terminu"), "answer": _("Odpowiedź"), "state": _("Stan"),
+  "web": _("Treść pytania i odpowiedzi na stronie Sejmu"), "cite": _("Cytuj"), "copy": _("Kopiuj przypis"), "copyLink": _("Kopiuj link"),
+  "note": _("Przypis"), "link": _("Stały link"),
+  "citeTo": _("do adresata"), "no": _("nr"), "sentF": _("wysłana"), "sentN": _("wysłane"), "answerOn": _("odpowiedź"),
+  "term": term_name, "noClub": _("niezrzeszeni"), "deadline": QUESTION_DEADLINE, "today": generated.date().isoformat(),
+  "list": (SITE_URL or site_root) ~ "interpelacje-lista.html", "root": root, "names": site_root ~ "dane/poslowie.json"
+} | tojson -}}
+{%- endmacro %}
+
+{#- the MP's questions: rows with a search box; `src`: where the whole list is, when there are more than the page shows #}
 {% macro list(items, src=none) %}
-{% if items | length > 15 %}<input type="search" class="list-search" data-filter="tbody tr" placeholder="{{ _('Szukaj w tytułach i adresatach…') }}" aria-label="{{ _('Szukaj') }}"> <span class="muted" data-filter-count></span>{% endif %}
-<div class="table-scroll"><table class="questions">
-  <thead><tr><th>{{ _("Data") }}</th><th>{{ _("Pytanie") }}</th><th>{{ _("Adresat") }}</th><th>{{ _("Odpowiedź") }}</th></tr></thead>
-  <tbody>
-  {% for i in (items[:QUESTIONS_SHOWN] if src else items) %}
-  <tr>
-    <td style="white-space:nowrap">{{ i.date | date_pl if i.date else "" }}</td>
-    <td><span class="muted">{{ kind(i.kind) }} {{ i.num }}</span><br>{% if i.web %}<a href="{{ i.web }}" target="_blank" rel="noopener" lang="pl">{{ i.title | replace("Interpelacja w sprawie ", "W sprawie ") | replace("Zapytanie w sprawie ", "W sprawie ") }}</a>{% else %}<span lang="pl">{{ i.title }}</span>{% endif %}</td>
-    <td lang="pl">{{ i.to | map("cap") | join(", ") }}</td>
-    <td>{{ status(i) }}</td>
-  </tr>
-  {% endfor %}
-  </tbody>
-</table></div>
+{% if items | length > 15 %}<input type="search" class="list-search" data-filter=".q-row" placeholder="{{ _('Szukaj w tytułach i adresatach…') }}" aria-label="{{ _('Szukaj') }}"> <span class="muted" data-filter-count></span>{% endif %}
+<div class="q-list" data-q-list>
+  {%- for i in (items[:QUESTIONS_SHOWN] if src else items) %}
+  {{ row(i) }}
+  {%- endfor %}
+</div>
 {% if src and items | length > QUESTIONS_SHOWN %}
-<p><button type="button" class="questions-more" data-src="{{ src }}" data-labels='{{ {
-  "int": _("interpelacja"), "zap": _("zapytanie"), "after": _("odpowiedź po"), "d": _("dn."), "late": _("po terminie"),
-  "overdue": _("brak odpowiedzi po terminie"), "prolonged": _("termin przedłużony"), "waiting": _("czeka na odpowiedź"),
-  "failed": _("Nie udało się wczytać listy."), "lang": lang } | tojson | forceescape }}'>{{ _("Pokaż wszystkie") }} ({{ items | length }})</button></p>
-<script src="{{ site_root }}static/questions.js?v={{ static_version('questions.js') }}" defer></script>
+<p><button type="button" class="questions-more" data-src="{{ src }}" data-labels='{{ question_labels() | forceescape }}'>{{ _("Pokaż wszystkie") }} ({{ items | length }})</button></p>
 {% endif %}
+<script src="{{ site_root }}static/actions.js?v={{ static_version('actions.js') }}" defer></script>
+<script src="{{ site_root }}static/questions.js?v={{ static_version('questions.js') }}" defer></script>
 {% endmacro %}
 
+{#- the tab "Interpelacje" on an MP's page (templates/mp.html) #}
+{% macro mp_tab(r) %}
+{% set qs = r.q_stats %}
+{% set Q = questions_summary %}
+<h2 class="tab-title">{{ _("Interpelacje i zapytania") }}</h2>
+{% if r.questions %}
+<div class="grid">
+  <div class="card stat"><b>{{ qs.int }}</b>{{ _("interpelacji") }}</div>
+  <div class="card stat"><b>{{ qs.zap }}</b>{{ _("zapytań poselskich") }}</div>
+  <div class="card stat"><b>{{ qs.sole }} / {{ r.questions | length - qs.sole }}</b>{{ _("złożonych samodzielnie / podpisanych z innymi posłami") }}</div>
+  <div class="card stat"><b class="v-Y">{{ (qs.answered / r.questions | length) | pct }}</b>{{ _("z odpowiedzią") }}</div>
+  {% if qs.median is not none %}<div class="card stat"><b>{{ qs.median }} {{ _("dni") }}</b>{{ _("typowy czas odpowiedzi (mediana)") }}</div>{% endif %}
+  <div class="card stat"><b>{{ qs.rank }}. <span class="muted" style="font-size:.75em;font-weight:400">{{ _("z") }} {{ Q.mps }}</span></b>{{ _("miejsce w Sejmie pod względem liczby pytań (mediana posła") }}: {{ Q.mp_median }})</div>
+</div>
+{#- against the whole Sejm: the MP's figures beside the chamber's #}
+<ul class="q-ref">
+  <li><span>{{ _("Pytania") }}</span><b>{{ r.questions | length }}</b><span class="muted">{{ _("typowy poseł") }}: {{ Q.mp_median }}</span></li>
+  <li><span>{{ _("Mediana czasu odpowiedzi") }}</span><b>{% if qs.median is not none %}{{ qs.median }} {{ _("dni") }}{% else %}—{% endif %}</b><span class="muted">{{ _("cały Sejm") }}: {{ Q.median }} {{ _("dni") }}</span></li>
+  <li><span>{{ _("Z odpowiedzią") }}</span><b>{{ (qs.answered / r.questions | length) | pct }}</b><span class="muted">{{ _("cały Sejm") }}: {{ (Q.answered / Q.total) | pct if Q.total else "—" }}</span></li>
+</ul>
+<div class="q-mp-cols">
+  <div class="q-mp-fate">
+    <h3>{{ _("Co się stało z pytaniami posła") }}</h3>
+    {{ fate_bar(qs.states) }}
+  </div>
+  <div class="q-mp-to">
+    <h3>{{ _("Do kogo pyta najczęściej") }}</h3>
+    {%- set top = qs.to[0][1] if qs.to else 1 %}
+    <ul class="q-tobars">
+      {%- for name, n in qs.to %}
+      <li><span class="q-glyph" aria-hidden="true"></span><span class="q-toname" title="{{ name | cap }}" lang="pl">{{ name | short_recipient }}</span>
+        <span class="q-tobar"><i style="width:{{ '%.1f' | format(n / top * 100) }}%"></i></span><b>{{ n }}</b></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</div>
+{% call actions() %}{{ follow(rss="kanal/pytania/posel/" ~ r.mp.id ~ ".xml", rss_label=_("Kanał RSS pytań posła")) }}<a href="{{ root }}interpelacje.html">{{ _("Jak odpowiadają ministrowie") }} →</a>{% endcall %}
+<h3>{{ _("Pytania posła") }} <span class="muted">({{ r.questions | length }})</span></h3>
+<p class="muted q-hint">{{ _("Pasek przy pytaniu to dni od wysłania do adresata: kreska to termin 21 dni, kropka to dzień odpowiedzi albo dziś.") }}</p>
+{{ list(r.questions, site_root ~ "dane/pytania/" ~ r.mp.id ~ ".json") }}
+{% else %}
+<div class="card">
+  <p style="margin:0"><strong>{{ _("Brak interpelacji i zapytań poselskich w tej kadencji.") }}</strong>
+  {{ _("Mediana posła to") }} {{ Q.mp_median }}; {{ _("bez żadnego pytania jest") }} {{ Q.none }} {{ _("z") }} {{ Q.mps }} {{ _("posłów.") }}
+  {% if not r.mp.active %}{{ _("Mandat wygasł przed końcem kadencji, więc porównanie z innymi posłami jest przybliżone.") }}{% endif %}</p>
+</div>
+<p class="muted"><a href="{{ root }}interpelacje.html">{{ _("Interpelacje i zapytania wszystkich posłów") }} →</a></p>
+{% endif %}
+{% endmacro %}

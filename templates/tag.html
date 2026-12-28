@@ -1,10 +1,33 @@
 {% extends "base.html" %}
 {% from "_macros.html" import result_badge, counts, author_label, crumbs, nil %}
+{% from "_topics.html" import follow_button, name with context %}
+{# A bill's topic (temat/<slug>.html): its projects and votes; the dział it belongs to leads to that dział's page,
+   and the dział's other topics are the page's axis. #}
+{%- set mine = tag_interests.get(t.tag, []) %}
+{%- set groups = interest_list | selectattr("id", "in", mine) | list %}
+{%- set g = groups[0] if groups else none %}
+{%- set dates = (t.bills | map(attribute="last") | select | list) + (t.votes | map(attribute="date") | select | list) %}
 {% block title %}{{ t.tag }} · {{ _("temat") }}{% endblock %}
 {% block description %}{{ _("Projekty i głosowania na temat") }}: {{ t.tag }}.{% endblock %}
+{% block axis %}
+{% if g %}
+<h2 class="taxis-h">{{ _("W dziale") }} {{ name(g) }}</h2>
+<ol class="taxis">
+  {%- for x in g.tags %}
+  <li{% if x.slug == t.slug %} aria-current="true"{% endif %}><a href="{{ root }}temat/{{ x.slug }}.html" lang="pl">{{ x.tag }}</a> <span class="muted">{{ x.n }}</span></li>
+  {%- endfor %}
+</ol>
+{% endif %}
+{% endblock %}
 {% block content %}
-{{ crumbs(root, [(root ~ "tematy.html", _("Tematy"))], t.tag, "pl") }}
+{{ crumbs(root, [(root ~ "tematy.html", _("Tematy"))] + ([(root ~ "dzial/" ~ g.id ~ ".html", name(g))] if g else []), t.tag, "pl") }}
 <h1 lang="pl">{{ t.tag }}</h1>
+<p class="tlead">{{ t.bills | length }} {{ (t.bills | length) | plural(_("projekt"), _("projekty"), _("projektów")) }}
+  {{ _("i") }} {{ t.votes | length }} {{ (t.votes | length) | plural(_("głosowanie oznaczone osobno"), _("głosowania oznaczone osobno"), _("głosowań oznaczonych osobno")) }}
+  {%- if dates %}; {{ _("ostatnio") }} {{ (dates | max)[:10] | date_pl }}{% endif %}.
+  {%- if groups %} {{ _("Dział") if groups | length == 1 else _("Działy") }}:
+  {% for x in groups %}<a href="{{ root }}dzial/{{ x.id }}.html">{{ name(x) }}</a>{{ ", " if not loop.last }}{% endfor %}.{% else %} {{ _("Ten temat nie należy do żadnego działu do obserwowania.") }}{% endif %}</p>
+{% if groups %}<p class="tactions">{% for x in groups %}{{ follow_button(x) }} {% endfor %}</p>{% endif %}
 {% if t.bills %}
 <h2>{{ _("Projekty") }} ({{ t.bills | length }})</h2>
 <div class="table-scroll"><table>
@@ -32,4 +55,5 @@
   {% endfor %}
 </tbody></table></div>
 {% endif %}
+{% if groups %}<script src="{{ site_root }}static/topics.js?v={{ static_version('topics.js') }}" defer></script>{% endif %}
 {% endblock %}

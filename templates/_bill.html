@@ -1,0 +1,183 @@
+{# Parts of the bill pages in the new look (December 2026 series sejmomat-ustawa-ux, ux/wybory/): the road as a
+   vertical axis with the other roads as tiles beside each stop, votes as rows with our short names and bars, the
+   Senate's amendments with their fate in words, an amendment's change shown by its size (sejmomat/diffscope.py),
+   the list's five dots. Styles: the "Ustawa" section of static/style.css. Import with context. #}
+{% from "_frame.html" import result_bar, vote_figure %}
+{% from "_macros.html" import print_link, club_names, club_logo, club_link %}
+{% import "_amend.html" as amend with context %}
+
+{#- the list's five dots (road.DOTS): done up to the bill's group, the group lit while the bill is there #}
+{% macro dots(r) -%}
+{%- if r %}
+<span class="bl-dots{% if r.state == 'stopped' %} stopped{% elif r.state == 'done' %} done{% endif %}" role="img"
+  aria-label="{{ _('Etap') }}: {{ _(r.label) }}">
+  {%- for name in road_dots %}<i class="{{ 'd' if loop.index0 < r.group or (loop.index0 == r.group and r.state == 'done') else 'c' if loop.index0 == r.group else '' }}" title="{{ _(name) }}"></i>{% endfor -%}
+</span>
+{%- endif %}
+{%- endmacro %}
+
+{#- where the bill is, as a label: "U Prezydenta od 21 grudnia 2026" and the deadline #}
+{% macro status(r) -%}
+{%- if r %}
+<p class="bl-status"><span class="bl-now {{ r.state }}">{{ _(r.label) }}{% if r.state == "open" %} {{ _("od") }} {% endif %} {{ r.date | date_pl }}</span>
+  {%- if r.deadline %} <span class="muted">{{ _("termin podpisu") }}: {{ r.deadline | date_pl }}</span>{% endif %}</p>
+{%- endif %}
+{%- endmacro %}
+
+{#- the Senate's amendments as squares: adopted filled, rejected hollow (outcome_class reads the vote right: "za" rejects) #}
+{% macro senate_squares(vs) -%}
+<span class="bl-sq" aria-hidden="true">{% for v in vs %}<i class="{{ v.outcome_class }}" title="{{ v.topic | short_name(true) }}: {{ _(v.outcome) }}"></i>{% endfor %}</span>
+{%- endmacro %}
+
+{#- one vote in a stop: the short name, a small bar with the tick, the result #}
+{% macro stop_vote(v) -%}
+<p class="bl-sv"><a href="{{ vote_url(v, root) }}">{{ v.topic | short_name(v.senate) }}</a> {{ result_bar(v, mini=true) }}
+  <span class="v-{{ 'Y' if v.outcome_class == 'adopted' else 'N' }}">{{ _(v.outcome) }}</span>
+  <span class="muted">{{ v.yes }} {{ _("za") }}, {{ v.no }} {{ _("przeciw") }}</span></p>
+{%- endmacro %}
+
+{#- the road: a stop a row, the date, the dot on the line, what happened with its prints, meetings and votes, and
+    beside it the other roads the law allows there, the one this bill took marked #}
+{% macro road(b) -%}
+{%- set r = b.road %}
+<ol class="bl-road">
+{%- for s in r.stops %}
+  {%- set now = r.now == loop.index0 %}
+  <li class="bl-stop{% if now %} now{% endif %}{% if s.roads %} has-roads{% endif %}" id="droga-{{ loop.index }}">
+    <span class="bl-when">{{ s.date | date_pl }}</span>
+    <i class="bl-dot" aria-hidden="true"></i>
+    <div class="bl-what">
+      <b>{{ _(s.label) }}</b>{% if s.decision %}<span class="bl-dec">{{ _(s.decision) }}</span>{% endif %}
+      {%- if s.prints %}
+      <p class="bl-prints">{% for p in s.prints %}<span class="bl-pr" title="{{ p.title }}">{{ print_link(p.num, root, printed, none, _("druk nr") ~ " " ~ p.num) }}</span>{% endfor %}</p>
+      {%- endif %}
+      {%- for code, m in s.meetings %}
+      <p class="bl-meet"><a href="#posiedzenie-{{ m.num }}" lang="pl">{{ committee_short.get(code, committee_names.get(code, code)) if committee_short is defined else committee_names.get(code, code) }}</a>,
+        {{ m.date | date_pl }}{% if m.start %}, {{ m.start[11:16] }}{% if m.end %}–{{ m.end[11:16] }}{% endif %}{% endif %}
+        {%- if (m.video or m.stream) and m.status == "FINISHED" %} · <a href="{{ m.video or ('#posiedzenie-' ~ m.num) }}"{% if m.video %} target="_blank" rel="noopener"{% endif %}>{{ _("nagranie") }}</a>{% endif %}</p>
+      {%- endfor %}
+      {%- set amend = s.votes | selectattr("amendments") | rejectattr("senate") | list %}
+      {%- set senate = s.votes | selectattr("amendments") | selectattr("senate") | list %}
+      {%- set rest = s.votes | rejectattr("amendments") | list %}
+      {%- for v in rest %}{{ stop_vote(v) }}{% endfor %}
+      {%- if amend %}
+      {%- set ok = amend | selectattr("outcome_class", "equalto", "adopted") | list | length %}
+      <p class="bl-sv muted"><a href="#glosowania">{{ amend | length }} {{ amend | length | plural(_("głosowanie nad poprawkami"), _("głosowania nad poprawkami"), _("głosowań nad poprawkami")) }}</a>:
+        {{ ok }} {{ _("przyjęte") }}, {{ amend | length - ok }} {{ _("odrzucone") }}</p>
+      {%- endif %}
+      {%- if senate %}
+      {%- set ok = senate | selectattr("outcome_class", "equalto", "adopted") | list | length %}
+      <p class="bl-sv">{{ senate_squares(senate) }} <a href="#poprawki-senatu">{{ _("poprawki Senatu") }}</a>: {{ _("Sejm przyjął") }} {{ ok }}, {{ _("odrzucił") }} {{ senate | length - ok }}</p>
+      {%- endif %}
+      {%- if now and r.deadline %}<p class="bl-sv">{{ _("czeka na podpis; termin") }}: <b>{{ r.deadline | date_pl }}</b></p>{% endif %}
+    </div>
+    {%- if s.roads %}
+    <ul class="bl-alt" aria-label="{{ _('Możliwe drogi na tym etapie') }}">
+      {%- for key, label, why in s.roads.options %}
+      <li class="{{ 'taken' if s.roads.taken == key else 'open' if not s.roads.taken else 'other' }}"><b>{{ _(label) }}</b>
+        {%- if s.roads.taken == key %} <em>{{ _("tędy poszła") }}</em>{% endif %}<span>{{ _(why) }}</span></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </li>
+{%- endfor %}
+</ol>
+{%- endmacro %}
+
+{#- what an amendment changes, under its row: the comparison by size, else its own word diff, and its text folded #}
+{% macro amendment_body(v) -%}
+{%- for a in v.amendments %}{% set it = a.item %}
+{%- if it %}
+<div class="bl-am">
+  {%- if v.amendments | length > 1 %}<p class="df-h">{{ _(KIND_LABEL[a.kind]) }} {{ _("nr") }} {{ a.number }}</p>{% endif %}
+  {%- if it.bill_diff %}
+  {{ amend.viewer(it.bill_diff, "w" ~ v.sitting ~ "-" ~ v.votingNumber ~ "-" ~ loop.index, root, printed, page=(root ~ "poprawka/" ~ a.source ~ "-" ~ anchor(a.kind, a.number) ~ ".html") if a.source else none) }}
+  {%- else %}
+  {%- for c in it.changes %}<div class="diff" lang="pl"><span class="where">{{ c.where or _("zmiana") }}</span>{{ c.html | safe }}</div>{% endfor %}
+  {%- endif %}
+  <details class="df-more"><summary>{{ _("Treść poprawki") }}</summary><p class="bl-amtext" lang="pl">{{ it.text }}</p></details>
+</div>
+{%- endif %}
+{%- endfor %}
+<p class="bl-amlink"><a href="{{ vote_url(v, root) }}">{{ _("Strona głosowania: kluby i posłowie") }} →</a></p>
+{%- endmacro %}
+
+{#- the votes of one day: a row each with the short name, who proposed it and the committee's advice, the bar with
+    the tick at the votes needed, the result and the counts; an amendment's row opens into its change #}
+{% macro vote_rows(vs) -%}
+<div class="bl-votes">
+  <div class="bl-vh" aria-hidden="true"><span>{{ _("Głosowanie") }}</span><span>{{ _("Zgłaszający") }}</span><span>{{ _("Wynik; kreska: potrzebne głosy") }}</span><span>{{ _("za / wstrz. / przeciw") }}</span></div>
+  {%- for v in vs %}
+  {%- set a = v.amendments[0] if v.amendments else none %}
+  {%- set rec = a.item.recommendation if a and a.item else none %}
+  {%- set row %}
+    <span class="bl-vn"><a href="{{ vote_url(v, root) }}">{{ v.topic | short_name(v.senate) }}</a></span>
+    <span class="bl-vp">{% if v.proposer and v.proposer.clubs %}{{ club_names(v.proposer.clubs | sort, root, link=false) }}{% elif v.proposer %}{{ v.proposer.label | who }}{% endif %}
+      {%- if rec %}<em>{{ _("komisja") }}: {{ _(rec) }}</em>{% endif %}</span>
+    <span class="bl-vb">{{ result_bar(v, mini=true) }}<b class="v-{{ 'Y' if v.outcome_class == 'adopted' else 'N' }}">{{ _(v.outcome) | lower_first }}</b>
+      {%- if v.against_rec %} <span class="badge warn">{{ _("wbrew komisji") }}</span>{% endif %}</span>
+    <span class="bl-vc counts"><span class="y">{{ v.yes }}</span> / <span class="a">{{ v.abstain }}</span> / <span class="n">{{ v.no }}</span></span>
+  {%- endset %}
+  {%- if v.amendments %}
+  <details class="bl-v" id="g-{{ v.sitting }}-{{ v.votingNumber }}"><summary>{{ row }}</summary>{{ amendment_body(v) }}</details>
+  {%- else %}
+  <div class="bl-v" id="g-{{ v.sitting }}-{{ v.votingNumber }}"><div class="bl-vrow">{{ row }}</div></div>
+  {%- endif %}
+  {%- endfor %}
+</div>
+{%- endmacro %}
+
+{#- the Senate's amendments: on top what "za" means here, each amendment's fate in words, "268 za odrzuceniem,
+    potrzeba 212", its bar with the tick, the change by size when opened #}
+{% macro senate_block(vs) -%}
+{%- set ok = vs | selectattr("outcome_class", "equalto", "adopted") | list | length %}
+<p class="bl-sen-intro">{{ _("Przy poprawkach Senatu Sejm głosuje nad ich odrzuceniem: głos „za” to głos przeciw poprawce. Do odrzucenia trzeba bezwzględnej większości; gdy jej zabraknie, poprawka wchodzi do ustawy.") }}
+  <b>{{ _("Sejm przyjął") }} {{ ok }} {{ _("z") }} {{ vs | length }}.</b></p>
+<div class="bl-sen">
+  {%- for v in vs %}
+  {%- set a = v.amendments[0] %}
+  {%- set rec = a.item.recommendation if a and a.item else none %}
+  <details class="bl-v bl-senv" id="g-{{ v.sitting }}-{{ v.votingNumber }}">
+    <summary>
+      <span class="bl-vn"><a href="{{ vote_url(v, root) }}">{{ v.topic | short_name(false) }}</a>
+        {%- if a.item %}<em lang="pl">{{ a.item.text | truncate(110) }}</em>{% endif %}</span>
+      <span class="bl-fate"><span class="badge {{ v.outcome_class }}">{{ _(v.outcome) }}</span>
+        <span class="bl-why">{{ v.yes }} {{ _("za odrzuceniem") }}, {{ _("potrzeba") }} {{ v.majorityVotes }}{% if rec %}; {{ _("komisja") }}: {{ _(rec) }}{% endif %}</span>
+        {{ result_bar(v, mini=true) }}</span>
+    </summary>
+    {{ amendment_body(v) }}
+  </details>
+  {%- endfor %}
+</div>
+{%- endmacro %}
+
+{#- the clubs' speeches in the debates, in the site's club order, a bar each in the club's colour #}
+{% macro speech_bars(sp) -%}
+{%- set top = (sp.ordered | map(attribute=1) | list + [sp.others]) | max %}
+<div class="bl-sp">
+  {%- for club, n in sp.ordered %}
+  <div class="bl-spr" style="--kc:var(--c-{{ club_colour_key(club) }})">{{ club_link(club, root, frag="#wystapienia") }}<span class="bl-spb"><i style="width:{{ '%.1f' | format(n / top * 100) }}%"></i></span><b>{{ n }}</b></div>
+  {%- endfor %}
+  {%- if sp.others %}
+  <div class="bl-spr bl-spo"><span>{{ _("osoby spoza Sejmu (rząd, goście)") }}</span><span class="bl-spb"><i style="width:{{ '%.1f' | format(sp.others / top * 100) }}%"></i></span><b>{{ sp.others }}</b></div>
+  {%- endif %}
+</div>
+{%- endmacro %}
+
+{#- whose amendments the Sejm adopts: a row per proposer, clubs in the site's club order (club_rows), then the Senate,
+    the rest; each row the same size, the share adopted as a bar, "%" and "N z M". `here`: a proposer to mark. #}
+{% macro effectiveness(proposers, here=none) -%}
+{%- set by = {} %}{% for p in proposers %}{% if p.voted >= 3 or p.adopted %}{% set _x = by.update({p.name: p}) %}{% endif %}{% endfor %}
+{%- set order = club_rows | map(attribute="id") | select("in", by) | list %}
+{%- set rest = proposers | map(attribute="name") | select("in", by) | reject("in", order) | list %}
+<div class="am-eff">
+  {%- for name in order + rest %}{% set p = by[name] %}
+  <a class="am-effr{% if here == name %} on{% endif %}" href="{{ root }}poprawki/{{ club_slug(name) }}.html" style="--kc:var(--c-{{ club_colour_key(name) }}, var(--muted))">
+    <span class="am-effn">{% if name in club_pages %}{{ club_logo(name, root) }}{% endif %}{{ name | who }}</span>
+    <span class="am-effb" aria-hidden="true"><i style="width:{{ '%.1f' | format(p.adopted / p.voted * 100) }}%"></i></span>
+    <b>{{ (p.adopted / p.voted) | pct }}</b><span class="muted">{{ p.adopted }} {{ _("z") }} {{ p.voted }}</span>
+  </a>
+  {%- endfor %}
+</div>
+<p class="note">{{ _("Odsetek przyjętych spośród poprawek i wniosków mniejszości, nad którymi Sejm głosował; wspólne poprawki kilku klubów liczą się każdemu z nich. Kluby w stałej kolejności, nie według wyniku. Źródło: głosowania Sejmu i druki ze sprawozdaniami komisji.") }}</p>
+{%- endmacro %}

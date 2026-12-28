@@ -52,6 +52,10 @@ COLOURS = {
              "Demokracja": "#79acc4", "Republikanie": "#5a86d8", "Konfederacja_KP": "#a99cf0", "Kukiz15": "#9a9a9a",
              "other": "#7d7d7d"},
 }
+# The order every list of clubs follows, the same on every page (the order of COLOURS above): a club's earlier id
+# right after the club it became, clubs not listed after these, independents last. Not a ranking.
+ORDER = tuple(c for c in COLOURS["light"] if c != "other")
+
 # Ids that take another club's colour: a club's earlier id, and the provisional ids of the first sitting day
 # (model.merge_opening_ids).
 SAME_COLOUR = {"Polska2050-TD": "Polska2050", "PSL": "PSL-TD", "Nowa_Lewica": "Lewica"}
@@ -91,6 +95,12 @@ def side(club):
     if not club or club in NO_CLUB:
         return None
     return "coalition" if club in COALITION else "opposition"
+
+
+def order(club):
+    """The sort key of ORDER: sorted(ids, key=order) lists clubs as every page does."""
+    base = SAME_COLOUR.get(club, club)
+    return (club in NO_CLUB, ORDER.index(base) if base in ORDER else len(ORDER), base != club, club)
 
 
 def colour_key(club):
@@ -148,7 +158,7 @@ def css():
 
 
 def js():
-    data = {"INDEPENDENT": INDEPENDENT, "NO_CLUB": sorted(NO_CLUB), "COALITION": list(COALITION),
+    data = {"INDEPENDENT": INDEPENDENT, "NO_CLUB": sorted(NO_CLUB), "COALITION": list(COALITION), "ORDER": list(ORDER),
             "LABEL": LABEL, "SHORT": SHORT, "COLOURS": COLOURS, "SAME_COLOUR": SAME_COLOUR,
             "LOGOS": LOGOS}
     body = json.dumps(data, ensure_ascii=False, indent=2)
@@ -167,6 +177,13 @@ def js():
   // the id whose colour a club takes ("other" if none), and its CSS variable
   C.colourKey = (club) => {{ const c = C.SAME_COLOUR[club] || club; return c in C.COLOURS.light ? c : "other"; }};
   C.colourVar = (club) => `var(--c-${{C.colourKey(club)}})`;
+  // the sort key of ORDER, as sejmomat/clubs.py order(): [...ids].sort((a, b) => C.compare(a, b))
+  C.compare = (a, b) => {{
+    const key = (c) => {{ const base = C.SAME_COLOUR[c] || c, i = C.ORDER.indexOf(base);
+      return [C.NO_CLUB.includes(c) ? 1 : 0, i < 0 ? C.ORDER.length : i, base === c ? 0 : 1]; }};
+    const x = key(a), y = key(b);
+    return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || (a < b ? -1 : a > b ? 1 : 0);
+  }};
   // a club's logo as a path under static/ ("logos/KO.svg"), or null; ids in SAME_COLOUR use their club's
   C.logo = (club) => {{ const n = C.LOGOS[club] || C.LOGOS[C.SAME_COLOUR[club]]; return n ? `logos/${{n.file}}` : null; }};
   // its classes: "club-logo", plus "tile-dark" / "tile-light" for a theme whose page it needs a tile on

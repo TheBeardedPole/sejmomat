@@ -670,8 +670,12 @@ _LABEL_KINDS = [
     (re.compile(r"\d+[a-z]*\.(?=\s)"), 1), (re.compile(r"\d+[a-z]*\)"), 2),
     (re.compile(r"[a-z]{1,2}\)"), 3), (re.compile(r"[–-](?=\s)"), 4),
 ]
+_LABEL_AHEAD = r"(?=(?:Art\.\s*\d+[a-z]*\.|§\s*\d+[a-z]*\.|\d+[a-z]*\.\s|\d+[a-z]*\)|[a-z]{1,2}\)|[–-]\s))"
+# A new unit starts after punctuation, after a conjunction that closes a list item ("..., albo\nb) ..." reaches us
+# with its line break collapsed), and before the common tail of a list ("– przy czym ...").
 _SPLIT_RE = re.compile(
-    r"(?<=[;:,.])\s+(?=(?:Art\.\s*\d+[a-z]*\.|§\s*\d+[a-z]*\.|\d+[a-z]*\.\s|\d+[a-z]*\)|[a-z]{1,2}\)|[–-]\s))"
+    rf"(?:(?<=[;:,.])|(?<=\salbo)|(?<=\slub)|(?<=\soraz))\s+{_LABEL_AHEAD}"
+    r"|(?<=[^\s;:,.–-])\s+(?=[–-]\s(?:przy czym|chyba że|z wyjątkiem)\b)"
 )
 
 
@@ -804,6 +808,28 @@ def _around(articles, path, body_rows, include_target=False, anchor=None):
     return rows
 
 
+FAR = 6   # one-liners kept beyond the context, each side (static/amend.js unfolds them three at a time)
+
+
+def _far(articles, path):
+    """[[depth, one-liner]] of the units around the one at `path` beyond what its rows show: its siblings beyond
+    CONTEXT and, one level up, the siblings of its parent (ust. 1-4 around ust. 5): the nearest FAR each side. The
+    reader unfolds them (static/amend.js)."""
+    up, down = [], []
+    for level in range(len(path), 0, -1):
+        sibs, _ = _siblings(articles, path[:level])
+        idx = next((i for i, u in enumerate(sibs) if u.kind == path[level - 1][0] and u.label == path[level - 1][1]), None)
+        if idx is None:
+            break
+        skip = CONTEXT if level == len(path) else 0
+        depth = 0 if level == 1 else 1
+        up = [[depth, _norm(u.summary(140))] for u in sibs[max(0, idx - skip - FAR): max(0, idx - skip)]] + up
+        down = down + [[depth, _norm(u.summary(140))] for u in sibs[idx + 1 + skip: idx + 1 + skip + FAR]]
+        if level == 1 or len(up) >= FAR and len(down) >= FAR:
+            break
+    return up[-FAR:], down[:FAR]
+
+
 def rows_html(rows):
     return "".join(
         f'<div class="r r-{r["state"]}" style="--d:{r["depth"]}">{r["html"]}</div>' for r in rows
@@ -870,8 +896,11 @@ def compare(articles, op):
             rows = [{"depth": 0, "state": "parent", "html": escape(nested_parent.summary(160))}] + body
         else:
             rows = _around(articles, path, body)
+    up, down = _far(articles, path) if articles and found and not nested and path else ([], [])
+    first = (toks or path or [("", "")])[0]
     return {"where": where, "op": op["op"], "rows": rows, "html": rows_html(rows), "found": found,
-            "pending": not found and bool(op.get("pending"))}
+            "pending": not found and bool(op.get("pending")), "art": first[1] if first[0] == "art" else "",
+            "up": up, "down": down}
 
 
 def changes_against(articles, text):
@@ -879,7 +908,7 @@ def changes_against(articles, text):
     out = []
     for label, ctx, own in instructions(normalize_quotes(text or "").split("\n")):
         for op in interpret(ctx, own):
-            out.append({"label": label, **compare(articles, op)})
+            out.append({"label": label, "instr": f"{ctx} {own}".strip(), **compare(articles, op)})
     return out
 
 

@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "_section_nav.html" import section_nav with context %}
 {% from "_macros.html" import crumbs %}
+{% from "_cards.html" import live_box with context %}
 {% block title %}{{ _("Harmonogram transmisji") }}{% endblock %}
 {% block description %}{{ _("Transmisje z Sejmu dziś i w najbliższych dniach: obrady, komisje, podkomisje, zespoły parlamentarne i konferencje, z porządkiem i salą.") }}{% endblock %}
 {% block content %}
@@ -10,6 +11,41 @@
 <h1>{{ _("Harmonogram transmisji") }}</h1>
 {{ section_nav("sittings", "transmisje.html") }}
 <p class="tagline">{{ _("Dziś i w najbliższych dniach: obrady Sejmu, komisje, podkomisje, zespoły parlamentarne i konferencje.") }}</p>
+
+{#- the sitting live (picture and hall side by side, the day's votes), or between sittings its last day again #}
+{{ live_box(replay=true) }}
+
+{#- between sittings (series sejmomat-na-zywo-ux "między"): the next sitting with a countdown, the calendar and the feed,
+    the sittings planned in the Sejm's calendar for the next three months, the nearest with its agenda marked #}
+{%- set u = upcoming %}
+{%- set ahead = ([u] if u and not u.under_way else []) + (planned | selectattr("dates.0", "le", (generated + timedelta(days=100)).isoformat()[:10]) | list) %}
+{%- if ahead %}
+<section class="card tx-next" aria-labelledby="tx-next-h">
+  <div class="tx-next-head">
+    <div>
+      <p class="k">{{ _("Następne obrady") }}</p>
+      <h2 id="tx-next-h">{% if ahead[0].number %}{{ sitting_name(ahead[0].number) }}{% else %}{{ _("Posiedzenie Sejmu") }}{% endif %}
+        <span class="muted h-sub">{{ ahead[0].dates[0] | date_range(ahead[0].dates[-1]) }}</span></h2>
+      <p><b>{{ ahead[0].dates[0] | weekday }}, {{ ahead[0].dates[0] | date_pl }}</b>
+        <span class="muted" data-countdown="{{ ahead[0].dates[0] }}" data-labels="{{ {"today": _("dziś"), "tomorrow": _("jutro"), "days": [_("za {n} dzień"), _("za {n} dni"), _("za {n} dni")]} | tojson | forceescape }}"></span></p>
+    </div>
+    <p class="feed-btns">
+      <a class="btn2" href="{{ site_root }}kalendarz/posiedzenia.ics" download="posiedzenia-sejmu.ics">{{ _("Dodaj do kalendarza") }}</a>
+      <a class="btn2" href="{{ site_root }}kanal/posiedzenia.xml">{{ _("Kanał RSS") }}</a>
+    </p>
+  </div>
+  <h3>{{ _("Planowane posiedzenia") }}</h3>
+  <ol class="tx-planned">
+    {%- for s in ahead %}
+    <li{% if s is sameas u %} class="has-agenda"{% endif %}><span class="tx-pd">{{ s.dates[0] | date_range(s.dates[-1]) }}</span>
+      <span>{% if s.number %}{{ sitting_name(s.number) }}{% else %}{{ _("Posiedzenie Sejmu") }}{% endif %}
+      {%- if s is sameas u %} · <a href="{{ root }}nadchodzace-posiedzenie.html">{{ _("porządek obrad") }}</a>{% if timetable_days %} · <a href="{{ root }}harmonogram-obrad.html">{{ _("harmonogram") }}</a>{% endif %}{% else %} <span class="muted">· {{ _("porządek obrad jeszcze nieznany") }}</span>{% endif %}</span></li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif %}
+
+<h2 class="tx-sched-h">{{ _("Harmonogram transmisji") }}</h2>
 
 <section id="harmonogram" class="schedule" aria-live="polite"
   data-api="https://api.sejm.gov.pl/sejm/term{{ TERM }}/videos"
@@ -37,7 +73,10 @@
                    "error": _("Nie udało się pobrać harmonogramu z API Sejmu."), "retry": _("Spróbuj ponownie"),
                    "src": _("Źródło: API Sejmu RP (transmisje), sprawdzono {when} · czas polski. Harmonogram może się zmieniać."),
                    "count1": _("1 transmisja"), "countFew": _("{n} transmisje"), "countMany": _("{n} transmisji"),
-                   "loading": _("Wczytujemy harmonogram…")} | tojson | forceescape }}">
+                   "loading": _("Wczytujemy harmonogram…"),
+                   "lanes": {"plenary": _("Obrady"), "committees": _("Komisje"), "teams": _("Zespoły"), "conferences": _("Konferencje")},
+                   "axisLabel": _("Transmisje dnia na osi godzin"), "axisNow": _("teraz"),
+                   "axisHint": _("Wskaż pasek, aby zobaczyć, co to za transmisja.")} | tojson | forceescape }}">
   <p class="muted js-only">{{ _("Wczytujemy harmonogram…") }}</p>
   <noscript><p>{{ _("Harmonogram wczytuje się z API Sejmu i wymaga JavaScriptu.") }}
     <a href="https://www.sejm.gov.pl/Sejm{{ TERM }}.nsf/transmisje.xsp" target="_blank" rel="noopener">{{ _("Transmisje na stronie Sejmu") }} ↗</a></p></noscript>

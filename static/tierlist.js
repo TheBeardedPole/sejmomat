@@ -140,7 +140,7 @@
   };
   const drawBoard = () => {
     $(".tl-board").replaceChildren(...state.tiers.map((t, k) => {
-      const zone = h("div", { className: "tl-zone", tabIndex: 0 }, t.ids.map((id) => tile(byId.get(id))));
+      const zone = h("div", { className: "tl-zone", tabIndex: 0, role: "group" }, t.ids.map((id) => tile(byId.get(id))));
       zone.dataset.tier = t.id;
       zone.setAttribute("aria-label", fmt(L.moveTo, { tier: t.label || "…" }));
       const label = h("input", { type: "text", className: "tl-label", value: t.label, maxLength: 24, ariaLabel: L.rename,

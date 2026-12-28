@@ -54,6 +54,17 @@ def test_layers():
     assert geo.layers([]) == []
 
 
+def test_club_layer():
+    dominant = {1: {"key": "KO", "name": "KO", "n": 5, "of": 12}, 2: {"key": "PiS", "name": "PiS", "n": 3, "of": 8},
+                3: {"key": "KO", "name": "KO", "n": 9, "of": 20}}
+    layers = {l["key"]: l for l in geo.layers(_districts(), dominant)}
+    assert list(layers) == ["lista", "frekwencja", "mandaty", "na-mandat", "klub"]
+    club = layers["klub"]
+    assert club["fill"] == {1: "var(--c-KO)", 2: "var(--c-PiS)", 3: "var(--c-KO)"}
+    assert [(k["name"], k["count"]) for k in club["legend"]] == [("KO", 2), ("PiS", 1)]
+    assert all(l["short"] for l in layers.values())   # every measure has its button label
+
+
 def test_quantile_steps():
     # one value far from the rest still leaves the others spread over the colours
     values = list(range(10)) + [1000]

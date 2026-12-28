@@ -27,7 +27,7 @@ from datetime import date, timedelta
 from . import places, professions, schools
 from .config import DATA, TERM
 from .clubs import short as club_short
-from .i18n import N_
+from .i18n import N_, polish_key
 
 PATH = DATA / "interests.json"
 DAYS = 30            # events shown: the last 30 days
@@ -114,7 +114,9 @@ def events(spec, bills, by_id, procs, upcoming, today):
                         "url": f"glosowanie/{v['sitting']}-{v['votingNumber']}.html", "bill": root in bills,
                         "s": v.get("outcome") or "", "o": v.get("outcome_class") or "", "m": m,
                         "p": v["sitting"], "n": v["votingNumber"], "mo": v["motion"][0],
-                        "c": [v.get("yes", 0), v.get("no", 0), v.get("abstain", 0)], "a": [n, adopted]})
+                        "c": [v.get("yes", 0), v.get("no", 0), v.get("abstain", 0)], "a": [n, adopted],
+                        # the rest of the bar: those who did not vote, and the votes "za" the vote needed
+                        "x": v.get("notParticipating", 0), "mv": v.get("majorityVotes", 0)})
     for (root, sitting), (n, adopted, day, first) in amended.items():
         if m := matches(root):
             url = f"ustawa/{root}.html#poprawki" if root in bills else f"glosowanie/{sitting}-{first['votingNumber']}.html"
@@ -311,3 +313,196 @@ def hall(ctx, committees, spec=None, today=None):
                          if r["mp"].get("districtNum") and r["mp"].get("voivodeship")},
         "active": {iid: {x["id"]: x["score"] for x in rows} for iid, rows in scored.items()},
     }
+
+
+# ---- the topics' own pages (tematy.html in sections, dzial/<id>.html), their feeds and calendars
+# (series ux/wybory/sejmomat-tematy-ux.json). The interests above are the "działy": a reader follows
+# one, and each gathers the bills' topics (data/tags.json) it lists.
+
+# the steps that settle a bill, beside the votes on it as a whole: what "Tylko rozstrzygnięcia" keeps
+# (the same as static/home.js IMPORTANT_STAGES, which the home page weighs its highlights by)
+DECISIVE_STAGES = {
+    "Uchwalono", "Odrzucono", "Prezydent podpisał ustawę", "Wniosek Prezydenta (weto)",
+    "Prezydent skierował ustawę do Trybunału Konstytucyjnego", "nie uchwalona ponownie po wecie Prezydenta",
+}
+EXAMPLES = 3          # bills' topics shown under a dział in the survey
+RECENT_BILLS = 6      # bills on a dział's page
+
+
+def decisive(e):
+    """A vote on a bill as a whole, or a stage that settles it (static/topics.js decisive)."""
+    return e["k"] == "vote" or (e["k"] == "stage" and e["s"] in DECISIVE_STAGES)
+
+
+def listing(spec, tag_rows):
+    """The interests for the pages and the survey: id, names, the bills' topics with a page in each
+    ([{"tag", "slug", "n"}], by name), those without a page yet, and as examples the EXAMPLES with the
+    most bills and votes."""
+    by_tag = {t["tag"]: t for t in tag_rows}
+    out = []
+    for i in spec:
+        rows = sorted((by_tag[t] for t in i["tags"] if t in by_tag), key=lambda t: (-len(t["bills"]) - len(t["votes"]), t["tag"]))
+        tags = [{"tag": t["tag"], "slug": t["slug"], "n": len(t["bills"]) + len(t["votes"])} for t in rows]
+        out.append({"id": i["id"], "pl": i["pl"], "en": i["en"], "tags": sorted(tags, key=lambda t: polish_key(t["tag"])),
+                    "unpaged": sorted((t for t in i["tags"] if t not in by_tag), key=polish_key),
+                    "ex": [t["tag"] for t in tags[:EXAMPLES]]})
+    return out
+
+
+def without_interest(spec, tag_rows):
+    """The bills' topics with a page that no interest lists ([{"tag", "slug", "n"}], by name)."""
+    listed = {t for i in spec for t in i["tags"]}
+    return sorted(({"tag": t["tag"], "slug": t["slug"], "n": len(t["bills"]) + len(t["votes"])}
+                   for t in tag_rows if t["tag"] not in listed), key=lambda t: polish_key(t["tag"]))
+
+
+def by_bill(events):
+    """Each bill once, as a line of its steps: [{"root", "t", "url", "bill", "stops": [events, oldest
+    first], "vote": its latest vote as a whole or None, "last": the newest step's day}], newest first."""
+    bills = {}
+    for e in events:
+        b = bills.setdefault(e["root"], {"root": e["root"], "t": e["t"], "url": e["url"], "bill": e["bill"], "stops": []})
+        b["stops"].append(e)
+        if e["k"] in ("vote", "stage"):
+            b["t"] = e["t"]   # the bill's title, not an agenda item's wording
+        if e["k"] == "stage":
+            b["url"] = e["url"]   # its process on the Sejm's site when it has no page here
+    out = []
+    for b in bills.values():
+        b["stops"].sort(key=lambda e: (e["d"], e["k"] == "vote"))
+        votes = [e for e in b["stops"] if e["k"] == "vote"]
+        b["vote"] = votes[-1] if votes else None
+        b["last"] = b["stops"][-1]["d"]
+        if b["bill"]:
+            b["url"] = f"ustawa/{b['root']}.html"
+        out.append(b)
+    out.sort(key=lambda b: (b["last"], b["root"]), reverse=True)
+    return out
+
+
+def overview(spec, data, club_order):
+    """{interest id: what its page shows}: the last DAYS days' figures ("events", "bills", "votes",
+    "decisive"), the bills that moved (by_bill, the newest RECENT_BILLS, with "more" left), and one
+    MP of each club and koło (its best in the interest, data["suggested"]), the clubs in
+    `club_order` (largest first), independents last."""
+    out = {}
+    rank = {c: k for k, c in enumerate(club_order)}
+    for i in spec:
+        iid = i["id"]
+        mine = [e for e in data["events"] if iid in e.get("m", {})]
+        bills = by_bill(mine)
+        best = {}
+        for row in data["suggested"].get(iid, []):
+            club = (data["mps"].get(row["id"]) or {}).get("club") or ""
+            best.setdefault(club, row)
+        mps = sorted(best.items(), key=lambda kv: (kv[0] == "", rank.get(kv[0], len(rank)), kv[0]))
+        out[iid] = {
+            "events": len(mine), "bills": len(bills),
+            "votes": sum(1 for e in mine if e["k"] == "vote"), "decisive": sum(1 for e in mine if decisive(e)),
+            "recent": bills[:RECENT_BILLS], "more": max(0, len(bills) - RECENT_BILLS),
+            "mps": [{**row, **data["mps"].get(row["id"], {})} for _, row in mps],
+        }
+    return out
+
+
+def tag_interests(spec):
+    """{bills' topic: [interest id]} (a topic can sit in more than one)."""
+    out = defaultdict(list)
+    for i in spec:
+        for t in i["tags"]:
+            out[t].append(i["id"])
+    return dict(out)
+
+
+# ---- RSS and iCalendar, one file per interest (kanal/dzial-<id>.xml, kalendarz/dzial-<id>.ics)
+KIND_PL = {"vote": "Głosowanie", "amend": "Poprawki i wnioski", "stage": "Etap prac", "agenda": "W porządku obrad"}
+MOTION_PL = {"final": "Głosowanie nad całością", "reject_bill": "Wniosek o odrzucenie projektu",
+             "reject_senate": "Wniosek Senatu o odrzucenie ustawy", "veto": "Ponowne uchwalenie po wecie"}
+
+
+def _xml(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def _event_line(e):
+    """What an event was, in a few words: "Uchwalono", "Głosowanie nad całością: Ustawa przyjęta (230 za, …)"."""
+    if e["k"] == "vote":
+        y, n, a = e.get("c") or (0, 0, 0)
+        return f"{MOTION_PL.get(e.get('mo'), KIND_PL['vote'])}: {e['s']} ({y} za, {n} przeciw, {a} wstrzymało się)"
+    if e["k"] == "amend":
+        n, k = e.get("a") or (0, 0)
+        return f"{KIND_PL['amend']}: {n} głosowań, przyjęto {k}"
+    if e["k"] == "agenda":
+        return f"{KIND_PL['agenda']}: punkt {e.get('n', '')}" + (f", {e['p']}. posiedzenie" if e.get("p") else "")
+    return e["s"] or KIND_PL[e["k"]]
+
+
+def rss(interest, events, site_url, generated):
+    """An RSS 2.0 feed of the interest's events (the last DAYS days, newest first): each a step of a
+    bill, linked to its page on the site (site_url: the site's address, ending in "/")."""
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+
+    def when(day):
+        y, m, d = (int(x) for x in day[:10].split("-"))
+        return format_datetime(datetime(y, m, d, 12, tzinfo=timezone.utc))
+    page = f"{site_url}dzial/{interest['id']}.html"
+    items = []
+    for e in sorted((e for e in events if interest["id"] in e.get("m", {})), key=lambda e: (e["d"], e["k"]), reverse=True):
+        url = e["url"] if e["url"].startswith("http") else f"{site_url}{e['url']}"
+        guid = f"sejmomat-{interest['id']}-{e['k']}-{e['root']}-{e['d']}-{e.get('n') or e.get('s') or ''}"
+        items.append(f"<item><title>{_xml(e['t'])}</title><link>{_xml(url)}</link>"
+                     f"<description>{_xml(_event_line(e))}</description><pubDate>{when(e['d'])}</pubDate>"
+                     f"<guid isPermaLink=\"false\">{_xml(guid)}</guid></item>")
+    return ("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\"><channel>"
+            f"<title>Sejmomat: {_xml(interest['pl'])}</title><link>{_xml(page)}</link>"
+            f"<description>Głosowania, etapy prac i porządek obrad Sejmu w dziale {_xml(interest['pl'])}</description>"
+            f"<language>pl</language><lastBuildDate>{format_datetime(generated.astimezone(timezone.utc))}</lastBuildDate>"
+            + "".join(items) + "</channel></rss>\n")
+
+
+def _ics_text(s):
+    return str(s).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def _ics_fold(line):
+    """Lines of at most 75 octets, continued with a space (RFC 5545 3.1)."""
+    out, cur = [], b""
+    for ch in line:
+        b = ch.encode("utf-8")
+        if len(cur) + len(b) > (75 if not out else 74):
+            out.append(cur.decode("utf-8"))
+            cur = b""
+        cur += b
+    out.append(cur.decode("utf-8"))
+    return "\r\n ".join(out)
+
+
+def ics(interest, upcoming, planned, events, site_url, generated):
+    """An iCalendar file of the sittings ahead (all-day, first to last day), the next one's agenda items
+    in the interest in its description: a calendar that subscribes to it picks up changes itself."""
+    def day(d):
+        return d.replace("-", "")
+
+    def after(d):
+        return (date.fromisoformat(d) + timedelta(days=1)).isoformat().replace("-", "")
+    stamp = generated.strftime("%Y%m%dT%H%M%S")
+    sittings = ([upcoming] if upcoming and upcoming.get("dates") else []) + [p for p in planned or [] if p.get("dates")]
+    items = {e["n"]: e for e in events if e["k"] == "agenda" and interest["id"] in e.get("m", {})}
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Sejmomat//Tematy//PL", "CALSCALE:GREGORIAN",
+             f"X-WR-CALNAME:{_ics_text('Sejmomat: ' + interest['pl'])}", "X-PUBLISHED-TTL:PT12H"]
+    for k, p in enumerate(sittings):
+        dates = sorted(p["dates"])
+        num = p.get("number") if str(p.get("number") or "0") != "0" else None
+        title = f"{num}. posiedzenie Sejmu" if num else "Posiedzenie Sejmu (planowane)"
+        desc = []
+        if k == 0 and upcoming and p is upcoming and items:
+            desc = [f"W dziale {interest['pl']}:"] + [f"punkt {n}: {e['t']}" for n, e in sorted(items.items(), key=lambda x: int(x[0]) if x[0].isdigit() else 0)]
+        url = f"{site_url}nadchodzace-posiedzenie.html" if p is upcoming else f"{site_url}dzial/{interest['id']}.html"
+        lines += ["BEGIN:VEVENT", f"UID:sejmomat-{interest['id']}-{dates[0]}@sejmomat", f"DTSTAMP:{stamp}",
+                  f"DTSTART;VALUE=DATE:{day(dates[0])}", f"DTEND;VALUE=DATE:{after(dates[-1])}",
+                  f"SUMMARY:{_ics_text(title + (' · ' + str(len(items)) + ' pkt. w dziale ' + interest['pl'] if desc else ''))}",
+                  *([f"DESCRIPTION:{_ics_text(chr(10).join(desc))}"] if desc else []),
+                  f"URL:{url}", "TRANSP:TRANSPARENT", "END:VEVENT"]
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(_ics_fold(l) for l in lines) + "\r\n"

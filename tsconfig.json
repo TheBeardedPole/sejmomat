@@ -11,5 +11,5 @@
     "module": "commonjs",
     "skipLibCheck": true
   },
-  "files": ["static/sm.js", "static/links.js", "types/globals.d.ts"]
+  "files": ["static/sm.js", "static/links.js", "static/captions.js", "static/sejmplayer.js", "static/voting.js", "static/votehall.js", "static/profile.js", "static/versus.js", "static/mp-picker.js", "static/transfers.js", "static/actions.js", "static/district.js", "static/constituencies.js", "static/stats.js", "static/summaries.js", "static/topics.js", "static/bill.js", "static/bills.js", "static/committees-mine.js", "static/committees-list.js", "static/questions.js", "static/questions-list.js", "static/questions-hall.js", "static/amenddiff.js", "static/amend.js", "static/upcoming.js", "static/amend-list.js", "static/mpsearch.js", "static/plan.js", "static/voice-words.js", "static/voice.js", "static/palette.js", "types/globals.d.ts"]
 }

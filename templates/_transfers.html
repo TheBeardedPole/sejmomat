@@ -1,0 +1,162 @@
+{# Moves between clubs as bands (sejmomat/transfers.py flows, static/transfers.js; ux series sejmomat-przejscia-ux):
+   the clubs MPs in office began the term in on the left, today's on the right, each band as thick as its MPs. A band
+   of MPs who moved is in the colour of the club they went to; one that stayed is pale. A band picked shows its MPs,
+   with the dates they moved, and spreads into a figure per MP. Import with context. #}
+{% from "_macros.html" import club_link %}
+
+{#- f: a layout from transfers.flows; id: unique on the page #}
+{% macro sankey(f, id, caption=none) -%}
+{%- set label = _("Przejścia posłów między klubami: kluby na początku kadencji po lewej, dziś po prawej") %}
+<figure class="tf" data-tf id="{{ id }}">
+  <div class="tf-heads" aria-hidden="true"><span>{{ _("na początku kadencji") }}</span><span>{{ _("dziś") }}</span></div>
+  <div class="tf-scroll">
+  <svg class="tf-svg" viewBox="0 -4 {{ f.width }} {{ f.height + 8 }}" role="group" aria-label="{{ label }}">
+    {%- for b in f.bands %}
+    {%- set who = b.n | string ~ " " ~ (b.n | plural(_("poseł"), _("posłów"), _("posłów"))) %}
+    {%- set name = (b["from"] | club_label if b["from"] != "niez." else _("niezrzeszeni")) ~ " → " ~ (b.to | club_label if b.to != "niez." else _("niezrzeszeni")) %}
+    <path class="tf-band{{ ' same' if b.same else ' moved' }}" d="{{ b.d }}" style="--kc:var(--c-{{ club_colour_key(b.to if not b.same else b['from']) }})"
+      {%- if b.people %} data-band="{{ b.i }}" tabindex="0" role="button" aria-label="{{ name }}: {{ who }}{% if b.same %}, {{ _('w tym wróciło') }}: {{ b.moved }}{% endif %}"{% endif %}><title>{{ name }}: {{ who }}</title></path>
+    {%- endfor %}
+    {%- for n in f.nodes %}
+    {%- set left = n.side == "from" %}
+    <rect class="tf-node" x="{{ n.x }}" y="{{ n.y }}" width="8" height="{{ [n.h, 1] | max }}" style="fill:var(--c-{{ club_colour_key(n.club) }})"></rect>
+    <text class="tf-label" x="{{ n.x - 6 if left else n.x + 14 }}" y="{{ n.y + n.h / 2 }}" dy=".35em" text-anchor="{{ 'end' if left else 'start' }}">{{ n.club | club_label if n.club != "niez." else _("niezrzeszeni") }} <tspan class="tf-n">{{ n.n }}</tspan></text>
+    {%- endfor %}
+  </svg>
+  </div>
+  {%- if caption %}<figcaption class="tf-caption">{{ caption }}</figcaption>{% endif %}
+  {#- the bands for the detail (static/transfers.js): each {i, from, to, same, line (its middle), people: [{id, name,
+      moves: [[from, to, day]]}]} #}
+  <script type="application/json" class="tf-data">{{ {"root": root, "bands": f.bands,
+    "labels": {"mps": [_("poseł"), _("posłów"), _("posłów")], "back": _("w tym wrócili"), "close": _("Zamknij"),
+               "nodate": _("bez głosowania w nowym klubie"), "path": _("Droga"), "independent": _("niezrzeszeni"),
+               "all": _("Wszystkie przejścia z datami"), "returned": _("Odeszli i wrócili"),
+               "showAll": _("Pokaż wszystkich"), "showLess": _("Pokaż mniej"), "toList": _("Pokaż na liście")},
+    "all": root ~ "przejscia.html#lista"} | tojson }}</script>
+  <script src="{{ site_root }}static/transfers.js?v={{ static_version('transfers.js') }}" defer></script>
+</figure>
+{%- endmacro %}
+
+{#- one sentence: whom the bands cover, and whom they leave out (s: transfers.summary) #}
+{% macro coverage(s) -%}
+{{ _("Pasy obejmują {n} posłów zasiadających dziś w Sejmie, od klubu z początku kadencji do dzisiejszego; przystanki po drodze pomijają.").replace("{n}", s.in_office | string) }}
+{% if s.gone %}{{ _("Nie obejmują {n} posłów, których mandat wygasł").replace("{n}", s.gone | string) }}{% if s.gone_moved %} ({{ _("{n} z nich zmieniło klub").replace("{n}", s.gone_moved | string) }}){% else %} ({{ _("żaden z nich nie zmienił klubu") }}){% endif %}.{% endif %}
+{%- endmacro %}
+
+{#- every move, newest first (transfers.moves) #}
+{% macro move_list(ms) -%}
+<div class="table-scroll"><table class="tf-moves">
+  <thead><tr><th>{{ _("Data") }}</th><th>{{ _("Poseł") }}</th><th>{{ _("Z klubu") }}</th><th>{{ _("Do klubu") }}</th></tr></thead>
+  <tbody>
+  {%- for m in ms | reverse %}
+  <tr><td style="white-space:nowrap">{% if m.date %}{{ m.date | date_pl }}{% else %}<span class="muted">{{ _("bez głosowania w nowym klubie") }}</span>{% endif %}</td>
+    <td><a href="{{ root }}posel/{{ m.mp }}.html">{{ m.name }}</a>{% if not m.active %} <span class="muted">{{ _("(wygasły)") }}</span>{% endif %}</td>
+    <td>{{ club_link(m["from"], root, _("niezrzeszeni") if m["from"] == "niez." else none) }}</td>
+    <td><i class="vfig Y" style="--kc:var(--c-{{ club_colour_key(m.to) }})" aria-hidden="true"></i> {{ club_link(m.to, root, _("niezrzeszeni") if m.to == "niez." else none) }}</td></tr>
+  {%- endfor %}
+  </tbody>
+</table></div>
+{%- endmacro %}
+
+
+{#- A club's name for a text next to a band or in a label ("niezrzeszeni" for the independent) #}
+{% macro cname(c) %}{{ c | club_label if c != "niez." else _("niezrzeszeni") }}{% endmacro %}
+
+{#- The MPs in office as flows between several days (transfers.alluvial): evenly spaced stops or time-true, a move
+    at its own day. Pale: not moved yet; strong: moved (they keep their colour in the club they went to); crossing:
+    the move itself. f: the layout; id: unique on the page; stops: labels of the columns for the evenly spaced one #}
+{% macro alluvial(f, id, label, stops=none) -%}
+{%- set top = 24 %}
+<figure class="tf tf-all{{ ' equal' if f.equal else '' }}" id="{{ id }}" data-tf-view="{{ id }}">
+  <div class="tf-scroll">
+  <svg class="tf-svg tf-svg-all" viewBox="0 {{ -top }} {{ f.width }} {{ f.height + top + 26 }}" role="img" aria-label="{{ label }}">
+    {%- for t, name in f.ticks %}
+    <line class="tf-tick" x1="{{ t }}" x2="{{ t }}" y1="0" y2="{{ f.height }}"></line>
+    <text class="tf-tick-l" x="{{ t }}" y="{{ f.height + 16 }}" text-anchor="middle">{{ name }}</text>
+    {%- endfor %}
+    {%- if stops %}{% for x, lbl in stops %}
+    <line class="tf-tick" x1="{{ x }}" x2="{{ x }}" y1="0" y2="{{ f.height }}"></line>
+    <text class="tf-tick-l" x="{{ x }}" y="-8" text-anchor="middle">{{ lbl }}</text>
+    {%- endfor %}{% endif %}
+    {%- for b in f.bands %}
+    <path class="tf-band tf-ab {{ 'cross' if b.crossing else ('kept' if b.moved_b else 'same') }}" d="{{ b.d }}" style="--kc:var(--c-{{ club_colour_key(b.to) }})">
+      {%- if b.crossing %}<title>{{ cname(b["from"]) }} → {{ cname(b.to) }}: {{ b.n }} {{ b.n | plural(_("poseł"), _("posłów"), _("posłów")) }}{% if b.date and b.date != "9999" %}, {{ b.date | date_pl }}{% endif %}</title>{% endif -%}
+    </path>
+    {%- endfor %}
+    {%- for side, e in (("left", f.left), ("right", f.right)) %}
+    {%- set x = f.xs[0] if side == "left" else f.xs[-1] %}
+    {%- for r in e.bars %}
+    <rect x="{{ x - 5 if side == 'left' else x }}" y="{{ r.y }}" width="5" height="{{ r.h }}" style="fill:var(--c-{{ club_colour_key(r.club) }})"></rect>
+    {%- endfor %}
+    {%- for l in e.labels %}
+    <text class="tf-label" x="{{ x - 10 if side == 'left' else x + 10 }}" y="{{ l.ly }}" dy=".35em" text-anchor="{{ 'end' if side == 'left' else 'start' }}">{{ cname(l.club) }} <tspan class="tf-n">{{ l.n }}</tspan></text>
+    {%- endfor %}
+    {%- endfor %}
+  </svg>
+  </div>
+</figure>
+{%- endmacro %}
+
+{#- the wave list: every move of a day in one direction, newest first, quiet stretches marked (transfers.waves) #}
+{% macro wave_list(ws) -%}
+<ol class="tf-waves" id="lista-przejsc">
+  {%- for w in ws %}
+  {%- set n = w.mps | length %}
+  <li class="tf-wave" data-from="{{ w['from'] }}" data-to="{{ w.to }}">
+    <span class="tf-wave-d">{% if w.date %}<time datetime="{{ w.date }}">{{ w.date | date_pl }}</time>{% else %}<span class="muted">{{ _("bez głosowania w nowym klubie") }}</span>{% endif %}</span>
+    <i class="tf-wave-dot" style="--kc:var(--c-{{ club_colour_key(w.to) }});--s:{{ (10 + (n ** 0.5) * 3.2) | round | int }}px" aria-hidden="true"></i>
+    <div class="tf-wave-t">
+      <p class="tf-wave-dir">{{ club_link(w["from"], root, _("niezrzeszeni") if w["from"] == "niez." else none) }} <span class="muted">→</span> <i class="vfig Y" style="--kc:var(--c-{{ club_colour_key(w.to) }})" aria-hidden="true"></i> {{ club_link(w.to, root, _("niezrzeszeni") if w.to == "niez." else none) }}
+        <b>{{ n }} {{ n | plural(_("poseł"), _("posłów"), _("posłów")) }}</b></p>
+      {%- if n <= 3 %}
+      <p class="tf-wave-n">{% for p in w.mps %}<a href="{{ root }}posel/{{ p.id }}.html">{{ p.name }}</a>{% if not p.active %} <span class="muted">{{ _("(wygasły)") }}</span>{% endif %}{{ ", " if not loop.last }}{% endfor %}</p>
+      {%- else %}
+      <details class="tf-wave-more"><summary>{% for p in w.mps[:3] %}{{ p.name }}{{ ", " }}{% endfor %}{{ _("i jeszcze {n}").replace("{n}", (n - 3) | string) }} <u>{{ _("pokaż wszystkich") }}</u></summary>
+        <p class="tf-wave-n">{% for p in w.mps %}<a href="{{ root }}posel/{{ p.id }}.html">{{ p.name }}</a>{{ ", " if not loop.last }}{% endfor %}</p></details>
+      {%- endif %}
+    </div>
+  </li>
+  {%- if w.gap %}
+  <li class="tf-gap" aria-hidden="true"><span>{{ w.gap }} {{ w.gap | plural(_("miesiąc bez przejść"), _("miesiące bez przejść"), _("miesięcy bez przejść")) }}</span></li>
+  {%- endif %}
+  {%- endfor %}
+</ol>
+{%- endmacro %}
+
+{#- the moves counted by direction (transfers.matrix): a row is the club they left, a column the club they joined; a
+    cell filters the wave list #}
+{% macro matrix(m) -%}
+<div class="table-scroll"><table class="tf-mx">
+  <thead><tr><td></td>{% for c in m.clubs %}<th scope="col" style="--kc:var(--c-{{ club_colour_key(c) }})"><span>{{ cname(c) }}</span></th>{% endfor %}<th scope="col" class="tf-mx-sum"><span>{{ _("odeszło razem") }}</span></th></tr></thead>
+  <tbody>
+  {%- for a in m.clubs %}
+  <tr><th scope="row">{{ club_link(a, root, _("niezrzeszeni") if a == "niez." else none) }}</th>
+    {%- for b in m.clubs %}
+    {%- set n = m.cells.get((a, b)) %}
+    {%- if a == b %}<td class="tf-mx-x"></td>
+    {%- elif n %}<td><button type="button" class="tf-mx-n" data-from="{{ a }}" data-to="{{ b }}" style="--kc:var(--c-{{ club_colour_key(b) }});--a:{{ (16 + 84 * ((n / m.max) ** 0.5)) | round | int }}%" aria-label="{{ cname(a) }} → {{ cname(b) }}: {{ n }}">{{ n }}</button></td>
+    {%- else %}<td class="tf-mx-e"></td>{% endif %}
+    {%- endfor %}
+    <td class="num tf-mx-sum">{{ m.out[a] or "" }}</td></tr>
+  {%- endfor %}
+  <tr class="tf-mx-foot"><th scope="row">{{ _("przyszło razem") }}</th>{% for c in m.clubs %}<td class="num">{{ m["in"][c] or "" }}</td>{% endfor %}<td></td></tr>
+  </tbody>
+</table></div>
+{%- endmacro %}
+
+{#- the longest paths: MPs who changed clubs several times, each step with its day (transfers.paths) #}
+{% macro path_cards(ps) -%}
+<div class="tf-paths">
+  {%- for p in ps %}
+  <article class="card tf-path">
+    <h3><a href="{{ root }}posel/{{ p.id }}.html">{{ p.name }}</a> <span class="muted">{{ p.steps | length }} {{ (p.steps | length) | plural(_("przejście"), _("przejścia"), _("przejść")) }}</span></h3>
+    <ol>
+      <li><span class="tf-path-club">{{ club_link(p.start, root, _("niezrzeszeni") if p.start == "niez." else none) }}</span><small>{{ _("początek kadencji") }}</small></li>
+      {%- for c, d in p.steps %}
+      <li><span class="tf-path-club"><i class="vfig Y" style="--kc:var(--c-{{ club_colour_key(c) }})" aria-hidden="true"></i> {{ club_link(c, root, _("niezrzeszeni") if c == "niez." else none) }}</span><small>{{ d | date_pl if d else _("bez głosowania") }}</small></li>
+      {%- endfor %}
+    </ol>
+  </article>
+  {%- endfor %}
+</div>
+{%- endmacro %}

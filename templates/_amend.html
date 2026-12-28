@@ -1,0 +1,81 @@
+{# The amendment viewer (December 2026 series sejmomat-poprawka-ux, ux/wybory/sejmomat-poprawka-ux.json): what an
+   amendment changes, set against the bill. The server draws today's adaptive view (sejmomat/diffscope.py); the script
+   (static/amend.js) adds the reader's choice of view (in the text, side by side, after the amendment, a list), words or
+   phrases, the rest of the article, the act around it. Everything it draws comes from the data-av-change of each
+   change, made by sejmomat/amendview.py. Styles: the "Przeglądarka poprawki" section at the end of static/style.css.
+   Import with context. #}
+{% from "_macros.html" import print_link %}
+
+{#- an amendment's change, shown by how much it changes (sejmomat/diffscope.py): a few words alone, the provision
+    with the change marked, or before and after side by side #}
+{% macro change_view(c) -%}
+{%- set dv = diff_view(c) %}
+<div class="df df-{{ dv.scope }}" lang="pl">
+  <p class="df-where">{{ c.where }}{% if not c.found %} · <span class="warn-text">{% if c.pending %}{{ _("przepis dodawany inną zmianą, brak go w projekcie") }}{% else %}{{ _("nie odnaleziono przepisu w projekcie") }}{% endif %}</span>{% endif %}</p>
+  {%- if dv.scope == "small" %}
+  <p class="df-snip">{{ dv.snippet | safe }}</p>
+  <details class="df-more"><summary>{{ _("Cały przepis") }}</summary><div class="diff law-change"><div class="rows">{{ c.html | safe }}</div></div></details>
+  {%- elif dv.scope == "large" %}
+  <div class="df-sides">
+    <div><p class="df-h">{{ _("Przed") }}</p><div class="rows">{{ dv.before | safe }}</div></div>
+    <div><p class="df-h">{{ _("Po poprawce") }}</p><div class="rows">{{ dv.after | safe }}</div></div>
+  </div>
+  {%- else %}
+  <div class="diff law-change"><div class="rows">{{ c.html | safe }}</div></div>
+  {%- endif %}
+</div>
+{%- endmacro %}
+
+{#- the kind and size of the change, and the words taken out and put in, counted from the comparison #}
+{% macro head(s) -%}
+<div class="av-top">
+  <p class="av-chips">
+    {%- for k in s.kinds %}<span class="av-chip k-{{ k }}">{{ _({"words": N_("zamiana słów"), "add": N_("nowy przepis"), "repeal": N_("skreślenie")}[k]) }}</span>{% endfor -%}
+    <span class="av-chip size-{{ s.scope }}">{{ _({"small": N_("mała zmiana"), "medium": N_("średnia zmiana"), "large": N_("duża zmiana")}[s.scope]) }}</span>
+  </p>
+  {%- if s.out or s.put %}
+  <p class="av-nums" title="{{ _('Wyrazy usunięte i wpisane') }}"><span class="av-bar" aria-hidden="true"><i class="o" style="flex:{{ s.out }}"></i><i class="p" style="flex:{{ s.put }}"></i></span>
+    <b class="o">−{{ s.out }}</b> <b class="p">+{{ s.put }}</b> <span class="muted">{{ (s.out + s.put) | plural(_("wyraz"), _("wyrazy"), _("wyrazów")) }}</span></p>
+  {%- endif %}
+</div>
+{%- endmacro %}
+
+{#- where in the act the change lands: a strip with a pin on each article it touches #}
+{% macro axis(pos) -%}
+{%- if pos %}
+<p class="av-axis" title="{{ _('Miejsce w ustawie') }}"><span class="muted">{{ _("Miejsce w ustawie") }}: {{ _("art.") }} {{ pos.art }} {{ _("z") }} {{ pos.total }}</span>
+  <span class="av-track" role="img" aria-label="{{ _('art.') }} {{ pos.art }} {{ _('z') }} {{ pos.total }}">{% for n in pos.pins %}<i style="left:{{ ((n - 0.5) * 100 / pos.total) | round(2) }}%"></i>{% endfor %}</span></p>
+{%- endif %}
+{%- endmacro %}
+
+{#- the viewer for a bill_diff: key makes the ids of its changes (<key>-zmiana-N), page is the amendment's own page #}
+{% macro viewer(bd, key, root, printed, page=none, note=true) -%}
+{%- set n = bd.changes | length %}
+<div class="av" data-av data-key="{{ key }}" data-act="{{ bd.act }}" data-outline='{{ bd.outline | tojson }}'{% if bd.pos %} data-art="{{ bd.pos.art }}"{% endif %}>
+  {%- if note %}
+  {%- if bd.approx %}<p class="note muted">{{ _("Senat zmienia ustawę w brzmieniu uchwalonym przez Sejm. Porównujemy z projektem z ostatniego sprawozdania komisji: numeracja przepisów zwykle się zgadza, ale tekst mógł się jeszcze zmienić w drugim i trzecim czytaniu.") }}</p>{% endif %}
+  <p class="note">{% if bd.passed %}{{ _("Porównanie z") }} <a href="{{ bd.passed }}">{{ _("tekstem ustawy uchwalonej przez Sejm") }}</a>{% else %}{{ _("Porównanie z projektem według") }} {{ print_link(bd.base, root, printed, none, _("druku nr") ~ " " ~ bd.base) }}{% endif %}:
+    <span class="r-legend"><del>{{ _("usunięte") }}</del> <ins>{{ _("dodane") }}</ins> <span class="muted">{{ _("szare: sąsiednie przepisy") }}</span></span></p>
+  {%- endif %}
+  {{ head(bd.summary) }}
+  <div class="av-ctl" data-av-ctl hidden></div>
+  {{ axis(bd.pos) }}
+  {%- if n > 1 %}
+  <nav class="av-spis" aria-label="{{ _('Spis zmian') }}">
+    {%- for c in bd.changes %}<a class="chip" href="#{{ key }}-zmiana-{{ loop.index }}"><b>{{ loop.index }}</b> {{ c.where | truncate(34, true, "…") }}</a>{% endfor -%}
+  </nav>
+  {%- endif %}
+  <div class="av-changes">
+  {%- for c in bd.changes %}
+  {%- set dv = diff_view(c) %}
+  {%- set fold = n >= 4 and dv.scope == "small" %}
+  <{{ "details" if fold else "div" }} class="av-ch{% if fold %} av-fold{% endif %}" id="{{ key }}-zmiana-{{ loop.index }}" data-av-change="{{ c.data }}">
+    {%- if fold %}<summary><b>{{ loop.index }}</b> <span lang="pl">{{ c.where }}</span> · <span class="av-snip">{{ dv.snippet | safe }}</span></summary>
+    {%- elif n > 1 %}<p class="av-instr"><b>{{ _("Zmiana") }} {{ loop.index }}/{{ n }}</b>{% if c.cmd %} <span lang="pl">{{ c.cmd }}</span>{% endif %}</p>{% endif %}
+    <div class="av-view">{{ change_view(c) }}</div>
+  </{{ "details" if fold else "div" }}>
+  {%- endfor %}
+  </div>
+  {%- if page %}<p class="note av-page"><a href="{{ page }}">{{ _("Osobna strona poprawki") }} →</a></p>{% endif %}
+</div>
+{%- endmacro %}

@@ -2,19 +2,41 @@
 {% from "_section_nav.html" import section_nav with context %}
 {% block title %}{{ _("Ustawy i uchwały") }}{% endblock %}
 {% from "_macros.html" import author_label, tag_chips, crumbs %}
+{% from "_follow.html" import actions, follow with context %}
+{% import "_bill.html" as bill with context %}
+{% block head %}<link rel="alternate" type="application/rss+xml" title="{{ _('Ustawy: nowe etapy') }}" href="{{ site_root }}kanal/ustawy.xml">{% endblock %}
 {% block content %}
 {{ crumbs(root, [], _("Ustawy")) }}
 <h1>{{ _("Ustawy i uchwały") }}</h1>
 {{ section_nav("bills", "ustawy.html") }}
-<p class="muted">{{ _("Projekty, nad którymi Sejm głosował w tej kadencji, od ostatnio głosowanych.") }}</p>
+<p>{{ _("Projekty, nad którymi Sejm głosował w tej kadencji, od ostatnio głosowanych") }} ({{ bills | length }}).
+  {{ _("Kropki to droga projektu: wpłynął, prace w Sejmie, uchwalenie, Senat, Prezydent.") }}</p>
+{% call actions() %}{{ follow(rss="kanal/ustawy.xml", rss_label=_("Kanał RSS: nowe etapy ustaw")) }}{% endcall %}
+
+<div class="bls-filter" data-bills-filter hidden>
+  <label class="bls-q"><span class="visually-hidden">{{ _("Szukaj w nazwach i tytułach") }}</span>
+    <input type="search" placeholder="{{ _('Szukaj w nazwach i tytułach') }}" data-q></label>
+  <div class="bls-chips" role="group" aria-label="{{ _('Etap') }}">
+    <button type="button" class="chip on" data-stage="" aria-pressed="true">{{ _("Wszystkie") }} <b>{{ bills | length }}</b></button>
+    {%- for label, n in bill_stages %}
+    <button type="button" class="chip" data-stage="{{ label }}" aria-pressed="false">{{ _(label) }} <b>{{ n }}</b></button>
+    {%- endfor %}
+  </div>
+  <p class="muted bls-count" aria-live="polite" data-count></p>
+</div>
+
 <div class="table-scroll">
-<table>
-  <thead><tr><th data-sort="text">{{ _("Projekt") }}</th><th data-sort="text">{{ _("Autor") }}</th><th data-sort="text">{{ _("Ostatnie głosowanie") }}</th><th class="num" data-sort="num">{{ _("Głosowania") }}</th><th class="num" data-sort="num">{{ _("Nad poprawkami") }}</th></tr></thead>
+<table class="bls">
+  <thead><tr><th data-sort="text">{{ _("Projekt") }}</th><th data-sort="text">{{ _("Autor") }}</th><th data-sort="text">{{ _("Etap") }}</th><th data-sort="text">{{ _("Ostatnie głosowanie") }}</th><th class="num" data-sort="num">{{ _("Głosowania") }}</th><th class="num" data-sort="num">{{ _("Nad poprawkami") }}</th></tr></thead>
   <tbody>
   {% for b in bills %}
-  <tr>
-    <td lang="pl"><a href="{{ root }}ustawa/{{ b.root }}.html">{{ b.title }}</a>{% if b.tags %}<br>{{ tag_chips(b.tags, root) }}{% endif %}</td>
-    <td style="white-space:nowrap">{{ author_label(b.author, root) }}</td>
+  <tr data-stage="{{ b.road.label if b.road else '' }}">
+    <td lang="pl" data-v="{{ b.name }}"><a href="{{ root }}ustawa/{{ b.root }}.html" class="bls-name">{{ b.name }}</a>
+      {%- if b.name.rstrip('…') not in b.title %}<span class="bls-title">{{ b.title }}</span>{% endif %}
+      {%- if b.tags %}<span class="bls-tags">{{ tag_chips(b.tags, root) }}</span>{% endif %}</td>
+    <td class="bls-author">{{ author_label(b.author, root) }}</td>
+    <td data-v="{{ (b.road.group ~ ' ' ~ b.road.date) if b.road else '' }}" class="bls-stage">{% if b.road %}{{ bill.dots(b.road) }}
+      <span>{{ _(b.road.label) }}</span><span class="muted">{{ b.road.date | date_pl }}</span>{% endif %}</td>
     <td data-v="{{ b.last }}" style="white-space:nowrap">{{ b.last | date_pl }}</td>
     <td class="num" data-v="{{ b.votings | length }}">{{ b.votings | length }}</td>
     <td class="num" data-v="{{ b.amend_count }}">{{ b.amend_count }}</td>
@@ -23,4 +45,5 @@
   </tbody>
 </table>
 </div>
+<script src="{{ site_root }}static/bills.js?v={{ static_version('bills.js') }}" defer></script>
 {% endblock %}

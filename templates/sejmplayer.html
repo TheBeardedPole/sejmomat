@@ -1,0 +1,164 @@
+<!doctype html>
+{#- Sejmplayer: a sitting day's recorded debates on the whole screen, without the site's navigation (sejmomat/player.py,
+    static/sejmplayer.js; chosen in ux/wybory/sejmomat-sejmplayer-ux.json). Two columns: the video with who is speaking and what the debate is about, the transcript as a journal
+    that follows the recording. Always dark. On a phone: the video on top, the three as tabs.
+    The item shown comes from the address: ?p=<agenda item>, ?n=<statement> (from its start), &t=<seconds into the
+    recording> (static/links.js player).
+    Third round (ux/wybory/sejmomat-sejmplayer-okno-ux.json): two columns, the list of statements opening over the
+    transcript; playback controls under the video; the point, its vote and prints as tabs; liked statements. #}
+{% from "_macros.html" import club_logo, print_link, result_badge %}
+{% from "_frame.html" import result_bar with context %}
+{%- set first = pd["items"][0] %}
+<html lang="{{ lang }}" data-theme="dark" class="spx-root">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ _("Sejmplayer") }}: {{ pd.sitting }}. {{ _("posiedzenie") }}, {{ pd.date | date_pl }} · Sejmomat</title>
+<meta name="description" content="{{ _("Nagrania debat z posiedzenia Sejmu z tekstem każdej wypowiedzi ze stenogramu, mówcą i wynikiem głosowania.") }}">
+{% if SITE_URL %}<link rel="canonical" href="{{ SITE_URL }}{{ full_path }}">{% endif %}
+<meta name="theme-color" content="#0f1826">
+<script>window.SM_T={{ script_t | tojson }};window.gettext=function(s){return window.SM_T[s]||s};document.documentElement.classList.add("js")</script>
+<script src="{{ site_root }}static/clubs.js?v={{ static_version('clubs.js') }}" defer></script>
+<script src="{{ site_root }}static/links.js?v={{ static_version('links.js') }}" defer></script>
+<script src="{{ site_root }}static/sm.js?v={{ static_version('sm.js') }}" defer></script>
+<script src="{{ site_root }}static/captions.js?v={{ static_version('captions.js') }}" defer></script>
+<link rel="icon" href="{{ site_root }}static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ site_root }}static/style.css?v={{ asset_version }}">
+<link rel="preload" href="{{ site_root }}static/fonts/lato-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ site_root }}static/fonts/brygada-1918-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ site_root }}static/frame.css?v={{ static_version('frame.css') }}">
+</head>
+<body class="spx">
+<header class="spx-top">
+  <a class="spx-back" href="{{ root }}posiedzenie/{{ pd.sitting }}.html#pkt-{{ first.n }}" data-back="{{ root }}posiedzenie/{{ pd.sitting }}.html#pkt-">
+    <svg class="spx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>{{ pd.sitting }}. {{ _("posiedzenie") }}</a>
+  {#- the day's items: the title opens their list #}
+  <div class="spx-pick">
+    <button type="button" class="spx-title" data-act="points" aria-expanded="false" aria-controls="spx-points" title="{{ _("Inne punkty tego dnia") }}"><span class="spx-kick">{{ _("Punkt") }} <span data-f="n">{{ first.n }}</span> · <span data-f="pos"></span> · {{ pd.date | date_pl }} · <span data-f="length"></span></span>
+      <span class="spx-subject" data-f="subject" lang="pl">{{ first | point_subject | cap }}</span><svg class="spx-ic spx-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <ol class="spx-points" id="spx-points" data-f="points" hidden>
+      {%- for it in pd["items"] %}{% set d = pd.data["items"][loop.index0] %}
+      <li><button type="button" data-i="{{ loop.index0 }}" aria-current="false"><b>{{ it.n }}{% for a in d.also or [] %}, {{ a }}{% endfor %}.</b><span lang="pl">{{ it | point_subject | cap }}</span><span class="spx-plen">{{ ((d.to - d.from) // 3600) }}:{{ "%02d" | format((d.to - d.from) // 60 % 60) }}</span></button></li>
+      {%- endfor %}
+    </ol>
+  </div>
+  <button type="button" class="spx-btn" data-act="share"><svg class="spx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 9l5-5 5 5M5 14v5h14v-5"/></svg><span>{{ _("Udostępnij chwilę") }}</span></button>
+  <a class="spx-close" href="{{ root }}posiedzenie/{{ pd.sitting }}.html#pkt-{{ first.n }}" data-back="{{ root }}posiedzenie/{{ pd.sitting }}.html#pkt-" title="{{ _("Zamknij") }}" aria-label="{{ _("Zamknij") }}">
+    <svg class="spx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+</header>
+
+<div class="spx-grid">
+  <section class="spx-stage">
+    {#- our own player: the clubs' bar is its only timeline, and the whole box goes full screen, bar and controls with it #}
+    <div class="spx-player" data-f="player">
+    <div class="spx-video"><video playsinline preload="metadata"></video>
+      <p class="spx-failed" data-f="failed" hidden>{{ _("Nie udało się odtworzyć nagrania. Spróbuj w stenogramie na stronie Sejmu.") }}</p>
+      <button type="button" class="spx-start" data-act="play"><span class="spx-start-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span><span class="spx-start-t"><b>{{ _("Odtwórz debatę") }}</b><span data-f="from"></span></span></button>
+      <p class="spx-lower" data-f="lower" aria-hidden="true" hidden></p>
+      <div class="spx-end" data-f="end" hidden>
+        <div data-end-next><p class="spx-end-h">{{ _("Koniec debaty") }}</p><p>{{ _("Następny punkt") }}: <b data-f="next"></b></p>
+          <p class="spx-end-act"><button type="button" class="spx-go" data-act="go-next" data-f="go">{{ _("Odtwórz") }} ›</button><button type="button" class="spx-btn" data-act="stay">{{ _("Zostań tutaj") }}</button></p></div>
+        <div data-end-last hidden><p class="spx-end-h">{{ _("Koniec debat tego dnia") }}</p>
+          <p class="spx-end-act"><a class="spx-go" href="{{ root }}posiedzenie/{{ pd.sitting }}.html">{{ pd.sitting }}. {{ _("posiedzenie") }} ›</a><button type="button" class="spx-btn" data-act="stay">{{ _("Zostań tutaj") }}</button></p></div>
+      </div>
+    </div>
+    <div class="spx-dock">
+    <div class="spx-seek"><div class="spx-bar" data-f="bar" role="slider" tabindex="0" aria-label="{{ _("Przewijanie nagrania") }}" aria-valuemin="0"></div>
+      <div class="spx-tip" data-f="tip" aria-hidden="true" hidden></div></div>
+    <div class="spx-ctl" role="group" aria-label="{{ _("Sterowanie nagraniem") }}">
+      <button type="button" class="spx-mini" data-act="sp-prev">⏮ <span class="spx-wide">{{ _("poprzedni mówca") }}</span></button>
+      <button type="button" class="spx-mini" data-act="back">−15 s</button>
+      <button type="button" class="spx-mini spx-toggle" data-act="toggle"><span data-f="playicon" aria-hidden="true">▶</span><span class="spx-sr">{{ _("Odtwórz lub zatrzymaj") }}</span></button>
+      <button type="button" class="spx-mini" data-act="forward">+15 s</button>
+      <button type="button" class="spx-mini" data-act="sp-next"><span class="spx-wide">{{ _("następny mówca") }}</span> ⏭</button>
+      <span class="spx-clock" data-f="clock"></span>
+      <span class="spx-speed" role="group" aria-label="{{ _("Szybkość") }}">{% for s in ["1", "1.25", "1.5"] %}<button type="button" class="spx-mini" data-speed="{{ s }}" aria-pressed="false">{{ s | replace(".", "," if lang == "pl" else ".") }}×</button>{% endfor %}</span>
+      <span class="spx-sound"><button type="button" class="spx-mini" data-act="mute" aria-pressed="false" aria-label="{{ _("Wycisz") }}" title="{{ _("Wycisz") }} (M)">
+        <svg class="spx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="spx-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="spx-off" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+        <input type="range" class="spx-vol" data-f="vol" min="0" max="1" step="0.05" value="1" aria-label="{{ _("Głośność") }}"></span>
+      <button type="button" class="spx-mini" data-act="cc" aria-pressed="false" title="{{ _("Napisy ze stenogramu") }} (C)" aria-label="CC: {{ _("Napisy ze stenogramu") }}">CC</button>
+      <button type="button" class="spx-mini" data-act="full" aria-pressed="false" title="{{ _("Pełny ekran") }} (F)" aria-label="{{ _("Pełny ekran") }}">
+        <svg class="spx-ic" viewBox="0 0 24 24" aria-hidden="true"><path class="spx-on" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="spx-off" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+    </div>
+    </div>
+    </div>
+    <div class="spx-who" data-f="who" aria-live="polite"></div>
+    <div class="spx-context spx-pane" id="spx-context" data-tab="context" data-show="point">
+      {%- for item in pd["items"] %}
+      {%- set v = item.vote %}
+      <section class="spx-item" data-n="{{ item.n }}" hidden>
+        <div class="spx-block">
+          <div class="spx-itabs" role="group" aria-label="{{ _("Punkt i głosowanie") }}">
+            <button type="button" data-show-pane="point" aria-pressed="true">{{ _("Punkt") }}</button>
+            <button type="button" data-show-pane="result" aria-pressed="false">{{ _("Wynik") }}</button>
+            {%- if item.prints %}<button type="button" data-show-pane="prints" aria-pressed="false">{{ _("Druki") }}</button>{% endif %}
+          </div>
+          <div class="spx-panes">
+            <div data-pane="point">
+              <p class="spx-point" lang="pl"><strong>{{ item.kind }}</strong> {{ item.rest }}</p>
+              <p class="spx-links">
+                {%- if item.bill and item.bill in bill_by_root %}<a href="{{ root }}ustawa/{{ item.bill }}.html">{{ _("Przebieg prac nad projektem") }} ›</a>{% endif %}
+                <a href="{{ root }}posiedzenie/{{ pd.sitting }}.html#pkt-{{ item.n }}">{{ _("Na stronie posiedzenia") }} ›</a>
+              </p>
+            </div>
+            <div data-pane="result">
+              {%- if v %}
+              <p class="spx-label">{{ (v.topic or v.agenda) | short_name(v.senate) }}, {{ v.date | date_pl }}</p>
+              <p class="spx-res">{{ result_badge(v) }} <a href="{{ vote_url(v, root) }}">{{ _("Głosowanie") }} {{ v.votingNumber }} ›</a></p>
+              {{ result_bar(v) }}
+              {%- else %}
+              <p class="muted">{{ _("Na tym posiedzeniu nie głosowano nad tym punktem.") }}</p>
+              {%- endif %}
+            </div>
+            {%- if item.prints %}
+            <div data-pane="prints"><p class="spx-links"><span>{{ _("Druki") }}: {% for p in item.prints %}{{ print_link(p, root, printed) }}{{ ", " if not loop.last }}{% endfor %}</span></p></div>
+            {%- endif %}
+          </div>
+        </div>
+      </section>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="spx-text spx-pane" id="spx-text" data-tab="text" aria-label="{{ _("Transkrypcja") }}">
+    <div class="spx-text-head">
+      <h1 class="spx-text-title spx-sr">{{ _("Transkrypcja") }}</h1>
+      <button type="button" class="spx-listbtn" data-act="list" aria-expanded="false" aria-controls="spx-axis">☰ {{ _("Wystąpienia") }} <span data-f="listn"></span></button>
+      <label class="spx-search"><svg class="spx-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input type="search" data-f="q" placeholder="{{ _("Szukaj w debacie") }}" aria-label="{{ _("Szukaj w debacie") }}" autocomplete="off"></label>
+      <span class="spx-hits" data-f="hits" hidden><span data-f="hitn"></span>
+        <button type="button" class="spx-mini" data-act="prev" aria-label="{{ _("Poprzednie trafienie") }}">‹</button><button type="button" class="spx-mini" data-act="next" aria-label="{{ _("Następne trafienie") }}">›</button></span>
+      <button type="button" class="spx-mini" data-act="aa" aria-expanded="false">Aa<span class="spx-sr">: {{ _("Wielkość pisma") }}</span></button>
+      <button type="button" class="spx-mini spx-follow" data-act="follow" aria-pressed="true" title="{{ _("Podążaj za nagraniem") }}"><span aria-hidden="true">⇣</span><span class="spx-sr">{{ _("Podążaj za nagraniem") }}</span></button>
+      <button type="button" class="spx-mini" data-act="note" aria-expanded="false" title="{{ _("Skąd ten tekst?") }}">?<span class="spx-sr">: {{ _("Skąd ten tekst?") }}</span></button>
+      <div class="spx-pop spx-size" data-f="aabox" role="group" aria-label="{{ _("Wielkość pisma") }}" hidden><button type="button" class="spx-mini" data-act="smaller" aria-label="A−: {{ _("Mniejsze pismo") }}">A−</button><button type="button" class="spx-mini" data-act="larger" aria-label="A+: {{ _("Większe pismo") }}">A+</button></div>
+      <p class="spx-pop spx-note" data-f="notebox" hidden>{{ _("Tekst ze stenogramu Sejmu. Podświetlona jest cała wypowiedź: Sejm podaje tylko jej początek i koniec, więc miejsce w tekście jest orientacyjne.") }}</p>
+    </div>
+    <nav class="spx-axis" id="spx-axis" aria-label="{{ _("Wystąpienia w nagraniu") }}">
+      <p class="spx-h"><b>{{ _("Przebieg debaty") }}</b><span class="spx-count" data-f="count"></span>
+        <button type="button" class="spx-likedbtn" data-act="liked" aria-pressed="false">♥ {{ _("Polubione") }} <span data-f="likedn"></span></button></p>
+      <ol class="spx-axis-list" data-f="axis"></ol>
+      <p class="spx-none muted" data-f="noliked" hidden>{{ _("Nie masz jeszcze polubionych wypowiedzi z tej debaty. Polubisz je sercem przy nazwisku mówcy.") }}</p>
+      <div data-f="elsewhere" hidden><p class="spx-h"><b>{{ _("Polubione z innych debat") }}</b></p><ul class="spx-else" data-f="elselist"></ul></div>
+    </nav>
+    <div class="spx-journal" data-f="journal" lang="pl" tabindex="-1"></div>
+    <button type="button" class="spx-now" data-act="now" hidden>↓ {{ _("Wróć do bieżącej") }}</button>
+    <button type="button" class="spx-quote" data-act="quote" hidden>{{ _("Cytuj z linkiem") }}</button>
+  </section>
+</div>
+
+<nav class="spx-tabs" role="tablist" aria-label="{{ _("Widok") }}">
+  <button type="button" role="tab" aria-selected="true" aria-controls="spx-text" data-tab-to="text">{{ _("Tekst") }}</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="spx-context" data-tab-to="context">{{ _("Kontekst") }}</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="spx-axis" data-tab-to="axis">{{ _("Wystąpienia") }}</button>
+</nav>
+<p class="spx-toast" data-f="toast" role="status" hidden></p>
+
+<script type="application/json" id="spx-data">{{ pd.data | tojson }}</script>
+<script src="{{ site_root }}static/sejmplayer.js?v={{ static_version('sejmplayer.js') }}" defer
+  data-hls="{{ site_root }}static/vendor/hls.light.min.js" data-captions="{{ site_root }}dane/napisy/" data-root="{{ root }}"
+  data-foto="{{ site_root }}static/foto/" data-term="{{ TERM }}" data-sitting="{{ pd.sitting }}" data-date="{{ pd.date }}"
+  data-date-text="{{ pd.date | date_pl }}" data-lang="{{ lang }}"
+  data-subjects="{{ pd['items'] | map('point_subject') | map('cap') | list | tojson | forceescape }}"></script>
+</body>
+</html>

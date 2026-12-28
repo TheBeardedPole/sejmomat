@@ -17,7 +17,9 @@
   const box = document.querySelector(".speeches");
   if (!box) return;
   const L = JSON.parse(box.dataset.labels);
-  const { kind = "mp", src, texts: textsUrl, hls: hlsUrl, root, transcript } = box.dataset;
+  const { kind = "mp", src, texts: textsUrl, hls: hlsUrl, root, transcript, captions: captionsUrl } = box.dataset;
+  // the sitting days that have a Sejmplayer page (sejmplayer/<sitting>-<date>.html, templates/sejmplayer.html)
+  const playerDays = new Set(JSON.parse(box.dataset.player || "[]"));
   const EN = document.documentElement.lang === "en";
   const PAGE = 20;
   const PREVIEW = 300;
@@ -41,7 +43,12 @@
   const loadHls = () => hlsReady ??= new Promise((resolve, reject) => {
     document.head.append(el("script", { src: hlsUrl, onload: () => resolve(window.Hls), onerror: reject }));
   });
-  const play = async (holder, url) => {
+  // captions from the transcript (static/captions.js), off until turned on in the player's menu; failing is no loss
+  const addCaptions = (video, s) => SM_CAPTIONS.day(captionsUrl, `${s.sitting}-${s.date}`).then((rows) => {
+    const st = rows[s.num];
+    if (st && video.isConnected) SM_CAPTIONS.attach(video, SM_CAPTIONS.cues([st], SM_CAPTIONS.span(s.clip).start), L.captions, "pl");
+  }).catch(() => {});
+  const play = async (holder, url, s) => {
     const video = el("video", { controls: true, playsInline: true, preload: "auto", className: "speech-video" });
     holder.replaceChildren(video);
     try {
@@ -53,6 +60,7 @@
         player.loadSource(url);
         player.attachMedia(video);
       }
+      addCaptions(video, s);
       await video.play().catch(() => {}); // a browser may want a second click to start with sound
     } catch {
       holder.replaceChildren(el("p", { className: "muted", textContent: L.videoFailed }));
@@ -78,7 +86,8 @@
           body.append(el("p", { className: "muted", textContent: L.failed }));
         }
       } }),
-      s.clip && el("button", { type: "button", textContent: `▶ ${L.video}`, onclick: () => play(media, s.clip) }),
+      s.clip && el("button", { type: "button", textContent: `▶ ${L.video}`, onclick: () => play(media, s.clip, s) }),
+      s.clip && playerDays.has(`${s.sitting}-${s.date}`) && el("a", { href: `${root}sejmplayer/${s.sitting}-${s.date}.html?n=${s.num}`, textContent: L.player }),
       s.day && el("a", { href: transcript.replace("{s}", s.sitting).replace("{d}", s.day).replace("{n}", s.num),
         target: "_blank", rel: "noopener", textContent: L.transcript }),
       kind === "mp" && s.bill && el("a", { href: `${root}ustawa/${s.bill}.html#wystapienia`, textContent: L.debate }),

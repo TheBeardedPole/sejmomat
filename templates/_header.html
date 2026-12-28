@@ -1,4 +1,4 @@
-{# The site's header: logo, sections with their submenus, search, language and theme
+{# The site's header: logo, sections with their submenus, the tools, the reader's MPs, search, language, theme and layout
    (static/header.css, static/header.js). Part of every page (templates/base.html), and
    put into Sejmdle's page by the build (sejmomat/build.py). Needs: root, site_root,
    path, lang, alternates. #}
@@ -8,28 +8,49 @@
     {#- the sections, each with the pages folded under it: (link, label, path prefixes, [(link, label, prefixes)]);
         a page's section is marked in the nav #}
     {%- set sections = [
-      ("posiedzenia.html", _("Posiedzenia"), ("posiedzeni", "glosowanie", "porownaj"), [
+      ("posiedzenia.html", _("Posiedzenia"), ("posiedzeni", "glosowanie", "porownaj", "ostatnie-posiedzenie", "nadchodzace", "harmonogram-obrad", "transmisje"), [
         ("ostatnie-posiedzenie.html", _("Ostatnie posiedzenie"), ("ostatnie-posiedzenie",)),
         ("nadchodzace-posiedzenie.html", _("Nadchodzące posiedzenie"), ("nadchodzace",)),
+        ("sejmplayer/index.html", _("Oglądaj obrady z tekstem"), ("sejmplayer",)),
         ("harmonogram-obrad.html", _("Harmonogram obrad"), ("harmonogram-obrad",)),
         ("transmisje.html", _("Harmonogram transmisji"), ("transmisje",))]),
-      ("ustawy.html", _("Ustawy"), ("ustaw", "druk", "zamrazarka", "temat", "weta", "weto", "ai/", "gdyby"), []),
+      ("ustawy.html", _("Ustawy"), ("ustaw", "druk", "zamrazarka", "temat", "weta", "weto", "ai/"), []),
       ("poprawki.html", _("Poprawki"), ("poprawki", "skuteczne-poprawki"), []),
-      ("poslowie.html", _("Posłowie"), ("posel", "poslowie", "tierlista", "okreg"), [
+      ("poslowie.html", _("Posłowie"), ("posel", "poslowie", "klub", "przejscia", "okreg", "interpelacje"), [
         ("poslowie.html", _("Lista posłów"), ("poslowie",)),
         ("kluby.html", _("Kluby"), ("klub",)),
+        ("przejscia.html", _("Przejścia między klubami"), ("przejscia",)),
         ("okregi.html", _("Okręgi wyborcze"), ("okreg",)),
-        ("interpelacje.html", _("Interpelacje"), ("interpelacje",)),
-        ("tierlista.html", _("Tier lista posłów"), ("tierlista",))]),
-      ("kompas.html", _("Kompas"), ("kompas",), []),
-      ("komisje.html", _("Komisje"), ("komisj",), [
-        ("komisje.html", _("Wszystkie komisje"), ("komisje.html", "komisja/")),
-        ("komisje-zmiany.html", _("Zmiany w składach"), ("komisje-zmiany",))]),
+        ("interpelacje.html", _("Interpelacje"), ("interpelacje",))]),
+      ("komisje.html", _("Komisje"), ("komisj",), []),
       ("statystyki.html", _("Statystyki"), ("statystyki",), []),
-      ("liga.html", "Fantasy", ("liga",), []),
     ] %}
+    {#- the tools, one entry grouped by what they are for (series ux/wybory/sejmomat-narzedzia-ux.json): (heading,
+        [(link, label, path prefixes)]); "#grafiki" is the share window, a button on every page but Sejmdle's #}
+    {%- set tools = [
+      (_("Sprawdź"), [
+        ("kompas.html", _("Kompas sejmowy"), ("kompas",)),
+        ("porownaj-glosowania.html", _("Porównaj głosowania"), ("porownaj",)),
+        ("glosowanie-na-zywo.html", _("Głosowanie na żywo"), ("glosowanie-na-zywo",))]),
+      (_("Symuluj"), [
+        ("przewiduj.html", _("Przewiduj wynik"), ("przewiduj",)),
+        ("gdyby-wszyscy-byli.html", _("Co gdyby?"), ("gdyby",))]),
+      (_("Zagraj"), [
+        ("sejmdle/", "Sejmdle", ("sejmdle",)),
+        ("tierlista.html", _("Tier lista posłów"), ("tierlista",)),
+        ("liga.html", _("Sejmowa liga"), ("liga",))]),
+      (_("Udostępnij"), [
+        ("#grafiki", _("Grafiki do udostępnienia"), ())]),
+    ] %}
+    {%- set tool_prefixes = ("narzedzia", "kompas", "przewiduj", "gdyby", "tierlista", "liga", "sejmdle", "glosowanie-na-zywo") %}
     {#- sections still being tried out: a "Beta" tag after their name #}
     {%- set beta = ("liga.html",) %}
+    {#- on phones the header names the section the page is in (static/frame.css .ctx-title) #}
+    {%- set ctx = [] %}{% for href, label, prefixes, sub in sections %}{% if path.startswith(prefixes) %}{% set _x = ctx.append(label) %}{% endif %}{% endfor %}
+    {%- if path.startswith(tool_prefixes) %}{% set _x = ctx.append(_("Narzędzia")) %}{% endif %}
+    {%- if ctx %}
+    <span class="ctx-title" aria-hidden="true">{{ ctx[0] }}</span>
+    {%- endif %}
     <nav id="site-nav" aria-label="{{ _("Główna nawigacja") }}">
       {#- below 1600px the nav is a drawer over the page (static/header.css, static/header.js) #}
       <button type="button" class="nav-close" aria-label="{{ _("Zamknij menu") }}" title="{{ _("Zamknij menu") }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
@@ -42,14 +63,33 @@
           <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-{{ loop.index }}"><span class="visually-hidden">{{ label }}: {{ _("więcej") }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <ul class="sub" id="sub-{{ loop.index }}">
             {%- for s_href, s_label, s_prefixes in sub %}
-            <li><a href="{{ root }}{{ s_href }}"{% if path.startswith(s_prefixes) %} aria-current="page"{% endif %}>{{ s_label }}</a></li>
+            {#- Sejmplayer (the latest day's debates with their text) stands out (series ux/wybory/sejmomat-sejmplayer-ux2.json) #}
+            <li{% if s_href.startswith("sejmplayer/") %} class="sub-watch"{% endif %}><a href="{{ root }}{{ s_href }}"{% if path.startswith(s_prefixes) %} aria-current="page"{% endif %}>{% if s_href.startswith("sejmplayer/") %}<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>{% endif %}{{ s_label }}</a></li>
             {%- endfor %}
           </ul>
           {%- endif %}
         </li>
       {%- endfor %}
-        {#- on phones Sejmdle and the language switch move here, into the menu, so the header keeps to one row #}
-        <li class="nav-item nav-phone"><a href="{{ site_root }}sejmdle/"{% if path.startswith("sejmdle") %} aria-current="page"{% endif %}>Sejmdle</a></li>
+        <li class="nav-item has-sub nav-tools{% if path.startswith(tool_prefixes) %} current{% endif %}">
+          <a href="{{ root }}narzedzia.html"{% if path.startswith(tool_prefixes) %} aria-current="page"{% endif %}>{{ _("Narzędzia") }}</a>
+          <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-tools"><span class="visually-hidden">{{ _("Narzędzia") }}: {{ _("więcej") }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="sub sub-groups" id="sub-tools">
+            {%- for heading, items in tools %}
+            <li class="sub-group"><span class="sub-h">{{ heading }}</span>
+              <ul>
+              {%- for s_href, s_label, s_prefixes in items %}
+              {%- if s_href == "#grafiki" %}
+                <li>{% if path.startswith("sejmdle") %}<a href="{{ root }}index.html#grafiki">{{ s_label }}</a>{% else %}<button type="button" class="sub-btn" data-share-open aria-haspopup="dialog" aria-controls="grafiki">{{ s_label }}</button>{% endif %}</li>
+              {%- else %}
+                <li><a href="{{ site_root if s_href == "sejmdle/" else root }}{{ s_href }}"{% if s_prefixes and path.startswith(s_prefixes) %} aria-current="page"{% endif %}>{{ s_label }}{% if s_href in beta %}<span class="nav-beta">Beta</span>{% endif %}</a></li>
+              {%- endif %}
+              {%- endfor %}
+              </ul>
+            </li>
+            {%- endfor %}
+          </ul>
+        </li>
+        {#- on phones the language switch moves here, into the menu, so the header keeps to one row #}
         <li class="nav-item nav-lang">{% if lang == "pl" %}<a href="{{ alternates.en }}" hreflang="en" lang="en">English</a>{% else %}<a href="{{ alternates.pl }}" hreflang="pl" lang="pl">Polski</a>{% endif %}</li>
       </ul>
     </nav>
@@ -60,21 +100,14 @@
       <input id="site-q" type="search" name="q" placeholder="{{ _("Szukaj…") }}" autocomplete="off" enterkeyhint="search">
     </form>
     {%- endif %}
-    {#- images to share (the window in templates/base.html; Sejmdle's page has none, so there it
-        leads to the home page's) and the daily games, apart from the sections, next to search #}
-    {%- set share_icon %}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="m21 16-5-5-9 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>{% endset %}
-    {%- if path.startswith("sejmdle") %}
-    <a class="nav-share" href="{{ root }}index.html#grafiki" title="{{ _("Grafiki do udostępnienia") }}">{{ share_icon }}<span class="nav-share-text">{{ _("Grafiki") }}</span></a>
-    {%- else %}
-    <button type="button" class="nav-share" data-share-open aria-haspopup="dialog" aria-controls="grafiki" title="{{ _("Grafiki do udostępnienia") }}">{{ share_icon }}<span class="nav-share-text">{{ _("Grafiki") }}</span></button>
-    {%- endif %}
-    <a class="nav-game" href="{{ site_root }}sejmdle/"{% if path.startswith("sejmdle") %} aria-current="page"{% endif %}><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5" opacity=".55"/><rect x="1" y="9" width="6" height="6" rx="1.5" opacity=".55"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg><span class="nav-game-text">Sejmdle</span></a>
+    {#- the reader's own MPs, pinned (static/header.js, from localStorage "sejmomat-moi-poslowie"; marked on MP pages) #}
+    <a class="my-mps" href="{{ root }}poslowie.html#twoi" data-my-mps hidden><span class="my-mps-label">{{ _("Twoi posłowie") }}</span><span class="my-mps-faces"></span></a>
     <div class="tools">
       <div class="lang">
         {% if lang == "pl" %}<strong>PL</strong> · <a href="{{ alternates.en }}" hreflang="en" lang="en">EN</a>
         {% else %}<a href="{{ alternates.pl }}" hreflang="pl" lang="pl">PL</a> · <strong>EN</strong>{% endif %}
       </div>
-      {#- the look: light or dark, and the style (static/header.js); without scripts the button does nothing #}
+      {#- the look: light or dark, and the layout (static/header.js); without scripts the button does nothing #}
       <div class="look">
       <button type="button" class="theme-switch" aria-label="{{ _("Wygląd") }}" title="{{ _("Wygląd") }}" aria-expanded="false" aria-controls="look-menu">
         <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
@@ -86,12 +119,13 @@
           <button type="button" role="radio" data-theme-pick="light">{{ _("Jasny") }}</button>
           <button type="button" role="radio" data-theme-pick="dark">{{ _("Ciemny") }}</button>
         </div>
-        <div class="look-style">
-          <p class="look-h" id="look-style">{{ _("Styl") }}</p>
-          <div class="look-opts" role="radiogroup" aria-labelledby="look-style">
-            <button type="button" role="radio" data-style-pick="">Sejmomat</button>
-            <button type="button" role="radio" data-style-pick="klasyczny">{{ _("Klasyczny") }}</button>
-            <button type="button" role="radio" data-style-pick="neon">Neon</button>
+        {#- the layout (static/frame.css, data-uklad on <html>); pages without it (Sejmdle) leave it out #}
+        <div class="look-layout">
+          <p class="look-h" id="look-layout">{{ _("Układ") }}</p>
+          <div class="look-opts look-opts-3" role="radiogroup" aria-labelledby="look-layout">
+            <button type="button" role="radio" data-layout-pick="sala">{{ _("Sala") }}</button>
+            <button type="button" role="radio" data-layout-pick="dziennik">{{ _("Dziennik") }}</button>
+            <button type="button" role="radio" data-layout-pick="pulpit">{{ _("Pulpit") }}</button>
           </div>
         </div>
       </div>

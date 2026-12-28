@@ -6,7 +6,11 @@
 {% block main_attrs %} data-pagefind-body{% endblock %}
 {% block content %}
 {{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy")), (root ~ "weta.html", _("Weta Prezydenta"))], _("Weto z") ~ " " ~ (x.veto | date_pl)) }}
-<h1 lang="pl">{{ x.title }}</h1>
+{% if x.bill and x.bill.name %}{% import "_bill.html" as bill with context %}
+{{ bill.status(x.bill.road) }}
+<h1 lang="pl">{{ x.bill.name }}</h1>
+<p class="bl-official" lang="pl">{{ x.title }}</p>
+{% else %}<h1 lang="pl">{{ x.title }}</h1>{% endif %}
 <p>{{ x.president }} {{ _("odmówił podpisania ustawy") }} {{ x.veto | date_pl }}.</p>
 <table class="facts">
   <tbody>
@@ -14,7 +18,7 @@
   {% if x.sent %}<tr><th>{{ _("Przekazana Prezydentowi") }}</th><td>{{ x.sent | date_pl }}</td></tr>{% endif %}
   <tr><th>{{ _("Weto") }}</th><td>{{ x.veto | date_pl }}</td></tr>
   <tr><th>{{ _("Co zrobił Sejm") }}</th><td>{{ veto_status(x, root) }}</td></tr>
-  {% if x.bill %}<tr><th>{{ _("Przebieg prac i głosowania") }}</th><td><a href="{{ root }}ustawa/{{ x.bill.root }}.html">{{ _("druk nr") }} {{ x.bill.root }}</a></td></tr>{% endif %}
+  {% if x.bill %}<tr><th>{{ _("Przebieg prac i głosowania") }}</th><td><a href="{{ root }}ustawa/{{ x.bill.root }}.html">{{ _("druk nr") }} {{ x.bill.root }}</a>{% if x.bill.road %} <span class="muted">· {{ _("droga ustawy i głosowania") }}</span>{% endif %}</td></tr>{% endif %}
   {% if x.print %}<tr><th>{{ _("Wniosek Prezydenta") }}</th><td><a href="{{ print_url(x.print.number) }}">{{ _("druk nr") }} {{ x.print.number }}</a>{% if x.print.pages %} <span class="muted">({{ x.print.pages }} {{ x.print.pages | plural(_("strona"), _("strony"), _("stron")) }})</span>{% endif %}</td></tr>{% endif %}
   </tbody>
 </table>

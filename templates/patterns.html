@@ -1,0 +1,49 @@
+{# The frame's components on the latest sitting's votes (sejmomat/build.py pattern_samples): for whoever builds a
+   screen of the new look (stage 3) and for checking the frame in each layout and theme. Not in the sitemap. #}
+{% extends "base.html" %}
+{% from "_macros.html" import crumbs %}
+{% from "_frame.html" import vote_figure, figure_legend, result_bar, vote_table with context %}
+{% block title %}{{ _("Wzornik") }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block axis %}
+<p class="muted">{{ _("Oś strony: daty, dni posiedzenia albo lista, z której wybiera się to, co obok.") }}</p>
+<ol class="sample-axis">
+  {%- for v in samples.votes %}
+  <li><a href="#v{{ loop.index }}">{{ v.topic | short_name(v.senate) }}</a> {{ result_bar(v, mini=true) }}</li>
+  {%- endfor %}
+</ol>
+{% endblock %}
+{% block side %}
+<h2>{{ _("Znaki głosów") }}</h2>
+{{ figure_legend() }}
+<p class="muted">{{ _("W kolorze klubu:") }}</p>
+{{ figure_legend("KO") }}
+{{ figure_legend("PiS") }}
+{% endblock %}
+{% block content %}
+{{ crumbs(root, [], _("Wzornik")) }}
+<h1>{{ _("Wzornik") }}</h1>
+<p class="muted">{{ _("Wspólne części nowego wyglądu na głosowaniach z ostatniego posiedzenia: wynik z progiem większości, tabela głosów klubów ze znakami, sala ze znakami w kolorach klubów i krótkie nazwy rodzajów głosowań.") }}</p>
+{% for v in samples.votes %}
+<section class="sample card" id="v{{ loop.index }}">
+  <h2>{{ v.topic | short_name(v.senate) }}</h2>
+  <p class="muted"><a href="{{ vote_url(v, root) }}">{{ v.agenda | truncate(140) }}</a></p>
+  {{ result_bar(v) }}
+  {{ vote_table(v, root) }}
+  {% if loop.first %}
+  <div class="sample-hall" data-sample-hall data-plan="{{ site_root }}dane/sala.json" data-ballots='{{ v.ballots | tojson }}'
+    data-label="{{ _("Sala obrad: głosy posłów") }}"></div>
+  {% endif %}
+</section>
+{% endfor %}
+<section class="sample">
+<h2>{{ _("Krótkie nazwy") }}</h2>
+<div class="sample-names">
+  {%- for topic, senate in samples.topics %}
+  <span>{{ topic | short_name(senate) }}</span><span class="muted" title="{{ topic }}">{{ topic }}</span>
+  {%- endfor %}
+</div>
+</section>
+<script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
+<script src="{{ site_root }}static/patterns.js?v={{ static_version('patterns.js') }}" defer></script>
+{% endblock %}

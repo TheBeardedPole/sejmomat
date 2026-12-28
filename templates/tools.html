@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_macros.html" import crumbs %}
+{% from "_tools.html" import tool_icon, tool_href with context %}
+{# The tools and games, grouped by what the reader wants to do (sejmomat/tools.py; series
+   ux/wybory/sejmomat-narzedzia-ux.json, step "wejscie": groups by purpose), one sentence on each. The league needs
+   the hosting's PHP, which this copy of the site does not have: it is listed with a note and links to sejmomat.pl. #}
+{% block title %}{{ _("Narzędzia i gry") }}{% endblock %}
+{% block description %}{{ _("Kompas sejmowy, Co gdyby?, Przewiduj głosowanie, porównanie głosowań, tier lista posłów, Sejmdle i grafiki do udostępnienia: wszystko na prawdziwych danych Sejmu.") }}{% endblock %}
+{% block content %}
+{{ crumbs(root, [], _("Narzędzia")) }}
+<h1>{{ _("Narzędzia i gry") }}</h1>
+<p class="tool-intro">{{ _("Zagłosuj sam, sprawdź, co by było, gdyby, albo przygotuj grafikę. Wszystko działa na prawdziwych danych Sejmu, w Twojej przeglądarce.") }}</p>
+<div class="tools-groups">
+  {%- for gkey, heading, about in TOOL_GROUPS %}
+  <section class="tools-group" aria-labelledby="g-{{ gkey }}">
+    <h2 id="g-{{ gkey }}">{{ _(heading) }}</h2>
+    <p class="muted">{{ _(about) }}</p>
+    <ul class="tools-list">
+      {%- for t in TOOLS if t.group == gkey %}
+      <li class="tools-item{% if t.note %} is-away{% endif %}">
+        {%- if t.href == "#grafiki" %}
+        <button type="button" class="tools-link" data-share-open aria-haspopup="dialog" aria-controls="grafiki">{{ tool_icon(t.icon) }}<span><b>{{ t.label if t.name else _(t.label) }}</b><span class="tools-about">{{ _(t.about) }}</span></span></button>
+        {%- else %}
+        <a class="tools-link" href="{{ tool_href(t) }}"{% if t.note %} rel="noopener"{% endif %}>{{ tool_icon(t.icon) }}<span><b>{{ t.label if t.name else _(t.label) }}</b><span class="tools-about">{{ _(t.about) }}</span>
+          {%- if t.note %}<span class="tools-note">{{ _(t.note) }} <span class="tools-away">sejmomat.pl ↗</span></span>{% endif %}</span></a>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+</div>
+<p class="muted">{{ _("Twoje odpowiedzi, typy i zmiany zostają w przeglądarce, a link do udostępnienia zawiera je w całości.") }} <a href="{{ root }}prywatnosc.html">{{ _("Prywatność") }}</a></p>
+{% endblock %}

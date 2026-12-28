@@ -1,12 +1,13 @@
 {% extends "base.html" %}
-{% from "_macros.html" import result_badge, counts, law_changes, bill_diff, crumbs, osr_sections, how %}
+{% from "_macros.html" import result_badge, counts, law_changes, bill_diff, crumbs, osr_sections, how, print_link %}
 {% from "_macros.html" import club_link, club_names, club_logo %}
+{% import "_amend.html" as amend with context %}
 {% block title %}{{ _("Druk nr") }} {{ num }}: {{ (meta.title or "") | truncate(90) }}{% endblock %}
 {% block description %}{{ _("Druk nr") }} {{ num }}{% if meta.documentDate %} ({{ meta.documentDate | date_pl }}){% endif %}: {{ meta.title }}{% endblock %}
 {% block main_attrs %} data-pagefind-body{% endblock %}
 {% block content %}
 {% set root_print = (meta.processPrint or [none])[0] %}
-{{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))] + ([(root ~ "ustawa/" ~ root_print ~ ".html", bill_by_root[root_print].title | truncate(70), "pl")] if root_print and root_print in bill_by_root and root_print != num else []), _("druk nr") ~ " " ~ num) }}
+{{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))] + ([(root ~ "ustawa/" ~ root_print ~ ".html", bill_by_root[root_print].name or (bill_by_root[root_print].title | truncate(70)), "pl")] if root_print and root_print in bill_by_root and root_print != num else []), _("druk nr") ~ " " ~ num) }}
 <h1 lang="pl">{{ meta.title }}</h1>
 <p class="muted">{{ _("Druk nr") }} {{ num }} ·
   {% if root_print == num and num in bill_by_root %}<a href="{{ root }}ustawa/{{ num }}.html">{{ _("Wszystkie głosowania") }}</a> · {% endif %}
@@ -39,8 +40,9 @@
     {% if it.authors %}{{ _("Zgłaszający") }}: {{ club_names(it.authors, root) }}{% endif %}
     {% if it.recommendation %} · {{ _("rekomendacja komisji") }}: <strong>{{ _(it.recommendation) }}</strong>{% endif %}
   </p>
-  <div class="text" lang="pl">{{ it.text }}</div>
-  {% if it.bill_diff %}{{ bill_diff(it.bill_diff, root, printed) }}{% else %}{% for c in it.changes %}<div class="diff" lang="pl"><span class="where">{{ c.where or _("zmiana") }}</span>{{ c.html | safe }}</div>{% endfor %}{% endif %}
+  <div class="text av-text" lang="pl" data-av-clamp>{{ it.text }}</div>
+  {% if it.bill_diff %}{{ amend.viewer(it.bill_diff, id, root, printed, page=root ~ "poprawka/" ~ num ~ "-" ~ id ~ ".html") }}
+  {% else %}{% for c in it.changes %}<div class="diff" lang="pl"><span class="where">{{ c.where or _("zmiana") }}</span>{{ c.html | safe }}</div>{% endfor %}{% endif %}
   {% if it.law %}<p class="note"><strong>{{ _("Zmiany w obowiązującym prawie") }}</strong></p>{{ law_changes(it.law) }}{% endif %}
     {% for n in it.notes %}<p class="note">{{ _("Uwaga") }}: <span lang="pl">{{ n }}</span></p>{% endfor %}
   {% for v in decided.get((num, id), []) %}

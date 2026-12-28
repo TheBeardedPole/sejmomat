@@ -1,63 +1,188 @@
 {% extends "base.html" %}
+{#- The next sitting (or the one under way): its agenda. Second round of the screen's choices (ux/wybory/sejmomat-nadchodzace-ux.json):
+    a sentence and a countdown instead of four tiles; compact points (two lines of the title, then who presents and the
+    prints); one bar for the stage of a bill; the club of the presenting MP, the bill's AI summary, a link to Przewiduj,
+    the reader's MPs marked (static/upcoming.js); the hall beside the agenda with the presenting MPs ringed; the day
+    plan once the Chancellery's timetable is out; during the sitting the points with their votes so far and the
+    timetable's slot of the moment. #}
 {% from "_section_nav.html" import section_nav with context %}
-{% from "_macros.html" import print_link, crumbs %}
+{% from "_macros.html" import print_link, crumbs, club_link %}
 {% from "_cards.html" import live_box, new_votes with context %}
+{% from "_follow.html" import actions, follow with context %}
+{% from "_ai.html" import ai_request with context %}
 {% set u = upcoming %}
 {% macro when(dates) %}{{ dates[0] | date_pl }}{% if dates[-1] != dates[0] %} – {{ dates[-1] | date_pl }}{% endif %}{% endmacro %}
+{#- where a bill is, read from the point's wording: a first reading, a committee's report on a bill (the second
+    reading), a report on the Senate's resolution, the President's motion; other points have no bar #}
+{% macro stage_line(item) -%}
+{%- set kind = (item.kind or "") | lower %}{% set rest = (item.rest or "") | lower %}
+{%- if "pierwsze czytanie" in kind and "ustaw" in rest %}{% set at = 0 %}
+{%- elif "sprawozdanie" in kind and "senatu" in rest and "ustaw" in rest %}{% set at = 3 %}
+{%- elif "sprawozdanie" in kind and "projek" in rest and "ustaw" in rest and "uchwał" not in rest.split("ustaw")[0] %}{% set at = 1 %}
+{%- elif "prezydent" in rest and "ponown" in rest %}{% set at = 4 %}
+{%- else %}{% set at = none %}{% endif %}
+{%- if at is not none %}
+{%- set labels = (_("I czytanie"), _("II czytanie"), _("III czytanie"), _("Senat"), _("Prezydent")) %}
+<p class="up-stage" role="img" aria-label="{{ _('Etap prac nad ustawą') }}: {{ labels[at] }}">
+  <span class="up-stage-bar" aria-hidden="true">{% for label in labels %}<i{% if loop.index0 < at %} class="done"{% elif loop.index0 == at %} class="now"{% endif %}></i>{% endfor %}</span>
+  <span>{{ _("etap {n} z {m}").replace("{n}", (at + 1) | string).replace("{m}", "5") }}: <b>{{ labels[at] }}</b></span>
+</p>
+{%- endif %}
+{%- endmacro %}
+{#- the club of a presenting MP: its colour and its name #}
+{% macro club_chip(club) -%}
+<span class="up-club" style="--kc:var(--c-{{ club_colour_key(club or 'niez.') }})"><i aria-hidden="true"></i>{% if club and club != "niez." %}{{ club | club_label }}{% else %}{{ _("bez klubu") }}{% endif %}</span>
+{%- endmacro %}
+{#- one point of the agenda. group: the list's index (0: the agenda, 1: what may be added, 2: after the stars);
+    slots: the hours the timetable gives it, when the agenda is shown by days #}
+{% macro agenda_item(item, group, slots=none) %}
+{%- set club_of = {} %}{% for p in item.presenters %}{% set _x = club_of.update({p.id: p.club}) %}{% endfor %}
+{%- set prog = (u.progress["items"].get(item.n | string) if group == 0 and u.under_way and u.progress else none) %}
+{%- set is_last = prog and u.progress.last == item.n | string %}
+<li value="{{ item.n }}" id="punkt-{{ item.n }}{% if group %}-d{{ group }}{% endif %}" class="up-it{% if is_last %} up-last{% endif %}" data-mps="{{ item.presenters | map(attribute='id') | join(' ') }}">
+  <div class="up-k">{% if slots %}<span class="up-time">{{ slots[0][0] }}</span>{% endif %}<strong>{{ item.kind }}</strong> {{ item.rest }}{% if item.eu %} <span class="eu" title="{{ _('Projekt mający na celu wykonanie prawa Unii Europejskiej') }}">UE</span>{% endif %}<span class="up-my" hidden>{{ _("Twój poseł") }}</span></div>
+  <div class="up-sub">
+    {%- for note in item.notes %}
+    <span class="notes">{% for text, mp in note %}{% if mp %}<a href="{{ root }}posel/{{ mp }}.html">{{ text }}</a> {{ club_chip(club_of.get(mp)) }}{% else %}{{ text }}{% endif %}{% endfor %}</span>
+    {%- endfor %}
+    {%- if item.prints %}<span class="up-prints">{{ _("Druki") }}: {% for p in item.prints %}{{ print_link(p, root, printed) }}{{ ", " if not loop.last }}{% endfor %}</span>{% endif %}
+    {%- if item.bill %}<a href="{{ root }}ustawa/{{ item.bill }}.html">{{ _("Przebieg prac nad projektem") }} →</a>{% endif %}
+  </div>
+  {{ stage_line(item) }}
+  {%- if prog %}
+  <p class="up-prog{% if is_last %} now{% endif %}"><i aria-hidden="true"></i>{{ _("głosowania: {n}").replace("{n}", prog.votes | string) }}, {{ _("ostatnie o {t}").replace("{t}", prog.last[11:16]) }}{% if is_last %} · <b>{{ _("tu padło ostatnie głosowanie") }}</b>{% endif %}</p>
+  {%- endif %}
+  <div class="up-more">
+  {%- set ai = ai_bills.get(item.root) if item.root else none %}
+  {%- if ai and not ai.insufficient %}
+  <details class="up-ai"><summary><span class="up-aib">AI</span>{{ ai.summary | truncate(150, true, "…") }}</summary>
+    <p lang="pl">{{ ai.summary }}</p>
+    <p class="note">{{ _("Napisał model językowy na podstawie druku projektu, bez ludzkiej weryfikacji; może coś pominąć.") }}{% if item.bill %} <a href="{{ root }}ustawa/{{ item.bill }}.html#streszczenie-ai">{{ _("Całe streszczenie") }}</a>{% endif %}</p></details>
+  {%- elif item.root and item.root in ai_eligible %}
+  <details class="up-ai none"><summary><span class="up-aib">AI</span>{{ _("Brak streszczenia projektu") }}</summary>{{ ai_request(item.root, root) }}</details>
+  {%- endif %}
+  {%- if item.root and item.prints %}
+  <p class="up-pred"><a href="{{ root }}przewiduj.html#p={{ u.number }}:{{ item.root }}">{{ _("Przewiduj głosowanie") }} →</a></p>
+  {%- endif %}
+  </div>
+</li>
+{% endmacro %}
 {% block title %}{% if u and u.under_way %}{{ _("Trwające posiedzenie") }}{% else %}{{ _("Nadchodzące posiedzenie") }}{% endif %}{% if u %}: {{ sitting_name(u.number) }}{% endif %}{% endblock %}
 {% block description %}{% if u %}{{ sitting_name(u.number) }}, {{ when(u.dates) | trim }}: {{ _("porządek obrad") }}, {{ u.groups | sum(attribute="items", start=[]) | length }} {{ _("punktów") }}.{% else %}{{ _("Porządek obrad następnego posiedzenia Sejmu.") }}{% endif %}{% endblock %}
+{% block head %}<link rel="alternate" type="application/rss+xml" title="{{ _('Sejmomat: posiedzenia Sejmu') }}" href="{{ site_root }}kanal/posiedzenia.xml">{% endblock %}
+{#- the hall beside the agenda (static/upcoming.js on static/hall.js): the seats in the clubs' colours, the MPs who present
+    points ringed and named, the reader's pinned MPs against the agenda #}
+{% block side %}
+{% if u %}
+{% set presenters = {} %}
+{% for g in u.groups %}{% set gi = loop.index0 %}{% for item in g["items"] %}{% for p in item.presenters %}
+{%- set _x = presenters.setdefault(p.id, {"id": p.id, "name": p.name, "club": p.club, "points": []}) %}
+{%- set _y = presenters[p.id].points.append([item.n, "punkt-" ~ item.n ~ ("-d" ~ gi if gi else "")]) %}
+{%- endfor %}{% endfor %}{% endfor %}
+<section class="up-hall" data-up-hall data-plan="{{ site_root }}dane/sala.json" data-root="{{ root }}"
+  data-presenters="{{ presenters.values() | list | tojson | forceescape }}"
+  data-labels="{{ {"pin": _("Twoi posłowie a porządek obrad"), "speaks": _("uzasadnia lub sprawozdaje"), "none": _("nie występuje w porządku obrad"),
+                   "point": _("punkt"), "seat": _("Sala obrad: miejsca klubów i posłowie z porządku obrad")} | tojson | forceescape }}">
+  <p class="up-hall-cap">{{ _("Sala Sejmu: miejsca w kolorach klubów. Obwiedzeni są posłowie, którzy uzasadniają projekty albo sprawozdają w komisjach.") }}</p>
+  <div class="up-hall-plan" data-up-plan></div>
+  <ul class="vhall-clubs">
+    {%- for c in club_rows if c.current %}<li style="--kc:var(--c-{{ club_colour_key(c.id) }})"><i class="vhall-sw" aria-hidden="true"></i>{{ club_link(c.id, root) }}</li>{% endfor %}
+  </ul>
+  {%- if presenters %}
+  <h3>{{ _("Kto uzasadnia i sprawozdaje") }} <span class="muted">{{ presenters | length }}</span></h3>
+  <ul class="up-who">
+    {%- for p in presenters.values() | sort(attribute="name") %}
+    <li>{{ club_chip(p.club) }} <a href="{{ root }}posel/{{ p.id }}.html">{{ p.name }}</a> <span class="muted">{% for n, anchor in p.points %}<a href="#{{ anchor }}">{{ _("punkt") }} {{ n }}</a>{{ ", " if not loop.last }}{% endfor %}</span></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  <div class="up-mine" data-up-mine hidden></div>
+</section>
+<script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
+<script src="{{ site_root }}static/upcoming.js?v={{ static_version('upcoming.js') }}" defer></script>
+{% endif %}
+{% endblock %}
 {% block content %}
 {{ crumbs(root, [(root ~ "posiedzenia.html", _("Posiedzenia"))], _("Nadchodzące posiedzenie")) }}
 {% if u %}
 {% set items = u.groups | sum(attribute="items", start=[]) %}
+{% set main_n = u.groups[0]["items"] | length %}
+{% set first_n = items | selectattr("kind", "equalto", "Pierwsze czytanie") | list | length %}
+{% set eu_n = items | selectattr("eu") | list | length %}
+{% set hour = u.start %}
 <h1>{% if u.under_way %}{{ _("Trwające posiedzenie") }}{% else %}{{ _("Nadchodzące posiedzenie") }}{% endif %}: {{ sitting_name(u.number) }}</h1>
 {{ section_nav("sittings", "nadchodzace-posiedzenie.html") }}
-<p class="tagline">{{ when(u.dates) }} · {{ u.dates | length }} {{ _("dni obrad") }}</p>
-{% if timetable_days %}<p><a class="btn" href="{{ root }}harmonogram-obrad.html">{{ _("Harmonogram obrad: planowane godziny punktów") }} →</a></p>{% endif %}
+{#- a sentence instead of tiles: when, how many points, how many first readings, how many may be added #}
+<p class="up-lead">
+  {%- set at = (" " ~ _("o godz. {h}").replace("{h}", hour)) if hour else "" %}
+  {%- if u.under_way %}{{ _("Obrady zaczęły się {date}{at} i potrwają do {end}.").replace("{date}", u.dates[0] | date_pl).replace("{at}", at).replace("{end}", u.dates[-1] | date_pl) }}
+  {%- else %}{{ _("Obrady zaczną się {date}{at} i potrwają {days}.").replace("{date}", u.dates[0] | date_pl).replace("{at}", at).replace("{days}", (u.dates | length | string) ~ " " ~ ((u.dates | length) | plural(_("dzień"), _("dni"), _("dni")))) }}{% endif %}
+  {%- set eu_part = (" (" ~ (_("z nich {n} wykonuje prawo Unii Europejskiej") if eu_n == 1 else _("z nich {n} wykonują prawo Unii Europejskiej")).replace("{n}", eu_n | string) ~ ")") if eu_n else "" %}
+  {{ _("W porządku jest {n} {points}, w tym {f} {readings} projektów ustaw{eu}.").replace("{n}", main_n | string).replace("{points}", main_n | plural(_("punkt"), _("punkty"), _("punktów"))).replace("{f}", first_n | string).replace("{readings}", first_n | plural(_("pierwsze czytanie"), _("pierwsze czytania"), _("pierwszych czytań"))).replace("{eu}", eu_part) }}
+  {%- if items | length > main_n %} {{ _("Do porządku może dojść jeszcze {n} {points}.").replace("{n}", (items | length - main_n) | string).replace("{points}", (items | length - main_n) | plural(_("punkt"), _("punkty"), _("punktów"))) }}{% endif %}
+</p>
+<div class="up-countdown" data-up-countdown data-start="{{ u.dates[0] }}" data-at="{{ ("0" ~ hour)[-5:] if hour else "" }}" data-end="{{ u.dates[-1] }}"
+  data-labels="{{ {"one": _("dzień do początku obrad"), "many": _("dni do początku obrad"), "tomorrow": _("Obrady zaczynają się jutro"), "today": _("Obrady zaczynają się dziś"), "on": _("Obrady trwają")} | tojson | forceescape }}">
+  <span class="up-cd-n" hidden><b></b> <span></span></span>
+  <ol class="up-days" aria-label="{{ _('Dni obrad') }}">
+    {%- for d in u.dates %}<li><b>{{ d[8:] | int }}</b><span>{{ d | weekday }}</span></li>{% endfor %}
+  </ol>
+  {%- if timetable_days %}<a class="btn" href="{{ root }}harmonogram-obrad.html">{{ _("Harmonogram obrad: planowane godziny punktów") }} →</a>
+  {%- else %}<span class="muted">{{ _("Godziny punktów: harmonogram w przygotowaniu.") }}</span>{% endif %}
+</div>
+<p class="muted up-note">{{ _("Porządek obrad może się jeszcze zmienić; kolejność punktów ustala Marszałek Sejmu tuż przed posiedzeniem.") }}</p>
+<div class="up-follow">
+  {% call actions() %}{{ follow(rss="kanal/posiedzenia.xml", ics="kalendarz/posiedzenia.ics", rss_label=_("Kanał RSS: porządek obrad"), ics_label=_("Kalendarz posiedzeń")) }}{% endcall %}
+  {%- if planned %}
+  <p class="follow-next"><strong>{{ _("Kolejne terminy") }}:</strong> {% for p in planned[:4] %}{{ when(p.dates) }}{{ "; " if not loop.last }}{% endfor %}</p>
+  {%- endif %}
+</div>
 {{ live_box() }}
 {% if u.under_way %}
 {% set built = sittings.get(u.number) %}
 {{ new_votes(u.number, built[-1].votingNumber if built else 0, u.dates) }}
 {% if built %}<p><a href="{{ root }}posiedzenie/{{ u.number }}.html">{{ _("Wszystkie głosowania na tym posiedzeniu") }} ({{ built | length }}+) →</a></p>{% endif %}
+{%- if timetable_days %}
+<p class="up-plan" data-up-plan-now hidden data-labels="{{ {"now": _("Według harmonogramu teraz"), "note": _("To plan Kancelarii Sejmu, nie stan obrad: API nie podaje punktu omawianego na żywo.")} | tojson | forceescape }}"
+  data-slots="{{ u.plan_slots | tojson | forceescape }}"></p>
+{%- endif %}
 {% endif %}
-<div class="grid">
-  <div class="card stat"><b>{{ u.groups[0]["items"] | length }}</b>{{ _("punktów w porządku obrad") }}</div>
-  {% if u.groups | length > 1 %}<div class="card stat"><b>{{ items | length - u.groups[0]["items"] | length }}</b>{{ _("punktów, które mogą zostać dodane") }}</div>{% endif %}
-  <div class="card stat"><b>{{ items | selectattr("kind", "equalto", "Pierwsze czytanie") | list | length }}</b>{{ _("pierwszych czytań projektów") }}</div>
-  <div class="card stat"><b>{{ items | selectattr("eu") | list | length }}</b>{{ _("projektów wykonujących prawo UE") }}</div>
-</div>
-<p class="muted">{{ _("Porządek obrad może się jeszcze zmienić; kolejność punktów ustala Marszałek Sejmu tuż przed posiedzeniem.") }}</p>
 
-{% for g in u.groups %}
-<h2{% if g.heading %} lang="pl"{% endif %}>{% if g.heading %}{{ g.heading }}{% else %}{{ _("Porządek obrad") }}{% endif %}</h2>
-<ol class="agenda" lang="pl"{% if g.start %} start="{{ g.start }}"{% endif %}>
-  {% for item in g["items"] %}
-  <li value="{{ item.n }}" id="punkt-{{ item.n }}">
-    <div><strong>{{ item.kind }}</strong> {{ item.rest }}{% if item.eu %} <span class="eu" title="{{ _('Projekt mający na celu wykonanie prawa Unii Europejskiej') }}">UE</span>{% endif %}</div>
-    {% for note in item.notes %}
-    <p class="notes">{% for text, mp in note %}{% if mp %}<a href="{{ root }}posel/{{ mp }}.html">{{ text }}</a>{% else %}{{ text }}{% endif %}{% endfor %}</p>
-    {% endfor %}
-    {% if item.prints or item.bill %}
-    <p class="links" lang="{{ lang }}">
-      {% if item.prints %}<span>{{ _("Druki") }}: {% for p in item.prints %}{{ print_link(p, root, printed) }}{{ ", " if not loop.last }}{% endfor %}</span>{% endif %}
-      {% if item.bill %}<a href="{{ root }}ustawa/{{ item.bill }}.html">{{ _("Przebieg prac nad projektem") }} →</a>{% endif %}
-    </p>
-    {% endif %}
-  </li>
-  {% endfor %}
+{% if u.days %}
+{#- the Chancellery's timetable is out: the agenda by day, with the hours #}
+{% for d in u.days %}
+<h2 class="up-day">{{ d.day | weekday | cap }} {{ d.day | date_pl }} <span class="muted">{{ _("od godz. {h}").replace("{h}", d["from"]) }}</span></h2>
+<ol class="agenda up-ol" lang="pl">
+  {% for row in d["items"] %}{{ agenda_item(row.item, 0, row.slots) }}{% endfor %}
 </ol>
 {% endfor %}
+{% if u.unplanned %}
+<h2>{{ _("Poza harmonogramem") }}</h2>
+<ol class="agenda up-ol" lang="pl">{% for item in u.unplanned %}{{ agenda_item(item, 0) }}{% endfor %}</ol>
+{% endif %}
+{% for g in u.groups[1:] %}
+{% set gi = loop.index %}
+<h2{% if g.heading %} lang="pl"{% endif %}>{{ g.heading if g.heading else _("Porządek obrad") }} <span class="muted">{{ g["items"] | length }}</span></h2>
+<ol class="agenda up-ol" lang="pl"{% if g.start %} start="{{ g.start }}"{% endif %}>
+  {% for item in g["items"] %}{{ agenda_item(item, gi) }}{% endfor %}
+</ol>
+{% endfor %}
+{% else %}
+{% if not timetable_days %}<p class="muted up-note">{{ _("Podział punktów na dni i godziny pojawi się, gdy Kancelaria Sejmu opublikuje harmonogram obrad.") }}</p>{% endif %}
+{% for g in u.groups %}
+{% set gi = loop.index0 %}
+<h2{% if g.heading %} lang="pl"{% endif %}>{{ g.heading if g.heading else _("Porządek obrad") }} <span class="muted">{{ g["items"] | length }}</span></h2>
+<ol class="agenda up-ol" lang="pl"{% if g.start %} start="{{ g.start }}"{% endif %}>
+  {% for item in g["items"] %}{{ agenda_item(item, gi) }}{% endfor %}
+</ol>
+{% endfor %}
+{% endif %}
 {% if u.note %}<p class="note" lang="pl">{{ u.note }}</p>{% endif %}
 {% else %}
 <h1>{{ _("Nadchodzące posiedzenie") }}</h1>
 {{ section_nav("sittings", "nadchodzace-posiedzenie.html") }}
 <p>{{ _("Porządek obrad następnego posiedzenia nie został jeszcze opublikowany. Sejm ogłasza go zwykle około tygodnia przed posiedzeniem.") }}</p>
-{% endif %}
-
-{% if planned %}
-<h2>{{ _("Kolejne planowane posiedzenia") }}</h2>
-<ul class="planned">
-  {% for p in planned[:8] %}<li>{{ when(p.dates) }}</li>{% endfor %}
-</ul>
+{% call actions() %}{{ follow(rss="kanal/posiedzenia.xml", ics="kalendarz/posiedzenia.ics", rss_label=_("Kanał RSS: porządek obrad"), ics_label=_("Kalendarz posiedzeń")) }}{% endcall %}
+{% if planned %}<p class="follow-next"><strong>{{ _("Kolejne terminy") }}:</strong> {% for p in planned[:4] %}{{ when(p.dates) }}{{ "; " if not loop.last }}{% endfor %}</p>{% endif %}
 {% endif %}
 {% endblock %}

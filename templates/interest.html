@@ -1,0 +1,80 @@
+{# A dział's page (dzial/<id>.html): what moved in it in the last days, its bills' topics, an MP of each club who works
+   on it, and the ways to follow it (sejmomat/interests.py listing and overview). `i`: the dział, `o`: its overview. #}
+{% extends "base.html" %}
+{% from "_macros.html" import crumbs, club_link %}
+{% from "_topics.html" import bill_line, follow_button, follow_links, interest_axis, name with context %}
+{% set days = interest_data.days %}
+{% block title %}{{ name(i) }} · {{ _("dział") }}{% endblock %}
+{% block description %}{{ _("Co dzieje się w Sejmie w dziale") }} {{ name(i) }}: {{ _("projekty, głosowania, etapy prac i posłowie, którzy się nim zajmują.") }}{% endblock %}
+{% block head %}<link rel="alternate" type="application/rss+xml" title="Sejmomat: {{ i.pl }}" href="{{ site_root }}kanal/dzial-{{ i.id }}.xml">{% endblock %}
+{% block axis %}{{ interest_axis(i.id) }}{% endblock %}
+{% block side %}
+<section class="tside">
+  <h2>{{ _("Obserwuj bez konta") }}</h2>
+  <p class="muted">{{ _("Dział zostaje w tej przeglądarce, wśród Twoich tematów na stronie głównej. Kanał RSS i kalendarz działają bez niej.") }}</p>
+  <p>{{ follow_button(i) }}</p>
+  {{ follow_links(i) }}
+</section>
+{% endblock %}
+{% block content %}
+{{ crumbs(root, [(root ~ "tematy.html", _("Tematy"))], name(i)) }}
+<h1>{{ name(i) }}</h1>
+<p class="tlead">
+{%- if o.events %}
+  {{ _("W ostatnich {n} dniach") | replace("{n}", days | string) }}: {{ o.events }} {{ o.events | plural(_("wydarzenie"), _("wydarzenia"), _("wydarzeń")) }}
+  {{ _("w") }} {{ o.bills }} {{ o.bills | plural(_("sprawie"), _("sprawach"), _("sprawach")) }},
+  {{ _("w tym") }} {{ o.decisive }} {{ o.decisive | plural(_("rozstrzygnięcie"), _("rozstrzygnięcia"), _("rozstrzygnięć")) }}
+  {%- if o.votes %} ({{ o.votes }} {{ o.votes | plural(_("głosowanie nad całością"), _("głosowania nad całością"), _("głosowań nad całością")) }}){% endif %}.
+{%- else %}
+  {{ _("W ostatnich {n} dniach nic w tym dziale się nie wydarzyło.") | replace("{n}", days | string) }}
+{%- endif %}
+  {{ i.tags | length }} {{ (i.tags | length) | plural(_("temat ustaw"), _("tematy ustaw"), _("tematów ustaw")) }} {{ _("w dziale") }}.</p>
+<p class="tactions">{{ follow_button(i) }} {{ follow_links(i, short=true) }}</p>
+
+<h2 id="sprawy">{{ _("Ostatnie sprawy") }}</h2>
+{% if o.recent %}
+<p class="muted">{{ _("Każda sprawa raz: jej kroki z ostatnich dni, od najstarszego, i wynik ostatniego głosowania nad całością.") }}</p>
+<ol class="tlines">{% for b in o.recent %}{{ bill_line(b) }}{% endfor %}</ol>
+{% if o.more %}<p><a class="btn2" href="{{ root }}wydarzenia.html?tematy={{ i.id }}">{{ _("Wszystkie sprawy w dziale") }} ({{ o.bills }}) →</a></p>{% endif %}
+{% else %}
+<p>{{ _("Nie ma nowych spraw.") }} <a href="{{ root }}ostatnie-posiedzenie.html">{{ _("Co dzieje się w Sejmie") }} →</a></p>
+{% endif %}
+
+<h2 id="poslowie">{{ _("Posłowie z każdego klubu") }}</h2>
+{% if o.mps %}
+<p class="muted">{{ _("Z każdego klubu i koła poseł, który najwięcej pracuje w tym dziale: w komisjach, interpelacjach i projektach ustaw. Kluby od największego.") }}</p>
+<ul class="tmps">
+  {%- for m in o.mps %}
+  {%- set comms = m.why | selectattr("k", "equalto", "committee") | list %}
+  {%- set qs = m.why | selectattr("k", "equalto", "questions") | list %}
+  {%- set bs = m.why | selectattr("k", "equalto", "bills") | list %}
+  <li class="tmp" style="--kc:var(--c-{{ club_colour_key(m.club or 'niez.') }}, var(--muted))">
+    <span class="tmp-club">{% if m.club %}{{ club_link(m.club, root) }}{% else %}{{ _("niezrzeszeni") }}{% endif %}</span>
+    <a class="tmp-name" href="{{ root }}posel/{{ m.id }}.html?tematy={{ i.id }}#w-twoich-tematach">{{ m.name }}</a>
+    <span class="tmp-why muted">
+      {%- set parts = [] %}
+      {%- for c in comms[:1] %}{% set _x = parts.append((c.fn ~ ", " if c.fn else "") ~ interest_data.committees.get(c.code, c.code)) %}{% endfor %}
+      {%- for q in qs[:1] %}{% set _x = parts.append(q.n ~ " " ~ q.n | plural(_("interpelacja lub zapytanie"), _("interpelacje i zapytania"), _("interpelacji i zapytań"))) %}{% endfor %}
+      {%- for b in bs[:1] %}{% set _x = parts.append(b.n ~ " " ~ b.n | plural(_("projekt ustawy"), _("projekty ustaw"), _("projektów ustaw"))) %}{% endfor %}
+      {{ parts | join(" · ") }}</span>
+  </li>
+  {%- endfor %}
+</ul>
+<p><a href="{{ root }}poslowie-dla-ciebie.html?tematy={{ i.id }}">{{ _("Wszyscy posłowie pracujący w dziale") }} →</a></p>
+{% else %}
+<p class="muted">{{ _("Za mało danych o pracy posłów w tym dziale, by kogoś wskazać.") }}</p>
+{% endif %}
+
+<h2 id="tematy">{{ _("Tematy ustaw w dziale") }}</h2>
+<ul class="tag-index">
+  {%- for t in i.tags %}
+  <li><a class="tag" href="{{ root }}temat/{{ t.slug }}.html" lang="pl">{{ t.tag }}</a> <span class="muted">{{ t.n }}</span></li>
+  {%- endfor %}
+</ul>
+{% if i.unpaged %}
+<details class="how"><summary>{{ _("Tematy bez głosowań") }} ({{ i.unpaged | length }})</summary><div class="how-body">
+<p class="muted">{{ _("Te tematy należą do działu, ale żaden ich projekt nie był jeszcze głosowany, więc nie mają własnej strony.") }}</p>
+<p class="tags">{% for t in i.unpaged %}<span class="tag" lang="pl">{{ t }}</span>{% endfor %}</p></div></details>
+{% endif %}
+<script src="{{ site_root }}static/topics.js?v={{ static_version('topics.js') }}" defer></script>
+{% endblock %}

@@ -77,15 +77,17 @@ def _numeric(key, label, kind, values, quantiles=True):
             "legend": [{"fill": _shade(i), "low": lo, "high": hi} for i, (lo, hi) in enumerate(steps)]}
 
 
-def layers(districts):
+def layers(districts, dominant=None):
     """The measures of the country map, from election.districts(): the list with most votes in 2023, turnout,
-    seats, and voters per seat (where one vote weighs more or less)."""
+    seats, voters per seat (where one vote weighs more or less), and (with `dominant`, {number: {"key": colour id,
+    "name": label, "n": its MPs, "of": all sitting MPs}} from districts.dominant_clubs) the club with most sitting
+    MPs today. Each has a `short` label for the buttons."""
     if not districts:
         return []
     winner = {d["num"]: d["lists"][0] for d in districts if d["lists"]}
     won = sorted({w["key"] for w in winner.values()})
     out = [{
-        "key": "lista", "label": N_("Lista z największą liczbą głosów (2023)"), "kind": "list",
+        "key": "lista", "label": N_("Lista z największą liczbą głosów (2023)"), "short": N_("Lista lider"), "kind": "list",
         "fill": {n: f"var(--c-{LIST_CLUB.get(w['key'], 'other')})" for n, w in winner.items()},
         "value": {n: {"name": w["name"], "share": w["share"]} for n, w in winner.items()},
         "legend": [{"fill": f"var(--c-{LIST_CLUB.get(k, 'other')})",
@@ -93,7 +95,20 @@ def layers(districts):
                     "count": sum(1 for w in winner.values() if w["key"] == k)} for k in won],
     }]
     out.append(_numeric("frekwencja", N_("Frekwencja w wyborach 2023"), "pct", {d["num"]: d["turnout"] for d in districts}))
+    out[-1]["short"] = N_("Frekwencja")
     out.append(_numeric("mandaty", N_("Liczba mandatów"), "num", {d["num"]: d["seats"] for d in districts}, quantiles=False))
+    out[-1]["short"] = N_("Mandaty")
     out.append(_numeric("na-mandat", N_("Uprawnionych do głosowania na jeden mandat"), "num",
                         {d["num"]: round(d["electorate"] / d["seats"]) for d in districts if d["seats"]}))
+    out[-1]["short"] = N_("Wyborców na mandat")
+    if dominant:
+        counts = {}
+        for v in dominant.values():
+            counts.setdefault(v["key"], [v["name"], 0])[1] += 1
+        out.append({
+            "key": "klub", "label": N_("Klub z największą liczbą posłów dziś"), "short": N_("Klub dziś"), "kind": "club",
+            "fill": {n: f"var(--c-{v['key']})" for n, v in dominant.items()}, "value": dominant,
+            "legend": [{"fill": f"var(--c-{k})", "name": name, "count": c}
+                       for k, (name, c) in sorted(counts.items(), key=lambda kv: (-kv[1][1], kv[1][0]))],
+        })
     return out

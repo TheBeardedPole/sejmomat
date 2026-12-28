@@ -1,13 +1,49 @@
 {% extends "base.html" %}
+{# The clubs (ux series sejmomat-klub-ux "karty"): a card per club in office, in the order of sejmomat/clubs.py, with
+   its members and two bars (cohesion, effectiveness); the clubs that no longer exist in a line under them; every
+   figure in the table, folded; the moves between clubs as bands (sejmomat-przejscia-ux). #}
 {% from "_macros.html" import how %}
 {% from "_section_nav.html" import section_nav with context %}
 {% from "_macros.html" import crumbs, club_link, club_logo %}
+{% from "_profile.html" import hall with context %}
+{% from "_transfers.html" import sankey, coverage with context %}
 {% block title %}{{ _("Kluby i koła poselskie") }}{% endblock %}
+{% block side %}
+{{ hall(_("Miejsca na sali w kolorach klubów i kół."), label=_("Sala obrad: miejsca klubów")) }}
+<ul class="mp-picker-legend">
+  {%- for c in club_rows | selectattr("members") | club_sorted("id") %}
+  <li style="--kc:var(--c-{{ club_colour_key(c.id) }})"><i></i>{{ club_link(c.id, root, logo=false) }} <span class="muted">{{ c.members | length }}</span></li>
+  {%- endfor %}
+</ul>
+<script src="{{ site_root }}static/profile.js?v={{ static_version('profile.js') }}" defer></script>
+{% endblock %}
 {% block content %}
 {{ crumbs(root, [], _("Kluby")) }}
 <h1>{{ _("Kluby i koła poselskie") }}</h1>
 {{ section_nav("mps", "kluby.html") }}
-{% call how(_("Jak liczymy spójność i skuteczność?")) %}<p>{{ _("Spójność: średni odsetek głosujących członków klubu, którzy wybrali tę samą opcję co większość klubu. Skuteczność: jak często linia klubu (za albo przeciw) pokrywała się z wynikiem głosowania.") }} <a href="{{ root }}metodologia.html">{{ _("Metodologia") }}</a>.</p>{% endcall %}
+{% set now = club_rows | selectattr("members") | club_sorted("id") %}
+{% set gone = club_rows | rejectattr("members") | club_sorted("id") %}
+<p>{{ _("{n} klubów i kół w Sejmie dziś; pod nazwą liczba posłów, niżej spójność i skuteczność klubu.").replace("{n}", now | length | string) }}</p>
+{% call how(_("Jak liczymy spójność i skuteczność?")) %}<p>{{ _("Spójność: średni odsetek głosujących członków klubu, którzy wybrali tę samą opcję co większość klubu. Skuteczność: jak często linia klubu (za albo przeciw) pokrywała się z wynikiem głosowania.") }} <a href="{{ root }}metodologia.html">{{ _("Więcej w metodologii") }}</a></p>{% endcall %}
+<ul class="club-cards">
+  {%- for c in now %}
+  <li class="club-card" style="--kc:var(--c-{{ club_colour_key(c.id) }})">
+    <a class="club-card-name" href="{{ root }}klub/{{ c.slug }}.html">{{ club_logo(c.id, root) }}<strong>{{ c.id | club_label }}</strong></a>
+    <span class="club-card-n">{{ c.members | length }} {{ (c.members | length) | plural(_("poseł"), _("posłów"), _("posłów")) }}</span>
+    {%- if c.name != (c.id | club_label) %}<span class="club-card-full">{{ c.name }}</span>{% endif %}
+    <dl class="club-card-bars">
+      <dt>{{ _("spójność") }}</dt><dd><i style="width:{{ '%.1f' | format(c.cohesion * 100) }}%"></i></dd><dd class="num">{{ c.cohesion | pct }}</dd>
+      <dt>{{ _("skuteczność") }}</dt><dd><i style="width:{{ '%.1f' | format(c.effectiveness * 100) }}%"></i></dd><dd class="num">{{ c.effectiveness | pct }}</dd>
+    </dl>
+  </li>
+  {%- endfor %}
+</ul>
+{% if gone %}
+<p class="muted">{{ _("Kluby i koła, które już nie istnieją") }}: {% for c in gone %}{{ club_link(c.id, root) }}{{ ", " if not loop.last }}{% endfor %}.</p>
+{% endif %}
+
+<details class="fold">
+<summary>{{ _("Wszystkie wskaźniki klubów w tabeli") }}</summary>
 <div class="table-scroll">
 <table>
   <thead><tr>
@@ -21,7 +57,7 @@
     <th class="num" data-sort="num">{{ _("Głosowania") }}</th>
   </tr></thead>
   <tbody>
-  {% for c in club_rows %}
+  {% for c in now + gone %}
   <tr>
     <td><a class="club-name" href="{{ root }}klub/{{ c.slug }}.html">{{ club_logo(c.id, root) }}<strong>{{ c.id | club_label }}</strong></a>{% if not c.current %} <span class="muted">{{ _("(nie istnieje)") }}</span>{% endif %}{% if c.name != (c.id | club_label) %}<div class="snippet">{{ c.name }}</div>{% endif %}</td>
     <td class="num" data-v="{{ c.members | length }}">{{ c.members | length }}</td>
@@ -36,15 +72,11 @@
   </tbody>
 </table>
 </div>
+</details>
 
-<h2>{{ _("Przejścia między klubami") }}</h2>
-<p class="muted">{{ _("Liczba posłów, którzy przeszli z jednego klubu lub koła do innego w tej kadencji.") }}</p>
-<table>
-  <thead><tr><th>{{ _("Z") }}</th><th></th><th>{{ _("Do") }}</th><th class="num">{{ _("Posłowie") }}</th></tr></thead>
-  <tbody>
-  {% for (a, b), n, rename in transfers %}
-  <tr><td>{{ club_link(a, root) }}</td><td class="muted">→</td><td>{{ club_link(b, root) }}{% if rename %} <span class="muted">({{ _("zmiana nazwy lub formuły klubu") }})</span>{% endif %}</td><td class="num">{{ n }}</td></tr>
-  {% endfor %}
-  </tbody>
-</table>
+<h2 id="przejscia">{{ _("Przejścia między klubami") }}</h2>
+{% set s = flows_summary %}
+<p>{{ _("{moves} przejść {mps} posłów między klubami i kołami w tej kadencji.").replace("{moves}", s.moves | string).replace("{mps}", s.movers | string) }} {{ coverage(s) }}</p>
+{% if flows %}{{ sankey(flows, "tf-kluby") }}{% endif %}
+<p><a href="{{ root }}przejscia.html">{{ _("Wszystkie przejścia z nazwiskami i datami") }}</a></p>
 {% endblock %}

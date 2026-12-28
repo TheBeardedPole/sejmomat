@@ -1,56 +1,150 @@
-{# The planned timetable of the sitting under way or next ("Przybliżony czas rozpatrywania punktów
-   porządku dziennego", sejmomat/agenda.py timetable_days): a table a day, the slot planned for now
-   marked in the reader's browser (Warsaw time). The stream works out the delay live (tools/live_plan.py). #}
+{# The sitting under way or next as one plan (series sejmomat-harmonogram-ux, 24 December 2026, ux/wybory/): the
+   Chancellery's timetable day by day, each slot with its agenda item (sejmomat/plan.py joins them by prints, never by
+   the item's number), and before the timetable is out the agenda's lists without hours. A row is one line (kind, short
+   name, who filed the bill, prints) that opens to the full title, the first sentence of the AI summary and the row's
+   actions. What changes by the hour (votes and their results, the delay against the plan, "now by the plan", the
+   reader's topics, the filters) is static/plan.js. The API names no item under discussion now, so neither does the
+   page. #}
 {% extends "base.html" %}
 {% from "_section_nav.html" import section_nav with context %}
-{% from "_macros.html" import print_link, crumbs, how %}
-{% set u = upcoming %}
-{% block title %}{{ _("Harmonogram obrad") }}{% if u %}: {{ sitting_name(u.number) }}{% endif %}{% endblock %}
+{% from "_macros.html" import print_link, crumbs %}
+{% set P = plan %}
+{% block title %}{{ _("Harmonogram obrad") }}{% if P %}: {{ sitting_name(P.number) }}{% endif %}{% endblock %}
 {% block description %}{{ _("Przybliżony czas rozpatrywania punktów porządku obrad Sejmu, dzień po dniu.") }}{% endblock %}
+{% block head %}{% if P %}<link rel="alternate" type="application/rss+xml" title="{{ _('Sejmomat: plan posiedzenia') }}" href="{{ site_root }}kanal/harmonogram.xml">{% endif %}{% endblock %}
+
+{% macro kind_chip(s) -%}{% if s.kind %}<span class="pl-kind">{{ _(s.kind) }}</span>{% endif %}{%- endmacro %}
+
+{#- one row: a point, or the rest of one; its summary is the line, the rest opens #}
+{% macro point_row(s, id="") -%}
+<details class="pl-row" data-group="{{ s.group }}" data-root="{{ s.root }}" data-points="{{ s.points | join(',') }}"
+  data-text="{{ (s.short ~ ' ' ~ s.full ~ ' ' ~ s.prints | join(' ')) | lower }}"
+  {%- if s.start %} data-start="{{ s.start }}" data-end="{{ s.end }}" data-ics-start="{{ s.ics_start }}" data-ics-end="{{ s.ics_end }}"{% endif %}
+  {%- if s.cd %} data-cd{% endif %}{% if id %} id="{{ id }}"{% endif %}>
+  <summary>
+    {%- if s.start %}<span class="pl-hour"><b>{{ s.from }}</b><i>–{{ s.to }}</i></span>{% else %}<span class="pl-hour pl-n">{{ s.n }}.</span>{% endif %}
+    <span class="pl-main">
+      {{- kind_chip(s) }}<span class="pl-name" lang="pl">{{ s.short }}{% if s.cd %} <span class="muted">({{ _("ciąg dalszy") }})</span>{% endif %}</span>
+      {%- if s.who %} <span class="pl-who">{{ _(s.who) }}</span>{% endif %}
+      <span class="pl-topic" hidden></span>
+      <span class="pl-now-tag" hidden>{{ _("teraz wg planu") }}</span><span class="pl-last-tag" hidden>{{ _("ostatnie głosowanie") }}</span>
+    </span>
+    <span class="pl-votes" data-pl-votes></span>
+  </summary>
+  <div class="pl-more">
+    {%- if s.full %}<p class="pl-full" lang="pl">{{ s.full }}</p>{% endif %}
+    {%- if s.ai %}<p class="pl-ai" lang="pl"><b>AI</b> {{ s.ai }} <span class="muted">{{ _("Napisał model językowy, bez ludzkiej weryfikacji.") }}</span>
+      {% if s.bill %}<a href="{{ root }}ustawa/{{ s.bill }}.html#streszczenie-ai">{{ _("Całe streszczenie") }}</a>{% endif %}</p>{% endif %}
+    <p class="pl-links">
+      {%- if s.prints %}<span>{{ "druk" if s.prints | length == 1 else "druki" }} {% for p in s.prints %}{{ print_link(p, root, printed) }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+      {%- if s.bill %}<a href="{{ root }}ustawa/{{ s.bill }}.html">{{ _("Przebieg prac nad projektem") }} →</a>{% endif %}
+      {%- if id %}<button type="button" class="pl-act" data-pl-link="{{ id }}">{{ _("Kopiuj link do punktu") }}</button>{% endif %}
+      {%- if s.start %}<button type="button" class="pl-act" data-pl-ics>{{ _("Dodaj punkt do kalendarza") }}</button>{% endif %}
+    </p>
+  </div>
+</details>
+{%- endmacro %}
+
+{#- a block of votes or a break: one line, nothing to open #}
+{% macro plain_row(s) -%}
+<div class="pl-row {{ 'is-vote' if s.vote else 'is-break' }}" data-group="{{ s.group }}" data-start="{{ s.start }}" data-end="{{ s.end }}" data-points="{{ s.points | join(',') }}"
+  {%- if s.vote %} data-vote{% else %} data-brk{% endif %}>
+  <div class="pl-line"><span class="pl-hour"><b>{{ s.from }}</b><i>–{{ s.to }}</i></span>
+    <span class="pl-main"><span class="pl-name" lang="pl">{% if s.vote %}<b>{{ _("Głosowania") }}</b>{% if s.points %} <span class="muted">· {{ _("punkty") }} {{ s.points | join(", ") }}</span>{% endif %}{% else %}{{ s.short }}{% endif %}</span>
+      <span class="pl-now-tag" hidden>{{ _("teraz wg planu") }}</span></span>
+    <span class="pl-votes" data-pl-votes></span></div>
+</div>
+{%- endmacro %}
+
 {% block content %}
 {{ crumbs(root, [(root ~ "posiedzenia.html", _("Posiedzenia"))], _("Harmonogram obrad")) }}
-<h1>{{ _("Harmonogram obrad") }}{% if u %}: {{ sitting_name(u.number) }}{% endif %}</h1>
+<h1>{{ _("Harmonogram obrad") }}{% if P %}: {{ sitting_name(P.number) }}{% endif %}</h1>
 {{ section_nav("sittings", "harmonogram-obrad.html") }}
-{% if timetable_days %}
-{% set n_slots = timetable_days | sum(attribute=1, start=[]) | length %}
-<p class="tagline">{{ _("Planowany czas punktów porządku obrad: {n} pozycji w {d} dniach.").replace("{n}", n_slots | string).replace("{d}", timetable_days | length | string) }}</p>
-<p class="muted">{{ _("Harmonogram publikuje Kancelaria Sejmu przed posiedzeniem. To plan: obrady często się przesuwają, a punkty zmieniają kolejność.") }}</p>
-<p><a href="{{ root }}nadchodzace-posiedzenie.html">{{ _("Pełny porządek obrad") }} →</a></p>
-{% for day, slots in timetable_days %}
-<h2>{{ day | date_pl }}</h2>
-<div class="table-scroll">
-<table class="timetable">
-  <thead><tr><th>{{ _("Godzina") }}</th><th>{{ _("Co jest w planie") }}</th><th>{{ _("Druki") }}</th></tr></thead>
-  <tbody>
-  {% for s in slots %}
-  <tr class="{% if s.vote %}is-vote{% endif %}" data-start="{{ s.start }}" data-end="{{ s.end }}">
-    <td class="num">{{ s.from }}–{{ s.to }}</td>
-    <td lang="pl">{% if s.vote %}<strong>{{ _("Głosowania") }}</strong>{% if s.points %} · {{ _("punkty") }} {{ s.points | join(", ") }}{% endif %}{% else %}{{ s.label }}{% endif %}
-      <span class="now-tag" hidden>{{ _("teraz wg planu") }}</span></td>
-    <td>{% for p in s.prints %}{{ print_link(p, root, printed) }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
-  </tr>
-  {% endfor %}
-  </tbody>
-</table>
+{% if P %}
+{%- set first_day = P.dates[0] %}
+<div class="plan" data-plan data-number="{{ P.number }}" data-dates="{{ P.dates | join(',') }}" data-first="{{ P.first }}" data-last="{{ P.last }}" data-total="{{ P.total }}"
+  data-api="https://api.sejm.gov.pl/sejm/term{{ TERM }}/votings/{{ P.number }}" data-interests="{{ site_root }}dane/zainteresowania.json"
+  data-labels="{{ {"votes": [_("{n} głosowanie"), _("{n} głosowania"), _("{n} głosowań")],
+    "summary": _("Głosowania odbyły się w {k} z {n} punktów."), "start": _("Początek: {when}."), "startAt": _("Początek: {when} o {hour}."),
+    "inDays": [_("za {n} dzień"), _("za {n} dni"), _("za {n} dni")], "today": _("dziś"), "tomorrow": _("jutro"),
+    "under": _("Trwa dzień {d} z {n}, {hour}."), "lastVote": _("Ostatnie głosowanie o {hour} (punkt {p})."), "lastVoteHour": _("Ostatnie głosowanie o {hour}."),
+    "tbarHour": _("Teraz wg planu: punkt {p} · ostatnie głosowanie {hour}"), "counts": _("za {y} · przeciw {n} · wstrz. {a}"), "byPlan": _("Wg planu teraz punkt {p}."),
+    "byPlanNone": _("Wg planu teraz przerwa lub głosowania."), "ended": _("Posiedzenie zakończyło się."), "noVote": _("Jeszcze nie głosowano."),
+    "late": _("Głosowania zaczęły się o {hour}, {min} min po planie ({plan})."), "lateOn": _("Trwają nadal."), "lateOff": _("Zakończyły się o {hour}."),
+    "tbar": _("Teraz wg planu: punkt {p} · ostatnie głosowanie {hour} (punkt {v})"), "tbarNoVote": _("Teraz wg planu: punkt {p}"), "tbarBreak": _("Teraz wg planu: przerwa lub głosowania"),
+    "toNow": _("do planu teraz"), "topic": _("Twój temat: {name}"), "mine": [_("{n} punkt w Twoich tematach"), _("{n} punkty w Twoich tematach"), _("{n} punktów w Twoich tematach")],
+    "copied": _("Skopiowano"), "none": _("Brak punktów dla tych filtrów."), "voteTitle": _("Ostatnie głosowanie w punkcie: za {y}, przeciw {n}, wstrzymało się {a}"),
+    "icsSummary": _("{number}. posiedzenie Sejmu: {what}"),
+    "from": _("od {hour} (plan {plan})"), "lateMin": _("+{min} min"), "last": _("ostatnie {hour}")} | tojson | forceescape }}">
+
+  <p class="tagline">{{ P.dates[0] | date_range(P.dates[-1]) }} · {{ P.total }} {{ P.total | plural(_("punkt porządku obrad"), _("punkty porządku obrad"), _("punktów porządku obrad")) }}</p>
+  <p class="plan-when" data-plan-when>
+    {%- if P.has_plan %}{{ _("Początek: {when} o {hour}.").replace("{when}", (first_day | weekday) ~ " " ~ (first_day | date_pl)).replace("{hour}", P.days[0]["from"]) }}
+    {%- else %}{{ _("Początek: {when}.").replace("{when}", (first_day | weekday) ~ " " ~ (first_day | date_pl)) }}{% endif %}</p>
+  <ol class="plan-stages" data-plan-stages aria-label="{{ _('Etap posiedzenia') }}">
+    <li class="done">{{ _("Porządek") }}</li><li class="{{ 'done' if P.has_plan else 'on' }}">{{ _("Plan godzin") }}</li><li>{{ _("Obrady") }}</li><li>{{ _("Zakończone") }}</li>
+  </ol>
+  <div class="plan-actions">
+    <a class="btn2 plan-live" href="{{ root }}transmisje.html">{{ _("Oglądaj transmisję") }}</a>
+    <a class="btn2" href="{{ site_root }}kalendarz/harmonogram.ics" download="posiedzenie-sejmu.ics">{{ _("Dodaj do kalendarza") }}</a>
+    <a class="btn2" href="{{ site_root }}kanal/harmonogram.xml">{{ _("Obserwuj zmiany planu (RSS)") }}</a>
+  </div>
+
+  {%- if P.has_plan %}
+  <p class="muted small">{{ _("To plan: obrady często się przesuwają, a punkty zmieniają kolejność. Plan publikuje Kancelaria Sejmu przed posiedzeniem.") }}</p>
+  {%- else %}
+  <div class="plan-notice">
+    {%- if P.note %}<p lang="pl">{{ P.note }}</p>{% endif %}
+    <p>{{ _("Godziny pojawią się tu, gdy Kancelaria Sejmu opublikuje plan.") }}</p>
+  </div>
+  {%- endif %}
+
+  <div class="plan-summary" data-plan-summary hidden><p class="pp-summary" data-plan-summary-text></p><div class="pp-bar" aria-hidden="true"><i data-plan-bar></i></div></div>
+  <p class="plan-delay" data-plan-delay hidden></p>
+  <div class="plan-tbar" data-plan-tbar hidden><span data-plan-tbar-text></span> <a href="#" data-plan-tonow>{{ _("do planu teraz") }}</a></div>
+
+  <div class="plan-filters" data-plan-filters hidden>
+    <div class="plan-chips" role="group" aria-label="{{ _('Rodzaj punktu') }}">
+      <button type="button" class="chip is-on" data-pl-group="">{{ _("Wszystko") }}</button>
+      <button type="button" class="chip" data-pl-group="czytanie">{{ _("Pierwsze czytania") }}</button>
+      <button type="button" class="chip" data-pl-group="sprawozdanie">{{ _("Sprawozdania") }}</button>
+      {%- if P.has_plan %}<button type="button" class="chip" data-pl-group="glosowania">{{ _("Głosowania") }}</button>{% endif %}
+      <button type="button" class="chip" data-pl-group="inne">{{ _("Inne") }}</button>
+    </div>
+    <div class="plan-search">
+      <input type="search" data-pl-search placeholder="{{ _('Szukaj w planie: temat, ustawa, druk') }}" aria-label="{{ _('Szukaj w planie') }}">
+      {%- if P.has_plan %}<label><input type="checkbox" data-pl-nobreak> {{ _("Ukryj przerwy i oświadczenia") }}</label>{% endif %}
+      <span class="muted" data-plan-mine hidden></span>
+    </div>
+  </div>
+
+  {%- if P.has_plan %}
+  <div class="plan-tabs" data-plan-tabs hidden>
+    {%- for d in P.days %}<a href="#d-{{ d.day }}" data-pl-tab="{{ d.day }}">{{ d.day | weekday }} {{ d.day[8:10] }}.{{ d.day[5:7] }}</a>{% endfor %}
+  </div>
+  {%- for d in P.days %}
+  <section class="pl-day card" id="d-{{ d.day }}" data-day="{{ d.day }}">
+    <h2>{{ d.day | weekday | capitalize }}, {{ d.day | date_pl }} <span class="muted">{{ d["from"] }}–{{ d.to }} · {{ d.n }} {{ d.n | plural(_("punkt"), _("punkty"), _("punktów")) }}</span></h2>
+    {%- for s in d.slots %}
+    {%- if s.vote or s.brk %}{{ plain_row(s) }}
+    {%- else %}{{ point_row(s, s.id) }}{% endif %}
+    {%- endfor %}
+  </section>
+  {%- endfor %}
+  {%- else %}
+  {%- for g in P.groups %}
+  <section class="pl-day card">
+    {%- if P.groups | length > 1 and g.heading %}<h2 lang="pl">{{ g.heading }}</h2>{% endif %}
+    {%- for s in g["items"] %}{{ point_row(s, s.id) }}{% endfor %}
+  </section>
+  {%- endfor %}
+  {%- endif %}
+  <p class="plan-empty muted" data-plan-empty hidden>{{ _("Brak punktów dla tych filtrów.") }}</p>
+  <p><a href="{{ root }}nadchodzace-posiedzenie.html">{{ _("Pełny porządek obrad") }} →</a></p>
 </div>
-{% endfor %}
-<script>
-  // the slot planned for now, in Warsaw time (the times on the page are Warsaw's)
-  (() => {
-    const now = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw", year: "numeric", month: "2-digit", day: "2-digit",
-      hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()).replace(" ", "T");
-    for (const tr of document.querySelectorAll(".timetable tr[data-start]")) {
-      if (tr.dataset.start <= now && now < tr.dataset.end) {
-        tr.classList.add("is-now");
-        tr.querySelector(".now-tag").hidden = false;
-      } else if (tr.dataset.end <= now) {
-        tr.classList.add("is-past");
-      }
-    }
-  })();
-</script>
 {% else %}
 <p>{{ _("Kancelaria Sejmu nie opublikowała jeszcze harmonogramu najbliższego posiedzenia.") }}</p>
-<p><a href="{{ root }}nadchodzace-posiedzenie.html">{{ _("Porządek obrad") }} →</a></p>
+<p><a href="{{ root }}posiedzenia.html">{{ _("Kalendarz posiedzeń") }} →</a></p>
 {% endif %}
+<script src="{{ site_root }}static/plan.js?v={{ static_version('plan.js') }}" defer></script>
 {% endblock %}

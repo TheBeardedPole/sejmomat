@@ -1,0 +1,67 @@
+{# Parts of the constituency pages (okregi.html, okreg/N.html, osadz/okreg/N.html; series ux/wybory/sejmomat-okregi-ux.json).
+   Import with context: {% from "_district.html" import finder, seat_dots with context %} #}
+{% from "_macros.html" import club_link %}
+
+{#- "Twój okręg": a place's name, a gmina or a constituency's number, or the reader's location (static/district.js,
+    which also fills the header's "Twoi posłowie" window with the same search). Only with scripts. One line, no frame:
+    the label is for screen readers, the note about the register and the location hides behind the ⓘ. -#}
+{% macro finder(id="dfind-q") -%}
+<div class="dfind dfind-line" data-district-finder>
+  <label class="visually-hidden" for="{{ id }}">{{ _("Twój okręg") }}</label>
+  <div class="dfind-row">
+    <input id="{{ id }}" type="search" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false"
+      aria-controls="{{ id }}-list" aria-autocomplete="list" placeholder="{{ _('Twój okręg: miejscowość, gmina albo nr okręgu') }}">
+    <button type="button" class="btn2 dfind-loc" data-locate>{{ _("Użyj mojej lokalizacji") }}</button>
+    <details class="dfind-info">
+      <summary aria-label="{{ _('O wyszukiwarce') }}">ⓘ</summary>
+      <p>{{ _("Każda miejscowość i gmina w Polsce (rejestr TERYT). Położenie sprawdzamy w tej przeglądarce i nigdzie go nie wysyłamy.") }}</p>
+    </details>
+  </div>
+  <ul class="dfind-list" id="{{ id }}-list" role="listbox" hidden></ul>
+  <div class="dfind-status" aria-live="polite"></div>
+  <p class="dfind-hint muted">{{ _("Posłowie wybranego okręgu będą w nagłówku każdej strony, w „Twoich posłach”.") }}</p>
+</div>
+{%- endmacro %}
+
+{#- the constituency's sitting MPs as dots in their clubs' colours, clubs always in one order (dx.order) -#}
+{% macro seat_dots(seats) -%}
+{%- set total = seats | sum(attribute=1) %}
+<span class="seat-dots" role="img" aria-label="{{ total }} {{ total | plural(_('poseł'), _('posłów'), _('posłów')) }}: {% for c, n in seats %}{{ _('niezrzeszeni') if c == 'niez.' else c | club_label }} {{ n }}{{ ', ' if not loop.last }}{% endfor %}"
+  title="{% for c, n in seats %}{{ _('niezrzeszeni') if c == 'niez.' else c | club_label }} {{ n }}{{ ', ' if not loop.last }}{% endfor %}">
+  {%- for c, n in seats %}{% for i in range(n) %}<i style="--kc:var(--c-{{ club_colour_key(c) }})"></i>{% endfor %}{% endfor -%}
+</span>
+{%- endmacro %}
+
+{#- the sentence at the top of a constituency's page: what it covers, its MPs, its turnout -#}
+{% macro sentence(d, dd) -%}
+{%- set cv = dd.covers %}
+{%- set cities %}{% for c in cv.cities %}{{ c }}{% if loop.revindex == 2 %} {{ _("i") }} {% elif not loop.last %}, {% endif %}{% endfor %}{% endset %}
+{%- set city_part = (cv.cities | length) | plural(_("miasto {names}"), _("miasta {names}"), _("miasta {names}")) | replace("{names}", cities) if cv.cities else "" %}
+{%- set powiat_part = cv.powiats ~ " " ~ cv.powiats | plural(_("powiat"), _("powiaty"), _("powiatów")) if cv.powiats else "" %}
+{%- set places = (city_part ~ " " ~ _("i") ~ " " ~ powiat_part) if city_part and powiat_part else (city_part or powiat_part) %}
+{%- set gminas = cv.gminas ~ " " ~ cv.gminas | plural(_("gmina"), _("gminy"), _("gmin")) %}
+{%- set clubs = dd.seats | rejectattr(0, "equalto", "niez.") | list | length %}
+{%- set indep = dd.seats | selectattr(0, "equalto", "niez.") | map(attribute=1) | sum %}
+<p class="dsent">
+  {%- if cv.gminas > 1 %}{{ _("Okręg obejmuje {places} (województwo {voivodeship}), razem {gminas}.") | replace("{places}", places) | replace("{voivodeship}", d.voivodeship) | replace("{gminas}", gminas) }}
+  {%- else %}{{ _("Okręg obejmuje {places} (województwo {voivodeship}).") | replace("{places}", places) | replace("{voivodeship}", d.voivodeship) }}{% endif %}
+  {{ _("Wybiera {seats}; dziś zasiada {active} z nich, w {clubs}.") | replace("{seats}", d.seats ~ " " ~ d.seats | plural(_("posła"), _("posłów"), _("posłów"))) | replace("{active}", dd.active | length | string) | replace("{clubs}", clubs ~ " " ~ clubs | plural(_("klubie lub kole"), _("klubach i kołach"), _("klubach i kołach"))) }}
+  {%- if indep %} {{ indep | plural(_("Jeden poseł jest niezrzeszony."), _("{n} posłów jest niezrzeszonych."), _("{n} posłów jest niezrzeszonych.")) | replace("{n}", indep | string) }}{% endif %}
+  {{ _("Frekwencja w wyborach 15 października 2023 wyniosła {turnout}.") | replace("{turnout}", d.turnout | pct) }}</p>
+{%- endmacro %}
+
+{#- the 2023 results: a bar per list (share of valid votes, all lists in one colour: committees, not clubs) and a square
+    per seat it won -#}
+{% macro result_bars(d) -%}
+{%- set top = d.lists | map(attribute="share") | max if d.lists else 1 %}
+<ol class="dres">
+  {%- for l in d.lists %}
+  <li>
+    <span class="dres-name">{{ l.name }}</span>
+    <span class="dres-bar" aria-hidden="true"><i style="width:{{ '%.1f' | format(100 * l.share / top) }}%"></i></span>
+    <span class="dres-num"><b>{{ l.share | pct }}</b> <span class="muted">{{ l.votes | num }}</span></span>
+    <span class="dres-seats">{% if l.seats %}<span class="visually-hidden">{{ l.seats }} {{ l.seats | plural(_("mandat"), _("mandaty"), _("mandatów")) }}</span>{% for i in range(l.seats) %}<i aria-hidden="true"></i>{% endfor %}{% else %}<span class="muted">{{ _("bez mandatu") }}</span>{% endif %}</span>
+  </li>
+  {%- endfor %}
+</ol>
+{%- endmacro %}

@@ -1,17 +1,81 @@
 {% extends "base.html" %}
 {% from "_speeches.html" import list_box with context %}
-{% from "_macros.html" import tag_chips, vote_row, print_link, law_changes, author_label, mp_link, crumbs, club_link, osr_sections, how %}
+{% from "_macros.html" import tag_chips, print_link, law_changes, author_label, mp_link, crumbs, club_link, osr_sections, how %}
 {% from "_tabs.html" import bar as tab_bar with context %}
 {% from "_ai.html" import ai_summary, ai_request with context %}
-{% block title %}{{ b.title | truncate(110) }}{% endblock %}
+{% from "_frame.html" import figure_legend with context %}
+{% from "_follow.html" import actions, follow, cite, embed with context %}
+{% import "_bill.html" as bill with context %}
+{% block title %}{{ b.name }}: {{ b.title | truncate(90) }}{% endblock %}
 {% block description %}{{ b.title }}: {{ b.votings | length }} {{ b.votings | length | plural(_("głosowanie"), _("głosowania"), _("głosowań")) }}, {{ _("Nad poprawkami") | lower }}: {{ b.amend_count }}. {{ _("Ostatnie głosowanie") }}: {{ b.last | date_pl }}.{% endblock %}
+{% block head %}<link rel="alternate" type="application/rss+xml" title="{{ b.name }}" href="{{ site_root }}kanal/ustawa/{{ b.root }}.xml">{% endblock %}
 {% block main_attrs %} data-pagefind-body{% endblock %}
+
+{#- the journal's axis: the road's stops as a timeline; the desk's list: the bills of the same sitting #}
+{% block axis %}
+{%- if b.road %}
+<nav class="bl-axroad" aria-label="{{ _('Droga ustawy') }}">
+  <p class="bl-axh">{{ _("Droga ustawy") }}</p>
+  <ol>{% for s in b.road.stops %}<li{% if b.road.now == loop.index0 %} class="now"{% endif %}><a href="#droga-{{ loop.index }}"><span>{{ s.date | date_pl }}</span>{{ _(s.label) }}</a></li>{% endfor %}</ol>
+</nav>
+{%- endif %}
+{%- set last_sitting = b.votings | map(attribute="sitting") | max %}
+{%- set peers = bills_by_sitting.get(last_sitting, []) %}
+{%- if peers | length > 1 %}
+<nav class="bl-axpeers" aria-label="{{ _('Ustawy z tego posiedzenia') }}">
+  <p class="bl-axh">{{ _("Ustawy z posiedzenia") }}: <a href="{{ root }}posiedzenie/{{ last_sitting }}.html">{{ sitting_name(last_sitting) }}</a></p>
+  <ol>{% for p in peers %}<li{% if p.root == b.root %} class="now"{% endif %}><a href="{{ root }}ustawa/{{ p.root }}.html"{% if p.root == b.root %} aria-current="page"{% endif %}><b lang="pl">{{ p.name }}</b><span>{{ _("druk nr") }} {{ p.root }}{% if p.road %} · {{ _(p.road.label) }}{% endif %}</span></a></li>{% endfor %}</ol>
+</nav>
+{%- endif %}
+{% endblock %}
+
+{#- the hall in the decisive vote, and the bill's record: author, prints, government work #}
+{% block side %}
+{%- set hv = b.hall_vote %}
+{%- if hv %}
+<section class="bl-hall">
+  <p class="bl-axh">{{ _("Sala w głosowaniu") }}: <a href="{{ vote_url(hv, root) }}">{{ hv.topic | short_name(hv.senate) }}</a>, {{ hv.date | date_pl }}</p>
+  <div class="bl-hallplan" data-vote-hall data-plan="{{ site_root }}dane/sala.json" data-ballots='{{ hv.ballots | tojson }}' data-label="{{ _('Sala obrad: głosy posłów') }}"></div>
+  <p class="muted bl-hallnote">{{ _("Figura to głos, kolor to klub.") }}</p>
+  {{ figure_legend() }}
+</section>
+<script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
+<script src="{{ site_root }}static/bill.js?v={{ static_version('bill.js') }}" defer></script>
+{%- endif %}
+<section class="bl-meta">
+  <p class="bl-axh">{{ _("Metryczka") }}</p>
+  <dl>
+    {%- if b.author %}<dt>{{ _("Autor projektu") }}</dt><dd>{{ author_label(b.author, root) }}</dd>{% endif %}
+    {%- if b.road %}<dt>{{ _("Wpłynął do Sejmu") }}</dt><dd>{{ b.road.stops[0].date | date_pl }}</dd>{% endif %}
+    <dt>{{ _("Druki") }}</dt><dd>{% for p in b.prints %}{{ print_link(p, root, printed) }}{{ ", " if not loop.last }}{% endfor %}</dd>
+    {%- if b.rcl %}<dt>{{ _("Prace w rządzie") }}</dt><dd><a href="{{ b.rcl.link }}" target="_blank" rel="noopener">RCL, {{ b.rcl.num }}</a></dd>{% endif %}
+    <dt>{{ _("Głosowania") }}</dt><dd>{{ b.votings | length }}{% if b.amend_count %}, {{ _("nad poprawkami") }} {{ b.amend_count }}{% endif %}</dd>
+  </dl>
+</section>
+{% endblock %}
+
 {% block content %}
 {{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))], _("druk nr") ~ " " ~ b.root) }}
-<h1 lang="pl">{{ b.title }}</h1>
-{% if b.tags %}<p>{{ tag_chips(b.tags, root) }}</p>{% endif %}
+<header class="bl-head">
+  {{ bill.status(b.road) }}
+  <h1 lang="pl">{{ b.name }}</h1>
+  <p class="bl-official" lang="pl">{{ b.title }}</p>
+  {%- if b.desc %}<p class="bl-desc" lang="pl">{{ b.desc }} <span class="muted">({{ _("opis Sejmu") }})</span></p>{% endif %}
+  {%- if b.tags %}<p>{{ tag_chips(b.tags, root) }}</p>{% endif %}
+</header>
+
+{% set url = (SITE_URL or "") ~ full_path %}
+{% call actions() %}
+  {%- set rejecting = b.votings | selectattr("motion") | selectattr("motion.0", "equalto", "reject_bill") | list %}
+  {%- set whole = b.votings | selectattr("motion") | selectattr("motion.0", "equalto", "final") | list %}
+  {%- if rejecting and whole %}<a href="{{ root }}porownaj-glosowania.html?a={{ rejecting[-1].sitting }}-{{ rejecting[-1].votingNumber }}&amp;b={{ whole[-1].sitting }}-{{ whole[-1].votingNumber }}" title="{{ _('Porównaj: wniosek o odrzucenie a głosowanie nad całością') }}">{{ _("Porównaj głosowania") }}</a>{% endif %}
+  {{ follow(rss="kanal/ustawa/" ~ b.root ~ ".xml", rss_label=_("Kanał RSS ustawy")) }}
+  {{ cite(b.title ~ " (" ~ _("druk nr") ~ " " ~ b.root ~ "). Sejm RP, " ~ term_name ~ ". Sejmomat: " ~ url ~ " (" ~ _("stan na") ~ " " ~ (generated | date_pl) ~ ").", url) }}
+  {{ embed(url, b.name) }}
+{% endcall %}
+
 {% if b.author %}
-<p><strong>{{ _("Autor projektu") }}:</strong> {{ author_label(b.author, root) }}
+<p class="bl-author"><strong>{{ _("Autor projektu") }}:</strong> {{ author_label(b.author, root) }}
 {% if b.author.clubs %}<span class="muted">· {{ b.author.mps | length }} {{ b.author.mps | length | plural(_("podpis posła"), _("podpisy posłów"), _("podpisów posłów")) }}:
   {% for club, n in b.author.clubs %}{{ club_link(club, root) }} {{ n }}{{ ", " if not loop.last }}{% endfor %}</span>{% endif %}</p>
 {% if b.author.mps %}
@@ -26,18 +90,16 @@
   <p>{{ veto_status(x, root) }}</p>
   <p><a href="{{ root }}weto/{{ x.slug }}.html">{{ _("Uzasadnienie weta i co dalej") }} →</a></p></div>
 {% endif %}
-<p class="muted">{{ _("Druki") }}: {% for p in b.prints %}{{ print_link(p, root, printed) }}{{ ", " if not loop.last }}{% endfor %}</p>
-{# Sections as tabs (templates/_tabs.html, static/app.js); the title, author, veto and prints stay above.
-   Old anchors (#poprawki, #wystapienia, #komisje, #cel, #konsultacje, #prawo-N) open their tab. #}
+{# Sections as tabs (templates/_tabs.html, static/app.js). Old anchors (#poprawki, #wystapienia, #komisje, #cel,
+   #konsultacje, #prawo-N) open their tab; the road's stops are #droga-N inside "O projekcie". #}
 {% set o = b.osr %}
-{% set has_about = (b.ai and not b.ai.insufficient) or b.rcl or (o and (o.summary or o.consult)) or b.opinions or b.sejm_consult %}
+{% set has_about = b.road or (b.ai and not b.ai.insufficient) or b.rcl or (o and (o.summary or o.consult)) or b.opinions or b.sejm_consult %}
 {% if not has_about %}{{ ai_request(b.root, root) }}{% endif %}
-{% set tabs = ([("o-projekcie", _("O projekcie"), none)] if has_about else [])
+{% set tabs = ([("o-projekcie", _("Droga i opis") if b.road else _("O projekcie"), none)] if has_about else [])
   + [("glosowania", _("Głosowania i poprawki") if b.by_author else _("Głosowania"), b.votings | length)]
   + ([("prawo", _("Zmiany w prawie"), b.law | length)] if b.law else [])
   + ([("wystapienia", _("Wystąpienia"), b.speeches.count)] if b.speeches else [])
   + ([("komisje", _("W komisjach"), b.committee_meetings | length)] if b.committee_meetings else []) %}
-{# a single section (only votes) needs no bar: it is shown with its heading, as before #}
 {% set single = tabs | length < 2 %}
 {% if not single %}{{ tab_bar(tabs) }}{% endif %}
 <div class="tab-panels">
@@ -45,6 +107,11 @@
 {% if has_about %}
 <section class="tab-panel" id="o-projekcie">
 <h2 class="tab-title">{{ _("O projekcie") }}</h2>
+{% if b.road %}
+<h3 class="bl-h" id="droga">{{ _("Droga ustawy") }}</h3>
+<p class="muted bl-roadnote">{{ _("Etapy według Sejmu, przy każdym druki, posiedzenia komisji i głosowania; z boku drogi, jakie prawo dopuszcza na tym etapie.") }}</p>
+{{ bill.road(b) }}
+{% endif %}
 {{ ai_summary(b, root, open=true) }}{% if not b.ai %}{{ ai_request(b.root, root) }}{% endif %}
 {% if b.rcl %}
 <p class="muted">{{ _("Prace w rządzie, przed skierowaniem do Sejmu") }}: <a href="{{ b.rcl.link }}" target="_blank" rel="noopener">{{ _("Rządowe Centrum Legislacji") }}, {{ b.rcl.num }}</a></p>
@@ -55,30 +122,28 @@
 
 <section{% if not single %} class="tab-panel"{% endif %} id="glosowania">
 <h2{% if not single %} class="tab-title"{% endif %}>{{ _("Wszystkie głosowania") }} ({{ b.votings | length }})</h2>
-{# the motion to reject and the vote on the whole bill, side by side (static/compare.js) #}
-{% set rejecting = b.votings | selectattr("motion") | selectattr("motion.0", "equalto", "reject_bill") | list %}
-{% set whole = b.votings | selectattr("motion") | selectattr("motion.0", "equalto", "final") | list %}
-{% if rejecting and whole %}<p><a href="{{ root }}porownaj-glosowania.html?a={{ rejecting[-1].sitting }}-{{ rejecting[-1].votingNumber }}&amp;b={{ whole[-1].sitting }}-{{ whole[-1].votingNumber }}">{{ _("Porównaj: wniosek o odrzucenie a głosowanie nad całością") }} →</a></p>{% endif %}
+{% for (day, s), vs in b.vote_days %}
+{%- set senate = vs | selectattr("senate") | selectattr("amendments") | list %}
+{%- set stop = (b.road.stops | selectattr("date", "equalto", day) | selectattr("key", "in", ["first_floor", "second", "third", "senate_sejm", "veto_sejm"]) | list | last) if b.road else none %}
+<section class="bl-day"{% if senate %} id="poprawki-senatu"{% endif %}>
+  <h3>{% if senate %}{{ _("Poprawki Senatu") }}{% elif stop %}{{ _(stop.label) }}{% else %}{{ _("Głosowania") }}{% endif %}
+    <span class="muted"><a href="{{ root }}posiedzenie/{{ s }}.html">{{ sitting_name(s) }}</a>, {{ day | date_pl }}</span></h3>
+  {%- if senate %}{{ bill.senate_block(senate) }}{% endif %}
+  {%- set others = vs | rejectattr("senate") | list + (vs | selectattr("senate") | rejectattr("amendments") | list) %}
+  {%- if others %}{{ bill.vote_rows(others) }}{% endif %}
+</section>
+{% endfor %}
 {% if b.by_author %}
 <h3 id="poprawki">{{ _("Głosowania nad poprawkami według zgłaszających") }}</h3>
-<table>
+<div class="table-scroll"><table class="bl-authors">
   <thead><tr><th>{{ _("Zgłaszający") }}</th><th class="num">{{ _("przyjęte") }}</th><th class="num">{{ _("odrzucone") }}</th></tr></thead>
   <tbody>
   {% for author, c in b.by_author %}
   <tr><td>{{ author | who }}</td><td class="num v-Y">{{ c.adopted }}</td><td class="num v-N">{{ c.rejected }}</td></tr>
   {% endfor %}
   </tbody>
-</table>
+</table></div>
 {% endif %}
-{% for s, group in b.votings | groupby("sitting") %}
-<section class="agenda">
-  <h3><a href="{{ root }}posiedzenie/{{ s }}.html">{{ sitting_name(s) }}</a> <span class="muted">· {{ group[0].date | date_pl }}</span></h3>
-  <div class="table-scroll"><table><tbody>
-  {% for v in group %}{{ vote_row(v, root) }}
-  {% endfor %}
-  </tbody></table></div>
-</section>
-{% endfor %}
 </section>
 
 {% if b.law %}
@@ -93,18 +158,23 @@
 {% if b.speeches %}{% set sp = b.speeches %}
 <section class="tab-panel" id="wystapienia">
 <h2 class="tab-title">{{ _("Wystąpienia") }} ({{ sp.count }})</h2>
-<p>{{ _("Kto zabierał głos w debatach nad projektem") }}:
-  {% for club, n in sp.by_club %}{{ club_link(club, root, frag="#wystapienia") }} {{ n }}{{ ", " if not loop.last or sp.others }}{% endfor %}{% if sp.others %}{{ _("osoby spoza Sejmu (rząd, goście)") }} {{ sp.others }}{% endif %}.</p>
+<p>{{ _("Liczba wystąpień w debatach nad projektem według klubu mówcy; to liczba wystąpień, nie ich długość.") }}</p>
+{{ bill.speech_bars(sp) }}
+{%- set debates = player_by_bill.get(b.root, []) %}
+{%- if debates %}
+<p class="sp-player-links">{% for key, n, day in debates %}<a class="btn2" href="{{ root }}sejmplayer/{{ key }}.html?p={{ n }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>{{ _("Oglądaj debatę z tekstem") }}{% if debates | length > 1 %} · {{ day | date_pl }}{% endif %}</a>{% endfor %}</p>
+{%- endif %}
 {{ list_box("bill", site_root ~ "dane/debaty/" ~ b.root ~ ".json") }}
 </section>
 {% endif %}
 
 {% if b.committee_meetings %}
-{% from "_committees.html" import assets as committee_assets, meeting with context %}
+{% from "_committees.html" import assets as committee_assets, meeting, bill_meetings_axis with context %}
 <section class="tab-panel" id="komisje">
 <h2 class="tab-title">{{ _("W komisjach") }} ({{ b.committee_meetings | length }})</h2>
 {{ committee_assets() }}
-<p class="muted">{{ _("Posiedzenia komisji, na których omawiano projekt (według numerów druków w porządku obrad), od najnowszych.") }}</p>
+<p class="muted">{{ _("Posiedzenia komisji, na których omawiano projekt (według numerów druków w porządku obrad): kropka to posiedzenie, niżej od najnowszych.") }}</p>
+{{ bill_meetings_axis(b.committee_meetings, root) }}
 {% for code, m in b.committee_meetings %}{{ meeting(m, code, line=m.bill_lines[b.root], show_committee=true) }}{% endfor %}
 </section>
 {% endif %}

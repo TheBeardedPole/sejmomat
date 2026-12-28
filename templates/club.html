@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{# A club's page (ux series sejmomat-klub-ux): its figures on the scale of every club, the term's sittings as a band,
+   its members as a scatter of turnout and breaks of the line, its agreement with other clubs on one axis, its split
+   votes as figures, its moves in and out, its seats in the hall. #}
 {% set share_preset = ("club", c.id) if c.cards else none %}
 {% from "_macros.html" import how, nil %}
 {% from "_macros.html" import result_badge, counts, crumbs, club_link, club_logo %}
@@ -6,36 +9,87 @@
 {% from "_speeches.html" import summary as speech_summary, cloud with context %}
 {% from "_tabs.html" import bar as tab_bar with context %}
 {% from "_cards.html" import club as club_cards with context %}
+{% from "_frame.html" import vote_figure, figure_legend with context %}
+{% from "_profile.html" import hall, versus, sitting_axis with context %}
+{% from "_follow.html" import follow, cite, embed with context %}
+{% from "_transfers.html" import sankey with context %}
 {% block title %}{{ c.name }}{% if c.name != (c.id | club_label) %} ({{ c.id | club_label }}){% endif %}{% endblock %}
 {% block description %}{{ c.name }}: {{ c.members | length }} {{ _("obecnych członków") }}, {{ _("spójność") }} {{ c.cohesion | pct }}, {{ _("skuteczność") }} {{ c.effectiveness | pct }}.{% endblock %}
 {% block main_attrs %} data-pagefind-body{% endblock %}
+{% block head %}<link rel="alternate" type="application/rss+xml" title="{{ c.id | club_label }}: {{ _('głosowania klubu') }}" href="{{ site_root }}kanal/klub/{{ c.slug }}.xml">{% endblock %}
+{% macro axis_line(x) %}{{ _("linia") }}: {{ x.Y }} {{ _("za") }} · {{ x.N }} {{ _("przeciw") }} · {{ x.rebels }} {{ x.rebels | plural(_("wyłamanie"), _("wyłamania"), _("wyłamań")) }}{% endmacro %}
+{% block axis %}{% if c.sittings %}{{ sitting_axis(_("Posiedzenia klubu"), c.sittings, axis_line) }}{% endif %}{% endblock %}
+{% block side %}
+{%- set lw = c.last_whole %}
+{%- if c.members %}
+{{ hall(_("W kolorze: miejsca klubu") ~ " " ~ (c.id | club_label) ~ ", " ~ (c.members | length) ~ " " ~ ((c.members | length) | plural(_("poseł"), _("posłów"), _("posłów"))) ~ ".",
+        club=c.id, ballots=lw.ballots if lw else none, label=_("Sala obrad: miejsca klubu")) }}
+{%- if lw %}
+<p class="hall-note">{{ _("Figury: głosy posłów klubu w ostatnim głosowaniu nad całością ustawy") }},
+  <a href="{{ vote_url(lw.v, root) }}">{{ lw.v.date | date_pl }}</a>:
+  {% for code in ("Y", "N", "A", "X") %}{% set n = (lw.ballots[code] or []) | length %}{% if n %}<span class="nowrap">{{ vote_figure(code, c.id) }} {{ n }} {{ {"Y": _("za"), "N": _("przeciw"), "A": _("wstrzymało się"), "X": _("nie głosowało")}[code] }}</span> {% endif %}{% endfor %}</p>
+{%- endif %}
+{%- endif %}
+{% endblock %}
 {% block content %}
 {{ crumbs(root, [(root ~ "kluby.html", _("Kluby"))], c.id | club_label) }}
 <div class="club-head">{{ club_logo(c.id, root, "l") }}<div>
-<h1>{{ c.name }}</h1>
-<p class="muted">{{ c.id | club_label }} · {{ _("głosowania od") }} {{ c.first | date_pl }} {{ _("do") }} {{ c.last | date_pl }}{% if not c.current %} · {{ _("klub/koło już nie istnieje") }}{% endif %}</p>
+<h1>{{ c.id | club_label }}</h1>
+{% if c.name != (c.id | club_label) %}<p class="club-full">{{ c.name }}</p>{% endif %}
+<p class="muted">{{ _("głosowania od") }} {{ c.first | date_pl }} {{ _("do") }} {{ c.last | date_pl }}{% if not c.current %} · {{ _("klub/koło już nie istnieje") }}{% endif %}</p>
 </div></div>
 
-<div class="grid">
-  <div class="card stat"><b>{% if c.members %}<a href="#czlonkowie">{{ c.members | length }}</a>{% else %}0{% endif %}</b>{{ _("obecnych członków") }}</div>
-  <div class="card stat"><b>{{ c.cohesion | pct }}</b>{{ _("spójność") }}</div>
-  <div class="card stat"><b>{% if c.split %}<a href="#podzialy">{{ c.split | length }}</a>{% else %}0{% endif %}</b>{{ _("głosowań z podziałem") }}</div>
-  <div class="card stat"><b>{{ c.effectiveness | pct }}</b>{{ _("skuteczność") }}</div>
+{#- the figures among every club's (ux "kafle na tle innych klubów"): a dot per club on one scale, this one ringed, its place #}
+{% set peers = club_rows | selectattr("votes") | selectattr("current") | list %}
+{% if c not in peers %}{% set peers = peers + [c] %}{% endif %}
+{#- place=false: no rank, for effectiveness, which favours the ruling majority by its nature (TASK-9) #}
+{% macro among(key, place=true) -%}
+{%- set ranked = peers | sort(attribute=key, reverse=true) | list %}
+{%- set lo = (peers | map(attribute=key) | min) %}{% set w = ((peers | map(attribute=key) | max) - lo) or 1 %}
+<div class="among" role="img" aria-label="{% if place %}{{ _('Miejsce wśród klubów i kół') }}: {{ ranked.index(c) + 1 }} {{ _('z') }} {{ ranked | length }}{% else %}{{ _('Wszystkie kluby i koła na jednej skali') }}: {{ _('od') }} {{ lo | pct }} {{ _('do') }} {{ (lo + w) | pct }}{% endif %}">
+  <div class="among-track">
+    {%- for o in peers | club_sorted("id") %}
+    <i class="{{ 'me' if o.id == c.id }}" style="left:{{ '%.1f' | format((o[key] - lo) / w * 100) }}%;--kc:var(--c-{{ club_colour_key(o.id) }})" title="{{ o.id | club_label }}: {{ o[key] | pct }}"></i>
+    {%- endfor %}
+  </div>
+  <p class="among-text">{% if place %}{{ ranked.index(c) + 1 }}. {{ _("miejsce z") }} {{ ranked | length }} · {% endif %}{{ _("od") }} {{ lo | pct }} {{ _("do") }} {{ (lo + w) | pct }}</p>
 </div>
+{%- endmacro %}
+<div class="grid club-stats">
+  <div class="card stat"><b>{% if c.members %}<a href="#czlonkowie">{{ c.members | length }}</a>{% else %}0{% endif %}</b>{{ _("obecnych członków") }}</div>
+  <div class="card stat"><b>{{ c.cohesion | pct }}</b>{{ _("spójność") }}{% if peers | length > 1 %}{{ among("cohesion") }}{% endif %}</div>
+  <div class="card stat"><b>{% if c.split %}<a href="#podzialy">{{ c.split | length }}</a>{% else %}0{% endif %}</b>{{ _("głosowań z podziałem") }}</div>
+  <div class="card stat"><b>{{ c.effectiveness | pct }}</b>{{ _("skuteczność") }}{% if peers | length > 1 %}{{ among("effectiveness", place=false) }}{% endif %}</div>
+</div>
+<p class="muted small">{{ _("Pod spójnością i skutecznością: kropki wszystkich obecnych klubów i kół na jednej skali, ten klub w obwódce.") }}</p>
+{% call how(_("Jak liczymy spójność i skuteczność?")) %}<p>{{ _("Spójność: średni odsetek głosujących członków klubu, którzy wybrali tę samą opcję co większość klubu. Skuteczność: jak często linia klubu (za albo przeciw) pokrywała się z wynikiem głosowania.") }} <a href="{{ root }}metodologia.html">{{ _("Więcej w metodologii") }}</a></p>{% endcall %}
 
+{#- what the reader can do with the page: images, the club's amendments, compare, feed, cite and embed #}
+<div class="page-actions">
 {{ club_cards(c) }}
-
-{% if c.id in by_proposer %}
-<p><a href="{{ root }}poprawki/{{ club_slug(c.id) }}.html">{{ _("Wszystkie poprawki i wnioski zgłoszone przez klub") }} ({{ by_proposer[c.id] | length }}) →</a></p>
-{% endif %}
+{% if c.id in by_proposer %}<a class="btn2" href="{{ root }}poprawki/{{ club_slug(c.id) }}.html">{{ _("Poprawki i wnioski klubu") }} ({{ by_proposer[c.id] | length }})</a>{% endif %}
+{%- set others = [] %}{% for o in club_rows | club_sorted("id") if o.id != c.id and o.votes %}{% set _x = others.append((o.id, o.id | club_label)) %}{% endfor %}
+{{ versus("club", c.id, c.id | club_label, others, _("Porównaj z innym klubem")) }}
+{%- set here_url = (SITE_URL ~ full_path) if SITE_URL else full_path %}
+{%- set embed_path = ('' if lang == 'pl' else lang ~ '/') ~ 'osadz/klub/' ~ c.slug ~ '.html' %}
+{{ follow(rss="kanal/klub/" ~ c.slug ~ ".xml", rss_label=_("Kanał RSS: głosowania klubu")) }}
+{{ cite("Sejmomat, „" ~ c.name ~ "”, " ~ here_url ~ " (" ~ _("stan na") ~ " " ~ (generated | date_pl) ~ ").", here_url) }}
+{{ embed((SITE_URL ~ embed_path) if SITE_URL else (site_root ~ embed_path), (c.id | club_label) ~ " · Sejmomat", 230, root ~ "osadz/klub/" ~ c.slug ~ ".html") }}
+</div>
+<script src="{{ site_root }}static/actions.js?v={{ static_version('actions.js') }}" defer></script>
+<script src="{{ site_root }}static/profile.js?v={{ static_version('profile.js') }}" defer></script>
+<script src="{{ site_root }}static/versus.js?v={{ static_version('versus.js') }}" defer></script>
 
 {% set sp = c.speeches %}
 {% set has_speeches = sp and (sp.spoken or sp.written) %}
+{% set left_n = moves | selectattr("from", "equalto", c.id) | list | length %}
+{% set joined_n = moves | selectattr("to", "equalto", c.id) | list | length %}
 {% set tabs = ([("posiedzenia", _("Głosowania"), none)] if c.sittings else [])
   + ([("wystapienia", _("Wystąpienia"), sp.spoken + sp.written)] if has_speeches else [])
   + ([("czlonkowie", _("Członkowie"), (c.members | length) or none)] if c.members or c.former else [])
   + [("zgodnosc", _("Zgodność"), none)]
-  + ([("podzialy", _("Podziały"), c.split | length)] if c.split else [])
+  + ([("podzialy", _("Podziały"), c.split | length)] if c.split or c.rebels_top else [])
+  + ([("przejscia", _("Przejścia"), left_n + joined_n)] if club_flows and (left_n or joined_n) else [])
   + ([("interpelacje", _("Interpelacje"), c.questions.int + c.questions.zap)] if c.questions else []) %}
 {{ tab_bar(tabs) }}
 <div class="tab-panels">
@@ -43,6 +97,21 @@
 {% if c.sittings %}
 <section class="tab-panel" id="posiedzenia">
 <h2 class="tab-title">{{ _("Głosowania według posiedzeń") }}</h2>
+{#- the whole term as a band (ux "pas całej kadencji"): a column per sitting, oldest first, split by the club's line; one picture
+    for assistive tech, a click on a column opens the sitting (static/breakdown.js), as its row in the table below does #}
+<p>{{ _("Cała kadencja: słupek to posiedzenie, podzielony według linii klubu w jego głosowaniach.") }}</p>
+<div class="club-band" role="img" aria-label="{{ _('Linia klubu na kolejnych posiedzeniach') }}">
+  {%- for x in c.sittings | reverse %}
+  <span data-go="{{ x.sitting }}" title="{{ sitting_name(x.sitting) }}: {{ _('za') }} {{ x.Y }}, {{ _('przeciw') }} {{ x.N }}, {{ _('wstrz.') }} {{ x.A }}, {{ _('podzielony') }} {{ x.split }}; {{ _('wyłamania') }} {{ x.rebels }}">
+    {%- for code, n in (("Y", x.Y), ("N", x.N), ("A", x.A), ("S", x.split)) %}{% if n %}<i class="{{ code }}" style="flex:{{ n }}"></i>{% endif %}{% endfor %}</span>
+  {%- endfor %}
+</div>
+<p class="axis-ends muted"><span>{{ sitting_name(c.sittings[-1].sitting) }}</span><span>{{ sitting_name(c.sittings[0].sitting) }}</span></p>
+<ul class="band-legend"><li><i class="Y"></i>{{ _("za") }}</li><li><i class="N"></i>{{ _("przeciw") }}</li><li><i class="A"></i>{{ _("wstrzymanie się") }}</li><li><i class="S"></i>{{ _("bez większości w klubie") }}</li></ul>
+{%- set top = c.sittings | selectattr("rebels") | sort(attribute="rebels", reverse=true) | list %}
+{%- if top %}
+<p>{{ _("Najwięcej głosów wbrew linii klubu") }}: {% for x in top[:3] %}<a href="#posiedzenie-{{ x.sitting }}">{{ sitting_name(x.sitting) }}</a> ({{ x.rebels }}){{ ", " if not loop.last }}{% endfor %}.</p>
+{%- endif %}
 {{ assets() }}
 <div class="table-scroll">
 <table {{ attrs("club", c.id) }} data-current="{{ c.members | map(attribute="mp.id") | join(",") }}">
@@ -79,20 +148,30 @@
 
 <section class="tab-panel" id="zgodnosc">
 <h2 class="tab-title">{{ _("Zgodność z innymi klubami") }}</h2>
-<p class="muted">{{ _("Odsetek głosowań, w których oba kluby miały wyraźną linię i była ona taka sama. Pokazujemy pary z co najmniej 20 wspólnymi głosowaniami.") }}</p>
+<p>{{ _("Odsetek głosowań, w których oba kluby miały wyraźną linię i była ona taka sama. Pokazujemy pary z co najmniej 20 wspólnymi głosowaniami.") }}</p>
 {% if c.agreement %}
-<div class="table-scroll"><table>
-  <tbody>
-  {% for o in c.agreement %}
-  <tr>
-    <td style="width:12em">{{ club_link(o.club, root) }}</td>
-    <td><div class="bar"><span class="Y" style="width:{{ o.rate * 100 }}%"></span></div></td>
-    <td class="num" style="width:5em">{{ o.rate | pct }}</td>
-    <td class="num muted" style="width:6em">{{ o.both }} {{ _("gł.") }}</td>
-  </tr>
-  {% endfor %}
-  </tbody>
-</table></div>
+{#- one axis 0-100%, then three groups (ux "jedna oś i grupy"); the thresholds are in Metodologia #}
+<div class="agree-axis" role="img" aria-label="{{ _('Zgodność z innymi klubami na osi od 0 do 100%') }}">
+  <div class="agree-track">
+    {%- for o in c.agreement | club_sorted("club") %}
+    <i style="left:{{ '%.1f' | format(o.rate * 100) }}%;--kc:var(--c-{{ club_colour_key(o.club) }})" title="{{ o.club | club_label }}: {{ o.rate | pct }}"></i>
+    {%- endfor %}
+  </div>
+  <p class="agree-scale muted"><span>0%</span><span>50%</span><span>100%</span></p>
+</div>
+{%- set groups = ((_("Głosują podobnie"), _("co najmniej 80%"), 0.8, 2), (_("Pośrodku"), _("od 50% do 80%"), 0.5, 0.8), (_("Głosują inaczej"), _("poniżej 50%"), 0, 0.5)) %}
+{%- for title, note, lo, hi in groups %}
+{%- set these = c.agreement | selectattr("rate", "ge", lo) | selectattr("rate", "lt", hi) | list %}
+{%- if these %}
+<h3 class="agree-group">{{ title }} <span class="muted">({{ note }})</span></h3>
+<ul class="agree-chips">
+  {%- for o in these %}
+  <li style="--kc:var(--c-{{ club_colour_key(o.club) }})"><i></i>{{ club_link(o.club, root, logo=false) }} <b>{{ o.rate | pct }}</b> <span class="muted">{{ o.both }} {{ _("gł.") }}</span></li>
+  {%- endfor %}
+</ul>
+{%- endif %}
+{%- endfor %}
+<p class="muted small"><a href="{{ root }}metodologia.html#zgodnosc-klubow">{{ _("Skąd te progi") }}</a></p>
 {% else %}<p class="muted">{{ _("Za mało danych.") }}</p>{% endif %}
 </section>
 
@@ -100,6 +179,28 @@
 <section class="tab-panel" id="czlonkowie">
 {% if c.members %}
 <h2 class="tab-title">{{ _("Członkowie") }} ({{ c.members | length }})</h2>
+{#- every member a dot: turnout across, breaks of the club line up; the two lowest turnouts and the two most breaks named #}
+{%- set ms = c.members | selectattr("eligible") | list %}
+{%- if ms | length > 2 %}
+{%- set tlo = (ms | map(attribute="turnout") | min) %}{% set tw = (1 - tlo) or 1 %}
+{%- set rmax = (ms | map(attribute="rebel_count") | max) or 1 %}
+{%- set named = (ms | sort(attribute="turnout") | list)[:2] + (ms | selectattr("rebel_count") | sort(attribute="rebel_count", reverse=true) | list)[:2] %}
+<p>{{ _("Każda kropka to poseł klubu: w poziomie udział w głosowaniach, w pionie liczba wyłamań z linii klubu. Podpisani: dwoje o najniższym udziale i dwoje o największej liczbie wyłamań.") }}</p>
+<figure class="scatter" style="--kc:var(--c-{{ club_colour_key(c.id) }})">
+<svg viewBox="0 0 640 284" role="group" aria-label="{{ _('Członkowie klubu: udział w głosowaniach i wyłamania') }}">
+  <line class="sc-axis" x1="40" y1="250" x2="630" y2="250"></line><line class="sc-axis" x1="40" y1="20" x2="40" y2="250"></line>
+  <text class="sc-tick" x="40" y="268">{{ tlo | pct }}</text><text class="sc-tick" x="630" y="268" text-anchor="end">100%</text>
+  <text class="sc-tick" x="34" y="254" text-anchor="end">0</text><text class="sc-tick" x="34" y="26" text-anchor="end">{{ rmax }}</text>
+  <text class="sc-name" x="335" y="280" text-anchor="middle">{{ _("udział w głosowaniach") }}</text>
+  <text class="sc-name" x="48" y="12">{{ _("wyłamania z linii klubu") }}</text>
+  {%- for r in ms %}
+  {%- set x = 40 + (r.turnout - tlo) / tw * 590 %}{% set y = 250 - r.rebel_count / rmax * 228 %}
+  <a href="{{ root }}posel/{{ r.mp.id }}.html"><circle class="sc-dot" cx="{{ '%.1f' | format(x) }}" cy="{{ '%.1f' | format(y) }}" r="4.5"><title>{{ r.mp.firstLastName }}: {{ r.turnout | pct }}, {{ r.rebel_count }} {{ r.rebel_count | plural(_("wyłamanie"), _("wyłamania"), _("wyłamań")) }}</title></circle></a>
+  {%- if r in named %}<text class="sc-label" x="{{ '%.1f' | format(x - 8 if x > 500 else x + 8) }}" y="{{ '%.1f' | format(y - 8 if y > 36 else y + 16) }}" text-anchor="{{ 'end' if x > 500 else 'start' }}">{{ r.mp.lastName or r.mp.firstLastName.split()[-1] }}</text>{% endif %}
+  {%- endfor %}
+</svg>
+</figure>
+{%- endif %}
 <div class="table-scroll">
 <table>
   <thead><tr><th data-sort="text">{{ _("Poseł") }}</th><th class="num" data-sort="num">{{ _("Udział w głos.") }}</th><th class="num" data-sort="num">{{ _("Wyłamania") }}</th><th class="num" data-sort="num">{{ _("% wyłamań") }}</th></tr></thead>
@@ -139,20 +240,42 @@
 </section>
 {% endif %}
 
-{% if c.split %}
+{% if c.split or c.rebels_top %}
 <section class="tab-panel" id="podzialy">
 <h2 class="tab-title">{{ _("Głosowania z podziałem w klubie") }} ({{ c.split | length }})</h2>
-<p class="muted">{{ _("Żadna opcja nie uzyskała większości wśród głosujących członków. Najnowsze na górze.") }}</p>
-<div class="table-scroll"><table><tbody>
-{% for v in c.split | reverse %}{% if loop.index <= 100 %}{% set cc = v.clubs[c.id] %}
-<tr>
-  <td style="white-space:nowrap">{{ v.date | date_pl }}</td>
-  <td><a href="{{ vote_url(v, root) }}">{{ v.topic or v.agenda }}</a><div class="snippet">{{ v.agenda | truncate(120) }}</div></td>
-  <td class="num" style="white-space:nowrap"><span class="v-Y">{{ cc.Y }}</span> / <span class="v-N">{{ cc.N }}</span> / <span class="v-A">{{ cc.A }}</span></td>
-  <td>{{ result_badge(v) }}</td>
-</tr>
-{% endif %}{% endfor %}
-</tbody></table></div>
+{% if c.split %}
+<p>{{ _("Żadna opcja nie uzyskała większości wśród głosujących członków. Każda figura to głos jednego posła klubu. Najnowsze na górze.") }}</p>
+{%- set cols = (("Y", _("za"), _("za")), ("A", _("wstrzymało się"), _("wstrz.")), ("N", _("przeciw"), _("prz."))) %}
+{%- set widths = [] %}{% for code, label, short in cols %}{% set ns = namespace(w=4) %}{% for v in c.split %}{% if v.clubs[c.id][code] > ns.w %}{% set ns.w = v.clubs[c.id][code] %}{% endif %}{% endfor %}{% set _x = widths.append(ns.w) %}{% endfor %}
+<div class="vt split-table" style="--vt:{% for w in widths %}minmax(var(--vmin),{{ w }}fr){{ ' ' if not loop.last }}{% endfor %}" role="table" aria-label="{{ _('Głosowania z podziałem w klubie') }}">
+  <div class="vt-r hd" role="row"><span role="columnheader">{{ _("Głosowanie") }}</span>
+    {%- for code, label, short in cols %}<span role="columnheader">{{ vote_figure(code) }}<em class="vt-l">{{ label }}</em><em class="vt-s">{{ short }}</em></span>{% endfor %}</div>
+  {%- for v in c.split | reverse %}{% if loop.index <= 100 %}{% set cc = v.clubs[c.id] %}
+  <div class="vt-r" role="row" style="--kc:var(--c-{{ club_colour_key(c.id) }})">
+    <span class="split-name" role="rowheader"><a href="{{ vote_url(v, root) }}">{{ (v.topic or v.agenda) | short_name(v.senate) }}</a><small>{{ v.date | date_pl }} · {{ result_badge(v) }}</small></span>
+    {%- for code, label, short in cols %}<span class="vt-c {{ code }}" role="cell"><b>{{ cc[code] }}</b><span class="vt-f">{{ ("<i></i>" * cc[code]) | safe }}</span></span>{% endfor %}
+  </div>
+  {%- endif %}{% endfor %}
+</div>
+{% else %}<p class="muted">{{ _("Brak głosowań z podziałem w klubie.") }}</p>{% endif %}
+{% if c.rebels_top %}
+<h3>{{ _("Kto najczęściej głosuje inaczej niż klub") }}</h3>
+<p>{{ _("Głosy posłów inne niż linia klubu, w czasie gdy w nim byli") }}: <b>{{ c.rebellions }}</b> ({{ c.rebel_rate | pct }} {{ _("głosów oddanych przy wyraźnej linii") }}).</p>
+<ol class="rebels-top">
+  {%- for r, n in c.rebels_top %}
+  <li><a href="{{ root }}posel/{{ r.mp.id }}.html#wylamania">{{ r.mp.firstLastName }}</a> <span class="muted">{{ n }} {{ n | plural(_("wyłamanie"), _("wyłamania"), _("wyłamań")) }}</span>{% if r not in c.members %} <span class="badge former">{{ _("były członek") }}</span>{% endif %}</li>
+  {%- endfor %}
+</ol>
+{% endif %}
+</section>
+{% endif %}
+
+{% if club_flows and (left_n or joined_n) %}
+<section class="tab-panel" id="przejscia">
+<h2 class="tab-title">{{ _("Przejścia") }}</h2>
+<p>{{ _("W tej kadencji posłowie {left} razy odeszli z klubu i {joined} razy do niego przeszli. Pasy: posłowie zasiadający dziś w Sejmie, którzy zaczynali kadencję w tym klubie albo są w nim dziś.").replace("{left}", left_n | string).replace("{joined}", joined_n | string) }}</p>
+{{ sankey(club_flows, "tf-klub") }}
+<p><a href="{{ root }}przejscia.html">{{ _("Przejścia w całym Sejmie") }}</a></p>
 </section>
 {% endif %}
 

@@ -8,6 +8,30 @@
 {{ section_nav("mps", "poslowie.html") }}
 <p class="muted"><a href="{{ root }}metodologia.html">{{ _("Definicje wskaźników") }}</a>.
   {{ _("Na stronie każdego posła: grafiki do udostępnienia z podsumowaniem kadencji i ostatniego posiedzenia.") }}</p>
+{#- the reader's own MPs (localStorage "sejmomat-moi-poslowie", pinned on their pages; the header links here) #}
+<section id="twoi" class="card my-mps-list" hidden data-root="{{ root }}" data-labels="{{ {'unpin': _('Odepnij')} | tojson | forceescape }}">
+  <h2>{{ _("Twoi posłowie") }}</h2>
+  <ul></ul>
+</section>
+{#- the hall picks an MP (static/mp-picker.js): a seat opens the MP's card; the filters below light the seats they keep #}
+<section class="mp-picker" aria-labelledby="mp-picker-h">
+  <h2 id="mp-picker-h" class="visually-hidden">{{ _("Posłowie na sali") }}</h2>
+  <div class="mp-picker-plan" data-mp-picker data-plan="{{ site_root }}dane/sala.json" data-root="{{ root }}" data-site-root="{{ site_root }}"
+    data-label="{{ _('Sala obrad: miejsca posłów') }}"
+    data-labels="{{ {'turnout': _('udział'), 'rebels': _('wyłamań'), 'questions': _('interpelacji'), 'open': _('Otwórz profil'),
+                     'district': _('okręg'), 'independent': _('niezrzeszeni'), 'shown': _('pasujących do filtrów')} | tojson | forceescape }}"></div>
+  <div class="mp-picker-side">
+    <p class="muted">{{ _("Miejsce na sali wybiera posła; filtry i wyszukiwarka niżej zostawiają w kolorze miejsca pasujących posłów.") }}</p>
+    <div class="mp-picker-card" aria-live="polite"></div>
+    <ul class="mp-picker-legend">
+      {%- for c in club_rows | selectattr("members") | club_sorted("id") %}
+      <li style="--kc:var(--c-{{ club_colour_key(c.id) }})"><i></i>{{ c.id | club_label }} <span class="muted">{{ c.members | length }}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+<script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
+<script src="{{ site_root }}static/mp-picker.js?v={{ static_version('mp-picker.js') }}" defer></script>
 {% set current_clubs = club_rows | selectattr("members") | map(attribute="id") | list %}
 {% set districts = mp_rows | map(attribute="mp") | selectattr("districtName") | map(attribute="districtName") | unique | pl_sort %}
 {#- a town finds the MPs of its constituency (sejmomat/places.py, static/app.js) #}
@@ -17,7 +41,7 @@
   <input type="search" id="mp-search" name="q" placeholder="{{ _('Szukaj posła, miejscowości, klubu…') }}" aria-label="{{ _('Szukaj') }}">
   <select id="mp-club" name="klub" aria-label="{{ _('Klub') }}">
     <option value="">{{ _("Wszystkie kluby") }}</option>
-    {% for c in club_rows if c.members %}<option value="{{ c.id }}">{{ c.id | club_label }} ({{ c.members | length }})</option>{% endfor %}
+    {% for c in club_rows | club_sorted("id") if c.members %}<option value="{{ c.id }}">{{ c.id | club_label }} ({{ c.members | length }})</option>{% endfor %}
     {% set nonaligned = mp_rows | selectattr("mp.active") | rejectattr("mp.club", "in", current_clubs) | list %}
     {% if nonaligned %}<option value="-">{{ _("niezrzeszeni") }} ({{ nonaligned | length }})</option>{% endif %}
   </select>
@@ -34,8 +58,15 @@
   <span class="muted" id="mp-count" aria-live="polite"></span>
   <p class="muted small mp-place" id="mp-place" hidden></p>
 </div>
+{#- on a phone the table keeps the name, the club and the one measure picked here (static/app.js) #}
+<label class="mp-measure">{{ _("Pokaż") }}
+  <select id="mp-measure">
+    {%- for n, label in ((3, _("Udział w głos.")), (4, _("Wyłamania")), (5, _("% wyłamań")), (6, _("Podpisane poprawki: przeszło")), (7, _("Kadencje")), (8, _("Zmiany klubu")), (9, _("Interpelacje i zapytania"))) %}
+    <option value="{{ n }}">{{ label }}</option>
+    {%- endfor %}
+  </select></label>
 <div class="table-scroll">
-<table id="mp-table">
+<table id="mp-table" data-measure="3">
   <thead><tr>
     <th data-sort="text">{{ _("Poseł") }}</th><th data-sort="text">{{ _("Klub") }}</th>
     <th class="num" data-sort="num">{{ _("Udział w głos.") }}</th>
@@ -49,7 +80,7 @@
   <tbody>
   {% for r in mp_rows %}
   {% set member = r.mp.active and r.mp.club in current_clubs %}
-  <tr data-club="{{ r.mp.club if member else ('-' if r.mp.active else '') }}" data-district="{{ r.mp.districtName or '' }}" data-num="{{ r.mp.districtNum or '' }}" data-active="{{ 1 if r.mp.active else 0 }}" data-switch="{{ 1 if r.switches else 0 }}"
+  <tr data-id="{{ r.mp.id }}" data-club="{{ r.mp.club if member else ('-' if r.mp.active else '') }}" data-district="{{ r.mp.districtName or '' }}" data-num="{{ r.mp.districtNum or '' }}" data-active="{{ 1 if r.mp.active else 0 }}" data-switch="{{ 1 if r.switches else 0 }}"
       data-text="{{ r.mp.firstLastName }} {{ r.mp.club or '' }} {{ clubs.get(r.mp.club, '') }}" data-place="{{ r.mp.districtName or '' }}" data-voiv="{{ r.mp.voivodeship or '' }}">
     <td data-v="{{ r.mp.firstLastName.split()[-1] }}"><a href="{{ root }}posel/{{ r.mp.id }}.html">{{ r.mp.firstLastName }}</a>{% if not r.mp.active %} <span class="muted">{{ _("(wygasły)") }}</span>{% endif %}</td>
     <td>{{ club_link(r.mp.club, root) }}</td>

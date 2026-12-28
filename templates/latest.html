@@ -1,42 +1,112 @@
 {% extends "base.html" %}
 {% from "_section_nav.html" import section_nav with context %}
 {% from "_macros.html" import result_badge, counts, author_label, crumbs %}
-{# The latest sitting at a glance: what was decided, with links to every vote (was on the
-   home page; now in the Posiedzenia menu). #}
+{% from "_votes.html" import decided_rich, pick_card, bill_title, vote_hall with context %}
+{% from "_frame.html" import vote_figure with context %}
+{#- The latest sitting at a glance: what was decided, with links to every vote (was on the home page; now in the
+    Posiedzenia menu). The new look (ux/wybory/sejmomat-ostatnie-ux.json): the date in the title with links to the
+    sittings either side, the figures as one sentence, a strip of every vote and the votes worth a look picked out above
+    the list, the decided bills by day with the clubs' lines, the next sitting and the hall below. #}
 {% set L = latest %}
+{% set u = upcoming %}
+{% set decided_n = L.bills | map(attribute="v") | map(attribute="votingNumber") | list %}
 {% block title %}{{ _("Ostatnie posiedzenie") }}: {{ sitting_name(L.sitting) }}{% endblock %}
 {% block description %}{{ sitting_name(L.sitting) }}, {{ L.votes[0].date | date_range(L.votes[-1].date) }}: {{ L.bills | length }} {{ L.bills | length | plural(_("projekt rozstrzygnięty w całości"), _("projekty rozstrzygnięte w całości"), _("projektów rozstrzygniętych w całości")) }}, {{ L.votes | length }} {{ L.votes | length | plural(_("głosowanie"), _("głosowania"), _("głosowań")) }}.{% endblock %}
 {% block content %}
 {{ crumbs(root, [(root ~ "posiedzenia.html", _("Posiedzenia"))], _("Ostatnie posiedzenie")) }}
-<h1>{{ _("Ostatnie posiedzenie") }}: {{ sitting_name(L.sitting) }}</h1>
+<h1>{{ sitting_name(L.sitting) }} · {{ L.votes[0].date | date_range(L.votes[-1].date) }}</h1>
+<p class="sit-step">
+  {%- if L.prev %}<a href="{{ root }}posiedzenie/{{ L.prev }}.html">‹ {{ sitting_name(L.prev) }}</a>{% else %}<span></span>{% endif %}
+  {%- if u and u.number != L.sitting %}<a href="{{ root }}nadchodzace-posiedzenie.html">{{ _("Nadchodzące") }}: {{ sitting_name(u.number) }} ›</a>{% endif %}</p>
 {{ section_nav("sittings", "ostatnie-posiedzenie.html") }}
-<p class="tagline">{{ L.votes[0].date | date_range(L.votes[-1].date) }}</p>
-<div class="latest-stats">
-  <p class="st"><b>{{ L.votes | length }}</b><span>{{ L.votes | length | plural(_("głosowanie"), _("głosowania"), _("głosowań")) }}</span></p>
-  <p class="st"><b>{{ L.passed }}</b><span>{{ _("uchwalonych ustaw i uchwał") }}</span></p>
-  <p class="st"><b>{{ L.adopted_amendments }}</b><span>{{ _("przyjętych poprawek i wniosków") }}</span></p>
-  <p class="st"><b>{{ L.against_rec | length }}</b><span>{{ _("rozstrzygnięć wbrew rekomendacji komisji") }}</span></p>
+
+<p class="latest-lead">{{ _("W") }} <a href="{{ root }}posiedzenie/{{ L.sitting }}.html">{{ L.votes | length }} {{ L.votes | length | plural(_("głosowaniu"), _("głosowaniach"), _("głosowaniach")) }}</a>
+  {{ _("Sejm uchwalił") }} <b>{{ L.passed }}</b> {{ L.passed | plural(_("ustawę lub uchwałę"), _("ustawy i uchwały"), _("ustaw i uchwał")) }}
+  {{ _("i przyjął") }} <a href="{{ root }}skuteczne-poprawki.html"><b>{{ L.adopted_amendments }}</b> {{ L.adopted_amendments | plural(_("poprawkę lub wniosek"), _("poprawki i wnioski"), _("poprawek i wniosków")) }}</a>.
+  {%- if L.against_rec %} <a href="#wbrew-komisji">{{ _("Wbrew rekomendacji komisji") }}</a>: {{ L.against_rec | length }} {{ L.against_rec | length | plural(_("rozstrzygnięcie"), _("rozstrzygnięcia"), _("rozstrzygnięć")) }}.{% endif %}</p>
+
+<div class="latest-picks">
+<section class="pick-block" aria-labelledby="pasek-h">
+  <h2 id="pasek-h" class="pick-h">{{ _("Wszystkie głosowania posiedzenia") }}</h2>
+  <div class="vstrip-ticks" role="list">
+    {%- for v in L.votes %}
+    {%- if loop.index0 and v.date[:10] != L.votes[loop.index0 - 1].date[:10] %}<i class="gap" aria-hidden="true"></i>{% endif %}
+    {%- set kind = "d" if v.votingNumber in decided_n else ("a" if v.outcome_class == "adopted" else "r") %}
+    {%- if kind == "d" %}<a class="t d" role="listitem" href="#glosowanie-{{ v.votingNumber }}" title="{{ v.votingNumber }}. {{ v.topic | short_name(v.senate) }}"><span class="visually-hidden">{{ v.votingNumber }}</span></a>
+    {%- else %}<i class="t {{ kind }}" role="listitem" title="{{ v.votingNumber }}. {{ v.topic | short_name(v.senate) }}"></i>{% endif %}
+    {%- endfor %}
+  </div>
+  <p class="vstrip-days">{% for day, n in L.days %}{% if not loop.first %}<i class="gap" aria-hidden="true"></i>{% endif %}<span style="flex:{{ n }} 1 0">{{ day | weekday }} · {{ n }}</span>{% endfor %}</p>
+  <p class="muted small">{{ _("Każda kreska to głosowanie.") }} <span class="lg d"></span>{{ _("rozstrzygnięcie w całości") }} <span class="lg a"></span>{{ _("poprawka lub wniosek przyjęty") }} <span class="lg r"></span>{{ _("odrzucony") }}</p>
+</section>
+
+{% if L.closest %}
+<section class="pick-block" aria-labelledby="bliskie-h">
+  <h2 id="bliskie-h" class="pick-h">{{ _("Najbliższe wyniki") }}</h2>
+  <ul class="picks">
+    {%- for row in L.closest %}{{ pick_card(row, _("przewaga") ~ " " ~ row.margin ~ " " ~ (row.margin | plural(_("głos"), _("głosy"), _("głosów"))), root) }}{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if L.against_rec %}
+<section class="pick-block" id="wbrew-komisji" aria-labelledby="komisja-h">
+  <h2 id="komisja-h" class="pick-h">{{ _("Wbrew rekomendacji komisji") }}</h2>
+  <ul class="picks wide">
+    {%- for v in L.against_rec %}{% set a = v.amendments[0] if v.amendments else none %}
+    <li class="pick"><span class="pick-t" lang="pl"><a href="{{ vote_url(v, root) }}">{{ v.topic | short_name(v.senate) }}</a>: {{ v.agenda }}</span>
+      <span class="pick-l">{% if a and a.item and a.item.recommendation %}{{ _("Rekomendacja komisji") }}: {{ _(a.item.recommendation) }} · {% endif %}{{ result_badge(v) }}</span>
+      <span class="pick-r"><span class="pick-c">{{ counts(v) }}</span></span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if L.broke_top %}
+<section class="pick-block" aria-labelledby="wylamania-h">
+  <h2 id="wylamania-h" class="pick-h">{{ _("Najwięcej wyłamań z linii klubu") }}</h2>
+  <ul class="picks">
+    {%- for row in L.broke_top %}{{ pick_card(row, row.broke | string ~ " " ~ (row.broke | plural(_("poseł głosował"), _("posłów głosowało"), _("posłów głosowało"))) ~ " " ~ _("wbrew linii swojego klubu"), root) }}{% endfor %}
+  </ul>
+  <p class="muted small">{{ _("Wśród rozstrzygnięć w całości; kto się wyłamał, pokazuje strona każdego głosowania.") }}</p>
+</section>
+{% endif %}
 </div>
 
 <section aria-labelledby="rozstrzygniete-h">
 <h2 id="rozstrzygniete-h">{{ _("Projekty rozstrzygnięte w całości") }} ({{ L.bills | length }})</h2>
 {% if L.bills %}
-{#- the first few; the rest open with a button (static/app.js), all shown without scripts #}
-{%- set SHOWN = 15 %}
-<div class="card table-card"><div class="table-scroll"><table id="latest-bills" class="home-bills"><tbody>
-{% for row in L.bills %}{% set v = row.v %}
-<tr{% if loop.index > SHOWN %} class="extra"{% endif %}>
-  <td lang="pl">{% if row.bill %}<a href="{{ root }}ustawa/{{ row.bill.root }}.html">{{ row.bill.title }}</a>{% else %}{{ v.agenda }}{% endif %}
-    <div class="snippet">{% if row.bill and row.bill.author %}{{ author_label(row.bill.author, root) }} · {% endif %}<a href="{{ vote_url(v, root) }}">{{ v.topic }}</a>{% if row.amendment_votes %} · {{ row.amendment_votes }} {{ row.amendment_votes | plural(_("głosowanie nad poprawkami i wnioskami"), _("głosowania nad poprawkami i wnioskami"), _("głosowań nad poprawkami i wnioskami")) }}{% endif %}</div></td>
-  <td>{{ result_badge(v) }}</td>
-  <td class="num" style="white-space:nowrap">{{ counts(v) }}</td>
-</tr>
+<p class="muted small latest-key">{{ _("Pod tytułem: kto złożył projekt i jak go rozstrzygnięto, wynik poprawek, a w ostatnim wierszu linia każdego klubu.") }}
+  {{ vote_figure("Y") }}{{ _("za") }} {{ vote_figure("N") }}{{ _("przeciw") }} {{ vote_figure("A") }}{{ _("wstrzymał się") }} <i class="vfig split" aria-hidden="true"></i>{{ _("klub podzielony") }}</p>
+{% for day, n in L.days %}
+{%- set day_rows = [] %}{% for row in L.bills if row.v.date[:10] == day %}{% set _x = day_rows.append(row) %}{% endfor %}
+{%- if day_rows %}
+<h3 class="day-h">{{ day | weekday }} {{ day | date_pl }} <span class="muted">({{ day_rows | length }} {{ day_rows | length | plural(_("rozstrzygnięcie"), _("rozstrzygnięcia"), _("rozstrzygnięć")) }}, {{ _("głosowania od") }} {{ day_rows[0].v.date[11:16] }})</span></h3>
+{{ decided_rich(day_rows, root) }}
+{%- endif %}
 {% endfor %}
-</tbody></table></div></div>
-{% if L.bills | length > SHOWN %}<p><button type="button" class="link-btn" data-show-all="latest-bills" hidden>{{ _("Pokaż wszystkie") }} ({{ L.bills | length }})</button></p>{% endif %}
 {% else %}
 <p class="muted">{{ _("Na tym posiedzeniu nie rozstrzygnięto żadnego projektu w całości.") }}</p>
 {% endif %}
 </section>
+
+{% if u and u.number != L.sitting %}
+{% set items = u.groups[0]["items"] if u.groups else [] %}
+<section class="latest-next" aria-labelledby="nastepne-h">
+  <h2 id="nastepne-h">{{ _("Następne posiedzenie") }}</h2>
+  <p class="next-h"><b>{{ sitting_name(u.number) }}</b> <span class="muted">{{ u.dates[0] | date_pl }}{% if u.dates[-1] != u.dates[0] %} – {{ u.dates[-1] | date_pl }}{% endif %} · {{ u.dates | length }} {{ _("dni obrad") }}</span></p>
+  {%- if items %}<p>{{ items | length }} {{ _("punktów w porządku obrad") }}. {{ _("Pierwszy") }}: <span lang="pl">{{ items[0].kind }} {{ items[0].rest }}</span></p>{% endif %}
+  <p class="follow-line"><a class="btn2" href="{{ root }}nadchodzace-posiedzenie.html">{{ _("Porządek obrad") }} →</a>
+    <a class="btn2" href="{{ site_root }}kalendarz/posiedzenia.ics" download="posiedzenia-sejmu.ics">{{ _("Dodaj do kalendarza") }}</a>
+    <a class="btn2" href="{{ site_root }}kanal/posiedzenia.xml">{{ _("Kanał RSS") }}</a></p>
+</section>
+{% endif %}
+
+{% if L.closest %}
+<section aria-labelledby="sala-h">
+  <h2 id="sala-h">{{ _("Sala obrad") }}</h2>
+  {{ vote_hall(L.closest[0].v, root, caption=_("Sala w jednym z najbliższych głosowań posiedzenia; odtwarzacz przechodzi przez wszystkie jego głosowania. Figura to głos, kolor to klub."), list=false) }}
+</section>
+{% endif %}
 <p class="more-links"><a href="{{ root }}posiedzenie/{{ L.sitting }}.html">{{ _("Wszystkie głosowania tego posiedzenia") }} →</a> · <a href="{{ root }}posiedzenia.html">{{ _("Wszystkie posiedzenia") }} →</a> · <a href="{{ root }}ustawy.html">{{ _("Wszystkie ustawy") }} →</a></p>
 {% endblock %}

@@ -8,7 +8,7 @@
 //
 // Chrome: CHROME_PATH, else the usual places on Linux and macOS. The pages: every page at the top of the site and
 // one in each folder (an MP, a vote, a club…), the English home page and one English MP, every Sejmdle game; the home
-// page and an MP's page again in each look (Klasyczny, Neon) and in the dark theme. The site is served here; requests
+// page and an MP's page again in each layout (Dziennik, Pulpit: static/frame.css) and in the dark theme. The site is served here; requests
 // to other hosts are cut off (as with the Sejm's API or YouTube down), and /srv/ (PHP on the host) answers 404:
 // a page must cope with both. So does pagefind/, the search index update.yml makes after the build. Run by .github/workflows/tests.yml after its build.
 // Then a share link of each kind (static/links.js), made from the built site's own data, opened as a reader would: the
@@ -39,9 +39,14 @@ function chrome() {
   return found;
 }
 
+// the folder the site is published under (SITE_URL, as /sejm-beta/): 404.html links its files from the domain's root
+const BASE = (/<link[^>]+href="(\/[^"]*?)static\//.exec(fs.existsSync(path.join(SITE, "404.html"))
+  ? fs.readFileSync(path.join(SITE, "404.html"), "utf8") : "") || [])[1] || "/";
+const local = (p) => (p.startsWith(BASE) ? `/${p.slice(BASE.length)}` : p);
+
 function serve() {
   const server = http.createServer((req, res) => {
-    let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+    let p = local(decodeURIComponent(new URL(req.url, "http://x").pathname));
     // PHP on the host, and the search index update.yml makes after the build: as if not there
     if (p.startsWith("/srv/") || p.startsWith("/pagefind/")) { res.writeHead(404); res.end(); return; }
     let file = path.join(SITE, p);
@@ -72,7 +77,7 @@ function pages() {
   const mp = list.find((p) => p.url.startsWith("posel/")).url;
   list.push({ url: "en/index.html" }, { url: `en/${mp}` });
   for (const url of ["index.html", mp]) {
-    for (const style of ["klasyczny", "neon"]) list.push({ url, storage: { "sejmomat-style": style }, label: style });
+    for (const layout of ["dziennik", "pulpit"]) list.push({ url, storage: { "sejmomat-uklad": layout }, label: layout });
     list.push({ url, storage: { "sejmomat-theme": "dark" }, label: "dark" });
   }
   return list.concat(linkPages());

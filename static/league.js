@@ -172,7 +172,7 @@
   const CX = 50, CY = 92, RX = 44, RY = 80;   // % of the hall's width and height
   const VIEW_KEY = "sejmomat-liga-view";
   let view = (() => {
-    try { return localStorage.getItem(VIEW_KEY) || (matchMedia("(max-width: 700px)").matches ? "list" : "hall"); } catch { return "hall"; }
+    try { return localStorage.getItem(VIEW_KEY) || (matchMedia("(max-width: 43.75em)").matches ? "list" : "hall"); } catch { return "hall"; }
   })();
   const surname = (name) => name.split(" ").slice(-1)[0];
   // a seat of the hall: the squad being made (src = draft), or another's played squad, read only,

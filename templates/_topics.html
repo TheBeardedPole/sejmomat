@@ -1,0 +1,70 @@
+{# The topics' pages (series ux/wybory/sejmomat-tematy-ux.json): a bill once, as a line of its steps from the last days
+   (sejmomat/interests.py by_bill; static/topics.js draws the same on wydarzenia.html), and the ways to follow a dział
+   without an account (the browser, RSS, a calendar, a link). Import with context. #}
+{% from "_frame.html" import result_bar with context %}
+{% from "_macros.html" import club_link %}
+
+{%- macro stop_label(e) -%}
+{%- if e.k == "vote" %}{{ {"final": _("Głosowanie nad całością"), "reject_bill": _("Wniosek o odrzucenie projektu"),
+     "reject_senate": _("Wniosek Senatu o odrzucenie ustawy"), "veto": _("Ponowne uchwalenie po wecie")}.get(e.mo, _("Głosowanie")) }}
+{%- elif e.k == "amend" %}{{ _("Poprawki i wnioski") }}: {{ e.a[0] }} {{ e.a[0] | plural(_("głosowanie"), _("głosowania"), _("głosowań")) }}, {{ _("przyjęto") }} {{ e.a[1] }}
+{%- elif e.k == "agenda" %}{{ _("W porządku obrad") }}{% if e.n %}: {{ _("punkt") }} {{ e.n }}{% endif %}
+{%- else %}{{ e.se if lang == "en" and e.se else e.s }}{% endif -%}
+{%- endmacro %}
+
+{#- one bill: its title, its steps oldest first (the last one marked: how far it has come), and the result of its
+    latest vote as a whole as the frame's small bar with the majority tick #}
+{% macro bill_line(b) -%}
+{%- set url = b.url if b.url.startswith("http") else root ~ b.url %}
+<li class="tline">
+  <h3 class="tline-t" lang="pl"><a href="{{ url }}">{{ b.t }}</a></h3>
+  <ol class="tline-stops">
+    {%- for e in b.stops %}
+    <li class="tstop k-{{ e.k }}{% if loop.last %} last{% endif %}{% if e.k == 'vote' or e.s in DECISIVE_STAGES %} dec{% endif %}">
+      <span class="tstop-d">{{ e.d | date_pl }}{% if e.p %} · {{ e.p }}. {{ _("posiedzenie") }}{% endif %}</span>
+      <span class="tstop-s">{{ stop_label(e) }}</span></li>
+    {%- endfor %}
+  </ol>
+  {%- if b.vote %}{% set e = b.vote %}
+  {%- set v = {"yes": e.c[0] | int, "no": e.c[1] | int, "abstain": e.c[2] | int, "notParticipating": (e.x or 0) | int, "majorityVotes": (e.mv or 0) | int} %}
+  <p class="tline-res"><span class="badge {{ 'adopted' if e.o == 'adopted' else 'rejected' if e.o == 'rejected' else 'neutral' }}">{{ e.se if lang == "en" and e.se else e.s }}</span>
+    {{ result_bar(v, mini=true) }}
+    <span class="counts"><span class="y">{{ v.yes }}</span> / <span class="n">{{ v.no }}</span> / <span class="a">{{ v.abstain }}</span></span>
+    <a href="{{ root }}{{ e.url }}">{{ _("Szczegóły głosowania") }}</a></p>
+  {%- endif %}
+</li>
+{%- endmacro %}
+
+{#- "Obserwuj": a button that adds the dział to the reader's topics (static/topics.js, the same browser storage as the
+    home page's survey); without scripts it is hidden and the links below still work #}
+{% macro follow_button(i) -%}
+<button type="button" class="btn2 tfollow" data-follow="{{ i.id }}" data-on="{{ _('Obserwujesz') }}" data-off="{{ _('Obserwuj') }}" aria-pressed="false" hidden>{{ _("Obserwuj") }}</button>
+{%- endmacro %}
+
+{#- the dział's feed and calendar, and wydarzenia.html with it in the address #}
+{% macro follow_links(i, short=false) -%}
+<ul class="tsubs">
+  <li><a class="tsub rss" href="{{ site_root }}kanal/dzial-{{ i.id }}.xml" type="application/rss+xml">{{ _("RSS") if short else _("Kanał RSS") }}</a></li>
+  <li><a class="tsub ics" href="{{ site_root }}kalendarz/dzial-{{ i.id }}.ics" type="text/calendar">{{ _("Kalendarz") if short else _("Kalendarz posiedzeń (.ics)") }}</a></li>
+  {%- if not short %}
+  <li><a class="tsub lnk" href="{{ root }}wydarzenia.html?tematy={{ i.id }}">{{ _("Wydarzenia z ostatnich dni") }}</a></li>
+  {%- endif %}
+</ul>
+{%- endmacro %}
+
+{#- the działy as the pages' axis: each with its bills' topics, the current one marked #}
+{% macro interest_axis(current=none, anchors=false) -%}
+<h2 class="taxis-h">{{ _("Działy") }}</h2>
+<ol class="taxis">
+  {%- for x in interest_list %}
+  <li{% if x.id == current %} aria-current="true"{% endif %}><a href="{{ '#dz-' ~ x.id if anchors else root ~ 'dzial/' ~ x.id ~ '.html' }}">{{ x.pl if lang == "pl" else x.en }}</a>
+    <span class="muted">{{ x.tags | length }}</span></li>
+  {%- endfor %}
+  {%- if anchors and tags_without_interest %}
+  <li><a href="#bez-dzialu">{{ _("Bez działu") }}</a> <span class="muted">{{ tags_without_interest | length }}</span></li>
+  {%- endif %}
+</ol>
+{%- endmacro %}
+
+{#- a dział's name in the page's language #}
+{% macro name(i) -%}{{ i.pl if lang == "pl" else i.en }}{%- endmacro %}

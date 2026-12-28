@@ -1,0 +1,29 @@
+<!doctype html>
+{# A club's figures for another site's page (an <iframe>, "Cytuj i osadź" on the club's page): the name, members,
+   cohesion, effectiveness and split votes, with the date and a link back. No header, no scripts, noindex. #}
+{%- from "_macros.html" import club_logo %}
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ c.id | club_label }} · Sejmomat</title>
+{% if SITE_URL %}<link rel="canonical" href="{{ SITE_URL }}{{ 'klub/' ~ c.slug ~ '.html' if lang == 'pl' else lang ~ '/klub/' ~ c.slug ~ '.html' }}">{% endif %}
+<script>(function(d){try{var t=localStorage.getItem("sejmomat-theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<link rel="stylesheet" href="{{ site_root }}static/style.css?v={{ asset_version }}">
+<link rel="stylesheet" href="{{ site_root }}static/frame.css?v={{ static_version('frame.css') }}">
+</head>
+<body class="embed">
+<div class="embed-box" style="--kc:var(--c-{{ club_colour_key(c.id) }})">
+  <p class="embed-head"><a href="{{ root }}klub/{{ c.slug }}.html" target="_blank" rel="noopener">{{ club_logo(c.id, root) }}<strong>{{ c.name }}</strong></a></p>
+  <ul class="embed-tiles">
+    <li><b>{{ c.members | length }}</b>{{ _("obecnych członków") }}</li>
+    <li><b>{{ c.cohesion | pct }}</b>{{ _("spójność") }}</li>
+    <li><b>{{ c.effectiveness | pct }}</b>{{ _("skuteczność") }}</li>
+    <li><b>{{ c.split | length }}</b>{{ _("głosowań z podziałem") }}</li>
+  </ul>
+  <p class="embed-foot">{{ _("Głosowania od") }} {{ c.first | date_pl }} {{ _("do") }} {{ c.last | date_pl }} ·
+    <a href="{{ root }}klub/{{ c.slug }}.html" target="_blank" rel="noopener">Sejmomat</a>, {{ _("dane: API Sejmu RP") }}</p>
+</div>
+</body>
+</html>

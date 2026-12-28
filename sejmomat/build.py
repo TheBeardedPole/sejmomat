@@ -1,24 +1,31 @@
 """Render the static site from data/ into site/."""
+import csv
 import hashlib
 import json
 import re
 import shutil
 from collections import Counter, defaultdict
-from datetime import date, datetime
-from urllib.parse import quote
+from datetime import date, datetime, timedelta
+from urllib.parse import quote, urlsplit
 from functools import cache
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from . import store
-from . import absences, election, factions, geo, mandates, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, sejmdle, social, speeches, survey, vetoes
-from .clubs import NO_CLUB, label as club_label, logo as club_logo_src, logo_class as club_logo_class, short as club_short, slug as club_slug
-from .votes import KIND_LABEL, LINE_LABEL, MAJORITY_LABEL, LABEL as VOTE_LABEL, against_recommendation, motion, outcome, url as vote_url
+from . import amend_list, diffscope, feeds, road
+from . import transfers as moves
+from . import amendview, model as bill_model
+from . import absences, kompas, profiles, districts, election, factions, geo, mandates, agenda, analysis, authors, committees, memberships, fillgaps, interests, osr, pending, places, processes, professions, schools, questions, player, sejmdle, sitting_feeds, social, speeches, survey, vetoes, plan
+from .clubs import NO_CLUB, colour_key as club_colour_key, order as club_order, label as club_label, logo as club_logo_src, logo_class as club_logo_class, short as club_short, slug as club_slug
+from .votes import KIND_LABEL, LINE_LABEL, MAJORITY_LABEL, LABEL as VOTE_LABEL, against_recommendation, margin, motion, outcome, url as vote_url
 from .facts import facts
-from .stats import compute as compute_voting_stats
+from .stats import compute as compute_voting_stats, page as stats_page
 from .config import DATA, ROOT, SITE, SITE_URL, STATIC, TEMPLATES, TERM, GA_ID
 from .i18n import N_, LANGS, polish_key, polish_sort, script_catalog, date_fmt, date_range_fmt, pct_fmt, plural_fmt, translator, ORDINALS
 from .acts import bill_changes
+from .short_names import short_name
+from . import tools as tool_list
+from .headline import headline
 from .api_out import write_api
 from .model import anchor, law_source, load, print_meta, print_paragraphs, print_text, print_too_big, source_items
 
@@ -75,7 +82,7 @@ def build_context():
     bill_of_print = _bill_of_print(bill_by_root)
     club_at = _club_on_day(history)
     sp = _speech_context(mps, clubs, mp_rows, club_rows, bill_by_root, bill_of_print, club_at)
-    questions_summary = build_questions(mp_rows, club_rows, club_at)
+    questions_summary = build_questions(mp_rows, club_rows, club_at, history)
     mp_standing(mp_rows)
     all_amendments = [v for v in sorted(by_id.values(), key=lambda v: (v["date"], v["votingNumber"]), reverse=True)
                       if v["amendments"]]
@@ -87,9 +94,14 @@ def build_context():
 
     committee_rows = build_committees(mp_rows, bill_of_print, bill_by_root)
     membership_events = build_memberships(committee_rows, mp_rows, sittings)
+    committee_views = _committee_views(committee_rows, club_rows, mp_rows, membership_events, bill_by_root)
     voting_stats = compute_voting_stats(sittings, mps, club_rows)
     w = _waiting(mps, by_id, bill_rows, bill_by_root, printed, votes_by_print, sources, upcoming, committee_rows,
                  sign_index, history)
+    bills_by_sitting = _add_roads(bill_rows, club_rows)
+    # the amendments list: every amendment vote as a row (dane/poprawki.json) and the summary's figures
+    amend_bills, amend_rows = amend_list.build(by_id.values(), bill_by_root, printed)
+    amend = amend_list.figures(amend_rows, w["pending_amendments"])
 
     linked = sum(1 for v in by_id.values() for a in v["amendments"] if a["item"])
     total = sum(1 for v in by_id.values() for a in v["amendments"])
@@ -97,6 +109,14 @@ def build_context():
     absence = _absence_context(all_votes)
     predict = _predict(upcoming, sitting_agendas, w["ai_bills"], all_votes)
     _add_presence(mp_rows, club_rows, all_votes, absence)
+    # the new MP and club pages: medians, latest activity, each sitting's club, the club's last whole-law vote
+    profiles.benchmarks(mp_rows, club_rows)
+    profiles.recent(mp_rows, sittings, by_id)
+    profiles.club_extras(club_rows, mp_rows, all_votes)
+    # the stats page's answers and charts beyond the maps (sejmomat/stats.py page)
+    voting_stats["page"] = stats_page(voting_stats, mp_rows, club_rows, all_votes)
+    tag_rows = tag_index(bill_rows, by_id, tags)
+    spec = interests.load()
     return {
         "absences": {"classes": absence["classes"], "found": absence["found"], "close": absence["close"],
                      "sim": absence["sim"],
@@ -114,17 +134,33 @@ def build_context():
         "club_rows": club_rows, "club_slug": club_slug, "professions": profession_table(mp_rows),
         "adopted": adopted, "proposers": proposers, "mp_proposers": mp_proposers,
         "by_proposer": by_proposer,
-        "all_amendments": all_amendments, "latest": latest, "latest_sitting": latest["sitting"], "voting_stats": voting_stats, "tag_index": tag_index(bill_rows, by_id, tags), "bill_tags": tags["bills"],
+        "all_amendments": all_amendments, "amend_bills": amend_bills, "amend_rows": amend_rows, "amend": amend, "latest": latest, "latest_sitting": latest["sitting"], "voting_stats": voting_stats, "tag_index": tag_rows, "bill_tags": tags["bills"],
         "transfers": [(pair, n, pair in renames) for pair, n in transfers.most_common()],
-        "bills": bill_rows, "bill_by_root": bill_by_root, "sejm_consults": sejm_consult, "speeches_by_mp": sp["by_mp"],
-        "speeches_by_bill": sp["by_bill"],
+        # moves between clubs as bands, the term's start to now (sejmomat/transfers.py): kluby.html, przejscia.html
+        "renames": renames, "flows": moves.flows(mp_rows, renames), "flows_summary": moves.summary(mp_rows),
+        "moves": moves.moves(mp_rows),
+        # the second round of the page (ux series sejmomat-przejscia-ux2): the bands through time and in five stops,
+        # the moves as waves, the clubs' balance, the matrix, the longest paths, the figures, the hall's seats
+        "tf": {"time": moves.alluvial(mp_rows, renames, moves.time_dates(mp_rows)),
+               "stages": moves.alluvial(mp_rows, renames, moves.STAGES, equal=True, height=430),
+               "waves": moves.waves(mp_rows), "balance": moves.balance(mp_rows, renames), "matrix": moves.matrix(mp_rows, renames),
+               "paths": moves.paths(mp_rows, renames), "facts": moves.facts(mp_rows, renames), "seats": moves.seats(mp_rows, renames)},
+        "bills": bill_rows, "bill_by_root": bill_by_root, "bills_by_sitting": bills_by_sitting,
+        "bill_stages": _bill_stage_counts(bill_rows), "sejm_consults": sejm_consult, "speeches_by_mp": sp["by_mp"],
+        "speeches_by_bill": sp["by_bill"], "captions": sp["captions"],
+        # a sitting day's recorded debates on the whole screen (sejmplayer/<sitting>-<date>.html, sejmomat/player.py)
+        "player_days": (player_days := player.days(sitting_agendas, sp["captions"], mp_rows)),
+        "player_by_bill": player.by_bill(player_days),
         "coverage": (linked, total),
         "summaries": social.summaries({"by_id": by_id, "bill_by_root": bill_by_root}),
-        "printed": set(printed), "printed_list": printed, "upcoming": upcoming, "planned": planned, "timetable_days": timetable_days, "sitting_agendas": sitting_agendas,
-        "committee_rows": committee_rows, "membership_events": membership_events, "pending_amendments": w["pending_amendments"], "pending_by_root": w["pending_by_root"],
+        "printed": set(printed), "printed_list": printed, "upcoming": upcoming, "planned": planned, "timetable_days": timetable_days, "plan": plan.build(upcoming, timetable_days, w["ai_bills"]), "sitting_agendas": sitting_agendas,
+        "committee_rows": committee_rows, "membership_events": membership_events, **committee_views, "pending_amendments": w["pending_amendments"], "pending_by_root": w["pending_by_root"],
         "pending_prints": {g["print"] for g in w["pending_amendments"]}, "frozen": w["frozen"], "vetoes": w["veto_data"], "ai_bills": w["ai_bills"], "ai_eligible": w["ai_eligible"], "questions_summary": questions_summary, "fill_gaps": sp["fill_gaps"], "committee_names": {c["code"]: c["name"] for c in committee_rows},
         "votes_by_print": votes_by_print, "decided": decided, "sources": sources,
-        "interest_list": [{"id": i["id"], "pl": i["pl"], "en": i["en"]} for i in interests.load()],
+        # the interests ("działy"): names, their bills' topics, examples for the survey (sejmomat/interests.py listing)
+        "interest_list": interests.listing(spec, tag_rows),
+        "tags_without_interest": interests.without_interest(spec, tag_rows),
+        "tag_interests": interests.tag_interests(spec),
         # the prints with a page here as [first, last] runs, for the schedule's links (static/schedule.js)
         "printed_ranges": number_runs(int(p) for p in printed if str(p).isdigit()),
         # the committees of each interest, for the schedule's "my topics" filter (static/schedule.js)
@@ -248,6 +284,63 @@ def _bill_rows(bills, sign_index, history):
     return bill_rows
 
 
+def _veto_months(rows, today, start=(2023, 12)):
+    """The vetoes month by month from the term's first full month (the vetoes page's grid): [{"year", "month",
+    "vetoes": [...]}], each month's vetoes oldest first."""
+    by = defaultdict(list)
+    for x in sorted(rows, key=lambda x: x["veto"]):
+        by[x["veto"][:7]].append(x)
+    out, (y, m) = [], start
+    while (y, m) <= (today.year, today.month):
+        out.append({"year": y, "month": m, "vetoes": by.get(f"{y}-{m:02d}", [])})
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+def _add_roads(bill_rows, club_rows):
+    """The new look's bill pages and list (December 2026 series sejmomat-ustawa-ux): each bill's road through the
+    Sejm with its votes, committee meetings and prints at their stops (sejmomat/road.py), a short name over the
+    title, the first sentence of the Sejm's description, its votes in the III reading and on the Senate's
+    amendments, the vote the hall shows, and the speeches by club in the site's club order. Returns the bills
+    voted on at each sitting, newest first (the desk layout's list beside a bill)."""
+    procs = processes.load()
+    tag_counts = Counter(t for b in bill_rows for t in b["tags"][:1])
+    order = [c["id"] for c in club_rows if c["id"] not in NO_CLUB]
+    by_sitting = defaultdict(list)
+    for b in bill_rows:
+        proc = procs.get(b["root"])
+        b["road"] = road.build(proc, b["votings"], b.get("committee_meetings", []), b["prints"], print_meta)
+        b["name"] = road.short_name(b["title"], b["tags"], tag_counts)
+        b["desc"] = road.description(proc)
+        b["proc_title"] = (proc or {}).get("title")
+        vs = sorted(b["votings"], key=lambda v: (v["date"], v["votingNumber"]))
+        b["senate_votes"] = [v for v in vs if v["senate"] and v["amendments"]]
+        final = [v for v in vs if (v.get("motion") or [None])[0] in ("final", "veto", "reject_senate")]
+        b["hall_vote"] = final[-1] if final else (vs[-1] if vs else None)
+        # the votes by day, newest day first, each day's votes in order (the "Głosowania" tab)
+        days = defaultdict(list)
+        for v in vs:
+            days[(v["date"][:10], v["sitting"])].append(v)
+        b["vote_days"] = sorted(days.items(), reverse=True)
+        if b.get("speeches"):
+            got = dict(b["speeches"]["by_club"])
+            b["speeches"]["ordered"] = [(c, got[c]) for c in order if c in got] + \
+                [(c, n) for c, n in b["speeches"]["by_club"] if c not in order]
+        for s in sorted({v["sitting"] for v in vs}):
+            by_sitting[s].append(b)
+    return dict(by_sitting)
+
+
+def _bill_stage_counts(bill_rows):
+    """How many bills stand at each status label (the list's filter), in the order of the road."""
+    counts = Counter(b["road"]["label"] for b in bill_rows if b.get("road"))
+    groups = {}
+    for b in bill_rows:
+        if b.get("road"):
+            groups.setdefault(b["road"]["label"], (b["road"]["group"], b["road"]["state"] != "open"))
+    return sorted(counts.items(), key=lambda kv: (groups[kv[0]], kv[0]))
+
+
 def _add_terms(mp_rows):
     """Terms served: the earlier terms where an MP of the same name and birth
     date sat (the API has them from the III term, 1997, on), and this one."""
@@ -340,6 +433,7 @@ def _speech_context(mps, clubs, mp_rows, club_rows, bill_by_root, bill_of_print,
     speeches_by_mp = speeches.by_mp(days, bill_of_print, vote_for)
     speeches_by_bill = speeches.by_bill(days, bill_of_print, vote_for, club_at)
     speeches_by_point = speeches.by_point(days, club_at)
+    captions = speeches.captions(days, club_at)
     videos_by_date = {d["date"]: d["videos"] for d in days}
     vocabulary = speeches.Vocabulary((st["text"] for d in days for st in d["statements"]),
                                      names={p for m in mps.values() for p in m["firstLastName"].replace("-", " ").split()})
@@ -401,7 +495,7 @@ def _speech_context(mps, clubs, mp_rows, club_rows, bill_by_root, bill_of_print,
             "count": len(items), "others": sum(1 for x in items if not x["mp"]),
             "by_club": Counter(x["club"] for x in items if x["mp"]).most_common()}
     return {"by_mp": speeches_by_mp, "by_bill": speeches_by_bill, "by_point": speeches_by_point,
-            "videos_by_date": videos_by_date, "fill_gaps": fill_gaps, "statements_of": statements_of,
+            "videos_by_date": videos_by_date, "fill_gaps": fill_gaps, "statements_of": statements_of, "captions": captions,
             "gov_roles": gov_roles, "gov_people": gov_people, "top_words": top_words}
 
 
@@ -409,21 +503,50 @@ def _latest_sitting(sittings, bill_by_root):
     """Latest sitting: figures and the bills decided as a whole (no amendment votes)."""
     last_sitting = max(sittings)
     last_votes = sittings[last_sitting]
-    whole = [v for v in last_votes if v["motion"] and v["motion"][0] in ("final", "reject_bill", "reject_senate", "veto")]
-    decided_bills = {}
-    for v in whole:  # the last vote on the whole bill is the one that settled it
-        decided_bills[v["bill"] or v["agenda"]] = v
     latest = {
         "sitting": last_sitting, "votes": last_votes,
         "amendment_votes": [v for v in last_votes if v["amendments"]],
         "adopted_amendments": sum(1 for v in last_votes if v["amendments"] and v["outcome_class"] == "adopted"),
         "against_rec": [v for v in last_votes if v["against_rec"]],
-        "bills": [{"v": v, "bill": bill_by_root.get(v["bill"]),
-                   "amendment_votes": sum(1 for x in last_votes if x["amendments"] and x["bill"] == v["bill"] and v["bill"])}
-                  for v in sorted(decided_bills.values(), key=lambda v: v["votingNumber"])],
+        "bills": decided_bills(last_votes, bill_by_root),
     }
     latest["passed"] = sum(1 for b in latest["bills"] if b["v"]["motion"][0] == "final" and b["v"]["passed"])
+    # amendments and motions adopted (votes.outcome: a Senate amendment stands when the Sejm does not reject it),
+    # the Senate's apart, as "za" on them means rejecting the amendment
+    latest["adopted_senate"] = sum(1 for v in last_votes if v["amendments"] and v["senate"] and v["outcome_class"] == "adopted")
+    # the home page's summary: the votes on a law or resolution as a whole, passed or not, the closest first
+    # (by votes.margin: how many votes from turning under the vote's own majority rule; ties by order)
+    finals = [b for b in latest["bills"] if b["v"]["motion"][0] == "final"]
+    latest["closest"] = sorted(finals, key=lambda b: (abs(margin(b["v"]["yes"], b["v"]["no"], b["v"]["abstain"],
+                                                              b["v"].get("majorityType"), b["v"].get("majorityVotes") or 0)),
+                                                      b["v"]["votingNumber"]))[:3]
+    # the latest sitting's page (ux series sejmomat-ostatnie-ux): for each decided bill how its amendment votes ended, how many
+    # MPs voted against their club's line, how far the result is from turning (votes.margin, as the summary's order); the
+    # three with the most breaks; the sitting before this one
+    for b in latest["bills"]:
+        v = b["v"]
+        mine = [x for x in last_votes if x["amendments"] and v["bill"] and x["bill"] == v["bill"]]
+        b["am_ok"] = sum(1 for x in mine if x["outcome_class"] == "adopted")
+        b["am_no"] = len(mine) - b["am_ok"]
+        b["broke"] = sum(len(c["rebels"]) for c in (v.get("clubs") or {}).values())
+        b["margin"] = margin(v["yes"], v["no"], v["abstain"], v.get("majorityType"), v.get("majorityVotes") or 0)
+    latest["broke_top"] = sorted((b for b in finals if b["broke"]), key=lambda b: (-b["broke"], b["v"]["votingNumber"]))[:3]
+    latest["prev"] = max((s for s in sittings if s < last_sitting), default=None)
+    # the sitting's days: (day, votes that day)
+    latest["days"] = sorted(Counter(v["date"][:10] for v in last_votes).items())
     return latest
+
+
+def decided_bills(votes, bill_by_root):
+    """The bills a sitting's votes decided as a whole (the vote on the whole, a motion to reject, the Senate's motion to
+    reject, a veto), each by the last such vote on it: [{"v", "bill", "amendment_votes"}] in the order voted."""
+    settled = {}
+    for v in votes:   # the last vote on the whole bill is the one that settled it
+        if v["motion"] and v["motion"][0] in ("final", "reject_bill", "reject_senate", "veto"):
+            settled[v["bill"] or v["agenda"]] = v
+    return [{"v": v, "bill": bill_by_root.get(v["bill"]),
+             "amendment_votes": sum(1 for x in votes if x["amendments"] and x["bill"] == v["bill"] and v["bill"])}
+            for v in sorted(settled.values(), key=lambda v: v["votingNumber"])]
 
 
 def _by_proposer(by_id):
@@ -455,6 +578,7 @@ def _agendas(mp_rows, sittings, bill_of_print, sp):
     to bills, prints and the MPs who present them; a past sitting's items
     also to their speeches and votes (both numbered by agenda item)."""
     mp_ids = {r["mp"]["firstLastName"]: r["mp"]["id"] for r in mp_rows}
+    clubs_of = {r["mp"]["id"]: r["mp"]["club"] for r in mp_rows}
     name_re = re.compile("|".join(map(re.escape, sorted(mp_ids, key=len, reverse=True))))
 
     def link_items(a):
@@ -466,12 +590,18 @@ def _agendas(mp_rows, sittings, bill_of_print, sp):
                 # each note as pieces: (text, MP id when the text is an MP's name)
                 item["notes"] = [[(part, mp_ids.get(part)) for part in re.split(f"({name_re.pattern})", note) if part]
                                  for note in item["notes"]]
+                # the MPs who present the item (the first of each name), with their club
+                item["presenters"] = list({mp: {"id": mp, "name": part, "club": clubs_of.get(mp) or ""}
+                                           for note in item["notes"] for part, mp in note if mp}.values())
 
     upcoming, planned = agenda.upcoming()
     # the planned timetable of that sitting, by day (harmonogram-obrad.html)
     timetable_days = agenda.timetable_days(upcoming["number"]) if upcoming else []
     if upcoming:
         link_items(upcoming)
+        upcoming["days"], upcoming["unplanned"] = _day_plan(upcoming, timetable_days)
+        # every slot of the timetable for the browser's "according to the timetable, now" line (static/upcoming.js)
+        upcoming["plan_slots"] = [{"s": s["start"], "e": s["end"], "l": s["label"], "f": s["from"], "t": s["to"]} for _day, slots in timetable_days for s in slots]
     sitting_agendas = {}
     for s, a in agenda.by_sitting().items():
         if s not in sittings:
@@ -505,6 +635,29 @@ def _agendas(mp_rows, sittings, bill_of_print, sp):
     return upcoming, planned, timetable_days, sitting_agendas
 
 
+def _day_plan(upcoming, timetable_days):
+    """The agenda by the days of the Chancellery's timetable (nadchodzace-posiedzenie.html): [{"day", "from", "items":
+    [{"item", "slots": [(from, to)]}]}], and the items the timetable does not name. Empty days until the timetable is
+    out ("w przygotowaniu"). The timetable's "pkt N" are the main agenda's numbers; the later list (items that may
+    be added) is numbered again from 1, so its items are never matched to a slot."""
+    if not timetable_days:
+        return [], []
+    items = {int(i["n"]): i for i in upcoming["groups"][0]["items"] if str(i["n"]).isdigit()}
+    days, seen = [], set()
+    for day, slots in timetable_days:
+        planned = {}
+        for slot in slots:
+            for n in slot.get("points") or []:
+                if n in items:
+                    planned.setdefault(n, []).append((slot["from"], slot["to"]))
+        if planned:
+            days.append({"day": day, "from": min(f for sl in planned.values() for f, _ in sl),
+                         "items": [{"item": items[n], "slots": planned[n]} for n in sorted(planned, key=lambda n: planned[n][0])]})
+            seen |= set(planned)
+    unplanned = [i for n, i in items.items() if n not in seen]
+    return days, unplanned
+
+
 def _waiting(mps, by_id, bill_rows, bill_by_root, printed, votes_by_print, sources, upcoming, committee_rows,
              sign_index, history):
     """What is waiting: amendments no vote has dealt with yet, and bills held up
@@ -534,6 +687,7 @@ def _waiting(mps, by_id, bill_rows, bill_by_root, printed, votes_by_print, sourc
     for x in veto_data["vetoes"]:
         if x["bill"]:
             x["bill"]["veto"] = x
+    veto_data["months"] = _veto_months(veto_data["vetoes"], date.today())
     # plain-language summaries of bills written by a language model from the bill's print, kept
     # apart from the data and labelled as such: listed on ai/, linked from the bill's page
     # (data/ai/bills.json: {root: {"summary", "points", "who", "model", "date"}})
@@ -567,7 +721,11 @@ def _absence_context(all_votes):
                               "topic": (v.get("topic") or "").strip().rstrip("."), "rule": v["majorityType"], "need": v["majorityVotes"],
                               "outcome": v.get("outcome"), "hall": sorted(mp for mp, k in got.items() if k == "hall"),
                               "left": sorted(mp for mp, k in got.items() if k == "left"),
-                              "cannot": sorted(mp for mp, k in got.items() if k == "cannot")}
+                              "cannot": sorted(mp for mp, k in got.items() if k == "cannot"),
+                              # what passing and failing would mean, worded for this vote (votes.outcome: a passed
+                              # vote on a Senate amendment is the amendment rejected), and whether it was on the Senate's
+                              "words": [outcome({**v, "passed": True})[0], outcome({**v, "passed": False})[0]],
+                              "senate": bool(v.get("senate"))}
     # factions within clubs by party, present or past (sejmomat/factions.py, data/parties.json): how each votes
     # against the rest of its club, and who is in which for the simulator
     faction_data = factions.load()
@@ -827,18 +985,21 @@ def mp_standing(mp_rows):
                 r["standing"][name] = tier
 
 
-def build_questions(mp_rows, club_rows, club_at):
+def build_questions(mp_rows, club_rows, club_at, history=None):
     """Interpellations and written questions: each MP's (co-signed ones count
     for every signer), each club's (by the MP's club on the day), and how each
     recipient (minister) answers. Adds "questions" and "q_stats" to MP rows
-    and "questions" to club rows; returns the term's summary."""
+    and "questions" to club rows; returns the term's summary.
+    Each question's state (sejmomat/questions.py STATES) feeds the bars of the overview, the MP's tab and the list
+    of all questions (interpelacje-lista.html, files dane/pytania/rok-*.json written by _write_question_files)."""
     data = questions.load()
     today = date.today()
     by_id = {r["mp"]["id"]: r for r in mp_rows}
     for r in mp_rows:
         r["questions"] = []
-    clubs = defaultdict(lambda: {"int": 0, "zap": 0, "askers": Counter(), "to": Counter()})
-    recipients = defaultdict(lambda: {"received": 0, "answered": 0, "days": [], "late": 0, "prolonged": 0, "overdue": 0})
+    clubs = defaultdict(lambda: {"int": 0, "zap": 0, "askers": Counter(), "to": Counter(), "states": Counter()})
+    recipients = defaultdict(lambda: {"received": 0, "answered": 0, "days": [], "late": 0, "prolonged": 0, "overdue": 0,
+                                      "states": Counter()})
     items = []
     for kind, short in questions.KINDS.items():
         for q in data.get(kind, []):
@@ -850,7 +1011,14 @@ def build_questions(mp_rows, club_rows, club_at):
                     "late": any(v > 0 for v in q["late"].values()),
                     "prolonged": any(r["prolongation"] for r in q["replies"]),
                     # no answer, and the deadline is past
-                    "overdue": not ok and bool(when) and (today - date.fromisoformat(when)).days > ANSWER_DAYS}
+                    "overdue": not ok and bool(when) and (today - date.fromisoformat(when)).days > ANSWER_DAYS,
+                    # for the new look (December 2026): one state each, the delay, the dates and who answered
+                    "state": questions.state(q, today), "late_days": max([d or 0 for d in q["late"].values()] or [0]),
+                    "answer": questions.first_answer(q), "received": q["received"], "sent": q["sent"],
+                    "from": q["from"], "replies": q["replies"],
+                    "due": (date.fromisoformat(when) + timedelta(days=ANSWER_DAYS)).isoformat() if when else None,
+                    "waited": (today - date.fromisoformat(when)).days if when else None,
+                    "clubs": sorted({c for mp in q["from"] if when for c in [club_at(mp, when)] if c})}
             items.append(item)
             for mp in q["from"]:
                 if mp in by_id:
@@ -858,6 +1026,7 @@ def build_questions(mp_rows, club_rows, club_at):
             for club in {club_at(mp, when) for mp in q["from"] if when} - {None}:
                 clubs[club][short] += 1
                 clubs[club]["to"].update(q["to"])
+                clubs[club]["states"][item["state"]] += 1
                 clubs[club]["askers"].update(mp for mp in q["from"] if club_at(mp, when) == club)
             for name in q["to"]:
                 t = recipients[name]
@@ -868,19 +1037,28 @@ def build_questions(mp_rows, club_rows, club_at):
                 t["late"] += q["late"].get(name, 0) > 0
                 t["prolonged"] += item["prolonged"]
                 t["overdue"] += item["overdue"]
+                t["states"][questions.state(q, today, name)] += 1
 
     def median(xs):
         xs = sorted(xs)
         return xs[len(xs) // 2] if xs else None
 
+    def states(counter):
+        """[(state, n), ...] in the bars' order."""
+        return [(st, counter.get(st, 0)) for st in questions.STATES]
+
     for r in mp_rows:
         mine = sorted(r["questions"], key=lambda i: (i["date"] or "", i["num"]), reverse=True)
         r["questions"] = mine
+        to = Counter(n for i in mine for n in i["to"])
         r["q_stats"] = {"int": sum(1 for i in mine if i["kind"] == "int"), "zap": sum(1 for i in mine if i["kind"] == "zap"),
                         "answered": sum(1 for i in mine if i["answered"]), "late": sum(1 for i in mine if i["late"]),
                         "overdue": sum(1 for i in mine if i["overdue"]),
                         "sole": sum(1 for i in mine if not i["cosigned"]),
-                        "median": median([i["days"] for i in mine if i["days"] is not None])}
+                        "median": median([i["days"] for i in mine if i["days"] is not None]),
+                        "states": states(Counter(i["state"] for i in mine)),
+                        # the five recipients the MP asks most often
+                        "to": to.most_common(5)}
     # where each MP stands: rank by how many questions (ties share a rank), and the middle MP
     totals = sorted((len(r["questions"]) for r in mp_rows), reverse=True)
     first_at = {}
@@ -894,19 +1072,58 @@ def build_questions(mp_rows, club_rows, club_at):
         c["questions"] = q and {"int": q["int"], "zap": q["zap"],
                                 "askers": [(by_id[mp], n) for mp, n in q["askers"].most_common(10) if mp in by_id],
                                 "to": q["to"].most_common(8)}
+
+    # questions per MP and year of membership, by the club on the day each was asked: every MP's days in a club
+    # (from their first vote in it to the day before their first vote in the next; to their last vote, or to today
+    # while they sit) summed per club, so a club that sat a year and one that sat the whole term compare fairly
+    mp_days, span = Counter(), {}
+    for mp, spells in (history or {}).items():
+        active = (by_id.get(mp) or {}).get("mp", {}).get("active")
+        for k, h in enumerate(spells):
+            start = date.fromisoformat(h["from"][:10])
+            end = (date.fromisoformat(spells[k + 1]["from"][:10]) if k + 1 < len(spells)
+                   else today if active else date.fromisoformat(h["to"][:10]) + timedelta(days=1))
+            mp_days[h["club"]] += max((end - start).days, 1)
+            first, last = span.get(h["club"], (start, end))
+            span[h["club"]] = (min(first, start), max(last, end))
+    order = [c["id"] for c in club_rows if c["id"] in clubs] + sorted(set(clubs) - {c["id"] for c in club_rows})
+    per_mp = []
+    for cid in order:
+        days = mp_days.get(cid, 0)
+        if not days:
+            continue
+        n = clubs[cid]["int"] + clubs[cid]["zap"]
+        first, last = span[cid]
+        per_mp.append({"id": cid, "n": n, "int": clubs[cid]["int"], "zap": clubs[cid]["zap"],
+                       "mp_years": days / 365.25, "per_year": n / (days / 365.25),
+                       # members on an average day of the club's time in this term, and that time
+                       "avg": days / max((last - first).days, 1), "from": first.isoformat(), "to": last.isoformat()})
+    top_per_year = max((c["per_year"] for c in per_mp), default=0)
+    # the hall shaded by each sitting MP's questions (co-signed ones count for every signer): fixed steps, the same
+    # for every club
+    shade = {r["mp"]["id"]: len(r["questions"]) for r in mp_rows if r["mp"].get("active")}
     return {
         "int": sum(1 for i in items if i["kind"] == "int"), "zap": sum(1 for i in items if i["kind"] == "zap"),
         "answered": sum(1 for i in items if i["answered"]), "total": len(items),
         "late": sum(1 for i in items if i["late"]), "overdue": sum(1 for i in items if i["overdue"]),
         "median": median([i["days"] for i in items if i["days"] is not None]),
-        "recipients": sorted(({"name": n, **t, "median": median(t["days"])} for n, t in recipients.items()),
+        "recipients": sorted(({"name": n, **t, "median": median(t["days"]), "short": questions.short_recipient(n),
+                               "slug": questions.slug(n), "states": states(t["states"])} for n, t in recipients.items()),
                              key=lambda t: -t["received"]),
         "clubs": sorted(((c, clubs[c["id"]]["int"], clubs[c["id"]]["zap"]) for c in club_rows if c["id"] in clubs),
                         key=lambda x: -(x[1] + x[2])),
+        "per_mp": per_mp, "top_per_year": top_per_year,
         "top": sorted(mp_rows, key=lambda r: -(r["q_stats"]["int"] + r["q_stats"]["zap"]))[:20],
         "deadline": ANSWER_DAYS, "mp_median": mp_median, "mps": len(mp_rows),
         "none": sum(1 for r in mp_rows if not r["questions"]),
+        "states": states(Counter(i["state"] for i in items)),
+        "hall": shade, "steps": QUESTION_STEPS,
+        "items": items,
     }
+
+
+# the hall of askers: a seat's shade by its MP's questions, upper bounds of the first four steps (a fifth: more)
+QUESTION_STEPS = (0, 20, 50, 200)
 
 
 COMMITTEE_TYPE = {"STANDING": N_("stała"), "EXTRAORDINARY": N_("nadzwyczajna"), "INVESTIGATIVE": N_("śledcza")}
@@ -992,6 +1209,172 @@ def build_memberships(committee_rows, mp_rows, sittings):
         c["joined"] = m["joined"]
         c["former"] = [(by_id[mp], a, b) for mp, a, b in m["former"] if mp in by_id]
     return list(reversed(events))
+
+
+def _bill_subject(title):
+    """A bill's title from its subject on ("Rządowy projekt ustawy o zmianie ustawy o…" -> "O zmianie ustawy o…")."""
+    t = re.sub(r"^.*?projekt\s+(?:ustawy|uchwały)\s+", "", title or "", count=1, flags=re.I)
+    return t[:1].upper() + t[1:] if t else title
+
+
+NAMED_MARKS = 14   # up to this many joins and departures an axis names them; more would not fit as labels
+
+
+def _meeting_kind(m, bill_by_root):
+    """A meeting's "kind" (committees.KINDS), "subject" (what a row names first: for the kinds that deal with a bill,
+    the bill by its short name and who filed it, else the first agenda item without its opening words) and
+    "druk" (the print the first item names, else the first bill's)."""
+    m["kind"], subject = committees.kind_of(m["first"])
+    root = next(iter(m.get("bill_lines") or {}), None)
+    bill = bill_by_root.get(root) if root else None
+    if bill and m["kind"] in ("first_reading", "bill", "amendments", "senate", "report"):
+        who = committees.bill_kind(bill["title"])
+        subject = (f"{who} projekt: " if who else "") + (bill.get("name") or _bill_subject(bill["title"]))
+    m["subject"] = subject
+    m["druk"] = committees.first_print(m["first"]) or (root or "")
+
+
+def _committee_lists(c, start, end):
+    """What a committee's meetings list needs: counts per kind and per year (its filters), the held meetings
+    grouped by the bill of their first item ("cases", the busiest recent first) and the rest, the meetings per
+    month of the term, the latest and the next."""
+    held = c["held"]
+    kinds = Counter(m["kind"] for m in held)
+    c["kinds"] = [(k, n) for k, n in sorted(kinds.items(), key=lambda kn: (kn[0] == "other", -kn[1]))]
+    years = Counter(m["date"][:4] for m in held)
+    c["years"] = sorted(years.items(), reverse=True)
+    groups, rest = {}, []
+    for m in held:   # newest first
+        root = next(iter(m["bill_lines"]), None)
+        if root:
+            groups.setdefault(root, []).append(m)
+        else:
+            rest.append(m)
+    cases = []
+    for root, ms in groups.items():
+        bill = next(b for b, _ in c["bills"] if b["root"] == root)
+        cases.append({"bill": bill, "name": bill.get("name") or _bill_subject(bill["title"]), "who": committees.bill_kind(bill["title"]),
+                      "meetings": ms, "first": ms[-1]["date"], "last": ms[0]["date"]})
+    cases.sort(key=lambda g: (g["last"], g["bill"]["root"]), reverse=True)
+    c["cases"], c["rest"] = cases, rest
+    per_month = Counter(m["date"][:7] for m in held)
+    months, y, mo = [], start.year, start.month
+    while (y, mo) <= (end.year, end.month):
+        months.append((y, mo, per_month.get(f"{y}-{mo:02d}", 0)))
+        y, mo = (y + 1, 1) if mo == 12 else (y, mo + 1)
+    peak = max(months, key=lambda t: (t[2], t[0], t[1]), default=None)
+    c["activity"] = months
+    c["activity_peak"] = peak if peak and peak[2] else None
+    c["last"] = held[0] if held else None
+    c["next"] = c["planned"][0] if c["planned"] else None
+
+
+def _stack_marks(marks):
+    """Rows for the dots of a committee's change axis: a mark goes one row further from the axis for each earlier
+    mark on its side that is close in time (so dots and the names beside them do not sit on one another)."""
+    named = len(marks) <= NAMED_MARKS
+    reach = 0.14 if named else 0.012
+    seen = []
+    for mk in sorted(marks, key=lambda m: m["x"]):
+        mk["row"] = sum(1 for s, x in seen if s == mk["side"] and mk["x"] - x < reach)
+        mk["surname"] = mk["name"].split()[-1]
+        seen.append((mk["side"], mk["x"]))
+
+
+def _change_row(ev, part, club_of, ordered):
+    """One motion on a committee, in a line: when, the print and vote, how many joined and left, and their clubs."""
+    return {"ev": ev, "part": part, "n_in": len(part["add"]), "n_out": len(part["drop"]),
+            "clubs": ordered({club_of(r) for r in part["add"] + part["drop"]})}
+
+
+def _term_pos(day, start, end):
+    """Where a day falls between two days, 0 to 1 (a committee's axes run over the term so far)."""
+    span = (end - start).days or 1
+    return max(0.0, min(1.0, (date.fromisoformat(str(day)[:10]) - start).days / span))
+
+
+def _committee_views(committee_rows, club_rows, mp_rows, events, bill_by_root):
+    """What the committee pages show beyond the rows (December 2026 series sejmomat-komisje-ux), added to each
+    row: "short" (committees.short_name), "presidium", "by_club" (members grouped by club, in the site's club
+    order), "shares" (members per club against the Sejm's sitting MPs), "bill_axis" (each bill's meetings on the
+    term's axis), "change_axis" (joins above the axis, departures under it, by club), "no_motion" (departures
+    without a motion), "joint_with", "n_video", "n_transcript"; to each meeting "first" (its first agenda item)
+    and "more" (items after it), "kind", "subject" and "druk" (what the meeting is, committees.kind_of). Round 2 (the
+    same series, 24 December 2026) adds to each committee: "kinds" and "years" (counts, for the list's filters),
+    "cases" and "rest" (the held meetings grouped by the bill of their first item), "activity" (meetings per month of
+    the term), "chair" and "n_deputies", "n_clubs", "last" and "next", "change_rows" (each motion as one line) and
+    "change_balance" (joined and left per club). Returns the term's axis ticks, the club order and the changes
+    page's balance."""
+    start, end = date.fromisoformat(mandates.TERM_START), date.today()
+    order = [c["id"] for c in club_rows if c["current"] and c["id"] not in NO_CLUB]
+    sejm = Counter(r["mp"].get("club") or "niez." for r in mp_rows if r["mp"].get("active"))
+
+    def ordered(clubs):
+        clubs = set(clubs)
+        return [c for c in order if c in clubs] + sorted(c for c in clubs if c not in order and c not in NO_CLUB) \
+            + [c for c in ("niez.", "?") if c in clubs]
+
+    def club_of(r):
+        return r["mp"].get("club") or "niez."
+
+    for c in committee_rows:
+        c["short"] = committees.short_name(c["code"], c["name"])
+        c["n_held"] = len(c["held"])
+        c["presidium"] = [(r, f) for r, f in c["members"] if f and (f.startswith("przewodnicz") or f.startswith("zastęp"))]
+        groups = defaultdict(list)
+        for r, f in c["members"]:
+            groups[club_of(r)].append((r, f))
+        c["by_club"] = [(k, groups[k]) for k in ordered(groups)]
+        c["shares"] = [(k, len(groups.get(k, [])), sejm.get(k, 0)) for k in ordered(set(groups) | set(sejm))]
+        c["sejm_total"] = sum(sejm.values())
+        c["share_map"] = {k: (n, t) for k, n, t in c["shares"]}
+        for m in c["held"] + c["planned"]:
+            tops = [t for indent, t in m["agenda"] if indent == 0] or [t for _, t in m["agenda"]]
+            m["first"] = re.sub(r"^[IVXL]+\.\s*|^\d+\.\s*", "", tops[0]) if tops else ""
+            m["more"] = max(len(tops) - 1, 0)
+            _meeting_kind(m, bill_by_root)
+        _committee_lists(c, start, end)
+        c["bill_axis"] = [{"bill": b, "n": n, "subject": _bill_subject(b["title"]),
+                           "dots": [(_term_pos(m["date"], start, end), m) for m in c["held"] if b["root"] in m["bill_lines"]]}
+                          for b, n in c["bills"]]
+        marks = []
+        for ev, part in c["changes"]:
+            if part.get("initial"):
+                continue
+            x = _term_pos(ev["date"], start, end)
+            for side in ("add", "drop"):
+                for mp in part[side]:
+                    marks.append({"x": x, "side": side, "club": club_of(mp), "name": mp["mp"]["firstLastName"], "date": ev["date"]})
+        _stack_marks(marks)
+        c["change_axis"] = marks
+        c["change_named"] = 0 < len(marks) <= NAMED_MARKS
+        c["change_rows"] = [_change_row(ev, part, club_of, ordered) for ev, part in c["changes"] if not part.get("initial")]
+        net = defaultdict(lambda: [0, 0])
+        for mk in marks:
+            net[mk["club"]][0 if mk["side"] == "add" else 1] += 1
+        c["change_balance"] = [(k, net[k][0], net[k][1]) for k in ordered(net)]
+        c["n_clubs"] = len(groups)
+        c["chair"] = next(((r, f) for r, f in c["presidium"] if f.startswith("przewodnicz")), None)
+        c["n_deputies"] = sum(1 for _, f in c["presidium"] if f.startswith("zastęp"))
+        c["n_in"] = sum(m["side"] == "add" for m in marks)
+        c["n_out"] = sum(m["side"] == "drop" for m in marks)
+        c["no_motion"] = sum(1 for _, _, e in c["former"] if not e)
+        c["joint_with"] = Counter(j for m in c["held"] for j in m["joint"]).most_common()
+        c["n_video"] = sum(1 for m in c["held"] if m["video"] or m["stream"])
+        c["n_transcript"] = sum(1 for m in c["held"] if m["transcript"])
+
+    # the changes page: joins and departures by the MP's club now (as its club filter), first motions left out
+    joins, leaves = Counter(), Counter()
+    for ev in events:
+        for p in ev["committees"]:
+            if p.get("initial"):
+                continue
+            joins.update(club_of(r) for r in p["add"])
+            leaves.update(club_of(r) for r in p["drop"])
+    balance = [(k, leaves[k], joins[k]) for k in ordered(set(joins) | set(leaves))]
+    ticks = [(y, _term_pos(f"{y}-01-01", start, end)) for y in range(start.year + 1, end.year + 1)]
+    return {"committee_axis_ticks": ticks, "committee_short": {c["code"]: c["short"] for c in committee_rows}, "committee_axis_span": (start.isoformat(), end.isoformat()),
+            "club_order": order, "membership_balance": balance}
 
 
 def _mp_committee_history(events, per, by_id, names, votes):
@@ -1161,6 +1544,7 @@ def _env(lang):
     )
     t = translator(lang)
     env.filters["date_pl"] = date_fmt(lang)
+    env.globals["DECISIVE_STAGES"] = interests.DECISIVE_STAGES   # the steps that settle a bill (templates/_topics.html)
     env.filters["lower_first"] = lambda s: s[:1].lower() + s[1:] if s else s   # "Zmarł" mid-sentence
     env.filters["pct"] = pct_fmt(lang)
     env.filters["date_range"] = date_range_fmt(lang)
@@ -1177,8 +1561,22 @@ def _env(lang):
     env.filters["ordinal"] = (lambda n: ORDINALS[n - 1] if n <= len(ORDINALS) else f"{n}.") if lang == "pl" else \
         (lambda n: ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"][n - 1] if n <= 10 else f"{n}th")
     env.filters["cap"] = lambda s: s[:1].upper() + s[1:] if s else s   # "minister zdrowia" -> "Minister zdrowia"
+    # a bill's title, short: "Rządowy projekt ustawy o zmianie ustawy o X" -> "Zmiana ustawy o X" (social.short_title)
+    # "czwartek" / "Thursday" for an ISO day
+    env.filters["weekday"] = lambda day: (("poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota", "niedziela") if lang == "pl" else
+        ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"))[datetime.fromisoformat(str(day)[:10]).weekday()]
+    env.filters["law_short"] = lambda title: (lambda x: x[:1].upper() + x[1:])(social.short_title(title or ""))
+    env.globals["timedelta"] = timedelta   # the broadcasts page: sittings planned in the next three months
     env.filters["who"] = lambda name: t(name) if name in ("Senat", "(nieustalony)") else club_label(name)
+    # clubs (ids, or rows by `attribute`) in the order every list of clubs follows: sejmomat/clubs.py ORDER
+    env.filters["club_sorted"] = lambda xs, attribute=None: sorted(xs, key=lambda x: club_order(x[attribute] if attribute else x))
     env.filters["club_label"] = club_label   # "RozwojPlus" -> "Rozwój Plus", for text, not addresses
+    env.filters["short_recipient"] = questions.short_recipient   # "minister zdrowia" -> "Zdrowia" (interpellations)
+    # our short names of vote kinds (sejmomat/short_names.py), in the page's language
+    env.filters["short_name"] = lambda topic, senate=False: short_name(topic, senate, t)
+    env.filters["headline"] = lambda v: headline(v, t, lang)   # a vote's result as a sentence (sejmomat/headline.py)
+    # an agenda item by what it is about ("o systemie oświaty", "Kodeks karny"), as the timetable names it
+    env.filters["point_subject"] = lambda item: agenda.subject(social.short_title(f"{item['kind']} {item['rest']}".strip()))
     env.globals.update(
         _=t, N_=N_, script_t=script_catalog(lang) if lang != "pl" else {}, lang=lang, SITE_URL=SITE_URL, asset_version=asset_version(),
         sitting_name=sitting_name(lang), term_name=f"{TERM}. kadencja" if lang == "pl" else f"{TERM}th term",
@@ -1190,9 +1588,13 @@ def _env(lang):
         VOTE_LABEL=VOTE_LABEL, LINE_LABEL=LINE_LABEL, MAJORITY_LABEL=MAJORITY_LABEL, KIND_LABEL=KIND_LABEL,
         print_url=print_url, pdf_url=pdf_url, act_url=act_url, TERM=TERM,
         post_weight=social.weight, POST_LIMIT=social.LIMIT, CARD_DIR=social.CARD_DIR,
-        static_version=static_version, vote_url=vote_url, club_short=club_short, transcript_url=committees.transcript_url,
-        QUESTIONS_SHOWN=QUESTIONS_SHOWN, GA_ID=GA_ID, POLISH_ORDINALS=ORDINALS,
+        static_version=static_version, vote_url=vote_url, club_colour_key=club_colour_key, club_short=club_short, transcript_url=committees.transcript_url, committee_kind_label=committees.KIND_LABEL, committee_own_short=committees.SHORT,
+        club_order=club_order,   # the order every list of clubs follows (sejmomat/clubs.py ORDER)
+        QUESTIONS_SHOWN=QUESTIONS_SHOWN, QUESTION_DEADLINE=ANSWER_DAYS, GA_ID=GA_ID, POLISH_ORDINALS=ORDINALS,
         geo=geo.load(), district_powiats=geo.powiats_of,   # the constituency maps (templates/_map.html)
+        TOOLS=tool_list.TOOLS, TOOL_GROUPS=tool_list.GROUPS, TOOL_ICONS=tool_list.ICONS,   # templates/_tools.html, tools.html
+        diff_view=diffscope.view, DIFF=diffscope, road_dots=road.DOTS,
+        day_number=lambda d: date.fromisoformat(str(d)[:10]).toordinal(),   # positions on time axes (_committees.html)
     )
     return env, t
 
@@ -1207,6 +1609,56 @@ def _static_url(path, root, lang):
     return f"{root}static/{path}"
 
 
+def pattern_samples(ctx):
+    """Votes of the latest sitting for the components' sample page (templates/patterns.html): a final vote on a
+    bill, one that needed an absolute majority, one on the Senate's amendments (each if there is one), and the
+    sitting's topics for the short names."""
+    if not ctx["sittings"]:
+        return {"votes": [], "topics": []}
+    last = ctx["sittings"][max(ctx["sittings"])]
+    cast = [v for v in last if v.get("ballots") and (v["yes"] or v["no"] or v["abstain"])]
+    picks = [next((v for v in cast if "całością" in (v.get("topic") or "").lower()), None),
+             next((v for v in cast if v.get("majorityType") != "SIMPLE_MAJORITY"), None),
+             next((v for v in cast if v.get("senate")), None)]
+    votes = list({id(v): v for v in picks if v}.values()) or cast[-1:]
+    topics = list(dict.fromkeys((v.get("topic") or "", bool(v.get("senate"))) for v in last if v.get("topic")))[:30]
+    return {"votes": votes, "topics": topics}
+
+
+def _district_pages(ctx):
+    """What the constituency pages add to the election (sejmomat/districts.py): the clubs' one order, each
+    constituency's sitting MPs as seats by club, what it covers, and its MPs' latest votes on laws side by side."""
+    if "district_pages" in ctx:
+        return ctx["district_pages"]
+    order = districts.club_order(ctx["mp_rows"])
+    all_votes = sorted(ctx["by_id"].values(), key=lambda v: (v["date"], v["votingNumber"]))
+    by_num = {}
+    for d in ctx["districts"]:
+        active = sorted((m for m in d["mps"] if m.get("active")),
+                        key=lambda m: (order.index(m.get("club") or "niez.") if (m.get("club") or "niez.") in order else len(order),
+                                       polish_key(m.get("lastName") or m["firstLastName"])))
+        by_num[d["num"]] = {"active": active, "ended": [m for m in d["mps"] if not m.get("active")],
+                            "seats": districts.seat_clubs(d["mps"], order), "covers": districts.coverage(d["num"]),
+                            "matrix": districts.vote_matrix(active, all_votes, ctx["bill_by_root"])}
+    voivodeships = sorted({d["voivodeship"] for d in ctx["districts"] if d["voivodeship"]}, key=polish_key)
+    ctx["district_pages"] = {"order": order, "by_num": by_num, "voivodeships": voivodeships}
+    return ctx["district_pages"]
+
+
+def _write_district_files(ctx):
+    """The files static/district.js searches (dane/okregi/) and each constituency's RSS feed (kanal/okreg/N.xml)."""
+    from . import feeds
+    for name, doc in districts.browser_files(ctx["districts"]).items():
+        _write_json(SITE / "dane" / "okregi" / name, doc)
+    dx = _district_pages(ctx)
+    for d in ctx["districts"]:
+        items = districts.feed_items(d, dx["by_num"][d["num"]]["matrix"], ctx["mp_rows"],
+                                     lambda v: vote_url(v), lambda mp: f"posel/{mp}.html")
+        feeds.rss(SITE / "kanal" / "okreg" / f"{d['num']}.xml", f"Okręg nr {d['num']} ({d['name']}): posłowie w Sejmie",
+                  f"okreg/{d['num']}.html", f"Głosowania nad ustawami i interpelacje posłów z okręgu nr {d['num']} ({d['name']}).",
+                  items, SITE_URL, f"kanal/okreg/{d['num']}.xml")
+
+
 def _pages(ctx):
     """(template, path, extra context) for every page of one language."""
     yield "index.html", "index.html", {}
@@ -1214,15 +1666,21 @@ def _pages(ctx):
     yield "bills.html", "ustawy.html", {}
     yield "mps.html", "poslowie.html", {"places": places.by_district(), "population": places.population()}
     yield "clubs.html", "kluby.html", {}
-    yield "districts.html", "okregi.html", {"map_layers": geo.layers(ctx["districts"])}
+    yield "transfers.html", "przejscia.html", {}   # moves between clubs: bands and every move (sejmomat/transfers.py)
+    dx = _district_pages(ctx)
+    dominant = districts.dominant_clubs({n: v["seats"] for n, v in dx["by_num"].items()}, club_colour_key, club_label)
+    yield "districts.html", "okregi.html", {"map_layers": geo.layers(ctx["districts"], dominant), "dx": dx}
     for d in ctx["districts"]:
-        yield "district.html", f"okreg/{d['num']}.html", {"d": d}
+        yield "district.html", f"okreg/{d['num']}.html", {"d": d, "dx": dx, "dd": dx["by_num"][d["num"]]}
+        # the constituency's MPs and results alone, for a newsroom's page (Osadź); not in the sitemap
+        yield "district_embed.html", f"osadz/okreg/{d['num']}.html", {"d": d, "dx": dx, "dd": dx["by_num"][d["num"]]}
     yield "amendments.html", "poprawki.html", {}
     yield "pending.html", "poprawki-oczekujace.html", {}
     yield "frozen.html", "zamrazarka.html", {}
     yield "vetoes.html", "weta.html", {}
     yield "predict.html", "przewiduj.html", {}   # predict how the Sejm will vote on a bill (static/predict.js)
     yield "absences.html", "gdyby-wszyscy-byli.html", {}   # votes the MPs who did not vote would have turned
+    yield "tools.html", "narzedzia.html", {}   # the tools and games by what they are for (sejmomat/tools.py)
     yield "ai.html", "ai/index.html", {}
     for x in ctx["vetoes"]["vetoes"]:
         yield "veto.html", f"weto/{x['slug']}.html", {"x": x}
@@ -1232,8 +1690,11 @@ def _pages(ctx):
     yield "tags.html", "tematy.html", {}
     for t in ctx["tag_index"]:
         yield "tag.html", f"temat/{t['slug']}.html", {"t": t}
+    for i in ctx["interest_list"]:   # a page per dział: its topics, the last days' bills, an MP of each club
+        yield "interest.html", f"dzial/{i['id']}.html", {"i": i, "o": ctx["interest_pages"][i["id"]]}
     yield "adopted.html", "skuteczne-poprawki.html", {}
     yield "method.html", "metodologia.html", {}
+    yield "patterns.html", "wzornik.html", {"samples": pattern_samples(ctx)}   # the frame's components on real votes (noindex)
     yield "search.html", "szukaj.html", {}
     yield "api.html", "api.html", {}
     yield "privacy.html", "prywatnosc.html", {}
@@ -1248,28 +1709,50 @@ def _pages(ctx):
     yield "league.html", "liga.html", {}
     yield "schedule.html", "transmisje.html", {}
     yield "questions.html", "interpelacje.html", {}
+    yield "questions_list.html", "interpelacje-lista.html", {}   # every question, with filters (static/questions-list.js)
     yield "committees.html", "komisje.html", {}
     yield "committee_changes.html", "komisje-zmiany.html", {}
     for c in ctx["committee_rows"]:
         yield "committee.html", f"komisja/{c['code']}.html", {"c": c}
     for c in ctx["club_rows"]:
-        yield "club.html", f"klub/{c['slug']}.html", {"c": c}
+        yield "club.html", f"klub/{c['slug']}.html", {"c": c, "club_flows": moves.flows(ctx["mp_rows"], ctx["renames"], focus=c["id"])}
+        # the club's figures for another site's page ("Cytuj i osadź", noindex)
+        yield "club_embed.html", f"osadz/klub/{c['slug']}.html", {"c": c}
     for name, votes in ctx["by_proposer"].items():
-        yield "proposer.html", f"poprawki/{club_slug(name)}.html", {"name": name, "votes": votes}
+        yield "proposer.html", f"poprawki/{club_slug(name)}.html", {"name": name, "votes": votes, "club_amend_rows": [r for r in ctx["amend_rows"] if name in r["c"]]}
     for s, votings in ctx["sittings"].items():
         yield "sitting.html", f"posiedzenie/{s}.html", {
             "sitting": s, "votings": votings, "sitting_clubs": {club for v in votings for club in v["ballots"]},
-            "agenda": ctx["sitting_agendas"].get(s)}
+            "agenda": ctx["sitting_agendas"].get(s), "sitting_decided": decided_bills(votings, ctx["bill_by_root"])}
         for v in votings:
             # MPs in the hall who did not vote (sejmomat/absences.py): the page lists them apart from the absent
             got = ctx["absences"]["classes"].get((v["sitting"], v["votingNumber"]), {})
             yield "voting.html", f"glosowanie/{s}-{v['votingNumber']}.html", {
                 "v": v, "in_hall": {mp for mp, kind in got.items() if kind == "hall"},
                 "left_hall": {mp for mp, kind in got.items() if kind == "left"}}
+    for key, pd in ctx["player_days"].items():   # a day's recorded debates on the whole screen (sejmomat/player.py)
+        yield "sejmplayer.html", f"sejmplayer/{key}.html", {"pd": pd}
+    # the menu's way in (templates/_header.html): the latest day, or the sittings when there is none
+    latest = max(ctx["player_days"].values(), key=lambda pd: (pd["date"], pd["sitting"]), default=None)
+    yield "sejmplayer_index.html", "sejmplayer/index.html", {
+        "player_latest": f"{latest['sitting']}-{latest['date']}.html" if latest else "../posiedzenia.html"}
     for b in ctx["bills"]:
         yield "bill.html", f"ustawa/{b['root']}.html", {"b": b}
+    district_by_num = {d["num"]: d for d in ctx["districts"]}   # the card "Posłowie z okręgu" on an MP's page
     for r in ctx["mp_rows"]:
-        yield "mp.html", f"posel/{r['mp']['id']}.html", {"r": r}
+        num = r["mp"].get("districtNum")
+        yield "mp.html", f"posel/{r['mp']['id']}.html", {"r": r, "district": district_by_num.get(int(num)) if num else None}
+    printed = set(ctx["printed_list"])
+    for src, kinds in ctx["sources"].items():   # each amendment compared with its bill gets a page of its own
+        if src not in printed:
+            continue
+        for kind, report in kinds.items():
+            shown = [it for it in source_items(src, kind, report) if it["bill_diff"]]
+            for i, it in enumerate(shown):
+                yield "amendment.html", f"poprawka/{src}-{anchor(kind, it['number'])}.html", {
+                    "src": src, "kind": kind, "it": it, "meta": print_meta(src),
+                    "prev": shown[i - 1] if i else None, "next": shown[i + 1] if i + 1 < len(shown) else None,
+                    "position": (i + 1, len(shown))}
     for num in ctx["printed_list"]:
         meta = print_meta(num)
         title = (meta or {}).get("title") or ""
@@ -1377,6 +1860,105 @@ def _write_json(path, data, **dumps):
     path.write_text(json.dumps(data, **{"ensure_ascii": False, "separators": (",", ":"), **dumps}), encoding="utf-8")
 
 
+def _write_csv(path, header, rows):
+    """A CSV file for the API: UTF-8, comma-separated, a header row."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(header)
+        w.writerows(rows)
+
+
+def stats_tables(ctx):
+    """The stats page's charts as tables, {name: (header, rows)}: what each chart's "Dane" link offers."""
+    vs, sp = ctx["voting_stats"], ctx["voting_stats"]["page"]
+    r4 = lambda x: None if x is None else round(x, 4)
+    names = {r["mp"]["id"]: r["mp"]["firstLastName"] for r in ctx["mp_rows"]}
+    term = vs["json"]["term"]
+    return {
+        "mapa": (["period", "from", "to", "votes", "mps_on_map", "coalition_opposition_same"],
+                 [["term", term["from"], term["to"], term["votes"], len(term["mps"]), r4(vs["term_between"])]]
+                 + [[p["key"], j["from"], j["to"], p["votes"], p["mps"], r4(p["between"])]
+                    for p, j in zip(vs["panels"], vs["json"]["panels"])]),
+        "spojnosc": (["club", "period", "cohesion"],
+                     [[c, p["key"], r4(v)] for p in vs["panels"] for c, v in sorted(p["cohesion"].items())]),
+        "zgodnosc": (["club_a", "club_b", "same"],
+                     [[row["club"], cell["club"], r4(cell["v"])] for row in sp["agreement"]["triangle"] for cell in row["cells"]]),
+        "obecnosc": (["mp_id", "name", "club", "votes_possible", "votes_cast", "share_cast", "against_club_share", "against_club"],
+                     [[r["mp"]["id"], names[r["mp"]["id"]], r["mp"].get("club"), r["eligible"], r["cast"], r4(r["turnout"]),
+                       r4(r["rebel_rate"]), r["rebel_count"]]
+                      for r in ctx["mp_rows"] if r["mp"].get("active") and r["eligible"]]),
+        "na-wlosku": (["margin", "votes"], [list(m) for m in vs["margins"]]),
+        "dni": (["day", "sitting", "votes"], [[d["day"], d["sitting"], d["votes"]] for d in sp["days"]]),
+    }
+
+
+def _write_question_files(ctx):
+    """The list of all interpellations and written questions (interpelacje-lista.html, static/questions-list.js): a
+    file a year (dane/pytania/rok-YYYY.json, newest loaded first), each question a row of
+    [kind, number, day, received, sent, title, [recipients], [authors], [authors' clubs on the day], state, days to
+    the answer, days late, first answer, [[reply day, who answered, extension?]]], names given once per file.
+    And the feeds of new questions and answers: all, an MP's, a recipient's (sejmomat/feeds.py)."""
+    from . import feeds
+    Q = ctx["questions_summary"]
+    names = {m["id"]: m["firstLastName"] for m in ctx["mps"].values()}
+    by_year = defaultdict(list)
+    for i in Q["items"]:
+        by_year[(i["date"] or "0000")[:4]].append(i)
+    years = sorted((y for y in by_year if y != "0000"), reverse=True)
+    for y, items in by_year.items():
+        to, who = {}, {}
+        rows = [[0 if i["kind"] == "int" else 1, i["num"], i["date"], i["received"], i["sent"], i["title"],
+                 [to.setdefault(n, len(to)) for n in i["to"]], i["from"], i["clubs"], questions.STATES.index(i["state"]),
+                 i["days"], i["late_days"], i["answer"],
+                 [[x["date"], who.setdefault(x["from"] or "", len(who)), int(x["prolongation"])] for x in i["replies"]]]
+                for i in sorted(items, key=lambda i: (i["date"] or "", i["num"]), reverse=True)]
+        _write_json(SITE / "dane" / "pytania" / f"rok-{y}.json",
+                    {"to": list(to), "short": [questions.short_recipient(n) for n in to], "who": list(who), "q": rows})
+    _write_json(SITE / "dane" / "pytania" / "indeks.json",
+                {"years": years + (["0000"] if "0000" in by_year else []), "count": len(Q["items"]),
+                 "web": f"https://sejm.gov.pl/sejm{TERM}.nsf/interpelacja.xsp?typ={{k}}&nr={{n}}",
+                 "states": list(questions.STATES), "deadline": ANSWER_DAYS})
+
+    # feeds: a question when it is sent, an answer when it comes
+    kind_name = {"int": "interpelacja", "zap": "zapytanie"}
+
+    def events(items):
+        for i in items:
+            link = f"interpelacje-lista.html#i-{i['kind']}-{i['num']}"
+            authors = ", ".join(names.get(mp, str(mp)) for mp in i["from"])
+            what = f"{kind_name[i['kind']]} nr {i['num']}"
+            to = ", ".join(i["to"])
+            if i["date"]:
+                yield {"title": f"{what[:1].upper()}{what[1:]}: {i['title']}", "link": link, "date": i["date"],
+                       "description": f"{authors}. Adresat: {to}."}
+            if i["answer"]:
+                yield {"title": f"Odpowiedź ({what}): {i['title']}", "link": link, "guid": f"{link}-odpowiedz",
+                       "date": i["answer"], "description": f"{authors}. Adresat: {to}. Odpowiedź po {i['days']} dniach."}
+
+    def newest(items, n=feeds.FEED_ITEMS):
+        # enough questions for the feed's items, newest by their latest event
+        return sorted(items, key=lambda i: max(i["answer"] or "", i["date"] or ""), reverse=True)[:n]
+
+    feeds.rss(SITE / "kanal" / "pytania.xml", "Sejmomat: interpelacje i zapytania", "interpelacje-lista.html",
+              "Nowe interpelacje i zapytania poselskie i odpowiedzi na nie.", list(events(newest(Q["items"]))), SITE_URL,
+              "kanal/pytania.xml")
+    for r in ctx["mp_rows"]:
+        if r["questions"]:
+            mp = r["mp"]
+            feeds.rss(SITE / "kanal" / "pytania" / "posel" / f"{mp['id']}.xml", f"Sejmomat: pytania posła {mp['firstLastName']}",
+                      f"posel/{mp['id']}.html#interpelacje", f"Interpelacje i zapytania: {mp['firstLastName']} i odpowiedzi na nie.",
+                      list(events(newest(r["questions"]))), SITE_URL, f"kanal/pytania/posel/{mp['id']}.xml")
+    to_items = defaultdict(list)
+    for i in Q["items"]:
+        for n in i["to"]:
+            to_items[n].append(i)
+    for t in Q["recipients"]:
+        feeds.rss(SITE / "kanal" / "pytania" / "adresat" / f"{t['slug']}.xml", f"Sejmomat: pytania do adresata {t['name']}",
+                  "interpelacje.html#ministrowie", f"Interpelacje i zapytania do adresata: {t['name']}, i odpowiedzi.",
+                  list(events(newest(to_items[t["name"]]))), SITE_URL, f"kanal/pytania/adresat/{t['slug']}.xml")
+
+
 def _write_data_files(ctx):
     """The JSON files the site's scripts load (dane/) and the API files written outside api_out."""
     # Fun facts for the stream's quiet moments (tools/livestream.py).
@@ -1385,9 +1967,25 @@ def _write_data_files(ctx):
     _write_json(SITE / "api" / "v1" / "ai-eligible.json", sorted(ctx["ai_eligible"], key=int), separators=None)
     # The maps on the stats page (static/stats.js).
     _write_json(SITE / "dane" / "statystyki.json", ctx["voting_stats"]["json"])
+    # Each chart's figures, as JSON and CSV (the "Dane" links on the stats page).
+    for name, (header, rows) in stats_tables(ctx).items():
+        _write_json(SITE / "api" / "v1" / "statystyki" / f"{name}.json", [dict(zip(header, r)) for r in rows])
+        _write_csv(SITE / "api" / "v1" / "statystyki" / f"{name}.csv", header, rows)
+    # The acts amendments are compared with, for the viewer's "Ustawa wokół" panel and "Cały artykuł" (static/amend.js):
+    # one file per act, loaded on demand.
+    for base in sorted(bill_model.ACT_BASES):
+        _write_json(SITE / "dane" / "ustawa" / f"{amendview.slug(base)}.json", amendview.act_file(bill_model.bill_articles(base)))
+    # Every amendment vote, for the list on poprawki.html and its sister pages (static/amend-list.js).
+    _write_json(SITE / "dane" / "poprawki.json", {"bills": ctx["amend_bills"], "rows": ctx["amend_rows"]})
+    feeds.rss(SITE / "kanal" / "poprawki.xml", "Sejmomat: głosowania nad poprawkami", "poprawki.html",
+              "Nowe głosowania nad poprawkami, wnioskami mniejszości i poprawkami Senatu.",
+              amend_list.feed_items(ctx["amend_rows"], ctx["amend_bills"]), SITE_URL, "kanal/poprawki.xml")
     # Named votes, loaded by voting pages on demand: one file per sitting.
     for s, votings in ctx["sittings"].items():
         _write_json(SITE / "dane" / "glosy" / f"{s}.json", {v["votingNumber"]: v["ballots"] for v in votings})
+    # What was said in each sitting day's video, with times: the chapters and captions of the recordings (static/captions.js).
+    for key, rows in ctx["captions"].items():
+        _write_json(SITE / "dane" / "napisy" / f"{key}.json", rows)
     # Uzupełnij słowo: one file a day, read by the game for the day being played.
     for day, rounds in ctx["fill_gaps"].items():
         _write_json(SITE / "api" / "v1" / "slowa" / f"{day}.json", rounds)
@@ -1395,10 +1993,15 @@ def _write_data_files(ctx):
     # the page shows, loaded when asked for (static/questions.js).
     for r in ctx["mp_rows"]:
         if len(r["questions"]) > QUESTIONS_SHOWN:
+            # the keys before December 2026, then those of the new rows (static/questions.js): state, days late,
+            # first answer, received, sent, authors, their clubs, replies [day, from, extension?]
             _write_json(SITE / "dane" / "pytania" / f"{r['mp']['id']}.json",
                         [{"d": i["date"], "k": i["kind"], "n": i["num"], "t": i["title"], "to": i["to"], "a": i["answered"],
-                          "days": i["days"], "l": i["late"], "o": i["overdue"], "p": i["prolonged"], "w": i["web"]}
+                          "days": i["days"], "l": i["late"], "o": i["overdue"], "p": i["prolonged"], "w": i["web"],
+                          "s": i["state"], "ld": i["late_days"], "an": i["answer"], "rc": i["received"], "se": i["sent"],
+                          "f": i["from"], "c": i["clubs"], "rp": [[x["date"], x["from"], int(x["prolongation"])] for x in i["replies"]]}
                          for i in r["questions"]])
+    _write_question_files(ctx)
     # What was voted on at a sitting, its outcome (in both languages) and every
     # club's line: read, with the ballots above, by the votes-by-sitting
     # tables on MP and club pages (static/breakdown.js).
@@ -1406,7 +2009,9 @@ def _write_data_files(ctx):
     for s, votings in ctx["sittings"].items():
         _write_json(SITE / "dane" / "posiedzenia" / f"{s}.json", [
             {"n": v["votingNumber"], "t": v.get("topic") or "", "a": v["agenda"], "o": v["outcome_class"],
-             "l": [v["outcome"], en(v["outcome"])], "c": {club: c["line"] for club, c in v["clubs"].items()}}
+             "l": [v["outcome"], en(v["outcome"])], "c": {club: c["line"] for club, c in v["clubs"].items()},
+             # the short name (sejmomat/short_names.py) and the time, for the hall's player (static/votehall.js)
+             "s": short_name(v.get("topic"), bool(v.get("senate"))), "d": v["date"]}
             for v in votings])
     # Each MP's speeches with their texts, for the "Wystąpienia" list (static/speeches.js).
     for mp, items in ctx["speeches_by_mp"].items():
@@ -1416,6 +2021,12 @@ def _write_data_files(ctx):
     for root, items in ctx["speeches_by_bill"].items():
         _write_json(SITE / "dane" / "debaty" / f"{root}.json", items)
     _write_json(SITE / "dane" / "poslowie.json", {m["id"]: m["firstLastName"] for m in ctx["mps"].values()})
+    # the comparison of two MPs or two clubs (static/versus.js): every vote in order, ballots and club lines as letters
+    all_votes = sorted(ctx["by_id"].values(), key=lambda v: (v["date"], v["votingNumber"]))
+    for name, data in profiles.versus_files(all_votes, ctx["mp_rows"], ctx["club_rows"], kompas.substantive_labels(ctx)).items():
+        _write_json(SITE / "dane" / name, data)
+    # RSS feeds of every MP and club (kanal/posel/, kanal/klub/; sejmomat/feeds.py)
+    profiles.write_feeds(SITE, ctx, SITE_URL or "https://sejmomat.pl/")
 
     # The MP tier list (tierlista.html, static/tierlist.js): the sitting MPs with what its filters use.
     # Ages are worked out in the browser from the birth date; terms are those served since 1997 and this one.
@@ -1429,7 +2040,6 @@ def _write_data_files(ctx):
                  "clubs": [[c, "Niezrzeszeni" if c == "niez." else club_short(c)] for c in tier_clubs]})
 
     # Kompas sejmowy (kompas.html, static/kompas.js, sejmomat/kompas.py): questions, clubs' and MPs' positions.
-    from . import kompas
     district_names = {r["mp"]["districtNum"]: r["mp"].get("districtName") or "" for r in ctx["mp_rows"] if r["mp"].get("districtNum")}
     compass = kompas.build(ctx, places.by_district(), district_names, places.population())
     if compass:
@@ -1439,13 +2049,113 @@ def _write_data_files(ctx):
 
     # Interests on the home page: recent events and suggested MPs per topic (sejmomat/interests.py, static/home.js).
     committee_list = store.document("committees", [])
-    _write_json(SITE / "dane" / "zainteresowania.json",
-                interests.build(ctx, processes.load(), committee_list, today=ctx["generated"].date(), en=translator("en")))
+    data = ctx.get("interest_data") or interests.build(ctx, processes.load(), committee_list, today=ctx["generated"].date(),
+                                                      en=translator("en"))
+    _write_json(SITE / "dane" / "zainteresowania.json", data)
+    # each dział as an RSS feed of its events and a calendar of the sittings ahead with its agenda items
+    (SITE / "kanal").mkdir(parents=True, exist_ok=True)
+    (SITE / "kalendarz").mkdir(parents=True, exist_ok=True)
+    for i in interests.load():
+        (SITE / "kanal" / f"dzial-{i['id']}.xml").write_text(
+            interests.rss(i, data["events"], SITE_URL or "", ctx["generated"]), encoding="utf-8")
+        (SITE / "kalendarz" / f"dzial-{i['id']}.ics").write_text(
+            interests.ics(i, ctx.get("upcoming"), ctx.get("planned"), data["events"], SITE_URL or "", ctx["generated"]),
+            encoding="utf-8", newline="")
 
     sala = interests.hall(ctx, committee_list, today=ctx["generated"].date())
     if sala:
         _write_json(SITE / "dane" / "sala.json", sala)
 
+
+
+def _write_bill_files(ctx):
+    """Each bill's feed (kanal/ustawa/<root>.xml: its road's stops and its decisive votes) and one of every bill's
+    latest step (kanal/ustawy.xml), Polish (sejmomat/feeds.py)."""
+    latest = []
+    for b in ctx["bills"]:
+        items = []
+        page = f"ustawa/{b['root']}.html"
+        for i, s in enumerate((b.get("road") or {}).get("stops") or []):
+            text = s["label"] + (f": {s['decision']}" if s["decision"] else "")
+            items.append({"title": f"{b['name']}: {text}", "link": page, "date": s["date"],
+                          "guid": f"sejmomat-ustawa-{b['root']}-etap-{i}", "description": b["title"]})
+        for v in b["votings"]:
+            if v["amendments"] and not v["senate"]:
+                continue   # amendments of the III reading: the vote on the whole says what came of them
+            items.append({"title": f"{b['name']}: {short_name(v.get('topic') or '', v['senate'])}: {v['outcome']} ({v['yes']} za, {v['no']} przeciw)",
+                          "link": vote_url(v), "date": v["date"], "description": v["agenda"]})
+        feeds.rss(SITE / "kanal" / "ustawa" / f"{b['root']}.xml", f"Sejmomat: {b['name']}", page,
+                  f"Droga ustawy i głosowania: {b['title']}", items, SITE_URL, f"kanal/ustawa/{b['root']}.xml")
+        stops = (b.get("road") or {}).get("stops")
+        if stops:
+            s = stops[-1]
+            latest.append({"title": f"{b['name']}: {s['label']}" + (f": {s['decision']}" if s["decision"] else ""),
+                           "link": page, "date": s["date"], "guid": f"sejmomat-ustawa-{b['root']}-etap-{len(stops) - 1}",
+                           "description": b["title"]})
+    feeds.rss(SITE / "kanal" / "ustawy.xml", "Sejmomat: ustawy, nowe etapy", "ustawy.html",
+              "Ostatni krok każdej ustawy, nad którą głosował Sejm: komisja, czytania, Senat, Prezydent.", latest, SITE_URL,
+              "kanal/ustawy.xml")
+
+
+def _write_transfer_files(ctx):
+    """The feed and the calendar of the moves between clubs, one entry per day and direction (kanal/przejscia.xml,
+    kalendarz/przejscia.ics; sejmomat/feeds.py): who moved from which club to which, on the day of their first vote
+    in the new club. A move with no vote in the new club yet has no day and is left out."""
+    from . import feeds
+    day = date_fmt("pl")
+    items = []
+    for w in ctx["tf"]["waves"]:
+        if not w["date"]:
+            continue
+        a, b = club_label(w["from"]) if w["from"] != "niez." else "niezrzeszeni", club_label(w["to"]) if w["to"] != "niez." else "niezrzeszeni"
+        names = ", ".join(p["name"] for p in w["mps"])
+        n = len(w["mps"])
+        title = f"{names}: {a} → {b}" if n == 1 else f"{n} posłów: {a} → {b}"
+        items.append({"title": title, "link": "przejscia.html#lista", "guid": f"sejmomat-przejscia-{w['date']}-{w['from']}-{w['to']}",
+                      "date": w["date"], "description": f"{day(w['date'])}: {names}"})
+    feeds.rss(SITE / "kanal" / "przejscia.xml", "Sejmomat: przejścia między klubami", "przejscia.html",
+              "Posłowie, którzy przeszli do innego klubu lub koła: kto, skąd, dokąd i kiedy (dzień pierwszego głosowania w nowym klubie).",
+              items, SITE_URL, "kanal/przejscia.xml")
+    feeds.ics(SITE / "kalendarz" / "przejscia.ics", "Sejmomat: przejścia między klubami",
+              [{"uid": f"przejscia-{i['guid'].split('przejscia-', 1)[1]}@sejmomat.pl", "start": i["date"], "summary": i["title"],
+                "description": i["description"], "url": i["link"]} for i in items], SITE_URL, stamp=ctx["generated"])
+
+
+def _write_committee_files(ctx):
+    """For the committee pages: who sits where, for "Twoi posłowie" (static/committees-mine.js), and each
+    committee's feed of meetings held (kanal/komisja/<code>.xml) and calendar of its meetings, planned and of
+    the last half year (kalendarz/komisja/<code>.ics; sejmomat/feeds.py)."""
+    from . import feeds
+    seats = defaultdict(list)
+    for c in ctx["committee_rows"]:
+        for r, function in c["members"]:
+            seats[r["mp"]["id"]].append([c["code"], function or ""])
+    _write_json(SITE / "dane" / "komisje.json", {
+        "committees": {c["code"]: {"short": c["short"], "name": c["name"], "type": c["type"]} for c in ctx["committee_rows"]},
+        "seats": seats})
+    since = date.fromordinal(date.today().toordinal() - 183).isoformat()
+
+    def what(m):
+        return m["first"] + (f" (+{m['more']})" if m["more"] else "")
+
+    day = date_fmt("pl")
+    for c in ctx["committee_rows"]:
+        page = f"komisja/{c['code']}.html"
+        label = c["name"] if c["type"] == "stała" else c["short"]
+        name = f"{c['name']}: posiedzenia"
+        feeds.rss(SITE / "kanal" / "komisja" / f"{c['code']}.xml", name, page,
+                  f"Posiedzenia komisji sejmowej z porządkiem obrad ({c['name']}).",
+                  [{"title": f"{day(m['date'])}: {m['first']}", "link": f"{page}#posiedzenie-{m['num']}",
+                    "guid": f"sejmomat-komisja-{c['code']}-{TERM}-{m['num']}", "date": m["start"] or m["date"],
+                    "description": " ".join(t for _, t in m["agenda"])} for m in c["held"]],
+                  SITE_URL, f"kanal/komisja/{c['code']}.xml")
+        feeds.ics(SITE / "kalendarz" / "komisja" / f"{c['code']}.ics", c["name"],
+                  [{"uid": f"komisja-{c['code']}-{TERM}-{m['num']}@sejmomat.pl", "start": m["start"] or m["date"],
+                    "end": m["end"] or "", "summary": f"{label}: {what(m)}",
+                    "description": "\n".join(t for _, t in m["agenda"]), "url": f"{page}#posiedzenie-{m['num']}",
+                    "location": "Sejm RP, Warszawa"}
+                   for m in c["planned"] + [m for m in c["held"] if m["date"] >= since]],
+                  SITE_URL, stamp=ctx["generated"])
 
 
 def _write_htaccess():
@@ -1455,6 +2165,10 @@ def _write_htaccess():
     (SITE / "api" / ".htaccess").write_text(
         '<IfModule mod_headers.c>\n  Header set Access-Control-Allow-Origin "*"\n</IfModule>\n'
         "AddType application/json .json\n")
+    # feeds and calendars (sejmomat/feeds.py)
+    for folder, line in (("kanal", "AddType application/rss+xml .xml"), ("kalendarz", "AddType text/calendar .ics")):
+        (SITE / folder).mkdir(parents=True, exist_ok=True)
+        (SITE / folder / ".htaccess").write_text(line + "\n")
     for lang in LANGS[1:]:   # an English address that does not exist gets the English page
         (SITE / lang / ".htaccess").write_text(f"ErrorDocument 404 /{lang}/404.html\n")
     (SITE / ".htaccess").write_text(htaccess())
@@ -1529,6 +2243,11 @@ def run():
     except (ImportError, RuntimeError) as e:
         print(f"club images skipped: {e}")
 
+    # the interests' events and MPs (dane/zainteresowania.json), also on the dział pages
+    ctx["interest_data"] = interests.build(ctx, processes.load(), store.document("committees", []),
+                                           today=ctx["generated"].date(), en=translator("en"))
+    ctx["interest_pages"] = interests.overview(interests.load(), ctx["interest_data"],
+                                               [c["id"] for c in ctx["club_rows"] if c["current"]])
     pages = list(_pages(ctx))
     for lang in LANGS:
         env, t = _env(lang)
@@ -1546,10 +2265,12 @@ def run():
                 **ctx, **extra,
             ), encoding="utf-8")
         # the page for an address that does not exist (.htaccess below): served at any address,
-        # so its links start from the domain's root
+        # so its links start from the site's root path (the domain's root, or the path of SITE_URL
+        # when the site lives under a prefix such as https://example.org/sejm/)
+        base = (urlsplit(SITE_URL).path or "/") if SITE_URL else "/"
         (SITE / _lang_path(lang, "404.html")).write_text(env.get_template("not_found.html").render(
-            root="/" + ("" if lang == "pl" else f"{lang}/"), site_root="/", path="404.html", full_path=_lang_path(lang, "404.html"),
-            alternates={l: "/" + ("" if l == "pl" else f"{l}/") for l in LANGS}, **ctx), encoding="utf-8")
+            root=base + ("" if lang == "pl" else f"{lang}/"), site_root=base, path="404.html", full_path=_lang_path(lang, "404.html"),
+            alternates={l: base + ("" if l == "pl" else f"{l}/") for l in LANGS}, **ctx), encoding="utf-8")
         if getattr(t, "missing", None):
             print(f"[{lang}] untranslated strings: {sorted(t.missing)}")
 
@@ -1558,13 +2279,21 @@ def run():
     sejmdle.write(SITE / "sejmdle")
 
     _write_data_files(ctx)
+    # the sittings as a calendar (.ics) and a feed (RSS), linked from the home page and the upcoming sitting
+    sitting_feeds.write(SITE, ctx, SITE_URL)
+    plan.write(SITE, ctx["plan"], SITE_URL, ctx["generated"])
+    _write_district_files(ctx)
+    _write_committee_files(ctx)
+    _write_transfer_files(ctx)
+    _write_bill_files(ctx)
     write_api({**ctx, "print_meta": print_meta, "source_items": source_items}, ctx["generated"])
     # Sejmowa liga: the kolejka, prices and points the game's server reads (server/fantasy.php)
     from . import fantasy
     fantasy.write(ctx, SITE)
 
     _write_htaccess()
-    _write_sitemap([p for _, p, _ in pages])
+    # the components' sample page and the embeds are noindex
+    _write_sitemap([p for _, p, _ in pages if p not in ("wzornik.html", "komisje-zmiany.html") and not p.startswith(("osadz/", "sejmplayer/"))])
     robots = "User-agent: *\nAllow: /\n"
     if SITE_URL:
         robots += f"Sitemap: {SITE_URL}sitemap.xml\n"

@@ -99,6 +99,46 @@ def check_site(site, per_sitting, whole=True):
     return problems
 
 
+def check_search(site, data):
+    """Part 3, on dane/ (the comparison of two MPs, the search on an MP's page): the list of votes holds every vote of
+    data/votings once, and each MP's letters (glosy-posla/<id>.json) are what the raw ballots say, vote by vote; the
+    club then and its line (szukaj-posla/<id>.json) are as long, and some vote is marked substantive."""
+    dane = site / "dane"
+    if not (dane / "glosowania-indeks.json").is_file():
+        return ["dane/glosowania-indeks.json is missing"]
+    index = json.loads((dane / "glosowania-indeks.json").read_text(encoding="utf-8"))
+    problems, raw, total = [], {}, 0
+    for f in data.glob("votings/*.json"):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for v in d["votings"]:
+            total += 1
+            for club, groups in (v.get("ballots") or {}).items():
+                for code, ids in groups.items():
+                    for mp in ids:
+                        raw.setdefault(str(mp), {})[(d["sitting"], v["votingNumber"])] = code
+    keys = [(x[0], x[1]) for x in index]
+    if len(set(keys)) != len(keys):
+        problems.append("glosowania-indeks.json: a vote is listed twice")
+    if len(keys) != total:
+        problems.append(f"glosowania-indeks.json lists {len(keys)} votes, data/votings holds {total}")
+    if any(len(x) < 9 for x in index):
+        problems.append("glosowania-indeks.json: a line lacks the result, the substantive flag, the prints or the name")
+    if total and not any(len(x) > 6 and x[6] for x in index):
+        problems.append("glosowania-indeks.json: no vote is marked substantive")
+    for f in sorted((dane / "glosy-posla").glob("*.json")):
+        mp = f.stem
+        letters = json.loads(f.read_text(encoding="utf-8"))
+        extra = json.loads((dane / "szukaj-posla" / f.name).read_text(encoding="utf-8"))
+        if len(letters) != len(keys) or len(extra["k"]) != len(keys) or len(extra["l"]) != len(keys):
+            problems.append(f"MP {mp}: the strings are not as long as the list of votes ({len(keys)})")
+            continue
+        mine = raw.get(mp, {})
+        wrong = sum(1 for k, c in zip(keys, letters) if (mine.get(k) or ".") != c)
+        if wrong:
+            problems.append(f"MP {mp}: {wrong} of {len(keys)} letters differ from the ballots in data/votings")
+    return problems
+
+
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "sejmomat-check/1.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
@@ -153,6 +193,7 @@ def main():
     from sejmomat import store
     problems, per_sitting = check_votes(Path(args.data) if args.data else None)
     problems += check_site(site, per_sitting, whole=not store.is_sample())
+    problems += check_search(site, store.DATA)
     if args.against:
         problems += compare(site, args.against)
     if problems:

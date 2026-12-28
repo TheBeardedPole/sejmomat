@@ -20,116 +20,27 @@ document.querySelectorAll("th[data-sort]").forEach((th) => {
       const v = td.dataset.v ?? td.textContent.trim();
       return th.dataset.sort === "num" ? parseFloat(v) || 0 : v;
     };
-    const rows = [...body.rows].sort((a, b) => {
-      const x = key(a), y = key(b);
-      return (typeof x === "number" ? x - y : sortText(x, y)) * (asc ? 1 : -1);
-    });
-    rows.forEach((r) => body.appendChild(r));
+    // a table of groups (tr.dgroup heading each: okregi.html's voivodeships) is sorted inside each group
+    const groups = [];
+    for (const r of body.rows) {
+      if (r.classList.contains("dgroup") || !groups.length) groups.push([]);
+      groups[groups.length - 1].push(r);
+    }
+    for (const group of groups) {
+      const head = group[0].classList.contains("dgroup") ? group.shift() : null;
+      group.sort((a, b) => {
+        const x = key(a), y = key(b);
+        return (typeof x === "number" ? x - y : sortText(x, y)) * (asc ? 1 : -1);
+      });
+      if (head) body.appendChild(head);
+      group.forEach((r) => body.appendChild(r));
+    }
   });
 });
 
-// Club rows on a voting page expand to the named votes of that club. The
-// ballots live in one JSON file per sitting (shared by both languages) and
-// are loaded on first use; the whole row is clickable.
-const clubsTable = document.querySelector(".clubs-table");
-if (clubsTable) {
-  const { ballots, mps, vote, root } = clubsTable.dataset;
-  const labels = JSON.parse(clubsTable.dataset.labels);
-  let data = null;
-  const json = SM.json;
-  // a failed load is forgotten, so the next try fetches again
-  const load = () =>
-    data ??= Promise.all([json(ballots), json(mps)]).catch((e) => { data = null; throw e; });
+// Club rows on a voting page open their MPs' names: static/voting.js (December 2026, with the page's new look).
 
-  const el = SM.el;   // static/sm.js
-
-  const fill = async (tr, cell) => {
-    const [byVote, names] = await load();
-    const groups = byVote[vote]?.[tr.dataset.club] ?? {};
-    const rebels = new Set(tr.dataset.rebels.split(",").filter(Boolean).map(Number));
-    // those who did not vote, split: away ("nieobecni") and in the hall without voting, the first also
-    // when a club has none in the hall (data-hall, from the build; a page built before it has no such
-    // attribute and lists them together as before)
-    const split = "hall" in tr.dataset && labels.absent;
-    const set = (k) => new Set((tr.dataset[k] || "").split(",").filter(Boolean).map(Number));
-    const hall = set("hall"), left = set("left");   // left: voted earlier in the block, then no more
-    const lists = [];
-    for (const code of ["Y", "N", "A", "X"]) {
-      const ids = groups[code];
-      if (!ids?.length) continue;
-      if (code === "X" && split) {
-        const away = ids.filter((id) => !hall.has(id) && !left.has(id)), there = ids.filter((id) => hall.has(id));
-        const gone = ids.filter((id) => left.has(id));
-        if (away.length) lists.push([code, labels.absent, away, {}]);
-        if (gone.length && labels.left) lists.push([code, labels.left, gone, { className: "left-hall", title: labels.leftTip }]);
-        if (there.length) lists.push([code, labels.hall, there, { className: "in-hall", title: labels.hallTip }]);
-      } else lists.push([code, labels[code], ids, {}]);
-    }
-    for (const [code, label, ids, extra] of lists) {
-      const items = ids.map((id) => el("li", rebels.has(id) ? { className: "rebel", title: labels.rebel } : extra, [
-        el("a", { href: `${root}posel/${id}.html`, textContent: names[id] ?? `#${id}` }),
-      ]));
-      cell.append(el("div", {}, [
-        el("p", { className: `v-${code}` }, [el("strong", { textContent: label }), ` (${ids.length})`]),
-        el("ul", {}, items),
-      ]));
-    }
-  };
-
-  // Fill a club's names once; while loading the cell holds a note, so a
-  // quick close and reopen does not start a second fill. On failure the note
-  // says so and offers another try.
-  const show = (tr, cell) => {
-    cell.replaceChildren(el("p", { className: "muted", textContent: T.loading }));
-    fill(tr, cell).then(() => cell.firstChild.remove(), () => {
-      const retry = el("button", { type: "button", className: "link-btn", textContent: T.retry });
-      retry.addEventListener("click", () => show(tr, cell));
-      cell.replaceChildren(el("p", { className: "muted", role: "alert" }, [`${T.namesFailed} `, retry]));
-    });
-  };
-
-  clubsTable.querySelectorAll(".club-row").forEach((tr) => {
-    const btn = tr.querySelector(".club-toggle");
-    const row = document.getElementById(btn.getAttribute("aria-controls"));
-    const cell = row.querySelector(".name-cols");
-    tr.addEventListener("click", (e) => {
-      if (e.target.closest("a")) return;
-      const open = btn.getAttribute("aria-expanded") !== "true";
-      btn.setAttribute("aria-expanded", String(open));
-      row.hidden = !open;
-      if (open && !cell.childElementCount) show(tr, cell);
-    });
-  });
-}
-
-// Amendment lists (adopted-amendments page, per-proposer pages): filter rows
-// by proposer, outcome, committee recommendation and free text.
-const amendTable = document.querySelector("#adopted-table, #amend-table");
-if (amendTable) {
-  const by = (id) => document.getElementById(id);
-  const proposer = by("proposer-filter"), status = by("status-filter");
-  const against = by("against-filter"), text = by("text-filter"), count = by("filter-count");
-  const rows = [...amendTable.rows];
-  const fold = SM.fold;
-  const apply = () => {
-    const who = proposer?.value, outcome = status?.value, q = text ? fold(text.value.trim()) : "";
-    let shown = 0;
-    for (const tr of rows) {
-      tr._text ??= q ? fold(tr.textContent) : undefined;
-      const hide =
-        (who && !(tr.dataset.proposer || "").split("|").includes(who)) ||
-        (outcome && tr.dataset.outcome !== outcome) ||
-        (against?.checked && tr.dataset.against !== "1") ||
-        (q && !tr._text.includes(q));
-      tr.hidden = Boolean(hide);
-      if (!hide) shown++;
-    }
-    if (count) count.textContent = `${shown} / ${rows.length}`;
-  };
-  for (const el of [proposer, status, against]) el?.addEventListener("change", apply);
-  text?.addEventListener("input", apply);
-  apply();
-}
+// Amendment lists (poprawki.html and its sister pages): static/amend-list.js (December 2026).
 
 // Towns by constituency (sejmomat/places.py): which constituencies a typed word names, from
 // its first 4 letters on ("toru" for Toruń, "sacz" for Nowy Sącz), and the places it names.
@@ -156,6 +67,7 @@ const placeIndex = (places, fold, population) => {
 // MP list: search by name, town, constituency or club, and filters. The choice is
 // kept in the address (?q=…&klub=…), so a filtered list can be linked to.
 const mpTable = document.getElementById("mp-table");
+document.getElementById("mp-measure")?.addEventListener("change", (e) => { mpTable.dataset.measure = e.target.value; });
 if (mpTable) {
   const form = document.getElementById("mp-filters");
   const fields = [...form.querySelectorAll("[name]")];
@@ -331,6 +243,19 @@ if (tabBar && tabPanels && tabs.length) {
       history.replaceState(null, "", next.getAttribute("href"));
     });
   }
+  // A bar marked data-scroll (the MP's page) stays a row that scrolls sideways and fades at the edge where more is hidden.
+  if (tabBar.hasAttribute("data-scroll")) {
+    const fade = () => {
+      tabBar.classList.toggle("fade-start", tabBar.scrollLeft > 2);
+      tabBar.classList.toggle("fade-end", tabBar.scrollLeft + tabBar.clientWidth < tabBar.scrollWidth - 2);
+    };
+    tabBar.addEventListener("scroll", fade, { passive: true });
+    window.addEventListener("resize", fade);
+    document.fonts?.ready.then(fade);
+    fade();
+    showTab(tabs[0].getAttribute("aria-controls"));
+    tabPanels.classList.add("ready");
+  } else {
   // When the tabs do not fit in one row (phones, pages with many sections), a drop-down takes the
   // bar's place rather than a row that scrolls sideways with nothing to show there is more.
   tabSelect = document.createElement("select");
@@ -356,6 +281,7 @@ if (tabBar && tabPanels && tabs.length) {
   fitTabs();
   showTab(tabs[0].getAttribute("aria-controls"));
   tabPanels.classList.add("ready");
+  }
 }
 
 // Jumping to an anchor inside a collapsed <details> (the index of law
@@ -405,16 +331,16 @@ const SITE_ROOT = LANG === "en" ? `${ROOT}../` : ROOT;
 const T = {
   privacy: gettext("Prywatność"), consentSettings: gettext("Ustawienia zgody"), stats: gettext("Statystyki"),
   contents: gettext("Spis treści"), articles: gettext("Artykuły"),
-  consentText: gettext("Ta strona Cię nie śledzi. Za Twoją zgodą zapisze w przeglądarce, ile czasu dziś tu spędzasz, " +
-    "wyłącznie po to, by najwyżej raz dziennie przypomnieć o możliwości wsparcia projektu, i sama włączy odtwarzacz " +
-    "YouTube, gdy nadajemy na żywo (Google otrzymuje wtedy Twój adres IP)."),
-  consentTextGa: gettext("Za Twoją zgodą strona użyje Google Analytics (pliki cookie Google), by liczyć odwiedziny i sprawdzać, jakie funkcjonalności " +
-    "są popularne i gdzie są potencjalne problemy, oraz sama włączy odtwarzacz YouTube, gdy nadajemy na żywo. Bez zgody nic z tego się nie dzieje."),
+  // one sentence along the bottom of the page (static/frame.css .sm-choice), the details on the privacy page
+  consentText: gettext("Za Twoją zgodą strona sama włączy odtwarzacz YouTube, gdy nadajemy na żywo (Google otrzymuje wtedy Twój adres IP)."),
+  consentTextGa: gettext("Za Twoją zgodą liczymy odwiedziny (Google Analytics, pliki cookie Google) i sami włączamy odtwarzacz YouTube, gdy nadajemy na żywo."),
+  details: gettext("Szczegóły"),
   essential: gettext("Tylko niezbędne"), agree: gettext("Zgadzam się"),
   support: gettext("Wesprzyj"), close: gettext("Zamknij"),
   fundTitle: gettext("Wesprzyj Sejmomat"), fundGoal: gettext("Cel"),
   fundText: gettext("Sejmomat jest i będzie darmowy, ale żeby się rozwijać potrzebuje funduszy."),
   fundNow: gettext("Teraz: {x} zł miesięcznie"), fundGo: gettext("Wesprzyj na buycoffee.to"), fundLater: gettext("Może później"),
+  fundMonth: gettext("Wsparcie w tym miesiącu: {x} zł."), fundGoalAt: gettext("cel {x} zł"),
   fundTiers: [[150, gettext("pełne samodzielne finansowanie serwisu")], [200, gettext("lepszy serwer: wyższa jakość transmisji")],
     [550, gettext("fact-checking na żywo i nakładki z posiedzeń komisji")]],
   skip: gettext("Przejdź do treści"), loading: gettext("Wczytywanie…"),
@@ -428,7 +354,6 @@ if (mainEl) {
   mainEl.tabIndex = -1;
   document.body.prepend(h("a", { className: "skip-link", href: `#${mainEl.id}`, textContent: T.skip }));
 }
-const privacyLink = () => h("a", { href: `${ROOT}prywatnosc.html`, textContent: T.privacy });
 
 // Consent for optional browser storage and, when the site has a Google
 // Analytics id (<meta name="sejmomat-ga">, set by the build from the
@@ -442,7 +367,7 @@ const GA_ID = document.querySelector('meta[name="sejmomat-ga"]')?.content || "";
 const CONSENT_VERSION = GA_ID ? 5 : 3;
 if (GA_ID) T.consentText = T.consentTextGa;
 const CONSENT_KEY = "sejmomat-consent";
-const SUPPORT_KEY = "sejmomat-support";
+const SUPPORT_KEY = "sejmomat-support";   // the old support window's counter: removed with consent
 let memoryConsent = null;
 const readConsent = () => {
   if (memoryConsent) return memoryConsent;
@@ -491,7 +416,7 @@ const choose = (optional) => {
 // elements by class (EasyList Cookie has a generic rule for ".consent-bar"),
 // which made this bar vanish a moment after it appeared.
 const consentBar = h("div", { className: "sm-choice", hidden: true }, [
-  h("p", {}, [T.consentText + " ", privacyLink()]),
+  h("p", {}, [T.consentText + " ", h("a", { href: `${ROOT}prywatnosc.html`, textContent: T.details })]),
   h("p", { className: "sm-choice-actions" }, [
     h("button", { type: "button", textContent: T.essential, onclick: () => choose(false) }),
     h("button", { type: "button", textContent: T.agree, onclick: () => choose(true) }),
@@ -516,13 +441,9 @@ if (GA_ID) {
   });
 }
 
-// Support window: once a day for readers who spend a while on the site. With consent the time
-// is added up across pages in localStorage (the counter the consent text names), and the window
-// comes once a day after SUPPORT_AFTER_S seconds on the site that day; without consent nothing is
-// stored, and it comes after that long on one page, once a page view. It shows the monthly
-// support so far against what each tier makes possible (static/wsparcie.json, edited by hand;
-// the figure counts only in the month of its "updated" date; each new month starts from "baseline").
-const SUPPORT_AFTER_S = 180;
+// Support window, opened by #wesprzyj in the address. It shows the monthly support so far against what each
+// tier makes possible (static/wsparcie.json, edited by hand; the figure counts only in the month of its
+// "updated" date; each new month starts from "baseline").
 const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Warsaw" });
 let supportShown = false;
 const showSupport = async () => {
@@ -592,46 +513,41 @@ const showSupport = async () => {
   requestAnimationFrame(() => requestAnimationFrame(() => fills.forEach(([f, part]) => { f.style.height = `${(part * 100).toFixed(1)}%`; })));
   return true;
 };
-// time on the page while it is in view, a tick every 5 seconds
-const watchTime = (onTick) => {
-  let last = Date.now();
-  setInterval(() => {
-    const t = Date.now();
-    if (document.visibilityState === "visible") onTick((t - last) / 1000);
-    last = t;
-  }, 5000);
-};
-onConsent.push(() => {
-  try {
-    const read = () => JSON.parse(localStorage.getItem(SUPPORT_KEY) || "{}");
-    watchTime(async (dt) => {
-      const state = read();
-      if (state.day !== today()) Object.assign(state, { day: today(), seconds: 0, shown: false });
-      state.seconds = (state.seconds || 0) + dt;
-      if (!state.shown && state.seconds >= SUPPORT_AFTER_S && await showSupport()) state.shown = true;
-      localStorage.setItem(SUPPORT_KEY, JSON.stringify(state));
-    });
-  } catch {
-    // storage unavailable: as without consent
-  }
-});
+// The window no longer comes by itself after a while on the site (the new look, December 2026: the support
+// is a goal bar in the footer, below); #wesprzyj still opens it.
 // #wesprzyj in the address opens it at once (a link to it, or a look at it)
 if (location.hash === "#wesprzyj") showSupport();
-// without consent: this page's own time only, nothing kept
-setTimeout(() => {
-  if (readConsent()?.optional === true) return;
-  let seconds = 0;
-  watchTime((dt) => {
-    seconds += dt;
-    if (seconds >= SUPPORT_AFTER_S && !supportShown && readConsent()?.optional !== true) showSupport();
-  });
-}, 0);
-
-// Always-visible support pill (no storage involved), footer links, consent bar.
-document.body.append(
-  h("a", { className: "support-pill", href: COFFEE_URL, target: "_blank", rel: "noopener", textContent: `☕ ${T.support}` }),
-  consentBar,
-);
+// The consent bar; the support goal in the footer (templates/base.html [data-support-goal]): the month's support
+// (static/wsparcie.json, as the window reads it) as a bar to the last tier, the others as ticks under it.
+document.body.append(consentBar);
+const goalBox = document.querySelector("[data-support-goal]");
+if (goalBox) {
+  fetch(`${SITE_ROOT}static/wsparcie.json`, { cache: "no-cache" }).then((r) => r.json()).then((fund) => {
+    const thisMonth = String(fund.updated || "").slice(0, 7) === today().slice(0, 7);
+    const now = Math.max(0, Number(thisMonth ? fund.monthly : fund.baseline) || 0);
+    const top = T.fundTiers[T.fundTiers.length - 1][0];
+    const at = (x) => `${(Math.min(x, top) / top * 100).toFixed(1)}%`;
+    const fill = h("i");
+    fill.style.width = at(now);
+    const bar = h("span", { className: "goal-bar", role: "meter" }, [fill,
+      ...T.fundTiers.slice(0, -1).map(([amount]) => { const b = h("b"); b.style.left = at(amount); return b; })]);
+    bar.setAttribute("aria-valuemin", "0");
+    bar.setAttribute("aria-valuemax", String(top));
+    bar.setAttribute("aria-valuenow", String(now));
+    bar.setAttribute("aria-label", T.fundNow.replace("{x}", now));
+    const ticks = h("span", { className: "goal-ticks", ariaHidden: "true" }, T.fundTiers.map(([amount], i) => {
+      const last = i === T.fundTiers.length - 1;
+      const t = h("span", { textContent: last ? T.fundGoalAt.replace("{x}", amount) : `${amount} zł` });
+      t.style.left = last ? "100%" : at(amount);
+      return t;
+    }));
+    goalBox.replaceChildren(
+      h("p", {}, [h("b", { textContent: T.fundMonth.replace("{x}", now) }), " ", T.fundText]),
+      bar, ticks,
+      h("a", { className: "goal-go", href: COFFEE_URL, target: "_blank", rel: "noopener", textContent: T.fundGo }));
+    goalBox.hidden = false;
+  }).catch(() => { /* no figure: the footer's link alone */ });
+}
 // Side navigation for legal documents (print and bill pages): sections,
 // amended acts, amendment numbers and the articles of the full text. A fixed
 // column on wide screens, a button that opens the same panel otherwise.
@@ -703,23 +619,16 @@ document.querySelectorAll("[data-show-all]").forEach((btn) => {
   btn.addEventListener("click", () => {
     list.classList.add("show-all");
     btn.closest("p")?.remove();
-    list.querySelector("tr.extra a")?.focus();
+    list.querySelector(".extra a")?.focus();
   });
 });
 
-const foot = document.querySelector("footer.foot");
-if (foot) {
-  const settings = h("a", { href: "#", textContent: T.consentSettings });
-  settings.addEventListener("click", (e) => {
-    e.preventDefault();
-    consentBar.hidden = false;
-  });
-  // after the site's links, before the credit line at the end
-  const links = [" · ", h("a", { href: `${ROOT}statystyki.html`, textContent: T.stats }), " · ", privacyLink(), " · ", settings];
-  const credit = foot.querySelector(".foot-credit");
-  if (credit) credit.before(...links);
-  else foot.append(...links);
-}
+// "Ustawienia zgody" in the footer (templates/base.html) opens the bar again; without scripts it leads to the
+// privacy page
+document.querySelectorAll("[data-consent-open]").forEach((a) => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  consentBar.hidden = false;
+}));
 const consent = readConsent();
 // for static/yt.js: the reader's current consent (of this version) to the optional services
 window.sejmomatConsented = () => readConsent()?.optional === true;
@@ -732,7 +641,9 @@ window.addEventListener("storage", (e) => {
   consentBar.hidden = !!current;
 });
 if (consent) applyConsent(consent.optional);
-else consentBar.hidden = false;
+// asked by itself only where the answer matters: with analytics everywhere, else on pages with the YouTube player
+// (static/yt.js); elsewhere the footer's "Ustawienia zgody" opens it
+else consentBar.hidden = !(GA_ID || document.querySelector("[data-yt]"));
 
 // Folded explanations ("Jak liczymy?", templates/_macros.html how) print opened.
 window.addEventListener("beforeprint", () => {
@@ -746,4 +657,29 @@ window.addEventListener("afterprint", () => {
     d.open = false;
     delete d.dataset.printOpened;
   });
+});
+
+// Tables wider than their box: faded at the right edge until scrolled to the end (static/frame.css .table-scroll.more),
+// and reachable with the keyboard.
+if (typeof ResizeObserver === "function") {
+  const look = (box) => {
+    const over = box.scrollWidth - box.clientWidth;
+    box.classList.toggle("more", over > 16 && box.scrollLeft < over - 4);
+    if (over > 0) box.tabIndex = 0; else box.removeAttribute("tabindex");
+  };
+  // the box and what it holds: a table drawn or filtered later widens inside a box that stays the same
+  const seen = new ResizeObserver((entries) => entries.forEach((e) => look(e.target.closest(".table-scroll, pre.code, .vt-months, .tf-balance"))));
+  for (const box of document.querySelectorAll(".table-scroll, pre.code, .vt-months, .tf-balance")) {
+    look(box);
+    seen.observe(box);
+    if (box.firstElementChild) seen.observe(box.firstElementChild);
+    box.addEventListener("scroll", () => look(box), { passive: true });
+  }
+}
+
+// Marks in a small picture too close together to be links of their own (the vetoes by month): a click opens the page
+// they stand for, which the page also links to in full.
+document.addEventListener("click", (e) => {
+  const mark = /** @type {any} */ (e.target)?.closest?.("[data-href]");
+  if (mark?.dataset?.href) location.href = mark.dataset.href;
 });

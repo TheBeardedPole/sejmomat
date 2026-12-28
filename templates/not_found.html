@@ -13,6 +13,9 @@
     <input id="nf-q" type="search" name="q" placeholder="{{ _("Szukaj ustaw, poprawek, posłów…") }}" autocomplete="off" enterkeyhint="search">
     <button class="btn" type="submit">{{ _("Szukaj") }}</button>
   </form>
+  {#- the words of the address, searched at once (series sejmomat-szukaj-ux "od razu wyniki") #}
+  <div class="nf-hits" hidden data-pagefind="{{ site_root }}pagefind/pagefind.js" data-site-root="{{ site_root }}"
+    data-labels="{{ {"head": _("Może chodziło o:"), "all": _("Wszystkie wyniki dla „{q}”")} | tojson | forceescape }}"></div>
   <ul class="not-found-links">
     <li><a href="{{ root }}index.html">{{ _("Strona główna") }}</a></li>
     <li><a href="{{ root }}ostatnie-posiedzenie.html">{{ _("Ostatnie posiedzenie") }}</a></li>
@@ -26,7 +29,35 @@
   (() => {
     const last = decodeURIComponent(location.pathname).split("/").filter(Boolean).pop() || "";
     const words = last.replace(/\.html?$/, "").replace(/[-_+]+/g, " ").trim();
-    if (words && !/^\d+$/.test(words) && words !== "404") document.getElementById("nf-q").value = words;
+    if (!words || /^\d+$/.test(words) || words === "404") return;
+    document.getElementById("nf-q").value = words;
+    // the first hits for them under the field, from the search index (Pagefind)
+    const box = document.querySelector(".nf-hits");
+    const T = JSON.parse(box.dataset.labels);
+    (async () => {
+      try {
+        const pf = await import(new URL(box.dataset.pagefind, location.href).href);
+        await pf.options({ baseUrl: new URL(box.dataset.siteRoot, location.href).pathname });
+        const found = await pf.search(words);
+        const data = await Promise.all(found.results.slice(0, 5).map((r) => r.data()));
+        if (!data.length) return;
+        const list = document.createElement("ol");
+        list.className = "nf-list";
+        for (const r of data) {
+          const a = Object.assign(document.createElement("a"), { href: r.url, textContent: r.meta?.title || r.url });
+          const li = document.createElement("li");
+          li.append(a);
+          if (r.meta?.rodzaj) li.append(Object.assign(document.createElement("span"), { className: "muted small", textContent: ` · ${r.meta.rodzaj}` }));
+          list.append(li);
+        }
+        const all = Object.assign(document.createElement("a"), { href: `${document.querySelector(".not-found-search").action}?q=${encodeURIComponent(words)}`,
+          textContent: T.all.replace("{q}", words) });
+        box.replaceChildren(Object.assign(document.createElement("p"), { className: "nf-h", textContent: T.head }), list, all);
+        box.hidden = false;
+      } catch {
+        // no index: the field holds the words, the search is one click away
+      }
+    })();
   })();
 </script>
 {% endblock %}

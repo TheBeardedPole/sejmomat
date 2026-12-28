@@ -3,6 +3,7 @@
 {% from "_macros.html" import how %}
 {% from "_macros.html" import club_link, club_names, club_logo %}
 {% from "_macros.html" import crumbs %}
+{% from "_amend_list.html" import amend_tabs with context %}
 {% set groups = pending_amendments %}
 {% set n_items = groups | sum(attribute="items", start=[]) | length %}
 {% block title %}{{ _("Poprawki czekające na głosowanie") }}{% endblock %}
@@ -13,7 +14,7 @@
 {{ section_nav("bills", "poprawki-oczekujace.html") }}
 <p>{{ _("Poprawki i wnioski, nad którymi Sejm jeszcze nie głosował.") }}</p>
 {% call how(_("Jakie poprawki i kiedy Sejm je rozstrzyga?")) %}<p>{{ _("Poprawki zgłoszone w drugim czytaniu, wnioski mniejszości z komisji i poprawki Senatu. Wnioski mniejszości i poprawki z drugiego czytania Sejm rozstrzyga w trzecim czytaniu, a poprawki Senatu, głosując nad stanowiskiem Senatu.") }} <a href="{{ root }}metodologia.html#poprawki-oczekujace">{{ _("Więcej w metodologii") }}</a></p>{% endcall %}
-{% set here = "pending" %}{% include "_amend_nav.html" %}
+{{ amend_tabs("pending") }}
 <div class="grid">
   <div class="card stat"><b>{{ n_items }}</b>{{ _("poprawek i wniosków czeka") }}</div>
   <div class="card stat"><b>{{ groups | map(attribute="root") | unique | list | length }}</b>{{ _("projektów") }}</div>
@@ -24,7 +25,7 @@
 {% for g in groups %}
 {% set heading = {"amendment": _("Poprawki z drugiego czytania"), "minority": _("Wnioski mniejszości"), "senate": _("Poprawki Senatu")}[g.kind] %}
 <section class="card pending-group" id="druk-{{ g.print }}">
-  <h2 lang="pl">{% if g.root in bill_by_root %}<a href="{{ root }}ustawa/{{ g.root }}.html">{{ g.title }}</a>{% else %}<a href="https://www.sejm.gov.pl/Sejm{{ TERM }}.nsf/PrzebiegProc.xsp?nr={{ g.root }}">{{ g.title }}</a>{% endif %}</h2>
+  <h2 lang="pl">{% if g.root in bill_by_root %}<a href="{{ root }}ustawa/{{ g.root }}.html">{{ bill_by_root[g.root].name or g.title }}</a>{% if bill_by_root[g.root].name %}<span class="bl-official">{{ g.title }}</span>{% endif %}{% else %}<a href="https://www.sejm.gov.pl/Sejm{{ TERM }}.nsf/PrzebiegProc.xsp?nr={{ g.root }}">{{ g.title }}</a>{% endif %}</h2>
   <p class="meta">
     <strong>{{ heading }} ({{ g["items"] | length }})</strong>
     <a href="{{ root }}druk/{{ g.print }}.html">{{ _("druk nr") }} {{ g.print }}</a>

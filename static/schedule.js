@@ -164,6 +164,56 @@
     return li;
   };
 
+  // ---- a day's broadcasts on an axis of hours (series sejmomat-na-zywo-ux "oś dnia"): four lanes, a bar a broadcast,
+  // the line "now" today; a bar names its broadcast when pointed at or focused, and leads to its row below
+  const LANES = [
+    ["plenary", (v) => v.type === "posiedzenie"],
+    ["committees", (v) => v.type === "komisja" || v.type === "podkomisja"],
+    ["teams", (v) => !["posiedzenie", "komisja", "podkomisja", "konferencja"].includes(v.type)],
+    ["conferences", (v) => v.type === "konferencja"],
+  ];
+  const hourOf = (iso) => Number(iso.slice(11, 13)) + Number(iso.slice(14, 16)) / 60;
+  const axis = (d, vs, now) => {
+    const ends = (v) => (!v.endDateTime ? Math.min(hourOf(v.startDateTime) + 1, 24) : v.endDateTime.slice(0, 10) > d ? 24 : Math.max(hourOf(v.endDateTime), hourOf(v.startDateTime) + 0.25));
+    const from = Math.max(0, Math.min(8, Math.floor(Math.min(...vs.map((v) => hourOf(v.startDateTime))))));
+    const to = Math.min(24, Math.max(18, Math.ceil(Math.max(...vs.map(ends)))));
+    const pct = (h) => `${(((h - from) / (to - from)) * 100).toFixed(2)}%`;
+    const info = el("p", { className: "tx-axis-info muted small", ariaLive: "polite", textContent: L.axisHint });
+    const tell = (v) => { info.textContent = `${span(v)} · ${L.types[v.type] || v.type} · ${lines(v.title).join(" ")}${v.room ? ` · ${v.room}` : ""}`; };
+    const ticks = el("div", { className: "tx-ticks", ariaHidden: "true" });
+    for (let h = from + (from % 2); h <= to; h += 2) ticks.append(el("span", { style: `left:${pct(h)}`, textContent: `${String(h).padStart(2, "0")}:00` }));
+    const lanes = LANES.map(([id, test]) => {
+      const mine = vs.filter(test).sort((a, b) => a.startDateTime.localeCompare(b.startDateTime));
+      // broadcasts at the same time go one under another
+      const rows = [];
+      const bars = mine.map((v) => {
+        const a = hourOf(v.startDateTime), b = ends(v);
+        let r = rows.findIndex((end) => end <= a);
+        if (r < 0) { r = rows.length; rows.push(0); }
+        rows[r] = b;
+        const on = v.startDateTime <= now && (!v.endDateTime || now < v.endDateTime);
+        const bar = el("button", { type: "button", className: `tx-bar t-${group(v)}${live.has(v.unid) ? " is-live" : ""}${on ? " is-on" : ""}${v.endDateTime && v.endDateTime <= now ? " is-over" : ""}`,
+          style: `left:${pct(a)};width:max(6px, calc(${pct(b)} - ${pct(a)}));--row:${r}`, ariaLabel: `${span(v)} ${lines(v.title).join(" ")}` });
+        bar.addEventListener("mouseenter", () => tell(v));
+        bar.addEventListener("focus", () => tell(v));
+        bar.addEventListener("click", () => {
+          const row = box.querySelector(`[data-unid="${v.unid}"]`);
+          row?.scrollIntoView({ block: "center", behavior: "smooth" });
+          row?.classList.add("is-pointed");
+          setTimeout(() => row?.classList.remove("is-pointed"), 1600);
+        });
+        return bar;
+      });
+      return el("div", { className: "tx-lane", style: `--rows:${Math.max(rows.length, 1)}` },
+        el("span", { className: "tx-lane-name", textContent: L.lanes[id] }),
+        el("div", { className: "tx-track" }, bars));
+    });
+    const nowLine = d === now.slice(0, 10) && hourOf(now) >= from && hourOf(now) <= to
+      ? el("div", { className: "tx-now", style: `left:${pct(hourOf(now))}` }, el("span", { textContent: L.axisNow })) : null;
+    return el("div", { className: "tx-axis", role: "group", ariaLabel: L.axisLabel },
+      el("div", { className: "tx-plot" }, ticks, lanes, nowLine), info);
+  };
+
   let data = null;
   let arriving = location.hash === "#teraz";   // the content comes later than the browser's own jump to it
   let ours = null;      // Sejmomat live on YouTube (static/yt.js): {id, title, box}
@@ -221,6 +271,15 @@
     if (!shown.length) {
       parts.push(el("p", { className: "placeholder-text muted", textContent: data.length ? L.noneFiltered : L.none }));
     }
+    // the axis of each day holds all its broadcasts, those on now included (today's goes with "Teraz" when the day has
+    // nothing else)
+    const byDay = new Map();
+    for (const v of shown) {
+      const d = v.startDateTime.slice(0, 10);
+      if (!byDay.has(d)) byDay.set(d, []);
+      byDay.get(d).push(v);
+    }
+    if (byDay.has(today) && !days.has(today)) parts.find((p) => p.id === "teraz")?.querySelector("h2")?.after(axis(today, byDay.get(today), now));
     for (const [d, vs] of days) {
       const rel = d === today ? L.today : d === tomorrow ? L.tomorrow : null;
       const n = vs.length;
@@ -228,6 +287,7 @@
       parts.push(el("section", { className: "sched-day" },
         el("h2", {}, rel ? el("span", { className: "sched-rel", textContent: `${rel} · ` }) : null, formatDay(d, LANG),
           el("span", { className: "muted sched-count", textContent: ` · ${count}` })),
+        axis(d, byDay.get(d) || vs, now),
         el("ul", { className: "sched-list" }, vs.map((v) => row(v, now, live)))));
     }
     parts.push(el("p", { className: "muted small sched-src", textContent: L.src.replace("{when}", formatWhen(checkedAt, LANG)) }));
@@ -266,7 +326,7 @@
     live = new Set(due.filter((_, i) => on[i]).map((v) => v.unid));
     // come from "Oglądaj transmisję" (#teraz): the live broadcast starts at once, muted (as
     // browsers allow without a click here), the plenary first; ours, when on, is open already
-    if (arriving && !ours && !playing && live.size) {
+    if (arriving && !ours && !playing && live.size && !document.querySelector(".live-box:not([hidden]) video")) {
       const first = data.filter((v) => live.has(v.unid)).sort((a, b) => (b.type === "posiedzenie") - (a.type === "posiedzenie"))[0];
       if (first) playing = await play(first, true);
     }
