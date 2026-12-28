@@ -13,6 +13,9 @@
   writes the summary with `claude -p`; it comes back for review (Opublikuj / Opublikuj + przebuduj /
   Popraw… / Odrzuć). Publishing adds it to data/ai/bills.json, commits and pushes; the site shows it
   after the next build, the stream at once. Only the owner's clicks count.
+- Summaries for the next sitting (sitting_ai.py): from noon a week before it and again the day before, the bills on its
+  agenda without a summary are written, read a second time against the print (doubts shown above the buttons) and posted
+  to #zatwierdzanie-ai, after a line saying what the agenda has and lacks.
 - Kompas after each sitting: from noon on the day after a sitting's last day (the Sejm's planned dates,
   and its votes on sejmomat.pl), tools/kompas_sitting.py writes the sitting's question set (Sonnet;
   positions from the votes) and posts it to #zatwierdzanie-ai with a preview file (Opublikuj /
@@ -51,6 +54,7 @@ from discord.ext import tasks
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import reports  # noqa: E402
+import sitting_ai  # noqa: E402
 import summarize  # noqa: E402
 
 ROOT = summarize.ROOT
@@ -70,6 +74,7 @@ FANTASY_EVERY = 900
 REMIND_BEFORE = 24 * 3600    # the league's reminder before squads lock
 KOMPAS_EVERY = 1800         # seconds between checks for a finished sitting
 KOMPAS_FROM_HOUR = 12       # on the day after the sitting's last day (transcripts and the build are in by then)
+SITTING_AI_EVERY = 1800     # seconds between looks whether a sitting's check for summaries is due (sitting_ai.STAGES)
 REPORTS_EVERY = 300         # seconds between looks at the VPS jobs' reports (tools/discord/reports.py)
 INDICATOR = {True: "🔴 NA ŻYWO", False: "⚫ transmisja offline"}
 
@@ -250,7 +255,10 @@ def review_embed(druk, r):
     points = "\n".join(f"• {p}" for p in s["points"])
     e = discord.Embed(title=f"Streszczenie: druk {druk}"[:256], url=print_link(druk), color=0x30A46C,
                       description=f"{s['summary']}\n\n{points}\n\n*{s['who']}*"[:4000])
-    e.set_footer(text=f"{s['model']} · {s['date']}" + (" · poprawione ręcznie" if r.get("edited") else ""))
+    if r.get("doubts") and not r.get("edited"):
+        e.add_field(name="Do sprawdzenia przed publikacją", value="\n".join(f"⚠️ {d}" for d in r["doubts"])[:1024], inline=False)
+    checked = "" if r.get("doubts") is None or r.get("edited") else f" · drugie czytanie, uwagi: {len(r['doubts'])}"
+    e.set_footer(text=f"{s['model']} · {s['date']}{checked}" + (" · poprawione ręcznie" if r.get("edited") else ""))
     return e
 
 
@@ -320,6 +328,7 @@ class Bot(discord.Client):
         self.state.setdefault("requests", {})
         self.state.setdefault("live", {"live": False})
         self.state.setdefault("kompas", {"sets": {}})
+        self.state.setdefault("sitting_ai", {})   # sitting -> {"7" or "1": the day its check was made}
         self.owner_id = int(os.environ["DISCORD_OWNER_ID"]) if os.environ.get("DISCORD_OWNER_ID") else None
         self.busy = asyncio.Lock()   # one `claude -p` or git run at a time
         self.eligible, self.eligible_at = set(), 0
@@ -361,7 +370,7 @@ class Bot(discord.Client):
             app = await self.application_info()
             self.owner_id = app.owner.id
         log.info("ready as %s, owner %s", self.user, self.owner_id)
-        for loop in (self.live_loop, self.queue_loop, self.fantasy_loop, self.kompas_loop, self.reports_loop):
+        for loop in (self.live_loop, self.queue_loop, self.fantasy_loop, self.kompas_loop, self.reports_loop, self.sitting_ai_loop):
             if not loop.is_running():
                 loop.start()
         await self.pin_howto()
@@ -462,6 +471,12 @@ class Bot(discord.Client):
             async with self.busy:
                 await asyncio.to_thread(git, "pull", "--rebase", "--quiet", "origin", "main")   # the latest print texts
                 result = await asyncio.to_thread(summarize.summarize, druk, os.environ.get("CLAUDE_BIN", "claude"))
+                r["doubts"] = None   # a second reading against the print; without it the summary is still shown
+                if not result["insufficient"]:
+                    try:
+                        r["doubts"] = await asyncio.to_thread(summarize.check, druk, result, os.environ.get("CLAUDE_BIN", "claude"))
+                    except Exception:   # noqa: BLE001
+                        log.exception("second reading of %s", druk)
         except Exception as e:   # noqa: BLE001
             log.exception("summary of %s", druk)
             r["state"], r["note"] = "error", str(e)[:120]
@@ -869,6 +884,68 @@ class Bot(discord.Client):
             if str(n) not in k["sets"]:
                 await self.kompas_make(n)
 
+    # --- summaries for the next sitting's bills, a week and a day before it
+
+    @tasks.loop(seconds=SITTING_AI_EVERY)
+    async def sitting_ai_loop(self):
+        if HOLD_WHILE_LIVE and self.state["live"].get("live"):
+            return
+        now = datetime.now(WARSAW)
+        try:
+            sitting = sitting_ai.next_sitting(await asyncio.to_thread(sitting_ai.api), now.date())
+            if not sitting:
+                return
+            # planned sittings have number 0 until their agenda is out: told apart by their first day
+            made = self.state["sitting_ai"].setdefault(min(sitting["dates"]), {})
+            stage = sitting_ai.due(min(sitting["dates"]), now, made)
+            if stage is None or made.get("wait") == today():
+                return
+            async with self.busy:
+                await asyncio.to_thread(git, "pull", "--rebase", "--quiet", "origin", "main")
+            sitting, found = await asyncio.to_thread(sitting_ai.check, now.date())
+        except Exception as e:   # noqa: BLE001 - the API or git away for a while: the next look tries again
+            log.warning("summaries for the sitting: %s", e)
+            return
+        if found is None and stage != min(sitting_ai.STAGES):
+            return   # no agenda yet: looked at again until the day before
+        await self.sitting_ai_check(sitting, found, stage, made)
+
+    async def sitting_ai_check(self, sitting, found, stage, made):
+        """Say what the sitting's agenda has and lacks, then write what is missing, within the day's limit."""
+        ch = self.channel("zatwierdzanie-ai")
+        name = f"**Posiedzenie {sitting.get('number') or ''}** ({min(sitting['dates'])}, {'jutro' if stage == 1 else 'za tydzień'})"
+        if found is None:
+            await ch.send(f"📋 {name}: nie ma jeszcze porządku obrad z projektami ustaw.")
+            made[str(stage)] = today()
+            save_state(self.state)
+            return
+        state_of = {d: self.state["requests"].get(d, {}).get("state") for d in found["missing"]}
+        waiting = [d for d, s in state_of.items() if s in ("review", "generating", "held")]
+        refused = [d for d, s in state_of.items() if s in ("rejected", "blocked")]
+        todo = [d for d in found["missing"] if d not in waiting and d not in refused]
+        room = max(0, GENERATIONS_PER_DAY - counter(self.state, "generations"))
+        lines = [f"📋 {name}: {len(found['have'])} z {sum(map(len, found.values()))} projektów ma streszczenie."]
+        for label, druki in (("Piszę teraz", todo[:room]), ("Ponad dzienny limit", todo[room:]), ("Czekają na Twoją decyzję", waiting),
+                             ("Odrzucone wcześniej", refused), ("Bez tekstu druku", found["no_text"])):
+            if druki:
+                lines.append(f"{label}: " + ", ".join(f"[{d}](<{print_link(d)}>)" for d in druki))
+        await ch.send("\n".join(lines)[:2000])
+        # made only when nothing is left over, so the rest is written the next day
+        if len(todo) <= room:
+            made[str(stage)] = today()
+        else:
+            made["wait"] = today()
+        save_state(self.state)
+        for druk in todo[:room]:
+            if HOLD_WHILE_LIVE and self.state["live"].get("live"):
+                made.pop(str(stage), None)   # the stream comes first; the rest once it ends
+                save_state(self.state)
+                return
+            r = self.state["requests"].setdefault(druk, {"count": 0, "title": summarize.print_title(druk)})
+            r["note"] = f"posiedzenie {sitting.get('number')}"
+            await self.generate(druk)
+
+    @sitting_ai_loop.before_loop
     @kompas_loop.before_loop
     @live_loop.before_loop
     @queue_loop.before_loop

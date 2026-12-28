@@ -294,14 +294,18 @@ PENDING_PRINT_RE = re.compile(r"^(Dodatkowe sprawozdanie Komisji|Sprawozdanie Ko
 def _pending_prints(listed):
     """Reports and Senate resolutions (amendments not yet voted on), the
     first print of every open process (the signatures under MPs' bills, for
-    frozen bills: sejmomat/pending.py), and the Presidium's motions on
+    frozen bills: sejmomat/pending.py), the Presidium's motions on
     committee membership, some of which are adopted without a vote
-    (sejmomat/memberships.py)."""
+    (sejmomat/memberships.py), and every print on the next sitting's agenda
+    (the government's motions too, before their vote)."""
+    from . import agenda
     from .memberships import is_motion
     from .processes import load
     reports = {p["number"] for p in listed
                if PENDING_PRINT_RE.match(p.get("title") or "") or is_motion(p.get("title") or "")}
-    return reports | {n for n, p in load().items() if not p["closed"]}
+    upcoming, _ = agenda.upcoming()
+    on_agenda = {n for g in (upcoming or {}).get("groups", []) for item in g["items"] for n in item["prints"]}
+    return reports | on_agenda | {n for n, p in load().items() if not p["closed"]}
 
 
 def fetch_prints(period=None):

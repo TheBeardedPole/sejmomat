@@ -951,6 +951,13 @@ Live on sejmomat.pl:
   (`tools/discord/summarize.py`, Sonnet, no tools) after the owner's "Generuj", held while the stream is live,
   and on "Opublikuj" commits it to `data/ai/bills.json` and pushes with a deploy key. Limits: 10 open, 20 new a
   day, 15 summaries a day. "Zablokuj" adds the print to `data/ai/blocked.json`.
+  **Before a sitting** (28 December 2026; `tools/discord/sitting_ai.py`, tests `tests/test_sitting_ai.py`): from noon a
+  week before a sitting and again the day before (a missed check is made on the next day), the bot takes the agenda from
+  the Sejm's API, says in #zatwierdzanie-ai how many of its bills and motions have a summary, writes the missing ones and
+  posts them for "Opublikuj"; `python tools/discord/sitting_ai.py` shows the same without writing. Every summary the bot
+  writes is read a second time against up to 160,000 characters of the print (`summarize.check`, Opus) and its doubts
+  stand above the buttons: on sitting 73's fourteen drafts it found one change told the wrong way round and lost
+  conditions. `fetch` takes every print on the coming agenda (a government motion was stored only after its vote).
   **#sejmowa-liga:** every 15 min the bot reads `api/v1/fantasy/game.json`: a new kolejka (ping 🔔 Liga), a reminder
   24 h before squads lock, and when a kolejka's points turn final its best MP per position and the top 5 of
   `fantasy.php?a=board` (results of kolejki finished before the bot first ran are skipped).

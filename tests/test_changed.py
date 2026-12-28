@@ -30,6 +30,16 @@ def test_a_changed_print_is_read_again_once(both, sejm, monkeypatch):
     assert import_json.check(db.reader(path), data)[1] == []
 
 
+def test_prints_of_the_coming_agenda_are_fetched(monkeypatch):
+    """The government's motion on the border (print 3479) was on sitting 73's agenda, but came only after a vote."""
+    from sejmomat import agenda
+    monkeypatch.setattr(processes, "load", lambda: {})
+    monkeypatch.setattr(agenda, "upcoming", lambda: ({"groups": [{"items": [{"prints": ["3479"]}, {"prints": []}]}]}, []))
+    assert fetch._pending_prints([]) == {"3479"}
+    monkeypatch.setattr(agenda, "upcoming", lambda: (None, []))
+    assert fetch._pending_prints([]) == set()
+
+
 def test_files_replaced_under_the_same_name(both, sejm, monkeypatch):
     """Only the change date tells. The copy in cache/ is the old one, so it is not used."""
     both(lambda: None)
