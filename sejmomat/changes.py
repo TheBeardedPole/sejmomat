@@ -59,17 +59,24 @@ def _where(text, start):
     return head.strip(" ,")
 
 
-def extract(text):
-    """[{"where": str, "html": str}] for each diffable instruction in `text`."""
+where = _where   # public name for sejmomat/amend_list.py
+
+
+def pieces(text):
+    """[(start, op, a, b)] for each instruction `extract` can show, in the text's order: ("replace", old, new),
+    ("delete", old, ""), ("insert", the word it follows, the words added)."""
     found = []
     for m in _REPLACE_RE.finditer(text):
-        found.append((m.start(), m[1], m[2]))
+        found.append((m.start(), "replace", m[1], m[2]))
     for m in _DELETE_RE.finditer(text):
-        found.append((m.start(), m[1] or m[2], ""))
+        found.append((m.start(), "delete", m[1] or m[2], ""))
     for m in _INSERT_RE.finditer(text):
-        found.append((m.start(), m[1], f"{m[1]} {m[2]}"))
+        found.append((m.start(), "insert", m[1], m[2]))
     found.sort()
-    return [
-        {"where": _where(text, start), "html": word_diff_html(old, new)}
-        for start, old, new in found
-    ]
+    return found
+
+
+def extract(text):
+    """[{"where": str, "html": str}] for each diffable instruction in `text`."""
+    new = {"replace": lambda a, b: b, "delete": lambda a, b: "", "insert": lambda a, b: f"{a} {b}"}
+    return [{"where": _where(text, start), "html": word_diff_html(a, new[op](a, b))} for start, op, a, b in pieces(text)]

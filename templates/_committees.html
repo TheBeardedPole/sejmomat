@@ -38,3 +38,115 @@
   <div class="meeting-video" hidden></div>
 </article>
 {% endmacro %}
+
+{#- the day of a meeting without its year, for rows grouped by year ("18 grudnia", "December 18") #}
+{% macro _day(d) -%}{{ (d | date_pl).rsplit(" ", 1)[0].rstrip(",") }}{%- endmacro %}
+
+{#- The label of what a meeting is (committees.KINDS: "I czytanie", "Poprawki", "Informacja"…); nothing for a meeting no rule knows #}
+{% macro kind_tag(m) -%}
+{%- if m.kind != "other" %}<em class="km-kind">{{ _(committee_kind_label[m.kind]) }}</em>{% endif -%}
+{%- endmacro %}
+
+{#- The words that say a meeting has a recording and a transcript (they were an icon and "PDF" before round 2) #}
+{% macro meeting_marks(m) -%}
+{%- if (m.video or m.stream) and m.status == "FINISHED" %}<span class="km-w"><i class="km-ic km-play" aria-hidden="true"></i>{{ _("Nagranie") }}</span>{% endif -%}
+{%- if m.transcript %}<span class="km-w">{{ _("Stenogram") }}</span>{% endif -%}
+{%- endmacro %}
+
+{#- One meeting as a compact row (December 2026 series, round 2: "Rodzaj obrad i numer druku", "Do dwóch linii",
+    "Nagranie i stenogram słowami"): the day and hours, the kind over the subject (two lines at most), the print and
+    the number of further items, the words for the recording and transcript; the row opens into the whole agenda
+    with its links and the recording, as meeting() shows it. Keeps the id "posiedzenie-N" that bill pages link to.
+    `grouped`: a row under its bill's heading names the first agenda item as it is, not the bill again. #}
+{% macro meeting_row(m, code, grouped=false) %}
+{%- set has_video = (m.video or m.stream) and m.status == "FINISHED" %}
+<details class="meeting km-row" id="posiedzenie-{{ m.num }}" data-kind="{{ m.kind }}" data-year="{{ m.date[:4] }}" data-text="{{ m.date }} {{ m.agenda | map(attribute=1) | join(' ') }} {{ m.subject }}">
+  <summary>
+    <span class="km-dt"><b>{{ _day(m.date) }}</b>{% if m.start %}<em>{{ m.start[11:16] }}{% if m.end %}–{{ m.end[11:16] }}{% endif %}</em>{% endif %}</span>
+    <span class="km-mid">
+      {{ kind_tag(m) }}
+      <span class="km-l1" lang="pl">{{ (m.first if grouped else m.subject) or _("Porządek obrad nieopublikowany") }}</span>
+      <span class="km-sub">
+        {%- if m.druk and not grouped %}<em class="km-dr">{{ _("druk") }} {{ m.druk }}</em>{% endif %}
+        {%- if m.more %}<em class="km-more" title="{{ _('dalsze punkty porządku') }}">+{{ m.more }}</em>{% endif %}
+        {%- if m.status != "FINISHED" %}<em class="km-tag warn">{{ _("zaplanowane") }}</em>{% endif %}
+        {%- if m.joint %}<em class="km-tag" title="{{ _('wspólnie z') }}: {% for j in m.joint %}{{ committee_names.get(j, j) }}{{ ', ' if not loop.last }}{% endfor %}">{{ _("wspólne") }}</em>{% endif %}
+        {%- if m.closed %}<em class="km-tag">{{ _("zamknięte") }}</em>{% endif %}
+      </span>
+    </span>
+    <span class="km-marks">{{ meeting_marks(m) }}</span>
+  </summary>
+  <div class="km-body">
+    <p class="km-meta"><span class="muted">{{ _("posiedzenie nr") }} {{ m.num }}, {{ m.date | date_pl }}</span>
+      {%- if m.joint %} · <span class="muted">{{ _("wspólnie z") }}:</span> {% for j in m.joint %}<a href="{{ root }}komisja/{{ j }}.html">{{ committee_names.get(j, j) }}</a>{{ ", " if not loop.last }}{% endfor %}{% endif %}
+      {%- if m.remote %} <span class="badge">{{ _("zdalne") }}</span>{% endif %}</p>
+    <div lang="pl">{{ agenda_lines(m.agenda) }}</div>
+    {% set bills = m.bill_lines.keys() | list %}
+    {% if has_video or m.transcript or bills %}
+    <p class="meeting-links">
+      {% if m.stream and m.status == "FINISHED" %}<button type="button" data-stream="{{ m.stream }}">▶ {{ _("Nagranie") }}</button>{% endif %}
+      {% if m.video and m.status == "FINISHED" %}<a href="{{ m.video }}" target="_blank" rel="noopener">{% if m.stream %}{{ _("w serwisie Sejmu") }}{% else %}▶ {{ _("Nagranie") }}{% endif %}</a>{% endif %}
+      {% if m.transcript %}<a href="{{ transcript_url(code, m.num) }}" target="_blank" rel="noopener">{{ _("Stenogram (PDF)") }}</a>{% endif %}
+      {% for b in bills %}<a href="{{ root }}ustawa/{{ b }}.html">{{ _("Projekt") }}: <span lang="pl">{{ bill_by_root[b].title | truncate(80) }}</span></a>{% endfor %}
+    </p>
+    {% endif %}
+    <div class="meeting-video" hidden></div>
+  </div>
+</details>
+{% endmacro %}
+
+{#- A meeting as a line on the overview: a link to its row on the Posiedzenia tab (which opens it) #}
+{% macro meeting_line(m) %}
+<a class="km-ovr" href="#posiedzenie-{{ m.num }}">
+  <span class="km-dt"><b>{{ _day(m.date) }}</b>{% if m.start %}<em>{{ m.start[11:16] }}{% if m.end %}–{{ m.end[11:16] }}{% endif %}</em>{% endif %}</span>
+  <span class="km-mid">{{ kind_tag(m) }}<span class="km-l1" lang="pl">{{ m.subject or _("Porządek obrad nieopublikowany") }}</span>
+    {%- if m.status != "FINISHED" %}<span class="km-sub"><em class="km-tag warn">{{ _("zaplanowane") }}</em></span>{% endif %}</span>
+</a>
+{% endmacro %}
+
+{#- Meetings as compact rows under a heading per year, newest first #}
+{% macro meeting_rows(meetings, code) %}
+{%- set ns = namespace(year=none) %}
+{%- for m in meetings %}
+{%- if m.date[:4] != ns.year %}{% if ns.year %}</div>{% endif %}{% set ns.year = m.date[:4] %}<h4 class="km-year">{{ ns.year }}</h4><div class="km-rows">{% endif %}
+{{ meeting_row(m, code) }}
+{%- endfor %}
+{% if ns.year %}</div>{% endif %}
+{% endmacro %}
+
+{#- The meetings of one bill under its heading (the "Według spraw" layout): who filed it and its name, the print, how
+    many meetings and over what time. `g` is one of committee.cases. #}
+{% macro meeting_case(g, code) %}
+<section class="km-case">
+  <h3 class="km-case-h"><a href="{{ root }}ustawa/{{ g.bill.root }}.html#komisje" lang="pl">{% if g.who %}{{ g.who }} projekt: {% endif %}{{ g.name }}</a>
+    <span class="km-case-m">{{ _("druk") }} {{ g.bill.root }} · {{ g.meetings | length }} {{ g.meetings | length | plural(_("posiedzenie"), _("posiedzenia"), _("posiedzeń")) }} · {{ g.first | date_pl }}{% if g.first != g.last %} – {{ g.last | date_pl }}{% endif %}</span></h3>
+  <div class="km-rows">{% for m in g.meetings %}{{ meeting_row(m, code, true) }}{% endfor %}</div>
+</section>
+{% endmacro %}
+
+{#- Year ticks over an axis of the term (committee_axis_ticks: [(year, 0..1)]) #}
+{% macro term_ticks() -%}
+<span class="km-ticks" aria-hidden="true">{% for y, x in committee_axis_ticks %}<span style="left:{{ '%.2f' | format(x * 100) }}%">{{ y }}</span>{% endfor %}</span>
+{%- endmacro %}
+
+{#- For a bill's page ("W komisjach"): its committee meetings on one axis, a row per committee, a dot per meeting
+    linking to it below (#posiedzenie-…). meetings: the bill's committee_meetings, [(code, meeting)], any order.
+    The axis runs from the first meeting to the last, with both dates under it. #}
+{% macro bill_meetings_axis(meetings, root) %}
+{%- if meetings %}
+{%- set days = meetings | map(attribute="1.date") | map("string") | list | sort %}
+{%- set first, last = day_number(days[0]), day_number(days[-1]) %}
+{%- set span = (last - first) or 1 %}
+{%- set codes = [] %}{% for code, m in meetings %}{% if code not in codes %}{% set _x = codes.append(code) %}{% endif %}{% endfor %}
+<div class="km-bill-axis" role="img" aria-label="{{ meetings | length }} {{ meetings | length | plural(_('posiedzenie komisji'), _('posiedzenia komisji'), _('posiedzeń komisji')) }}, {{ days[0] | date_pl }} – {{ days[-1] | date_pl }}">
+  {%- for code in codes %}
+  <div class="km-axrow">
+    <a class="km-axname" href="{{ root }}komisja/{{ code }}.html" lang="pl" title="{{ committee_names.get(code, code) }}">{{ committee_short.get(code, code) }}</a>
+    <span class="km-ax">{% for c2, m in meetings if c2 == code %}<a class="km-dot" href="#posiedzenie-{{ m.num }}" style="left:{{ '%.2f' | format((day_number(m.date) - first) / span * 100 if last != first else 50) }}%" title="{{ m.date | date_pl }}{% if m.start %}, {{ m.start[11:16] }}{% endif %}"></a>{% endfor %}</span>
+    <b class="km-axn">{{ meetings | selectattr("0", "equalto", code) | list | length }}</b>
+  </div>
+  {%- endfor %}
+  <div class="km-axrow km-axfoot"><span></span><span class="km-axdates"><span>{{ days[0] | date_pl }}</span>{% if last != first %}<span>{{ days[-1] | date_pl }}</span>{% endif %}</span><span></span></div>
+</div>
+{%- endif %}
+{% endmacro %}

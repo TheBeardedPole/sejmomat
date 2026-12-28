@@ -66,3 +66,12 @@ def test_logos():
     assert clubs.logo("KO") == "logos/KO.svg"
     assert clubs.logo("Polska2050-TD") == clubs.logo("Polska2050")
     assert clubs.logo("niez.") is None and clubs.logo("?") is None
+
+
+def test_style_sheets_close_every_block():
+    """An @media left open swallows every rule after it (24 December 2026: the committee page lost its look on wide screens)."""
+    import re
+    from pathlib import Path
+    for path in (Path(__file__).parent.parent / "static").glob("*.css"):
+        text = re.sub(r"/\*.*?\*/", "", path.read_text(encoding="utf-8"), flags=re.S)
+        assert text.count("{") == text.count("}"), path.name

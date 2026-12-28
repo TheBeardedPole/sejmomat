@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{# Moves between clubs in the whole Sejm (ux series sejmomat-przejscia-ux "strona"): the bands from the term's start to
+   now, every move with its date, and the directions counted (sejmomat/transfers.py, templates/_transfers.html). #}
+{% from "_macros.html" import crumbs, club_link, how %}
+{% from "_section_nav.html" import section_nav with context %}
+{% from "_transfers.html" import sankey, coverage, alluvial, wave_list, matrix, path_cards, cname with context %}
+{% from "_follow.html" import actions, follow with context %}
+{% block head %}<link rel="alternate" type="application/rss+xml" title="{{ _('Przejścia między klubami') }}" href="{{ site_root }}kanal/przejscia.xml">{% endblock %}
+{% block title %}{{ _("Przejścia między klubami") }}{% endblock %}
+{% block description %}{{ _("{moves} przejść {mps} posłów między klubami i kołami w tej kadencji: kto, skąd, dokąd i kiedy.").replace("{moves}", flows_summary.moves | string).replace("{mps}", flows_summary.movers | string) }}{% endblock %}
+{% block axis %}
+<nav class="tl-axis club-axis" aria-label="{{ _('Kluby i koła') }}">
+  <h2>{{ _("Kluby i koła") }}</h2>
+  <ol>
+    {%- for c in club_rows | selectattr("members") | club_sorted("id") %}
+    {%- set out_n = moves | selectattr("from", "equalto", c.id) | list | length %}{% set in_n = moves | selectattr("to", "equalto", c.id) | list | length %}
+    <li style="--kc:var(--c-{{ club_colour_key(c.id) }})"><a href="{{ root }}klub/{{ c.slug }}.html#przejscia"><b><i class="dot"></i>{{ c.id | club_label }}</b>
+      <span>{{ _("odeszło") }} {{ out_n }} · {{ _("przyszło") }} {{ in_n }}</span></a></li>
+    {%- endfor %}
+  </ol>
+</nav>
+{% endblock %}
+{% block side %}
+<section class="card side-card">
+  <h2>{{ _("Jak liczymy") }}</h2>
+  <p>{{ _("Przejście to pierwsze głosowanie posła pod innym klubem niż poprzednio.") }}
+  {%- if renames %} {{ _("Zmiana nazwy całego klubu nie jest przejściem") }}: {% for a, b in renames %}{{ a | club_label }} → {{ b | club_label }}{{ ", " if not loop.last }}{% endfor %}.{% endif %}</p>
+  <p>{{ _("Dane: głosowania imienne z API Sejmu") }}, {{ flows_summary.first | date_pl }} – {{ flows_summary.last | date_pl }}.</p>
+  <p><a href="{{ root }}metodologia.html#przejscia">{{ _("Więcej w metodologii") }}</a></p>
+</section>
+{% endblock %}
+{% block content %}
+{{ crumbs(root, [(root ~ "poslowie.html", _("Posłowie")), (root ~ "kluby.html", _("Kluby"))], _("Przejścia")) }}
+<h1>{{ _("Przejścia między klubami") }}</h1>
+{{ section_nav("mps", "przejscia.html") }}
+{% set s = flows_summary %}{% set f = tf.facts %}
+{% call actions() %}{{ follow(rss="kanal/przejscia.xml", ics="kalendarz/przejscia.ics", rss_label=_("Kanał RSS przejść"), ics_label=_("Kalendarz przejść")) }}{% endcall %}
+<script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
+<ul class="tf-tiles">
+  <li><b>{{ s.movers }}</b><span>{{ _("posłów zmieniło klub") }} <small class="muted">{{ _("z {n} dzisiejszych").replace("{n}", s.in_office | string) }}</small></span></li>
+  <li><b>{{ s.moves }}</b><span>{{ _("przejść w {n} kierunkach").replace("{n}", s.directions | string) }}</span></li>
+  {%- if f.wave %}
+  <li><b>{{ f.wave.n }}</b><span>{{ _("największa fala") }}: {{ f.wave.date | date_pl }}, {{ cname(f.wave["from"]) }} → {{ cname(f.wave.to) }}</span></li>
+  {%- endif %}
+  {%- if f.most_moves %}
+  <li><b>{{ f.most_moves.n }}</b><span>{{ _("najwięcej zmian jednego posła") }}: <a href="{{ root }}posel/{{ f.most_moves.id }}.html">{{ f.most_moves.name }}</a></span></li>
+  {%- endif %}
+</ul>
+<p class="tf-records">{% if f.most_out %}<b>{{ _("Najwięcej odeszło z klubu") }}:</b> {{ club_link(f.most_out.club, root, _("niezrzeszeni") if f.most_out.club == "niez." else none) }} ({{ f.most_out.n }}).{% endif %}
+  {% if f.most_in %}<b>{{ _("Najwięcej przyszło do klubu") }}:</b> {{ club_link(f.most_in.club, root, _("niezrzeszeni") if f.most_in.club == "niez." else none) }} ({{ f.most_in.n }}).{% endif %}</p>
+<p class="muted">{{ coverage(s) }}</p>
+
+<div class="tf-balance" aria-label="{{ _('Kluby: liczba posłów na początku kadencji i dziś') }}">
+  <table>
+    <thead><tr><th>{{ _("Klub") }}</th><th class="num">{{ _("początek") }}</th><th class="num">{{ _("dziś") }}</th><th class="num">{{ _("różnica") }}</th></tr></thead>
+    <tbody>
+    {%- for b in tf.balance | sort(attribute="diff", reverse=true) %}
+    <tr><td>{{ club_link(b.club, root, _("niezrzeszeni") if b.club == "niez." else none) }}</td><td class="num">{{ b.start }}</td><td class="num">{{ b.now }}</td><td class="num"><b>{{ "%+d" | format(b.diff) if b.diff else "0" }}</b></td></tr>
+    {%- endfor %}
+    </tbody>
+  </table>
+</div>
+<details class="tf-fold" open>
+  <summary>{{ _("Pokaż wykres pasów") }}</summary>
+  <div class="tf-views" data-tf-views>
+    <section class="tf-view" data-view="start" data-title="{{ _('Początek i dziś') }}">
+      <h2 class="tf-view-h">{{ _("Początek kadencji i dziś") }}</h2>
+      {% if flows %}{{ sankey(flows, "tf-sejm") }}{% endif %}
+    </section>
+    {%- if tf.stages %}
+    <section class="tf-view" data-view="stages" data-title="{{ _('Pięć przystanków') }}">
+      <h2 class="tf-view-h">{{ _("Pięć przystanków") }}</h2>
+      <p class="muted">{{ _("Początek kadencji, koniec 2024, koniec 2025, koniec czerwca 2026 i dziś: widać drogę przez kluby pośrednie. Blade pasy to posłowie, którzy jeszcze nie zmienili klubu; ci, którzy zmienili, zostają w kolorze klubu, do którego przeszli.") }}</p>
+      {{ alluvial(tf.stages, "tf-etapy", _("Przejścia posłów między klubami w pięciu przystankach: początek kadencji, koniec 2024, koniec 2025, koniec czerwca 2026, dziś"),
+         [(tf.stages.xs[0], _("13 XI 2023")), (tf.stages.xs[1], _("koniec 2024")), (tf.stages.xs[2], _("koniec 2025")), (tf.stages.xs[3], _("czerwiec 2026")), (tf.stages.xs[4], _("dziś"))]) }}
+    </section>
+    {%- endif %}
+    {%- if tf.time %}
+    <section class="tf-view" data-view="time" data-title="{{ _('W czasie') }}">
+      <h2 class="tf-view-h">{{ _("W czasie") }}</h2>
+      <p class="muted">{{ _("Oś pozioma to czas: każde przejście stoi na swoim dniu (pierwsze głosowanie w nowym klubie), a kolorowa część klubu to ci, którzy do niego przeszli.") }}</p>
+      {{ alluvial(tf.time, "tf-czas", _("Przejścia posłów między klubami na osi czasu od 13 listopada 2023 do dziś")) }}
+    </section>
+    {%- endif %}
+  </div>
+</details>
+
+<h2 id="sala">{{ _("Przejścia na sali") }}</h2>
+<p>{{ _("Szare miejsca zajmują posłowie, którzy zostali w klubie z początku kadencji. Pozostali mają zewnętrzne koło w kolorze dzisiejszego klubu i środek w kolorze klubu z początku kadencji.") }}</p>
+<div class="tf-hall" data-tf-hall data-plan="{{ site_root }}dane/sala.json" data-movers='{{ tf.seats | tojson }}'
+  data-labels='{{ {"rostrum": _("Mównica"), "label": _("Sala obrad: posłowie, którzy zmienili klub"), "from": _("z klubu"), "to": _("do klubu"), "stayed": _("zostali w klubie z początku kadencji")} | tojson }}'>
+  <div class="tf-hall-plan js-only"></div>
+  <ul class="tf-hall-key">
+    {%- for b in flows.bands | selectattr("same", "equalto", false) | sort(attribute="n", reverse=true) %}{% if loop.index <= 5 %}
+    <li><i class="tf-two" style="--a:var(--c-{{ club_colour_key(b['from']) }});--b:var(--c-{{ club_colour_key(b.to) }})" aria-hidden="true"></i> {{ cname(b["from"]) }} → {{ cname(b.to) }} <b>{{ b.n }}</b></li>
+    {%- endif %}{% endfor %}
+    <li><i class="tf-two grey" aria-hidden="true"></i> {{ _("zostali w klubie z początku kadencji") }}</li>
+  </ul>
+</div>
+
+<h2 id="lista">{{ _("Wszystkie przejścia") }} <span class="muted">({{ moves | length }})</span></h2>
+<p>{{ _("Od najnowszego, po dniu i kierunku. Dzień to pierwsze głosowanie w nowym klubie; kropka rośnie z liczbą posłów, a między falami zapisana jest cisza.") }}</p>
+<p class="tf-filter" id="tf-filter" hidden><span class="tf-filter-chip"><span class="tf-filter-text"></span> <button type="button" class="tf-filter-x" aria-label="{{ _('Usuń filtr') }}">×</button></span> <span class="muted">{{ _("Lista pokazuje tylko ten kierunek.") }}</span></p>
+{{ wave_list(tf.waves) }}
+
+<h2 id="kierunki">{{ _("Kierunki przejść") }}</h2>
+<p>{{ _("Wiersz to klub, z którego posłowie odeszli, kolumna to klub, do którego przyszli; ciemniejsza komórka oznacza więcej posłów, a kliknięcie filtruje listę powyżej.") }}</p>
+{{ matrix(tf.matrix) }}
+{%- set renamed = transfers | selectattr(2) | list %}
+{%- if renamed %}
+<p class="tf-rename"><b>{{ _("Zmiana nazwy klubu") }}</b> ({{ _("nie jest przejściem") }}): {% for (a, b), n, r in renamed %}{{ a | club_label }} → {{ b | club_label }}, {{ n }} {{ n | plural(_("poseł"), _("posłów"), _("posłów")) }}{{ "; " if not loop.last }}{% endfor %}.</p>
+{%- endif %}
+
+{%- if tf.paths %}
+<h2 id="drogi">{{ _("Najdłuższe drogi") }}</h2>
+<p>{{ _("Posłowie, którzy zmieniali klub najczęściej, z dniem każdego przejścia.") }}</p>
+{{ path_cards(tf.paths) }}
+{%- endif %}
+{% endblock %}

@@ -1,16 +1,14 @@
 {% extends "base.html" %}
 {% from "_macros.html" import crumbs, how %}
-{% from "_section_nav.html" import section_nav with context %}
+{% from "_tools.html" import tool_bar with context %}
 {# The MP tier list: the reader ranks sitting MPs into categories of their own. Everything runs in the
    browser (static/tierlist.js, data dane/tierlista.json from the build); the list is kept in this browser
    only, shared as a link (#t=…) or saved as a PNG. #}
 {% block title %}{{ _("Tier lista posłów") }}{% endblock %}
 {% block description %}{{ _("Ułóż własną tier listę posłów: nazwij kategorie, przeciągnij posłów i pobierz grafikę. Filtry: klub, okręg, województwo, wiek i liczba kadencji.") }}{% endblock %}
 {% block content %}
-{{ crumbs(root, [(root ~ "poslowie.html", _("Posłowie"))], _("Tier lista posłów")) }}
-<h1>{{ _("Tier lista posłów") }}</h1>
-{{ section_nav("mps", "tierlista.html") }}
-<p class="muted">{{ _("Przeciągnij posła do kategorii albo wybierz go, a potem kategorię. Nazwy i kolory kategorii możesz zmieniać, możesz też dodawać nowe.") }} {{ _("Lista zostaje tylko w Twojej przeglądarce. Link do udostępnienia zawiera całą listę, więc nic nie trafia na nasz serwer.") }}</p>
+{{ tool_bar("tierlista", _("Przeciągnij posła do kategorii albo wybierz go, a potem kategorię. Nazwy i kolory kategorii możesz zmieniać, możesz też dodawać nowe.")) }}
+<p class="muted">{{ _("Lista zostaje tylko w Twojej przeglądarce. Link do udostępnienia zawiera całą listę, więc nic nie trafia na nasz serwer.") }}</p>
 <noscript><p>{{ _("Tier lista działa w przeglądarce. Włącz JavaScript, by z niej skorzystać.") }}</p></noscript>
 
 <div id="tierlist" class="tl js-only" data-src="{{ site_root }}dane/tierlista.json" data-root="{{ root }}"

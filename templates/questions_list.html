@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{# Every interpellation and written question of the term, newest first, with filters in a column beside the list,
+   each value with its count (static/questions-list.js, data dane/pytania/rok-*.json from sejmomat/build.py
+   _write_question_files). A row opens into its card; #i-<kind>-<number> opens that question (the "Cytuj" link). #}
+{% from "_macros.html" import crumbs %}
+{% from "_section_nav.html" import section_nav with context %}
+{% from "_questions.html" import fate_legend, question_labels with context %}
+{% from "_follow.html" import actions, follow with context %}
+{% set Q = questions_summary %}
+{% block title %}{{ _("Wszystkie interpelacje i zapytania") }}{% endblock %}
+{% block description %}{{ _("Każda interpelacja i każde zapytanie poselskie tej kadencji z filtrami: stan odpowiedzi, adresat, klub autora, rok.") }}{% endblock %}
+{% block head %}<link rel="alternate" type="application/rss+xml" title="{{ _('Interpelacje i zapytania') }}" href="{{ site_root }}kanal/pytania.xml">{% endblock %}
+{% block content %}
+{{ crumbs(root, [(root ~ "interpelacje.html", _("Interpelacje"))], _("Wszystkie pytania")) }}
+<h1>{{ _("Wszystkie interpelacje i zapytania") }}</h1>
+{{ section_nav("mps", "interpelacje-lista.html") }}
+<p>{{ Q.total | num }} {{ Q.total | plural(_("pytanie"), _("pytania"), _("pytań")) }} {{ _("posłów do rządu w tej kadencji, od najnowszych. Treść pytań i odpowiedzi jest na stronie Sejmu; tu są daty, adresaci i to, czy odpowiedź przyszła w terminie.") }}</p>
+{% call actions() %}{{ follow(rss="kanal/pytania.xml", rss_label=_("Kanał RSS nowych pytań i odpowiedzi")) }}<a href="{{ root }}interpelacje.html">{{ _("Jak odpowiadają ministrowie") }} →</a>{% endcall %}
+<div class="ql" data-q-all data-index="{{ site_root }}dane/pytania/indeks.json" data-labels='{{ question_labels() | forceescape }}'
+  data-ui='{{ {
+    "filters": _("Filtry"), "state": _("Stan"), "kind": _("Rodzaj"), "year": _("Rok"), "to": _("Adresat"), "club": _("Klub autora"),
+    "int": _("interpelacje"), "zap": _("zapytania"), "more": _("Pokaż więcej"), "allTo": _("Wszyscy adresaci"), "fewerTo": _("Mniej adresatów"),
+    "clear": _("Wyczyść filtry"), "of": _("z"), "found": [_("{n} pytanie"), _("{n} pytania"), _("{n} pytań")],
+    "loading": _("Wczytuję pytania…"), "loadingRest": _("Wczytuję starsze lata…"), "failed": _("Nie udało się wczytać pytań."),
+    "pinned": _("Pytanie z linku"), "showAll": _("Pokaż wszystkie pytania"), "missing": _("Nie ma pytania o tym numerze."),
+    "none": _("Żadne pytanie nie pasuje do filtrów."), "noClub": _("niezrzeszeni"), "search": _("Szukaj w tytułach, adresatach i numerach…")
+  } | tojson | forceescape }}'>
+  <details class="ql-fbox" open>
+    <summary>{{ _("Filtry") }} <span class="ql-fcount" data-q-fcount></span></summary>
+    <div class="ql-filters" data-q-filters><p class="muted">{{ _("Wczytuję pytania…") }}</p></div>
+  </details>
+  <div class="ql-main">
+    <p class="ql-search"><input type="search" data-q-search placeholder="{{ _('Szukaj w tytułach, adresatach i numerach…') }}" aria-label="{{ _('Szukaj') }}" disabled>
+      <span class="muted" data-q-count aria-live="polite"></span></p>
+    {{ fate_legend() }}
+    <p class="muted q-hint">{{ _("Pasek przy pytaniu to dni od wysłania do adresata: kreska to termin 21 dni, kropka to dzień odpowiedzi albo dziś.") }}</p>
+    <div data-q-pinned></div>
+    <div class="q-list" data-q-results></div>
+    <p data-q-more-box hidden><button type="button" class="questions-more" data-q-more></button></p>
+    <noscript><p>{{ _("Lista wymaga JavaScriptu. Pytania każdego posła są też na jego stronie, w zakładce Interpelacje.") }}</p></noscript>
+  </div>
+</div>
+<script src="{{ site_root }}static/actions.js?v={{ static_version('actions.js') }}" defer></script>
+<script src="{{ site_root }}static/questions.js?v={{ static_version('questions.js') }}" defer></script>
+<script src="{{ site_root }}static/questions-list.js?v={{ static_version('questions-list.js') }}" defer></script>
+{% endblock %}

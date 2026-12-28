@@ -24,7 +24,8 @@
    texts; kind "bill": src holds both. #}
 {% macro list_box(kind, src, texts=none) -%}
 <div class="speeches" data-kind="{{ kind }}" data-src="{{ src }}"{% if texts %} data-texts="{{ texts }}"{% endif %}
-  data-hls="{{ site_root }}static/vendor/hls.light.min.js" data-root="{{ root }}"
+  data-hls="{{ site_root }}static/vendor/hls.light.min.js" data-root="{{ root }}" data-captions="{{ site_root }}dane/napisy/"
+  data-player="{{ player_days | list | tojson | forceescape }}"
   data-transcript="https://www.sejm.gov.pl/Sejm{{ TERM }}.nsf/wypowiedz.xsp?posiedzenie={s}&dzien={d}&wyp={n}"
   data-labels='{{ {
     "loading": _("Wczytywanie…"), "failed": _("Nie udało się wczytać wystąpień."), "retry": _("Spróbuj ponownie"),
@@ -32,10 +33,11 @@
     "count": _("Wystąpienia: {n} z {all}"), "more": _("Pokaż więcej"),
     "searchingTexts": _("Wczytywanie pełnych tekstów do wyszukiwania…"),
     "full": _("Cały tekst"), "video": _("Wideo"), "transcript": _("Stenogram"), "unspoken": _("złożone na piśmie"),
-    "vote": _("Głosowanie"), "debate": _("Cała debata"),
+    "vote": _("Głosowanie"), "debate": _("Cała debata"), "captions": _("Napisy ze stenogramu"), "player": _("oglądaj z tekstem"),
     "videoFailed": _("Nie udało się odtworzyć nagrania. Spróbuj w stenogramie na stronie Sejmu.")
   } | tojson }}'>
   <button type="button" class="speech-open">{{ _("Pokaż wystąpienia: treść i wideo") }}</button>
 </div>
+<script src="{{ site_root }}static/captions.js?v={{ static_version('captions.js') }}" defer></script>
 <script src="{{ site_root }}static/speeches.js?v={{ static_version('speeches.js') }}" defer></script>
 {%- endmacro %}

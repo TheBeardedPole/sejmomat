@@ -39,7 +39,7 @@
     of every page (templates/base.html); the header's "Grafiki" opens it, and so does
     share_button on an MP's or a club's page. #}
 {% macro share_button(here=false) %}
-<p class="share-open-row{% if here %} here{% endif %}"><button type="button" class="btn2 share-open" data-share-open aria-haspopup="dialog" aria-controls="grafiki">{{ icon_image() }}<span>{{ _("Grafiki do udostępnienia") }}</span></button></p>
+<p class="share-open-row{% if here %} here{% endif %}"><button type="button" class="btn2 share-open" data-share-open aria-haspopup="dialog" aria-controls="grafiki" title="{{ _('Grafiki do udostępnienia') }}">{{ icon_image() }}<span>{{ _("Grafiki do udostępnienia") }}</span></button></p>
 {% endmacro %}
 
 {% macro share_dialog(preset_kind=none, preset=none) %}
@@ -92,23 +92,40 @@
    (static/live.js asks the Sejm's API for today's plenary stream). #}
 {#- on_request: nothing plays by itself; the box opens when the reader asks for the stream
     (the broadcast column's "Oglądaj transmisję" on the home page) #}
-{% macro live_box(on_request=false) %}
-{% if upcoming %}
-<section class="card live-box" id="na-zywo" hidden data-dates="{{ upcoming.dates | join(',') }}"{% if on_request %} data-on-request="1"{% endif %}
+{#- The plenary sitting live, or with replay=true between sittings its latest day again (static/live.js): the
+    picture and the hall side by side, the day's votes as a strip with a slider, the chosen vote. #}
+{% macro live_box(on_request=false, replay=false) %}
+{%- set replay_day = latest.votes[-1].date[:10] if replay and latest else "" %}
+{% if upcoming or replay_day %}
+<section class="card live-box" id="na-zywo" hidden data-dates="{{ upcoming.dates | join(',') if upcoming else '' }}"{% if on_request %} data-on-request="1"{% endif %}
   data-yt="{{ site_root }}srv/youtube-live.php"
   data-api="https://api.sejm.gov.pl/sejm/term{{ TERM }}/videos/today"
+  data-videos="https://api.sejm.gov.pl/sejm/term{{ TERM }}/videos"
   data-hls="{{ site_root }}static/vendor/hls.light.min.js"
-  data-sitting="{{ upcoming.number }}" data-votes="https://api.sejm.gov.pl/sejm/term{{ TERM }}/votings/{{ upcoming.number }}"
-  data-root="{{ root }}"
+  data-hall="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-sala="{{ site_root }}dane/sala.json"
+  {% if upcoming %}data-sitting="{{ upcoming.number }}" data-votes="https://api.sejm.gov.pl/sejm/term{{ TERM }}/votings/{{ upcoming.number }}"{% endif %}
+  {% if replay_day %}data-replay-day="{{ replay_day }}" data-replay-votes="https://api.sejm.gov.pl/sejm/term{{ TERM }}/votings/{{ latest.sitting }}"{% endif %}
+  data-root="{{ root }}" data-site-root="{{ site_root }}"
   {#- the agenda, for the item a vote is on: {number: [text, bill page root or "", [prints]]} #}
-  data-agenda="{{ upcoming | agenda_json(bill_by_root, printed) | tojson | forceescape }}"
+  data-agenda="{{ ((upcoming | agenda_json(bill_by_root, printed)) if upcoming else {}) | tojson | forceescape }}"
   data-labels="{{ {"live": _("Obrady Sejmu na żywo"), "ours": _("Sejmomat na żywo"), "today": _("Transmisja obrad dziś od"),
                    "sejm": _("Transmisja na stronie Sejmu"), "failed": _("Nie udało się odtworzyć transmisji. Spróbuj na stronie Sejmu."),
                    "votes": _("Głosowania na żywo"), "latest": _("Ostatnie głosowania"), "no_": _("nr"), "vote": _("Głosowanie nr"), "item": _("Punkt"), "bill": _("Przebieg prac nad projektem"),
                    "prints": _("Druki"), "yes": _("za"), "no": _("przeciw"), "abstain": _("wstrz."), "passed": _("Przyjęto"),
-                   "rejected": _("Odrzucono"), "earlier": _("Wcześniej"), "none": _("Na tym posiedzeniu jeszcze nie głosowano."),
+                   "rejected": _("Odrzucono"), "none": _("Na tym posiedzeniu jeszcze nie głosowano."),
                    "delay": _("Wyniki z API Sejmu, z około minutowym opóźnieniem."),
-                   "synced": _("Transmisja idzie z opóźnieniem, a wyniki pojawiają się wtedy, gdy na nagraniu kończy się głosowanie.")} | tojson | forceescape }}"></section>
+                   "synced": _("Transmisja idzie z opóźnieniem, a wyniki pojawiają się wtedy, gdy na nagraniu kończy się głosowanie."),
+                   "strip": _("Głosowania dnia"), "stripReplay": _("Głosowania tego dnia"), "slider": _("Wybierz głosowanie dnia"),
+                   "follow": _("Wróć do bieżącego"), "delayLegend": _("Wyniki"), "delayPicture": _("razem z obrazem"), "delayNow": _("od razu"),
+                   "hall": _("Sala: jak głosował każdy poseł"),
+                   "codes": {"Y": _("za"), "N": _("przeciw"), "A": _("wstrzymał się"), "X": _("nie głosował")},
+                   "rebels": _("Inaczej niż klub"), "rebelsKey": _("głos inny niż klubu"), "noRebels": _("nikt"),
+                   "mine": _("Twoi posłowie"), "mineKey": _("Twoi posłowie"), "noBallots": _("Nie udało się wczytać głosów imiennych."),
+                   "notify": _("Powiadomienia"), "notifySoon": _("Powiadomienia pojawią się później."),
+                   "ics": _("Kalendarz posiedzeń (.ics)"), "share": _("Grafika z wynikiem"),
+                   "replay": _("Ostatnie obrady: {day}"), "replaySub": _("Nagranie Sejmu z wynikami głosowań. Wybierz głosowanie, a nagranie przejdzie do jego chwili."),
+                   "replayPlay": _("Odtwórz nagranie"), "replayNone": _("Nagranie tego dnia nie jest dostępne w API Sejmu."),
+                   "replayNote": _("Wyniki z API Sejmu. Nagranie z serwerów Sejmu odtwarza się tylko z polskich adresów.")} | tojson | forceescape }}"></section>
 <script src="{{ site_root }}static/yt.js?v={{ static_version('yt.js') }}" defer></script>
 <script src="{{ site_root }}static/live.js?v={{ static_version('live.js') }}" defer></script>
 {% endif %}

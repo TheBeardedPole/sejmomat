@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_macros.html" import how, crumbs %}
 {% from "_macros.html" import club_link, club_names, club_logo %}
-{% from "_section_nav.html" import section_nav with context %}
+{% from "_tools.html" import tool_bar with context %}
 {# Co gdyby? (sejmomat/absences.py; the address stays gdyby-wszyscy-byli.html, links to it are out): votes the MPs who did not vote would have turned, the
    closest votes, and a simulator (static/gdyby.js) that loads any of them. #}
 {% set found = absences.found %}
@@ -11,52 +11,59 @@
 {% set close = absences.close %}
 {% block title %}{{ _("Co gdyby?") }}{% endblock %}
 {% block description %}{{ _("Głosowania, których wynik byłby inny, gdyby zagłosowali posłowie nieobecni albo obecni na sali, którzy nie głosowali.") }}{% endblock %}
+{% block head %}
+{#- ?ramka=1: the frame for other sites (static/tools.js), the result and the hall alone; set before the page is drawn #}
+<script>if(/[?&]ramka=1(&|$)/.test(location.search))document.documentElement.classList.add("tool-embed")</script>
+{% endblock %}
 {% block content %}
-{{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))], _("Co gdyby?")) }}
-<h1>{{ _("Co gdyby?") }}</h1>
-{{ section_nav("bills", "gdyby-wszyscy-byli.html") }}
+{{ tool_bar("gdyby", _("Sprawdź, jak blisko było głosowanie: dodaj nieobecnych albo zmień głos dowolnego posła, a wynik przeliczy się według większości wymaganej w tym głosowaniu."), ("undo", "clear", "share")) }}
+<h2 id="symulator">{{ _("Sprawdź sam") }}</h2>
+{% call how(_("Jak korzystać z symulatora?")) %}
+<ol>
+  <li>{{ _("Wybierz głosowanie z listy albo użyj linku „symuluj” przy głosowaniu w tabelach niżej.") }}</li>
+  <li>{{ _("Dodaj nieobecnych jednym przyciskiem: „Nieobecni głosują jak ich kluby” dodaje wszystkich, „Tylko nieobecni przegranej strony” tylko tych z klubów, które przegrały, a „Obecni na sali głosują jak kluby” posłów, którzy byli na sali i nie głosowali. Każdy z nich głosuje tak jak większość jego klubu.") }}</li>
+  <li>{{ _("Na sali każde miejsce to poseł: figura to jego głos, kolor to klub. Miejsce otwiera menu z czterema głosami. Pędzel ustawia ten sam głos na wszystkich miejscach, po których przeciągniesz. Nad salą możesz zaznaczyć cały klub albo frakcję i przestawić ją jednym przyciskiem.") }}</li>
+  <li>{{ _("Wynik liczy się na bieżąco: pasek prawdziwego głosowania nad paskiem Twojej sali, z kreską większości, i różnica według klubów. Każdą zmianę widać na liście pod przyciskami; „Cofnij” wycofuje ostatnią, „Przywróć wszystko” wraca do prawdziwych głosów.") }}</li>
+  <li>{{ _("Link do udostępnienia zawiera głosowanie i Twoje zmiany. Możesz też pobrać grafikę z salą, skopiować gotowe zdanie, przypis albo kod ramki na swoją stronę.") }}</li>
+</ol>
+<p>{{ _("Przy nazwisku w tabeli klubów: pogrubiony poseł ma zmieniony głos, kropka po nazwisku znaczy, że był na sali i nie głosował, a przekreślony nie mógł głosować (pomijamy go).") }}</p>
+{% endcall %}
+<div id="sim" data-site="{{ site_root }}" data-root="{{ root }}" data-clubs='{{ absences.clubNames | tojson }}'
+  data-factions='{{ absences.simFactions | tojson }}'
+  data-labels='{{ {"passed": _("przyjęto"), "failed": _("odrzucono"), "really": _("Naprawdę:"), "turned": _("Wynik odwrotny niż naprawdę"),
+     "short": _("Do zmiany wyniku brakuje głosów"), "changed": _("Zmienione głosy"), "moveAbsent": _("Nieobecni głosują jak ich kluby"),
+     "moveLosers": _("Tylko nieobecni przegranej strony"), "moveHall": _("Obecni na sali głosują jak kluby"), "reset": _("Przywróć"),
+     "club": _("Klub lub koło"), "Y": _("za"), "N": _("przeciw"), "A": _("wstrz."), "X": _("nie gł."), "indep": _("niezrzeszeni"),
+     "long": {"Y": _("za"), "N": _("przeciw"), "A": _("wstrzymał się"), "X": _("nie głosował")},
+     "loading": _("Wczytuję głosy…"), "failedLoad": _("Nie udało się wczytać głosów."),
+     "why": {"absent": _("nieobecny"), "hall": _("na sali, bez głosu"), "left": _("opuścił salę"), "cannot": _("nie mógł głosować")},
+     "wholeClub": _("Cały klub:"), "restoreClub": _("przywróć"), "faction": _("frakcja"),
+     "pickGroup": _("Zaznacz klub albo frakcję"), "close": _("Zamknij"), "sizes": {"label": _("Plan sali:"), "S": _("mały"), "M": _("średni"), "L": _("duży")}, "extraSeats": _("Głosowali, a nie zasiadają już w Sejmie:"),
+     "rules": {"SIMPLE_MAJORITY": _("większość zwykła"), "ABSOLUTE_MAJORITY": _("większość bezwzględna"), "STATUTORY_MAJORITY": _("większość ustawowa")}} | tojson }}'>
+  <label class="sim-pick">{{ _("Głosowanie") }} <select id="sim-vote"></select></label>
+  <div id="sim-out"><p class="muted">{{ _("Wczytuję głosy…") }}</p></div>
+</div>
+{#- the votes the simulator lists, each with its short name and what passing or failing means for it, in this language #}
+{%- set sim_votes = [] %}{% for v in absences.sim %}{% set _x = sim_votes.append(dict(v, short=v.topic | short_name(v.senate), words=[_(v.words[0]), _(v.words[1])])) %}{% endfor %}
+<script type="application/json" id="sim-data">{{ sim_votes | tojson }}</script>
+<script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
+<script src="{{ site_root }}static/chamber.js?v={{ static_version('chamber.js') }}" defer></script>
+<script src="{{ site_root }}static/tools.js?v={{ static_version('tools.js') }}" defer></script>
+<script src="{{ site_root }}static/gdyby.js?v={{ static_version('gdyby.js') }}" defer></script>
+
+<div class="tool-more">
+{#- the term in figures, under the simulator: the hall comes first (series ux/wybory/sejmomat-narzedzia-ux.json, step "plansza") #}
+<h2 id="kadencja">{{ _("Co gdyby w tej kadencji") }}</h2>
 <p>{{ _("W tej kadencji") }} {{ away | length }} {{ away | length | plural(_("głosowanie skończyłoby się"), _("głosowania skończyłyby się"), _("głosowań skończyłoby się")) }}
   {{ _("inaczej, gdyby zagłosowali wszyscy nieobecni posłowie, a") }} {{ losers | length }} {{ _("gdyby przyszli tylko nieobecni ze strony, która przegrała.") }}</p>
 {% call how(_("Jak liczymy?")) %}<p>{{ _("Sejm zapisuje każdy brak głosu jako nieobecność. Za obecnego na sali uznajemy posła, który głosował w ciągu 10 minut przed głosowaniem i w ciągu 10 minut po nim; nieobecnych dodajemy tak, jak głosował ich klub.") }} <a href="{{ root }}metodologia.html#co-gdyby">{{ _("Więcej w metodologii") }}</a></p>{% endcall %}
 
-<div class="grid">
+<div class="grid tool-stats">
   <div class="card stat"><b>{{ away | length }}</b>{{ _("głosowań przesądzonych przez nieobecnych") }}</div>
   <div class="card stat"><b>{{ losers | length }}</b>{{ _("głosowań przegranych przez własne nieobecności") }}</div>
   <div class="card stat"><b>{{ hall | length }}</b>{{ _("głosowań przesądzonych przez obecnych, którzy nie głosowali") }}</div>
   <div class="card stat"><b>{{ close | length }}</b>{{ _("głosowań, o których przesądziło kilku posłów") }}</div>
 </div>
-
-<h2 id="symulator">{{ _("Sprawdź sam") }}</h2>
-<p class="muted">{{ _("Sprawdź, jak blisko było każde z tych głosowań: dodaj nieobecnych albo zmień głos dowolnego posła, a wynik przeliczy się według większości wymaganej w tym głosowaniu.") }}</p>
-{% call how(_("Jak korzystać z symulatora?")) %}
-<ol>
-  <li>{{ _("Wybierz głosowanie z listy albo użyj linku „symuluj” przy głosowaniu w tabelach niżej.") }}</li>
-  <li>{{ _("Dodaj nieobecnych jednym przyciskiem: „Nieobecni głosują jak ich kluby” dodaje wszystkich, „Tylko nieobecni przegranej strony” tylko tych z klubów, które przegrały, a „Obecni na sali głosują jak kluby” posłów, którzy byli na sali i nie głosowali. Każdy z nich głosuje tak jak większość jego klubu.") }}</li>
-  <li>{{ _("Rozwiń klub, żeby zobaczyć jego posłów. Każdy poseł to przycisk: kolejne wybranie zmienia jego głos na za, przeciw, wstrzymał się, nie głosował.") }}</li>
-  <li>{{ _("Na planie sali każde miejsce to poseł w kolorze jego głosu. Miejsce podaje nazwisko posła i zmienia jego głos. Nad planem możesz zaznaczyć cały klub albo frakcję i przestawić ją jednym przyciskiem.") }}</li>
-  <li>{{ _("Wynik nad tabelą liczy się na bieżąco: obok zobaczysz prawdziwy wynik i ile głosów brakuje do zmiany. Liczby z plusem i minusem w tabeli to różnica względem prawdziwego głosowania. „Przywróć” wraca do prawdziwych głosów.") }}</li>
-</ol>
-<p>{{ _("Kolory: zielony za, czerwony przeciw, żółty wstrzymał się, szary nie głosował. Pogrubiony poseł ma zmieniony głos. Kropka po nazwisku: był na sali i nie głosował. Przekreślony: nie mógł głosować (pomijamy go).") }}</p>
-{% endcall %}
-<div id="sim" data-site="{{ site_root }}" data-root="{{ root }}" data-clubs='{{ absences.clubNames | tojson }}'
-  data-factions='{{ absences.simFactions | tojson }}'
-  data-labels='{{ {"passed": _("przyjęto"), "failed": _("odrzucono"), "really": _("naprawdę:"), "turned": _("wynik odwrotny niż naprawdę"),
-     "short": _("do zmiany wyniku brakuje głosów"), "changed": _("zmienione głosy"), "moveAbsent": _("Nieobecni głosują jak ich kluby"),
-     "moveLosers": _("Tylko nieobecni przegranej strony"), "moveHall": _("Obecni na sali głosują jak kluby"), "reset": _("Przywróć"),
-     "club": _("Klub / koło"), "Y": _("za"), "N": _("przeciw"), "A": _("wstrz."), "X": _("nie gł."), "indep": _("niezrzeszeni"),
-     "loading": _("Wczytuję głosy…"), "failedLoad": _("Nie udało się wczytać głosów."),
-     "why": {"absent": _("nieobecny"), "hall": _("na sali, bez głosu"), "left": _("opuścił salę"), "cannot": _("nie mógł głosować")},
-     "wholeClub": _("Cały klub:"), "restoreClub": _("przywróć"), "faction": _("frakcja"),
-     "pickGroup": _("Zaznacz klub albo frakcję"), "close": _("Zamknij"), "sizes": {"label": _("Plan sali:"), "S": _("mały"), "M": _("średni"), "L": _("duży")}, "extraSeats": _("Głosowali, a nie zasiadają już w Sejmie:"),
-     "chamberHint": _("Każde miejsce na planie zmienia głos swojego posła."),
-     "rules": {"SIMPLE_MAJORITY": _("większość zwykła"), "ABSOLUTE_MAJORITY": _("większość bezwzględna"), "STATUTORY_MAJORITY": _("większość ustawowa")}} | tojson }}'>
-  <label class="sim-pick">{{ _("Głosowanie") }} <select id="sim-vote"></select></label>
-  <div id="sim-out"><p class="muted">{{ _("Wczytuję głosy…") }}</p></div>
-</div>
-<script type="application/json" id="sim-data">{{ absences.sim | tojson }}</script>
-<script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
-<script src="{{ site_root }}static/chamber.js?v={{ static_version('chamber.js') }}" defer></script>
-<script src="{{ site_root }}static/gdyby.js?v={{ static_version('gdyby.js') }}" defer></script>
 
 <h2>{{ _("Najbliższe głosowania") }}</h2>
 <p class="muted">{{ _("Głosowania, które zmieniłoby najwyżej trzech posłów głosujących inaczej, albo nieobecni przegranej strony (lub prawie). Od najnowszych.") }}
@@ -158,4 +165,5 @@
   </tbody>
 </table></div>
 {% endif %}
+</div>
 {% endblock %}

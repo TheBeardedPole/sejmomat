@@ -172,6 +172,114 @@ it and where things stand. Keep it free of personal data.
   It uses the site job's checkout, so `sejmomat-site.timer` and `sejmomat-baza.timer` are never on together.
   Tests: `tests/test_baza.py`.
 
+## The new look (December 2026), in Polish
+
+Notes on the frontend made in a fork and merged as the official one. The screens were chosen in `/ux` series;
+`ux/wybory/…` and `ux/makiety/…` named here and in code comments are kept in that fork, not in this repository.
+
+### Wspólna rama nowego wyglądu (etap 2, grudzień 2026)
+
+- Tokeny „Błękit” (jasny i ciemny) na górze `static/style.css`; fonty Lato (interfejs, liczby) i Brygada 1918
+  (nagłówki, teksty prawne) z `static/fonts/` (licencje OFL obok), `@font-face` w `static/frame.css`.
+- Style Klasyczny i Neon usunięte (pliki, meta w `base.html`, menu „Wygląd”, wybór w oknie grafik).
+  `static/card.js` ma jeszcze martwą gałąź „neon” i jej fonty (ChakraPetch, JetBrainsMono): do sprzątnięcia.
+  Notatki upstreamu niżej o Klasycznym, Neonie i `sejmomat-style` są przez to nieaktualne.
+- Układy: `data-uklad` na `<html>` = `sala` (domyślny) | `dziennik` | `pulpit`, wybór w menu „Wygląd”
+  (`static/header.js`, localStorage `sejmomat-uklad`), ustawiany w `<head>` przed rysowaniem strony.
+  Regiony w `templates/base.html`: bloki `axis` (oś dziennika, lista pulpitu), `content`, `side` (kolumna sali,
+  margines dziennika); strona bez nich jest jedną kolumną. Reguły w `static/frame.css`. W pulpicie od 1180px
+  nagłówek jest szyną po lewej.
+- Nagłówek: jedna pozycja „Narzędzia” (grupy: Sprawdź, Symuluj, Zagraj, Udostępnij; Grafiki i Sejmdle już nie jako
+  osobne przyciski), miejsce „Twoi posłowie” (localStorage `sejmomat-moi-poslowie`: lista `{id, name, club}`,
+  zapisuje ją etap 3), szuflada poniżej 1180px (było 1600px). Telefon (do 640px): dolne zakładki
+  (`templates/_tabbar.html`: Sejm dziś, Głosowania, Posłowie, Szukaj, Więcej) i nazwa działu w nagłówku.
+- Stopka w czterech kolumnach z paskiem celu wsparcia (`static/app.js` z `static/wsparcie.json`); okienko
+  wsparcia nie wyskakuje już samo (zostało `#wesprzyj`), pigułka „Wesprzyj” usunięta; zgoda jednym zdaniem na
+  dole strony.
+- Komponenty (`templates/_frame.html`, import `with context`): `vote_figure` (koło za, krzyżyk przeciw, trójkąt
+  wstrzymał się, kropka nie głosował; w kolorze klubu), `figure_legend`, `result_bar` (pasek z kreską progu
+  z `majorityVotes` i zdaniem o większości; `mini=true` do list), `vote_table` (wąska kolumna klubu, potem
+  za / wstrzymało się / przeciw / nieobecni ze znakami). Filtr `short_name` (`sejmomat/short_names.py`: nasze
+  krótkie nazwy rodzajów głosowań, po angielsku zostaje temat z API). Sala: miejsca jako koła, opcja `figures`
+  w `SejmHall.draw` (`static/hall.js`). Wszystko naraz na stronie `wzornik.html` (noindex, poza mapą strony).
+
+- **Po krytyce UX z 24 grudnia 2026**: okno szukania otwiera kliknięcie, Enter albo
+  pierwsza litera w polu, nigdy sam fokus (oddany po zamknięciu otwierałby je od nowa). Pasek zgody pokazuje się sam tylko
+  na stronach z `[data-yt]` albo przy włączonej analityce, na telefonie nad dolnymi zakładkami. Legendy figur: za, przeciw,
+  wstrzymał się, nie głosował, w neutralnym kolorze; kreska paska wyniku ma podpis „próg głosów „za””. Poniżej 1000px
+  `static/votehall.js` przenosi salę do `[data-hall-slot]` (przed tabele). Lista posłów na telefonie: nazwisko, klub i jedna
+  miara (`#mp-measure`, `data-measure`; nowa kolumna wymaga dopisania w `static/frame.css` i `mps.html`). „Opuścili salę”
+  jest oznaczone jako nasze wyliczenie. Szukanie bez prawdziwego trafienia mówi „Nie ma wyników… Podobne zapisy”.
+
+- **WCAG 2.2 AA**: `tools/check_a11y.js` (axe-core w Chrome, strona każdego rodzaju i wszystkie gry: komputer, ciemny motyw, telefon, 320 px, rozwinięte zakładki i listy)
+  uruchamiany ręcznie na zbudowanej stronie; nie jest częścią workflow. Odnośnik w zdaniu
+  odróżnia grubość pisma, nie podkreślenie (decyzja usera): nowe miejsce z odnośnikiem w tekście dopisz do reguły na końcu
+  `static/frame.css`. `SM.el` ustawia klucze z myślnikiem (`aria-label`) jako atrybuty. Kafel „skuteczność” klubu nie podaje
+  miejsca w rankingu, bo skuteczność z natury faworyzuje większość rządzącą.
+
+- **Sejmplayer** (grudzień 2026, wybory `ux/wybory/sejmomat-sejmplayer-ux.json`): strona na dzień posiedzenia
+  `sejmplayer/<posiedzenie>-<data>.html` (`sejmomat/player.py`, `templates/sejmplayer.html`, `static/sejmplayer.js`, style
+  w sekcji „Sejmplayer” na końcu `static/style.css`), bez nagłówka i stopki strony, zawsze ciemna. Trzy kolumny: przebieg
+  debaty (sprawozdawca, stanowiska klubów, pytania i dyskusja, rząd), wideo z paskiem wystąpień, mówcą (jak głosował
+  w głosowaniu rozstrzygającym punkt, gwiazdka „Twoi posłowie”) i punktem z wynikiem, transkrypcja jako dziennik
+  (cała bieżąca wypowiedź podświetlona, „mniej więcej X z Y”, podążanie, szukanie, A−/A+ w `sejmomat-sejmplayer-pismo`,
+  cytat z linkiem do chwili). Adres: `?p=<punkt>` / `?n=<wypowiedź>` i `&t=<sekundy>` (`SM_LINKS.player`). Telefon:
+  wideo u góry i zakładki Tekst / Kontekst / Wystąpienia. Wejścia: przycisk „Sejmplayer” przy „Nagranie debaty”, ikonka
+  przy mówcy w „Porządku obrad”, „Obejrzyj debatę w Sejmplayerze” na stronie ustawy, „w Sejmplayerze” przy wystąpieniach.
+  Strony są poza mapą strony.
+  Runda 3 (24 XII 2026, `ux/wybory/sejmomat-sejmplayer-okno-ux.json`): dwie kolumny, lista wystąpień (zdjęcia, długość)
+  otwiera się nad transkrypcją z przycisku „Wystąpienia”; tytuł w pasku w dwóch liniach, bez strzałek; pod wideo
+  poprzedni i następny mówca, ±15 s, szybkość (`sejmomat-sejmplayer-tempo`); Punkt / Wynik / Druki w zakładkach; całość bez
+  przewijania (poniżej 880 px wysokości karta mówcy w dwóch liniach). Polubienia wypowiedzi (serce) tylko w
+  przeglądarce (`sejmomat-polubione`), z listą polubionych także z innych debat.
+  Runda 2 (24 XII 2026, `ux/wybory/sejmomat-sejmplayer-ux2.json`, po uwadze „nie ma takiego przycisku”): przy punkcie
+  kafelek „Oglądaj z tekstem” z paskiem wystąpień w kolorach klubów (`player.segments`, `pd.segments[n]`), obok mały
+  link „odtwórz tutaj” (odtwarzanie w stronie); w „Porządku obrad” nazwisko otwiera Sejmplayer od wypowiedzi, obok
+  „stenogram ↗”; w menu Posiedzenia wyróżnione „Oglądaj obrady z tekstem” → `sejmplayer/index.html` (przekierowanie na
+  ostatni dzień); na stronie ustawy „Oglądaj debatę z tekstem”. W odtwarzaczu: tytuł punktu otwiera listę punktów dnia,
+  strzałki ‹ ›, punkty zmieniają się w stronie (adres `?p=` za nimi), duży przycisk „Odtwórz debatę” z tym, od kogo
+  zacznie, a po końcu debaty karta z następnym punktem, który rusza sam po 8 s, chyba że „Zostań tutaj”.
+
+- **Obsługa głosem** (24 XII 2026): `static/voice.js` (`SM_VOICE`: czytanie, słuchanie, zgoda, panel, dźwięki),
+  `static/voice-words.js` (`SM_WORDS`: polecenia, krok Kompasu, odmiana nazwisk, numery; czyste funkcje, `tests/voice-words.test.js`).
+  Używają jej Kompas (`talk` w `static/kompas.js`) i okno szukania (`static/palette.js`). Zasady: mikrofon tylko po uruchomieniu przez
+  czytelnika i zgodzie (`sejmomat-glos`, wersja `CONSENT`, osobno dla szukania i Kompasu, bo odpowiedzi zdradzają poglądy); strona nie słucha,
+  gdy mówi; niepewne rozpoznanie = pytanie, nigdy zapis; zapisaną odpowiedź zmienia dopiero „zmień”; głosy klubów dopiero po
+  odpowiedzi; szukanie otwiera stronę dopiero po „tak”. Uruchamianie bez celowania: „Obsługa głosem” zaraz po „Przejdź do treści”
+  i Ctrl+Shift+Enter. Fokus zostaje na przycisku panelu, a `role=status` mówi tylko wtedy, gdy strona nie czyta na głos (bez dublowania
+  z czytnikiem ekranu). Rozpoznawanie na urządzeniu ma pierwszeństwo (`SpeechRecognition.available/install`, `processLocally`): Chrome
+  na komputerze od 139 (polski jest na liście), Firefox na komputerze od 160 tylko tak (polski niepotwierdzony, pytamy przeglądarkę); Safari i Chrome
+  na Androidzie nie mają tego API, nagranie może iść do dostawcy. Gdy zgoda dotyczy tylko urządzenia, nie używamy głosów
+  czytających przez internet. Sprawdzenie z podstawionym rozpoznawaniem: `NODE_PATH=… node tools/check_voice.js site`; prawdziwego
+  mikrofonu nie sprawdza nic.
+
+### Profil posła, runda 2 (24 grudnia 2026; seria `ux/wybory/sejmomat-posel2-ux.json`, makieta `ux/makiety/posel2/`)
+
+- `templates/mp.html`: zdanie i jedna linia faktów w nagłówku (`.mp-line`), jedna karta czterech liczb (`.mp-strip`,
+  mediany słowami), akcje jako okrągłe ikony (`.mp-icons`, makra `follow(icon=true)`, `cite(icon=true)`), przewijany
+  pasek zakładek, aktywność w dwóch kolumnach, pasek na posiedzenie (figury po rozwinięciu), szara sala z kartą
+  „Posłowie z okręgu”, mała sala pod liczbami na telefonie.
+- Szukanie „Jak głosowała…” (`static/mpsearch.js`): pole szuka tylko wśród głosowań istotnych (definicja jak w zestawie
+  Kompasu „Dla bezrobotnych”), pięć filtrów (wszystkie, wbrew klubowi, opuszczone, przeciw, wstrzymała się) po wszystkich.
+  Dane: wspólny indeks głosowań i plik na posła (ciąg kodów w kolejności indeksu), ładowane po kliknięciu w pole.
+- Zrzut z makiety nie obejmował telefonu (podgląd martwy w kroku „Telefon”); wybór „mała sala po liczbach” oparty na opisie.
+
+- **Harmonogram obrad** (grudzień 2026, wybory `ux/wybory/sejmomat-harmonogram-ux.json`, makieta `ux/makiety/harmonogram/`):
+  `harmonogram-obrad.html` to jedna lista dzień po dniu (`sejmomat/plan.py`, `templates/timetable.html`,
+  `static/plan.js`, testy `tests/test_plan.py`, `tests/plan.test.js`). Wiersze godzin łączy z punktami porządku po
+  **numerach druków**, nigdy po numerze punktu (numery planu to numery końcowego porządku, a API wcześniej podaje
+  planowany: stara strona przypisywała godziny cudzym punktom). Bez planu godzin strona pokazuje listy porządku bez godzin
+  i zdanie Marszałka o kolejności z API. Wiersz to jedna linia (rodzaj, krótka nazwa, kto wniósł projekt, nigdy klub),
+  rozwija się do pełnego tytułu, zdania AI i akcji. Przeglądarka dokłada głosowania z API Sejmu w dni posiedzenia
+  (liczba, godziny, pasek wyniku ostatniego głosowania punktu; blok głosowań: początek i opóźnienie od 10 minut),
+  „teraz wg planu”, tematy czytelnika, filtry, zwijanie minionych dni, zakładki dni na telefonie. Kalendarz
+  `kalendarz/harmonogram.ics` (godziny punktów, przed planem same dni) i kanał `kanal/harmonogram.xml` (nowy wpis przy
+  każdej zmianie planu, guid z odciskiem planu). Stary `progress.js` i `_plan_progress` usunięte.
+  Własny odtwarzacz (0.4.14): wideo bez kontrolek przeglądarki, pasek w kolorach klubów jest jedynym paskiem czasu
+  (przeciąganie; dymek z chwilą, mówcą, klubem i rolą), czas, dźwięk, napisy (CC), pełny ekran całego `.spx-player`
+  (pasek i przyciski chowają się po 3 s odtwarzania; na iPhonie zamiast pełnego ekranu odtwarzacz przykrywa okno).
+  Klawisze: spacja/K, ← → 5 s, F, M, C.
+
 ## Writing copy for the site
 
 From the content audit of 28 October 2026 (Clear Writing): keep what a reader sees at once short.

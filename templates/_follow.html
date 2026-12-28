@@ -1,0 +1,72 @@
+{# The page's actions (December 2026 series: "Obserwuj", "Cytuj", "Osadź"), a row of small buttons each opening a
+   panel: feeds and calendars the build writes (sejmomat/feeds.py: kanal/*.xml, kalendarz/*.ics), a ready citation
+   and the page's address, the code to embed the page. Copy buttons: static/actions.js. Import with context.
+   Usage: {% call actions() %}{{ follow(rss=…, ics=…) }}{{ cite(text, url) }}{% endcall %} #}
+
+{#- a row of action buttons; the caller puts follow / cite / embed / plain links in it #}
+{% macro actions(cls="") -%}
+<div class="pg-actions{% if cls %} {{ cls }}{% endif %}">{{ caller() }}</div>
+<script src="{{ site_root }}static/actions.js?v={{ static_version('actions.js') }}" defer></script>
+{%- endmacro %}
+
+{#- the address of a file the build writes, for a feed reader or a calendar: absolute when the site knows its address #}
+{% macro _abs(rel) %}{{ SITE_URL ~ rel if SITE_URL else site_root ~ rel }}{% endmacro %}
+
+{#- what "Obserwuj" offers: the RSS feed and the calendar (.ics), each a link to open and an address to copy into a reader #}
+{% macro follow_body(rss=none, ics=none, rss_label=none, ics_label=none) -%}
+    {%- if rss %}
+    <p><b>{{ rss_label or _("Kanał RSS") }}</b>: {{ _("nowe wpisy w czytniku kanałów, bez konta.") }}</p>
+    <p class="pg-copy"><input type="text" readonly value="{{ _abs(rss) }}" aria-label="{{ _('Adres kanału RSS') }}">
+      <button type="button" class="pg-copy-btn" data-copy>{{ _("Kopiuj") }}</button> <a href="{{ site_root }}{{ rss }}">{{ _("Otwórz") }}</a></p>
+    {%- endif %}
+    {%- if ics %}
+    <p><b>{{ ics_label or _("Kalendarz") }}</b>: {{ _("plik .ics do dodania w kalendarzu; po zapisaniu adresu kalendarz sam pobiera zmiany.") }}</p>
+    <p class="pg-copy"><input type="text" readonly value="{{ _abs(ics) }}" aria-label="{{ _('Adres kalendarza') }}">
+      <button type="button" class="pg-copy-btn" data-copy>{{ _("Kopiuj") }}</button> <a href="{{ site_root }}{{ ics }}" download>{{ _("Pobierz") }}</a></p>
+    {%- endif %}
+{%- endmacro %}
+
+{#- "Obserwuj": the same in a button's panel #}
+{% macro follow(rss=none, ics=none, rss_label=none, ics_label=none, icon=false) -%}
+<details class="pg-act">
+  {%- if icon %}
+  <summary title="{{ _('Obserwuj') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8"/><circle cx="6" cy="18" r="1.4"/></svg><span class="icon-label">{{ _("Obserwuj") }}</span></summary>
+  {%- else %}
+  <summary>{{ _("Obserwuj") }}</summary>
+  {%- endif %}
+  <div class="pg-act-panel">
+    {{ follow_body(rss, ics, rss_label, ics_label) }}
+  </div>
+</details>
+{%- endmacro %}
+
+{#- "Cytuj": a citation ready to paste and the page's lasting address #}
+{% macro cite(text, url, icon=false) -%}
+<details class="pg-act">
+  {%- if icon %}
+  <summary title="{{ _('Cytuj') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h5v6H5zM14 6h5v6h-5zM7 12l-1 5M16 12l-1 5"/></svg><span class="icon-label">{{ _("Cytuj") }}</span></summary>
+  {%- else %}
+  <summary>{{ _("Cytuj") }}</summary>
+  {%- endif %}
+  <div class="pg-act-panel">
+    <p class="pg-copy pg-copy-text"><textarea readonly rows="3" aria-label="{{ _('Przypis') }}">{{ text }}</textarea>
+      <button type="button" class="pg-copy-btn" data-copy>{{ _("Kopiuj przypis") }}</button></p>
+    <p class="pg-copy"><input type="text" readonly value="{{ url }}" aria-label="{{ _('Stały link') }}">
+      <button type="button" class="pg-copy-btn" data-copy>{{ _("Kopiuj link") }}</button></p>
+  </div>
+</details>
+{%- endmacro %}
+
+{#- "Osadź": the code of a frame showing the page, for a blog or an article. url and title are escaped twice: once for
+   the iframe's attributes in the copied code (quotes included), once for the textarea that shows that code #}
+{% macro embed(url, title, height=640, preview=none) -%}
+<details class="pg-act">
+  <summary>{{ _("Osadź") }}</summary>
+  <div class="pg-act-panel">
+    <p>{{ _("Kod do wklejenia na stronie: ramka z tą stroną Sejmomatu.") }}</p>
+    <p class="pg-copy pg-copy-text"><textarea readonly rows="3" aria-label="{{ _('Kod do osadzenia') }}">&lt;iframe src="{{ url | string | forceescape | forceescape }}" title="{{ title | string | forceescape | forceescape }}" width="100%" height="{{ height | int }}" style="border:0" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
+      <button type="button" class="pg-copy-btn" data-copy>{{ _("Kopiuj kod") }}</button></p>
+    {%- if preview %}<p><a href="{{ preview }}">{{ _("Zobacz podgląd") }}</a></p>{% endif %}
+  </div>
+</details>
+{%- endmacro %}

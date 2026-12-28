@@ -483,6 +483,70 @@ if (typeof document !== "undefined") (() => {
     setInterval(() => document.visibilityState === "visible" && check(), 2 * 60 * 1000);
   }
 
+  // ---- the next sitting: how far off (templates/index.html data-countdown), by Warsaw's date
+  document.querySelectorAll("[data-countdown]").forEach((n) => {
+    const node = /** @type {HTMLElement} */ (n);
+    const T = JSON.parse(node.dataset.labels || "{}");
+    const days = daysBetween(warsawNow().slice(0, 10), node.dataset.countdown || "");
+    node.textContent = days < 0 || !T.days ? "" : `(${days === 0 ? T.today : days === 1 ? T.tomorrow : pluralN(days, T.days)})`;
+  });
+
+  /** the reader's MPs, as many as are kept: [{id, name, club, d?}] */
+  const readMyMps = () => {
+    try {
+      const list = JSON.parse(localStorage.getItem("sejmomat-moi-poslowie") || "[]");
+      return Array.isArray(list) ? list.filter((m) => m && Number.isInteger(m.id) && typeof m.name === "string") : [];
+    } catch { return []; }
+  };
+  const MINE_LABELS = 6;   // more of the reader's MPs than this: rings on the plan without surnames
+  // ---- the reader's MPs (localStorage "sejmomat-moi-poslowie": pinned in the header, or a whole constituency's from
+  // static/district.js, any number; the event "sejmomat-my-mps" after each change): how each voted in the latest
+  // sitting's last votes on a whole law, a figure for the vote in the club's colour (dane/glosy/<sitting>.json)
+  const mineBox = /** @type {HTMLElement | null} */ (document.querySelector("[data-my-votes]"));
+  const renderMine = () => {
+    if (!mineBox) return;
+    const pins = readMyMps();
+    mineBox.querySelectorAll(".mine-head, .mine-c").forEach((n) => n.remove());
+    mineBox.hidden = true;
+    const root = mineBox.dataset.root || "";
+    const T = JSON.parse(mineBox.dataset.labels || "{}");
+    const LABEL = { Y: gettext("za"), N: gettext("przeciw"), A: gettext("wstrzymał się"), X: gettext("nie głosował") };
+    if (pins.length) SM.json(mineBox.dataset.src).then((byVote) => {
+      const initials = (name) => name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+      // the club each pinned MP voted with, from the newest vote that has them
+      const where = (ballots, id) => {
+        for (const [club, groups] of Object.entries(ballots || {})) {
+          for (const [code, ids] of Object.entries(groups)) if (ids.includes(id)) return [club, code];
+        }
+        return null;
+      };
+      const grid = mineBox.querySelector(".mine-grid");
+      grid.style.setProperty("--mine-n", String(pins.length));
+      const clubOf = {};
+      grid.querySelectorAll("[data-vote]").forEach((row) => {
+        const ballots = byVote[row.dataset.vote];
+        row.append(...pins.map((m) => {
+          const got = where(ballots, m.id);
+          if (got) clubOf[m.id] ??= got[0];
+          const fig = got ? el("i", { className: `vfig ${got[1]}`, role: "img", ariaLabel: `${m.name}: ${LABEL[got[1]] || got[1]}` }) : null;
+          if (fig) fig.style.setProperty("--kc", SM_CLUBS.colourVar(got[0]));
+          return el("span", { className: "mine-c", role: "cell" }, fig || el("span", { className: "muted", title: T.none, textContent: "·" }));
+        }));
+      });
+      const head = el("div", { className: "mine-row mine-head", role: "row" }, el("span", { role: "columnheader" }),
+        pins.map((m) => {
+          const a = el("a", { className: "my-mp", href: `${root}posel/${m.id}.html`, title: m.name, role: "columnheader", textContent: initials(m.name) });
+          a.style.setProperty("--kc", SM_CLUBS.colourVar(clubOf[m.id] || m.club || ""));
+          return a;
+        }));
+      grid.prepend(head);
+      mineBox.hidden = false;
+      document.dispatchEvent(new Event("sejmomat:home-place"));
+    }).catch(() => {});
+  };
+  renderMine();
+  addEventListener("sejmomat-my-mps", renderMine);
+
   // ---- interests
   const home = document.getElementById("dla-ciebie");
   if (!home) return;
@@ -501,6 +565,11 @@ if (typeof document !== "undefined") (() => {
   }).then((json) => (data = json)).catch((e) => { loading = null; throw e; });
   const names = JSON.parse(home.dataset.interests);   // [{id, pl, en}], in the page so the form needs no request
   const nameOf = (id) => (names.find((i) => i.id === id) || {})[LANG] || id;
+  // wydarzenia.html?tematy=… and poslowie-dla-ciebie.html?tematy=… (static/topics.js): the topics a link carries,
+  // shown without being saved until the reader chooses to follow them
+  const TOPICS = window.SM_TOPICS;
+  const linked = PAGE !== "home" && TOPICS ? TOPICS.topicsFromUrl(location.search, names.map((i) => i.id)) : null;
+  if (linked && linked.join() !== (state?.ids || []).join()) state = { ids: linked, link: true };
   const href = (url) => (/^https?:/.test(url) ? url : `${ROOT}${url}`);
   const listOf = (ids) => ids.map(nameOf).join(", ");
   const sittingN = (n) => (LANG === "en" ? `Sitting ${n}` : `${n}. posiedzenie`);
@@ -527,7 +596,7 @@ if (typeof document !== "undefined") (() => {
       if (!document.getElementById("ankieta")) showForm([]);
       const form = document.getElementById("ankieta");
       form.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-      focusSoon(form.querySelector(".toggle-chip"));
+      focusSoon(form.querySelector(".tpick-box"));
     });
     return section(id, title, el("div", { className: "placeholder" }, el("p", { textContent: text }), a));
   };
@@ -546,22 +615,28 @@ if (typeof document !== "undefined") (() => {
       save.disabled = n === 0;
       count.textContent = n === 0 ? L.count0 : n === 1 ? L.count1 : pluralN(n, ["", L.countFew, L.countMany]);
     };
+    // a row per dział: a box, its name, three of its bills' topics as examples, and how many events there were
+    // lately, so the reader sees what each holds and whether anything happens there
+    const moves = {};
     const chips = names.map((i) => {
-      const b = el("button", { type: "button", className: "toggle-chip" }, el("span", { textContent: i[LANG] }));
-      b.setAttribute("aria-pressed", String(picked.has(i.id)));
-      b.addEventListener("click", () => {
-        if (picked.has(i.id)) picked.delete(i.id);
-        else picked.add(i.id);
-        b.setAttribute("aria-pressed", String(picked.has(i.id)));
+      const box = el("input", { type: "checkbox", className: "tpick-box", checked: picked.has(i.id) });
+      box.addEventListener("change", () => {
+        if (box.checked) picked.add(i.id);
+        else picked.delete(i.id);
         update();
       });
-      return b;
+      // the events of the last days, counted by the build (sejmomat/interests.py overview)
+      if (typeof i.n === "number") moves[i.id] = el("span", { className: "tpick-n", textContent: pluralN(i.n, L.pickMoves).replace("{d}", i.d) });
+      return el("label", { className: "tpick" }, box, el("span", { className: "tpick-name", textContent: i[LANG] }),
+        i.ex?.length ? el("span", { className: "tpick-ex", lang: "pl", textContent: `${L.examples}: ${i.ex.join(", ")}` }) : null,
+        moves[i.id]);
     });
+
     const skip = el("button", { type: "button", className: "lnk", textContent: editing ? L.cancel : L.skip });
     const form = el("section", { className: "card interests-form", id: "ankieta" },
       el("h2", { id: "ankieta-h", textContent: L.askTitle }),
       el("p", { textContent: L.askText }),
-      el("fieldset", {}, el("legend", { textContent: L.askHint }), el("div", { className: "interest-chips" }, chips)),
+      el("fieldset", {}, el("legend", { textContent: L.askHint }), el("div", { className: "interest-chips tpicks" }, chips)),
       el("p", { className: "interests-actions" }, save, skip, count),
       el("p", { className: "muted small", textContent: L.privacy }));
     form.setAttribute("aria-labelledby", "ankieta-h");
@@ -576,10 +651,29 @@ if (typeof document !== "undefined") (() => {
       show({ focus: true });
     });
     update();
-    home.replaceChildren(form, ...(editing ? [] : [...(PAGE === "home" ? [hallBox()] : []), ...placeholders()]));
+    home.replaceChildren(form, ...(editing || PAGE === "home" ? [] : placeholders()));
     home.hidden = false;
-    if (focus) focusSoon(chips[0]);
+    if (PAGE === "home") placeHall();
+    if (focus) focusSoon(form.querySelector(".tpick-box"));
   }
+
+  // the first visit on the home page: the survey as one line (series sejmomat-glowna-ux "pasek"), unfolding into the
+  // form on "Wybierz tematy"; the × says "not now" as "Pomiń na razie" does
+  const invite = () => {
+    const pick = el("button", { type: "button", className: "btn", textContent: L.pick });
+    pick.addEventListener("click", () => showForm([]));
+    const close = el("button", { type: "button", className: "icon-btn invite-close", ariaLabel: L.skip, title: L.skip }, svg(ICON.close, 18));
+    close.addEventListener("click", () => {
+      state = writeInterests(localStorage, skipInterests(today));
+      show({ focus: true });
+    });
+    const bar = el("div", { className: "card interests-invite" },
+      el("p", {}, el("strong", { textContent: L.askTitle }), " ", el("span", { className: "muted", textContent: L.askShort })),
+      pick, close);
+    home.replaceChildren(bar);
+    home.hidden = false;
+    placeHall();
+  };
 
   const reminder = () => {
     const yes = el("button", { type: "button", className: "btn", textContent: L.remindYes });
@@ -708,13 +802,20 @@ if (typeof document !== "undefined") (() => {
         el("div", {}, el("p", {}, el("strong", { textContent: L.savedTitle })),
           el("p", { className: "muted", textContent: `${L.following}: ${listOf(state.ids)}` })),
         editButton("btn2"));
+    } else if (state.link) {
+      const keep = el("button", { type: "button", className: "btn2", textContent: L.linkFollow });
+      keep.addEventListener("click", () => {
+        state = writeInterests(localStorage, saveInterests(state.ids, today));
+        show({ saved: true });
+      });
+      note = el("div", { className: "following" }, el("span", { textContent: `${L.linked}:` }), topicTags(state.ids), keep);
     } else {
       note = el("div", { className: "following" }, el("span", { textContent: `${L.following}:` }),
         topicTags(state.ids), editIcon());
     }
     parts.push(note);
-    // the seating plan first, where the reader lands (the home page only)
-    if (PAGE === "home") parts.push(hallBox());
+    // the seating plan (the home page only), in its own place on the page
+    if (PAGE === "home") placeHall();
     const lead = el("div", { className: "home-lead" }, el("h2", { id: "wazne-dla-ciebie", textContent: L.forYou }),
       el("p", { textContent: L.forYouText }));
     const top = el("section", {}, lead);
@@ -734,11 +835,16 @@ if (typeof document !== "undefined") (() => {
     const mine = eventsFor(data.events, state.ids);
     if (PAGE === "mps") {
       top.remove();
-      home.append(...mpsAll());
+      if (TOPICS) TOPICS.mps({ home, data, ids: state.ids, L, ROOT, nameOf, pools: mpPools(data, state.ids), sala: loadSala() });
+      else home.append(...mpsAll());
       return;
     }
     if (PAGE === "feed") {
       top.remove();
+      if (TOPICS && mine.length) {
+        TOPICS.feed({ home, data, events: mine, ids: state.ids, L, href, nameOf, sittingN, when: (d) => formatWhen(d, LANG, true) });
+        return;
+      }
       if (!mine.length) {
         home.append(el("p", { textContent: L.empty }), el("p", {}, editButton()));
         return;
@@ -830,16 +936,25 @@ if (typeof document !== "undefined") (() => {
     } catch { return { open: true }; }
   };
   const saveSala = (x) => { try { localStorage.setItem(SALA_KEY, JSON.stringify(x)); } catch { /* lasts for this page */ } };
-  const hallBox = () => {
-    const box = el("div", { className: "sala" });
-    loadSala().then((plan) => { if (plan) drawHall(box, plan); else box.remove(); });
-    return box;
+  // the hall's own place on the home page (templates/index.html data-home-hall), drawn again when the topics change
+  const hallHost = document.querySelector("[data-home-hall]");
+  const placeHall = () => {
+    if (!hallHost) return;
+    loadSala().then((plan) => {
+      if (!plan) return;
+      const box = el("div", { className: "sala" });
+      drawHall(box, plan);
+      hallHost.replaceChildren(box);
+    });
   };
+  addEventListener("sejmomat-my-mps", () => { if (PAGE === "home") placeHall(); });
   const iconSvg = svg;   // the icon helper, by a name the plan's own svg does not hide
   const fold = SM.fold;
   const drawHall = (box, plan) => {
     const mine = state?.ids?.length ? state.ids : [];
     const on = new Set(mine);
+    // the reader's MPs (pinned, or their constituency's), marked on the plan whatever the view
+    const pinnedMps = readMyMps();
     const fmtPct = (x) => `${(x * 100).toFixed(1).replace(".", LANG === "pl" ? "," : ".")}%`;
     // [id, tab label, the MP's figure (index in plan.mps), how to show it]
     const VIEWS = [
@@ -979,6 +1094,7 @@ if (typeof document !== "undefined") (() => {
           : el("span", { className: "sala-key" }, L.salaLess,
             ...[1, 2, 3, 4, 5].map((k) => el("span", { className: `sala-sw q q${k}` })), L.salaMore));
       }
+      if (pinnedMps.length) legend.append(el("span", { className: "sala-key" }, el("span", { className: "sala-sw sala-sw-mine" }), L.salaMine));
       legend.append(el("span", { className: "sala-src", textContent: L.salaSource }));
       tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.view === view)));
       search.dispatchEvent(new Event("input"));
@@ -989,22 +1105,35 @@ if (typeof document !== "undefined") (() => {
       paint();
     };
 
-    // the views as tabs, with arrows to go round them
+    // the views as tabs in three groups (series sejmomat-glowna-ux "grupy"): politics, work, who they are; the
+    // reader's topics before them when chosen; arrow keys go round all of them
+    const GROUPS = [
+      [L.salaGroupYou, ["topics"]],
+      [L.salaGroupPolitics, ["clubs", "rebels", "terms"]],
+      [L.salaGroupWork, ["turnout", "speeches", "questions"]],
+      [L.salaGroupWho, ["professions", "education", "age"]],
+    ];
     const tabs = VIEWS.map(([id, label]) => {
       const t = el("button", { type: "button", className: "sala-tab", role: "tab", textContent: label });
       t.dataset.view = id;
       t.addEventListener("click", () => setView(id));
+      t.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const i = VIEWS.findIndex((x) => x[0] === view);
+        setView(VIEWS[(i + d + VIEWS.length) % VIEWS.length][0]);
+        tabs.find((x) => x.dataset.view === view)?.focus();
+      });
       return t;
     });
-    const turn = (d) => {
-      const i = VIEWS.findIndex((x) => x[0] === view);
-      setView(VIEWS[(i + d + VIEWS.length) % VIEWS.length][0]);
-    };
-    const prev = el("button", { type: "button", className: "icon-btn sala-cycle", ariaLabel: L.prev, title: L.prev }, iconSvg(ICON.left, 18));
-    const next = el("button", { type: "button", className: "icon-btn sala-cycle", ariaLabel: L.next, title: L.next }, iconSvg(ICON.right, 18));
-    prev.addEventListener("click", () => turn(-1));
-    next.addEventListener("click", () => turn(1));
-    const tabRow = el("div", { className: "sala-tabs", role: "tablist", ariaLabel: L.salaViews }, prev, el("div", { className: "sala-tab-list" }, tabs), next);
+    const tabOf = (id) => tabs.find((t) => t.dataset.view === id);
+    const tabRow = el("div", { className: "sala-tabs sala-groups", role: "tablist", ariaLabel: L.salaViews },
+      GROUPS.map(([head, ids]) => {
+        const mine = ids.map(tabOf).filter(Boolean);
+        return mine.length ? el("div", { className: "sala-group" }, el("span", { className: "sala-gh", ariaHidden: "true", textContent: head }),
+          el("div", { className: "sala-tab-list" }, mine)) : null;
+      }));
 
     // the education view's switches: level, degree, field of study
     const eduRow = el("div", { className: "sala-chips" });
@@ -1154,6 +1283,21 @@ if (typeof document !== "undefined") (() => {
     document.addEventListener("click", (e) => { if (pinned && !wrap.contains(e.target) && !search.contains(e.target)) unpin(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pinned) unpin(); });
 
+    // the reader's MPs: a ring, and their surname while there are few enough to read
+    for (const m of pinnedMps) {
+      const r = rects.find((x) => Number(x.dataset.mp) === m.id);
+      if (!r) continue;
+      r.classList.add("mine");
+      const ring = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      const cx = Number(r.getAttribute("x")) + Number(r.getAttribute("width")) / 2, cy = Number(r.getAttribute("y")) + Number(r.getAttribute("height")) / 2;
+      ring.setAttribute("cx", String(cx)); ring.setAttribute("cy", String(cy)); ring.setAttribute("r", "10.5");
+      ring.setAttribute("class", "sala-mine-ring");
+      const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      t.setAttribute("x", String(cx)); t.setAttribute("y", String(cy - 14)); t.setAttribute("class", "sala-mine-label");
+      t.textContent = m.name.split(/\s+/).pop() || m.name;
+      svg.append(ring);
+      if (pinnedMps.length <= MINE_LABELS) svg.append(t);
+    }
     const wrap = el("div", { className: "sala-wrap" }, svg, tip);
     const body = el("div", { className: "sala-body", id: "sala-body" }, tabRow,
       el("div", { className: "sala-head" }, chipsRow, eduRow, count),
@@ -1224,14 +1368,16 @@ if (typeof document !== "undefined") (() => {
     const b = el("button", { type: "button", className: "btn2", textContent: L.pick });
     b.addEventListener("click", () => showForm([]));
     const note = el("div", { className: "card interests-note skipped" }, el("p", { textContent: L.skippedText }), b);
-    home.replaceChildren(note, ...(PAGE === "home" ? [hallBox()] : []), ...placeholders());
+    home.replaceChildren(note, ...(PAGE === "home" ? [] : placeholders()));
     home.hidden = false;
+    if (PAGE === "home") placeHall();
     if (focus) focusSoon(note);
   };
 
   function show({ saved = false, focus = false } = {}) {
     if (state?.ids?.length) personal({ saved, focus });
     else if (state?.skipped) skipped(focus);
+    else if (PAGE === "home") invite();
     else showForm([], false);
   }
   show();

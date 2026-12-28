@@ -1,27 +1,76 @@
 {% extends "base.html" %}
-{% from "_macros.html" import how, nil %}
-{% from "_macros.html" import club_link, club_names, club_logo %}
+{# The overview of interpellations and written questions (December 2026 series ux/wybory/sejmomat-interpelacje-ux.json):
+   what became of all the questions as one bar, the recipients each with the same bar, the clubs per MP and year,
+   the hall shaded by each MP's questions (block side), the MPs who ask most. The list of every question with
+   filters is interpelacje-lista.html. #}
+{% from "_macros.html" import how, nil, club_link, crumbs %}
 {% from "_section_nav.html" import section_nav with context %}
-{% from "_macros.html" import crumbs %}
+{% from "_questions.html" import fate_bar, fate_legend with context %}
+{% from "_follow.html" import actions, follow with context %}
 {% set Q = questions_summary %}
 {% block title %}{{ _("Interpelacje i zapytania poselskie") }}{% endblock %}
 {% block description %}{{ _("Interpelacje i zapytania poselskie w tej kadencji: kto pyta najczęściej i jak szybko odpowiadają ministrowie.") }}{% endblock %}
+{% block head %}<link rel="alternate" type="application/rss+xml" title="{{ _('Interpelacje i zapytania') }}" href="{{ site_root }}kanal/pytania.xml">{% endblock %}
+{% block side %}
+<section class="q-hall-box" aria-labelledby="q-hall-h">
+  <h2 id="q-hall-h">{{ _("Pytający na sali") }}</h2>
+  <p class="muted">{{ _("Miejsce każdego posła w odcieniu według liczby jego interpelacji i zapytań, ta sama skala dla wszystkich klubów.") }}</p>
+  <div class="q-hall" data-q-hall data-plan="{{ site_root }}dane/sala.json" data-counts='{{ Q.hall | tojson }}' data-steps='{{ Q.steps | tojson }}'
+    data-label="{{ _('Sala obrad: liczba pytań każdego posła') }}" data-root="{{ root }}" data-unit='{{ [_("pytanie"), _("pytania"), _("pytań")] | tojson }}'></div>
+  <ul class="q-hall-legend">
+    {%- set s = Q.steps %}
+    <li><i class="qh-0"></i>{{ _("bez pytań") }}</li>
+    <li><i class="qh-1"></i>1–{{ s[1] }}</li>
+    <li><i class="qh-2"></i>{{ s[1] + 1 }}–{{ s[2] }}</li>
+    <li><i class="qh-3"></i>{{ s[2] + 1 }}–{{ s[3] }}</li>
+    <li><i class="qh-4"></i>{{ _("ponad") }} {{ s[3] }}</li>
+  </ul>
+</section>
+<script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
+<script src="{{ site_root }}static/questions-hall.js?v={{ static_version('questions-hall.js') }}" defer></script>
+{% endblock %}
 {% block content %}
 {{ crumbs(root, [], _("Interpelacje")) }}
 <h1>{{ _("Interpelacje i zapytania poselskie") }}</h1>
 {{ section_nav("mps", "interpelacje.html") }}
 <p class="tagline">{{ _("Pytania posłów do rządu i to, jak szybko ministrowie na nie odpowiadają. Na odpowiedź mają") }} {{ Q.deadline }} {{ _("dni.") }}</p>
-<div class="grid">
-  <div class="card stat"><b>{{ Q.int }}</b>{{ _("interpelacji") }}</div>
-  <div class="card stat"><b>{{ Q.zap }}</b>{{ _("zapytań poselskich") }}</div>
+{% call actions() %}{{ follow(rss="kanal/pytania.xml", rss_label=_("Kanał RSS nowych pytań i odpowiedzi")) }}<a href="{{ root }}interpelacje-lista.html">{{ _("Wszystkie pytania z filtrami") }} →</a>{% endcall %}
+
+<section class="q-top" aria-labelledby="q-fate-h">
+<h2 id="q-fate-h">{{ _("Co się stało z pytaniami") }}</h2>
+{%- set ontime = Q.states[0][1] %}
+<p>{{ Q.total | num }} {{ Q.total | plural(_("pytanie"), _("pytania"), _("pytań")) }} {{ _("w tej kadencji") }}; {{ _("odpowiedź w terminie dostało") }} {{ (ontime / Q.total) | pct if Q.total else "—" }}.</p>
+{{ fate_bar(Q.states, cls="big") }}
+{% call how(_("Jak liczymy?")) %}<p>{{ _("Każde pytanie ma jeden stan. Termin to 21 dni od wysłania pytania do adresata; „po terminie” podaje Sejm przy każdej odpowiedzi. Przedłużenie terminu nie jest odpowiedzią, a nowego terminu dane Sejmu nie podają.") }} <a href="{{ root }}metodologia.html#interpelacje">{{ _("Więcej w metodologii") }}</a></p>{% endcall %}
+<div class="grid q-tiles">
+  <div class="card stat"><b>{{ Q.int | num }}</b>{{ _("interpelacji") }}</div>
+  <div class="card stat"><b>{{ Q.zap | num }}</b>{{ _("zapytań poselskich") }}</div>
   <div class="card stat"><b class="v-Y">{{ (Q.answered / Q.total) | pct if Q.total else "—" }}</b>{{ _("z odpowiedzią") }}</div>
   <div class="card stat"><b>{{ Q.median }} {{ _("dni") }}</b>{{ _("typowy czas odpowiedzi (mediana)") }}</div>
-  <div class="card stat"><b class="v-A">{{ Q.late }}</b>{{ _("odpowiedzi po terminie") }}</div>
-  <div class="card stat"><b class="v-N">{{ Q.overdue }}</b>{{ _("bez odpowiedzi po terminie") }}</div>
+  <div class="card stat"><b>{{ Q.late | num }}</b>{{ _("odpowiedzi po terminie") }}</div>
+  <div class="card stat"><b>{{ Q.overdue | num }}</b>{{ _("bez odpowiedzi, gdy minął 21-dniowy termin (także przedłużone)") }}</div>
 </div>
+</section>
 
-<h2>{{ _("Jak odpowiadają ministrowie") }}</h2>
-{% call how(_("Co oznaczają kolumny?")) %}<p>{{ _("„Po terminie”: odpowiedzi, które przyszły później, niż przewiduje regulamin. „Bez odpowiedzi”: pytania, na które termin minął, a odpowiedzi nie ma. Mediana liczy dni do pierwszej odpowiedzi; przedłużenie terminu nie jest odpowiedzią.") }}</p>{% endcall %}
+<section aria-labelledby="ministrowie">
+<h2 id="ministrowie">{{ _("Jak odpowiadają ministrowie") }}</h2>
+<p>{{ _("Każdy pasek to wszystkie pytania do danego adresata w tych samych pięciu stanach co wyżej; mediana to typowa liczba dni do pierwszej odpowiedzi.") }}</p>
+{{ fate_legend() }}
+<div class="q-rec" role="table" aria-label="{{ _('Jak odpowiadają ministrowie') }}">
+  <div class="q-rec-r hd" role="row"><span role="columnheader" class="q-rec-name">{{ _("Minister") }} <span class="muted">({{ _("resort") }})</span></span><span role="columnheader" class="num">{{ _("Pytania") }}</span>
+    <span role="columnheader">{{ _("Co się z nimi stało") }}</span><span role="columnheader" class="num">{{ _("Mediana") }}</span><span role="columnheader" class="q-rec-rss">{{ _("Kanał") }}</span></div>
+  {%- for t in Q.recipients %}
+  <div class="q-rec-r" role="row">
+    <span role="rowheader" class="q-rec-name"><span class="q-glyph" aria-hidden="true"></span><span lang="pl" title="{{ t.name | cap }}">{{ t.short }}</span></span>
+    <span role="cell" class="num">{{ t.received | num }}</span>
+    <span role="cell">{{ fate_bar(t.states, legend=false, cls="mini") }}</span>
+    <span role="cell" class="num">{% if t.median is not none %}{{ t.median }} {{ _("dni") }}{% else %}{{ nil() }}{% endif %}</span>
+    <span role="cell" class="q-rec-rss"><a href="{{ site_root }}kanal/pytania/adresat/{{ t.slug }}.xml" title="{{ _('Kanał RSS pytań do tego adresata') }}">RSS</a></span>
+  </div>
+  {%- endfor %}
+</div>
+<details class="q-more">
+<summary>{{ _("Tabela z liczbami") }}</summary>
 <div class="table-scroll"><table>
   <thead><tr>
     <th data-sort="text">{{ _("Adresat") }}</th>
@@ -41,13 +90,31 @@
     <td class="num" data-v="{{ t.median if t.median is not none else 999 }}">{% if t.median is not none %}{{ t.median }}{% else %}{{ nil() }}{% endif %}</td>
     <td class="num" data-v="{{ t.late / t.received }}">{{ t.late }}{% if t.late %} <span class="muted">({{ (t.late / t.received) | pct }})</span>{% endif %}</td>
     <td class="num" data-v="{{ t.prolonged }}">{{ t.prolonged }}</td>
-    <td class="num" data-v="{{ t.overdue }}">{% if t.overdue %}<strong class="v-N">{{ t.overdue }}</strong>{% else %}0{% endif %}</td>
+    <td class="num" data-v="{{ t.overdue }}">{{ t.overdue }}</td>
   </tr>
   {% endfor %}
   </tbody>
 </table></div>
+</details>
+</section>
 
-<h2>{{ _("Kluby") }}</h2>
+<section aria-labelledby="q-clubs-h">
+<h2 id="q-clubs-h">{{ _("Kluby") }}</h2>
+<p>{{ _("Pytania posłów klubu na jednego posła i rok członkostwa, według klubu, do którego poseł należał w dniu wysłania pytania; duży klub nie wygrywa samą liczebnością.") }}</p>
+{% call how(_("Jak liczymy?")) %}<p>{{ _("Dzielimy pytania klubu przez sumę dni, które jego posłowie spędzili w klubie w tej kadencji, przeliczoną na lata. Pytanie podpisane przez posłów kilku klubów liczy się dla każdego z nich.") }} <a href="{{ root }}metodologia.html#interpelacje">{{ _("Więcej w metodologii") }}</a></p>{% endcall %}
+<div class="q-clubs">
+  {%- for c in Q.per_mp %}
+  <div class="q-club">
+    <span class="q-club-name">{% if c.id == "niez." %}{{ _("niezrzeszeni") }}{% else %}{{ club_link(c.id, root, frag="#interpelacje") }}{% endif %}</span>
+    <span class="q-club-bar"><i style="width:{{ '%.1f' | format(c.per_year / Q.top_per_year * 100 if Q.top_per_year else 0) }}%"></i></span>
+    <b class="q-club-val">{{ ('%.1f' | format(c.per_year)) | replace('.', ',' if lang == 'pl' else '.') }}</b>
+    <span class="q-club-meta muted">{{ c.n | num }} {{ c.n | plural(_("pytanie"), _("pytania"), _("pytań")) }}, {{ _("średnio") }} {{ '%.0f' | format(c.avg) }} {{ _("posłów") }}</span>
+  </div>
+  {%- endfor %}
+</div>
+<p class="muted q-unit">{{ _("Liczba przy pasku: pytań na posła w roku.") }}</p>
+<details class="q-more">
+<summary>{{ _("Liczby interpelacji i zapytań klubów") }}</summary>
 <div class="table-scroll"><table>
   <thead><tr><th data-sort="text">{{ _("Klub") }}</th><th class="num" data-sort="num">{{ _("Interpelacje") }}</th><th class="num" data-sort="num">{{ _("Zapytania") }}</th></tr></thead>
   <tbody>
@@ -57,8 +124,11 @@
   {% endfor %}
   </tbody>
 </table></div>
+</details>
+</section>
 
-<h2>{{ _("Najczęściej pytający posłowie") }}</h2>
+<section aria-labelledby="q-top-h">
+<h2 id="q-top-h">{{ _("Najczęściej pytający posłowie") }}</h2>
 <p class="muted">{{ _("Pytanie podpisane przez kilku posłów liczy się dla każdego z nich.") }} <a href="{{ root }}poslowie.html">{{ _("Wszyscy posłowie") }} →</a></p>
 <div class="table-scroll"><table>
   <thead><tr><th>{{ _("Poseł") }}</th><th>{{ _("Klub") }}</th><th class="num">{{ _("Interpelacje") }}</th><th class="num">{{ _("Zapytania") }}</th></tr></thead>
@@ -69,4 +139,5 @@
   {% endfor %}
   </tbody>
 </table></div>
+</section>
 {% endblock %}

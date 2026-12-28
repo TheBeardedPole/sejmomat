@@ -1,0 +1,70 @@
+{# Components of the new look shared by every screen (static/frame.css), on the choices in ux/wybory/:
+   a vote as a figure in its club's colour, the result as a bar with the majority the vote needed, the table of
+   votes by club with a figure per MP. Import with context: {% from "_frame.html" import result_bar with context %} #}
+{% from "_macros.html" import club_logo %}
+
+{#- one vote as a figure: a circle "za", a cross "przeciw", a triangle "wstrzymał się", a small dot "nie głosował";
+    in the club's colour when `club` is given, else in the vote's #}
+{% macro vote_figure(code, club=none) -%}
+<i class="vfig {{ code }}"{% if club %} style="--kc:var(--c-{{ club_colour_key(club) }})"{% endif %} role="img" aria-label="{{ _(VOTE_LABEL[code]) }}"></i>
+{%- endmacro %}
+
+{#- the four figures with their meaning, for a legend beside a hall or a table #}
+{% macro figure_legend(club=none) -%}
+<ul class="vfig-legend">
+  {%- for code, label in (("Y", _("za")), ("N", _("przeciw")), ("A", _("wstrzymał się")), ("X", _("nie głosował"))) %}
+  <li>{{ vote_figure(code, club) }}{{ label }}</li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}
+
+{#- the sentence under the bar: the majority from the Sejm's API (majorityType, majorityVotes), explained by the
+    API's own counts only where the rule is plain (simple: one more than against; absolute: over half of those voting) #}
+{% macro majority_sentence(v) -%}
+{%- set need = v.majorityVotes %}
+{%- if v.majorityType == "SIMPLE_MAJORITY" and need == v.no + 1 %}{% set why = _("o jeden więcej niż głosów przeciw ({n})").replace("{n}", v.no | string) %}
+{%- elif v.majorityType == "ABSOLUTE_MAJORITY" and v.totalVoted and need == v.totalVoted // 2 + 1 %}{% set why = _("ponad połowa z {n} głosujących").replace("{n}", v.totalVoted | string) %}
+{%- else %}{% set why = "" %}{% endif -%}
+{{ _("Wymagana") }} {{ _(MAJORITY_LABEL.get(v.majorityType, v.majorityType)) }}: <b>{{ need }}</b> {{ need | plural(_("głos"), _("głosy"), _("głosów")) }} {{ _("za") }}{% if why %}, {{ why }}{% endif %}.
+{%- endmacro %}
+
+{#- the result: the counts, a bar of za / przeciw / wstrzymało się / nie głosowało with a tick at the votes "za" the
+    vote needed, and the sentence saying which majority that was. mini=true: the bar alone, for lists #}
+{% macro result_bar(v, mini=false) -%}
+{%- set total = v.yes + v.no + v.abstain + v.notParticipating %}
+{%- set segs = (("Y", v.yes, _("za")), ("N", v.no, _("przeciw")), ("A", v.abstain, _("wstrzymało się")), ("X", v.notParticipating, _("nie głosowało"))) %}
+<div class="rbar{% if mini %} mini{% endif %}"{% if mini %} title="{{ v.yes }} {{ _('za') }}, {{ v.no }} {{ _('przeciw') }}, {{ v.abstain }} {{ _('wstrzymało się') }}{% if v.majorityVotes %}; {{ _('próg głosów „za”') }}: {{ v.majorityVotes }}{% endif %}"{% endif %}>
+  {%- if not mini %}
+  <ul class="rbar-nums">{% for code, n, label in segs %}<li class="{{ code }}"><b>{{ n }}</b>{{ label }}</li>{% endfor %}</ul>
+  {%- endif %}
+  <div class="rbar-track" aria-hidden="true">
+    <div class="rbar-bar">{% for code, n, label in segs %}{% if n %}<i class="{{ code }}" style="flex:{{ n }}"></i>{% endif %}{% endfor %}</div>
+    {%- if total and v.majorityVotes %}<i class="rbar-tick" style="left:{{ '%.1f' | format([v.majorityVotes / total * 100, 100] | min) }}%"></i>{% endif %}
+  </div>
+  {%- if not mini and total and v.majorityVotes %}
+  {%- set at = [v.majorityVotes / total * 100, 100] | min %}
+  <span class="rbar-tick-l{% if at < 20 %} lo{% elif at > 80 %} hi{% endif %}" style="--at:{{ '%.1f' | format(at) }}%" aria-hidden="true">{{ _("próg głosów „za”") }}</span>
+  {%- endif %}
+  {%- if not mini and v.majorityVotes %}
+  <p class="rbar-need">{{ majority_sentence(v) }}</p>
+  {%- endif %}
+</div>
+{%- endmacro %}
+
+{#- the votes by club: a narrow club column, then za / wstrzymało się / przeciw / nieobecni, each cell the count and
+    one figure per MP in the club's colour; the columns are as wide as their largest count needs #}
+{% macro vote_table(v, root, head=none) -%}
+{%- set cols = (("Y", _("za"), _("za")), ("A", _("wstrzymało się"), _("wstrz.")), ("N", _("przeciw"), _("prz.")), ("X", _("nieobecni"), _("nieob."))) %}
+{%- set rows = [] %}{% for club, c in v.clubs.items() %}{% set _x = rows.append((c.Y + c.N + c.A + c.X, club, c)) %}{% endfor %}
+{%- set widths = [] %}{% for code, label, short in cols %}{% set ns = namespace(w=4) %}{% for total, club, c in rows %}{% if c[code] > ns.w %}{% set ns.w = c[code] %}{% endif %}{% endfor %}{% set _x = widths.append(ns.w) %}{% endfor %}
+<div class="vt" style="--vt:{% for w in widths %}minmax(var(--vmin),{{ w }}fr){{ ' ' if not loop.last }}{% endfor %}" role="table" aria-label="{{ _('Jak głosowały kluby') }}">
+  <div class="vt-r hd" role="row"><span role="columnheader">{{ head or _("Klub lub koło") }}</span>
+    {%- for code, label, short in cols %}<span role="columnheader">{{ vote_figure(code) }}<em class="vt-l">{{ label }}</em><em class="vt-s">{{ short }}</em></span>{% endfor %}</div>
+  {%- for total, club, c in rows | sort(reverse=true) %}
+  <div class="vt-r" role="row" style="--kc:var(--c-{{ club_colour_key(club) }})">
+    <span class="vt-n" role="rowheader">{{ club_logo(club, root) }}<span>{{ _("niezrzeszeni") if club == "niez." else club | club_label }}</span></span>
+    {%- for code, label, short in cols %}<span class="vt-c {{ code }}" role="cell"><b>{{ c[code] }}</b><span class="vt-f">{{ ("<i></i>" * c[code]) | safe }}</span></span>{% endfor %}
+  </div>
+  {%- endfor %}
+</div>
+{%- endmacro %}

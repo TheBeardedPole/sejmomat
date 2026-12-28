@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_macros.html" import crumbs, how %}
-{% from "_section_nav.html" import section_nav with context %}
+{% from "_tools.html" import tool_bar with context %}
 {# Kompas sejmowy: the reader answers real votes of the term and is matched with the clubs and sitting MPs.
    Everything runs in the browser (static/kompas.js, data dane/kompas.json from sejmomat/kompas.py); answers
    stay in this browser (localStorage "sejmomat-kompas") or in a share link (#k=…); sent only when the reader
@@ -8,11 +8,10 @@
 {% block title %}{{ _("Kompas sejmowy") }}{% endblock %}
 {% block description %}{{ _("Zagłosuj tak jak posłowie w prawdziwych głosowaniach tej kadencji i sprawdź, przy kim usiądziesz w sali Sejmu.") }}{% endblock %}
 {% block content %}
-{{ crumbs(root, [(root ~ "poslowie.html", _("Posłowie"))], _("Kompas sejmowy")) }}
-<h1>{{ _("Kompas sejmowy") }}</h1>
-{{ section_nav("mps", "kompas.html") }}
-<p>{{ _("Odpowiedz na pytania o prawdziwe głosowania tej kadencji. Na koniec zobaczysz swoje miejsce w sali Sejmu: obok posła, który głosował najbardziej jak Ty.") }}</p>
-<p class="muted">{{ _("Odpowiedzi zostają w Twojej przeglądarce. Możesz też zapisać je na koncie Google, tym samym co w Sejmowej lidze, by wrócić do nich na innym urządzeniu: za Twoją wyraźną zgodą trzymamy je wtedy na naszym serwerze, dopóki ich nie usuniesz. Link do udostępnienia zawiera same odpowiedzi.") }}</p>
+{{ tool_bar("kompas", _("Odpowiedz na pytania o prawdziwe głosowania tej kadencji. Na koniec zobaczysz swoje miejsce w sali Sejmu: obok posła, który głosował najbardziej jak Ty.")) }}
+<p class="muted">{{ _("Odpowiedzi zostają w Twojej przeglądarce, a link do udostępnienia zawiera same odpowiedzi.") }}
+  {#- the account (Sejmowa liga's Google sign-in) needs the hosting's PHP: said only once it answers (static/kompas.js) #}
+  <span data-kp-account-note hidden>{{ _("Możesz też zapisać je na koncie Google, tym samym co w Sejmowej lidze, by wrócić do nich na innym urządzeniu: za Twoją wyraźną zgodą trzymamy je wtedy na naszym serwerze, dopóki ich nie usuniesz.") }}</span></p>
 {% call how(_("Jak liczymy?")) %}
 <p>{{ _("Każde pytanie to jedno głosowanie w Sejmie, opisane jako pytanie o samą ustawę: „Tak” oznacza poparcie ustawy. Gdy Sejm głosował nad wnioskiem o odrzucenie projektu, głos „za” wnioskiem liczymy jako sprzeciw wobec ustawy.") }} <a href="{{ root }}metodologia.html#kompas">{{ _("Więcej w metodologii") }}</a></p>
 <p>{{ _("Każde pytanie ma wyjaśnienie napisane przez AI (model Claude) na podstawie opisu głosowania, projektu lub poprawki: co zmieniało głosowanie i co oznacza „Tak”. Nikt go nie sprawdzał, a wynik głosowania i stanowiska klubów pochodzą z danych Sejmu.") }}</p>
@@ -21,7 +20,14 @@
 
 <div id="kompas" class="kp js-only" data-src="{{ site_root }}dane/kompas.json" data-src-long="{{ site_root }}dane/kompas-bezrobotni.json" data-sala="{{ site_root }}dane/sala.json" data-root="{{ root }}" data-account="{{ site_root }}srv/fantasy.php" data-privacy="{{ root }}prywatnosc.html"
   data-labels="{{ {
-    "pick": _("Wybierz długość"), "resume": _("Wróć do swoich odpowiedzi"),
+    "pick": _("Wybierz długość"),
+    "tabQuick": _("Szybkie"), "tabSittings": _("Po posiedzeniach"), "tabBudget": _("Budżet 2027"), "tabLong": _("Wszystkie głosowania"),
+    "resumeTitle": _("Masz zapisane odpowiedzi"), "resumeInfo": _("{name} · {got} z {n} pytań"), "resumeDone": _("{name} · wynik gotowy"), "haveSome": _("Odpowiedzi: {k} z {n}"), "resumeGo": _("Wróć do odpowiedzi"),
+    "exit": _("Wyjdź"), "next": _("Dalej"), "moreExpl": _("Więcej"), "lessExpl": _("Mniej"),
+    "clubVotes": _("Jak głosowały kluby"), "clubsLocked": _("Po Twojej odpowiedzi zobaczysz, jak głosowały kluby i dlaczego."), "sameAsYou": _("jak Ty"),
+    "sheetAsk": _("Wyjaśnienie i kluby"), "sheetClubs": _("Kluby: {y} za · {n} przeciw"), "sheetClose": _("Zamknij wyjaśnienie"), "helpTitle": _("Skróty klawiszowe"), "helpClose": _("Zamknij"),
+    "skipped": _("pominięto"), "noAnswer": _("bez odpowiedzi"),
+    "navLabel": _("Sekcje wyniku"), "navHall": _("Sala"), "navClubs": _("Kluby"), "navMps": _("Posłowie"), "navTown": _("Okręg"), "navAnswers": _("Odpowiedzi"), "navWhy": _("Dlaczego"),
     "len8": _("Dla bezrobotnych"), "longTitle": _("Dla bezrobotnych: wszystkie ważne głosowania"),
     "longIntro": _("Każda ustawa tej kadencji, każda poprawka do budżetów, weta, wybór premiera i rządu, wotum zaufania i nieufności, razem {n}. Pytania pochodzą wprost z tytułów ustaw i treści poprawek. Możesz przerwać w dowolnym momencie i wrócić później."),
     "lenHours": _("ok. {h} godz."), "loadingLong": _("Wczytuję wszystkie głosowania…"),
@@ -54,7 +60,8 @@
     "important": _("Ważne dla mnie"), "back": _("Wstecz"), "finish": _("Zobacz wynik"),
     "vote": _("Głosowanie z {date}"), "seeVote": _("Zobacz głosowanie"), "aiSummary": _("O czym jest projekt"), "aiBadge": _("STRESZCZENIE AI"),
     "aiNote": _("Streszczenie napisane przez AI na podstawie projektu, bez ludzkiej weryfikacji."),
-    "aiExplain": _("Wyjaśnienie pytania"), "aiExplainBadge": _("AI"),
+    "aiExplain": _("Wyjaśnienie pytania"), "aiExplainBadge": _("AI"), "aiMark": _("napisane przez AI"),
+    "hintYes": _("„Tak” oznacza poparcie ustawy."),
     "aiExplainNote": _("Wyjaśnienie napisane przez AI na podstawie opisu głosowania, projektu lub poprawki, bez ludzkiej weryfikacji."),
     "flipNote": _("Sejm głosował nad wnioskiem o odrzucenie projektu."),
     "resultTitle": _("Twój wynik"), "clubsTitle": _("Z którym klubem zgadzasz się najczęściej"),

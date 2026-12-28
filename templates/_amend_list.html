@@ -1,0 +1,146 @@
+{# The amendments list shared by poprawki.html, skuteczne-poprawki.html and poprawki/<club>.html (December 2026 series
+   sejmomat-poprawki-ux): a column of filters with counts beside the list, sort and group switches, the list drawn in
+   steps by static/amend-list.js from dane/poprawki.json. The first rows are written here too (what search engines and
+   a reader without the script get); the script draws them again from the data, in the same markup.
+   Import with context: {% from "_amend_list.html" import amend_tabs, amend_list with context %} #}
+{% from "_macros.html" import club_logo %}
+
+{#- the three views as tabs: all, effective (adopted), waiting for a vote. `here` marks the current one (none on a club's page) #}
+{% macro amend_tabs(here=none) -%}
+<nav class="am-tabs" aria-label="{{ _('Widok poprawek') }}">
+  <a href="{{ root }}poprawki.html"{% if here == "all" %} class="current" aria-current="page"{% endif %}>{{ _("Wszystkie") }} <em>{{ amend.total.n | num }}</em></a>
+  <a href="{{ root }}skuteczne-poprawki.html"{% if here == "adopted" %} class="current" aria-current="page"{% endif %}>{{ _("Skuteczne") }} <em>{{ amend.total.adopted | num }}</em></a>
+  <a href="{{ root }}poprawki-oczekujace.html"{% if here == "pending" %} class="current" aria-current="page"{% endif %}>{{ _("Czekające na głosowanie") }} <em>{{ amend.pending.n | num }}</em></a>
+</nav>
+{%- endmacro %}
+
+{#- every string the script writes, in the page's language (the script has no catalog of its own) #}
+{% macro amend_ui() -%}
+{{ {
+  "filters": _("Filtry"), "result": _("Wynik"), "adopted": _("przyjęte"), "rejected": _("odrzucone"),
+  "kind": _("Rodzaj"), "a": _("poprawki posłów"), "m": _("wnioski mniejszości"), "s": _("poprawki Senatu"),
+  "rec": _("Rekomendacja komisji"), "accept": _("przyjąć"), "reject": _("odrzucić"), "none": _("bez rekomendacji"),
+  "against": _("Tylko wbrew rekomendacji komisji"), "proposer": _("Zgłaszający"), "search": _("Szukaj w treści, ustawie, temacie…"),
+  "sort": _("Sortuj"), "newest": _("najnowsze"), "margin": _("najmniejsza różnica głosów"), "multi": _("najwięcej poprawek w głosowaniu"),
+  "againstFirst": _("najpierw wbrew komisji"),
+  "group": _("Grupuj"), "noGroup": _("bez grup"), "byBill": _("według ustaw"), "bySitting": _("według posiedzeń"), "byProposer": _("według zgłaszających"),
+  "shown": _("pokazano {n} z {m}"), "top": _("Na górę"), "csv": _("Pobierz CSV"), "json": _("JSON"), "clear": _("Wyczyść filtry"),
+  "empty": _("Żadna poprawka nie pasuje do filtrów."), "more": _("Pokaż więcej"), "failed": _("Nie udało się wczytać listy poprawek."),
+  "votes": [_("{n} głosowanie"), _("{n} głosowania"), _("{n} głosowań")], "adoptedN": [_("{n} przyjęte"), _("{n} przyjęte"), _("{n} przyjętych")],
+  "print": _("druk nr {p}"), "sitting": _("{n}. posiedzenie"), "sittingShort": _("posiedzenie"),
+  "committee": _("komisja: {r}"), "againstBadge": _("wbrew komisji"),
+  "sejmAdopted": _("Sejm przyjął poprawkę Senatu"), "sejmRejected": _("Sejm odrzucił poprawkę Senatu"),
+  "sejmAdoptedMany": _("Sejm przyjął poprawki Senatu"), "sejmRejectedMany": _("Sejm odrzucił poprawki Senatu"),
+  "senateAdopted": _("za jej odrzuceniem {y} z potrzebnych {q}"), "senateRejected": _("za jej odrzuceniem {y}, potrzeba było {q}"),
+  "senateAdoptedMany": _("za ich odrzuceniem {y} z potrzebnych {q}"), "senateRejectedMany": _("za ich odrzuceniem {y}, potrzeba było {q}"),
+  "wAdopted": _("Przyjęta"), "wRejected": _("Odrzucona"), "wAdoptedM": _("Przyjęty"), "wRejectedM": _("Odrzucony"),
+  "wAdoptedMany": _("Przyjęte"), "wRejectedMany": _("Odrzucone"), "need": _("wymagane {q} głosów za"),
+  "barTitle": _("{y} za, {n} przeciw, {a} wstrzymało się; próg głosów „za”: {q}"),
+  "barTitleSenate": _("{y} za odrzuceniem poprawki, {n} przeciw, {a} wstrzymało się; próg: {q}"),
+  "expand": _("Rozwiń"), "votingNo": _("głosowanie nr"), "inAct": _("w ustawie"), "inBrief": _("Zmiana w skrócie"), "openCompare": _("Otwórz porównanie"), "voting": _("Głosowanie nr {n}"),
+  "billPage": _("Strona ustawy"), "fullTitle": _("Pełny tytuł porządku obrad"), "aiTitle": _("nazwa skrócona przez AI"),
+  "loadingText": _("Wczytuję treść…"), "multiNote": _("To głosowanie obejmuje {n} poprawek; pokazana jest pierwsza."),
+  "replace": _("{where}: „{old}” zamienione na „{new}”"), "delete": _("{where}: skreślone „{old}”"), "insert": _("{where}: po „{old}” dodane „{new}”"),
+  "pseudo": {"Senat": _("Senat"), "(nieustalony)": _("(nieustalony)")}, "dateFmt": _("{d} {m} {y}"),
+  "months": [_("stycznia"), _("lutego"), _("marca"), _("kwietnia"), _("maja"), _("czerwca"), _("lipca"), _("sierpnia"), _("września"), _("października"), _("listopada"), _("grudnia")],
+  "csvHead": [_("posiedzenie"), _("głosowanie"), _("data"), _("ustawa"), _("tytuł porządku obrad"), _("miejsce"), _("rodzaj"), _("zgłaszający"),
+              _("rekomendacja komisji"), _("wynik"), _("za"), _("przeciw"), _("wstrzymało się"), _("nie głosowało"), _("wymagane głosy za"), _("wbrew komisji"), _("adres"), _("początek treści")],
+  "yes": _("tak"), "no": _("nie"), "kindLong": {"a": _("poprawka"), "m": _("wniosek mniejszości"), "s": _("poprawka Senatu")},
+} | tojson | forceescape }}
+{%- endmacro %}
+
+{#- the result of one row: the mini bar with the mark of the majority, then a sentence. Senate amendments: "za" means
+    for rejecting the amendment, so the sentence says what the Sejm did and how many votes rejecting it needed. #}
+{% macro amend_result(r) -%}
+{%- set total = r.y + r.no + r.ab + r.nv %}
+{%- set segs = (("Y", r.y), ("N", r.no), ("A", r.ab), ("X", r.nv)) %}
+{%- set many = r.m is defined and r.m > 1 %}
+<div class="am-res">
+  <div class="rbar mini" title="{{ (_('{y} za odrzuceniem poprawki, {n} przeciw, {a} wstrzymało się; próg: {q}') if r.k == 's' else _('{y} za, {n} przeciw, {a} wstrzymało się; próg głosów „za”: {q}')).replace('{y}', r.y | string).replace('{n}', r.no | string).replace('{a}', r.ab | string).replace('{q}', r.q | string) }}">
+    <div class="rbar-track" aria-hidden="true">
+      <div class="rbar-bar">{% for code, n in segs %}{% if n %}<i class="{{ code }}" style="flex:{{ n }}"></i>{% endif %}{% endfor %}</div>
+      {%- if total and r.q %}<i class="rbar-tick" style="left:{{ '%.1f' | format([r.q / total * 100, 100] | min) }}%"></i>{% endif %}
+    </div>
+  </div>
+  {%- if r.k == "s" %}
+  <p class="am-sent {{ 'adopted' if r.o else 'rejected' }}"><b>{% if r.o %}{{ _("Sejm przyjął poprawki Senatu") if many else _("Sejm przyjął poprawkę Senatu") }}{% else %}{{ _("Sejm odrzucił poprawki Senatu") if many else _("Sejm odrzucił poprawkę Senatu") }}{% endif %}</b>:
+    {% if r.o %}{{ (_("za ich odrzuceniem {y} z potrzebnych {q}") if many else _("za jej odrzuceniem {y} z potrzebnych {q}")).replace("{y}", r.y | string).replace("{q}", r.q | string) }}{% else %}{{ (_("za ich odrzuceniem {y}, potrzeba było {q}") if many else _("za jej odrzuceniem {y}, potrzeba było {q}")).replace("{y}", r.y | string).replace("{q}", r.q | string) }}{% endif %}.</p>
+  {%- else %}
+  {%- set word = (_("Przyjęte") if r.o else _("Odrzucone")) if many else ((_("Przyjęty") if r.o else _("Odrzucony")) if r.k == "m" else (_("Przyjęta") if r.o else _("Odrzucona"))) %}
+  <p class="am-sent {{ 'adopted' if r.o else 'rejected' }}"><b>{{ word }}</b> {{ r.y }} : {{ r.no }}{% if r.q %}, {{ _("wymagane {q} głosów za").replace("{q}", r.q | string) }}{% endif %}.</p>
+  {%- endif %}
+</div>
+{%- endmacro %}
+
+{#- one row of the list. The bill's short name is the model's cut of the agenda title (data/ai/bill_titles.json), the
+    full title is in the attribute and the fold-out. #}
+{% macro amend_row(r) -%}
+{%- set b = amend_bills[r.g] %}
+{%- set shown = r.c[:3] %}
+<article class="am-row {{ 'senate' if r.k == 's' }} {{ 'adopted' if r.o else 'rejected' }}" data-id="{{ r.s }}-{{ r.n }}">
+  <div class="am-who">
+    <span class="am-logos">{% for c in shown %}{{ club_logo(c, root) }}{% endfor %}</span>
+    <b class="am-whon">{% for c in shown %}{{ c | who }}{{ " + " if not loop.last }}{% endfor %}{% if r.c | length > 3 %} +{{ r.c | length - 3 }}{% endif %}</b>
+  </div>
+  <div class="am-main">
+    <h3 class="am-bill" title="{{ b.f }}" lang="pl"><a href="{{ root }}glosowanie/{{ r.s }}-{{ r.n }}.html">{{ b.t }}</a>{% if r.p %} <span class="am-place">{{ r.p }}</span>{% endif %}</h3>
+    {% if r.x %}<p class="am-text" lang="pl">{{ r.x }}</p>{% endif %}
+    <p class="am-marks">{% if r.r %}<span class="am-rec">{{ _("komisja: {r}").replace("{r}", _("przyjąć") if r.r == 1 else _("odrzucić")) }}</span>{% endif %}{% if r.w %} <span class="badge warn">{{ _("wbrew komisji") }}</span>{% endif %}</p>
+    <p class="am-meta">{{ r.d | date_pl }} · {{ _("{n}. posiedzenie").replace("{n}", r.s | string) }}, {{ _("głosowanie nr") }} {{ r.n }}</p>
+  </div>
+  {{ amend_result(r) }}
+  <details class="am-more">
+    <summary aria-label="{{ _('Rozwiń') }}"></summary>
+    <div class="am-more-body">
+      {%- if r.b %}
+      <p class="am-brief"><b>{{ _("Zmiana w skrócie") }}</b>
+        {% set tpl = {"replace": _("{where}: „{old}” zamienione na „{new}”"), "delete": _("{where}: skreślone „{old}”"), "insert": _("{where}: po „{old}” dodane „{new}”")} %}
+        {% for op, where, old, new in r.b %}<span>{{ tpl[op] | replace("{where}", where or _("w ustawie")) | replace("{old}", old) | replace("{new}", new) }}</span>{% endfor %}</p>
+      {%- endif %}
+      {%- if r.m %}<p class="muted">{{ _("To głosowanie obejmuje {n} poprawek; pokazana jest pierwsza.").replace("{n}", r.m | string) }}</p>{% endif %}
+      <p class="am-full muted" lang="pl">{{ b.f }}{% if b.ai %} <em>({{ _("nazwa skrócona przez AI") }})</em>{% endif %}</p>
+      <p class="am-links">{% if r.u %}<a href="{{ root }}druk/{{ r.u.split('#')[0] }}.html#{{ r.u.split('#')[1] }}">{{ _("Otwórz porównanie") }}</a>{% endif %}
+        <a href="{{ root }}glosowanie/{{ r.s }}-{{ r.n }}.html">{{ _("Głosowanie nr {n}").replace("{n}", r.n | string) }}</a>
+        {% if b.u %}<a href="{{ root }}ustawa/{{ b.p }}.html">{{ _("Strona ustawy") }}</a>{% endif %}</p>
+    </div>
+  </details>
+</article>
+{%- endmacro %}
+
+{#- the list: `rows` are this page's rows (the first ones are written out); `lock_club`, `lock_outcome` fix a filter
+    the page is about (a club's page, the effective amendments) #}
+{% macro amend_list(rows, lock_club=none, lock_outcome=none) -%}
+<section class="am" id="lista" data-am data-src="{{ site_root }}dane/poprawki.json" data-root="{{ root }}"
+  {%- if lock_club %} data-lock-club="{{ lock_club }}"{% endif %}{% if lock_outcome %} data-lock-outcome="{{ lock_outcome }}"{% endif %}
+  data-ui='{{ amend_ui() }}'>
+  <button type="button" class="am-filter-btn" data-am-open aria-expanded="false">{{ _("Filtry") }} <span data-am-fcount></span></button>
+  <aside class="am-panel" data-am-panel aria-label="{{ _('Filtry') }}">
+    <div class="am-panel-head"><b>{{ _("Filtry") }}</b> <button type="button" class="am-clear" data-am-clear>{{ _("Wyczyść filtry") }}</button>
+      <button type="button" class="am-close" data-am-close aria-label="{{ _('Zamknij') }}">×</button></div>
+    <div class="am-panel-body" data-am-filters></div>
+  </aside>
+  <div class="am-backdrop" data-am-close></div>
+  <div class="am-listcol">
+    <div class="am-bar">
+      <input type="search" class="am-search" data-am-search placeholder="{{ _('Szukaj w treści, ustawie, temacie…') }}" aria-label="{{ _('Szukaj') }}">
+      <label>{{ _("Sortuj") }} <select data-am-sort>
+        <option value="newest">{{ _("najnowsze") }}</option><option value="margin">{{ _("najmniejsza różnica głosów") }}</option>
+        <option value="multi">{{ _("najwięcej poprawek w głosowaniu") }}</option><option value="against">{{ _("najpierw wbrew komisji") }}</option></select></label>
+      <label>{{ _("Grupuj") }} <select data-am-group>
+        <option value="">{{ _("bez grup") }}</option><option value="bill">{{ _("według ustaw") }}</option>
+        <option value="sitting">{{ _("według posiedzeń") }}</option><option value="proposer">{{ _("według zgłaszających") }}</option></select></label>
+    </div>
+    <p class="am-info muted"><span data-am-count aria-live="polite"></span>
+      <span class="am-export"><button type="button" data-am-csv>{{ _("Pobierz CSV") }}</button> <button type="button" data-am-json>{{ _("JSON") }}</button></span></p>
+    <div class="am-rows" data-am-rows>
+      {%- for r in rows[:50] %}{{ amend_row(r) }}{% endfor %}
+    </div>
+    <p class="am-end" data-am-end hidden><button type="button" class="am-more-btn" data-am-more>{{ _("Pokaż więcej") }}</button></p>
+    <div class="am-sentinel" data-am-sentinel aria-hidden="true"></div>
+    <p class="note am-note">{{ _("Nazwy ustaw są skrócone przez AI z tytułów porządku obrad Sejmu; pełny tytuł jest w podpowiedzi i w rozwinięciu wiersza.") }} <a href="{{ root }}metodologia.html#poprawki-lista">{{ _("Więcej w metodologii") }}</a></p>
+    <noscript><p class="muted">{{ _("Pokazano pierwsze 50 głosowań; filtry, sortowanie i dalsze wiersze wymagają JavaScriptu.") }}</p></noscript>
+    <button type="button" class="am-up" data-am-up hidden>{{ _("Na górę") }}</button>
+  </div>
+  <script src="{{ site_root }}static/amend-list.js?v={{ static_version('amend-list.js') }}" defer></script>
+</section>
+{%- endmacro %}

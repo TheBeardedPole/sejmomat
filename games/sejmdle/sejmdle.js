@@ -865,7 +865,8 @@ if (typeof document !== "undefined") (() => {
           onclick: () => { active = i; flash = null; render(true); } },
           [...conditions, withConditions ? null : h("span", { className: "slot-plus", textContent: "+" })]);
         b.setAttribute("aria-pressed", String(i === active));
-        b.setAttribute("aria-label", names(s));
+        // with its conditions written out, the button names itself; else it holds only the "+"
+        if (!withConditions) b.setAttribute("aria-label", `+ ${names(s)}`);
         return b;
       };
       const onGuess = (mp) => {

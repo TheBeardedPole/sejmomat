@@ -103,6 +103,17 @@ test("predict: a link for another number of MPs is not read", () => {
   assert.equal(LINKS.predict.decode("Y459", 460), null);
 });
 
+test("predict: a made-up link with a huge run is refused at once, not written out", () => {
+  const started = Date.now();
+  assert.equal(LINKS.predict.decode("Y99999999999", 460), null);
+  assert.equal(LINKS.predict.decode("Y9999", 460), null);           // four digits: never written by encode
+  assert.equal(LINKS.predict.decode("Y400N999", 460), null);        // the total would pass the chamber
+  assert.equal(LINKS.predict.decode("Y460", -1), null);             // number of MPs unknown
+  assert.ok(Date.now() - started < 100);
+  // the longest real run, the whole chamber, still fits in three digits
+  assert.deepEqual(LINKS.predict.decode("?460", 460), Array(460).fill("?"));
+});
+
 // ---- two votes: ?a=<sitting>-<vote>&b=<sitting>-<vote>, &fa= / &fb= 1 or 0 for a flip set by hand ----
 
 test("compare: a fixed address reads as it always has", () => {
@@ -121,4 +132,47 @@ test("compare: a pick writes the same address", () => {
 test("compare: what an address cannot hold", () => {
   assert.deepEqual(LINKS.compare.parse("?a=67&b=x-1&fa=yes"), { a: undefined, b: undefined, fa: false, fb: null });
   assert.deepEqual(LINKS.compare.parse(""), { a: undefined, b: undefined, fa: null, fb: null });
+});
+
+// ---- Co gdyby?: #<sitting>-<vote>, optionally .<votes set by hand, as Przewiduj's> ----
+
+test("gdyby: the plain form reads as it always has", () => {
+  // what the page's own tables link to (templates/absences.html, "symuluj")
+  assert.deepEqual(LINKS.gdyby.decode("#67-67", () => 460), { sitting: 67, vote: 67, codes: null });
+  assert.equal(LINKS.gdyby.encode(67, 67, null), "67-67");
+});
+
+test("gdyby: votes set by hand are written and read back", () => {
+  const codes = ["Y", "Y", "N", "A", "X", "X", "X"];
+  assert.equal(LINKS.gdyby.encode(72, 37, codes), "72-37.Y2NAX3");
+  assert.deepEqual(LINKS.gdyby.decode("#72-37.Y2NAX3", () => 7), { sitting: 72, vote: 37, codes });
+});
+
+test("gdyby: votes for another number of MPs, or not a vote, are not read", () => {
+  assert.deepEqual(LINKS.gdyby.decode("#72-37.Y2NAX3", () => 8), { sitting: 72, vote: 37, codes: null });
+  assert.equal(LINKS.gdyby.decode("#k=1YN", () => 7), null);
+  assert.equal(LINKS.gdyby.decode("#72-37.Y?2", () => 3), null);
+});
+
+test("gdyby: a huge run, or votes before the number of MPs is known, are not decoded", () => {
+  assert.deepEqual(LINKS.gdyby.decode("#72-37.Y99999999999", () => 460), { sitting: 72, vote: 37, codes: null });
+  let asked = 0;
+  assert.deepEqual(LINKS.gdyby.decode("#72-37.Y99999999999", () => { asked += 1; return -1; }), { sitting: 72, vote: 37, codes: null });
+  assert.equal(asked, 1);
+});
+
+// ---- Sejmplayer: sejmplayer/<sitting>-<date>.html?p=<item>|n=<statement>&t=<seconds> ----
+
+test("player: the forms its links are written in read back", () => {
+  assert.equal(LINKS.player.query({ p: "1", n: null, t: 1002 }), "p=1&t=1002");
+  assert.equal(LINKS.player.query({ p: null, n: 18, t: null }), "n=18");
+  assert.equal(LINKS.player.query({ p: "6", n: 18, t: 3.7 }), "p=6&t=3");
+  assert.deepEqual(LINKS.player.parse("?p=1&t=1002"), { p: "1", n: null, t: 1002 });
+  assert.deepEqual(LINKS.player.parse("?n=18"), { p: null, n: 18, t: null });
+  assert.deepEqual(LINKS.player.parse("?p=12a"), { p: "12a", n: null, t: null });
+});
+
+test("player: anything else is left out", () => {
+  assert.deepEqual(LINKS.player.parse("?p=x&n=-1&t=1.5"), { p: null, n: null, t: null });
+  assert.deepEqual(LINKS.player.parse(""), { p: null, n: null, t: null });
 });

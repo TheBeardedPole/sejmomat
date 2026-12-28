@@ -1,0 +1,29 @@
+{#- What the search index keeps of a page besides its text (Pagefind: static/search.js, static/palette.js): its kind
+    ("rodzaj"), the sitting and month it belongs to (filters "posiedzenie", "miesiac"), its date (sort "data") and, for a
+    vote or a law, the result (meta) for the best hit's card. Pages without a date (MPs, clubs, committees) are left out
+    when sorted by date. Empty elements: their attributes are read, nothing of them is shown or indexed as text. -#}
+{%- set kinds = {"glosowanie/": "Głosowania", "ustawa/": "Ustawy", "druk/": "Druki", "posel/": "Posłowie", "klub/": "Kluby",
+                 "komisja/": "Komisje", "weto/": "Weta"} %}
+{%- set ns = namespace(kind=none, day=none, vote=none, sitting=none) %}
+{%- for prefix, kind in kinds.items() if path.startswith(prefix) %}{% set ns.kind = kind %}{% endfor %}
+{%- if ns.kind == "Głosowania" and v is defined %}{% set ns.day = v.date[:10] %}{% set ns.vote = v %}{% set ns.sitting = v.sitting %}
+{%- elif ns.kind == "Ustawy" and b is defined %}{% set ns.day = (b.last or "")[:10] %}{% set ns.sitting = b.votings | map(attribute="sitting") | unique | list %}
+  {%- set whole = b.votings | selectattr("motion") | selectattr("motion.0", "equalto", "final") | list %}
+  {%- if whole %}{% set ns.vote = whole[-1] %}{% endif %}
+{%- elif ns.kind == "Druki" and meta is defined and meta %}{% set ns.day = (meta.documentDate or "")[:10] %}
+{%- elif ns.kind == "Weta" and x is defined %}{% set ns.day = (x.law_date or "")[:10] %}
+{%- endif %}
+{%- if ns.kind %}
+<span hidden data-pagefind-filter="rodzaj:{{ ns.kind }}" data-pagefind-meta="rodzaj:{{ ns.kind }}"></span>
+{%- if ns.day %}
+<span hidden data-pagefind-sort="data:{{ ns.day }}" data-pagefind-meta="data:{{ ns.day }}"></span>
+<span hidden data-pagefind-filter="miesiac:{{ ns.day[:7] }}"></span>
+{%- endif %}
+{%- for s in (ns.sitting if ns.sitting is iterable and ns.sitting is not string else [ns.sitting] if ns.sitting else []) %}<span hidden data-pagefind-filter="posiedzenie:{{ s }}"></span>{% endfor %}
+{%- if ns.vote %}{% set w = ns.vote %}
+<span hidden data-pagefind-meta="za:{{ w.yes }}"></span><span hidden data-pagefind-meta="przeciw:{{ w.no }}"></span>
+<span hidden data-pagefind-meta="wstrz:{{ w.abstain }}"></span><span hidden data-pagefind-meta="nieob:{{ w.notParticipating }}"></span>
+<span hidden data-pagefind-meta="prog:{{ w.majorityVotes or 0 }}"></span><span hidden data-pagefind-meta="wynik:{{ w.outcome }}"></span>
+<span hidden data-pagefind-meta="klasa:{{ w.outcome_class }}"></span><span hidden data-pagefind-meta="glosowanie:{{ w.sitting }}-{{ w.votingNumber }}"></span>
+{%- endif %}
+{%- endif %}

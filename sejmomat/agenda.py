@@ -144,11 +144,13 @@ class _Agenda(HTMLParser):
 def parse(html):
     """{"groups": [{"heading", "start" (the list's first number, if given),
     "items": [{"n", "kind", "text", "rest", "notes", "prints", "eu"}]}],
-    "note"} from the agenda's HTML."""
+    "note", "start" (the hour the sitting begins, "10:00", or None)} from the agenda's HTML."""
     p = _Agenda()
     p.feed(html or "")
     note = re.sub(r"\s+", " ", p.note.replace("\xa0", " ")).strip()
-    return {"groups": [g for g in p.groups if g["items"]], "note": note}
+    # the hour the sitting begins, from the heading ("Początek obrad 13 stycznia 2027 r. o godz. 10:00")
+    start = re.search(r"Początek obrad[^<]*?o godz\.\s*(\d{1,2})[:.](\d{2})", html or "")
+    return {"groups": [g for g in p.groups if g["items"]], "note": note, "start": f"{int(start[1])}:{start[2]}" if start else None}
 
 
 _MONTHS = {m: i + 1 for i, m in enumerate(["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca",

@@ -1,15 +1,19 @@
 {% extends "base.html" %}
 {% from "_macros.html" import crumbs %}
 {% from "_macros.html" import club_link, club_names, club_logo %}
+{% from "_amend_list.html" import amend_tabs, amend_list with context %}
+{% import "_bill.html" as bill with context %}
 {% block title %}{{ _("Skuteczne poprawki") }}: {{ _("Poprawki przyjęte przez Sejm") }}{% endblock %}
 {% block description %}{{ _("Wszystkie poprawki, wnioski mniejszości i poprawki Senatu, które Sejm przyjął w tej kadencji, i kto je zgłosił.") }}{% endblock %}
 {% block content %}
 {{ crumbs(root, [(root ~ "poprawki.html", _("Poprawki"))], _("Przyjęte poprawki")) }}
 <h1>{{ _("Poprawki przyjęte przez Sejm") }}</h1>
-{% set here = "adopted" %}{% include "_amend_nav.html" %}
+{{ amend_tabs("adopted") }}
 <p>{{ _("Wszystkie poprawki, wnioski mniejszości i poprawki Senatu, które Sejm przyjął w tej kadencji, i kto je zgłosił.") }}</p>
 
 <h2>{{ _("Skuteczność zgłaszających") }}</h2>
+{{ bill.effectiveness(proposers) }}
+<details class="how"><summary>{{ _("Tabela do sortowania") }}</summary><div class="how-body">
 <div class="table-scroll">
 <table>
   <thead><tr><th data-sort="text">{{ _("Zgłaszający / klub") }}</th><th class="num" data-sort="num">{{ _("głosowane") }}</th><th class="num" data-sort="num">{{ _("przyjęte") }}</th><th class="num" data-sort="num">{{ _("przyjęte (%)") }}</th><th></th></tr></thead>
@@ -26,6 +30,7 @@
   </tbody>
 </table>
 </div>
+</div></details>
 <p class="note">{{ _("Zgłaszający prowadzi do wszystkich jego poprawek, także odrzuconych.") }}</p>
 
 <h2>{{ _("Posłowie podpisani pod poprawkami i wnioskami") }}</h2>
@@ -47,28 +52,6 @@
 </table>
 </div>
 
-<h2>{{ _("Poprawki przyjęte przez Sejm") }} ({{ adopted | length }})</h2>
-<div class="filters">
-  <select id="proposer-filter" aria-label="{{ _('Zgłaszający / klub') }}">
-    <option value="">{{ _("Wszyscy zgłaszający") }}</option>
-    {% for p in proposers %}{% if p.adopted %}<option value="{{ p.name }}">{{ p.name | who }} ({{ p.adopted }})</option>{% endif %}{% endfor %}
-  </select>
-  <label><input type="checkbox" id="against-filter"> {{ _("Tylko wbrew rekomendacji komisji") }}</label>
-</div>
-<div class="table-scroll">
-<table id="adopted-table"><tbody>
-{% for row in adopted %}{% set v = row.v %}{% set a = v.amendments[0] %}
-<tr data-proposer="{{ v.proposer.clubs | sort | join('|') }}" data-against="{{ 1 if v.against_rec else 0 }}">
-  <td style="white-space:nowrap">{{ v.date | date_pl }}</td>
-  <td>
-    <a href="{{ vote_url(v, root) }}">{{ v.topic }}</a> · <span class="muted">{{ row.proposer | who }}{% if a.item and a.item.recommendation %} · {{ _("komisja") }}: {{ _(a.item.recommendation) }}{% endif %}</span>
-    {% if v.against_rec %} <span class="badge warn">{{ _("wbrew komisji") }}</span>{% endif %}
-    <div class="snippet" lang="pl">{% if v.bill and v.bill in bill_by_root %}<a href="{{ root }}ustawa/{{ v.bill }}.html">{{ v.agenda | truncate(110) }}</a>{% else %}{{ v.agenda | truncate(110) }}{% endif %}</div>
-    {% if a.item %}<div class="snippet" lang="pl">{{ a.item.text | truncate(220) }}</div>{% endif %}
-  </td>
-  <td class="num" style="white-space:nowrap"><span class="v-Y">{{ v.yes }}</span> / <span class="v-N">{{ v.no }}</span></td>
-</tr>
-{% endfor %}
-</tbody></table>
-</div>
+<h2 id="wszystkie">{{ _("Poprawki przyjęte przez Sejm") }} ({{ adopted | length }})</h2>
+{{ amend_list(amend_rows | selectattr("o") | list, lock_outcome="adopted") }}
 {% endblock %}

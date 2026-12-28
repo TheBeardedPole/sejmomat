@@ -1,38 +1,152 @@
 {% extends "base.html" %}
-{% from "_macros.html" import how %}
-{% from "_macros.html" import club_link, club_names, club_logo %}
-{% from "_macros.html" import vote_row, print_link, tag_chips, crumbs %}
+{#- A sitting's page in the new look (ux/wybory/sejmomat-posiedzenie-ux.json): the bills decided first; then one list of
+    the agenda's points, each with its debate (how many spoke, from which clubs, the recording) and its votes in
+    compact lines (time, our short name of the kind, the result with its bar), runs of amendments folded; the hall
+    beside it shows the vote pointed at, the reader's MPs, and plays the sitting's votes in turn. The "Porządek
+    obrad" tab keeps the agenda with every speech as before. #}
+{% from "_macros.html" import club_link, club_logo, print_link, tag_chips, crumbs %}
 {% from "_tabs.html" import bar as tab_bar with context %}
 {% from "_cards.html" import new_votes with context %}
+{% from "_votes.html" import vote_lines, vote_hall, decided_list with context %}
+{% set live = sitting == latest_sitting %}
+{% set main_votes = sitting_decided | map(attribute="v") | list %}
+{% set shown_v = main_votes[-1] if main_votes else votings[-1] %}
+{#- the sitting's days: [(day, first vote, votes)] #}
+{% set days = [] %}
+{% for v in votings %}{% if days and days[-1][0] == v.date[:10] %}{% set _x = days[-1][2].append(v) %}{% else %}{% set _x = days.append((v.date[:10], v, [v])) %}{% endif %}{% endfor %}
+{#- a debate's recording: "5 godz. 41 min" from its address's start and stop (ms) #}
+{% macro clip_length(clip) -%}
+{%- set a = (clip.split("start=")[1].split("&")[0] | int) if "start=" in clip else 0 %}{% set b = (clip.split("stop=")[1].split("&")[0] | int) if "stop=" in clip else 0 %}
+{%- set m = ((b - a) / 60000) | round | int %}{% if m >= 60 %}{{ m // 60 }} {{ _("godz.") }}{% endif %}{% if m % 60 or m < 60 %} {{ m % 60 }} {{ _("min") }}{% endif %}
+{%- endmacro %}
+{#- who spoke on a point: by club, the clubs in order of size, the rest (government, guests) together #}
+{% macro speakers_line(sp) -%}
+{%- set own = sp | selectattr("mp") | list %}
+{%- set ids = club_rows | map(attribute="id") | list %}
+<p class="sp-debate"><strong>{{ _("Debata") }}:</strong> {{ sp | length }} {{ sp | length | plural(_("wystąpienie"), _("wystąpienia"), _("wystąpień")) }}, {{ sp[0].date | date_pl }}{% if sp[-1].date != sp[0].date %} – {{ sp[-1].date | date_pl }}{% endif %}
+  <span class="sp-clubs">{% for c in club_rows %}{% set n = own | selectattr("club", "equalto", c.id) | list | length %}{% if n %}<span class="sp-club" style="--kc:var(--c-{{ club_colour_key(c.id) }})" title="{{ c.id | club_label }}: {{ n }}">{{ club_logo(c.id, root) }}<span class="visually-hidden">{{ c.id | club_label }}:</span> {{ n }}</span>{% endif %}{% endfor %}
+  {%- set others = sp | length - (own | selectattr("club", "in", ids) | list | length) %}
+  {%- if others %}<span class="sp-club sp-others">{{ _("rząd i inni") }} {{ others }}</span>{% endif %}</span></p>
+{%- endmacro %}
 {% block title %}{{ sitting_name(sitting, true) }}, {{ votings[0].date | date_pl }}{% endblock %}
 {% block description %}{{ sitting_name(sitting, true) }}, {{ votings[0].date | date_pl }}: {{ votings | length }} {{ _("głosowań") }}. {% for agenda, g in votings | groupby_consecutive("agenda") %}{% if agenda and loop.index <= 4 %}{{ agenda | truncate(70) }}; {% endif %}{% endfor %}{% endblock %}
+
+{% block axis %}
+<nav class="sit-axis" aria-label="{{ _('Dni posiedzenia') }}">
+  <p class="sit-axis-h">{{ _("Dni głosowań") }}</p>
+  <ol class="sit-days">
+    {%- for day, first, vs in days %}
+    <li><a href="#glosowanie-{{ first.votingNumber }}"><b>{{ day | date_pl }}</b> <span>{{ vs | length }} {{ vs | length | plural(_("głosowanie"), _("głosowania"), _("głosowań")) }}, {{ _("od") }} {{ first.date[11:16] }}</span></a></li>
+    {%- endfor %}
+  </ol>
+  {%- if agenda %}
+  <p class="sit-axis-h sit-points-h">{{ _("Punkty z głosowaniami") }}</p>
+  <ol class="sit-points">
+    {%- for g in agenda.groups %}{% for item in g["items"] if item.votes %}
+    <li><a href="#pkt-{{ item.n }}"><span class="sit-pn">{{ item.n }}</span><span lang="pl" title="{{ item.kind }} {{ item.rest }}">{{ item | point_subject | truncate(80) }}</span></a></li>
+    {%- endfor %}{% endfor %}
+  </ol>
+  {%- endif %}
+</nav>
+{% endblock %}
+
+{% block side %}
+{{ vote_hall(shown_v, root, caption=_("Sala w głosowaniu wskazanym na liście: figura to głos, kolor to klub."), list=true) }}
+{% endblock %}
+
 {% block content %}
 {{ crumbs(root, [(root ~ "posiedzenia.html", _("Posiedzenia"))], sitting_name(sitting)) }}
 <h1>{{ sitting_name(sitting, true) }}</h1>
-{% set live = sitting == latest_sitting %}
 {% if live %}{{ new_votes(sitting, votings[-1].votingNumber, upcoming.dates if upcoming and upcoming.number == sitting else []) }}{% endif %}
-<p class="muted">{% if live %}<span data-live-count data-base="{{ votings | length }}">{{ votings | length }}</span>{% else %}{{ votings | length }}{% endif %} {{ _("głosowań") }} · {{ votings[0].date | date_pl }}{% if live %} – <span data-live-last>{{ votings[-1].date | date_pl }}</span>{% elif votings[-1].date[:10] != votings[0].date[:10] %} – {{ votings[-1].date | date_pl }}{% endif %}</p>
-<p>{{ _("Jak głosowały kluby i ich posłowie na tym posiedzeniu") }}:
+<p class="tagline">{{ votings[0].date | date_pl }}{% if live %} – <span data-live-last>{{ votings[-1].date | date_pl }}</span>{% elif votings[-1].date[:10] != votings[0].date[:10] %} – {{ votings[-1].date | date_pl }}{% endif %}
+  · {% if live %}<span data-live-count data-base="{{ votings | length }}">{{ votings | length }}</span>{% else %}{{ votings | length }}{% endif %} {{ _("głosowań") }}
+  {%- set n_amend = votings | selectattr("amendments") | list | length %}{% if n_amend %}, {{ _("w tym nad poprawkami i wnioskami") }}: {{ n_amend }}{% endif %}</p>
+
+<section aria-labelledby="rozstrzygniete-h">
+<h2 id="rozstrzygniete-h">{{ _("Rozstrzygnięte w całości") }} ({{ sitting_decided | length }})</h2>
+{% if sitting_decided %}
+<p class="muted">{{ _("Ustawy i uchwały, o których Sejm zdecydował w całości na tym posiedzeniu, z wynikiem ostatniego głosowania nad każdą.") }}</p>
+{#- the first eight; the rest open with a button (static/app.js), all shown without scripts #}
+{{ decided_list(sitting_decided, root, shown=8, id="sit-decided") }}
+{% if sitting_decided | length > 8 %}<p><button type="button" class="link-btn" data-show-all="sit-decided" hidden>{{ _("Pokaż wszystkie") }} ({{ sitting_decided | length }})</button></p>{% endif %}
+{% else %}
+<p class="muted">{{ _("Na tym posiedzeniu nie rozstrzygnięto żadnego projektu w całości.") }}</p>
+{% endif %}
+</section>
+{#- below the wide layouts the hall comes here (static/votehall.js) #}
+<div data-hall-slot></div>
+
+<p class="sit-clubs">{{ _("Jak głosowały kluby i ich posłowie na tym posiedzeniu") }}:
   {% for c in club_rows if c.id in sitting_clubs %}{{ club_link(c.id, root, frag="#posiedzenie-" ~ sitting) }}{{ " · " if not loop.last }}{% endfor %}</p>
 
+{#- the point list: an agenda point with its debate and votes; votes the agenda does not place come after, by the
+    API's agenda wording; points with neither are listed folded at the end #}
+{% macro point_list() %}
+<div class="sit-list" data-hall-list>
+{%- if agenda %}
+  {%- set placed = [] %}{% set quiet = [] %}
+  {%- for g in agenda.groups %}{% for item in g["items"] %}
+  {%- set sp = item.speakers %}
+  {%- if item.votes or sp %}
+  {%- for v in item.votes %}{% set _x = placed.append(v.votingNumber) %}{% endfor %}
+  {%- set b = bill_by_root.get(item.bill) if item.bill else none %}
+  <section class="sp-item" id="pkt-{{ item.n }}">
+    <h3 class="sp-head"><span class="sp-n">{{ item.n }}</span><span lang="pl">{% if b %}<a href="{{ root }}ustawa/{{ item.bill }}.html"><strong>{{ item.kind }}</strong> {{ item.rest }}</a>{% else %}<strong>{{ item.kind }}</strong> {{ item.rest }}{% endif %}{% if item.eu %} <span class="eu" title="{{ _('Projekt mający na celu wykonanie prawa Unii Europejskiej') }}">UE</span>{% endif %}</span></h3>
+    {%- if b and b.tags %}<p class="tags-line">{{ tag_chips(b.tags, root) }}</p>{% endif %}
+    {%- if sp %}{{ speakers_line(sp) }}{% endif %}
+    <p class="links sp-links">
+      {#- a day with a Sejmplayer page: its way in as a tile (series ux/wybory/sejmomat-sejmplayer-ux2.json, step
+          "wejscie"), the statements drawn as a bar in their speakers' colours; playing here stays as a small link #}
+      {%- for day, clip in item.clips %}{% set pd = player_days.get(sitting ~ "-" ~ day) %}{% set segs = pd.segments.get(item.n) if pd else none %}
+      {%- if segs is not none %}<a class="sp-card" href="{{ root }}sejmplayer/{{ sitting }}-{{ day }}.html?p={{ item.n }}"><span class="sp-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span class="sp-segs">{% for left, width, c in segs %}<i style="left:{{ left }}%;width:{{ width }}%;background:var(--c-{{ c }})"></i>{% endfor %}</span></span><span class="sp-card-t"><b>{{ _("Oglądaj z tekstem") }}</b><span class="muted">{{ clip_length(clip) | trim }}{% if item.clips | length > 1 %} · {{ day | date_pl }}{% endif %} · {{ _("tekst każdej wypowiedzi") }}</span></span></a>
+      <button type="button" class="link-btn sp-here" data-clip="{{ clip }}" data-cap="{{ sitting }}-{{ day }}"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>{{ _("odtwórz tutaj") }}</button>
+      {%- else %}<button type="button" class="btn2 sp-rec" data-clip="{{ clip }}" data-cap="{{ sitting }}-{{ day }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>{{ _("Nagranie debaty") }}{% if item.clips | length > 1 %} · {{ day | date_pl }}{% endif %} <span class="muted">{{ clip_length(clip) }}</span></button>
+      {%- endif %}{% endfor %}
+      {%- if item.prints %}<span>{{ _("Druki") }}: {% for p in item.prints %}{{ print_link(p, root, printed) }}{{ ", " if not loop.last }}{% endfor %}</span>{% endif %}
+      {%- if sp %}<a href="#punkt-{{ item.n }}">{{ _("Lista mówców") }}</a>{% endif %}
+      {%- if item.bill %}<a href="{{ root }}ustawa/{{ item.bill }}.html">{{ _("Przebieg prac nad projektem") }} →</a>{% endif %}
+    </p>
+    {%- if item.votes %}{{ vote_lines(item.votes, root) }}{% else %}<p class="muted sp-none">{{ _("Bez głosowań na tym posiedzeniu.") }}</p>{% endif %}
+  </section>
+  {%- else %}{% set _x = quiet.append(item) %}{% endif %}
+  {%- endfor %}{% endfor %}
+  {%- set rest = votings | rejectattr("votingNumber", "in", placed) | list %}
+  {%- if rest %}
+  <section class="sp-item sp-rest">
+    <h3 class="sp-head">{{ _("Głosowania poza punktami porządku obrad") }}</h3>
+    {%- for label, group in rest | groupby_consecutive("agenda") %}
+    <p class="sp-sub" lang="pl">{{ label or _("Sprawy proceduralne") }}</p>
+    {{ vote_lines(group, root) }}
+    {%- endfor %}
+  </section>
+  {%- endif %}
+  {%- if quiet %}
+  <details class="sp-quiet"><summary>{{ _("Punkty bez debaty i głosowań na tym posiedzeniu") }} ({{ quiet | length }})</summary>
+    <ol>{% for item in quiet %}<li lang="pl"><span class="sp-n">{{ item.n }}</span> <strong>{{ item.kind }}</strong> {{ item.rest }}</li>{% endfor %}</ol>
+  </details>
+  {%- endif %}
+{%- else %}
+  {%- for label, group in votings | groupby_consecutive("agenda") %}
+  {%- set b = bill_by_root.get(group[0].bill) if group[0].bill else none %}
+  <section class="sp-item">
+    <h3 class="sp-head" lang="pl">{% if b %}<a href="{{ root }}ustawa/{{ group[0].bill }}.html">{{ label or _("Sprawy proceduralne") }}</a>{% else %}{{ label or _("Sprawy proceduralne") }}{% endif %}</h3>
+    {%- if b and b.tags %}<p class="tags-line">{{ tag_chips(b.tags, root) }}</p>{% endif %}
+    {{ vote_lines(group, root) }}
+  </section>
+  {%- endfor %}
+{%- endif %}
+</div>
+{#- votes taken since the build, added here by static/newvotes.js #}
+{% if live %}<div class="vote-list"></div>{% endif %}
+{% endmacro %}
+
 {% if agenda %}
-{% set tabs = [("glosowania", _("Głosowania"), votings | length), ("porzadek", _("Porządek obrad"), agenda.groups | sum(attribute="items", start=[]) | length)] %}
+{% set tabs = [("glosowania", _("Punkty i głosowania"), votings | length), ("porzadek", _("Porządek obrad"), agenda.groups | sum(attribute="items", start=[]) | length)] %}
 {{ tab_bar(tabs) }}
 <div class="tab-panels">
 <section class="tab-panel" id="glosowania">
-<h2 class="tab-title">{{ _("Głosowania") }}</h2>
-<div class="vote-list">
-{% for agenda, group in votings | groupby_consecutive("agenda") %}
-<section class="agenda">
-  <h2 class="h3">{% if group[0].bill and group[0].bill in bill_by_root %}<a href="{{ root }}ustawa/{{ group[0].bill }}.html">{{ agenda or _("Sprawy proceduralne") }}</a>{% else %}{{ agenda or _("Sprawy proceduralne") }}{% endif %}</h2>
-  {% if group[0].bill in bill_by_root and bill_by_root[group[0].bill].tags %}<p class="tags-line">{{ tag_chips(bill_by_root[group[0].bill].tags, root) }}</p>{% endif %}
-  <div class="table-scroll"><table><tbody>
-    {% for v in group %}{{ vote_row(v, root, "glosowanie-" ~ v.votingNumber) }}
-    {% endfor %}
-  </tbody></table></div>
-</section>
-{% endfor %}
-</div>
+<h2 class="tab-title">{{ _("Punkty i głosowania") }}</h2>
+{{ point_list() }}
 </section>
 
 <section class="tab-panel" id="porzadek">
@@ -55,14 +169,19 @@
       {% if b and b.speeches %}<a href="{{ root }}ustawa/{{ item.bill }}.html#wystapienia">{{ _("Debata z nagraniami") }} →</a>{% endif %}
       {% if item.bill %}<a href="{{ root }}ustawa/{{ item.bill }}.html">{{ _("Przebieg prac nad projektem") }} →</a>{% endif %}
       {% if item.prints %}<span>{{ _("Druki") }}: {% for p in item.prints %}{{ print_link(p, root, printed) }}{{ ", " if not loop.last }}{% endfor %}</span>{% endif %}
-      {% for day, clip in item.clips %}<button type="button" class="link-btn" data-clip="{{ clip }}">▶ {{ _("Nagranie") }}{% if item.clips | length > 1 %} · {{ day | date_pl }}{% endif %}</button>{% endfor %}
+      {% for day, clip in item.clips %}<button type="button" class="link-btn" data-clip="{{ clip }}" data-cap="{{ sitting }}-{{ day }}">▶ {{ _("Nagranie") }}{% if item.clips | length > 1 %} · {{ day | date_pl }}{% endif %}</button>{% endfor %}
       {% if not item.votes and not sp %}<span class="muted">{{ _("bez debaty i głosowań na tym posiedzeniu") }}</span>{% endif %}
     </p>
     {% if sp %}
     <details class="speakers" lang="{{ lang }}"{% if item.clip_bases %} data-bases="{{ item.clip_bases | tojson | forceescape }}"{% endif %}>
       <summary>{{ _("Wystąpienia") }}: {{ sp | length }} · {{ sp[0].date | date_pl }}{% if sp[-1].date != sp[0].date %} – {{ sp[-1].date | date_pl }}{% endif %}</summary>
       <ol lang="pl">
-        {% for x in sp %}<li>{% if x.c %}<button type="button" class="sp-play" data-c="{{ x.c }}" title="{{ _("Wideo") }}" aria-label="{{ _("Wideo") }}: {{ x.name }}">▶</button> {% endif %}<a href="https://www.sejm.gov.pl/Sejm{{ TERM }}.nsf/wypowiedz.xsp?posiedzenie={{ sitting }}&amp;dzien={{ x.day }}&amp;wyp={{ x.num }}" target="_blank" rel="noopener">{{ x.name }}</a> <span class="muted">{{ x.club | club_label if x.mp else x.function }}{% if x.unspoken %} · {{ _("na piśmie") }}{% endif %}</span></li>
+        {% for x in sp %}<li>{% if x.c %}<button type="button" class="sp-play" data-c="{{ x.c }}" data-cap="{{ sitting }}-{{ x.date }}" data-num="{{ x.num }}" title="{{ _("Wideo") }}" aria-label="{{ _("Wideo") }}: {{ x.name }}">▶</button>{% endif %}
+          {#- the name opens Sejmplayer at the statement (series ux/wybory/sejmomat-sejmplayer-ux2.json, step "mowcy"), the
+              Sejm's transcript beside it #}
+          {%- set steno = "https://www.sejm.gov.pl/Sejm" ~ TERM ~ ".nsf/wypowiedz.xsp?posiedzenie=" ~ sitting ~ "&dzien=" ~ x.day ~ "&wyp=" ~ x.num %}
+          {%- if x.c and (sitting ~ "-" ~ x.date) in player_days %} <a class="sp-name" href="{{ root }}sejmplayer/{{ sitting }}-{{ x.date }}.html?n={{ x.num }}" title="{{ _("Oglądaj z tekstem od tej wypowiedzi") }}">{{ x.name }}</a> <span class="muted">{{ x.club | club_label if x.mp else x.function }}</span> <a class="sp-steno" href="{{ steno }}" target="_blank" rel="noopener">{{ _("stenogram") }} ↗</a>
+          {%- else %} <a href="{{ steno }}" target="_blank" rel="noopener">{{ x.name }}</a> <span class="muted">{{ x.club | club_label if x.mp else x.function }}{% if x.unspoken %} · {{ _("na piśmie") }}{% endif %}</span>{% endif %}</li>
         {% endfor %}
       </ol>
     </details>
@@ -72,22 +191,14 @@
 </ol>
 {% endfor %}
 {% if agenda.note %}<p class="note" lang="pl">{{ agenda.note }}</p>{% endif %}
-<script src="{{ site_root }}static/clips.js?v={{ static_version('clips.js') }}" data-hls="{{ site_root }}static/vendor/hls.light.min.js"
-  data-failed="{{ _("Nie udało się odtworzyć nagrania. Spróbuj w stenogramie na stronie Sejmu.") }}" defer></script>
 </section>
 </div>
 {% else %}
-<div class="vote-list">
-{% for agenda, group in votings | groupby_consecutive("agenda") %}
-<section class="agenda">
-  <h2 class="h3">{% if group[0].bill and group[0].bill in bill_by_root %}<a href="{{ root }}ustawa/{{ group[0].bill }}.html">{{ agenda or _("Sprawy proceduralne") }}</a>{% else %}{{ agenda or _("Sprawy proceduralne") }}{% endif %}</h2>
-  {% if group[0].bill in bill_by_root and bill_by_root[group[0].bill].tags %}<p class="tags-line">{{ tag_chips(bill_by_root[group[0].bill].tags, root) }}</p>{% endif %}
-  <div class="table-scroll"><table><tbody>
-    {% for v in group %}{{ vote_row(v, root, "glosowanie-" ~ v.votingNumber) }}
-    {% endfor %}
-  </tbody></table></div>
-</section>
-{% endfor %}
-</div>
+{{ point_list() }}
 {% endif %}
+<script src="{{ site_root }}static/captions.js?v={{ static_version('captions.js') }}" defer></script>
+<script src="{{ site_root }}static/clips.js?v={{ static_version('clips.js') }}" data-hls="{{ site_root }}static/vendor/hls.light.min.js"
+  data-cap="{{ site_root }}dane/napisy/" data-l-captions="{{ _("Napisy ze stenogramu") }}" data-l-chapters="{{ _("Wystąpienia w nagraniu") }}"
+  data-l-note="{{ _("Kliknięcie przeskakuje do wystąpienia. Napisy (w menu odtwarzacza) to tekst stenogramu rozłożony na czas wystąpienia, więc pokazują się orientacyjnie, z kilkusekundowym przybliżeniem.") }}"
+  data-failed="{{ _("Nie udało się odtworzyć nagrania. Spróbuj w stenogramie na stronie Sejmu.") }}" defer></script>
 {% endblock %}

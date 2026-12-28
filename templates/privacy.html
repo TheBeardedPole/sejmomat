@@ -6,6 +6,16 @@
 <div class="prose">
 {{ crumbs(root, [], _("Prywatność")) }}
 <h1>{{ _("Prywatność") }}</h1>
+{#- the page in short (series sejmomat-szukaj-ux "skrót"): four answers, each leading to its part #}
+<section class="tldr" aria-labelledby="tldr-h">
+  <h2 id="tldr-h">{{ _("W skrócie") }}</h2>
+  <dl>
+    <div><dt>{{ _("Czy nas śledzicie?") }}</dt><dd>{% if GA_ID %}{{ _("Nie. Bez reklam i bez profilowania; statystyki odwiedzin tylko po Twojej zgodzie.") }}{% else %}{{ _("Nie. Bez reklam, bez profilowania i bez narzędzi analitycznych.") }}{% endif %} <a href="#{{ 'co-dzieje-sie-gdy-odwiedzasz-strone' if lang == 'pl' else 'what-happens-when-you-visit' }}">{{ _("Szczegóły") }}</a></dd></div>
+    <div><dt>{{ _("Co zostaje w przeglądarce?") }}</dt><dd>{{ _("Ustawienia, o które prosisz (wygląd, tematy, przypięci posłowie, ostatnio oglądane strony). Nie wysyłamy ich nigdzie.") }} <a href="#{{ 'co-dzieje-sie-gdy-odwiedzasz-strone' if lang == 'pl' else 'what-happens-when-you-visit' }}">{{ _("Pamięć przeglądarki") }}</a></dd></div>
+    <div><dt>{{ _("Skąd dane posłów?") }}</dt><dd>{{ _("Z oficjalnego API Sejmu i z PKW: to informacje publiczne o pełnieniu mandatu.") }} <a href="#{{ 'dane-poslow' if lang == 'pl' else 'data-about-mps' }}">{{ _("Dane posłów") }}</a></dd></div>
+    <div><dt>{{ _("Jak skorzystać z praw?") }}</dt><dd>{{ _("Napisz do administratora; możesz też złożyć skargę do Prezesa UODO.") }} <a href="#{{ 'twoje-prawa' if lang == 'pl' else 'your-rights' }}">{{ _("Twoje prawa") }}</a></dd></div>
+  </dl>
+</section>
 {% if lang == "pl" %}
 <nav class="toc" aria-label="Na tej stronie"><ol><li><a href="#kto-prowadzi-strone">Kto prowadzi stronę</a></li><li><a href="#co-dzieje-sie-gdy-odwiedzasz-strone">Co dzieje się, gdy odwiedzasz stronę</a></li><li><a href="#dane-poslow">Dane posłów</a></li><li><a href="#twoje-prawa">Twoje prawa</a></li></ol></nav>
 <h2 id="kto-prowadzi-strone">Kto prowadzi stronę</h2>
@@ -44,12 +54,22 @@ przetwarzanych w związku z działaniem strony.</p>
       Jeśli użyjesz przełącznika trybu jasnego i ciemnego, zapisujemy tam też ten wybór. To ustawienie, o które prosisz, więc nie wymaga zgody.
       Tak samo z zainteresowaniami wybranymi na stronie głównej (lub informacją, że pominięto ten krok) i datą ich ostatniego
       potwierdzenia: służą tylko do pokazania wydarzeń w tych tematach, nie są nigdzie wysyłane i nie trafiają do żadnych statystyk;
-      podobnie to, czy zwinąłeś plan sali posiedzeń na stronie głównej, i Twoja tier lista posłów (kategorie, kto w której jest, filtry).
+      podobnie to, czy zwinąłeś plan sali posiedzeń na stronie głównej, Twoja tier lista posłów (kategorie, kto w której jest, filtry) i wybrany widok różnicy w poprawkach (sejmomat-widok-poprawki: np. „obok siebie”, słowa albo frazy).
       Link do udostępnienia tier listy zawiera ją w samym adresie, więc nie trafia ona na nasz serwer.
+      Tak samo ostatnio oglądane strony (do ośmiu, dla szybkich skoków pod Ctrl+K; usuniesz je poleceniem „Wyczyść ostatnio oglądane”)
+      i to, czy wyniki głosowań w transmisji mają czekać na obraz, a także wielkość pisma i szybkość odtwarzania wybrane w Sejmplayerze, polubione tam wypowiedzi i sposób grupowania listy poprawek (według ustaw, posiedzeń albo zgłaszających).
       Tylko jeśli się zgodzisz, zapisujemy tam także, ile czasu spędziłeś dziś na stronie i czy widziałeś już dziś okienko
       o wsparciu projektu, po to, by pokazywało się najwyżej raz dziennie. Bez zgody nic z tego nie zapisujemy: okienko
       może się wtedy pojawić po kilku minutach na jednej podstronie. Dane te nie opuszczają Twojego urządzenia.
       Wybór możesz zmienić w każdej chwili linkiem „Ustawienia zgody” w stopce.</li>
+  <li id="glos"><strong>Obsługa głosem.</strong> Mikrofon włącza się dopiero wtedy, gdy sam uruchomisz obsługę głosem (w Kompasie albo w szukaniu)
+      i zgodzisz się na nią. Mowę rozpoznaje Twoja przeglądarka, nie Sejmomat: nagranie nie trafia na nasz serwer. Przeglądarka może
+      wysłać je swojemu dostawcy: Google (Chrome), Apple (Safari) albo Microsoftowi (Edge), według jego zasad prywatności. Gdy przeglądarka
+      ma model mowy dla Twojego języka na urządzeniu, używamy jego, a nagranie nie opuszcza urządzenia. Niektóre głosy czytające też działają przez
+      internet: ich dostawca otrzymuje wtedy czytany tekst, w Kompasie także powtórzoną na głos odpowiedź. Używamy ich tylko wtedy, gdy zgoda obejmuje dostawcę przeglądarki.
+      Odpowiedzi mówione w Kompasie mogą ujawniać poglądy polityczne, dlatego Kompas prosi o osobną, wyraźną zgodę (art. 9 ust. 2 lit. a RODO).
+      Zgodę, wybrany głos i tempo zapisujemy w localStorage (sejmomat-glos). Zgodę wycofasz w „Ustawieniach głosu”
+      albo tutaj: <button type="button" class="btn2" data-voice-withdraw hidden>Wycofaj zgodę na mikrofon</button> (przycisk jest widoczny, gdy zgoda została udzielona).</li>
   <li><strong>Zdjęcia posłów.</strong> Zdjęcia na stronach posłów i w grach są wczytywane bezpośrednio z serwerów Sejmu
       (api.sejm.gov.pl), więc serwer Sejmu otrzymuje wtedy Twój adres IP, tak jak przy wizycie na stronie Sejmu.</li>
   <li><strong>Nagrania wystąpień i posiedzeń komisji.</strong> Wideo z wystąpień posłów i z posiedzeń komisji jest odtwarzane
@@ -140,12 +160,23 @@ the data processed in connection with the site.</p>
       If you use the light/dark switch, it also holds that choice, a setting you asked for, so it needs no consent.
       The same goes for the interests you pick on the home page (or the note that you skipped that step) and the date you last
       confirmed them: they are used only to show events in those topics, are never sent anywhere and never go into any statistics;
-      likewise whether you folded the seating plan on the home page, and your MP tier list (categories, who is in which, filters).
+      likewise whether you folded the seating plan on the home page, your MP tier list (categories, who is in which, filters) and the view you chose for an amendment's changes (sejmomat-widok-poprawki: side by side, words or phrases).
       The tier list's share link holds the list in the address itself, so it does not reach our server.
+      The same goes for the pages you saw lately (up to eight, for the quick jumps under Ctrl+K; the command "Clear recently viewed"
+      removes them), whether vote results in the broadcast should wait for the picture, and the text size and playback speed chosen in Sejmplayer, the speeches liked there and how the list of amendments is grouped (by bill, sitting or proposer).
       Only if you agree, it also holds how long you have spent on the site today and whether you have seen the window about
       supporting the project today, so that it appears at most once a day. Without consent none of this is stored: the window
       may then appear after a few minutes on one page. This never leaves your device.
       You can change your choice at any time with the “Consent settings” link in the footer.</li>
+  <li id="voice"><strong>Voice control.</strong> The microphone comes on only after you start voice control yourself (in the Compass or in search)
+      and agree to it. Your browser recognises the speech, not Sejmomat: the recording never reaches our server. The browser may send it
+      to its maker: Google (Chrome), Apple (Safari) or Microsoft (Edge), under their privacy rules. Where the browser has a speech model
+      for your language on the device, we use that, and the recording does not leave the device. Some reading voices work over the
+      internet too: their maker then receives the text being read, in the Compass also your answer said back to you. We use them only
+      when your consent covers the browser's maker. Answers spoken in the Compass can reveal political views, so the Compass asks for
+      a separate, explicit consent (Art. 9(2)(a) GDPR). The consent and the voice and speed you choose are kept in localStorage
+      (sejmomat-glos). You can withdraw the consent in “Voice settings” or here:
+      <button type="button" class="btn2" data-voice-withdraw hidden>Withdraw microphone consent</button> (the button shows once consent has been given).</li>
   <li><strong>Photos of MPs.</strong> Photos on MP pages and in the games are loaded directly from the Sejm's servers
       (api.sejm.gov.pl), so the Sejm's server receives your IP address, as it would if you visited the Sejm's website.</li>
   <li><strong>Speech and committee videos.</strong> Videos of MPs' speeches and of committee meetings play directly from the

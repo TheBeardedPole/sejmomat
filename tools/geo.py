@@ -4,6 +4,7 @@ powiat rights), with a point for its label, for the maps on okregi.html, the con
 
     python tools/geo.py fetch    # GUGiK's powiat boundaries into cache/geo/ (about 100 MB of GML, a few minutes)
     python tools/geo.py build    # data/geo/okregi.json from them (needs Node for mapshaper, through npx)
+    python tools/geo.py fit      # only the projection of an existing data/geo/okregi.json (380 small requests)
 
 The boundaries are GUGiK's register of boundaries (Państwowy Rejestr Granic, layer A02_Granice_powiatow, from its
 WFS service), free to reuse under the Geodetic and Cartographic Law; the site credits "Źródło: GUGiK". They come in
@@ -13,6 +14,11 @@ name within the constituency's voivodeship (the first two digits of its TERYT co
 the 380 is matched to no constituency or to two. mapshaper simplifies the powiats with their shared borders kept
 exact, then joins them into constituencies, so the two layers fit each other. Redo it if the constituencies are
 redrawn or the powiats change.
+
+The file also keeps the projection from PUWG 1992 to the map's units ("projection": x = scale * (easting - x0),
+y = scale * (-northing - y0)), so a point from the reader's location can be placed on the map (static/district.js).
+`fit` finds it for a file made before it was kept: each powiat's envelope from the WFS (one request a powiat, the
+outline left out) against its bounding box on the map, by least squares; off by about 0.2 of a unit (150 m).
 """
 import json
 import re
@@ -182,6 +188,7 @@ def build():
         # the powiats of the same detail; "label": a point inside it; "bbox": [x0, y0, x1, y1]
         "country": path_d(coarse[3][0]["geometry"], fit, 0),   # Poland's outline, for the small maps
         "districts": {}, "powiats": {},
+        "projection": {"crs": "EPSG:2180", "scale": scale, "x0": x0, "y0": y0},
     }
     label_at = {f["properties"]["district"]: [round(v) for v in fit(*f["geometry"]["coordinates"])] for f in labels}
     country = {f["properties"]["district"]: f["geometry"] for f in coarse[1]}
@@ -201,5 +208,53 @@ def build():
           f"constituencies zoomed {size('zoom', out['districts'])} KB, powiats {size('d', out['powiats'])} KB)")
 
 
+def _bbox(d):
+    """[x0, y0, x1, y1] of an SVG path written by path_d."""
+    xs, ys = [], []
+    for ring in re.findall(r"M[^z]*z", d):
+        nums = [float(n) for n in re.findall(r"-?[\d.]+", ring)]
+        x, y = nums[0], nums[1]
+        xs.append(x), ys.append(y)
+        for i in range(2, len(nums) - 1, 2):
+            x, y = x + nums[i], y + nums[i + 1]
+            xs.append(x), ys.append(y)
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def fit():
+    """The projection of data/geo/okregi.json, found from the powiats' envelopes (see the module's notes)."""
+    cache = CACHE / "envelopes.json"
+    env = json.loads(cache.read_text()) if cache.exists() else {}
+    url = (WFS.replace("COUNT=40", "COUNT=1") + "&PROPERTYNAME=ms:JPT_KOD_JE")
+    start = len(env)
+    while True:
+        with urllib.request.urlopen(url.format(start), timeout=60) as r:
+            xml = r.read().decode()
+        if 'numberReturned="0"' in xml:
+            break
+        lo, hi = re.search(r"lowerCorner>([\d.]+) ([\d.]+)<", xml), re.search(r"upperCorner>([\d.]+) ([\d.]+)<", xml)
+        env[re.search(r"JPT_KOD_JE>(\d+)<", xml)[1]] = [float(lo[1]), float(lo[2]), float(hi[1]), float(hi[2])]
+        start += 1
+    CACHE.mkdir(parents=True, exist_ok=True)
+    cache.write_text(json.dumps(env))
+    out = json.loads(OUT.read_text(encoding="utf-8"))
+    # the envelope is northing, easting; on the map x = scale * (easting - x0), y = scale * (-northing - y0)
+    pairs = []
+    for code, p in out["powiats"].items():
+        b, (n0, e0, n1, e1) = _bbox(p["d"]), env[code]
+        pairs += [(e0, b[0], 0), (e1, b[2], 0), (-n1, b[1], 1), (-n0, b[3], 1)]
+    # one scale for both axes, an offset each: least squares on (source, map, axis)
+    mean = [sum(src for src, _, ax in pairs if ax == a) / sum(1 for *_, ax in pairs if ax == a) for a in (0, 1)]
+    mmap = [sum(m for _, m, ax in pairs if ax == a) / sum(1 for *_, ax in pairs if ax == a) for a in (0, 1)]
+    num = sum((src - mean[ax]) * (m - mmap[ax]) for src, m, ax in pairs)
+    den = sum((src - mean[ax]) ** 2 for src, _, ax in pairs)
+    scale = num / den
+    x0, y0 = (mean[a] - mmap[a] / scale for a in (0, 1))
+    err = [abs(scale * (src - (x0, y0)[ax]) - m) for src, m, ax in pairs]
+    print(f"scale {scale:.9f}, x0 {x0:.1f}, y0 {y0:.1f}; off by {sum(err) / len(err):.2f} on average, {max(err):.2f} at most")
+    out["projection"] = {"crs": "EPSG:2180", "scale": round(scale, 12), "x0": round(x0, 1), "y0": round(y0, 1)}
+    OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 if __name__ == "__main__":
-    {"fetch": fetch, "build": build}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit(__doc__))()
+    {"fetch": fetch, "build": build, "fit": fit}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit(__doc__))()

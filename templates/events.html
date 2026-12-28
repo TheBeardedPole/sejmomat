@@ -1,15 +1,38 @@
 {% extends "base.html" %}
 {% from "_macros.html" import crumbs %}
 {% from "_for_you.html" import for_you with context %}
-{# Every event in the reader's topics from the last days, by sitting (static/home.js,
-   page "feed"); the home page shows only the weightiest few. #}
+{% from "_topics.html" import name, interest_axis with context %}
+{# Every bill in the reader's topics that moved in the last days, each once on its line (static/home.js, page "feed",
+   drawn by static/topics.js); the filters are the page's axis, the ways to follow the topics its side. The home
+   page shows only the weightiest few. #}
 {% block title %}{{ _("Wydarzenia w Twoich tematach") }}{% endblock %}
 {% block description %}{{ _("Głosowania, etapy prac nad projektami i punkty porządku obrad w tematach, które obserwujesz.") }}{% endblock %}
+{% block axis %}
+<div class="tfilters" id="tematy-filtry">
+  <h2 class="taxis-h">{{ _("Zawęź") }}</h2>
+</div>
+<div class="taxis-more">{{ interest_axis() }}</div>
+{% endblock %}
+{% block side %}
+<section class="tside">
+  <h2>{{ _("Obserwuj bez konta") }}</h2>
+  <p class="muted">{{ _("Tematy zostają w tej przeglądarce; co 30 dni zapytamy, czy są nadal aktualne. Każdy dział ma też kanał RSS i kalendarz posiedzeń.") }}</p>
+  <div class="tlink" id="tematy-link" hidden></div>
+  <ul class="tsubs-all" id="tematy-subs">
+    {%- for i in interest_list %}
+    <li data-dzial="{{ i.id }}"><a href="{{ root }}dzial/{{ i.id }}.html">{{ name(i) }}</a>
+      <span><a class="tsub rss" href="{{ site_root }}kanal/dzial-{{ i.id }}.xml" type="application/rss+xml">RSS</a>
+      <a class="tsub ics" href="{{ site_root }}kalendarz/dzial-{{ i.id }}.ics" type="text/calendar">{{ _("Kalendarz") }}</a></span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{% endblock %}
 {% block content %}
-{{ crumbs(root, [], _("Wydarzenia w Twoich tematach")) }}
+{{ crumbs(root, [(root ~ "tematy.html", _("Tematy"))], _("Wydarzenia w Twoich tematach")) }}
 <h1>{{ _("Wydarzenia w Twoich tematach") }}</h1>
 <noscript><p>{{ _("Ta strona działa w przeglądarce: tematy, które obserwujesz, zostają tylko u Ciebie. Włącz JavaScript, by ją zobaczyć.") }}</p></noscript>
 {{ for_you("feed") }}
 <script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
+<script src="{{ site_root }}static/topics.js?v={{ static_version('topics.js') }}" defer></script>
 <script src="{{ site_root }}static/home.js?v={{ static_version('home.js') }}" defer></script>
 {% endblock %}

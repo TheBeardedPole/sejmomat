@@ -2,6 +2,7 @@
 {% from "_macros.html" import how, crumbs, club_link %}
 {% from "_section_nav.html" import section_nav with context %}
 {% from "_veto.html" import veto_status with context %}
+{% from "_frame.html" import result_bar %}
 {% set rows = vetoes.vetoes %}
 {% block title %}{{ _("Weta Prezydenta") }}{% endblock %}
 {% block description %}{{ rows | length }} {{ rows | length | plural(_("ustawa zawetowana"), _("ustawy zawetowane"), _("ustaw zawetowanych")) }} {{ _("w tej kadencji: uzasadnienia Prezydenta i głosowania Sejmu nad odrzuceniem weta.") }}{% endblock %}
@@ -21,6 +22,61 @@
   <div class="card stat"><b>{{ rows | selectattr("status", "equalto", "overridden") | list | length }}</b>{{ _("weto odrzucone") }}</div>
   <div class="card stat"><b>{{ rows | selectattr("status", "in", ["waiting", "committee"]) | list | length }}</b>{{ _("Sejm nie głosował") }}</div>
 </div>
+
+{% set waiting = rows | selectattr("status", "in", ["waiting", "committee"]) | rejectattr("waiting_days", "none") | sort(attribute="waiting_days", reverse=true) %}
+{% if waiting %}
+{% set top = waiting[0].waiting_days or 1 %}
+<h2 id="czekaja">{{ _("Czekają na Sejm") }}</h2>
+<p>{{ _("Weta, nad którymi Sejm jeszcze nie głosował: ile dni minęło od weta, najdłużej czekające pierwsze. Konstytucja nie daje Sejmowi terminu.") }}</p>
+{% macro wait_row(x, top) %}
+  <div class="vt-row"><span class="vt-name" lang="pl">{% if x.bill %}<a href="{{ root }}ustawa/{{ x.bill.root }}.html">{{ x.bill.name }}</a>{% else %}{{ x.title | truncate(80) }}{% endif %}
+      <span class="muted">{{ x.president }}, {{ x.veto | date_pl }}{% if x.status == "committee" %} · {{ _("w komisji") }}{% endif %}</span></span>
+    <span class="vt-bar" aria-hidden="true"><i style="width:{{ '%.1f' | format(x.waiting_days / top * 100) }}%"></i></span>
+    <b>{{ x.waiting_days }} {{ x.waiting_days | plural(_("dzień"), _("dni"), _("dni")) }}</b></div>
+{% endmacro %}
+<div class="vt-wait">
+  {%- for x in waiting[:12] %}{{ wait_row(x, top) }}{% endfor %}
+</div>
+{% if waiting | length > 12 %}
+<details class="vt-more"><summary>{{ _("Pozostałe") }} ({{ waiting | length - 12 }})</summary>
+<div class="vt-wait">{% for x in waiting[12:] %}{{ wait_row(x, top) }}{% endfor %}</div>
+</details>
+{% endif %}
+{% endif %}
+
+{% set voted_rows = rows | selectattr("vote") | list %}
+{% if voted_rows %}
+<h2 id="glosowal">{{ _("Sejm głosował") }}</h2>
+<p>{{ _("Głosowania nad ponownym uchwaleniem ustawy: „za” to odrzucenie weta, kreska to potrzebne 3/5 głosujących.") }}</p>
+<div class="vt-voted">
+  {%- for x in voted_rows %}
+  <div class="vt-row"><span class="vt-name" lang="pl">{% if x.bill %}<a href="{{ root }}ustawa/{{ x.bill.root }}.html">{{ x.bill.name }}</a>{% else %}{{ x.title | truncate(80) }}{% endif %}
+      <span class="muted">{{ x.president }}, {{ _("weto") }} {{ x.veto | date_pl }}</span></span>
+    <span class="vt-res"><a href="{{ vote_url(x.vote, root) }}" aria-label="{{ _("Głosowanie") }}: {{ x.vote.yes }} {{ _("za") }}, {{ x.vote.no }} {{ _("przeciw") }}, {{ x.vote.abstain }} {{ _("wstrzymało się") }}">{{ result_bar(x.vote, mini=true) }}</a>
+      {%- if x.status == "overridden" %}<b class="v-Y">{{ _("Weto odrzucone") }}</b>{% else %}<b class="v-N">{{ _("Weto utrzymane") }}</b>{% endif %}</span>
+    <span class="vt-short">{{ x.vote.yes }} {{ _("za") }}, {{ _("potrzeba") }} {{ x.vote.majorityVotes }}{% if x.short %}: <b>{{ _("zabrakło") }} {{ x.short }}</b>{% endif %}</span></div>
+  {%- endfor %}
+</div>
+{% endif %}
+
+{% if rows %}
+<h2 id="miesiace">{{ _("Weta miesiąc po miesiącu") }}</h2>
+<p>{{ _("Kwadrat to weto, kolor mówi, co zrobił z nim Sejm. Kolumna to miesiąc od grudnia 2023.") }}</p>
+{#- one picture for assistive tech; a click on a square opens the veto (static/app.js), linked from the table below too #}
+<div class="vt-months" role="img" aria-label="{{ _('Weta miesiąc po miesiącu') }}">
+  {%- for m in vetoes.months %}
+  <div class="vt-m{% if m.month == 1 %} y{% endif %}{% if m.year == 2025 and m.month == 8 %} pres{% endif %}">
+    <span class="vt-sqs">{% for x in m.vetoes | reverse %}<i class="vt-sq {{ x.status }}" data-href="{{ root }}weto/{{ x.slug }}.html" title="{{ x.veto | date_pl }}: {{ x.bill.name if x.bill else x.title | truncate(80) }}"></i>{% endfor %}</span>
+    <span class="vt-ml">{{ m.month | roman }}{% if m.month == 1 or loop.first %}<br><b>{{ m.year }}</b>{% endif %}</span>
+  </div>
+  {%- endfor %}
+</div>
+<ul class="vt-legend">
+  <li><i class="vt-sq overridden"></i>{{ _("weto odrzucone") }}</li><li><i class="vt-sq upheld"></i>{{ _("weto utrzymane") }}</li>
+  <li><i class="vt-sq committee"></i>{{ _("w komisji") }}</li><li><i class="vt-sq waiting"></i>{{ _("Sejm nie głosował") }}</li>
+  <li><i class="vt-pres"></i>{{ _("zmiana prezydenta: 6 sierpnia 2025") }}</li>
+</ul>
+{% endif %}
 
 <h2>{{ _("Zawetowane ustawy") }}</h2>
 <p class="muted">{{ _("Od najnowszych. Uzasadnienie to tekst wniosku Prezydenta, odczytany ze skanu druku.") }}</p>
@@ -53,7 +109,8 @@
 <div class="table-scroll"><table class="veto-stats">
   <thead><tr><th>{{ _("Klub") }}</th><th>{{ _("za") }}</th><th>{{ _("przeciw") }}</th><th>{{ _("wstrzymało się") }}</th><th>{{ _("nie głosowało") }}</th></tr></thead>
   <tbody>
-  {% for club, t in tally | dictsort | sort(attribute="1.Y", reverse=true) %}
+  {% set known = club_rows | map(attribute="id") | select("in", tally) | list %}
+  {% for club in known + (tally | list | reject("in", known) | sort) %}{% set t = tally[club] %}
   <tr><td>{% if club == "niez." %}{{ _("niezrzeszeni") }}{% else %}{{ club_link(club, root) }}{% endif %}</td>
     <td class="v-Y">{{ t.Y }}</td><td class="v-N">{{ t.N }}</td><td>{{ t.A }}</td><td>{{ t.X }}</td></tr>
   {% endfor %}

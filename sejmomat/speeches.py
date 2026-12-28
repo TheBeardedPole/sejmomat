@@ -167,6 +167,24 @@ def clip(statement, videos):
     return f"{video['link']}?start={ms(start - timedelta(seconds=CLIP_PAD))}&stop={ms(end + timedelta(seconds=CLIP_PAD))}"
 
 
+def captions(days, club_at):
+    """{"<sitting>-<date>": {"<num>": [start, end, name, MP id, club, function, text]}}: the spoken statements of each
+    sitting day that fall inside its video, times as seconds since the epoch. Read by the browser when a recording
+    is played (static/captions.js): the chapters of a debate and the captions are made from it."""
+    out = {}
+    for d in days:
+        rows = {}
+        for st in d["statements"]:
+            if not st["text"] or not clip(st, d["videos"]):
+                continue
+            rows[str(st["num"])] = [int(_when(st["start"]).timestamp()), int(_when(st["end"]).timestamp()), st["name"],
+                                    st["mp"] or 0, (club_at(st["mp"], d["date"]) if st["mp"] else None) or "",
+                                    st["function"], st["text"]]
+        if rows:
+            out[f"{d['sitting']}-{d['date']}"] = rows
+    return out
+
+
 def _entry(d, st, bill, vote_for):
     """One speech as the site lists it."""
     seconds = None
@@ -220,7 +238,7 @@ def by_point(days, club_at):
     """{(sitting, agenda item number as a string): [speaker, ...] in the
     order they spoke}; a joint debate ("8., 9., 10. i 11.") counts under
     each of its items. A speaker: {"name", "mp", "club", "function", "date",
-    "day", "num", "unspoken", "start", "end", "clip" (or None)}."""
+    "day", "num", "unspoken", "start", "end", "clip" (or None), "rapporteur"}."""
     out = {}
     for d in days:
         for st in d["statements"]:
@@ -228,7 +246,8 @@ def by_point(days, club_at):
                 continue
             e = {"name": st["name"], "mp": st["mp"], "club": club_at(st["mp"], d["date"]) if st["mp"] else None,
                  "function": st["function"], "date": d["date"], "day": d.get("day"), "num": st["num"],
-                 "unspoken": st["unspoken"], "start": st["start"], "end": st["end"], "clip": clip(st, d["videos"])}
+                 "unspoken": st["unspoken"], "start": st["start"], "end": st["end"], "clip": clip(st, d["videos"]),
+                 "rapporteur": bool(st.get("rapporteur"))}
             for n in dict.fromkeys(re.findall(r"\d+", st["point"] or "")):
                 out.setdefault((d["sitting"], n), []).append(e)
     return out

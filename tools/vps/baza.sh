@@ -26,7 +26,7 @@ now=${BAZA_NOW:-$(date +%s)}
 mkdir -p "$STATE"
 exec 3>&1
 log() { echo "[baza] $*" >&3; }   # also from a step whose own output goes to a file
-stamp() { stat -c %Y "$STATE/$1" 2>/dev/null || echo 0; }
+stamp() { stat -c %Y "$STATE/$1" 2>/dev/null || stat -f %m "$STATE/$1" 2>/dev/null || echo 0; }   # GNU, else macOS (the tests)
 on_air() {   # the stream's own ffmpeg; if that cannot be told, it counts as on air
   local found=0
   pgrep -u "${BAZA_STREAM_USER:-sejmomat}" -f "ffmpeg.*rtmp" >/dev/null 2>&1 || found=$?
@@ -43,7 +43,7 @@ cd "$REPO"
 PY=.venv/bin/python
 due() {
   local air done night
-  air=$(stamp on-air); done=$(stamp "done"); night=$(date -u -d "$(date -u -d "@$now" +%F) 02:00" +%s)
+  air=$(stamp on-air); done=$(stamp "done"); night=$((now - now % 86400 + 2 * 3600))   # 2:00 UTC that day
   if [ $((now - air)) -lt $QUIET ] || [ $((now - $(stamp failed))) -lt $RETRY ]; then echo no
   elif [ "$air" -gt "$done" ]; then echo stream
   elif [ "$now" -ge "$night" ] && [ "$now" -lt $((night + 4 * 3600)) ] && [ "$done" -lt "$night" ] \

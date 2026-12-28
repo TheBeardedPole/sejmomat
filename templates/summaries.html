@@ -1,13 +1,86 @@
+{#- The day summaries (series ux/wybory/sejmomat-statystyki-ux.json, "dni"): a calendar of the term's voting days, each
+    with its number of votes; under it the chosen day's summary (static/summaries.js shows one at a time; without
+    scripts all of them follow). The days with a summary are the latest (social.RECENT_DAYS); an older day links to its
+    sitting. The image, sharing and download of each day are as they were. #}
 {% extends "base.html" %}
 {% from "_macros.html" import crumbs %}
+{% set G = voting_stats.page %}
+{% set MONTHS = [_("Styczeń"), _("Luty"), _("Marzec"), _("Kwiecień"), _("Maj"), _("Czerwiec"), _("Lipiec"), _("Sierpień"), _("Wrzesień"), _("Październik"), _("Listopad"), _("Grudzień")] %}
+{% set WEEKDAYS = [_("pn"), _("wt"), _("śr"), _("cz"), _("pt"), _("sb"), _("nd")] %}
+{% set summarized = summaries | map(attribute="day") | list %}
 {% block title %}{{ _("Podsumowania dni") }}{% endblock %}
 {% block description %}{{ _("Najważniejsze liczby z każdego dnia głosowań w Sejmie: uchwalone ustawy, przyjęte poprawki i głosy klubów w najbardziej spornym głosowaniu, wprost z danych.") }}{% endblock %}
+
+{% block axis %}
+<nav class="sum-axis" aria-label="{{ _('Dni głosowań') }}">
+  <p class="st-axis-h">{{ _("Dni głosowań") }}</p>
+  <ol>
+    {%- for s in summaries %}
+    <li><a href="#{{ s.day }}" data-day-link="{{ s.day }}"><b>{{ s.day | date_pl }}</b><span>{{ sitting_name(s.sitting) }}, {{ s.votes }} {{ s.votes | plural(_("głosowanie"), _("głosowania"), _("głosowań")) }}</span></a></li>
+    {%- endfor %}
+  </ol>
+</nav>
+{% endblock %}
+
+{% block side %}
+<section class="sum-note">
+  <h2>{{ _("Skąd te liczby?") }}</h2>
+  <p>{{ _("Liczone wprost z danych Sejmu, bez modelu językowego. Grafika dnia ma te same liczby co tekst obok.") }}</p>
+</section>
+<section class="sum-note">
+  <h2>{{ _("Czyje poprawki przeszły?") }}</h2>
+  <p>{{ _("Przyjęte i głosowane poprawki według zgłaszającego: klubu, koła albo Senatu.") }}</p>
+</section>
+<section class="sum-note">
+  <h2>{{ _("Dane") }}</h2>
+  <p><a href="{{ site_root }}api/v1/summaries.json">{{ _("Podsumowania dni (JSON)") }}</a> · {{ _("dni głosowań") }}: <a href="{{ site_root }}api/v1/statystyki/dni.json">JSON</a>, <a href="{{ site_root }}api/v1/statystyki/dni.csv" download>CSV</a></p>
+</section>
+{% endblock %}
+
 {% block content %}
-{{ crumbs(root, [], _("Podsumowania dni")) }}
+{{ crumbs(root, [(root ~ "statystyki.html", _("Statystyki"))], _("Podsumowania dni")) }}
 <h1>{{ _("Podsumowania dni") }}</h1>
 <p class="tagline">{{ _("Najważniejsze liczby z każdego dnia głosowań w Sejmie: ile ustaw uchwalono, czyje poprawki przeszły i które głosowanie było najbardziej sporne.") }}</p>
+
+<section class="cal" aria-labelledby="cal-h">
+<h2 id="cal-h" class="visually-hidden">{{ _("Kalendarz dni głosowań") }}</h2>
+<p class="muted">{{ _("Dni głosowań; liczba w kratce to liczba głosowań tego dnia (im ciemniej, tym więcej). Dzień z podsumowaniem otwiera je pod kalendarzem, starszy prowadzi do posiedzenia.") }}</p>
+{%- macro month(mo) %}
+<div class="cal-month">
+  <h3>{{ MONTHS[mo.month - 1] }} {{ mo.year }}</h3>
+  <table class="cal-grid">
+    <thead><tr>{% for w in WEEKDAYS %}<th scope="col">{{ w }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {%- for week in mo.weeks %}
+    <tr>
+      {%- for c in week %}
+      {%- if not c %}<td></td>
+      {%- elif c.votes and c.day in summarized %}<td><a class="cal-day v s{{ c.shade }}" href="#{{ c.day }}" data-day-link="{{ c.day }}" title="{{ c.day | date_pl }}: {{ c.votes }} {{ c.votes | plural(_('głosowanie'), _('głosowania'), _('głosowań')) }}"><b>{{ c.d }}</b><span>{{ c.votes }}</span></a></td>
+      {%- elif c.votes %}<td><a class="cal-day v s{{ c.shade }}" href="{{ root }}posiedzenie/{{ c.sitting }}.html" title="{{ c.day | date_pl }}: {{ c.votes }} {{ c.votes | plural(_('głosowanie'), _('głosowania'), _('głosowań')) }}, {{ sitting_name(c.sitting) }}"><b>{{ c.d }}</b><span>{{ c.votes }}</span></a></td>
+      {%- else %}<td><span class="cal-day">{{ c.d }}</span></td>
+      {%- endif %}
+      {%- endfor %}
+    </tr>
+    {%- endfor %}
+    </tbody>
+  </table>
+</div>
+{%- endmacro %}
+<div class="cal-months">
+  {%- for mo in G.months[:3] | reverse %}{{ month(mo) }}{% endfor %}
+</div>
+{%- if G.months | length > 3 %}
+<details class="cal-more">
+  <summary>{{ _("Wcześniejsze miesiące kadencji") }} ({{ G.months | length - 3 }})</summary>
+  <div class="cal-months">
+    {%- for mo in G.months[3:] %}{{ month(mo) }}{% endfor %}
+  </div>
+</details>
+{%- endif %}
+</section>
+
 {% for s in summaries %}
-<section class="card day" id="{{ s.day }}">
+<section class="card day" id="{{ s.day }}" data-day="{{ s.day }}">
   <h2>{{ s.day | date_pl }} · <a href="{{ root }}posiedzenie/{{ s.sitting }}.html">{{ sitting_name(s.sitting) }}</a></h2>
   <div class="day-body">
     {% if s.image %}{% set image = site_root ~ CARD_DIR ~ "/" ~ s.day ~ ".png" %}
@@ -27,6 +100,8 @@
       <h3>{{ _("Najbardziej sporne głosowanie nad ustawą") }}</h3>
       <div class="contested">
         <p><a href="{{ vote_url(m, root) }}" lang="pl">{{ m.title }}</a></p>
+        {%- set tot = m.yes + m.no + m.abstain %}
+        {%- if tot %}<div class="day-bar" aria-hidden="true"><i class="Y" style="flex:{{ m.yes }}"></i><i class="N" style="flex:{{ m.no }}"></i><i class="A" style="flex:{{ m.abstain }}"></i></div>{% endif %}
         <p><span class="v-Y">{{ m.yes }} {{ _("za") }}</span> · <span class="v-N">{{ m.no }} {{ _("przeciw") }}</span> · <span class="v-A">{{ m.abstain }} {{ _("wstrz.") }}</span></p>
         {% if m.lines.Y %}<p class="muted">{{ _("Za") }}: {{ m.lines.Y | join(", ") }}</p>{% endif %}
         {% if m.lines.N %}<p class="muted">{{ _("Przeciw") }}: {{ m.lines.N | join(", ") }}</p>{% endif %}
@@ -36,7 +111,8 @@
       {% if props %}
       <h3>{{ _("Czyje poprawki przeszły?") }} <span class="muted">({{ _("przyjęte / głosowane") }})</span></h3>
       <table class="proposers"><tbody>
-        {% for x in props %}<tr><td>{% if x.proposer in by_proposer %}<a href="{{ root }}poprawki/{{ club_slug(x.proposer) }}.html">{{ x.proposer | who }}</a>{% else %}{{ x.proposer | who }}{% endif %}</td><td class="num">{{ x.adopted }} / {{ x.voted }}</td></tr>{% endfor %}
+        {% for x in props %}<tr><td>{% if x.proposer in by_proposer %}<a href="{{ root }}poprawki/{{ club_slug(x.proposer) }}.html">{{ x.proposer | who }}</a>{% else %}{{ x.proposer | who }}{% endif %}</td><td class="num">{{ x.adopted }} / {{ x.voted }}</td>
+          <td class="day-ratio" aria-hidden="true"><i style="width:{{ (100 * x.adopted / x.voted) | round(1) if x.voted else 0 }}%"></i></td></tr>{% endfor %}
       </tbody></table>
       {% endif %}
       <p class="day-actions">
@@ -48,36 +124,6 @@
   </div>
 </section>
 {% endfor %}
-<script>
-  (() => {
-    const copied = {{ _("Skopiowano link") | tojson }};
-    const title = document.title;
-    // Share a day: the system's share sheet with the image where it takes
-    // files (phones, mostly), otherwise with the link only; where there is
-    // no share sheet, the link is copied.
-    document.addEventListener("click", async (e) => {
-      const button = e.target.closest("[data-share]");
-      if (!button) return;
-      const url = new URL(`#${button.dataset.share}`, location.href).href;
-      if (navigator.share) {
-        let files;
-        try {
-          if (button.dataset.image) {
-            const blob = await (await fetch(button.dataset.image)).blob();
-            const file = new File([blob], `sejmomat-${button.dataset.share}.png`, { type: "image/png" });
-            if (navigator.canShare?.({ files: [file] })) files = [file];
-          }
-        } catch { /* share without the image */ }
-        navigator.share({ title, url, ...(files && { files }) }).catch(() => {});
-        return;
-      }
-      try {
-        await navigator.clipboard.writeText(url);
-        const label = button.textContent;
-        button.textContent = copied;
-        setTimeout(() => { button.textContent = label; }, 2000);
-      } catch { location.hash = button.dataset.share; }
-    });
-  })();
-</script>
+<div id="sum-page" data-copied="{{ _('Skopiowano link') }}"></div>
+<script src="{{ site_root }}static/summaries.js?v={{ static_version('summaries.js') }}" defer></script>
 {% endblock %}

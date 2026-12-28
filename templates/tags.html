@@ -1,20 +1,51 @@
 {% extends "base.html" %}
 {% from "_section_nav.html" import section_nav with context %}
 {% from "_macros.html" import crumbs %}
+{% from "_topics.html" import follow_button, follow_links, interest_axis, name with context %}
+{# The bills' topics in the działy a reader can follow (data/interests.json; series ux/wybory/sejmomat-tematy-ux.json:
+   a tree), each dział with its page and an "Obserwuj" button; the topics no dział lists in a group of their own. #}
 {% block title %}{{ _("Tematy") }}{% endblock %}
 {% block description %}{{ _("Projekty i głosowania według tematów: o czym naprawdę są, w kilku słowach.") }}{% endblock %}
+{% block axis %}{{ interest_axis(anchors=true) }}{% endblock %}
 {% block content %}
 {{ crumbs(root, [], _("Tematy")) }}
 <h1>{{ _("Tematy") }}</h1>
 {{ section_nav("bills", "tematy.html") }}
-<p>{{ _("Tematy opisują w kilku słowach, czego dotyczy projekt. Nadaje je redakcja serwisu na podstawie tytułów i opisów projektów z API Sejmu.") }}</p>
 {% if tag_index %}
-<ul class="tag-index">
-  {% for t in tag_index | pl_sort("tag") %}
-  <li><a class="tag" href="{{ root }}temat/{{ t.slug }}.html" lang="pl">{{ t.tag }}</a> <span class="muted">{{ t.bills | length + t.votes | length }}</span></li>
-  {% endfor %}
-</ul>
+<p class="tlead">{{ tag_index | length }} {{ (tag_index | length) | plural(_("temat ustaw"), _("tematy ustaw"), _("tematów ustaw")) }}
+  {{ _("w") }} {{ interest_list | length }} {{ (interest_list | length) | plural(_("dziale"), _("działach"), _("działach")) }},
+  {{ tags_without_interest | length }} {{ _("bez działu") }}. {{ _("Dział można obserwować: jego sprawy pokażą się na stronie głównej, w kanale RSS i w kalendarzu.") }}</p>
+<p class="muted">{{ _("Tematy opisują w kilku słowach, czego dotyczy projekt. Nadaje je redakcja serwisu na podstawie tytułów i opisów projektów z API Sejmu.") }}</p>
+<div class="ttree">
+{% for i in interest_list %}
+<details class="tdz" id="dz-{{ i.id }}" open>
+  <summary><span class="tdz-name">{{ name(i) }}</span> <span class="muted">{{ i.tags | length }} {{ (i.tags | length) | plural(_("temat"), _("tematy"), _("tematów")) }}</span></summary>
+  <div class="tdz-body">
+    <p class="tdz-actions"><a href="{{ root }}dzial/{{ i.id }}.html">{{ _("Przegląd działu") }} →</a> {{ follow_button(i) }} {{ follow_links(i, short=true) }}</p>
+    <ul class="tag-index">
+      {%- for t in i.tags %}
+      <li><a class="tag" href="{{ root }}temat/{{ t.slug }}.html" lang="pl">{{ t.tag }}</a> <span class="muted">{{ t.n }}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</details>
+{% endfor %}
+{% if tags_without_interest %}
+<details class="tdz tdz-none" id="bez-dzialu" open>
+  <summary><span class="tdz-name">{{ _("Bez działu") }}</span> <span class="muted">{{ tags_without_interest | length }} {{ (tags_without_interest | length) | plural(_("temat"), _("tematy"), _("tematów")) }}</span></summary>
+  <div class="tdz-body">
+    <p class="muted">{{ _("Tematy, których nie ma w żadnym dziale do obserwowania, na przykład upamiętnienia i sprawy samego Sejmu.") }}</p>
+    <ul class="tag-index">
+      {%- for t in tags_without_interest %}
+      <li><a class="tag" href="{{ root }}temat/{{ t.slug }}.html" lang="pl">{{ t.tag }}</a> <span class="muted">{{ t.n }}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</details>
+{% endif %}
+</div>
 {% else %}
 <p class="muted">{{ _("Nie ma jeszcze tematów.") }}</p>
 {% endif %}
+<script src="{{ site_root }}static/topics.js?v={{ static_version('topics.js') }}" defer></script>
 {% endblock %}

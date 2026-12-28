@@ -2,11 +2,12 @@
    sections' ids; static/app.js turns it into tabs and shows one section at a
    time, the one the address points to (also "#posiedzenie-N" and other ids
    inside a section). Without scripts every section is shown, as before.
+   With scroll=true the bar stays a row that scrolls sideways (fading at the edge) instead of becoming a drop-down.
    Usage: {{ bar([(id, label, count or none), ...]) }}, then each section as
    <section class="tab-panel" id="..."><h2 class="tab-title">...</h2>...</section>
    inside <div class="tab-panels">. Import "with context". #}
-{% macro bar(items) %}
-<div class="tab-bar" aria-label="{{ _("Sekcje") }}">
+{% macro bar(items, scroll=false) %}
+<div class="tab-bar{% if scroll %} scrolls{% endif %}" aria-label="{{ _("Sekcje") }}"{% if scroll %} data-scroll{% endif %}>
   {%- for id, label, n in items %}
   <a href="#{{ id }}" id="tab-{{ id }}" aria-controls="{{ id }}">{{ label }}{% if n is not none %} <span class="tab-count">{{ n }}</span>{% endif %}</a>
   {%- endfor %}

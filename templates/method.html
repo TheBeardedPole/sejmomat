@@ -6,10 +6,23 @@
 {%- set more = [("wybory-2023", _("Wybory 2023")), ("komisje", _("Komisje")), ("wystapienia", _("Wystąpienia")),
     ("interpelacje", _("Interpelacje")), ("co-gdyby", _("Co gdyby?")), ("kompas", _("Kompas sejmowy")),
     ("poprawki-oczekujace", _("Poprawki czekające na głosowanie")), ("weta", _("Weta Prezydenta")),
-    ("statystyki", _("Statystyki"))] %}
+    ("statystyki", _("Statystyki")), ("strona-glowna", _("Strona główna")), ("kalendarz", _("Kalendarz i RSS"))] %}
+{%- set ids = {"src": "skad-pochodza-dane" if lang == "pl" else "where-the-data-comes-from",
+               "link": "powiazanie-glosowania-z-poprawka" if lang == "pl" else "linking-a-vote-to-its-amendment",
+               "line": "linia-klubu-i-wylamania" if lang == "pl" else "club-line-and-breaking-it"} %}
 <div class="prose">
 {{ crumbs(root, [], _("Metodologia")) }}
 <h1>{{ _("Metodologia") }}</h1>
+{#- the page in short: four answers most readers come for, each leading to its part (series sejmomat-szukaj-ux "skrot") #}
+<section class="tldr" aria-labelledby="tldr-h">
+  <h2 id="tldr-h">{{ _("W skrócie") }}</h2>
+  <dl>
+    <div><dt>{{ _("Skąd są dane?") }}</dt><dd>{{ _("Z oficjalnego API Sejmu: głosowania, głosy imienne, druki, stenogramy.") }} <a href="#{{ ids.src }}">{{ _("Źródła") }}</a></dd></div>
+    <div><dt>{{ _("Co jest wiążące?") }}</dt><dd>{{ _("Zawsze oficjalny druk Sejmu. Treść poprawek wyodrębniamy z PDF automatycznie i linkujemy do druku.") }} <a href="#{{ ids.link }}">{{ _("Powiązanie z poprawką") }}</a></dd></div>
+    <div><dt>{{ _("Czym jest linia klubu?") }}</dt><dd>{{ _("Wybór większości głosujących posłów klubu; kto głosuje inaczej, wyłamuje się. Kluby nie publikują swoich decyzji.") }} <a href="#{{ ids.line }}">{{ _("Linia i wyłamania") }}</a></dd></div>
+    <div><dt>{{ _("Jak pobrać dane?") }}</dt><dd>{{ _("Otwarte API w JSON, kalendarz posiedzeń (.ics) i kanał RSS.") }} <a href="{{ root }}api.html">API</a> · <a href="#kalendarz">{{ _("Kalendarz i RSS") }}</a></dd></div>
+  </dl>
+</section>
 {% if lang == "pl" %}
 <nav class="toc" aria-label="Na tej stronie"><ol><li><a href="#skad-pochodza-dane">Skąd pochodzą dane</a></li><li><a href="#powiazanie-glosowania-z-poprawka">Powiązanie głosowania z poprawką</a></li><li><a href="#podswietlanie-zmian">Podświetlanie zmian</a></li><li><a href="#poprawki-senatu">Poprawki Senatu</a></li><li><a href="#skuteczne-poprawki">Skuteczne poprawki</a></li><li><a href="#linia-klubu-i-wylamania">Linia klubu i wyłamania</a></li>{% for id, t in more %}<li><a href="#{{ id }}">{{ t }}</a></li>{% endfor %}</ol></nav>
 <h2 id="skad-pochodza-dane">Skąd pochodzą dane</h2>
@@ -132,6 +145,21 @@ which the club line (for or against) matched the outcome.</p>
 <p>{{ _("Treść pytań i odpowiedzi jest w serwisie Sejmu; tytuły prowadzą do niej.") }}
   {{ _("Pytania liczone według klubu posła w dniu ich złożenia; pytanie podpisane przez posłów kilku klubów liczy się dla każdego z nich.") }}
   {{ _("Na stronie posła liczą się także pytania podpisane wspólnie z innymi posłami.") }}</p>
+<p>{{ _("Każde pytanie ma jeden z pięciu stanów. Odpowiedź w terminie: przyszła odpowiedź, a Sejm przy żadnym adresacie nie podaje dni opóźnienia. Odpowiedź po terminie: Sejm podaje opóźnienie odpowiedzi (przy adresacie na liście ministrów liczy się opóźnienie tego adresata). Termin przedłużony: odpowiedzi jeszcze nie ma, ale adresat zawiadomił o przedłużeniu terminu; nowego terminu dane Sejmu nie podają, więc takie pytanie nie liczy się jako zaległe. Czeka: bez odpowiedzi i bez przedłużenia, a od wysłania pytania do adresata nie minęło jeszcze 21 dni. Bez odpowiedzi po terminie: bez odpowiedzi i bez przedłużenia, a 21 dni minęło. Przedłużenie terminu nie jest odpowiedzią; liczba dni do odpowiedzi to dni od wysłania pytania do pierwszej odpowiedzi.") }}</p>
+<p>{{ _("Kafel „bez odpowiedzi, gdy minął 21-dniowy termin” liczy też pytania z przedłużonym terminem, tak jak dotąd; pasek losu pokazuje je osobno.") }}</p>
+<p>{{ _("Kluby na posła: pytania klubu (według klubu autora w dniu wysłania) dzielimy przez sumę dni, które posłowie spędzili w tym klubie w tej kadencji, przeliczoną na lata. Członkostwo odczytujemy z głosowań: od pierwszego głosowania posła w klubie do dnia przed pierwszym głosowaniem w następnym, a w ostatnim klubie do ostatniego głosowania albo do dziś, jeśli poseł nadal zasiada. Tak klub, który istniał rok, porównuje się uczciwie z klubem z całej kadencji. „Średnio posłów” to suma tych dni podzielona przez czas istnienia klubu w kadencji.") }}</p>
+<p>{{ _("Sala pytających: miejsce posła zasiadającego dziś w jednym z pięciu odcieni według liczby jego pytań w kadencji (także podpisanych wspólnie): bez pytań, 1–20, 21–50, 51–200, ponad 200. Progi są stałe i te same dla każdego klubu.") }}</p>
+<p>{{ _("Nazwy adresatów skracamy o słowo „minister” („Zdrowia” to minister zdrowia); pełna nazwa jest w podpowiedzi. Kanały RSS (wszystkie pytania, pytania posła, pytania do adresata) mają po 50 najnowszych wpisów: nowe pytanie w dniu wysłania i odpowiedź w dniu jej nadejścia.") }}</p>
+
+<h2 id="mediany">{{ _("Poseł na tle Sejmu i klubu") }}</h2>
+<p>{{ _("Skale na stronie posła pokazują jego wynik na tle wszystkich posłów kadencji, od najniższego do najwyższego. Mediana Sejmu to wynik posła w środku tej listy, liczony dla posłów, którzy mogli głosować w co najmniej jednym głosowaniu. Mediana klubu to to samo dla obecnych członków jego obecnego klubu.") }}</p>
+
+<h2 id="zgodnosc-klubow">{{ _("Zgodność klubów") }}</h2>
+<p>{{ _("Zgodność dwóch klubów to odsetek głosowań, w których oba miały wyraźną linię (za albo przeciw) i była ona taka sama; liczymy pary z co najmniej 20 takimi głosowaniami. Grupy na stronie klubu to przedziały, nie ocena: co najmniej 80% to „głosują podobnie”, od 50% do 80% „pośrodku”, poniżej 50% „głosują inaczej”. Te same progi stosujemy do każdego klubu.") }}</p>
+
+<h2 id="przejscia">{{ _("Przejścia między klubami") }}</h2>
+<p>{{ _("Przynależność posła do klubu odczytujemy z głosowań imiennych: przejście to pierwsze głosowanie, w którym poseł głosował jako członek innego klubu lub koła niż poprzednio, i tym dniem je datujemy. Gdy cały klub zmienia nazwę albo formułę (na przykład Polska 2050 po rozpadzie Trzeciej Drogi), nie liczymy tego jako przejścia.") }}
+  {{ _("Pasy łączą klub, w którym poseł zaczął kadencję, z klubem, w którym jest dziś. Obejmują tylko posłów sprawujących dziś mandat; posłowie, których mandat wygasł, są na liście wszystkich przejść, ale nie w pasach. Poseł, który przeszedł kilka razy, jest w jednym pasie, a jego kolejne kluby są na liście.") }}</p>
 
 <h2 id="co-gdyby">{{ _("Co gdyby?") }}</h2>
 <p>{{ _("Dane Sejmu nie mówią, dlaczego poseł nie głosował: każdy taki głos jest zapisany jako nieobecność. Rozpoznajemy to po sąsiednich głosowaniach: kto głosował zarówno w ciągu 10 minut przed danym głosowaniem, jak i w ciągu 10 minut po nim, był na sali i w tym głosowaniu nie oddał głosu (zwykle wyjmując kartę). Kto głosował wcześniej w tym samym bloku głosowań, a potem nie oddał już żadnego głosu do jego końca (co najmniej 5 głosowań), opuścił salę; liczymy go razem z nieobecnymi. Pozostali byli nieobecni. Prowadzący obrady zwykle nie głosuje, ale w danych nie wyróżnia się na tle innych posłów.") }}</p>
@@ -148,17 +176,38 @@ which the club line (for or against) matched the outcome.</p>
 <p>{{ _("Część pytań dotyczy poprawek, także do ustaw budżetowych: przy nich „Tak” oznacza głos za poprawką. Poprawki do budżetu na 2027 rok mają też osobny zestaw, który nie jest częścią wersji krótkiej, średniej ani pełnej.") }}</p>
 <p>{{ _("Wersja „Dla bezrobotnych” obejmuje każde głosowanie nad całą ustawą (przy kilku głosowaniach nad tym samym projektem: ostatnie), każdą poprawkę i wniosek mniejszości do ustaw budżetowych, także poprawki Senatu, jeśli mamy ich treść, głosowania nad wetem Prezydenta (bez tych, których ustawa wróciła później jako nowy projekt i była głosowana ponownie), wybór premiera i rządu oraz wotum zaufania i nieufności. Pomija uchwały, wnioski o odrzucenie w pierwszym czytaniu i głosowania proceduralne. Pytania pochodzą wprost z tytułów ustaw i wniosków.") }}</p>
 
+<p>{{ _("Odpowiedzi głosem: mowę rozpoznaje przeglądarka, a Kompas zapisuje odpowiedź tylko wtedy, gdy cała wypowiedź jest jedną z odpowiedzi i przeglądarka nie podaje innej możliwości. W pozostałych przypadkach pyta ponownie.") }}</p>
+
 <h2 id="poprawki-oczekujace">{{ _("Poprawki czekające na głosowanie") }}</h2>
 <p>{{ _("Dane: druki Sejmu, których nie przywołało jeszcze żadne głosowanie, o ile przebieg prac nad projektem nie pokazuje, że sprawa jest już zamknięta (trzecie czytanie, głosowanie nad stanowiskiem Senatu, odrzucenie, wycofanie).") }}</p>
+
+<h2 id="poprawki-lista">{{ _("Lista poprawek") }}</h2>
+<p>{{ _("Dane: każde głosowanie Sejmu nad poprawką, wnioskiem mniejszości albo poprawką Senatu, z liczbami z API Sejmu. „Przyjęta” znaczy, że poprawka przeszła; przy poprawkach Senatu głosuje się nad ich odrzuceniem, więc „przyjęta” znaczy, że Sejm jej nie odrzucił, a w wierszu piszemy, ile głosów za odrzuceniem było z potrzebnych. Głosowanie nad kilkoma poprawkami naraz jest jednym wierszem i pokazuje pierwszą z nich. Rekomendację komisji bierzemy z druku sprawozdania; gdy poprawki jednego głosowania mają różne rekomendacje, wiersz jej nie pokazuje. Wspólna poprawka kilku klubów liczy się każdemu z nich.") }}</p>
+<p>{{ _("Nazwy ustaw w wierszach są skrócone przez model językowy (AI) z tytułów porządku obrad Sejmu: skraca się tylko istniejący tytuł, niczego się nie dopisuje, a pełny tytuł jest w podpowiedzi i w rozwinięciu wiersza. Gdzie skrótu brak, tytuł skracamy według prostej reguły. Zmianę „w skrócie” w rozwinięciu wiersza czytamy z treści poprawki tylko tam, gdzie wprost podaje stare i nowe brzmienie.") }}</p>
 
 <h2 id="weta">{{ _("Weta Prezydenta") }}</h2>
 <p>{{ _("Projekty rozpatrywane wspólnie są jedną ustawą i liczą się jako jedno weto. Prezydenta przypisujemy według daty weta: do 5 sierpnia 2025 r. Andrzej Duda, od 6 sierpnia 2025 r. Karol Nawrocki. Przebieg prac pochodzi z API Sejmu, uzasadnienia z druków sejmowych z wnioskiem Prezydenta.") }}
   {{ _("Wnioski Prezydenta są skanami, więc tekst uzasadnienia odczytujemy automatycznie (OCR); mogą się w nim zdarzyć błędy odczytu.") }}</p>
+
+<h2 id="droga-ustawy">{{ _("Droga ustawy") }}</h2>
+<p>{{ _("Etapy na stronie ustawy to etapy przebiegu prac podane przez API Sejmu, nazwane naszymi słowami; do etapu przypisujemy głosowania z dnia posiedzenia, a posiedzenia komisji i druki według daty. Gdzie ustawa jest teraz, to ostatni etap z API. Kafelki obok etapu opisują drogi, które Konstytucja i Regulamin Sejmu dopuszczają na takim etapie, i są takie same dla każdej ustawy; zaznaczamy tę, którą poszła ustawa.") }}
+  {{ _("Termin podpisu liczymy od przekazania ustawy Prezydentowi: 21 dni, a dla ustawy pilnej i budżetowej 7 dni (art. 122, 123 i 224 Konstytucji).") }}</p>
+<p>{{ _("Krótka nazwa ustawy to jej pierwszy temat, jeśli ten temat ma najwyżej trzy ustawy; inaczej tytuł bez słów „Rządowy projekt ustawy” i skrócony do pierwszej zmienianej ustawy. Zdanie pod tytułem to pierwsze zdanie opisu projektu ze strony Sejmu.") }}</p>
+
+<h2 id="roznica-poprawek">{{ _("Co zmienia poprawka") }}</h2>
+<p>{{ _("Zmianę z poprawki pokazujemy zależnie od jej zakresu. Mała zmiana (najwyżej 12 zmienionych słów w najwyżej dwóch miejscach, bez dodanych ani usuniętych całych przepisów) to same zmienione słowa z kilkoma słowami wokół; cały przepis jest pod spodem. Duża zmiana (co najmniej 40 zmienionych słów albo co najmniej trzy przepisy dodane lub usunięte w całości), która zarazem usuwa i dodaje tekst, to brzmienie przed i po poprawce obok siebie. Pozostałe to przepis z zaznaczonymi zmianami.") }}</p>
 
 <h2 id="statystyki">{{ _("Statystyki") }}</h2>
 <p>{{ _("Zawód to ten, który poseł podał Sejmowi (np. „prawnik”, „nauczyciel akademicki”). Grupujemy według pierwszego wymienionego zawodu; liczymy posłów sprawujących dziś mandat, według ich obecnego klubu.") }}</p>
 <p>{{ _("Poziom wykształcenia to ten, który poseł podał Sejmowi. Stopień i kierunek odczytujemy z „Ukończonej szkoły” na stronie posła: liczy się najwyższy stopień (lekarz i magister inżynier jako magister), a kierunek to kierunek tych studiów; studia podyplomowe nie są stopniem. Liczymy posłów sprawujących dziś mandat, według ich obecnego klubu.") }}</p>
 <p>{{ _("Wiek w pełnych latach na dziś, z daty urodzenia podanej przez Sejm. Mediana to wiek posła w środku listy od najmłodszego do najstarszego. Liczymy posłów sprawujących dziś mandat, według ich obecnego klubu.") }}</p>
 <p>{{ _("Na włosku") }}: {{ _("Liczba to głosy, których zabrakło do przyjęcia, albo te, które zostały ponad potrzebne. Liczą się głosowania kadencji, w których głosowała większość Sejmu.") }}</p>
+
+<h2 id="strona-glowna">{{ _("Strona główna") }}</h2>
+<p>{{ _("Skrót posiedzenia na górze strony głównej to trzy głosowania nad całością ustaw i uchwał z ostatniego posiedzenia, przyjętych albo odrzuconych, w których wynik był najbliżej odwrócenia według większości wymaganej w danym głosowaniu; nie wybieramy ich ręcznie.") }}</p>
+
+<h2 id="kalendarz">{{ _("Kalendarz i RSS") }}</h2>
+<p>{{ _("Kalendarz posiedzeń (.ics) ma wszystkie posiedzenia kadencji z kalendarza Sejmu, także planowane, jako wydarzenia całodniowe; numer i porządek obrad planowanego posiedzenia Sejm podaje później. Kanał RSS ma nadchodzące posiedzenie z liczbą punktów porządku obrad i ostatnie posiedzenia z liczbą głosowań i uchwalonymi ustawami. Oba pliki odświeżają się razem ze stroną.") }}
+  <a href="{{ site_root }}kalendarz/posiedzenia.ics">posiedzenia.ics</a> · <a href="{{ site_root }}kanal/posiedzenia.xml">posiedzenia.xml</a></p>
 </div>
 {% endblock %}

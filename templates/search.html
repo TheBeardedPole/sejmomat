@@ -1,22 +1,38 @@
+{# The search (series sejmomat-szukaj-ux): the best hit first as a card (a vote's or a law's result with its majority's
+   tick), the rest by kind; filters by kind, period and order. Pagefind's index (built after the site, Polish pages
+   only, templates/_index_meta.html), read by static/search.js through Pagefind's own script; the header's box sends
+   its words here as ?q=. #}
 {% extends "base.html" %}
 {% from "_macros.html" import crumbs %}
 {% block title %}{{ _("Szukaj") }}{% endblock %}
-{% block head %}<meta name="robots" content="noindex"><link href="{{ site_root }}pagefind/pagefind-ui.css" rel="stylesheet">{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
 {% block content %}
 {{ crumbs(root, [], _("Szukaj")) }}
 <h1>{{ _("Szukaj") }}</h1>
-<div id="search"></div>
-<noscript>{{ _("Wyszukiwarka wymaga JavaScriptu.") }}</noscript>
-<script src="{{ site_root }}pagefind/pagefind-ui.js"></script>
-<script>
-  window.addEventListener("DOMContentLoaded", () => {
-    if (window.PagefindUI) {
-      const ui = new PagefindUI({ element: "#search", showSubResults: true, translations: { placeholder: {{ _("Szukaj ustaw, poprawek, posłów…") | tojson }} } });
-      // the header's search box sends its words here as ?q=
-      const q = new URLSearchParams(location.search).get("q");
-      if (q && q.trim()) ui.triggerSearch(q.trim());
-    }
-    else document.getElementById("search").textContent = {{ _("Indeks wyszukiwania nie jest jeszcze zbudowany.") | tojson }};
-  });
-</script>
+<div class="srch" id="search" data-pagefind="{{ site_root }}pagefind/pagefind.js" data-site-root="{{ site_root }}" data-root="{{ root }}"
+  data-latest="{{ latest.sitting if latest else '' }}"
+  data-labels="{{ {"kind": _("Rodzaj"), "all": _("Wszystko"), "period": _("Okres"), "term": _("Cała kadencja"),
+                   "latest": _("Ostatnie posiedzenie ({n}.)"), "range": _("Wybrane miesiące"), "from": _("od"), "to": _("do"),
+                   "order": _("Kolejność"), "best": _("Najlepiej pasujące"), "newest": _("Najnowsze"),
+                   "newestNote": _("Według daty: strony bez daty (posłowie, kluby, komisje) są pominięte."),
+                   "top": _("Najlepsze trafienie"), "more": _("Pokaż wszystkie ({n})"), "results": [_("{n} wynik"), _("{n} wyniki"), _("{n} wyników")],
+                   "near": _("Nie ma wyników dla „{q}”. Podobne zapisy:"), "none": _("Nic nie znaleźliśmy. Spróbuj innego słowa albo zmień filtry."), "start": _("Wpisz, czego szukasz: ustawę, posła, numer druku."),
+                   "loading": _("Szukamy…"), "missing": _("Indeks wyszukiwania nie jest jeszcze zbudowany."),
+                   "votes": {"Y": _("za"), "N": _("przeciw"), "A": _("wstrzymało się"), "X": _("nie głosowało")},
+                   "need": _("Potrzeba {n} głosów za."), "truncated": _("Pokazujemy pierwsze {n}. Zawęź rodzaj albo okres, by zobaczyć resztę."),
+                   "kinds": {"Ustawy": _("Ustawy"), "Głosowania": _("Głosowania"), "Druki": _("Druki"), "Posłowie": _("Posłowie"),
+                             "Kluby": _("Kluby"), "Komisje": _("Komisje"), "Weta": _("Weta"), "": _("Inne")},
+                   "months": [_("styczeń"), _("luty"), _("marzec"), _("kwiecień"), _("maj"), _("czerwiec"), _("lipiec"), _("sierpień"),
+                              _("wrzesień"), _("październik"), _("listopad"), _("grudzień")],
+                   "palette": _("Ctrl+K otwiera szybkie skoki z każdej strony.")} | tojson | forceescape }}">
+  <form class="srch-form" role="search" action="{{ root }}szukaj.html">
+    <label class="visually-hidden" for="srch-q">{{ _("Szukaj") }}</label>
+    <input id="srch-q" type="search" name="q" placeholder="{{ _("Szukaj ustaw, poprawek, posłów…") }}" autocomplete="off" enterkeyhint="search">
+    <button class="btn" type="submit">{{ _("Szukaj") }}</button>
+  </form>
+  <div class="srch-filters" hidden></div>
+  <div class="srch-out" aria-live="polite"></div>
+</div>
+<noscript><p>{{ _("Wyszukiwarka wymaga JavaScriptu.") }}</p></noscript>
+<script src="{{ site_root }}static/search.js?v={{ static_version('search.js') }}" defer></script>
 {% endblock %}

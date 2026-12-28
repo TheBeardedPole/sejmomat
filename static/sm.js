@@ -11,7 +11,7 @@
   // passed as they are; 0 is kept.
 
   /**
-   * A new element with these properties (className, textContent, href, on… handlers) and children.
+   * A new element with these properties (className, textContent, href, on… handlers) or attributes ("aria-label") and children.
    * Children may be passed one by one or in arrays: el("ul", {}, items) and el("ul", {}, ...items) agree.
    * @template {keyof HTMLElementTagNameMap} K
    * @param {K} tag
@@ -20,7 +20,12 @@
    * @returns {HTMLElementTagNameMap[K]}
    */
   function el(tag, props = {}, ...children) {
-    const node = Object.assign(document.createElement(tag), props);
+    const node = document.createElement(tag);
+    // "aria-label", "data-…": attributes; the rest are properties (assigning "aria-label" as one would do nothing)
+    for (const [k, v] of Object.entries(props)) {
+      if (!k.includes("-")) /** @type {any} */ (node)[k] = v;
+      else if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+    }
     node.append(...flat(children));
     return node;
   }

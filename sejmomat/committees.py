@@ -19,12 +19,85 @@ from html import unescape
 from . import api
 from . import store
 from .config import TERM
+from .i18n import N_
 
 RECHECK_DAYS = 60   # how long to keep looking for a transcript that is not out yet
 WORKERS = 6
 _LINE_RE = re.compile(r'<div class="agenda-indent-(\d)">(.*?)</div>', re.S)
 # "druk nr 1964", "druki 1604 i 1669", "(druki nr: 270, 271 i 273)"; never "nr 1313/2013/UE"
 _PRINTS_RE = re.compile(r"druk(?:i|ów)?\s+(?:sejmow[ye]\s+)?(?:nr\s*)?:?\s*((?:\d+(?:-[A-Z])?(?:\s*(?:,|i|oraz)\s*)?)+)")
+
+
+# Our short names of the extraordinary and investigative committees, whose official names run to a paragraph
+# (December 2026 series: the list in three groups). Each is made of words of the official name, naming the
+# subject and no judgment of it; the full name stays the page's title and the list's tooltip. A committee not
+# here (a standing one, or a new one) is named by short_name() from its official name.
+SHORT = {
+    "NKK": "Zmiany w kodyfikacjach",
+    "NON": "Status osoby najbliższej i umowa o wspólnym pożyciu",
+    "NOZ": "Ochrona zwierząt",
+    "NPC": "Prawo do przerywania ciąży",
+    "NSP": "Działania przeciwpowodziowe i powódź z 2024 r.",
+    "NZC": "Rynek pracy i cudzoziemcy",
+    "SKGK": "Wybory korespondencyjne 2020",
+    "SKPC": "Legalizacja pobytu cudzoziemców 2019–2023",
+    "SKPG": "Czynności operacyjno-rozpoznawcze, w tym Pegasus",
+}
+
+
+def short_name(code, name):
+    """A committee's name without "Komisja" ("Komisja do Spraw Deregulacji" -> "Deregulacji", as the list's
+    heading "Stałe" supplies the word), or our short name (SHORT)."""
+    if code in SHORT:
+        return SHORT[code]
+    n = re.sub(r"^Komisja\s+(?:Nadzwyczajna\s+|Śledcza\s+)?(?:do\s+[Ss]praw\s+)?", "", name or "").strip()
+    return n[:1].upper() + n[1:] if n else name
+
+
+# What a meeting's first agenda item is, by how it begins (December 2026 series sejmomat-komisja-ux, round 2: "Rodzaj
+# obrad"): (id, label, pattern on the item, pattern to cut from its start to make the subject). The first rule that
+# matches wins, so the narrower ones come first; an item no rule knows is "other" and shows no label.
+KINDS = [
+    ("first_reading", N_("I czytanie"), r"Pierwsze czytanie", None),
+    ("senate", N_("Uchwała Senatu"), r"Rozpatrzenie uchwały Senatu", None),
+    ("amendments", N_("Poprawki"), r"Rozpatrzenie (?:wniosk\w* i )?popraw|Rozpatrzenie wniosk\w* (?:i poprawk\w* )?zgłoszon", None),
+    ("report", N_("Sprawozdanie"), r"Rozpatrzenie (?:sprawozdania|opinii komisji)", None),
+    ("opinion", N_("Opinia"), r"(?:Rozpatrzenie i )?[Zz]aopiniowanie", None),
+    ("bill", N_("Projekt"), r"Rozpatrzenie (?:\w+ )?projektu (?:ustawy|uchwały)", None),
+    ("desideratum", N_("Dezyderat"), r"Rozpatrzenie (?:projektu dezyderatu|odpowiedzi .* na dezyderat)", None),
+    ("petition", N_("Petycje"), r"Rozpatrzenie petycji", None),
+    ("information", N_("Informacja"), r"\"?(?:Rozpatrzenie (?:\(w trybie[^)]*\)\s+)?[Ii]nformacji|Informacj[ae]|Przedstawienie .*informacji|Zapoznanie się z)", r"^\"?(?:Rozpatrzenie\s+)?[Ii]nformacj[ai]\s+"),
+    ("hearing", N_("Przesłuchanie"), r"\"?Przesłuchanie", None),
+    ("presidium", N_("Prezydium i prace komisji"), r"(?:Wybór|Zmian[ay] w składzie|Uzupełnienie składu) Prezydium|Zmiany w składach osobowych podkomisji|Sprawy bieżące|Rozpatrzenie projektu [Pp]lanu pracy|Powołanie stałego doradcy|Rozpatrzenie wniosku o powołanie podkomisji", None),
+]
+KIND_LABEL = {k: label for k, label, _, _ in KINDS}
+KIND_LABEL["other"] = N_("Inne obrady")
+_KIND_RE = [(k, re.compile(p), re.compile(cut) if cut else None) for k, _, p, cut in KINDS]
+_BILL_KIND_RE = re.compile(r"^(Poselski|Rządowy|Senacki|Komisyjny|Prezydencki|Obywatelski)\s+projekt\b")
+_DRUK_RE = re.compile(r"druk(?:i|ów)?\s+(?:sejmow[ye]\s+)?(?:nr\s*)?:?\s*(\d+(?:-[A-Z])?)")
+
+
+def kind_of(first):
+    """The kind id of a meeting from its first agenda item ("other" for one no rule knows), and the item
+    without the opening words that only name the kind (the subject)."""
+    text = first or ""
+    for k, pattern, cut in _KIND_RE:
+        if pattern.match(text):
+            subject = cut.sub("", text, count=1) if cut else text
+            return k, (subject[:1].upper() + subject[1:]) if subject else text
+    return "other", text
+
+
+def bill_kind(title):
+    """"Poselski", "Rządowy"…: who a bill comes from, as its official title opens ("" for a title that does not)."""
+    m = _BILL_KIND_RE.match(title or "")
+    return m.group(1) if m else ""
+
+
+def first_print(text):
+    """The first print number an agenda item names ("druk nr 2675" -> "2675"), else an empty string."""
+    m = _DRUK_RE.search(text or "")
+    return m.group(1) if m else ""
 
 
 def transcript_url(code, num):

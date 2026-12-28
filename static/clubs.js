@@ -15,6 +15,21 @@
     "PSL-TD",
     "Polska2050-TD"
   ],
+  "ORDER": [
+    "KO",
+    "PiS",
+    "RozwojPlus",
+    "Polska2050",
+    "PSL-TD",
+    "Lewica",
+    "Konfederacja",
+    "Centrum",
+    "Razem",
+    "Demokracja",
+    "Republikanie",
+    "Konfederacja_KP",
+    "Kukiz15"
+  ],
   "LABEL": {
     "RozwojPlus": "Rozwój Plus",
     "Konfederacja_KP": "Konfederacja KP",
@@ -125,6 +140,13 @@
   // the id whose colour a club takes ("other" if none), and its CSS variable
   C.colourKey = (club) => { const c = C.SAME_COLOUR[club] || club; return c in C.COLOURS.light ? c : "other"; };
   C.colourVar = (club) => `var(--c-${C.colourKey(club)})`;
+  // the sort key of ORDER, as sejmomat/clubs.py order(): [...ids].sort((a, b) => C.compare(a, b))
+  C.compare = (a, b) => {
+    const key = (c) => { const base = C.SAME_COLOUR[c] || c, i = C.ORDER.indexOf(base);
+      return [C.NO_CLUB.includes(c) ? 1 : 0, i < 0 ? C.ORDER.length : i, base === c ? 0 : 1]; };
+    const x = key(a), y = key(b);
+    return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || (a < b ? -1 : a > b ? 1 : 0);
+  };
   // a club's logo as a path under static/ ("logos/KO.svg"), or null; ids in SAME_COLOUR use their club's
   C.logo = (club) => { const n = C.LOGOS[club] || C.LOGOS[C.SAME_COLOUR[club]]; return n ? `logos/${n.file}` : null; };
   // its classes: "club-logo", plus "tile-dark" / "tile-light" for a theme whose page it needs a tile on

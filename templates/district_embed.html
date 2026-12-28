@@ -1,0 +1,32 @@
+<!doctype html>
+{#- A constituency's MPs and 2023 results alone, for a frame on another site (the "Osadź" code on okreg/N.html).
+    No header, footer or scripts; the light or dark theme follows the reader's system. Not in the sitemap. -#}
+{% from "_district.html" import result_bars, seat_dots with context %}
+{% from "_macros.html" import club_logo %}
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ _("Okręg nr") }} {{ d.num }} ({{ d.name }}) · Sejmomat</title>
+{% if SITE_URL %}<link rel="canonical" href="{{ SITE_URL }}okreg/{{ d.num }}.html">{% endif %}
+<link rel="stylesheet" href="{{ site_root }}static/style.css?v={{ asset_version }}">
+<link rel="stylesheet" href="{{ site_root }}static/frame.css?v={{ static_version('frame.css') }}">
+</head>
+<body class="dembed">
+<main>
+<p class="dembed-h"><a href="{{ root }}okreg/{{ d.num }}.html" target="_blank" rel="noopener"><b>{{ _("Okręg nr") }} {{ d.num }}: {{ d.name }}</b></a>
+  <span class="muted">{{ d.seats }} {{ d.seats | plural(_("mandat"), _("mandaty"), _("mandatów")) }} · {{ _("frekwencja") }} {{ d.turnout | pct }}</span></p>
+<p class="dembed-sub">{{ _("Posłowie dziś") }} {{ seat_dots(dd.seats) }}</p>
+<ul class="dembed-mps">
+  {%- for m in dd.active %}
+  <li style="--kc:var(--c-{{ club_colour_key(m.club or 'niez.') }})"><i></i><a href="{{ root }}posel/{{ m.id }}.html" target="_blank" rel="noopener">{{ m.firstLastName }}</a>
+    <span class="muted">{{ _("niezrzeszony") if (m.club or "niez.") == "niez." else club_short(m.club) }}</span></li>
+  {%- endfor %}
+</ul>
+<p class="dembed-sub">{{ _("Wyniki wyborów 2023") }}</p>
+{{ result_bars(d) }}
+<p class="note">{{ _("Źródło: PKW, API Sejmu; oprac.") }} <a href="{{ root }}okreg/{{ d.num }}.html" target="_blank" rel="noopener">Sejmomat</a>.</p>
+</main>
+</body>
+</html>

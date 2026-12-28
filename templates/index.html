@@ -1,34 +1,156 @@
 {% extends "base.html" %}
-{% from "_macros.html" import result_badge, counts, author_label %}
+{% from "_frame.html" import result_bar, figure_legend with context %}
 {% from "_cards.html" import live_box, timetable_list, peek with context %}
 {% from "_for_you.html" import for_you with context %}
 {% macro icon_tv() %}<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M17 2l-5 5-5-5"/></svg>{% endmacro %}
+{% macro icon_cal() %}<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>{% endmacro %}
+{% macro icon_rss() %}<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor"/></svg>{% endmacro %}
+{#- a decided bill: its short title linked to its page (else the vote's), the kind of vote and outcome, the result bar
+    with the majority's tick and the counts. Rows of the summary and of the latest sitting's list. #}
+{% macro bill_row(row, root) -%}
+{%- set v = row.v %}
+<li class="hb-row">
+  <span class="hb-no"><a href="{{ vote_url(v, root) }}" aria-label="{{ _('Głosowanie nr') }} {{ v.votingNumber }}">{{ v.votingNumber }}</a></span>
+  <span class="hb-what"><a class="hb-title" lang="pl" href="{{ root ~ 'ustawa/' ~ row.bill.root ~ '.html' if row.bill else vote_url(v, root) }}">{{ (row.bill.title if row.bill else v.agenda) | law_short }}</a>
+    <span class="hb-kind">{{ v.topic | short_name(v.senate) }} · <span class="hb-out {{ v.outcome_class }}">{{ _(v.outcome) }}</span></span></span>
+  <span class="hb-bar">{{ result_bar(v, mini=true) }}</span>
+  <span class="hb-counts" aria-label="{{ v.yes }} {{ _('za') }}, {{ v.no }} {{ _('przeciw') }}, {{ v.abstain }} {{ _('wstrzymało się') }}"><i class="y">{{ v.yes }}</i><i class="n">{{ v.no }}</i><i class="a">{{ v.abstain }}</i></span>
+</li>
+{%- endmacro %}
 {% block generated %}{{ _("Wygenerowano") }} {{ generated | date_pl(true) }}.{% endblock %}
 {% block description %}{{ _("Głosowania w Sejmie: pokazane jak należy.") }} {{ _("Poprawki w odpowiednim kontekście, lepsze statystyki, podsumowania danych.") }}{% endblock %}
+{% block head %}<link rel="alternate" type="application/rss+xml" title="{{ _('Sejmomat: posiedzenia Sejmu') }}" href="{{ site_root }}kanal/posiedzenia.xml">{% endblock %}
+
+{#- The home page in three layouts (static/home-layout.js moves its blocks, data-home-block, between the frame's
+    regions as the reader's layout asks; without scripts they stay in this order). The axis: the sittings, the
+    latest one with its days. #}
+{% block axis %}
+{% set L = latest %}{% set u = upcoming %}
+<nav class="home-axis" data-home-block="os" aria-labelledby="os-h">
+  <p class="axis-h" id="os-h">{{ _("Posiedzenia") }}</p>
+  <ol class="axis-list">
+    {%- if u and u.number != L.sitting %}
+    <li class="ax-fut"><a href="{{ root }}nadchodzace-posiedzenie.html"><b>{{ u.number }}.</b> {{ u.dates[0] | date_range(u.dates[-1]) }}</a>
+      <span class="muted">{{ _("trwa") if u.under_way else _("nadchodzące") }}</span></li>
+    {%- endif %}
+    <li class="ax-on"><a href="{{ root }}posiedzenie/{{ L.sitting }}.html"><b>{{ L.sitting }}.</b> {{ L.votes[0].date | date_range(L.votes[-1].date) }}</a>
+      <span class="muted">{{ L.votes | length }} {{ L.votes | length | plural(_("głosowanie"), _("głosowania"), _("głosowań")) }}</span>
+      <ol class="ax-days">
+        {%- for day, n in L.days %}
+        <li><a href="{{ root }}posiedzenie/{{ L.sitting }}.html">{{ day | weekday }}, {{ day | date_pl }}</a>
+          <span class="muted">{{ n }} {{ n | plural(_("głosowanie"), _("głosowania"), _("głosowań")) }}</span></li>
+        {%- endfor %}
+      </ol></li>
+    {%- for s, votings in (sittings | dictsort(reverse=true))[1:5] %}
+    <li><a href="{{ root }}posiedzenie/{{ s }}.html"><b>{{ s }}.</b> {{ votings[0].date | date_range(votings[-1].date) }}</a></li>
+    {%- endfor %}
+    <li class="ax-more"><a href="{{ root }}posiedzenia.html">{{ _("Wszystkie posiedzenia") }}</a></li>
+  </ol>
+</nav>
+{% endblock %}
+
+{#- the side: the next sitting and the reader's MPs (static/home.js fills the latter) #}
+{% block side %}
+{% set L = latest %}{% set u = upcoming %}
+{% set later = planned[0] if planned else None %}
+{% set next_sitting = later if (u and u.under_way) or not u else u %}
+<section class="card home-card home-next" data-home-block="nadchodzace" aria-labelledby="next-h">
+  {%- if next_sitting and next_sitting is sameas u %}
+  <p class="k">{{ _("Nadchodzące posiedzenie") }}</p>
+  <h2 id="next-h"><a href="{{ root }}nadchodzace-posiedzenie.html">{{ sitting_name(u.number) }}</a> <span class="muted h-sub">{{ u.dates[0] | date_range(u.dates[-1]) }}</span></h2>
+  {%- set items = u.groups[0]["items"] %}
+  <p class="next-count"><b>{{ items | length }}</b> {{ items | length | plural(_("punkt w porządku obrad"), _("punkty w porządku obrad"), _("punktów w porządku obrad")) }}{% if u.groups | length > 1 %}, {{ _("kolejne mogą zostać dodane") }}{% endif %}</p>
+  {%- if peek %}
+  <p class="muted small">{{ _("Plan na") }} {{ peek[0] | date_pl }}:</p>
+  {{ timetable_list(3) }}
+  <p><a href="{{ root }}harmonogram-obrad.html">{{ _("Harmonogram obrad") }} →</a></p>
+  {%- endif %}
+  <ol class="next-items" lang="pl">
+    {%- for item in items[:4] %}
+    <li><span class="ni-n">{{ item.n }}.</span> <span><b>{{ item.kind }}</b> {{ item.rest | truncate(130) }}{% if item.prints %} <span class="muted">{{ "druk" if item.prints | length == 1 else "druki" }} {{ item.prints | join(", ") }}</span>{% endif %}</span></li>
+    {%- endfor %}
+  </ol>
+  {%- if items | length > 4 %}<p class="muted small">{{ _("oraz") }} {{ items | length - 4 }} {{ (items | length - 4) | plural(_("kolejny punkt"), _("kolejne punkty"), _("kolejnych punktów")) }}.</p>{% endif %}
+  <p><a href="{{ root }}nadchodzace-posiedzenie.html">{{ _("Cały porządek obrad") }} →</a></p>
+  {%- set first_day = u.dates[0] %}
+  {%- set first_slot = (timetable_days[0][1][0] if timetable_days and timetable_days[0][0] == first_day and timetable_days[0][1] else none) %}
+  {%- elif next_sitting %}
+  <p class="k">{{ _("Następne posiedzenie") if u and u.under_way else _("Nadchodzące posiedzenie") }}</p>
+  <h2 id="next-h">{% if next_sitting.number %}{{ sitting_name(next_sitting.number) }}{% else %}{{ _("Posiedzenie Sejmu") }}{% endif %} <span class="muted h-sub">{{ next_sitting.dates[0] | date_range(next_sitting.dates[-1]) }}</span></h2>
+  {%- if not u %}<p class="muted">{{ _("Porządek obrad nie został jeszcze opublikowany.") }}</p>{% endif %}
+  <p><a href="{{ root }}posiedzenia.html">{{ _("Kalendarz posiedzeń") }} →</a></p>
+  {%- set first_day = next_sitting.dates[0] %}{% set first_slot = none %}
+  {%- else %}
+  <p class="k">{{ _("Nadchodzące posiedzenie") }}</p>
+  <h2 id="next-h" class="visually-hidden">{{ _("Nadchodzące posiedzenie") }}</h2>
+  <p class="muted">{{ _("Nie znamy jeszcze terminu następnego posiedzenia.") }}</p>
+  {%- set first_day = none %}{% set first_slot = none %}
+  {%- endif %}
+  {#- when it starts (the hour once the Chancellery's timetable has it), how far off (static/home.js), the calendar and the feed #}
+  <div class="next-cal">
+    {%- if first_day %}
+    <p><b>{{ _("Początek obrad") }}:</b> {{ first_day | weekday }}, {{ first_day | date_pl }}{% if first_slot %}, {{ _("godz.") }} {{ first_slot.from }}{% endif %}
+      <span class="muted" data-countdown="{{ first_day }}" data-labels="{{ {"today": _("dziś"), "tomorrow": _("jutro"), "days": [_("za {n} dzień"), _("za {n} dni"), _("za {n} dni")]} | tojson | forceescape }}"></span></p>
+    {%- endif %}
+    <p class="feed-btns">
+      <a class="btn2" href="{{ site_root }}kalendarz/posiedzenia.ics" download="posiedzenia-sejmu.ics">{{ icon_cal() }}{{ _("Dodaj do kalendarza") }}</a>
+      <a class="btn2" href="{{ site_root }}kanal/posiedzenia.xml">{{ icon_rss() }}{{ _("Kanał RSS") }}</a>
+    </p>
+  </div>
+</section>
+
+{#- the reader's pinned MPs (localStorage "sejmomat-moi-poslowie", static/header.js): how each voted in the latest
+    sitting's last three votes on a whole law (dane/glosy/<sitting>.json); hidden while none are pinned #}
+{%- set finals = (L.bills | selectattr("v.motion.0", "equalto", "final") | list)[-3:] | reverse | list %}
+{%- if finals %}
+<section class="card home-card home-mine" data-home-block="moi" data-my-votes hidden aria-labelledby="mine-h"
+  data-src="{{ site_root }}dane/glosy/{{ L.sitting }}.json" data-root="{{ root }}"
+  data-labels="{{ {"photo": _("Zdjęcie posła"), "none": _("nie był(a) posłem w tym głosowaniu")} | tojson | forceescape }}">
+  <h2 id="mine-h">{{ _("Twoi posłowie") }}</h2>
+  <p class="muted small">{{ _("Ostatnie głosowania nad całością") }}: {{ sitting_name(L.sitting) }}</p>
+  <div class="mine-grid" role="table" aria-label="{{ _('Głosy Twoich posłów') }}">
+    {%- for row in finals %}
+    <div class="mine-row" role="row" data-vote="{{ row.v.votingNumber }}"><span class="mine-what" role="rowheader"><a href="{{ vote_url(row.v, root) }}" lang="pl">{{ (row.bill.title if row.bill else row.v.agenda) | law_short }}</a></span></div>
+    {%- endfor %}
+  </div>
+  {{ figure_legend() }}
+</section>
+{%- endif %}
+{#- placed now, before the page is first drawn: the blocks above and in the content go where the layout wants them #}
+<script src="{{ site_root }}static/home-layout.js?v={{ static_version('home-layout.js') }}"></script>
+{% endblock %}
+
 {% block content %}
 {% set L = latest %}
 {% set u = upcoming %}
-{# the sitting after the one under way, or the first planned one when no agenda is out yet #}
 {% set later = planned[0] if planned else None %}
-{% set next_sitting = later if (u and u.under_way) or not u else u %}
-<h1 class="visually-hidden">{{ _("Głosowania w Sejmie: pokazane jak należy.") }}</h1>
+{#- the latest sitting is the one under way (its votes so far) #}
+{% set under_way = u and u.under_way and u.number == L.sitting %}
+<header class="home-intro">
+  <h1>{{ _("Głosowania w Sejmie: pokazane jak należy.") }}</h1>
+  <p class="muted">{{ _("Kto jak głosował, co zmieniały poprawki i kto wyłamał się z linii klubu.") }}</p>
+</header>
 
-{# Was / now / next. The middle column is the broadcast (static/home.js, from
-   the Sejm's API); without scripts it stays a link to the Sejm's broadcasts. #}
-<section class="now-block" aria-labelledby="w-sejmie-h">
+{#- The summary of the latest sitting: its closest votes on a whole law or resolution, passed or not (by how many votes
+    from turning, sejmomat/build.py latest["closest"]; the rule is on the method page) #}
+{% if L.closest %}
+<section class="card home-card home-brief" data-home-block="skrot" aria-labelledby="brief-h">
+  <p class="k">{% if under_way %}<span class="live-badge"><span class="live-dot" aria-hidden="true"></span>{{ _("Trwa") }}</span> {% endif %}{{ sitting_name(L.sitting) }}, {{ L.votes[0].date | date_range(L.votes[-1].date) }}</p>
+  <h2 id="brief-h">{{ _("Najbardziej wyrównane głosowania") }}</h2>
+  <p class="muted small">{{ _("nad całością ustaw i uchwał") }}{% if under_way %}, {{ _("dotąd") }}{% endif %}</p>
+  <ol class="hb-list hb-brief">
+    {%- for row in L.closest %}{{ bill_row(row, root) }}{% endfor %}
+  </ol>
+  <p class="hb-more"><a href="{{ root }}ostatnie-posiedzenie.html">{{ _("Wszystkie rozstrzygnięcia posiedzenia") }} ({{ L.bills | length }}) →</a>
+    <a class="muted small" href="{{ root }}metodologia.html#strona-glowna">{{ _("Jak wybieramy?") }}</a></p>
+</section>
+{% endif %}
+
+{# The broadcast, as one line that unfolds (static/home.js, from the Sejm's API); without scripts a link to the
+   broadcasts' schedule. #}
+<section class="home-tx" data-home-block="tx" aria-labelledby="w-sejmie-h">
 <h2 id="w-sejmie-h" class="visually-hidden">{{ _("Co dzieje się w Sejmie") }}</h2>
 <div class="wg" id="w-sejmie">
-  <div class="wg-was">
-    <p class="k">{{ _("Ostatnie posiedzenie") }}</p>
-    <p class="wg-title"><a href="{{ root }}posiedzenie/{{ L.sitting }}.html">{{ sitting_name(L.sitting) }}</a></p>
-    <p class="wg-sub">{{ L.votes[0].date | date_range(L.votes[-1].date) }}</p>
-    <div class="wg-stats">
-      <p class="st"><b>{{ L.votes | length }}</b><span>{{ L.votes | length | plural(_("głosowanie"), _("głosowania"), _("głosowań")) }}</span></p>
-      <p class="st"><b>{{ L.passed }}</b><span>{{ _("uchwalonych ustaw i uchwał") }}</span></p>
-      <p class="st"><b>{{ L.adopted_amendments }}</b><span>{{ _("przyjętych poprawek i wniosków") }}</span></p>
-    </div>
-    <a class="wg-more" href="{{ root }}posiedzenie/{{ L.sitting }}.html">{{ _("Wyniki posiedzenia") }} →</a>
-  </div>
   <div class="wg-now broadcast" id="transmisja" aria-live="polite"
     data-api="https://api.sejm.gov.pl/sejm/term{{ TERM }}/videos"
     data-itv="https://www.sejm.gov.pl/Sejm{{ TERM }}.nsf/transmisje.xsp"
@@ -61,43 +183,52 @@
     <p class="wg-sub js-only">{{ _("Sprawdzamy, czy trwa transmisja…") }}</p>
     <p class="wg-actions"><a class="btn2" href="{{ root }}transmisje.html">{{ _("Harmonogram transmisji") }} →</a></p>
   </div>
-  <div class="wg-next">
-    {% if next_sitting and next_sitting is sameas u %}
-    <p class="k">{{ _("Nadchodzące posiedzenie") }}</p>
-    <p class="wg-title"><a href="{{ root }}nadchodzace-posiedzenie.html">{{ sitting_name(u.number) }}</a></p>
-    <p class="wg-sub">{{ u.dates[0] | date_range(u.dates[-1]) }}</p>
-    {% if peek %}
-    {#- the timetable, once published, rather than the agenda's count #}
-    <p class="wg-line muted">{{ _("Plan na") }} {{ peek[0] | date_pl }}:</p>
-    {{ timetable_list(3) }}
-    <a class="wg-more" href="{{ root }}harmonogram-obrad.html">{{ _("Harmonogram obrad") }} →</a>
-    {% else %}
-    {% set n_items = u.groups[0]["items"] | length %}
-    <p class="wg-line"><b>{{ n_items }}</b> {{ n_items | plural(_("punkt w porządku obrad"), _("punkty w porządku obrad"), _("punktów w porządku obrad")) }}{% if u.groups | length > 1 %}, {{ _("kolejne mogą zostać dodane") }}{% endif %}</p>
-    <a class="wg-more" href="{{ root }}nadchodzace-posiedzenie.html">{{ _("Porządek obrad") }} →</a>
-    {% endif %}
-    {% elif next_sitting %}
-    <p class="k">{{ _("Następne posiedzenie") if u and u.under_way else _("Nadchodzące posiedzenie") }}</p>
-    <p class="wg-title">{% if next_sitting.number %}{{ sitting_name(next_sitting.number) }}{% else %}{{ _("Posiedzenie Sejmu") }}{% endif %}</p>
-    <p class="wg-sub">{{ next_sitting.dates[0] | date_range(next_sitting.dates[-1]) }}</p>
-    {% if not u %}<p class="wg-line muted">{{ _("Porządek obrad nie został jeszcze opublikowany.") }}</p>{% endif %}
-    <a class="wg-more" href="{{ root }}posiedzenia.html">{{ _("Kalendarz posiedzeń") }} →</a>
-    {% else %}
-    <p class="k">{{ _("Nadchodzące posiedzenie") }}</p>
-    <p class="wg-line muted">{{ _("Nie znamy jeszcze terminu następnego posiedzenia.") }}</p>
-    <a class="wg-more" href="{{ root }}posiedzenia.html">{{ _("Kalendarz posiedzeń") }} →</a>
-    {% endif %}
-  </div>
 </div>
+</section>
+
+{#- the topics survey as one line, then what happened in the reader's topics (static/home.js) #}
+<div class="home-topics" data-home-block="tematy">
+{{ for_you("home") }}
+</div>
+
+{#- the hall with its views in three groups, the reader's MPs marked (static/home.js) #}
+<section class="home-hall" data-home-block="sala" data-home-hall aria-label="{{ _('Sala posiedzeń') }}"></section>
+
+{#- The latest sitting (or the one under way): its figures, every law or resolution decided as a whole with its bar,
+    and its days #}
+<section class="card home-card home-sitting" data-home-block="posiedzenie" aria-labelledby="sitting-h">
+  <p class="k">{{ _("Trwające posiedzenie") if under_way else _("Ostatnie posiedzenie") }}</p>
+  <h2 id="sitting-h"><a href="{{ root }}posiedzenie/{{ L.sitting }}.html">{{ sitting_name(L.sitting) }}</a> <span class="muted h-sub">{{ L.votes[0].date | date_range(L.votes[-1].date) }}</span></h2>
+  <div class="wg-stats">
+    <p class="st"><b>{{ L.votes | length }}</b><span>{{ L.votes | length | plural(_("głosowanie"), _("głosowania"), _("głosowań")) }}{% if under_way %} {{ _("dotąd") }}{% endif %}</span></p>
+    <p class="st"><b>{{ L.passed }}</b><span>{{ _("uchwalonych ustaw i uchwał") }}</span></p>
+    <p class="st"><b>{{ L.adopted_amendments }}</b><span>{{ _("przyjętych poprawek i wniosków") }}{% if L.adopted_senate %}, {{ _("w tym poprawek Senatu") }}: {{ L.adopted_senate }}{% endif %}</span></p>
+  </div>
+  <p><a href="{{ root }}posiedzenie/{{ L.sitting }}.html">{{ _("Wyniki posiedzenia") }} →</a></p>
+  {%- if L.bills %}
+  <h3>{{ _("Rozstrzygnięte w całości") }} <span class="count">{{ L.bills | length }}</span></h3>
+  {%- set SHOWN = 5 %}
+  <ol class="hb-list">{% for row in L.bills | reverse %}{% if loop.index <= SHOWN %}{{ bill_row(row, root) }}{% endif %}{% endfor %}</ol>
+  {%- if L.bills | length > SHOWN %}
+  <details class="hb-rest"><summary>{{ _("Pozostałe") }}: {{ L.bills | length - SHOWN }}</summary>
+    <ol class="hb-list">{% for row in L.bills | reverse %}{% if loop.index > SHOWN %}{{ bill_row(row, root) }}{% endif %}{% endfor %}</ol></details>
+  {%- endif %}
+  {%- endif %}
+  <h3>{{ _("Dni posiedzenia") }}</h3>
+  {%- set top = L.days | map(attribute=1) | max %}
+  <ol class="day-bars">
+    {%- for day, n in L.days %}
+    <li{% if under_way and loop.last %} class="today"{% endif %}><span class="db-day">{{ day | weekday }}, {{ day | date_pl }}</span>
+      <span class="db-bar" aria-hidden="true"><i style="width:{{ '%.1f' | format([n / top * 100, 1.5] | max) }}%"></i></span>
+      <span class="db-n">{{ n }} {{ n | plural(_("głosowanie"), _("głosowania"), _("głosowań")) }}{% if under_way and loop.last %}, {{ _("trwa") }}{% endif %}</span></li>
+    {%- endfor %}
+  </ol>
 </section>
 
 {# the Sejm's stream (or ours), opened by "Oglądaj transmisję" above, never by itself (static/live.js) #}
 {{ live_box(on_request=true) }}
 
-{{ for_you("home") }}
-
 {% if not upcoming %}<script src="{{ site_root }}static/yt.js?v={{ static_version('yt.js') }}" defer></script>{% endif %}{# else with the live box #}
 <script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
 <script src="{{ site_root }}static/home.js?v={{ static_version('home.js') }}" defer></script>
 {% endblock %}
-

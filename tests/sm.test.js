@@ -4,13 +4,15 @@ const assert = require("node:assert/strict");
 const SM = require("../static/sm.js");
 
 // just enough of a document for SM.el: elements that keep what is appended
-global.document = { createElement: (tag) => ({ tag, kids: [], append(...k) { this.kids.push(...k); } }) };
+global.document = { createElement: (tag) => ({ tag, kids: [], attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, append(...k) { this.kids.push(...k); } }) };
 
 test("el: properties, and children one by one or in arrays, nested", () => {
   const a = SM.el("a", { href: "x.html", className: "c" }, "tekst");
   assert.equal(a.href, "x.html");
   assert.equal(a.className, "c");
   assert.deepEqual(a.kids, ["tekst"]);
+  // a name with a hyphen is an attribute: assigned as a property it would be lost
+  assert.deepEqual(SM.el("i", { "aria-label": "opis", "data-n": 0, "aria-hidden": undefined }).attrs, { "aria-label": "opis", "data-n": "0" });
   const li = (t) => SM.el("li", {}, t);
   const texts = (ul) => ul.kids.map((k) => k.kids.join(""));
   assert.deepEqual(texts(SM.el("ul", {}, [li(1), li(2)])), ["1", "2"]);

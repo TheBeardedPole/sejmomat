@@ -1,47 +1,62 @@
 {% extends "base.html" %}
-{% from "_macros.html" import crumbs, result_badge %}
-{% set n_adopted = all_amendments | selectattr("outcome_class", "equalto", "adopted") | list | length %}
+{# Every amendment vote of the term (December 2026 series sejmomat-poprawki-ux): the summary by kind, by sitting and by
+   the committee's recommendation, the proposers' effectiveness, and the list (templates/_amend_list.html,
+   static/amend-list.js, data dane/poprawki.json from sejmomat/amend_list.py). #}
+{% from "_macros.html" import crumbs, club_logo %}
+{% from "_follow.html" import actions, follow with context %}
+{% from "_amend_list.html" import amend_tabs, amend_list with context %}
+{% import "_bill.html" as bill with context %}
+{% set A = amend %}
 {% block title %}{{ _("Poprawki") }}: {{ _("wszystkie głosowane poprawki i wnioski") }}{% endblock %}
 {% block description %}{{ _("Wszystkie poprawki, wnioski mniejszości i poprawki Senatu, nad którymi Sejm głosował w tej kadencji, przyjęte i odrzucone, ze zgłaszającym i rekomendacją komisji.") }}{% endblock %}
+{% block head %}<link rel="alternate" type="application/rss+xml" title="{{ _('Głosowania nad poprawkami') }}" href="{{ site_root }}kanal/poprawki.xml">{% endblock %}
 {% block content %}
 {{ crumbs(root, [], _("Poprawki")) }}
 <h1>{{ _("Poprawki") }}</h1>
 <p>{{ _("Wszystkie poprawki, wnioski mniejszości i poprawki Senatu, nad którymi Sejm głosował w tej kadencji, przyjęte i odrzucone, ze zgłaszającym i rekomendacją komisji.") }}</p>
-{% set here = "all" %}{% include "_amend_nav.html" %}
-<div class="grid">
-  <div class="card stat"><b>{{ all_amendments | length }}</b>{{ _("głosowane") }}</div>
-  <div class="card stat"><b class="v-Y">{{ n_adopted }}</b>{{ _("przyjęte") }}</div>
-  <div class="card stat"><b class="v-N">{{ all_amendments | length - n_adopted }}</b>{{ _("odrzucone") }}</div>
+{{ amend_tabs("all") }}
+{% call actions() %}{{ follow(rss="kanal/poprawki.xml", rss_label=_("Kanał RSS nowych głosowań nad poprawkami")) }}{% endcall %}
+
+{% if A.pending.n %}
+<p class="am-pending"><b>{{ A.pending.n | num }}</b> {{ A.pending.n | plural(_("poprawka czeka na głosowanie"), _("poprawki czekają na głosowanie"), _("poprawek czeka na głosowanie")) }}{% if A.pending.on_agenda %}, <b>{{ A.pending.on_agenda | num }}</b> {{ _("w porządku obrad najbliższego posiedzenia") }}{% endif %}. <a href="{{ root }}poprawki-oczekujace.html">{{ _("Zobacz, które") }} →</a></p>
+{% endif %}
+
+<div class="am-sum">
+  <div class="am-kinds">
+    <h2>{{ _("Ile przyjęto, według rodzaju") }}</h2>
+    {% for k, label in (("a", _("Poprawki posłów")), ("m", _("Wnioski mniejszości")), ("s", _("Poprawki Senatu"))) %}{% set t = A.by_kind[k] %}
+    <div class="am-kind"><span class="am-kn">{{ label }}</span><span class="am-kb" aria-hidden="true"><i style="width:{{ '%.1f' | format(t.adopted / t.n * 100) }}%"></i></span>
+      <b>{{ (t.adopted / t.n) | pct }}</b><span class="muted">{{ t.adopted | num }} {{ _("z") }} {{ t.n | num }} {{ _("głosowań") }}</span></div>
+    {% endfor %}
+    <p class="note">{{ _("Przy poprawkach Senatu „przyjęta” znaczy, że Sejm jej nie odrzucił.") }} {{ _("Razem") }}: {{ A.total.n | num }} {{ A.total.n | plural(_("głosowanie"), _("głosowania"), _("głosowań")) }}, {{ A.total.adopted | num }} {{ _("przyjętych") }}.</p>
+  </div>
+  <div class="am-sit">
+    <h2>{{ _("Głosowania na posiedzeniach") }}</h2>
+    {% set mx = A.by_sitting | map(attribute="n") | max %}
+    {#- one picture for assistive tech; a click on a bar opens the sitting (static/app.js), the note below links the list of sittings #}
+    <div class="am-sbars" role="img" aria-label="{{ _('Głosowania nad poprawkami na kolejnych posiedzeniach, każdy słupek podzielony na przyjęte i odrzucone') }}">
+      {% for s in A.by_sitting %}<span class="am-sb" data-href="{{ root }}posiedzenie/{{ s.sitting }}.html" title="{{ _('{n}. posiedzenie').replace('{n}', s.sitting | string) }}: {{ s.n }} {{ s.n | plural(_('głosowanie'), _('głosowania'), _('głosowań')) }}, {{ s.adopted }} {{ _('przyjętych') }}" style="height:{{ '%.1f' | format(s.n / mx * 100) }}%">
+        <i class="r" style="flex:{{ s.n - s.adopted }}"></i><i class="a" style="flex:{{ s.adopted }}"></i></span>{% endfor %}
+    </div>
+    <div class="am-saxis"><span>1.</span><span>{{ _("posiedzenie") }}</span><span>{{ A.by_sitting[-1].sitting }}.</span></div>
+    <p class="note"><i class="am-lg a"></i> {{ _("przyjęte") }} <i class="am-lg r"></i> {{ _("odrzucone") }}.
+      {{ _("Najwięcej głosowań:") }} <a href="{{ root }}posiedzenie/{{ A.top_sitting.sitting }}.html">{{ _("{n}. posiedzenie").replace("{n}", A.top_sitting.sitting | string) }}</a> ({{ A.top_sitting.n }}). <a href="{{ root }}posiedzenia.html">{{ _("Wszystkie posiedzenia") }}</a></p>
+  </div>
 </div>
 
-<div class="filters">
-  <input type="search" id="text-filter" placeholder="{{ _('Szukaj w treści, ustawie, temacie…') }}" aria-label="{{ _('Szukaj') }}">
-  <select id="proposer-filter" aria-label="{{ _('Zgłaszający / klub') }}">
-    <option value="">{{ _("Wszyscy zgłaszający") }}</option>
-    {% for p in proposers %}<option value="{{ p.name }}">{{ p.name | who }} ({{ p.voted }})</option>{% endfor %}
-  </select>
-  <select id="status-filter" aria-label="{{ _('Wynik') }}">
-    <option value="">{{ _("Wszystkie wyniki") }}</option>
-    <option value="adopted">{{ _("przyjęte") }}</option>
-    <option value="rejected">{{ _("odrzucone") }}</option>
-  </select>
-  <label><input type="checkbox" id="against-filter"> {{ _("Tylko wbrew rekomendacji komisji") }}</label>
-  <span class="muted" id="filter-count"></span>
+<div class="am-recs">
+  {% for key, label in (("accept", _("gdy komisja rekomendowała przyjęcie")), ("reject", _("gdy komisja rekomendowała odrzucenie")), ("none", _("bez rekomendacji w druku"))) %}{% set t = A.by_rec[key] %}
+  <div class="card am-rec-tile"><b>{{ (t.adopted / t.n) | pct if t.n else "–" }}</b><span>{{ label }}</span><span class="muted">{{ _("przyjęto") }} {{ t.adopted | num }} {{ _("z") }} {{ t.n | num }}</span></div>
+  {% endfor %}
+  {% if A.against.n %}
+  <a class="card am-rec-tile am-against-tile" href="#wbrew-komisji" data-am-against-link><b>{{ A.against.n | num }}</b><span>{{ A.against.n | plural(_("głosowanie wbrew rekomendacji komisji"), _("głosowania wbrew rekomendacji komisji"), _("głosowań wbrew rekomendacji komisji")) }}</span>
+    <span class="muted">{{ A.against.adopted_despite_reject | num }} {{ _("przyjętych mimo „odrzucić”") }}, {{ A.against.rejected_despite_accept | num }} {{ _("odrzuconych mimo „przyjąć”") }}</span></a>
+  {% endif %}
 </div>
-<div class="table-scroll">
-<table id="amend-table"><tbody>
-{% for v in all_amendments %}{% set a = v.amendments[0] %}
-<tr data-proposer="{{ v.proposer.clubs | sort | join('|') }}" data-outcome="{{ v.outcome_class }}" data-against="{{ 1 if v.against_rec else 0 }}">
-  <td style="white-space:nowrap">{{ v.date | date_pl }}</td>
-  <td>
-    <a href="{{ vote_url(v, root) }}">{{ v.topic }}</a> · <span class="muted">{{ v.proposer.label | who }}</span>
-    <div class="snippet" lang="pl">{{ v.agenda | truncate(100) }}</div>
-    {% if a.item %}<div class="snippet" lang="pl">{{ a.item.text | truncate(140) }}</div>{% endif %}
-  </td>
-  <td>{{ result_badge(v) }}</td>
-  <td class="num" style="white-space:nowrap"><span class="v-Y">{{ v.yes }}</span> / <span class="v-N">{{ v.no }}</span></td>
-</tr>
-{% endfor %}
-</tbody></table>
-</div>
+
+<h2>{{ _("Skuteczność zgłaszających") }}</h2>
+{{ bill.effectiveness(proposers) }}
+
+<h2 id="wszystkie">{{ _("Wszystkie głosowane poprawki") }}</h2>
+{{ amend_list(amend_rows) }}
 {% endblock %}

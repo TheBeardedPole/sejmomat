@@ -20,7 +20,7 @@
 {%- endmacro %}
 
 {% macro counts(v) -%}
-<span class="counts"><span class="y">{{ v.yes }}</span> / <span class="n">{{ v.no }}</span> / <span class="a">{{ v.abstain }}</span></span>
+<span class="counts" title="{{ _('za') }} / {{ _('przeciw') }} / {{ _('wstrzymało się') }}"><span class="y">{{ v.yes }}<span class="visually-hidden"> {{ _("za") }}</span></span> / <span class="n">{{ v.no }}<span class="visually-hidden"> {{ _("przeciw") }}</span></span> / <span class="a">{{ v.abstain }}<span class="visually-hidden"> {{ _("wstrzymało się") }}</span></span></span>
 {%- endmacro %}
 
 {% macro amendment_summary(v) -%}
@@ -108,6 +108,14 @@
 
 {# The clubs a 2023 election list's MPs sit in today, [(club, n)] from election.clubs_now:
    "KO 154, Centrum 1, niez. 2, mandat wygasł 18"; each club linked to its page. #}
+{#- the same as pills: a club's name with its logo and its MPs' number in a rounded outline, seats of those whose
+    mandate ended in grey after them (okregi.html's table of lists) -#}
+{% macro club_pills(clubs, root="") -%}
+{% for c, n in clubs -%}
+{% if c is none %}<span class="muted cpill-gone">{{ _("mandat wygasł") }} {{ n }}</span>{% else %}<span class="cpill">{{ club_link(c, root) }} <b>{{ n }}</b></span>{% endif %}
+{%- endfor %}
+{%- endmacro %}
+
 {% macro clubs_now(clubs, root="") -%}
 {% for c, n in clubs -%}
 {% if c is none %}<span class="muted">{{ _("mandat wygasł") }} {{ n }}</span>{% else %}{{ club_link(c, root) }} {{ n }}{% endif %}{{ ", " if not loop.last }}

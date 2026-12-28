@@ -133,6 +133,16 @@
     ];
   };
 
+  // An MP's sitting row keeps its votes as figures in a hidden block (.mp-figs, templates/mp.html); the opened row shows them
+  // above the list of votes.
+  const figuresOf = (tr) => {
+    const figs = tr.querySelector(".mp-figs");
+    if (!figs) return [];
+    const copy = figs.cloneNode(true);
+    copy.hidden = false;
+    return [copy];
+  };
+
   // The row under a sitting's row that holds its votes, made on first use.
   const votesRow = (tr) => {
     const s = tr.dataset.s;
@@ -163,7 +173,7 @@
     box.replaceChildren(el("p", { className: "muted", textContent: L.loading }));
     try {
       const [list, byVote, mpNames] = await load(s);
-      box.replaceChildren(...(kind === "mp" ? mpVotes(s, list, byVote) : clubVotes(s, list, byVote, mpNames)));
+      box.replaceChildren(...(kind === "mp" ? [...figuresOf(tr), ...mpVotes(s, list, byVote)] : clubVotes(s, list, byVote, mpNames)));
       box.dataset.state = "done";
       if (!row.hidden) report();
     } catch {
@@ -184,5 +194,10 @@
     if (tr) toggle(tr, true, "deep_link");
   };
   window.addEventListener("hashchange", fromAddress);
+  // a club's band over the table: a column opens its sitting's row
+  document.querySelector(".club-band")?.addEventListener("click", (e) => {
+    const col = e.target.closest("[data-go]");
+    if (col) location.hash = `posiedzenie-${col.dataset.go}`;
+  });
   fromAddress();
 })();

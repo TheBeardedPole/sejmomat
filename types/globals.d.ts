@@ -21,6 +21,9 @@ declare var SM: {
 /** templates/base.html: the English of a Polish string on an English page, else the string. */
 declare function gettext(s: string): string;
 
+/** static/captions.js: chapters and captions of the recordings */
+declare var SM_CAPTIONS: typeof import("../static/captions.js");
+
 /** static/links.js: the share links' form */
 declare var SM_LINKS: {
   kompas: {
@@ -43,4 +46,24 @@ declare var SM_LINKS: {
     parse(search: string): { a?: number[], b?: number[], fa: boolean | null, fb: boolean | null };
     query(pick: { a?: number[], b?: number[], fa: boolean | null, fb: boolean | null }): string;
   };
+  player: {
+    parse(search: string): { p: string | null, n: number | null, t: number | null };
+    query(pick: { p: string | null, n: number | null, t: number | null }): string;
+  };
+  gdyby: {
+    HASH: RegExp;
+    encode(sitting: number | string, vote: number | string, codes: string[] | null): string;
+    decode(hash: string, count: (sitting: number, vote: number) => number): { sitting: number, vote: number, codes: string[] | null } | null;
+  };
 };
+
+/** static/amenddiff.js: the amendment viewer's views, as html text (also for Node) */
+declare var SM_AMEND: typeof import("../static/amenddiff.js");
+
+/** static/hall.js (SejmHall) and static/clubs.js (SM_CLUBS), read by the vote pages' scripts; not typed in full */
+interface Window { SejmHall: any; SM_CLUBS: any; SM_VOICE: any; SejmomatPalette: any }
+
+/** static/voice-words.js: what was said, understood; static/voice.js: speaking and listening */
+declare var SM_WORDS: typeof import("../static/voice-words.js");
+declare var SM_VOICE: any;
+declare var SM_CLUBS: any;

@@ -151,5 +151,62 @@ class Spec(unittest.TestCase):
             self.assertTrue(i["pl"] and i["en"] and i["tags"])
 
 
+def ev(k, root, d, **extra):
+    return {"k": k, "root": root, "d": d, "t": f"Ustawa {root}", "url": f"ustawa/{root}.html", "bill": True, "s": "", "o": "",
+            "m": {"zdrowie": []}, **extra}
+
+
+class Pages(unittest.TestCase):
+    """The działy's own pages, feeds and calendars (tematy.html, dzial/<id>.html, kanal/, kalendarz/)."""
+    TAGS = [{"tag": "Szpitale", "slug": "szpitale", "bills": [1, 2], "votes": [3]},
+            {"tag": "Leki", "slug": "leki", "bills": [1], "votes": []},
+            {"tag": "Upamiętnienie", "slug": "upamietnienie", "bills": [1, 2, 3], "votes": []}]
+
+    def test_listing_and_topics_without_one(self):
+        out = interests.listing(SPEC, self.TAGS)
+        self.assertEqual([t["tag"] for t in out[0]["tags"]], ["Leki", "Szpitale"])   # by name
+        self.assertEqual(out[0]["ex"], ["Szpitale", "Leki"])   # the busiest first
+        self.assertEqual(out[1]["unpaged"], ["Rolnictwo"])
+        self.assertEqual([t["tag"] for t in interests.without_interest(SPEC, self.TAGS)], ["Upamiętnienie"])
+        self.assertEqual(interests.tag_interests(SPEC)["Leki"], ["zdrowie"])
+
+    def test_by_bill_and_overview(self):
+        events = [ev("stage", "10", "2026-10-01", s="Projekt wpłynął do Sejmu"),
+                  ev("vote", "10", "2026-10-20", s="Ustawa przyjęta", c=[230, 200, 5], x=25, mv=216),
+                  ev("stage", "10", "2026-10-20", s="Uchwalono"),
+                  ev("agenda", "30", "2026-11-05", t="Pierwsze czytanie", bill=False, url="nadchodzace-posiedzenie.html#punkt-4")]
+        lines = interests.by_bill(events)
+        self.assertEqual([b["root"] for b in lines], ["30", "10"])
+        self.assertEqual([e["k"] for e in lines[1]["stops"]], ["stage", "stage", "vote"])
+        self.assertEqual(lines[1]["vote"]["mv"], 216)
+        data = {"events": events, "suggested": {"zdrowie": [{"id": 1, "score": 9, "why": []}, {"id": 2, "score": 8, "why": []},
+                                                            {"id": 3, "score": 7, "why": []}, {"id": 4, "score": 5, "why": []}]},
+                "mps": {1: {"name": "A", "club": "KO"}, 2: {"name": "B", "club": "KO"}, 3: {"name": "C", "club": ""},
+                        4: {"name": "D", "club": "PiS"}}}
+        o = interests.overview(SPEC, data, ["PiS", "KO"])["zdrowie"]
+        self.assertEqual((o["events"], o["bills"], o["votes"], o["decisive"]), (4, 2, 1, 2))
+        # one per club, in the order given, independents last
+        self.assertEqual([m["id"] for m in o["mps"]], [4, 1, 3])
+
+    def test_rss_and_ics(self):
+        from datetime import datetime
+        events = [ev("vote", "10", "2026-10-20", s="Ustawa przyjęta", c=[230, 200, 5], mo="final", n=5,
+                     url="glosowanie/67-5.html"),
+                  ev("agenda", "10", "2026-11-05", n="3", p=68, url="nadchodzace-posiedzenie.html#punkt-3")]
+        feed = interests.rss(SPEC[0], events, "https://example.org/sejm/", datetime(2026, 10, 24, 12))
+        self.assertIn("<title>Sejmomat: Zdrowie</title>", feed)
+        self.assertIn("https://example.org/sejm/glosowanie/67-5.html", feed)
+        self.assertEqual(feed.count("<item>"), 2)
+        self.assertNotIn("<item>", interests.rss(SPEC[1], events, "", datetime(2026, 10, 24)))
+        cal = interests.ics(SPEC[0], {"number": 68, "dates": ["2026-11-05", "2026-11-06"]},
+                            [{"number": "0", "dates": ["2026-11-19"]}], events, "https://example.org/", datetime(2026, 10, 24))
+        self.assertIn("DTSTART;VALUE=DATE:20261105", cal)
+        self.assertIn("DTEND;VALUE=DATE:20261107", cal)
+        self.assertIn("68. posiedzenie Sejmu", cal)
+        self.assertIn("Posiedzenie Sejmu (planowane)", cal)
+        self.assertEqual(cal.count("BEGIN:VEVENT"), 2)
+        self.assertTrue(all(len(line.encode()) <= 75 for line in cal.split("\r\n")))
+
+
 if __name__ == "__main__":
     unittest.main()

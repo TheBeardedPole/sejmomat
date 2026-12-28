@@ -8,8 +8,8 @@
 {% endmacro %}
 
 {# Attributes of the table: whose votes (kind "mp" or "club", id), where the data is, and the script's words. #}
-{% macro attrs(kind, id) -%}
-class="by-sitting" data-kind="{{ kind }}" data-id="{{ id }}" data-root="{{ root }}"
+{% macro attrs(kind, id, cls="") -%}
+class="by-sitting{% if cls %} {{ cls }}{% endif %}" data-kind="{{ kind }}" data-id="{{ id }}" data-root="{{ root }}"
   data-votes="{{ site_root }}dane/posiedzenia/{s}.json" data-ballots="{{ site_root }}dane/glosy/{s}.json" data-mps="{{ site_root }}dane/poslowie.json"
   data-labels='{{ {
     "vote": {"Y": _(VOTE_LABEL["Y"]), "N": _(VOTE_LABEL["N"]), "A": _(VOTE_LABEL["A"]), "X": _(VOTE_LABEL["X"])},

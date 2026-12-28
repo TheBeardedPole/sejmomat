@@ -253,6 +253,29 @@ def long_set(ctx):
     return out, alias
 
 
+def substantive_labels(ctx):
+    """{"S-N": the law or motion named, short}: the votes the search on an MP's page looks through (static/mpsearch.js):
+    every vote on the whole of a law, on a veto, on the government (confidence, no confidence, the Prime Minister and the
+    cabinet) and on a budget law's amendments, as `long_set` counts them, with no procedural motion among them. The name
+    is the set's own ("Kodeks karny", "Budżet 2027: poprawka 4"); a vote with no question there (a veto the law's later
+    vote stands for) is named from its law."""
+    slots, alias = long_set(ctx)
+    bills = ctx["bill_by_root"]
+    named = {key: q[2] for key, _v, q in slots if q}
+    out = {}
+    for key, v, q in slots:
+        if q:
+            out[_vid(v)] = q[2]
+        elif v.get("senate") and re.search(r"ustawy budżetowej", v.get("title") or "", re.I):   # a Senate amendment with no text
+            year = (re.search(r"na rok (\d{4})", v["title"]) or [None, ""])[1]
+            out[_vid(v)] = f"Budżet {year}: poprawki Senatu" if year else "Budżet: poprawki Senatu"
+        else:
+            out[_vid(v)] = _short(_law(v, bills))
+    for vid, key in alias.items():   # every vote on the whole of a bill: the bill's name
+        out[vid] = named.get(key) or out.get(vid) or ""
+    return out
+
+
 def ordered(slots, alias, frozen):
     """The long set's places, as links number them: the frozen order (data/kompas_long_order.json, the set as
     published on 17 December 2026, vote ids) first, each place now holding its slot's question, else None; then every

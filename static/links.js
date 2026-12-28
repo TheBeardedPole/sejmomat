@@ -6,6 +6,10 @@
 //   tier list (static/tierlist.js)   #t=<base64url of the list as JSON>
 //   Przewiduj (static/predict.js)    #p=<sitting>:<root print>.<votes in MP id order, run-length coded>
 //   two votes (static/compare.js)    ?a=<sitting>-<vote>&b=<sitting>-<vote>, &fa= / &fb= 1 or 0 for a flip set by hand
+//   Co gdyby? (static/gdyby.js)      #<sitting>-<vote>, then optionally .<votes of that vote's MPs in id order, run-length
+//                                    coded as Przewiduj's> for votes changed by hand (December 2026; the plain form stays)
+//   Sejmplayer (static/sejmplayer.js) sejmplayer/<sitting>-<date>.html?p=<agenda item>|n=<statement>&t=<seconds into the
+//                                    item's recording> (December 2026)
 (function (root) {
   "use strict";
 
@@ -89,9 +93,42 @@
      * @returns {string[] | null}
      */
     decode(txt, n) {
+      // a run is at most 3 digits (the longest real one is the whole chamber, 460) and the total is checked before
+      // each run is written out, so a made-up link ("Y99999999999") cannot make the page build a huge list
+      if (!Number.isInteger(n) || n < 0 || /\d{4}/.test(txt)) return null;
       /** @type {string[]} */ const seq = [];
-      for (const [, c, k] of txt.matchAll(/([YNAX?])(\d*)/g)) for (let i = 0; i < (k ? Number(k) : 1); i++) seq.push(c);
+      for (const [, c, k] of txt.matchAll(/([YNAX?])(\d{0,3})/g)) {
+        const run = k ? Number(k) : 1;
+        if (seq.length + run > n) return null;
+        for (let i = 0; i < run; i++) seq.push(c);
+      }
       return seq.length === n ? seq : null;
+    },
+  };
+
+  const gdyby = {
+    HASH: /^#(\d+)-(\d+)(?:\.([YNAX\d]+))?$/,
+    /**
+     * The link's text for a vote and, when any differ from the real ones, the votes as the reader set them.
+     * @param {number | string} sitting
+     * @param {number | string} vote
+     * @param {string[] | null} codes one per MP who could vote, in id order; null or the real ones: the vote alone
+     */
+    encode: (sitting, vote, codes) => `${sitting}-${vote}${codes ? `.${predict.encode(codes)}` : ""}`,
+    /**
+     * The vote and the votes set (null when there are none, or they are not one per MP) in a link's hash.
+     * @param {string} hash
+     * @param {(sitting: number, vote: number) => number} count how many MPs that vote has
+     * @returns {{ sitting: number, vote: number, codes: string[] | null } | null}
+     */
+    decode(hash, count) {
+      const m = hash.match(gdyby.HASH);
+      if (!m) return null;
+      const sitting = Number(m[1]), vote = Number(m[2]);
+      // the votes only once it is known how many MPs the vote has (a count below 0: not known yet, nothing decoded)
+      const n = m[3] ? count(sitting, vote) : -1;
+      const codes = m[3] && Number.isInteger(n) && n >= 0 ? predict.decode(m[3], n) : null;
+      return { sitting, vote, codes };
     },
   };
 
@@ -124,8 +161,38 @@
     },
   };
 
+  /** @typedef {{ p: string | null, n: number | null, t: number | null }} PlayerPick */
+  const player = {
+    /**
+     * Where a Sejmplayer page starts, from its address's query: the agenda item ("12", "6a"), or a statement by its
+     * number in the day's transcript, and a moment in seconds from the recording's start; anything else is null.
+     * @param {string} search
+     * @returns {PlayerPick}
+     */
+    parse(search) {
+      const q = new URLSearchParams(search);
+      const p = q.get("p"), n = q.get("n"), t = q.get("t");
+      return {
+        p: p && /^\d+[a-z]?$/.test(p) ? p : null,
+        n: n && /^\d+$/.test(n) ? Number(n) : null,
+        t: t && /^\d+$/.test(t) ? Number(t) : null,
+      };
+    },
+    /**
+     * The query for a pick, without "?": the item, else the statement, then the moment (whole seconds).
+     * @param {PlayerPick} pick
+     */
+    query(pick) {
+      const q = new URLSearchParams();
+      if (pick.p) q.set("p", pick.p);
+      else if (pick.n !== null) q.set("n", String(pick.n));
+      if (pick.t !== null) q.set("t", String(Math.max(0, Math.floor(pick.t))));
+      return q.toString();
+    },
+  };
+
   /** @type {typeof globalThis.SM_LINKS} */
-  const SM_LINKS = { kompas, b64, tierlist, predict, compare };
+  const SM_LINKS = { kompas, b64, tierlist, predict, compare, gdyby, player };
   if (typeof module !== "undefined" && module.exports) module.exports = SM_LINKS;
   else root.SM_LINKS = SM_LINKS;
 })(typeof window !== "undefined" ? window : globalThis);

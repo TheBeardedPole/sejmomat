@@ -104,14 +104,9 @@
     return s;
   };
   const variant = (value = "kadencja") => field(L.variant, select([["kadencja", L.term], ["posiedzenie", L.sitting]], value));
-  // the look of the images drawn here (static/card.js): Sejmomat's own or Neon; at first the style the
-  // reader browses in, then kept for the window's other kinds
-  let look = document.documentElement.dataset.style === "neon" ? "neon" : "";
-  const lookField = (go) => {
-    const s = select([["", "Sejmomat"], ["neon", "Neon"]], look);
-    s.addEventListener("change", () => { look = s.value; go(); });
-    return field(L.look, s);
-  };
+  // the look of the images drawn here (static/card.js): Sejmomat's own (the site's other styles were removed
+  // with the new look, December 2026; card.js keeps its "neon" drawing unused until stage 3 cleans it up)
+  const look = "";
 
   // MPs: a field with the names to pick from (the browser's own list as one types)
   let mpList = null;
@@ -131,9 +126,11 @@
   const findMp = (rows, name) => rows.find((m) => m.active && m.name === name.trim()) || rows.find((m) => m.name === name.trim());
 
   const KINDS = {
-    day: async () => {
+    day: async (preset) => {
       const days = await get(dialog.dataset.days);
       const pick = select(days.filter((d) => d.image).map((d) => [d.day, d.day.split("-").reverse().join(".")]));
+      // a vote's page opens on its day, when that day has an image
+      if (preset && days.some((d) => d.image && d.day === preset)) pick.value = preset;
       const go = () => {
         const d = days.find((x) => x.day === pick.value);
         if (d) showReady(`${SITE}${d.image}`, `sejmomat-${d.day}`);
@@ -184,7 +181,7 @@
       };
       input.addEventListener("change", go);
       which.addEventListener("change", go);
-      fields.replaceChildren(f, which, lookField(go));
+      fields.replaceChildren(f, which);
       clear();
       if (preset) {
         input.value = preset;
@@ -206,7 +203,7 @@
       };
       a.addEventListener("change", go);
       b.addEventListener("change", go);
-      fields.replaceChildren(fa, fb, lookField(go));
+      fields.replaceChildren(fa, fb);
       clear(L.pickBoth);
       a.focus();
     },
@@ -234,7 +231,7 @@
       };
       pa.addEventListener("change", go);
       pb.addEventListener("change", go);
-      fields.replaceChildren(field(L.first, pa), field(L.second, pb), lookField(go));
+      fields.replaceChildren(field(L.first, pa), field(L.second, pb));
       go();
     },
   };

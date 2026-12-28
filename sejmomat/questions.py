@@ -7,6 +7,8 @@ data/questions.json without the texts, which stay on the Sejm's site.
 A minister has 21 days to answer; the API gives how many days a reply is
 overdue (answerDelayedDays) for each recipient.
 """
+import re
+import unicodedata
 from datetime import date
 
 from . import api
@@ -64,3 +66,53 @@ def days_to_answer(q):
     if not first or not start:
         return None
     return (date.fromisoformat(first) - date.fromisoformat(start)).days
+
+
+DEADLINE = 21   # days a minister has to answer (Regulamin Sejmu, art. 192 and 195)
+# What became of a question, one state each, in this order on the bars (templates/_questions.html fate_bar):
+#   ontime     answered, and the Sejm's record gives no day of delay for any recipient
+#   late       answered, and a recipient's answer came after the deadline (answerDelayedDays > 0)
+#   prolonged  no answer yet, but a notice that the deadline was extended (the new deadline is not in the data)
+#   waiting    no answer and no extension, the 21 days not over yet
+#   overdue    no answer and no extension, the 21 days over
+STATES = ("ontime", "late", "prolonged", "waiting", "overdue")
+
+
+def state(q, today, recipient=None):
+    """The question's state (STATES); for one `recipient`, its delay alone decides "late"."""
+    if answered(q):
+        delays = [q["late"].get(recipient, 0)] if recipient else list(q["late"].values())
+        return "late" if any((d or 0) > 0 for d in delays) else "ontime"
+    if any(r["prolongation"] for r in q["replies"]):
+        return "prolonged"
+    when = q["sent"] or q["received"]
+    if when and (today - date.fromisoformat(when)).days > DEADLINE:
+        return "overdue"
+    return "waiting"
+
+
+def first_answer(q):
+    """The day of the first real answer, or None."""
+    return min((r["date"] for r in q["replies"] if not r["prolongation"] and r["date"]), default=None)
+
+
+def short_recipient(name):
+    """A recipient without the word "minister" each time: "minister zdrowia" -> "Zdrowia" (under a column headed
+    "Minister"), "minister ds. równości" -> "Równości", "minister - członek Rady Ministrów, koordynator służb
+    specjalnych" -> "Koordynator służb specjalnych"; others as they are ("Prezes Rady Ministrów")."""
+    s = re.sub(r"\s+", " ", name or "").strip()
+    member = "minister - członek Rady Ministrów"
+    if s.startswith(member):
+        s = s[len(member):].lstrip(" ,") or "członek Rady Ministrów"
+    elif s.startswith("minister ds. "):
+        s = s[len("minister ds. "):]
+    elif s.startswith("minister "):
+        s = s[len("minister "):]
+    return s[:1].upper() + s[1:]
+
+
+def slug(name):
+    """An address-safe name of a recipient, for its feed: "minister zdrowia" -> "zdrowia"."""
+    s = unicodedata.normalize("NFKD", short_recipient(name).lower().replace("ł", "l"))
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")

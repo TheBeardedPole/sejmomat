@@ -11,11 +11,13 @@ pulled towards them, as in the familiar maps of the US Congress. Each
 half-year's map is rotated (or mirrored) to fit the whole term's on the MPs
 they share, so blocs keep their place from one map to the next.
 """
+import calendar
+import math
 from collections import Counter, defaultdict
 
 import numpy as np
 
-from .clubs import COALITION   # for the agreement between coalition and opposition
+from .clubs import COALITION, NO_CLUB as NO_CLUB_IDS   # the agreement between coalition and opposition; clubless MPs
 from .votes import surplus
 
 MIN_SHARE = 0.25     # an MP on a period's map voted in at least this share of its votes
@@ -193,3 +195,239 @@ def compute(sittings, mps, club_rows):
         "margins": sorted(margins.items()),
     }
 
+
+
+# ---- the page's answers and charts (templates/stats.html, the new look of December 2026)
+
+CLOSE_BY = 5          # "na włosku": votes whose result was at most this many votes from the threshold
+TURNOUT_BINS = (0, 0.8, 0.9, 0.95, 0.98, 1.0001)   # the hall's five shades of an MP's share of votes cast
+
+
+def _median(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    if not n:
+        return None
+    return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
+def _bins(lo, hi, n=5):
+    """n equal steps from lo to hi (shares), for the five shades of the agreement triangle."""
+    step = (hi - lo) / n
+    return [(lo + i * step, lo + (i + 1) * step) for i in range(n)]
+
+
+def _step(value, bins):
+    for i, (a, b) in enumerate(bins):
+        if value < b or i == len(bins) - 1:
+            return i
+    return len(bins) - 1
+
+
+def page(vs, mp_rows, club_rows, all_votes):
+    """What the stats page shows besides the maps: its six answers' figures, the clubs' cohesion lines, the
+    agreement triangle, the MPs' share of votes by club, the margins' histogram and the voting days. Every
+    figure is counted from the Sejm's votes; nothing is estimated."""
+    sizes = {c["id"]: len(c["members"]) for c in club_rows}
+    order = list(vs["clubs"])   # present clubs of 3+ MPs, largest first (build_clubs' order)
+    panels = vs["panels"]
+
+    # cohesion: a line per club over the half-years, one scale for all (floored to whole per cent, even)
+    seen = sorted({c for p in panels for c in p["cohesion"]})
+    values = [v for p in panels for v in p["cohesion"].values()]
+    lo = min(0.88, (int(min(values) * 50) / 50)) if values else 0.88
+    lines = []
+    for c in order + [c for c in seen if c not in order]:
+        pts = [(i, p["cohesion"][c]) for i, p in enumerate(panels) if c in p["cohesion"]]
+        if pts:
+            lines.append({"club": c, "points": pts, "last": pts[-1][1], "last_label": panels[pts[-1][0]]["label"],
+                          "current": c in order})
+    last = panels[-1] if panels else None
+    last_min = min((last["cohesion"][c] for c in order if c in last["cohesion"]), default=None) if last else None
+
+    # agreement: each pair once, clubs largest first
+    pairs = {}
+    for i, a in enumerate(order):
+        for b in order[:i]:
+            v = vs["agreement"].get(a, {}).get(b)
+            if v is None:
+                v = vs["agreement"].get(b, {}).get(a)
+            pairs[(a, b)] = v
+    known = [v for v in pairs.values() if v is not None]
+    a_lo = int(min(known) * 10) / 10 if known else 0
+    a_bins = _bins(a_lo, 1.0)
+    triangle = [{"club": a, "cells": [{"club": b, "v": pairs[(a, b)],
+                                       "step": None if pairs[(a, b)] is None else _step(pairs[(a, b)], a_bins)}
+                                      for b in order[:i]]}
+                for i, a in enumerate(order) if i]
+
+    # the MPs in office: share of the votes they could cast, share of their club-line votes against it
+    sitting = [r for r in mp_rows if r["mp"].get("active") and r["eligible"]]
+    by_club = defaultdict(list)
+    for r in sitting:
+        by_club[r["mp"].get("club") or "?"].append(r)
+    presence = []
+    for c in order + sorted(set(by_club) - set(order)):
+        rs = by_club.get(c)
+        if not rs:
+            continue
+        t = [r["turnout"] for r in rs]
+        lined = c not in NO_CLUB_IDS
+        rebel = [r["rebel_rate"] for r in rs] if lined else []
+        presence.append({"club": c, "n": len(rs), "turnout": sorted(t), "median": _median(t), "min": min(t), "max": max(t),
+                         "rebel": sorted(rebel), "rebel_median": _median(rebel) if rebel else None,
+                         "rebelled": sum(1 for r in rs if r["rebel_count"]) if lined else None})
+    turnouts = [r["turnout"] for r in sitting]
+    t_bins = list(zip(TURNOUT_BINS, TURNOUT_BINS[1:]))
+    hall = [[r["mp"]["id"], round(r["turnout"], 4), _step(r["turnout"], t_bins)] for r in sitting]
+    hall_counts = Counter(h[2] for h in hall)
+
+    # the margins: votes most MPs took part in, as the histogram counts them
+    real = [v for v in all_votes if v["yes"] + v["no"] >= 100]
+    close_n = sum(1 for v in real if abs(surplus(v)) <= CLOSE_BY)
+
+    # voting days, for the summaries' calendar
+    days = Counter(v["date"][:10] for v in all_votes)
+    day_sitting = {}
+    for v in all_votes:
+        day_sitting.setdefault(v["date"][:10], v["sitting"])
+
+    presence_d = {"clubs": presence, "median": _median(turnouts), "mps": len(sitting), "hall": hall,
+                  "bins": [{"lo": a, "hi": min(b, 1), "n": hall_counts.get(i, 0)} for i, (a, b) in enumerate(t_bins)]}
+    presence_d["charts"] = presence_charts(presence_d)
+    for ln in lines:
+        ln["spark"] = spark(ln["points"], len(panels), lo)
+    return {
+        "from": all_votes[0]["date"][:10] if all_votes else None, "to": all_votes[-1]["date"][:10] if all_votes else None,
+        "votes": len(all_votes), "order": order, "sizes": sizes,
+        "cohesion": {"lo": lo, "lines": lines, "last_min": last_min, "last_label": last["label"] if last else None},
+        "agreement": {"bins": a_bins, "triangle": triangle, "pairs": len(known),
+                      "min": min(known) if known else None, "max": max(known) if known else None},
+        "presence": presence_d,
+        "close_by": CLOSE_BY, "close_n": close_n, "real": len(real),
+        "between": between_chart(vs), "histogram": histogram(vs["margins"]),
+        "days": [{"day": d, "votes": n, "sitting": day_sitting[d]} for d, n in sorted(days.items())],
+        "months": months(days, day_sitting),
+    }
+
+
+# ---- drawing: the charts are inline SVG made with the page (they show without scripts and follow the theme);
+# here only their geometry, in viewBox units. Labels and colours are the template's.
+
+def _scale(lo, hi, a, b):
+    return lambda v: a + (v - lo) / ((hi - lo) or 1) * (b - a)
+
+
+def between_chart(vs, w=360, h=170):
+    """The line of "coalition with opposition" over the half-years: points, the y ticks (5-point steps)."""
+    ps = [p for p in vs["panels"] if p["between"] is not None]
+    if not ps:
+        return None
+    lo = int(min(p["between"] for p in ps) * 20) / 20
+    hi = math.ceil(max(p["between"] for p in ps) * 20 - 1e-9) / 20
+    if hi - lo < 0.1:
+        hi = lo + 0.1
+    left, right, top, bottom = 40, w - 16, 22, h - 26
+    x = _scale(0, max(len(ps) - 1, 1), left, right)
+    y = _scale(lo, hi, bottom, top)
+    ticks = []
+    t = lo
+    while t <= hi + 1e-9:
+        ticks.append({"y": round(y(t), 1), "v": round(t, 2)})
+        t += 0.05
+    points = [{"x": round(x(i), 1), "y": round(y(p["between"]), 1), "v": p["between"], "key": p["key"], "label": p["label"]}
+              for i, p in enumerate(ps)]
+    path = " ".join(f"{'M' if i == 0 else 'L'}{p['x']} {p['y']}" for i, p in enumerate(points))
+    return {"w": w, "h": h, "left": left, "right": right, "bottom": bottom, "ticks": ticks, "points": points, "path": path}
+
+
+def spark(points, n, lo, w=220, h=60):
+    """A club's cohesion line: [(panel index, value)] over n half-years, the scale lo..100%."""
+    x = _scale(0, max(n - 1, 1), 8, w - 8)
+    y = _scale(lo, 1.0, h - 6, 6)
+    pts = [(round(x(i), 1), round(y(v), 1)) for i, v in points]
+    return {"w": w, "h": h, "path": " ".join(f"{'M' if k == 0 else 'L'}{a} {b}" for k, (a, b) in enumerate(pts)),
+            "last": pts[-1], "dots": pts,
+            "grid": [{"y": round(y(g), 1), "v": g} for g in (lo, 0.9, 1.0) if lo <= g <= 1.0]}
+
+
+def histogram(margins, lo=-40, hi=40, w=720, h=220):
+    """The margins' bars, one per margin lo..hi; those outside are only counted."""
+    rows = [(m, n) for m, n in margins if lo <= m <= hi]
+    top = max((n for _, n in rows), default=1)
+    left, right, pad_top, bottom = 34, w - 6, 26, h - 24
+    bw = (right - left) / (hi - lo + 1)
+    x = lambda m: left + (m - lo) * bw
+    y = _scale(0, top, bottom, pad_top)
+    bars = [{"x": round(x(m) + .5, 1), "y": round(y(n), 1), "w": round(max(1, bw - 1), 1), "h": round(bottom - y(n), 1),
+             "m": m, "n": n, "passed": m >= 0} for m, n in rows]
+    return {"w": w, "h": h, "left": left, "right": right, "bottom": bottom, "top": pad_top, "zero": round(x(0), 1),
+            "bars": bars, "yticks": [{"y": round(y(t), 1), "v": t} for t in sorted({0, round(top / 2), top})],
+            "xticks": [{"x": round(x(t) + bw / 2, 1), "v": t} for t in (lo, lo // 2, 0, hi // 2, hi)],
+            "above": sum(n for m, n in margins if m > hi), "below": sum(n for m, n in margins if m < lo)}
+
+
+def strip(values, lo, hi, w=600, h=24):
+    """An MP per dot along lo..hi (values beyond are drawn at the edge), spread up and down so they do not all
+    overlap: the same spread every build (by rank, not at random)."""
+    x = _scale(lo, hi, 6, w - 6)
+    dots = []
+    for i, v in enumerate(sorted(values)):
+        off = ((i * 7) % 11 - 5) / 5 * (h / 2 - 4)
+        dots.append({"x": round(x(min(max(v, lo), hi)), 1), "y": round(h / 2 + off, 1)})
+    return dots, x
+
+
+def presence_charts(presence):
+    """The share of votes cast (50-100%) and of votes against the club's line (0 to a round top), a row per club."""
+    rebels = [v for c in presence["clubs"] for v in c["rebel"]]
+    r_hi = min(0.2, max(0.05, math.ceil(max(rebels, default=0.05) * 20 - 1e-9) / 20))
+    out = {"turnout": {"lo": 0.5, "hi": 1.0, "rows": [], "below": 0}, "rebel": {"lo": 0.0, "hi": r_hi, "rows": [], "above": 0}}
+    for c in presence["clubs"]:
+        dots, x = strip(c["turnout"], 0.5, 1.0)
+        out["turnout"]["rows"].append({"club": c["club"], "n": c["n"], "dots": dots, "median": c["median"],
+                                       "mx": round(x(max(c["median"], 0.5)), 1)})
+        out["turnout"]["below"] += sum(1 for v in c["turnout"] if v < 0.5)
+        if c["rebel"]:
+            dots, x = strip(c["rebel"], 0.0, r_hi)
+            out["rebel"]["rows"].append({"club": c["club"], "n": c["n"], "dots": dots, "median": c["rebel_median"],
+                                         "mx": round(x(min(c["rebel_median"], r_hi)), 1)})
+            out["rebel"]["above"] += sum(1 for v in c["rebel"] if v > r_hi)
+    for key, step in (("turnout", 0.1), ("rebel", 0.05 if r_hi > 0.1 else 0.025)):
+        d = out[key]
+        x = _scale(d["lo"], d["hi"], 6, 594)
+        ticks, t = [], d["lo"]
+        while t <= d["hi"] + 1e-9:
+            ticks.append({"x": round(x(t), 1), "v": round(t, 3)})
+            t += step
+        d["ticks"] = ticks
+    return out
+
+
+DAY_SHADES = (20, 60, 120)   # a voting day's shade on the calendar: under 20 votes, under 60, under 120, more
+
+
+def months(days, day_sitting):
+    """The calendar of voting days, newest month first: each month's weeks (Monday first), a cell per day with
+    its votes, shade and sitting (None before the 1st and after the last)."""
+    if not days:
+        return []
+    first, last = min(days), max(days)
+    y, m = int(first[:4]), int(first[5:7])
+    out = []
+    while (y, m) <= (int(last[:4]), int(last[5:7])):
+        weeks = []
+        for week in calendar.Calendar(0).monthdayscalendar(y, m):
+            row = []
+            for d in week:
+                if not d:
+                    row.append(None)
+                    continue
+                iso = f"{y:04d}-{m:02d}-{d:02d}"
+                n = days.get(iso, 0)
+                row.append({"d": d, "day": iso, "votes": n, "sitting": day_sitting.get(iso),
+                            "shade": sum(1 for t in DAY_SHADES if n >= t) if n else None})
+            weeks.append(row)
+        out.append({"year": y, "month": m, "weeks": weeks, "days": sum(1 for w in weeks for c in w if c and c["votes"])})
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out[::-1]

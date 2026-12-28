@@ -3,6 +3,7 @@ import re
 from functools import cache
 
 from . import amendments as am
+from . import amendview
 from .acts import bill_changes, changes_against, clean_act_text, parse_act
 from .analysis import club_breakdown
 from .changes import extract
@@ -108,6 +109,9 @@ def amendment_base(src, kind):
     return next((r for r in roots if bill_articles(r)), None)
 
 
+ACT_BASES = set()   # the bases of the comparisons made: the build writes each one's act for the panel (dane/ustawa/)
+
+
 @cache
 def bill_diff(src, kind, text):
     """Amendment compared with the bill it amends: {"base", "changes"} or None."""
@@ -122,7 +126,14 @@ def bill_diff(src, kind, text):
     if not any(c["found"] for c in changes) and (not any(c["rows"] for c in changes) or extract(text)):
         return None
     passed = passed_url(base)
-    return {"base": base, "changes": changes, "approx": kind == "senate" and not passed, "passed": passed}
+    for c in changes:
+        c["data"] = amendview.change_data(c)
+        c["cmd"] = amendview.command(c.get("instr") or "")
+    pos = amendview.position(articles, changes)
+    ACT_BASES.add(base)
+    return {"base": base, "changes": changes, "approx": kind == "senate" and not passed, "passed": passed,
+            "summary": amendview.summary(changes), "pos": pos, "outline": amendview.outline(articles, pos),
+            "act": amendview.slug(base)}
 
 
 def _sources(nums, senate):

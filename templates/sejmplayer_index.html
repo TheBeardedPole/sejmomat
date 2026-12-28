@@ -1,0 +1,15 @@
+<!doctype html>
+{#- The menu's way into Sejmplayer (templates/_header.html, "Oglądaj obrady z tekstem"): a fixed address that sends the
+    reader on to the latest sitting day with a recorded debate (sejmomat/build.py _pages). #}
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ player_latest }}">
+<title>{{ _("Sejmplayer") }} · Sejmomat</title>
+<script>location.replace({{ player_latest | tojson }})</script>
+</head>
+<body>
+<p><a href="{{ player_latest }}">{{ _("Oglądaj obrady z tekstem") }}</a></p>
+</body>
+</html>

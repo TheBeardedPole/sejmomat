@@ -1,0 +1,107 @@
+{# Parts of the new MP and club pages (ux series sejmomat-posel-ux, sejmomat-klub-ux; styles in static/style.css,
+   section "Poseł i klub"; scripts static/profile.js and static/versus.js). Import with context. #}
+{% from "_frame.html" import vote_figure with context %}
+
+{#- a figure under which a scale shows where the term's MPs fall: this MP's value as a dot, the median MP of the Sejm
+    and of their club as ticks, the range of the Sejm's MPs at the ends; `key` names the figure in r.bench #}
+{% macro bench_scale(r, key, value) -%}
+{%- set b = r.bench %}
+{%- if b %}
+{%- set lo = b.span[key][0] %}{% set w = (b.span[key][1] - lo) or 1 %}
+{%- set pos = namespace(sejm=(b.sejm[key] - lo) / w * 100, me=(value - lo) / w * 100, club=((b.club[key] - lo) / w * 100) if b.club else 0) %}
+<div class="bench" style="--kc:var(--c-{{ club_colour_key(r.mp.club or '') }})">
+  <div class="bench-track" aria-hidden="true">
+    <i class="bench-sejm" style="left:{{ '%.1f' | format(pos.sejm) }}%"></i>
+    {%- if b.club %}<i class="bench-club" style="left:{{ '%.1f' | format(pos.club) }}%"></i>{% endif %}
+    <i class="bench-me" style="left:{{ '%.1f' | format(pos.me) }}%"></i>
+  </div>
+  <p class="bench-text">{{ _("mediana Sejmu") }} <b>{{ b.sejm[key] | pct }}</b>{% if b.club %} · {{ _("klubu") }} <b>{{ b.club[key] | pct }}</b>{% endif %}</p>
+</div>
+{%- endif %}
+{%- endmacro %}
+
+{#- the scale's key, once under the figures #}
+{% macro bench_legend(r) -%}
+{%- if r.bench %}
+<p class="bench-legend" style="--kc:var(--c-{{ club_colour_key(r.mp.club or '') }})"><span><i class="bench-me"></i>{{ _("ten poseł") if not r.female else _("ta posłanka") }}</span>
+  <span><i class="bench-sejm"></i>{{ _("mediana Sejmu") }}</span>{% if r.bench.club %}<span><i class="bench-club"></i>{{ _("mediana klubu") }} {{ r.mp.club | club_label }}</span>{% endif %}
+  <span>{{ _("skala: od najniższej do najwyższej wartości wśród {n} posłów kadencji").replace("{n}", r.bench.n | string) }}</span></p>
+{%- endif %}
+{%- endmacro %}
+
+{#- the hall with one MP's seat or one club's seats (static/profile.js on static/hall.js): the club's seats in its colour,
+    the rest faded; `ballots`: the club's ballots in a vote ({code: [ids]}), drawn as figures #}
+{% macro hall(caption, mp=none, club=none, ballots=none, label=none, grey=false) -%}
+<figure class="hall-focus">
+  <div class="hall-focus-plan" data-hall-focus data-plan="{{ site_root }}dane/sala.json"{% if mp %} data-mp="{{ mp }}"{% endif %}
+    {%- if club %} data-club="{{ club }}"{% endif %}{% if grey %} data-grey{% endif %}{% if ballots %} data-ballots="{{ ballots | tojson | forceescape }}"{% endif %}
+    data-label="{{ label or _('Sala obrad') }}"></div>
+  <figcaption>{{ caption }}</figcaption>
+</figure>
+<script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
+{%- endmacro %}
+
+{#- the phone's small hall right under an MP's figures (ux sejmomat-posel2-ux "telefon"): a thumbnail with the MP's seat
+    and two lines beside it; a tap opens the full view (static/hall.js). The side column's hall is hidden on phones, so
+    there is one of them in view at a time; the script is the side hall's (loaded once per page). #}
+{% macro hall_mini(mp, club, title, text, label, grey=true) -%}
+<div class="card mp-hall-mini">
+  <div class="hall-focus-plan" data-hall-focus data-plan="{{ site_root }}dane/sala.json" data-mp="{{ mp }}"
+    {%- if club %} data-club="{{ club }}"{% endif %}{% if grey %} data-grey{% endif %} data-label="{{ label }}"></div>
+  <p><b>{{ title }}</b><span class="muted">{{ text }}</span></p>
+</div>
+{%- endmacro %}
+
+{#- "Przypnij": the MP in the reader's own list (localStorage "sejmomat-moi-poslowie", read by the header) #}
+{% macro pin_button(r) -%}
+<button type="button" class="btn2 pin-mp" data-pin="{{ {'id': r.mp.id, 'name': r.mp.firstLastName, 'club': r.mp.club or ''} | tojson | forceescape }}"
+  data-on="{{ _('W „Twoich posłach”') }}" data-off="{{ _('Przypnij do „Twoich posłów”') }}" title="{{ _('Przypnij do „Twoich posłów”') }}" aria-pressed="false" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 4 4H6l4-4z"/></svg><span>{{ _('Przypnij do „Twoich posłów”') }}</span></button>
+{%- endmacro %}
+
+{#- a feed of the page's news (kanal/…, written by the build: sejmomat/profiles.py on sejmomat/feeds.py) #}
+{#- "Porównaj": two MPs or two clubs, vote by vote (static/versus.js, from dane/glosy-posla/, dane/linie-klubow.json);
+    kind "mp" or "club", options: [(id, label)] to pick from #}
+{% macro versus(kind, id, name, options, summary) -%}
+<details class="versus" data-versus data-kind="{{ kind }}" data-id="{{ id }}" data-name="{{ name }}" data-root="{{ root }}"
+  data-src="{{ site_root }}dane/"
+  data-labels="{{ {'both': _('Wspólne głosowania') if kind == 'mp' else _('Głosowania, w których oba kluby miały linię'),
+                   'same': _('tak samo'), 'diff': _('inaczej'), 'none': _('Brak wspólnych głosowań.'),
+                   'loading': _('Wczytywanie…'), 'failed': _('Nie udało się wczytać głosowań.'),
+                   'list': _('Ostatnie głosowania, w których się różnili') if kind == 'mp' else _('Ostatnie głosowania, w których kluby miały inną linię'),
+                   'more': _('Pokaż więcej'), 'date': _('Data'), 'vote': _('Głosowanie'),
+                   'share': _('Link do tego porównania'),
+                   'vote_names': {'Y': _('za'), 'N': _('przeciw'), 'A': _('wstrzymał się'), 'X': _('nie głosował'), 's': _('podzielony')}} | tojson | forceescape }}">
+  <summary class="btn2" title="{{ summary }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg><span>{{ summary }}</span></summary>
+  <div class="versus-body card">
+    <label class="versus-pick">{{ _("Z kim porównać?") }}
+      {%- if options %}
+      <select data-versus-other>
+        <option value="">{{ _("wybierz klub") }}</option>
+        {%- for oid, olabel in options %}<option value="{{ oid }}">{{ olabel }}</option>{% endfor %}
+      </select>
+      {%- else %}
+      {#- the MPs' names come from dane/poslowie.json (static/versus.js) #}
+      <input type="search" data-versus-other list="versus-names-{{ id }}" placeholder="{{ _('Nazwisko posła') }}" autocomplete="off">
+      <datalist id="versus-names-{{ id }}"></datalist>
+      {%- endif %}
+    </label>
+    <div class="versus-out" aria-live="polite"></div>
+    <noscript><p class="muted">{{ _("Porównanie działa w przeglądarce, z włączonym JavaScriptem.") }}</p></noscript>
+  </div>
+</details>
+{%- endmacro %}
+
+{#- a timeline of sittings beside the page (the frame's "axis": a list in the journal and desk layouts, a strip
+    elsewhere), each linking to its row in the votes tab; rows: the page's sitting rows, newest first #}
+{% macro sitting_axis(title, rows, line) -%}
+<nav class="tl-axis" aria-label="{{ title }}">
+  <h2>{{ title }}</h2>
+  <ol>
+    {%- for x in rows %}{% set vs = sittings[x.sitting] %}
+    <li><a href="#posiedzenie-{{ x.sitting }}"><b>{{ x.sitting }}.</b> {{ vs[0].date | date_range(vs[-1].date) }}
+      <span>{{ line(x) }}</span></a></li>
+    {%- endfor %}
+  </ol>
+</nav>
+{%- endmacro %}

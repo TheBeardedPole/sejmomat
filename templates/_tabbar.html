@@ -1,0 +1,15 @@
+{# The phone's bottom tabs (static/frame.css: shown below 760px). "Więcej" opens the header's drawer with every
+   section (static/header.js); without scripts it is hidden and the header's sections wrap as before.
+   Needs: root, path. #}
+{%- set tabs = [
+  ("index.html", _("Sejm dziś"), ("index",), '<path d="M3 18a9 9 0 0 1 18 0"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M2 21h20"/>'),
+  ("posiedzenia.html", _("Głosowania"), ("posiedzeni", "glosowanie", "ostatnie-posiedzenie", "nadchodzace", "harmonogram-obrad", "transmisje", "porownaj"), '<path d="M4 12.5 9 17.5 20 6.5"/>'),
+  ("poslowie.html", _("Posłowie"), ("posel", "poslowie", "klub", "okreg", "interpelacje"), '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+  ("szukaj.html", _("Szukaj"), ("szukaj",), '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>'),
+] %}
+<nav class="tabbar" aria-label="{{ _("Na skróty") }}">
+  {%- for href, label, prefixes, icon in tabs %}
+  <a href="{{ root }}{{ href }}"{% if path.startswith(prefixes) %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true">{{ icon | safe }}</svg><span>{{ label }}</span></a>
+  {%- endfor %}
+  <button type="button" class="tabbar-more" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>{{ _("Więcej") }}</span></button>
+</nav>

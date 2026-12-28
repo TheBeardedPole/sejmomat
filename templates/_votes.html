@@ -1,0 +1,192 @@
+{# Pieces of the vote and sitting screens of the new look (December 2026, ux/wybory/sejmomat-glosowanie-ux.json and
+   sejmomat-posiedzenie-ux.json): the votes by club with their MPs, the hall of a vote with its player, the compact
+   rows of a sitting's votes with runs of amendments folded, the bills a sitting decided. Styles: static/style.css,
+   section "Głosowanie i posiedzenie". Import with context. #}
+{% from "_macros.html" import club_logo, club_link, club_names, result_badge, counts, mp_link, author_label %}
+{% from "_frame.html" import vote_figure, result_bar with context %}
+
+{#- the two kinds of "did not vote" the hall tells apart beyond the frame's dot (static/style.css .vfig.L, .vfig.H):
+    a dash for an MP who left the hall partway through the block, a ring for one in the hall without voting #}
+{% macro extra_figure(code) -%}
+<i class="vfig {{ code }}" role="img" aria-label="{{ _('opuścił(a) salę') if code == 'L' else _('na sali, bez głosu') }}"></i>
+{%- endmacro %}
+
+{#- the votes by club: the frame's table (_frame.html vote_table: a narrow club column, then za / wstrzymało się /
+    przeciw / nieobecni, a figure per MP in the club's colour), each club's row naming its line and opening its MPs'
+    names (static/voting.js), the MPs who broke the line under their club, the reader's pinned MPs on top #}
+{% macro club_votes(v, root, in_hall, left_hall) -%}
+{%- set cols = (("Y", _("za"), _("za")), ("A", _("wstrzymało się"), _("wstrz.")), ("N", _("przeciw"), _("prz.")), ("X", _("nieobecni"), _("nieob."))) %}
+{%- set rows = [] %}{% for club, c in v.clubs.items() %}{% set _x = rows.append((c.Y + c.N + c.A + c.X, club, c)) %}{% endfor %}
+{%- set widths = [] %}{% for code, label, short in cols %}{% set ns = namespace(w=4) %}{% for total, club, c in rows %}{% if c[code] > ns.w %}{% set ns.w = c[code] %}{% endif %}{% endfor %}{% set _x = widths.append(ns.w) %}{% endfor %}
+<div class="vt vt-vote" style="--vt:{% for w in widths %}minmax(var(--vmin),{{ w }}fr){{ ' ' if not loop.last }}{% endfor %}"
+  data-vote-clubs data-mps="{{ site_root }}dane/poslowie.json" data-root="{{ root }}"
+  data-ballots='{{ v.ballots | tojson }}'
+  data-labels='{{ {"Y": _(VOTE_LABEL["Y"]), "N": _(VOTE_LABEL["N"]), "A": _(VOTE_LABEL["A"]), "X": _(VOTE_LABEL["X"]), "rebel": _("wyłamanie z linii klubu"), "absent": _("nieobecni"), "hall": _("na sali, bez głosu"), "left": _("opuścili salę"), "leftOne": _("opuścił(a) salę"), "hallOne": _("na sali, bez głosu"), "leftTip": _("Głosował(a) wcześniej w tym bloku głosowań, a od tego miejsca do jego końca już nie."), "hallTip": _("Głosował(a) tuż przed tym głosowaniem i tuż po nim, w tym nie oddał(a) głosu."), "mine": _("Twoi posłowie"), "loading": _("Wczytywanie…")} | tojson }}'>
+  <div class="vt-r hd"><span>{{ _("Klub lub koło") }}</span>
+    {%- for code, label, short in cols %}<span>{{ vote_figure(code) }}<em class="vt-l">{{ label }}</em><em class="vt-s">{{ short }}</em></span>{% endfor %}</div>
+  {#- the reader's pinned MPs (localStorage "sejmomat-moi-poslowie"): rows added here by static/voting.js #}
+  <div class="vt-mine" data-mine hidden></div>
+  {%- for total, club, c in rows | sort(reverse=true) %}
+  {%- set xs = v.ballots[club].X if v.ballots and club in v.ballots and v.ballots[club].X else [] %}
+  <div class="vt-r vt-club" style="--kc:var(--c-{{ club_colour_key(club) }})" data-club="{{ club }}"
+    data-rebels="{{ c.rebels | map(attribute='0') | join(',') }}"
+    data-hall="{{ xs | select('in', in_hall or []) | join(',') }}" data-left="{{ xs | select('in', left_hall or []) | join(',') }}">
+    <span class="vt-n">
+      <button type="button" class="vt-toggle" aria-expanded="false" aria-controls="names-{{ loop.index }}"
+        title="{{ clubs.get(club, club | club_label) if club != 'niez.' else _('posłowie niezrzeszeni') }}">{{ club_logo(club, root) }}<span class="vt-l">{{ _("niezrzeszeni") if club == "niez." else club | club_label }}</span><span class="vt-s">{{ club_short(club) }}</span></button>
+      <small class="vt-line">{% if c.line %}{{ _(LINE_LABEL[c.line]) }} {{ c.share | pct }}{% elif club == "niez." %}{{ _("bez linii klubu") }}{% else %}{{ _("podzielony") }}{% endif %}</small>
+    </span>
+    {%- for code, label, short in cols %}<span class="vt-c {{ code }}"><b>{{ c[code] }}</b><span class="vt-f" aria-hidden="true">{{ ("<i></i>" * c[code]) | safe }}</span></span>{% endfor %}
+  </div>
+  {%- if c.rebels %}
+  <p class="vt-rebels">{{ _("Wyłamali się") }}: {% for code, group in c.rebels | groupby("1") %}{% for mp, _c in group %}{{ mp_link(mps, mp, root) }}{{ ", " if not loop.last }}{% endfor %} ({{ _(VOTE_LABEL[code]) }}){{ "; " if not loop.last }}{% endfor %}</p>
+  {%- endif %}
+  <div class="vt-names" id="names-{{ loop.index }}" hidden data-pagefind-ignore><div class="name-cols"></div></div>
+  {%- endfor %}
+</div>
+{%- endmacro %}
+
+{#- the hall of a vote, each seat its MP's figure in the club's colour (static/votehall.js, on static/hall.js), with
+    a player stepping through the sitting's votes. v: the vote shown first; marks: the MPs this vote's page marks
+    (rebels as [id, surname], left, in the hall); list: the page has a list of the sitting's votes to follow
+    (the sitting page) #}
+{% macro vote_hall(v, root, marks=none, caption=none, list=false) -%}
+{%- set sv = sittings[v.sitting] %}{% set at = namespace(i=1) %}{% for x in sv %}{% if x.votingNumber == v.votingNumber %}{% set at.i = loop.index %}{% endif %}{% endfor %}
+<section class="vhall" aria-label="{{ _('Sala obrad') }}" data-vote-hall
+  data-plan="{{ site_root }}dane/sala.json" data-sitting="{{ v.sitting }}" data-vote="{{ v.votingNumber }}" data-first="{{ v.votingNumber }}" data-count="{{ sv | length }}" data-index="{{ at.i }}"
+  data-votes="{{ site_root }}dane/posiedzenia/{{ v.sitting }}.json" data-all-ballots="{{ site_root }}dane/glosy/{{ v.sitting }}.json"
+  data-mps="{{ site_root }}dane/poslowie.json" data-root="{{ root }}" data-lang="{{ lang }}"{% if list %} data-list{% endif %}
+  data-ballots='{{ v.ballots | tojson }}'{% if marks %} data-marks='{{ marks | tojson }}'{% endif %}
+  data-labels='{{ {"Y": _("za"), "N": _("przeciw"), "A": _("wstrzymało się"), "X": _("nie głosowało"), "away": _("nieobecni"), "L": _("opuścili salę"), "H": _("na sali, bez głosu"),
+    "vote": {"Y": _(VOTE_LABEL["Y"]), "N": _(VOTE_LABEL["N"]), "A": _(VOTE_LABEL["A"]), "X": _(VOTE_LABEL["X"]), "L": _("opuścił(a) salę"), "H": _("na sali, bez głosu")},
+    "of": _("Głosowanie {n} z {m}"), "open": _("Otwórz to głosowanie"), "back": _("Wróć do tego głosowania"),
+    "play": _("Odtwarzaj głosowania po kolei"), "pause": _("Zatrzymaj"), "prev": _("Poprzednie głosowanie"), "next": _("Następne głosowanie"),
+    "mine": _("Twoi posłowie w tym głosowaniu"), "rebel": _("wbrew klubowi"), "shown": _("Głosowanie pokazane na sali"), "plan": _("Sala w głosowaniu nr {n}: {Y} za, {N} przeciw, {A} wstrzymało się, {X} nie głosowało. Głosy imienne są w tabeli klubów."), "failed": _("Nie udało się wczytać głosowań posiedzenia."),
+    "passed": _("Przyjęto"), "rejected": _("Odrzucono")} | tojson }}'>
+  <p class="vhall-cap" data-hall-caption>{{ caption or _("Sala w tym głosowaniu: figura to głos, kolor to klub.") }}</p>
+  <div class="vhall-plan" data-hall-plan></div>
+  <ul class="vfig-legend vhall-legend" data-hall-legend>
+    <li>{{ vote_figure("Y") }}{{ _("za") }} <b data-n="Y">{{ v.yes }}</b></li>
+    <li>{{ vote_figure("N") }}{{ _("przeciw") }} <b data-n="N">{{ v.no }}</b></li>
+    <li>{{ vote_figure("A") }}{{ _("wstrzymało się") }} <b data-n="A">{{ v.abstain }}</b></li>
+    {%- if marks %}
+    {%- set n_left = marks.left | length %}{% set n_hall = marks.hall | length %}
+    <li>{{ vote_figure("X") }}<span data-x-label>{{ _("nieobecni") }}</span> <b data-n="X">{{ v.notParticipating - n_left - n_hall }}</b></li>
+    {%- if n_left %}<li data-mark-only>{{ extra_figure("L") }}{{ _("opuścili salę") }} <b>{{ n_left }}</b></li>{% endif %}
+    {%- if n_hall %}<li data-mark-only>{{ extra_figure("H") }}{{ _("na sali, bez głosu") }} <b>{{ n_hall }}</b></li>{% endif %}
+    {%- else %}
+    <li>{{ vote_figure("X") }}<span data-x-label>{{ _("nie głosowało") }}</span> <b data-n="X">{{ v.notParticipating }}</b></li>
+    {%- endif %}
+  </ul>
+  <ul class="vhall-clubs">
+    {%- for c in club_rows if c.current %}<li style="--kc:var(--c-{{ club_colour_key(c.id) }})"><i class="vhall-sw" aria-hidden="true"></i>{{ club_link(c.id, root) }}</li>{% endfor %}
+  </ul>
+  {#- the player and the reader's MPs: shown by static/votehall.js #}
+  <div class="vhall-player" data-hall-player hidden></div>
+  <div class="vhall-mine" data-hall-mine hidden></div>
+</section>
+<script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
+<script src="{{ site_root }}static/votehall.js?v={{ static_version('votehall.js') }}" defer></script>
+{%- endmacro %}
+
+{#- one vote in a sitting's list: number, time, our short name (sejmomat/short_names.py; the API's wording on hover),
+    the amendment's authors and the result under it, a small bar with the majority tick and the counts #}
+{% macro vote_line(v, root) -%}
+{%- set a = v.amendments[0] if v.amendments else none %}
+<li class="vline" id="glosowanie-{{ v.votingNumber }}" data-n="{{ v.votingNumber }}">
+  <a class="vline-n" href="{{ vote_url(v, root) }}" aria-label="{{ _('Głosowanie nr') }} {{ v.votingNumber }}">{{ v.votingNumber }}</a>
+  <time class="vline-t" datetime="{{ v.date }}">{{ v.date[11:16] }}</time>
+  <span class="vline-name"><a href="{{ vote_url(v, root) }}" title="{{ v.topic }}" lang="pl">{{ v.topic | short_name(v.senate) }}</a>
+    {%- if a and a.item and (a.item.authors or a.item.recommendation) %}<span class="vline-by">{% if a.item.authors %}{{ club_names(a.item.authors, root) }}{% endif %}{% if a.item.recommendation %}{{ " · " if a.item.authors }}{{ _("komisja") }}: {{ _(a.item.recommendation) }}{% endif %}</span>{% endif %}
+    <span class="vline-res">{{ result_badge(v) }}</span></span>
+  {{ result_bar(v, mini=true) }}
+  <span class="vline-c">{{ counts(v) }}</span>
+</li>
+{%- endmacro %}
+
+{#- a sitting's votes in order, each run of two or more votes on amendments and motions folded into one line with its
+    balance (how many adopted, how many rejected), opened on request #}
+{% macro vote_lines(votes, root) -%}
+{%- set runs = [] %}
+{%- for v in votes %}{% set kind = "a" if v.amendments else "o" %}
+  {%- if runs and kind == "a" and runs[-1][0] == "a" %}{% set _x = runs[-1][1].append(v) %}{% else %}{% set _x = runs.append((kind, [v])) %}{% endif %}
+{%- endfor %}
+<ol class="vlines">
+{%- for kind, vs in runs %}
+  {%- if kind == "a" and vs | length > 1 %}
+  {%- set ok = vs | selectattr("outcome_class", "equalto", "adopted") | list | length %}
+  {%- set senate = vs | selectattr("senate") | list | length == vs | length %}
+  <li class="vseries"><details>
+    <summary><span class="vseries-name">{% if senate %}{{ _("Poprawki Senatu") }}{% else %}{{ _("Poprawki i wnioski") }}{% endif %}: {{ vs | length }} {{ vs | length | plural(_("głosowanie"), _("głosowania"), _("głosowań")) }}</span>
+      <span class="vseries-nr">{{ _("nr") }} {{ vs[0].votingNumber }}–{{ vs[-1].votingNumber }}</span>
+      {%- if ok %}<span class="badge adopted">{{ ok }} {{ ok | plural(_("przyjęta"), _("przyjęte"), _("przyjętych")) }}</span>{% endif %}
+      {%- if vs | length - ok %}<span class="badge rejected">{{ vs | length - ok }} {{ (vs | length - ok) | plural(_("odrzucona"), _("odrzucone"), _("odrzuconych")) }}</span>{% endif %}</summary>
+    <ol class="vlines">{% for v in vs %}{{ vote_line(v, root) }}{% endfor %}</ol>
+  </details></li>
+  {%- else %}{% for v in vs %}{{ vote_line(v, root) }}{% endfor %}{% endif %}
+{%- endfor %}
+</ol>
+{%- endmacro %}
+
+{#- the bills a sitting decided as a whole (build.decided): the bill, how it was decided, the result with its bar #}
+{% macro decided_list(rows, root, shown=none, id=none) -%}
+<ol class="decided"{% if id %} id="{{ id }}"{% endif %}>
+{%- for row in rows %}{% set v = row.v %}
+  <li{% if shown and loop.index > shown %} class="extra"{% endif %}>
+    <span class="decided-title" lang="pl">{% if row.bill %}<a href="{{ root }}ustawa/{{ row.bill.root }}.html">{{ row.bill.title }}</a>{% else %}<a href="{{ vote_url(v, root) }}">{{ v.agenda }}</a>{% endif %}</span>
+    <span class="decided-how">{% if row.bill and row.bill.author %}{{ author_label(row.bill.author, root) }} · {% endif %}<a href="{{ vote_url(v, root) }}">{{ v | headline }}</a>{% if row.amendment_votes %} · {{ row.amendment_votes }} {{ row.amendment_votes | plural(_("głosowanie nad poprawkami i wnioskami"), _("głosowania nad poprawkami i wnioskami"), _("głosowań nad poprawkami i wnioskami")) }}{% endif %}</span>
+    <span class="decided-res">{{ result_badge(v) }}</span>
+    {{ result_bar(v, mini=true) }}
+    <span class="decided-c">{{ counts(v) }}</span>
+  </li>
+{%- endfor %}
+</ol>
+{%- endmacro %}
+
+{#- The latest sitting's page (ux/wybory/sejmomat-ostatnie-ux.json): a decided bill's title with its kind as a label in
+    front (the "Rządowy projekt ustawy" of the title, the author stays in the line under it), and the rows with the club
+    line, the amendments' result and the AI summary where there is one #}
+{% macro bill_title(row, link=true) -%}
+{%- set t = row.bill.title if row.bill else row.v.agenda %}
+{%- set ns = namespace(kind="", rest=t) %}
+{%- for prefix, kind in (("Rządowy projekt ustawy ", _("ustawa")), ("Poselski projekt ustawy ", _("ustawa")), ("Poselski projekt uchwały ", _("uchwała")), ("Informacja ", _("informacja"))) %}
+{%- if not ns.kind and t.startswith(prefix) %}{% set ns.kind = kind %}{% set ns.rest = t[prefix | length:] %}{% endif %}{% endfor %}
+{%- set href = root ~ "ustawa/" ~ row.bill.root ~ ".html" if row.bill else vote_url(row.v, root) %}
+{%- if ns.kind %}<span class="kind">{{ ns.kind }}</span> {% endif %}<a href="{{ href }}">{{ ns.rest }}</a>
+{%- endmacro %}
+
+{% macro decided_rich(rows, root) -%}
+<ol class="decided rich">
+{%- for row in rows %}{% set v = row.v %}
+  <li id="glosowanie-{{ v.votingNumber }}"{% if v.outcome_class != "adopted" %} class="exc"{% endif %}>
+    <span class="decided-title" lang="pl">{{ bill_title(row) }}</span>
+    <span class="decided-how">{% if row.bill and row.bill.author %}{{ author_label(row.bill.author, root) }} · {% endif %}<a href="{{ vote_url(v, root) }}">{{ v | headline }}</a></span>
+    {%- if v.outcome_class != "adopted" %}<span class="decided-res">{{ result_badge(v) }}</span>{% endif %}
+    {{ result_bar(v, mini=true) }}
+    <span class="decided-c">{{ counts(v) }}</span>
+    {%- set ai = row.bill.ai if row.bill else none %}
+    {%- if row.am_ok or row.am_no or (ai and not ai.insufficient) %}
+    <span class="decided-more">
+      {%- if row.am_ok or row.am_no %}<span class="decided-am">{{ _("Poprawki i wnioski") }}: {{ row.am_ok + row.am_no }} ·
+        {% if row.am_ok %}<b class="y">{{ row.am_ok }}</b> {{ row.am_ok | plural(_("przyjęta"), _("przyjęte"), _("przyjętych")) }}{% endif %}{% if row.am_ok and row.am_no %}, {% endif %}
+        {%- if row.am_no %}<b class="n">{{ row.am_no }}</b> {{ row.am_no | plural(_("odrzucona"), _("odrzucone"), _("odrzuconych")) }}{% endif %}</span>{% endif %}
+      {%- if ai and not ai.insufficient %}<span class="decided-ai" lang="pl"><b class="ai-tag">AI</b> {{ ai.summary }}</span>{% endif %}
+    </span>
+    {%- endif %}
+    <span class="decided-clubs" aria-label="{{ _('Jak głosowały kluby') }}">
+      {%- for c in club_rows if c.id in v.clubs and c.id != "niez." %}{% set line = v.clubs[c.id].line %}
+      <span class="cs" style="--kc:var(--c-{{ club_colour_key(c.id) }})" title="{{ c.id | club_label }}: {{ _(LINE_LABEL[line]) if line else _('podzielony') }}">{{ club_logo(c.id, root) }}
+        {%- if line %}{{ vote_figure(line, c.id) }}{% else %}<i class="vfig split" aria-hidden="true"></i>{% endif %}
+        <span class="visually-hidden">{{ c.id | club_label }}: {{ _(LINE_LABEL[line]) if line else _("podzielony") }}</span></span>
+      {%- endfor %}
+    </span>
+  </li>
+{%- endfor %}
+</ol>
+{%- endmacro %}
+
+{#- a small card for a vote picked out above the list: the bill's title, a line of text, the bar and the counts #}
+{% macro pick_card(row, line, root) -%}
+<li class="pick"><span class="pick-t" lang="pl">{{ bill_title(row) }}</span><span class="pick-l">{{ line }}</span>
+  <span class="pick-r">{{ result_bar(row.v, mini=true) }}<span class="pick-c">{{ counts(row.v) }}</span></span></li>
+{%- endmacro %}

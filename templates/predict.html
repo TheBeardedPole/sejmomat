@@ -1,25 +1,26 @@
 {% extends "base.html" %}
 {% from "_macros.html" import how, crumbs %}
-{% from "_section_nav.html" import section_nav with context %}
+{% from "_tools.html" import tool_bar with context %}
 {# Predict a vote (static/predict.js, static/chamber.js): a bill from the upcoming sitting's agenda, each club, faction
    or MP set on the seating plan; kept in the reader's browser and shared by link, nothing sent. Once the Sejm votes,
    the prediction is set against the result (predict.results, from the build). #}
 {% block title %}{{ _("Przewiduj głosowanie") }}{% endblock %}
 {% block description %}{{ _("Przewidź, jak zagłosuje Sejm: ustaw kluby, frakcje i posłów na planie sali, sprawdź wynik i porównaj go z prawdziwym głosowaniem.") }}{% endblock %}
+{% block head %}
+{#- ?ramka=1: the frame for other sites (static/tools.js), the result and the hall alone; set before the page is drawn #}
+<script>if(/[?&]ramka=1(&|$)/.test(location.search))document.documentElement.classList.add("tool-embed")</script>
+{% endblock %}
 {% block content %}
-{{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))], _("Przewiduj głosowanie")) }}
-<h1>{{ _("Przewiduj głosowanie") }}</h1>
-{{ section_nav("bills", "przewiduj.html") }}
-<p>{{ _("Wybierz ustawę z porządku najbliższego posiedzenia i ustaw, jak zagłosują kluby, frakcje i posłowie. Wynik liczy się na bieżąco. Po głosowaniu w Sejmie zobaczysz, ile miejsc udało Ci się trafić.") }}</p>
+{{ tool_bar("przewiduj", _("Wybierz ustawę z porządku najbliższego posiedzenia i ustaw, jak zagłosują kluby, frakcje i posłowie. Wynik liczy się na bieżąco. Po głosowaniu w Sejmie zobaczysz, ile miejsc udało Ci się trafić."), ("undo", "clear", "share")) }}
+<p class="muted">{{ _("Typ zapisuje się w Twojej przeglądarce (nic nie wysyłamy). Link „Udostępnij” zawiera cały typ, więc możesz go wysłać znajomym.") }}</p>
 {% call how(_("Jak to działa?")) %}
 <ol>
   <li>{{ _("Wybierz ustawę. Większość potrzebną do przyjęcia ustawiamy według rodzaju głosowania (zwykła albo trzy piąte przy wecie); możesz ją zmienić.") }}</li>
-  <li>{{ _("Nad planem sali zaznacz klub albo frakcję i ustaw jej głos jednym przyciskiem. Pojedynczego posła zmienisz, klikając jego miejsce.") }}</li>
-  <li>{{ _("Miejsca bez typu są obramowane. Wynik liczy tylko ustawione głosy.") }}</li>
+  <li>{{ _("Nad planem sali zaznacz klub albo frakcję i ustaw jej głos jednym przyciskiem. Miejsce na sali otwiera menu z głosami posła, a pędzel ustawia ten sam głos na wszystkich miejscach, po których przeciągniesz.") }}</li>
+  <li>{{ _("Miejsca bez typu mają przerywane kółko. Wynik liczy tylko ustawione głosy. Każdą zmianę widać na liście; „Cofnij” wycofuje ostatnią.") }}</li>
   <li>{{ _("Gdy Sejm zagłosuje, pod wynikiem pojawi się porównanie: wynik prawdziwy i liczba trafionych miejsc.") }}</li>
 </ol>
 {% endcall %}
-<p class="muted">{{ _("Typ zapisuje się w Twojej przeglądarce (nic nie wysyłamy). Link „Udostępnij” zawiera cały typ, więc możesz go wysłać znajomym.") }}</p>
 {% if predict["items"] %}
 <div id="pred" data-site="{{ site_root }}" data-root="{{ root }}" data-clubs='{{ absences.clubNames | tojson }}'
   data-factions='{{ absences.simFactions | tojson }}'
@@ -32,6 +33,7 @@
      "actual": _("Prawdziwy wynik"), "hit": _("Trafione miejsca"), "of": _("z"), "showActual": _("Pokaż prawdziwe głosy"), "showMine": _("Pokaż mój typ"),
      "rightResult": _("Wynik trafiony"), "wrongResult": _("Wynik nietrafiony"), "fromLink": _("Typ z linku. Zmień coś, żeby zapisać go jako swój."),
      "rules": {"SIMPLE_MAJORITY": _("zwykła"), "ABSOLUTE_MAJORITY": _("bezwzględna"), "THREE_FIFTHS": _("trzy piąte (weto)")},
+     "long": {"Y": _("za"), "N": _("przeciw"), "A": _("wstrzymał się"), "X": _("nie głosował")},
      "point": _("pkt"), "print": _("druk"), "sitting": _("posiedzenie"), "doneTag": _("po głosowaniach"), "nextTag": _("najbliższe")} | tojson }}'>
   <div class="pred-pick">
     <label>{{ _("Ustawa") }} <select id="pred-item"></select></label>
@@ -42,6 +44,7 @@
 <script type="application/json" id="pred-data">{{ predict | tojson }}</script>
 <script src="{{ site_root }}static/hall.js?v={{ static_version('hall.js') }}" data-term="{{ TERM }}" defer></script>
 <script src="{{ site_root }}static/chamber.js?v={{ static_version('chamber.js') }}" defer></script>
+<script src="{{ site_root }}static/tools.js?v={{ static_version('tools.js') }}" defer></script>
 <script src="{{ site_root }}static/predict.js?v={{ static_version('predict.js') }}" defer></script>
 {% else %}
 <p class="muted">{{ _("Porządek najbliższego posiedzenia nie jest jeszcze znany. Zajrzyj, gdy Sejm go opublikuje.") }}</p>
