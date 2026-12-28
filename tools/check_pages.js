@@ -81,6 +81,13 @@ function pages() {
     for (const layout of ["dziennik", "pulpit"]) list.push({ url, storage: { "sejmomat-uklad": layout }, label: layout });
     list.push({ url, storage: { "sejmomat-theme": "dark" }, label: "dark" });
   }
+  // an MP's year on the Wrapped page, opened by its own address
+  const wrapped = html("wrapped").pop();
+  if (wrapped) {
+    const { mps } = readJson(`dane/wrapped-${wrapped.slice(0, 4)}.json`);
+    list.push({ url: `wrapped/${wrapped}?posel=${mps[0].id}`, label: "an MP's year", want: mps[0].name,
+      check: (name) => ((document.querySelector(".wr-year .wr-k")?.textContent || "").startsWith(name) ? "" : "the MP's card is not shown") });
+  }
   return list.concat(linkPages(), oldLook());
 }
 

@@ -23,7 +23,7 @@ from .stats import compute as compute_voting_stats, page as stats_page, year_row
 from .config import DATA, ROOT, SITE, SITE_URL, STATIC, TEMPLATES, TERM, GA_ID
 from .i18n import N_, LANGS, polish_key, polish_sort, script_catalog, date_fmt, date_range_fmt, pct_fmt, plural_fmt, translator, ORDINALS
 from .acts import bill_changes
-from . import stary
+from . import stary, wrapped
 from .short_names import short_name
 from . import tools as tool_list
 from .headline import headline
@@ -121,7 +121,8 @@ def build_context():
         ys["page"] = stats_page(ys, ys["mp_rows"], club_rows, [v for v in all_votes if v["date"][:4] == year], year)
     tag_rows = tag_index(bill_rows, by_id, tags)
     spec = interests.load()
-    return {
+    ctx = {
+        "wrapped_words": sp["wrapped_words"],
         "absences": {"classes": absence["classes"], "found": absence["found"], "close": absence["close"],
                      "sim": absence["sim"],
                      # clubs as the simulator names them ("Rozwój Plus", not "RozwojPlus")
@@ -171,6 +172,8 @@ def build_context():
         "interest_committees": {i["id"]: i["committees"] for i in interests.load()},
         "generated": datetime.now(),
     }
+    ctx["wrapped"] = {y: wrapped.build(ctx, y) for y in wrapped.YEARS if y in voting_stats["years"]}   # wrapped/2026.html
+    return ctx
 
 
 def _annotate_votes(sittings, mp_ids):
@@ -463,6 +466,8 @@ def _speech_context(mps, clubs, mp_rows, club_rows, bill_by_root, bill_of_print,
     gov_roles = speeches.gov_roles(days)
     gov_people = speeches.gov_people(days)
     last_sitting = max((d["sitting"] for d in days if d.get("sitting")), default=None)
+    year_items = [{"date": d["date"], "statements": [{"name": st["name"], "text": st["text"]} for st in d["statements"]]}
+                  for d in days if d["date"][:4] in wrapped.YEARS]
     top_words = {"term": [(vocabulary.form(k), c) for k, c in sorted(vocabulary.counts.items(), key=lambda kv: -kv[1])[:40]],
                  "sitting": last_sitting,
                  "sitting_words": most_said(st["text"] for d in days if d.get("sitting") == last_sitting for st in d["statements"])}
@@ -480,10 +485,12 @@ def _speech_context(mps, clubs, mp_rows, club_rows, bill_by_root, bill_of_print,
         return re.findall(r"[^\W_]+", f"{club} {clubs.get(club, '')}")
 
     by_club = defaultdict(list)
+    own_words = {}   # an MP's own names and clubs, left out of their words
     for r in mp_rows:
         mine = speeches_by_mp.get(r["mp"]["id"], [])
         own = (r["mp"].get("firstLastName") or "").split()
         own += [w for club in {h["club"] for h in r["history"]} | {r["mp"].get("club") or ""} for w in club_words(club)]
+        own_words[r["mp"]["id"]] = own
         r["speeches"] = {**speech_figures(mine), "cloud": vocabulary.cloud([x["text"] for x in mine], exclude=own)}
         for x in mine:
             by_club[club_at(r["mp"]["id"], x["date"])].append((r["mp"]["id"], x))
@@ -500,7 +507,8 @@ def _speech_context(mps, clubs, mp_rows, club_rows, bill_by_root, bill_of_print,
             "by_club": Counter(x["club"] for x in items if x["mp"]).most_common()}
     return {"by_mp": speeches_by_mp, "by_bill": speeches_by_bill, "by_point": speeches_by_point,
             "videos_by_date": videos_by_date, "fill_gaps": fill_gaps, "statements_of": statements_of, "captions": captions,
-            "gov_roles": gov_roles, "gov_people": gov_people, "top_words": top_words}
+            "gov_roles": gov_roles, "gov_people": gov_people, "top_words": top_words,
+            "wrapped_words": {y: wrapped.words(year_items, speeches_by_mp, vocabulary, y, own_words) for y in wrapped.YEARS}}
 
 
 def _latest_sitting(sittings, bill_by_root):
@@ -1695,6 +1703,8 @@ def _pages(ctx):
     yield "stats.html", "statystyki.html", {"stats_year": None}
     for year, ys in ctx["voting_stats"]["years"].items():   # the same from one year's votes
         yield "stats.html", f"statystyki/{year}.html", {"stats_year": year, "voting_stats": ys}
+    for year, w in ctx["wrapped"].items():   # the year in figures, a card per theme and one per MP (sejmomat/wrapped.py)
+        yield "wrapped.html", f"wrapped/{year}.html", {"w": w}
     yield "tags.html", "tematy.html", {}
     for t in ctx["tag_index"]:
         yield "tag.html", f"temat/{t['slug']}.html", {"t": t}
@@ -1979,6 +1989,8 @@ def _write_data_files(ctx):
     _write_json(SITE / "dane" / "statystyki.json", vs["json"])
     for year, ys in vs["years"].items():
         _write_json(SITE / "dane" / f"statystyki-{year}.json", ys["json"])
+    for year, w in ctx["wrapped"].items():
+        _write_json(SITE / "dane" / f"wrapped-{year}.json", wrapped.data(w))
     # Each chart's figures, as JSON and CSV (the "Dane" links on the stats page), a year's in a folder of its own.
     for folder, stats, mp_rows in [("", vs, ctx["mp_rows"])] + [(year, ys, ys["mp_rows"]) for year, ys in vs["years"].items()]:
         for name, (header, rows) in stats_tables(stats, mp_rows).items():
@@ -2210,6 +2222,7 @@ def htaccess():
         "  RewriteRule ^co-gdyby/?$ /gdyby-wszyscy-byli.html [R=302,L]\n"
         # the compass, as on its image to share; a result's #k=… is kept by the browser through the redirect
         "  RewriteRule ^kompas/?$ /kompas.html [R=302,L]\n"
+        f"  RewriteRule ^wrapped/?$ /wrapped/{wrapped.YEARS[-1]}.html [R=302,L]\n"
         # the Discord server's permanent invite (made by the bot, never expires): sejmomat.pl/discord
         f"  RewriteRule ^discord/?$ {DISCORD_INVITE} [R=302,L]\n</IfModule>\n"
         "<IfModule mod_deflate.c>\n"

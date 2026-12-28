@@ -191,6 +191,14 @@ it and where things stand. Keep it free of personal data.
   MPs' professions, education and age are only on the term's page. The term's page counts the votes of 2023 in the first
   half of 2024; the years' pages do not.
 
+- **Sejmomat Wrapped** (`wrapped/2026.html`, short address `/wrapped`, new look only; `sejmomat/wrapped.py`,
+  `templates/wrapped.html`, `static/wrapped.js`, tests `tests/test_wrapped.py`): a year as cards (votes, laws, the closest,
+  vetoes, the rostrum, words, presence, votes against the club, questions, who with whom, club changes) and a card for any
+  MP of the year (`?posel=<id>`, from `dane/wrapped-<year>.json`; linked from MP pages). Each card is also a 1080x1350 PNG
+  drawn in the browser from the card's own text. Everything is counted, nothing picked by hand or written by a model: "most
+  important" laws are those with most speeches in the chamber. `wrapped.YEARS` lists the years with a page (add 2027
+  there); the home page links it in December and January. An MP's headline is the figure where most MPs are below them.
+
 ## The new look (December 2026), in Polish
 
 Notes on the frontend made in a fork and merged as the official one. The screens were chosen in `/ux` series;

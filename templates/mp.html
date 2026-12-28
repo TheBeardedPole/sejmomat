@@ -94,6 +94,9 @@
 {%- if facts %}
 <p class="muted mp-line">{{ facts | join(" · ") }}</p>
 {%- endif %}
+{%- for year, x in wrapped.items() if r.mp.id in x.ids %}
+<p class="mp-line"><a href="{{ root }}wrapped/{{ year }}.html?posel={{ r.mp.id }}">Wrapped {{ year }} →</a></p>
+{%- endfor %}
   </div>
   <div class="mp-head-side">
   {%- if geo and r.mp.districtNum %}

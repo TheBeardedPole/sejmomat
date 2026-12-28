@@ -6,7 +6,7 @@
 {%- set more = [("wybory-2023", _("Wybory 2023")), ("komisje", _("Komisje")), ("wystapienia", _("Wystąpienia")),
     ("interpelacje", _("Interpelacje")), ("co-gdyby", _("Co gdyby?")), ("kompas", _("Kompas sejmowy")),
     ("poprawki-oczekujace", _("Poprawki czekające na głosowanie")), ("weta", _("Weta Prezydenta")),
-    ("statystyki", _("Statystyki")), ("strona-glowna", _("Strona główna")), ("kalendarz", _("Kalendarz i RSS"))] %}
+    ("statystyki", _("Statystyki")), ("wrapped", "Sejmomat Wrapped"), ("strona-glowna", _("Strona główna")), ("kalendarz", _("Kalendarz i RSS"))] %}
 {%- set ids = {"src": "skad-pochodza-dane" if lang == "pl" else "where-the-data-comes-from",
                "link": "powiazanie-glosowania-z-poprawka" if lang == "pl" else "linking-a-vote-to-its-amendment",
                "line": "linia-klubu-i-wylamania" if lang == "pl" else "club-line-and-breaking-it"} %}
@@ -203,6 +203,10 @@ which the club line (for or against) matched the outcome.</p>
 <p>{{ _("Wiek w pełnych latach na dziś, z daty urodzenia podanej przez Sejm. Mediana to wiek posła w środku listy od najmłodszego do najstarszego. Liczymy posłów sprawujących dziś mandat, według ich obecnego klubu.") }}</p>
 <p>{{ _("Na włosku") }}: {{ _("Liczba to głosy, których zabrakło do przyjęcia, albo te, które zostały ponad potrzebne. Liczą się głosowania kadencji, w których głosowała większość Sejmu.") }}</p>
 
+<h2 id="wrapped">Sejmomat Wrapped</h2>
+<p>{{ _("Rok kalendarzowy, liczony od pierwszego do ostatniego dnia głosowań. „Najwięcej wystąpień” to wystąpienia wygłoszone na sali, przypisane ustawie po numerach druków. Uchwalone ustawy to te, które przeszły w głosowaniu nad całością; ustawy rozstrzygnięte jednym głosowaniem liczą się raz. Czas na mównicy obejmuje też wystąpienia posłów w imieniu rządu i komisji.") }}</p>
+<p>{{ _("Słowa roku: formy słownikowe, które na mównicy padały co najmniej 3 razy częściej niż wcześniej w tej kadencji, w co najmniej 60 wystąpieniach i u co najmniej 40 mówców, bez imion i nazwisk. Słowo posła: najbardziej wyróżniające go w wystąpieniach z tego roku, przy co najmniej 10 wystąpieniach.") }}</p>
+<p>{{ _("Taki sam głos spoza klubu: poseł, z którym głosy zgadzały się najczęściej w głosowaniach, w których obaj wzięli udział, spośród osób, z którymi w tym roku nie dzielił klubu.") }}</p>
 <h2 id="strona-glowna">{{ _("Strona główna") }}</h2>
 <p>{{ _("Skrót posiedzenia na górze strony głównej to trzy głosowania nad całością ustaw i uchwał z ostatniego posiedzenia, przyjętych albo odrzuconych, w których wynik był najbliżej odwrócenia według większości wymaganej w danym głosowaniu; nie wybieramy ich ręcznie.") }}</p>
 

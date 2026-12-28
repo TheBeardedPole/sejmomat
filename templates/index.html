@@ -129,6 +129,9 @@
 <header class="home-intro">
   <h1>{{ _("Głosowania w Sejmie: pokazane jak należy.") }}</h1>
   <p class="muted">{{ _("Kto jak głosował, co zmieniały poprawki i kto wyłamał się z linii klubu.") }}</p>
+  {%- for year in wrapped if generated.strftime("%Y-%m") in (year ~ "-12", (year | int + 1) ~ "-01") %}
+  <p class="home-wrapped"><a href="{{ root }}wrapped/{{ year }}.html">Sejmomat Wrapped {{ year }}: {{ _("rok w Sejmie na kartach") }} →</a></p>
+  {%- endfor %}
 </header>
 
 {#- The summary of the latest sitting: its closest votes on a whole law or resolution, passed or not (by how many votes

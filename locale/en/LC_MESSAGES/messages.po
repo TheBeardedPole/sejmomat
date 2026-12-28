@@ -156,7 +156,7 @@ msgstr "Turnout in the 2023 election"
 
 #: sejmomat/geo.py templates/_for_you.html templates/_map.html
 #: templates/districts.html templates/stary/_for_you.html
-#: templates/stary/districts.html
+#: templates/stary/districts.html templates/wrapped.html
 msgid "Frekwencja"
 msgstr "Turnout"
 
@@ -425,7 +425,7 @@ msgstr "Ruling"
 #: templates/stary/sitting.html templates/stary/sittings.html
 #: templates/stary/summaries.html templates/stary/tag.html
 #: templates/stary/timetable.html templates/summaries.html templates/tag.html
-#: templates/timetable.html
+#: templates/timetable.html templates/wrapped.html
 msgid "Głosowania"
 msgstr "Votes"
 
@@ -855,7 +855,7 @@ msgid "Bez głosowania albo przy zbyt małej liczbie głosów ustawa nie wchodzi
 msgstr "With no vote, or too few votes, the law does not take effect."
 
 #: sejmomat/road.py templates/_veto.html templates/stary/_veto.html
-#: templates/vetoes.html
+#: templates/vetoes.html templates/wrapped.html
 msgid "Weto utrzymane"
 msgstr "Veto upheld"
 
@@ -1125,6 +1125,7 @@ msgstr "Rejection of Senate amendments {0}"
 
 #: sejmomat/short_names.py templates/_district.html templates/mp.html
 #: templates/stats.html templates/tag.html templates/voting.html
+#: templates/wrapped.html
 msgid "i"
 msgstr "and"
 
@@ -1159,7 +1160,7 @@ msgstr "Ready images from the Sejm's data, to download and send."
 #: sejmomat/tools.py templates/_cards.html templates/_header.html
 #: templates/_tools.html templates/predict.html templates/stary/_cards.html
 #: templates/stary/predict.html templates/stary/summaries.html
-#: templates/summaries.html
+#: templates/summaries.html templates/wrapped.html
 msgid "Udostępnij"
 msgstr "Share"
 
@@ -1276,6 +1277,10 @@ msgstr "Ten MPs in six positions; points for votes and speeches at the sitting."
 #: sejmomat/tools.py
 msgid "Gra wymaga konta i serwera, więc działa tylko na sejmomat.pl."
 msgstr "The game needs an account and a server, so it runs only on sejmomat.pl."
+
+#: sejmomat/tools.py
+msgid "Rok w Sejmie na kartach do pobrania: ustawy, weta, mównica i rok wybranego posła."
+msgstr "A year in the Sejm on cards to download: laws, vetoes, speeches and the year of any MP you pick."
 
 #: sejmomat/tools.py templates/_cards.html templates/_header.html
 #: templates/base.html templates/stary/_cards.html templates/stary/_header.html
@@ -1715,7 +1720,7 @@ msgstr "Privacy"
 #: static/app.js templates/_header.html templates/base.html
 #: templates/method.html templates/stary/_header.html
 #: templates/stary/method.html templates/stary/stats.html templates/stats.html
-#: templates/summaries.html
+#: templates/summaries.html templates/wrapped.html
 msgid "Statystyki"
 msgstr "Statistics"
 
@@ -2024,7 +2029,7 @@ msgstr "Data: Sejm API"
 #: static/gdyby.js templates/_amend_list.html templates/_committees.html
 #: templates/_topics.html templates/amendments.html templates/committee.html
 #: templates/predict.html templates/sejmplayer.html
-#: templates/stary/predict.html
+#: templates/stary/predict.html templates/wrapped.html
 msgid "posiedzenie"
 msgstr "sitting"
 
@@ -2157,7 +2162,7 @@ msgstr "How the clubs voted"
 #: static/hall.js templates/_for_you.html templates/compass.html
 #: templates/league.html templates/stary/_for_you.html
 #: templates/stary/compass.html templates/stary/league.html
-#: templates/transfers.html
+#: templates/transfers.html templates/wrapped.html
 msgid "Mównica"
 msgstr "Rostrum"
 
@@ -2352,6 +2357,7 @@ msgstr "Done. Your answers stay in this browser."
 #: templates/stary/predict.html templates/stary/stats.html
 #: templates/stary/vetoes.html templates/stary/voting.html templates/stats.html
 #: templates/transfers.html templates/vetoes.html templates/voting.html
+#: templates/wrapped.html
 msgid "niezrzeszeni"
 msgstr "non-attached"
 
@@ -3072,7 +3078,7 @@ msgstr "Place in the act"
 #: templates/mp.html templates/mps.html templates/predict.html
 #: templates/questions_list.html templates/stary/mp.html
 #: templates/stary/mps.html templates/stary/predict.html
-#: templates/stary/stats.html templates/stats.html
+#: templates/stary/stats.html templates/stats.html templates/wrapped.html
 msgid "z"
 msgstr "of"
 
@@ -3594,7 +3600,7 @@ msgstr "proposer"
 #: templates/mp.html templates/sitting.html templates/sittings.html
 #: templates/stary/_memberships.html templates/stary/bill.html
 #: templates/stary/index.html templates/stary/latest.html templates/stats.html
-#: templates/summaries.html
+#: templates/summaries.html templates/wrapped.html
 msgid "głosowanie"
 msgstr "vote"
 
@@ -4133,16 +4139,16 @@ msgid "Sala: jak głosował każdy poseł"
 msgstr "The chamber: how each MP voted"
 
 #: templates/_cards.html
-msgid "Inaczej niż klub"
-msgstr "Voted otherwise than their club"
-
-#: templates/_cards.html
 msgid "głos inny niż klubu"
 msgstr "a vote other than the club's"
 
 #: templates/_cards.html
 msgid "nikt"
 msgstr "no one"
+
+#: templates/_cards.html templates/wrapped.html
+msgid "Inaczej niż klub"
+msgstr "Voted otherwise than their club"
 
 #: templates/_cards.html
 msgid "Nie udało się wczytać głosów imiennych."
@@ -4309,12 +4315,12 @@ msgstr "joint"
 
 # navigation & layout
 # | msgid "Posiedzenia"
-#: templates/_committees.html templates/committee.html
+#: templates/_committees.html templates/committee.html templates/wrapped.html
 msgid "posiedzenia"
 msgstr "meetings"
 
 # | msgid "posiedzenie"
-#: templates/_committees.html templates/committee.html
+#: templates/_committees.html templates/committee.html templates/wrapped.html
 msgid "posiedzeń"
 msgstr "meetings"
 
@@ -5298,7 +5304,7 @@ msgstr "Broadcast schedule"
 #: templates/stary/frozen.html templates/stary/not_found.html
 #: templates/stary/predict.html templates/stary/print.html
 #: templates/stary/veto.html templates/stary/vetoes.html templates/veto.html
-#: templates/vetoes.html
+#: templates/vetoes.html templates/wrapped.html
 msgid "Ustawy"
 msgstr "Bills"
 
@@ -5546,13 +5552,13 @@ msgstr "The government did not hold a public consultation on this bill."
 #: templates/pending.html templates/questions.html templates/stary/_macros.html
 #: templates/stary/_veto.html templates/stary/mp.html
 #: templates/stary/pending.html templates/stary/questions.html
-#: templates/upcoming.html templates/vetoes.html
+#: templates/upcoming.html templates/vetoes.html templates/wrapped.html
 msgid "dni"
 msgstr "days"
 
 #: templates/_macros.html templates/_questions.html templates/_veto.html
 #: templates/stary/_macros.html templates/stary/_veto.html
-#: templates/upcoming.html templates/vetoes.html
+#: templates/upcoming.html templates/vetoes.html templates/wrapped.html
 msgid "dzień"
 msgstr "day"
 
@@ -5760,7 +5766,7 @@ msgid "wybierz klub"
 msgstr "choose a club"
 
 # | msgid "nazwisko"
-#: templates/_profile.html
+#: templates/_profile.html templates/wrapped.html
 msgid "Nazwisko posła"
 msgstr "MP's name"
 
@@ -5935,6 +5941,7 @@ msgstr "Show all"
 #: templates/_questions.html templates/club.html templates/mp.html
 #: templates/mps.html templates/questions.html templates/questions_list.html
 #: templates/stary/club.html templates/stary/mp.html templates/stary/mps.html
+#: templates/wrapped.html
 msgid "Interpelacje i zapytania"
 msgstr "Interpellations and written questions"
 
@@ -6053,6 +6060,7 @@ msgstr "List of questions"
 
 #: templates/_section_nav.html templates/questions.html
 #: templates/stary/_section_nav.html templates/stary/questions.html
+#: templates/wrapped.html
 msgid "Wszyscy posłowie"
 msgstr "All MPs"
 
@@ -6086,7 +6094,7 @@ msgstr "Amendments waiting for a vote"
 
 # the stats page
 #: templates/_section_nav.html templates/stary/_section_nav.html
-#: templates/stary/stats.html templates/stats.html
+#: templates/stary/stats.html templates/stats.html templates/wrapped.html
 msgid "Statystyki głosowań"
 msgstr "Voting statistics"
 
@@ -6096,6 +6104,7 @@ msgstr "In this section"
 
 #: templates/_speeches.html templates/index.html templates/sitting.html
 #: templates/stary/_speeches.html templates/stary/index.html
+#: templates/wrapped.html
 msgid "godz."
 msgstr "h"
 
@@ -6212,7 +6221,7 @@ msgstr "Clear"
 #: templates/stary/bill.html templates/stary/index.html
 #: templates/stary/latest.html templates/stary/proposer.html
 #: templates/stary/sitting.html templates/stary/stats.html templates/stats.html
-#: templates/summaries.html
+#: templates/summaries.html templates/wrapped.html
 msgid "głosowań"
 msgstr "votes"
 
@@ -6221,6 +6230,7 @@ msgstr "votes"
 #: templates/mp.html templates/sitting.html templates/sittings.html
 #: templates/stary/bill.html templates/stary/index.html
 #: templates/stary/latest.html templates/stats.html templates/summaries.html
+#: templates/wrapped.html
 msgid "głosowania"
 msgstr "votes"
 
@@ -6496,6 +6506,7 @@ msgid "odrzuconych"
 msgstr "rejected"
 
 #: templates/_votes.html templates/predict.html templates/stary/predict.html
+#: templates/wrapped.html
 msgid "odrzucona"
 msgstr "rejected"
 
@@ -6712,7 +6723,7 @@ msgstr "had only the absent MPs of the losing side come."
 
 #: templates/absences.html templates/compass.html templates/questions.html
 #: templates/stary/absences.html templates/stary/compass.html
-#: templates/stary/vetoes.html templates/vetoes.html
+#: templates/stary/vetoes.html templates/vetoes.html templates/wrapped.html
 msgid "Jak liczymy?"
 msgstr "How we count"
 
@@ -9097,6 +9108,7 @@ msgstr "Find your own seat"
 
 #: templates/compass.html templates/stary/compass.html
 #: templates/stary/summaries.html templates/stats.html templates/summaries.html
+#: templates/wrapped.html
 msgid "Pobierz grafikę"
 msgstr "Download the image"
 
@@ -9831,6 +9843,10 @@ msgstr "Your MPs' votes"
 #: templates/index.html
 msgid "Kto jak głosował, co zmieniały poprawki i kto wyłamał się z linii klubu."
 msgstr "Who voted how, what the amendments changed and who broke the club line."
+
+#: templates/index.html templates/stats.html
+msgid "rok w Sejmie na kartach"
+msgstr "a year in the Sejm on cards"
 
 #: templates/index.html
 msgid "Trwa"
@@ -10568,6 +10584,7 @@ msgid "opuszczone"
 msgstr "missed"
 
 #: templates/league.html templates/sitting.html templates/stary/league.html
+#: templates/wrapped.html
 msgid "wystąpienia"
 msgstr "speeches"
 
@@ -11023,9 +11040,21 @@ msgid "Liczba to głosy, których zabrakło do przyjęcia, albo te, które zosta
 msgstr "The figure is the votes short of passing, or the votes to spare. Counted: this term's votes in which a majority of the Sejm took part."
 
 #: templates/method.html templates/stary/method.html templates/stary/stats.html
-#: templates/stats.html
+#: templates/stats.html templates/wrapped.html
 msgid "Na włosku"
 msgstr "By a hair"
+
+#: templates/method.html
+msgid "Rok kalendarzowy, liczony od pierwszego do ostatniego dnia głosowań. „Najwięcej wystąpień” to wystąpienia wygłoszone na sali, przypisane ustawie po numerach druków. Uchwalone ustawy to te, które przeszły w głosowaniu nad całością; ustawy rozstrzygnięte jednym głosowaniem liczą się raz. Czas na mównicy obejmuje też wystąpienia posłów w imieniu rządu i komisji."
+msgstr "A calendar year, from its first to its last voting day. “Most speeches” counts speeches given in the chamber, matched to a law by print numbers. Laws passed are those carried in the vote on the whole; laws settled by one vote count once. Speaking time includes MPs' speeches on behalf of the government and committees."
+
+#: templates/method.html
+msgid "Słowa roku: formy słownikowe, które na mównicy padały co najmniej 3 razy częściej niż wcześniej w tej kadencji, w co najmniej 60 wystąpieniach i u co najmniej 40 mówców, bez imion i nazwisk. Słowo posła: najbardziej wyróżniające go w wystąpieniach z tego roku, przy co najmniej 10 wystąpieniach."
+msgstr "Words of the year: dictionary forms said in the chamber at least 3 times as often as earlier in the term, in at least 60 speeches and by at least 40 speakers, first names and surnames left out. An MP's word: the one that sets them apart most in that year's speeches, with at least 10 speeches."
+
+#: templates/method.html
+msgid "Taki sam głos spoza klubu: poseł, z którym głosy zgadzały się najczęściej w głosowaniach, w których obaj wzięli udział, spośród osób, z którymi w tym roku nie dzielił klubu."
+msgstr "Voted alike outside the club: the MP whose votes matched most often in the votes both took part in, among those they shared no club with that year."
 
 #: templates/method.html
 msgid "Skrót posiedzenia na górze strony głównej to trzy głosowania nad całością ustaw i uchwał z ostatniego posiedzenia, przyjętych albo odrzuconych, w których wynik był najbliżej odwrócenia według większości wymaganej w danym głosowaniu; nie wybieramy ich ręcznie."
@@ -12376,7 +12405,7 @@ msgstr "{n} votes in favour needed."
 msgid "Pokazujemy pierwsze {n}. Zawęź rodzaj albo okres, by zobaczyć resztę."
 msgstr "Showing the first {n}. Narrow the kind or period to see the rest."
 
-#: templates/search.html
+#: templates/search.html templates/wrapped.html
 msgid "Weta"
 msgstr "Vetoes"
 
@@ -12628,7 +12657,7 @@ msgstr "Text"
 msgid "Kontekst"
 msgstr "Context"
 
-#: templates/sitting.html
+#: templates/sitting.html templates/wrapped.html
 msgid "min"
 msgstr "min"
 
@@ -12636,13 +12665,14 @@ msgstr "min"
 msgid "Debata"
 msgstr "Debate"
 
-#: templates/sitting.html
-msgid "wystąpienie"
-msgstr "speech"
-
 #: templates/sitting.html templates/stary/voting.html templates/voting.html
+#: templates/wrapped.html
 msgid "wystąpień"
 msgstr "speeches"
+
+#: templates/sitting.html templates/wrapped.html
+msgid "wystąpienie"
+msgstr "speech"
 
 #: templates/sitting.html
 msgid "rząd i inni"
@@ -14477,7 +14507,7 @@ msgid "zostali w klubie z początku kadencji"
 msgstr "stayed in the club they began the term in"
 
 # | msgid "Wszystkie posiedzenia"
-#: templates/transfers.html
+#: templates/transfers.html templates/wrapped.html
 msgid "Wszystkie przejścia"
 msgstr "Every move"
 
@@ -14861,7 +14891,7 @@ msgstr "Newest first. The reasons are the text of the President's motion, read f
 msgid "Uzasadnienie"
 msgstr "Reasons"
 
-#: templates/stary/vetoes.html templates/vetoes.html
+#: templates/stary/vetoes.html templates/vetoes.html templates/wrapped.html
 msgid "uchwalona"
 msgstr "passed"
 
@@ -15115,6 +15145,290 @@ msgstr "Code to embed in a page (HTML)"
 #: templates/voting.html
 msgid "Kod wstawia cytat z wynikiem i odnośnikiem do tej strony; nie wczytuje niczego z naszego serwera."
 msgstr "The code puts in a quote with the result and a link to this page; it loads nothing from our server."
+
+#: templates/wrapped.html
+#, python-brace-format
+msgid "Rok {y} w Sejmie: {v} głosowań, {l} uchwalonych ustaw, weta Prezydenta, najdłużej przemawiający posłowie i słowa roku."
+msgstr "The Sejm in {y}: {v} votes, {l} laws passed, the President's vetoes, the MPs who spoke longest and the words of the year."
+
+# header, breadcrumbs, home page links the 404 page (templates/not_found.html)
+# | msgid "Nie ma takiej strony"
+#: templates/wrapped.html
+msgid "Nie ma takiego posła w tym roku."
+msgstr "No such MP this year."
+
+# | msgid "Strona posła"
+#: templates/wrapped.html
+msgid "Rok posła"
+msgstr "The MP's year"
+
+#: templates/wrapped.html
+msgid "posłów było na mównicy krócej"
+msgstr "of MPs spoke for less time"
+
+# | msgid "{n} interpelacji i zapytań"
+#: templates/wrapped.html
+msgid "posłów podpisało mniej interpelacji i zapytań"
+msgstr "of MPs signed fewer interpellations and questions"
+
+# | msgid "Sala obrad: udział posłów w głosowaniach"
+#: templates/wrapped.html
+msgid "posłów rzadziej brało udział w głosowaniach"
+msgstr "of MPs took part in votes less often"
+
+# | msgid "Nieoddane głosy"
+#: templates/wrapped.html
+msgid "oddanych głosów"
+msgstr "votes cast"
+
+# | msgid "udział w głosowaniach"
+#: templates/wrapped.html
+msgid "Udział w głosowaniach"
+msgstr "Votes taken part in"
+
+# | msgid "mówi {a} z {b}"
+#: templates/wrapped.html
+#, python-brace-format
+msgid "{a} z {b}"
+msgstr "{a} of {b}"
+
+# | msgid "inaczej niż większość klubu"
+#: templates/wrapped.html
+msgid "Inaczej niż większość klubu"
+msgstr "Against their club's majority"
+
+# | msgid "Mównica"
+#: templates/wrapped.html
+msgid "Na mównicy"
+msgstr "Speaking time"
+
+#: templates/wrapped.html
+msgid "Słowo roku"
+msgstr "Word of the year"
+
+# | msgid "Najczęściej na sali, bez głosu"
+#: templates/wrapped.html
+msgid "Najczęściej taki sam głos, spoza klubu"
+msgstr "Voted alike most often, outside the club"
+
+# | msgid "Frakcje w klubach"
+#: templates/wrapped.html
+msgid "Rok w Sejmie w liczbach"
+msgstr "A year in the Sejm in figures"
+
+# | msgid "Odepnij tego posła"
+#: templates/wrapped.html
+msgid "Rok Twojego posła"
+msgstr "Your MP's year"
+
+# | msgid "Wcześniej"
+#: templates/wrapped.html
+msgid "Rok wcześniej"
+msgstr "A year earlier"
+
+# | msgid "najwięcej zmian jednego posła"
+#: templates/wrapped.html
+msgid "Najwięcej jednego dnia"
+msgstr "Most in one day"
+
+# | msgid "dni głosowań"
+#: templates/wrapped.html
+msgid "Średnio w dniu głosowań"
+msgstr "Average per voting day"
+
+# | msgid "ustaw i uchwał"
+#: templates/wrapped.html
+msgid "ustawę uchwalił Sejm"
+msgstr "law passed by the Sejm"
+
+# | msgid "ustawy i uchwały"
+#: templates/wrapped.html
+msgid "ustawy uchwalił Sejm"
+msgstr "laws passed by the Sejm"
+
+# | msgid "ustaw i uchwał"
+#: templates/wrapped.html
+msgid "ustaw uchwalił Sejm"
+msgstr "laws passed by the Sejm"
+
+#: templates/wrapped.html
+msgid "Te miały najwięcej wystąpień na sali:"
+msgstr "The ones with the most speeches in the chamber:"
+
+# | msgid "Weto Prezydenta"
+#: templates/wrapped.html
+msgid "weto Prezydenta"
+msgstr "vetoed by the President"
+
+# | msgid "Najbardziej sporne głosowanie nad ustawą"
+#: templates/wrapped.html
+msgid "najbardziej wyrównany wynik głosowania nad całą ustawą"
+msgstr "the closest result of a vote on a whole law"
+
+# | msgid "ustawy zawetowane"
+#: templates/wrapped.html
+msgid "ustawę zawetował Prezydent"
+msgstr "law vetoed by the President"
+
+# | msgid "ustawy zawetowane"
+#: templates/wrapped.html
+msgid "ustawy zawetował Prezydent"
+msgstr "laws vetoed by the President"
+
+# | msgid "ustawy zawetowane"
+#: templates/wrapped.html
+msgid "ustaw zawetował Prezydent"
+msgstr "laws vetoed by the President"
+
+# | msgid "Uchwalona przez Sejm"
+# | msgid "Odrzucona przez Sejm"
+#: templates/wrapped.html
+msgid "Weto odrzucone przez Sejm"
+msgstr "Veto overridden by the Sejm"
+
+# | msgid "bez głosowania"
+#: templates/wrapped.html
+msgid "Bez głosowania nad wetem"
+msgstr "No vote on the veto"
+
+#: templates/wrapped.html
+msgid "Najwięcej wystąpień było o tych:"
+msgstr "The most speeches were about these:"
+
+# | msgid "Twoi posłowie"
+# | msgid "przemawiali posłowie"
+#: templates/wrapped.html
+msgid "godzinę przemawiali posłowie"
+msgstr "hour of speeches by MPs"
+
+# | msgid "Twoi posłowie"
+# | msgid "przemawiali posłowie"
+#: templates/wrapped.html
+msgid "godziny przemawiali posłowie"
+msgstr "hours of speeches by MPs"
+
+# | msgid "Twoi posłowie"
+# | msgid "przemawiali posłowie"
+#: templates/wrapped.html
+msgid "godzin przemawiali posłowie"
+msgstr "hours of speeches by MPs"
+
+# | msgid "Najdłużej (dni)"
+#: templates/wrapped.html
+msgid "Najdłużej łącznie:"
+msgstr "Longest in total:"
+
+# | msgid "Słowa"
+#: templates/wrapped.html
+msgid "Słowa roku"
+msgstr "Words of the year"
+
+# | msgid "Posłowie, którzy głosowali najbardziej jak Ty"
+#: templates/wrapped.html
+msgid "słowo, które w tym roku wybiło się najbardziej"
+msgstr "the word that stood out most this year"
+
+#: templates/wrapped.html
+msgid "Co najmniej trzy razy częściej na mównicy niż wcześniej w tej kadencji:"
+msgstr "Said in the chamber at least three times as often as earlier in the term:"
+
+#: templates/wrapped.html
+msgid "głosowań z udziałem najczęściej głosującego posła"
+msgstr "of votes with the most frequent voter taking part"
+
+# | msgid "Najwięcej oddanych głosów wśród posłów, którzy mogli głosować przez
+# | cały rok:"
+#: templates/wrapped.html
+msgid "Najmniej opuszczonych głosowań wśród posłów, którzy mogli głosować przez cały rok:"
+msgstr "Fewest votes missed among MPs who could vote all year:"
+
+# | msgid "inaczej niż większość klubu"
+#: templates/wrapped.html
+msgid "razy inaczej niż większość klubu"
+msgstr "votes against the club's majority"
+
+#: templates/wrapped.html
+msgid "Najwięcej głosów innych niż większość własnego klubu lub koła:"
+msgstr "Most votes different from the majority of their own club or group:"
+
+# | msgid "stanowisko rządu"
+#: templates/wrapped.html
+msgid "Pytania do rządu"
+msgstr "Questions to the government"
+
+# | msgid "Brak interpelacji i zapytań poselskich w tej kadencji."
+#: templates/wrapped.html
+msgid "interpelacji i zapytań podpisanych przez jednego posła"
+msgstr "interpellations and questions signed by one MP"
+
+#: templates/wrapped.html
+msgid "Najwięcej podpisanych, także wspólnie z innymi:"
+msgstr "Most signed, jointly signed ones included:"
+
+# | msgid "Kto z kim głosuje"
+#: templates/wrapped.html
+msgid "Kto z kim"
+msgstr "Who with whom"
+
+# | msgid "Jak często poseł koalicji i poseł opozycji głosowali tak samo"
+#: templates/wrapped.html
+msgid "głosowań, w których poseł koalicji i poseł opozycji głosowali tak samo"
+msgstr "of votes in which a coalition MP and an opposition MP voted the same way"
+
+#: templates/wrapped.html
+#, python-brace-format
+msgid "Średnio, rok wcześniej {p}."
+msgstr "On average; {p} a year earlier."
+
+# | msgid "Najczęściej podawane zawody"
+#: templates/wrapped.html
+msgid "Kluby najczęściej zgodne:"
+msgstr "Clubs most often alike:"
+
+#: templates/wrapped.html
+msgid "Najrzadziej zgodne:"
+msgstr "Least often alike:"
+
+# | msgid "Mediany klubów"
+#: templates/wrapped.html
+msgid "Zmiany klubów"
+msgstr "Club changes"
+
+# | msgid "klubu lub koła"
+#: templates/wrapped.html
+msgid "zmiana klubu lub koła"
+msgstr "change of club or group"
+
+# | msgid "klubu lub koła"
+#: templates/wrapped.html
+msgid "zmiany klubu lub koła"
+msgstr "changes of club or group"
+
+# | msgid "klubu lub koła"
+#: templates/wrapped.html
+msgid "zmian klubu lub koła"
+msgstr "changes of club or group"
+
+#: templates/wrapped.html
+#, python-brace-format
+msgid "Dotyczyły {n} posłów. Najliczniejsze:"
+msgstr "By {n} MPs. The largest:"
+
+# | msgid "Wszyscy posłowie"
+#: templates/wrapped.html
+msgid "Pasujący posłowie"
+msgstr "Matching MPs"
+
+# | msgid "Lista wymaga JavaScriptu. Pytania każdego posła są też na jego
+# | stronie, w zakładce Interpelacje."
+#: templates/wrapped.html
+msgid "Ta karta wymaga włączonego JavaScriptu. Dane każdego posła są na jego stronie."
+msgstr "This card needs JavaScript. Each MP's figures are on their page."
+
+#: templates/wrapped.html
+#, python-brace-format
+msgid "Wszystko policzone z danych Sejmu za {y} r., do {d}."
+msgstr "All counted from the Sejm's data for {y}, up to {d}."
 
 #~ msgid "Słowa używane w wystąpieniach znacznie częściej niż średnio na sali plenarnej, w formie słownikowej: odmiany i słowa pochodne liczone są razem (słownik Morfeusz 2 / SGJP). Im większe, tym częstsze i bardziej charakterystyczne."
 #~ msgstr "Words used in these speeches markedly more often than in the chamber on average, in their dictionary form: inflected forms and derived words counted together (Morfeusz 2 / SGJP dictionary). The larger, the more frequent and characteristic."
@@ -15903,4 +16217,17 @@ msgstr "The code puts in a quote with the result and a link to this page; it loa
 # | msgid "w porządku obrad"
 #~ msgid "porządku obrad"
 #~ msgstr "on the agenda"
+
+#~ msgid "na mównicy dłużej niż {p} posłów"
+#~ msgstr ""
+
+# | msgid "{n} interpelacji i zapytań"
+# | msgid "Liczby interpelacji i zapytań klubów"
+#~ msgid "więcej interpelacji i zapytań niż {p} posłów"
+#~ msgstr "The clubs' numbers of interpellations and written questions"
+
+# | msgid "udział w głosowaniach"
+# | msgid "Udział w głosowaniach w {y} r."
+#~ msgid "częściej na głosowaniach niż {p} posłów"
+#~ msgstr "Participation in the votes of {y}"
 

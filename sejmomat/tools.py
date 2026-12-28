@@ -3,6 +3,7 @@
 "Narzędzia" menu (templates/_header.html; series ux/wybory/sejmomat-narzedzia-ux.json, step "wejscie":
 groups by purpose). Labels and sentences are Polish msgids, translated in the templates."""
 from .i18n import N_
+from .wrapped import YEARS as WRAPPED
 
 # the groups, in order: (key, heading, one sentence on what they are for)
 GROUPS = [
@@ -41,6 +42,9 @@ TOOLS = [
      "about": N_("Dziesięciu posłów na sześciu pozycjach; punkty za głosowania i wystąpienia na posiedzeniu."),
      "note": N_("Gra wymaga konta i serwera, więc działa tylko na sejmomat.pl."),
      "icon": "league", "bar": True},
+    {"key": "wrapped", "group": "share", "href": f"wrapped/{WRAPPED[-1]}.html", "label": f"Sejmomat Wrapped {WRAPPED[-1]}", "short": "Wrapped",
+     "name": True, "about": N_("Rok w Sejmie na kartach do pobrania: ustawy, weta, mównica i rok wybranego posła."),
+     "icon": "wrapped", "bar": False},
     {"key": "grafiki", "group": "share", "href": "#grafiki", "label": N_("Grafiki do udostępnienia"), "short": N_("Grafiki"),
      "about": N_("Dzień głosowań, poseł albo klub, dwóch posłów lub dwa kluby obok siebie."),
      "icon": "image", "bar": True},
@@ -56,6 +60,7 @@ ICONS = {
     "games": '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
     "tiers": '<path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h7M10 18h4"/>',
     "league": '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 3.8M16 6h2.5a2.5 2.5 0 0 1-2.6 3.8M12 13v4M8.5 20h7"/>',
+    "wrapped": '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9.5 16v-3M12 16V8M14.5 16v-5"/>',
     "image": '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/>',
 }
 

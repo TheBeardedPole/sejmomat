@@ -44,6 +44,9 @@
 {%- if S.folded %}
 <p class="note">{{ _("Na stronie całej kadencji głosowania z 2023 r. są wliczone do pierwszego półrocza 2024.") }}</p>
 {%- endif %}
+{%- for year in wrapped if not Y or Y == year %}
+<p><a href="{{ root }}wrapped/{{ year }}.html">Sejmomat Wrapped {{ year }}: {{ _("rok w Sejmie na kartach") }} →</a></p>
+{%- endfor %}
 {%- endmacro %}
 
 {#- under each chart's heading: its image, the citation and the figures (static/stats.js) -#}

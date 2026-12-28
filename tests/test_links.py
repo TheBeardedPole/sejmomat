@@ -24,6 +24,7 @@ def test_short_addresses():
     assert redirect("przewiduj") == "/przewiduj.html"
     assert redirect("co-gdyby") == "/gdyby-wszyscy-byli.html"
     assert redirect("fantasy") == "/liga.html"
+    assert redirect("wrapped") == redirect("wrapped/") == "/wrapped/2026.html"
     assert redirect("discord").startswith("https://discord.gg/")
 
 

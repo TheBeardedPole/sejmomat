@@ -4873,3 +4873,52 @@ button.vc-skip { color: var(--accent); font: inherit; font-weight: 600; cursor: 
   .kp.kp-focus > .kp-voice { padding: 6px 12px; } .kp.kp-focus .vc-main { min-height: 44px; } .kp.kp-focus .vc-line { -webkit-line-clamp: 1; }
   .palette .vc { padding: 8px 12px; }
 }
+
+/* ==== Sejmomat Wrapped (templates/wrapped.html, static/wrapped.js): a card per theme, the same in both themes, as the
+   images made from them; --mark the figure, --rule the lines between rows ==== */
+.wr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 16px; margin: 12px 0 20px; }
+.wr-card { --mark: #ffd98a; --rule: rgb(255 255 255 / .22); position: relative; display: flex; flex-direction: column; padding: 24px 24px 20px;
+  border-radius: 14px; background: #0f2a55; color: #fff; }
+.wr-blue { background: #1d5fc4; --mark: #fff; --rule: rgb(255 255 255 / .3); }
+.wr-pale { background: #d7e5fa; color: #10284f; --mark: #1a52a8; --rule: rgb(16 40 79 / .2); }
+.wr-cover, .wr-mp { grid-column: 1 / -1; }
+.wr-card p { margin: 0; }
+.wr-card .wr-k { font-weight: 700; font-size: .95rem; }
+.wr-card h1, .wr-card h2, .wr-card h3 { margin: 6px 0 14px; font-family: var(--font-head); font-size: 1.35rem; line-height: 1.25; color: inherit; }
+.wr-big { display: block; color: var(--mark); font-size: clamp(3rem, 13vw, 4.6rem); font-weight: 800; line-height: 1.05; overflow-wrap: anywhere; }
+.wr-cover .wr-big { font-size: clamp(5rem, 24vw, 10rem); }
+.wr-card a { color: inherit; font-weight: 700; text-decoration: none; }
+.wr-card a:hover { text-decoration: underline; }
+.wr-card .wr-sub { margin: 4px 0 8px; }
+.wr-rows, .wr-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.wr-rows li { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 0; border-top: 1px solid var(--rule); }
+.wr-rows .wr-l { flex: 1 1 auto; min-width: 0; font-weight: 700; }
+.wr-l * + .club-logo, .wr-l .club-name + .club-name .club-logo { margin-left: 4px; }
+.wr-rows small { display: block; font-size: .86rem; font-weight: 400; }
+.wr-rows b { flex: none; max-width: 50%; text-align: right; }
+.wr-photo { flex: none; width: 36px; height: 44px; object-fit: cover; object-position: top; border-radius: 6px; }
+.wr-list { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+.wr-card .wr-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 12px; }
+.wr-card .wr-act[hidden] { display: none; }
+.wr-btn, .wr-card .wr-go { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 16px; border: 1px solid currentColor; border-radius: 99px;
+  background: none; color: inherit; font: 700 .92rem var(--font-ui); cursor: pointer; }
+.wr-btn:hover, .wr-card .wr-go:hover { background: var(--rule); text-decoration: none; }
+.wr-card :focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.wr-mp { scroll-margin-top: 80px; }
+.wr-card[id] { scroll-margin-top: 80px; }
+.wr-find { display: flex; flex-direction: column; gap: 6px; max-width: 30rem; margin-bottom: 14px; }
+.wr-find[hidden] { display: none; }
+.wr-find input { min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; }
+.wr-hits { display: flex; flex-direction: column; gap: 4px; }
+.wr-hit { min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.wr-hit:hover { border-color: var(--accent); }
+.wr-hit small { color: var(--muted); }
+.wr-year { max-width: 34rem; }
+.wr-year .wr-k, .wr-year h3 { padding-right: 110px; }
+.wr-face { position: absolute; top: 20px; right: 20px; width: 95px; height: 118px; object-fit: cover; object-position: top; border-radius: 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wr > .wr-card:not(.wr-cover) { animation: wr-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    @keyframes wr-rise { from { opacity: .4; transform: translateY(28px); } }
+  }
+}

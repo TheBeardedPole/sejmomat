@@ -1,0 +1,164 @@
+{#- Sejmomat Wrapped (sejmomat/wrapped.py): a year in the Sejm as cards, one theme each, every card also an image to
+    download (static/wrapped.js draws it from the card itself); the last one is any MP's year. Ties share a place. -#}
+{% extends "base.html" %}
+{% from "_macros.html" import crumbs, club_link, club_logo %}
+{% set Y = w.year %}
+{% block title %}Sejmomat Wrapped {{ Y }}{% endblock %}
+{% block description %}{{ _("Rok {y} w Sejmie: {v} głosowań, {l} uchwalonych ustaw, weta Prezydenta, najdłużej przemawiający posłowie i słowa roku.") | replace("{y}", Y) | replace("{v}", w.votes | num) | replace("{l}", w.passed) }}{% endblock %}
+
+{%- macro minutes(n) %}{% if n >= 60 %}{{ n // 60 }} {{ _("godz.") }}{% if n % 60 %} {{ n % 60 }} {{ _("min") }}{% endif %}{% else %}{{ n }} {{ _("min") }}{% endif %}{% endmacro %}
+{#- a card: its anchor, what it is about, the figure, the sentence it begins -#}
+{%- macro card(id, kicker, big, title, look) %}
+<section class="wr-card wr-{{ look }}" id="{{ id }}" aria-labelledby="{{ id }}-h">
+  <p class="wr-k">{{ kicker }}</p>
+  <h2 id="{{ id }}-h"><span class="wr-big">{{ big }}</span> <span class="wr-t">{{ title }}</span></h2>
+  {{ caller() }}
+  <p class="wr-act" data-wr-act hidden></p>
+</section>
+{%- endmacro %}
+{%- macro people(rows, show) %}
+<ol class="wr-rows">
+  {%- for place, value, m in rows %}
+  <li><img class="wr-photo" src="{{ site_root }}static/foto/{{ m.id }}.jpg" alt="" width="44" height="54" loading="lazy">
+    <span class="wr-l"><a href="{{ root }}posel/{{ m.id }}.html">{{ m.name }}</a> <small>{{ m.club | club_label if m.club != "niez." else _("niezrzeszeni") }}</small></span>
+    <b>{% if show == "minutes" %}{{ minutes(value) }}{% elif show == "pct" %}{{ m.cast | num }} {{ _("z") }} {{ m.votes | num }}{% else %}{{ value | num }}{% endif %}</b></li>
+  {%- endfor %}
+</ol>
+{%- endmacro %}
+{%- macro law(bill, vote, note="") %}
+<li><span class="wr-l"><a href="{{ root }}ustawa/{{ bill.root }}.html" lang="pl">{{ bill.name }}</a>{% if note %} <small>{{ note }}</small>{% endif %}</span>
+  <b>{% if vote %}<a href="{{ vote_url(vote, root) }}">{{ vote.yes }}:{{ vote.no }}</a>{% endif %}</b></li>
+{%- endmacro %}
+{%- macro pair(share, a, b) %}
+<li><span class="wr-l">{{ club_link(a, root) }} {{ _("i") }} {{ club_link(b, root) }}</span> <b>{{ share | pct }}</b></li>
+{%- endmacro %}
+
+{% block content %}
+{{ crumbs(root, [(root ~ "statystyki.html", _("Statystyki"))], "Wrapped " ~ Y) }}
+<div class="wr" id="wrapped" data-src="{{ site_root }}dane/wrapped-{{ Y }}.json" data-root="{{ root }}" data-photo="{{ site_root }}static/foto/{id}.jpg" data-year="{{ Y }}"
+  data-labels="{{ {
+    "download": _("Pobierz grafikę"), "share": _("Udostępnij"), "none": _("Nie ma takiego posła w tym roku."),
+    "mp": _("Rok posła"), "clubless": _("niezrzeszeni"),
+    "minutes": _("posłów było na mównicy krócej"), "questions": _("posłów podpisało mniej interpelacji i zapytań"),
+    "turnout": _("posłów rzadziej brało udział w głosowaniach"), "cast": _("oddanych głosów"),
+    "rowCast": _("Udział w głosowaniach"), "rowCastNote": _("{a} z {b}"), "rowAgainst": _("Inaczej niż większość klubu"), "rowTime": _("Na mównicy"),
+    "rowQuestions": _("Interpelacje i zapytania"), "rowWord": _("Słowo roku"), "rowMate": _("Najczęściej taki sam głos, spoza klubu"),
+    "votes": [_("głosowanie"), _("głosowania"), _("głosowań")], "speeches": [_("wystąpienie"), _("wystąpienia"), _("wystąpień")],
+    "h": _("godz."), "min": _("min")} | tojson | forceescape }}">
+<header class="wr-card wr-navy wr-cover">
+  <p class="wr-k">Sejmomat Wrapped</p>
+  <h1><span class="wr-big">{{ Y }}</span> <span class="wr-t">{{ _("Rok w Sejmie w liczbach") }}</span></h1>
+  <p class="wr-sub">{{ w.sittings }} {{ w.sittings | plural(_("posiedzenie"), _("posiedzenia"), _("posiedzeń")) }}, {{ w.days }} {{ w.days | plural(_("dzień"), _("dni"), _("dni")) }} {{ _("głosowań") }}, {{ w["from"] | date_range(w.to) }}.</p>
+  <p><a class="wr-go" href="#posel">{{ _("Rok Twojego posła") }} ↓</a></p>
+</header>
+
+{% call card("glosowania", _("Głosowania"), w.votes | num, w.votes | plural(_("głosowanie"), _("głosowania"), _("głosowań")), "blue") %}
+<ul class="wr-rows">
+  {%- if w.votes_before %}<li><span class="wr-l">{{ _("Rok wcześniej") }}</span> <b>{{ w.votes_before | num }}</b></li>{% endif %}
+  <li><span class="wr-l">{{ _("Najwięcej jednego dnia") }} <small>{{ w.busiest.day | date_pl }}</small></span> <b>{{ w.busiest.votes }}</b></li>
+  <li><span class="wr-l">{{ _("Średnio w dniu głosowań") }}</span> <b>{{ (w.votes / w.days) | round | int }}</b></li>
+</ul>
+<p class="wr-sub"><a href="{{ root }}statystyki/{{ Y }}.html">{{ _("Statystyki głosowań") }} {{ Y }}</a></p>
+{% endcall %}
+
+{% call card("ustawy", _("Ustawy"), w.passed, w.passed | plural(_("ustawę uchwalił Sejm"), _("ustawy uchwalił Sejm"), _("ustaw uchwalił Sejm")), "pale") %}
+<p class="wr-sub">{{ _("Te miały najwięcej wystąpień na sali:") }}</p>
+<ol class="wr-rows">
+  {%- for x in w.laws %}{{ law(x.bill, x.vote, x.speeches ~ " " ~ (x.speeches | plural(_("wystąpienie"), _("wystąpienia"), _("wystąpień"))) ~ (", " ~ _("weto Prezydenta") if x.veto else "")) }}{% endfor %}
+</ol>
+{% endcall %}
+
+{% if w.close %}
+{% set c = w.close[0].vote %}
+{% call card("na-wlosku", _("Na włosku"), c.yes ~ ":" ~ c.no, _("najbardziej wyrównany wynik głosowania nad całą ustawą"), "navy") %}
+<ol class="wr-rows">
+  {%- for x in w.close %}{{ law(x.bill, x.vote, (_("uchwalona") if x.vote.passed else _("odrzucona")) ~ ", " ~ (x.vote.date[:10] | date_pl)) }}{% endfor %}
+</ol>
+{% endcall %}
+{% endif %}
+
+{% if w.vetoes.count %}
+{% set st = w.vetoes.status %}
+{% call card("weta", _("Weta"), w.vetoes.count, w.vetoes.count | plural(_("ustawę zawetował Prezydent"), _("ustawy zawetował Prezydent"), _("ustaw zawetował Prezydent")), "blue") %}
+<ul class="wr-rows">
+  <li><span class="wr-l">{{ _("Weto odrzucone przez Sejm") }}</span> <b>{{ st.overridden or 0 }}</b></li>
+  <li><span class="wr-l">{{ _("Weto utrzymane") }}</span> <b>{{ st.upheld or 0 }}</b></li>
+  <li><span class="wr-l">{{ _("Bez głosowania nad wetem") }}</span> <b>{{ st.waiting or 0 }}</b></li>
+</ul>
+{% if w.vetoes.top %}
+<p class="wr-sub">{{ _("Najwięcej wystąpień było o tych:") }}</p>
+<ul class="wr-list">{% for x in w.vetoes.top %}<li><a href="{{ root }}weto/{{ x.slug }}.html" lang="pl">{{ x.bill.name }}</a></li>{% endfor %}</ul>
+{% endif %}
+{% endcall %}
+{% endif %}
+
+{% if w.talkers %}
+{% call card("mownica", _("Mównica"), w.hours | num, w.hours | plural(_("godzinę przemawiali posłowie"), _("godziny przemawiali posłowie"), _("godzin przemawiali posłowie")), "pale") %}
+<p class="wr-sub">{{ w.speeches | num }} {{ w.speeches | plural(_("wystąpienie"), _("wystąpienia"), _("wystąpień")) }}. {{ _("Najdłużej łącznie:") }}</p>
+{{ people(w.talkers, "minutes") }}
+{% endcall %}
+{% endif %}
+
+{% if w.words %}
+{% call card("slowa", _("Słowa roku"), w.words[0][0] | upper, _("słowo, które w tym roku wybiło się najbardziej"), "navy") %}
+<p class="wr-sub">{{ _("Co najmniej trzy razy częściej na mównicy niż wcześniej w tej kadencji:") }}</p>
+<ol class="wr-rows wr-words" lang="pl">
+  {%- for word, n, r in w.words %}<li><span class="wr-l">{{ word | upper }}</span> <b>{{ n | num }}</b></li>{% endfor %}
+</ol>
+{% endcall %}
+{% endif %}
+
+{% if w.present %}
+{% call card("frekwencja", _("Frekwencja"), "100%" if not w.present[0][2].missed else (w.present[0][2].cast / w.present[0][2].votes) | pct, _("głosowań z udziałem najczęściej głosującego posła"), "blue") %}
+<p class="wr-sub">{{ _("Najmniej opuszczonych głosowań wśród posłów, którzy mogli głosować przez cały rok:") }}</p>
+{{ people(w.present, "pct") }}
+{% endcall %}
+{% endif %}
+
+{% if w.against %}
+{% call card("inaczej", _("Inaczej niż klub"), w.against[0][1], _("razy inaczej niż większość klubu"), "pale") %}
+<p class="wr-sub">{{ _("Najwięcej głosów innych niż większość własnego klubu lub koła:") }}</p>
+{{ people(w.against, "n") }}
+{% endcall %}
+{% endif %}
+
+{% if w.askers %}
+{% call card("pytania", _("Pytania do rządu"), w.askers[0][1], _("interpelacji i zapytań podpisanych przez jednego posła"), "navy") %}
+<p class="wr-sub">{{ _("Najwięcej podpisanych, także wspólnie z innymi:") }}</p>
+{{ people(w.askers, "n") }}
+{% endcall %}
+{% endif %}
+
+{% if w.alike and w.between is not none %}
+{% call card("razem", _("Kto z kim"), w.between | pct, _("głosowań, w których poseł koalicji i poseł opozycji głosowali tak samo"), "blue") %}
+<p class="wr-sub">{% if w.between_before is not none %}{{ _("Średnio, rok wcześniej {p}.") | replace("{p}", w.between_before | pct) }} {% endif %}{{ _("Kluby najczęściej zgodne:") }}</p>
+<ul class="wr-rows">{% for s, a, b in w.alike %}{{ pair(s, a, b) }}{% endfor %}</ul>
+<p class="wr-sub">{{ _("Najrzadziej zgodne:") }}</p>
+<ul class="wr-rows">{% for s, a, b in w.apart %}{{ pair(s, a, b) }}{% endfor %}</ul>
+{% endcall %}
+{% endif %}
+
+{% if w.moves %}
+{% call card("przejscia", _("Zmiany klubów"), w.moves, w.moves | plural(_("zmiana klubu lub koła"), _("zmiany klubu lub koła"), _("zmian klubu lub koła")), "pale") %}
+<p class="wr-sub">{{ _("Dotyczyły {n} posłów. Najliczniejsze:") | replace("{n}", w.movers) }}</p>
+<ul class="wr-rows">
+  {%- for (a, b), n in w.flows %}<li><span class="wr-l">{% if a == "niez." %}{{ _("niezrzeszeni") }}{% else %}{{ club_link(a, root) }}{% endif %} → {% if b == "niez." %}{{ _("niezrzeszeni") }}{% else %}{{ club_link(b, root) }}{% endif %}</span> <b>{{ n }}</b></li>{% endfor %}
+</ul>
+<p class="wr-sub"><a href="{{ root }}przejscia.html">{{ _("Wszystkie przejścia") }}</a></p>
+{% endcall %}
+{% endif %}
+
+<section class="wr-mp" id="posel" aria-labelledby="posel-h">
+  <h2 id="posel-h">{{ _("Rok Twojego posła") }}</h2>
+  <form class="wr-find" hidden>
+    <label for="wr-q">{{ _("Nazwisko posła") }}</label>
+    <input id="wr-q" type="search" autocomplete="off" spellcheck="false">
+    <div class="wr-hits" role="group" aria-label="{{ _('Pasujący posłowie') }}"></div>
+  </form>
+  <div class="wr-out" aria-live="polite"></div>
+  <noscript><p>{{ _("Ta karta wymaga włączonego JavaScriptu. Dane każdego posła są na jego stronie.") }} <a href="{{ root }}poslowie.html">{{ _("Wszyscy posłowie") }}</a></p></noscript>
+</section>
+</div>
+<p class="muted">{{ _("Wszystko policzone z danych Sejmu za {y} r., do {d}.") | replace("{y}", Y) | replace("{d}", w.to | date_pl) }} <a href="{{ root }}metodologia.html#wrapped">{{ _("Jak liczymy?") }}</a></p>
+<script src="{{ site_root }}static/wrapped.js?v={{ static_version('wrapped.js') }}" defer></script>
+{% endblock %}
