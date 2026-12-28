@@ -17,6 +17,10 @@ on:
         description: "Pominąć porównanie z opublikowaną stroną (gdy duża zmiana jest prawdziwa, np. podział klubu)"
         type: boolean
         default: false
+      maintenance:
+        description: "Na czas wysyłania plików pokazać „Wgrywamy nową wersję strony” (duża zmiana wyglądu)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -156,12 +160,41 @@ jobs:
             remote_rsync="nice -n 19 rsync"
           fi
           echo "remote rsync: $remote_rsync"
+          # A large change of look: the notice instead of the pages until the upload ends (build.MAINTENANCE; the rule
+          # and the notice go up first, then the file that turns them on). Kept out of --delete; without "maintenance"
+          # a file left behind is removed by it.
+          keep=()
+          if [ "${{ inputs.maintenance }}" = "true" ]; then
+            rsync --checksum -e "$RSYNC_SSH" site/static/konserwacja.html "$SSH_TARGET:${SSH_DIR}static/"
+            rsync --checksum -e "$RSYNC_SSH" site/.htaccess "$SSH_TARGET:$SSH_DIR"
+            $RSYNC_SSH "$SSH_TARGET" "touch '${SSH_DIR}.konserwacja'"
+            keep=(--exclude '/.konserwacja')
+          fi
           # the host's SSH sometimes times out for a while: try three times, a minute apart
           for attempt in 1 2 3; do
             rsync --rsync-path="$remote_rsync" --recursive --links --checksum --compress --delete --delete-after \
-              --exclude '.well-known/' --exclude 'srv/data/' --exclude 'sejmstone/' --stats --human-readable \
+              --exclude '.well-known/' --exclude 'srv/data/' --exclude 'sejmstone/' "${keep[@]}" --stats --human-readable \
               -e "$RSYNC_SSH" site/ "$SSH_TARGET:$SSH_DIR" && exit 0
             echo "upload attempt $attempt failed"
             [ "$attempt" -lt 3 ] && sleep 60
+          done
+          exit 1
+
+      # Whatever became of the upload: the pages back
+      - name: End the maintenance notice
+        if: always() && inputs.maintenance
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST || secrets.FTP_SERVER }}
+          SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
+          SSH_PORT: ${{ vars.SSH_PORT || '65002' }}
+          SSH_DIR: ${{ vars.SSH_DIR }}
+          SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          source .github/ssh-setup.sh
+          for attempt in 1 2 3 4 5; do
+            $RSYNC_SSH "$SSH_TARGET" "rm -f '${SSH_DIR}.konserwacja'" && exit 0
+            sleep 30
           done
           exit 1

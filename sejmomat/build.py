@@ -2204,16 +2204,26 @@ def _write_htaccess():
 
 
 
+# While this file is on the host, every page answers 503 with static/konserwacja.html (update.yml "maintenance" puts it
+# there for the upload). What other programs read goes on: the API and data, the readers' accounts, Sejmstone.
+MAINTENANCE = ".konserwacja"
+MAINTENANCE_OPEN = ("api", "dane", "srv", "static", "sejmstone", ".well-known")
+
+
 def htaccess():
     """The site's .htaccess: short addresses (sejmomat.pl/kompas, /3242), one host, caching. tests/test_links.py
     checks the short addresses printed on cards and said on the stream."""
     return (
         "AddDefaultCharset UTF-8\n"
         "ErrorDocument 404 /404.html\n"
+        "ErrorDocument 503 /static/konserwacja.html\n"
         # short links to a print, said on the stream: sejmomat.pl/3242 -> druk/3242.html, also
         # an additional report, sejmomat.pl/3242-A (a #poprawka-5 after it is kept by the browser
         # through the redirect)
         "<IfModule mod_rewrite.c>\n  RewriteEngine On\n"
+        f"  RewriteCond %{{DOCUMENT_ROOT}}/{MAINTENANCE} -f\n"
+        f"  RewriteCond %{{REQUEST_URI}} !^/({'|'.join(re.escape(d) for d in MAINTENANCE_OPEN)})/\n"
+        "  RewriteRule ^ - [R=503,L]\n"
         # one address: www.sejmomat.pl -> sejmomat.pl, path and query kept (the browser keeps a #k=…).
         # The league's login cookie belongs to one host only, so on www a signed-in reader looked signed out.
         "  RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]\n"
@@ -2243,7 +2253,8 @@ def htaccess():
         # costs a short "not modified" answer). Without this, browsers guess
         # how long to keep a page and can show an old one after a deploy.
         '<IfModule mod_headers.c>\n  <FilesMatch "\\.html$">\n'
-        '    Header set Cache-Control "no-cache"\n  </FilesMatch>\n</IfModule>\n'
+        '    Header set Cache-Control "no-cache"\n  </FilesMatch>\n'
+        '  <Files "konserwacja.html">\n    Header always set Retry-After "600"\n  </Files>\n</IfModule>\n'
     )
 
 

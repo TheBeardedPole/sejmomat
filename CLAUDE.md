@@ -10,7 +10,11 @@ it and where things stand. Keep it free of personal data.
   `games/**` goes live within a minute ("Szybka publikacja"). Templates,
   Python and data go live only after a rebuild:
   `gh workflow run update.yml -f fetch=false` (about 10 minutes; a change
-  to every MP or club page means a larger upload). Work on a branch and
+  to every MP or club page means a larger upload). For a large change of
+  look add `-f maintenance=true`: during the upload every page shows
+  `static/konserwacja.html` with a 503 (`build.MAINTENANCE`), the API, data
+  and accounts stay open, and the notice goes away even if the upload
+  fails (by hand: delete `.konserwacja` from `public_html`). Work on a branch and
   ask the owner before pushing to `main` or starting a rebuild.
 - **Workflow files need a special login.** GitHub refuses pushes that
   change `.github/workflows/` unless the `gh` login has the `workflow`
