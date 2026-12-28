@@ -123,11 +123,16 @@ h3 { font-size: 1.06rem; }
   :root[data-uklad="pulpit"] .top .nav-item:has(> a[aria-current="page"]), :root[data-uklad="pulpit"] .top .nav-item.current {
     background: var(--surface); box-shadow: inset 3px 0 0 var(--accent); }
   :root[data-uklad="pulpit"] .top .nav-item:has(> a[aria-current="page"]) > a { color: var(--accent); }
-  :root[data-uklad="pulpit"] .top .sub { top: -6px; left: calc(100% - 4px); }
+  /* the rail scrolls on short screens, and would cut off what opens out of it: these are placed by the window */
+  :root[data-uklad="pulpit"] .top .sub { position: fixed; top: auto; left: calc(var(--rail-w) - 5px); align-self: flex-start; margin-top: -6px; }
   :root[data-uklad="pulpit"] .top .sub::before { left: -14px; top: 0; bottom: 0; right: auto; width: 14px; height: auto; }
+  @media (max-height: 51em) {   /* Narzędzia is taller than what is left below its item: up from the bottom, still beside the item */
+    :root[data-uklad="pulpit"] .top .sub-groups { bottom: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+  }
   :root[data-uklad="pulpit"] .top .my-mps { order: 3; margin: 6px 18px 0; flex-wrap: wrap; }
   :root[data-uklad="pulpit"] .top .tools { order: 4; margin: auto 18px 0; justify-content: space-between; }
-  :root[data-uklad="pulpit"] .top .look-menu { top: auto; bottom: calc(100% + 8px); left: 0; right: auto; }
+  :root[data-uklad="pulpit"] .top .look-menu { position: fixed; top: auto; bottom: 62px; left: 18px; right: auto;
+    max-height: calc(100vh - 74px); overflow-y: auto; }
   :root[data-uklad="pulpit"] .top .ctx-title { display: none; }
   :root[data-uklad="pulpit"] .frame-main.wrap, :root[data-uklad="pulpit"] .foot .wrap { margin-left: 0; padding-left: 32px; padding-right: 32px; }
   :root[data-uklad="pulpit"] .frame-main { padding-top: 22px; }
