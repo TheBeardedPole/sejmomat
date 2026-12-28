@@ -1,5 +1,6 @@
 """The English catalog against the code: every string the templates and modules translate has English, and the
 Polish pages (the quick publish's Sejmdle header, the stream's imports) need no Babel."""
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -52,3 +53,15 @@ def test_polish_order():
     assert sorted(names, key=polish_key) == want
     assert polish_sort([{"tag": "Żywność"}, {"tag": "Cło"}, {"tag": "Zdrowie"}], "tag") == [{"tag": "Cło"}, {"tag": "Zdrowie"}, {"tag": "Żywność"}]
     assert polish_key(None) == []
+
+
+def test_script_texts_are_one_file_not_in_the_pages():
+    """The browser scripts' English is a file the pages load, not a copy in each (23 KB a page, December 2026)."""
+    from sejmomat import i18n
+    from sejmomat.config import TEMPLATES
+    address, source = i18n.script_texts("en")
+    assert address.startswith("dane/slowa-en.js?v=")
+    assert json.loads(source.removeprefix("window.SM_T=").rstrip().rstrip(";")) == i18n.script_catalog("en")
+    for name in ("base.html", "stary/base.html", "sejmplayer.html"):
+        text = (TEMPLATES / name).read_text(encoding="utf-8")
+        assert text.index("{{ script_texts }}") < text.index("window.gettext="), name

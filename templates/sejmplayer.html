@@ -17,7 +17,8 @@
 <meta name="description" content="{{ _("Nagrania debat z posiedzenia Sejmu z tekstem każdej wypowiedzi ze stenogramu, mówcą i wynikiem głosowania.") }}">
 {% if SITE_URL %}<link rel="canonical" href="{{ SITE_URL }}{{ full_path }}">{% endif %}
 <meta name="theme-color" content="#0f1826">
-<script>window.SM_T={{ script_t | tojson }};window.gettext=function(s){return window.SM_T[s]||s};document.documentElement.classList.add("js")</script>
+{% if script_texts %}<script src="{{ site_root }}{{ script_texts }}"></script>
+{% endif %}<script>window.SM_T=window.SM_T||{};window.gettext=function(s){return window.SM_T[s]||s};document.documentElement.classList.add("js")</script>
 <script src="{{ site_root }}static/clubs.js?v={{ static_version('clubs.js') }}" defer></script>
 <script src="{{ site_root }}static/links.js?v={{ static_version('links.js') }}" defer></script>
 <script src="{{ site_root }}static/sm.js?v={{ static_version('sm.js') }}" defer></script>

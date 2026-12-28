@@ -5,6 +5,8 @@ are, and `translator("en")` maps them to English through the gettext catalog loc
 (msgid: the Polish text, msgstr: its English). tools/i18n.sh brings the catalog up to date with the code
 (locale/README.md). Legal text and data from the API (topics, titles, amendment text) are never translated.
 """
+import hashlib
+import json
 import unicodedata
 from datetime import datetime
 from functools import lru_cache
@@ -53,8 +55,16 @@ def catalog(lang):
 
 def script_catalog(lang):
     """{msgid: text} of the strings browser scripts translate themselves (gettext("…") in static/*.js), for
-    window.SM_T on every page of the language (templates/base.html). {} for Polish."""
+    window.SM_T on every page of the language. {} for Polish."""
     return {k: v for k, v, files in _entries(lang) if any(f.startswith("static/") for f in files)}
+
+
+@lru_cache(maxsize=None)
+def script_texts(lang):
+    """(address, source) of the one script that gives every page of the language script_catalog(): dane/slowa-en.js,
+    its version in the address. In the pages themselves it was 23 KB in each of some 37,000 (December 2026)."""
+    source = f"window.SM_T={json.dumps(script_catalog(lang), ensure_ascii=False, sort_keys=True, separators=(',', ':'))};\n"
+    return f"dane/slowa-{lang}.js?v={hashlib.sha256(source.encode()).hexdigest()[:10]}", source
 
 
 def translator(lang):

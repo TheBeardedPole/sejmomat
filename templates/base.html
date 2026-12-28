@@ -25,8 +25,9 @@
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#1d5fc4">
 {% if GA_ID %}<meta name="sejmomat-ga" content="{{ GA_ID }}">{% endif %}
-{#- gettext("…") in the browser scripts: their English from the catalog (i18n.script_catalog), the Polish as written #}
-<script>window.SM_T={{ script_t | tojson }};window.gettext=function(s){return window.SM_T[s]||s};</script>
+{#- gettext("…") in the browser scripts: their English from the catalog, one file for all pages (i18n.script_texts), the Polish as written #}
+{% if script_texts %}<script src="{{ site_root }}{{ script_texts }}"></script>
+{% endif %}<script>window.SM_T=window.SM_T||{};window.gettext=function(s){return window.SM_T[s]||s};</script>
 {#- the theme (light, dark or the system's) and the layout (Sala, Dziennik, Pulpit: static/frame.css), both chosen in the
     header's "Wygląd" menu (static/header.js) and set here before the page is drawn #}
 <script>(function(d){d.classList.add("js");d.dataset.uklad="sala";try{var t=localStorage.getItem("sejmomat-theme"),u=localStorage.getItem("sejmomat-uklad");if(t==="light"||t==="dark")d.dataset.theme=t;if(u==="dziennik"||u==="pulpit")d.dataset.uklad=u}catch(e){}})(document.documentElement)</script>

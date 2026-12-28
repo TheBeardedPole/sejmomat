@@ -21,7 +21,7 @@ from .votes import KIND_LABEL, LINE_LABEL, MAJORITY_LABEL, LABEL as VOTE_LABEL, 
 from .facts import facts
 from .stats import compute as compute_voting_stats, page as stats_page, year_rows
 from .config import DATA, ROOT, SITE, SITE_URL, STATIC, TEMPLATES, TERM, GA_ID
-from .i18n import N_, LANGS, polish_key, polish_sort, script_catalog, date_fmt, date_range_fmt, pct_fmt, plural_fmt, translator, ORDINALS
+from .i18n import N_, LANGS, polish_key, polish_sort, script_texts, date_fmt, date_range_fmt, pct_fmt, plural_fmt, translator, ORDINALS
 from .acts import bill_changes
 from . import stary, wrapped
 from .short_names import short_name
@@ -1591,7 +1591,7 @@ def _env(lang, old=False):
     # an agenda item by what it is about ("o systemie oświaty", "Kodeks karny"), as the timetable names it
     env.filters["point_subject"] = lambda item: agenda.subject(social.short_title(f"{item['kind']} {item['rest']}".strip()))
     env.globals.update(
-        _=t, N_=N_, script_t=script_catalog(lang) if lang != "pl" else {}, lang=lang, SITE_URL=SITE_URL, asset_version=asset_version(),
+        _=t, N_=N_, script_texts=script_texts(lang)[0] if lang != "pl" else None, lang=lang, SITE_URL=SITE_URL, asset_version=asset_version(),
         sitting_name=sitting_name(lang), term_name=f"{TERM}. kadencja" if lang == "pl" else f"{TERM}th term",
         anchor=anchor, club_slug=club_slug, club_logo_url=lambda c, root: _static_url(club_logo_src(c), root, lang, old), club_logo_class=club_logo_class, source_items=source_items, print_paragraphs=print_paragraphs, print_too_big=print_too_big, consultation_url=consultation_url,
         field_names=lambda tr: {n: tr(n) for n in professions.ORDER},
@@ -1985,6 +1985,10 @@ def _write_data_files(ctx):
     # Bills a reader may ask an AI summary for (server/ai-request.php accepts only these).
     _write_json(SITE / "api" / "v1" / "ai-eligible.json", sorted(ctx["ai_eligible"], key=int), separators=None)
     # The maps on the stats page (static/stats.js).
+    for lang in LANGS:   # the browser scripts' texts (i18n.script_texts)
+        if lang != "pl":
+            address, source = script_texts(lang)
+            (SITE / address.split("?")[0]).write_text(source, encoding="utf-8")
     vs = ctx["voting_stats"]
     _write_json(SITE / "dane" / "statystyki.json", vs["json"])
     for year, ys in vs["years"].items():

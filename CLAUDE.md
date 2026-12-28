@@ -185,6 +185,11 @@ it and where things stand. Keep it free of personal data.
 - A change to the data or to a figure must fit both sets of templates (a renamed context key breaks the old ones: the
   sample build shows it). New features need only the new look. `python -m sejmomat.clubs` writes both looks' files.
   Tests: `tests/test_stary.py`; `tools/check_pages.js` opens the old pages and tries the switch both ways.
+- **Removing the old look** (the owner means to phase it out): delete `templates/stary/`, `static/stary/`,
+  `sejmomat/stary.py`, `tests/test_stary.py` and what mentions `stary`, `old_look`, `new_look` or `sejmomat-wyglad` in
+  `build.py`, `clubs.py`, `templates/base.html`, `_header.html`, `static/header.js`, `header.css`, `tools/check_pages.js`
+  and `tests/test_clubs.py`; add to `build.htaccess()` a redirect from `/stary/…` to the same address without it, for saved
+  links. It frees about 1.3 GB and 24,000 files.
 - **Statistics by year** (`statystyki/2025.html`, in both looks; `stats.compute` "years", `stats.year_rows`, tests
   `tests/test_stats_years.py`): a page per calendar year, counted from that year's votes alone, with the clubs that voted
   then (today's clubs only on the term's page); data in `dane/statystyki-<year>.json`, `api/v1/statystyki/<year>/`. The
@@ -328,7 +333,7 @@ From the content audit of 28 October 2026 (Clear Writing): keep what a reader se
   adding or changing Polish strings run `tools/i18n.sh`: new strings come in empty, changed ones "fuzzy" with
   the old English; write the English and drop the flag (`locale/README.md`). A label defined in a table or
   constant and translated later is marked `N_("…")` where it is defined; never build a msgid by joining
-  strings. Browser scripts translate with `gettext("…")` (window.gettext, from `templates/base.html`). `tests/test_i18n.py` fails while anything lacks English.
+  strings. Browser scripts translate with `gettext("…")` (window.gettext, from `templates/base.html`; the texts in `dane/slowa-en.js`, written by the build, never in the pages). `tests/test_i18n.py` fails while anything lacks English.
 
 ## State (14 October 2026)
 
