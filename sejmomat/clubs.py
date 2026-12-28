@@ -196,19 +196,21 @@ def js():
 
 
 def write():
-    """Write static/clubs.js and the colours block of static/style.css; returns the files changed."""
+    """Write clubs.js and the colours block of style.css, in static/ and for the previous look in static/stary/;
+    returns the files changed."""
     changed = []
-    path = STATIC / "clubs.js"
-    if not path.exists() or path.read_text(encoding="utf-8") != js():
-        path.write_text(js(), encoding="utf-8")
-        changed.append(path)
-    path = STATIC / "style.css"
-    text = path.read_text(encoding="utf-8")
-    start, end = text.index(CSS_START), text.index(CSS_END) + len(CSS_END)
-    new = text[:start] + css() + text[end:]
-    if new != text:
-        path.write_text(new, encoding="utf-8")
-        changed.append(path)
+    for folder in (STATIC, STATIC / "stary"):
+        path = folder / "clubs.js"
+        if not path.exists() or path.read_text(encoding="utf-8") != js():
+            path.write_text(js(), encoding="utf-8")
+            changed.append(path)
+        path = folder / "style.css"
+        text = path.read_text(encoding="utf-8")
+        start, end = text.index(CSS_START), text.index(CSS_END) + len(CSS_END)
+        new = text[:start] + css() + text[end:]
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+            changed.append(path)
     return changed
 
 

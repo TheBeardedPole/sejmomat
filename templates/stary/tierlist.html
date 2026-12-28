@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "_macros.html" import crumbs, how %}
+{% from "_section_nav.html" import section_nav with context %}
+{# The MP tier list: the reader ranks sitting MPs into categories of their own. Everything runs in the
+   browser (static/tierlist.js, data dane/tierlista.json from the build); the list is kept in this browser
+   only, shared as a link (#t=…) or saved as a PNG. #}
+{% block title %}{{ _("Tier lista posłów") }}{% endblock %}
+{% block description %}{{ _("Ułóż własną tier listę posłów: nazwij kategorie, przeciągnij posłów i pobierz grafikę. Filtry: klub, okręg, województwo, wiek i liczba kadencji.") }}{% endblock %}
+{% block content %}
+{{ crumbs(root, [(root ~ "poslowie.html", _("Posłowie"))], _("Tier lista posłów")) }}
+<h1>{{ _("Tier lista posłów") }}</h1>
+{{ section_nav("mps", "tierlista.html") }}
+<p class="muted">{{ _("Przeciągnij posła do kategorii albo wybierz go, a potem kategorię. Nazwy i kolory kategorii możesz zmieniać, możesz też dodawać nowe.") }} {{ _("Lista zostaje tylko w Twojej przeglądarce. Link do udostępnienia zawiera całą listę, więc nic nie trafia na nasz serwer.") }}</p>
+<noscript><p>{{ _("Tier lista działa w przeglądarce. Włącz JavaScript, by z niej skorzystać.") }}</p></noscript>
+
+<div id="tierlist" class="tl js-only" data-src="{{ site_root }}dane/tierlista.json" data-root="{{ root }}"
+  data-labels="{{ {
+    "title": _("Moja tier lista posłów"), "titleLabel": _("Tytuł listy"),
+    "rename": _("Nazwa kategorii"), "colour": _("Kolor kategorii"), "up": _("Wyżej"), "down": _("Niżej"),
+    "remove": _("Usuń kategorię"), "addTier": _("Dodaj kategorię"), "newTier": _("Nowa"),
+    "reset": _("Wyczyść listę"), "resetConfirm": _("Na pewno? Wszyscy posłowie wrócą do puli, a kategorie do domyślnych."),
+    "pool": _("Posłowie do ułożenia"), "shown": _("Pokazano {n} z {m}"), "empty": _("Żaden poseł nie spełnia tych filtrów."),
+    "allPlaced": _("Wszyscy posłowie z tych filtrów są już ułożeni."),
+    "search": _("Szukaj posła"), "filters": _("Filtry"), "clearFilters": _("Wyczyść filtry"),
+    "club": _("Klub"), "voiv": _("Województwo"), "district": _("Okręg"), "age": _("Wiek"), "terms": _("Kadencje"),
+    "districtHint": _("Okręgi z wybranych województw"),
+    "ageFrom": _("od"), "ageTo": _("do"), "years": _("lat"), "addAge": _("Dodaj przedział"), "removeAge": _("Usuń przedział"),
+    "termsN": _("{n}. kadencja"), "termsFirst": _("pierwsza"), "termsMore": _("{n} i więcej"),
+    "selected": _("Wybrano: {name}. Wybierz kategorię albo pulę, by przenieść posła."),
+    "moveTo": _("Przenieś do: {tier}"), "out": _("Wróć do puli"),
+    "png": _("Pobierz PNG"), "share": _("Udostępnij link"), "copied": _("Link skopiowany."),
+    "copyFail": _("Nie udało się skopiować. Skopiuj adres z paska przeglądarki."),
+    "drawing": _("Rysuję grafikę…"), "loaded": _("Wczytano listę z linku."),
+    "error": _("Nie udało się wczytać listy posłów."), "more": _("Zobacz więcej na"), "data": _("Dane: API Sejmu RP"),
+    "placed": _("ułożonych"), "sign": _("Podpis"), "signBy": _("Autor: {name}"),
+  } | tojson | forceescape }}">
+  <div class="tl-bar">
+    <label class="tl-title-label"><span class="visually-hidden">{{ _("Tytuł listy") }}</span>
+      <input type="text" class="tl-title" maxlength="60"></label>
+    <label class="tl-sign-label"><span class="visually-hidden">{{ _("Podpis") }}</span>
+      <input type="text" class="tl-sign" maxlength="40" placeholder="{{ _("Podpis, np. @twój_nick") }}"></label>
+    <span class="tl-actions">
+      <span class="tl-theme" role="radiogroup" aria-label="{{ _("Wygląd grafiki") }}">
+        <label><input type="radio" name="tl-theme" value="light"><span>{{ _("Jasna") }}</span></label><label><input type="radio" name="tl-theme" value="dark"><span>{{ _("Ciemna") }}</span></label>
+      </span>
+      <button type="button" class="btn tl-png">{{ _("Pobierz PNG") }}</button>
+      <button type="button" class="btn2 tl-share">{{ _("Udostępnij link") }}</button>
+      <button type="button" class="btn2 tl-reset">{{ _("Wyczyść listę") }}</button>
+    </span>
+    <p class="tl-status muted" role="status" aria-live="polite"></p>
+  </div>
+  <div class="tl-layout">
+  <div class="tl-main">
+    <div class="tl-board" aria-label="{{ _("Kategorie") }}"></div>
+    <p><button type="button" class="btn2 tl-add">+ {{ _("Dodaj kategorię") }}</button></p>
+  </div>
+  {#- the pool stays in view while the categories scroll: a column on the right on wide screens,
+      a strip along the bottom of the screen on narrow ones #}
+  <section class="tl-pool-wrap" aria-label="{{ _("Posłowie do ułożenia") }}">
+    <div class="tl-pool-head">
+      <h2>{{ _("Posłowie do ułożenia") }} <span class="tl-count muted"></span></h2>
+      <input type="search" class="tl-search" placeholder="{{ _("Szukaj posła") }}" aria-label="{{ _("Szukaj posła") }}">
+      <button type="button" class="btn2 tl-filter-toggle" aria-expanded="false" aria-controls="tl-filters">{{ _("Filtry") }} <span class="tl-filter-count"></span></button>
+    </div>
+    <div class="tl-filters" id="tl-filters" hidden>
+      <div class="tl-filter-body"></div>
+    </div>
+    <div class="tl-pool" data-tier="pool"></div>
+  </section>
+  </div>
+</div>
+<script src="{{ site_root }}static/stary/tierlist.js?v={{ static_version('stary/tierlist.js') }}" defer></script>
+{% endblock %}

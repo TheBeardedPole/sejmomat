@@ -119,6 +119,16 @@
           <button type="button" role="radio" data-theme-pick="light">{{ _("Jasny") }}</button>
           <button type="button" role="radio" data-theme-pick="dark">{{ _("Ciemny") }}</button>
         </div>
+        {#- the new look or the previous one (sejmomat/stary.py); Sejmdle's pages have one look, so they leave it out #}
+        {% if old_look is defined %}
+        <div class="look-version" data-look="nowy" data-other="{{ old_look }}">
+          <p class="look-h" id="look-version">{{ _("Wersja") }}</p>
+          <div class="look-opts" role="radiogroup" aria-labelledby="look-version">
+            <button type="button" role="radio" data-version-pick="nowy" aria-checked="true">{{ _("Nowa") }}</button>
+            <button type="button" role="radio" data-version-pick="stary" aria-checked="false">{{ _("Poprzednia") }}</button>
+          </div>
+        </div>
+        {% endif %}
         {#- the layout (static/frame.css, data-uklad on <html>); pages without it (Sejmdle) leave it out #}
         <div class="look-layout">
           <p class="look-h" id="look-layout">{{ _("Układ") }}</p>

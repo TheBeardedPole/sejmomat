@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "_section_nav.html" import section_nav with context %}
+{% from "_macros.html" import print_link, crumbs %}
+{% from "_cards.html" import live_box, new_votes with context %}
+{% set u = upcoming %}
+{% macro when(dates) %}{{ dates[0] | date_pl }}{% if dates[-1] != dates[0] %} – {{ dates[-1] | date_pl }}{% endif %}{% endmacro %}
+{% block title %}{% if u and u.under_way %}{{ _("Trwające posiedzenie") }}{% else %}{{ _("Nadchodzące posiedzenie") }}{% endif %}{% if u %}: {{ sitting_name(u.number) }}{% endif %}{% endblock %}
+{% block description %}{% if u %}{{ sitting_name(u.number) }}, {{ when(u.dates) | trim }}: {{ _("porządek obrad") }}, {{ u.groups | sum(attribute="items", start=[]) | length }} {{ _("punktów") }}.{% else %}{{ _("Porządek obrad następnego posiedzenia Sejmu.") }}{% endif %}{% endblock %}
+{% block content %}
+{{ crumbs(root, [(root ~ "posiedzenia.html", _("Posiedzenia"))], _("Nadchodzące posiedzenie")) }}
+{% if u %}
+{% set items = u.groups | sum(attribute="items", start=[]) %}
+<h1>{% if u.under_way %}{{ _("Trwające posiedzenie") }}{% else %}{{ _("Nadchodzące posiedzenie") }}{% endif %}: {{ sitting_name(u.number) }}</h1>
+{{ section_nav("sittings", "nadchodzace-posiedzenie.html") }}
+<p class="tagline">{{ when(u.dates) }} · {{ u.dates | length }} {{ _("dni obrad") }}</p>
+{% if timetable_days %}<p><a class="btn" href="{{ root }}harmonogram-obrad.html">{{ _("Harmonogram obrad: planowane godziny punktów") }} →</a></p>{% endif %}
+{{ live_box() }}
+{% if u.under_way %}
+{% set built = sittings.get(u.number) %}
+{{ new_votes(u.number, built[-1].votingNumber if built else 0, u.dates) }}
+{% if built %}<p><a href="{{ root }}posiedzenie/{{ u.number }}.html">{{ _("Wszystkie głosowania na tym posiedzeniu") }} ({{ built | length }}+) →</a></p>{% endif %}
+{% endif %}
+<div class="grid">
+  <div class="card stat"><b>{{ u.groups[0]["items"] | length }}</b>{{ _("punktów w porządku obrad") }}</div>
+  {% if u.groups | length > 1 %}<div class="card stat"><b>{{ items | length - u.groups[0]["items"] | length }}</b>{{ _("punktów, które mogą zostać dodane") }}</div>{% endif %}
+  <div class="card stat"><b>{{ items | selectattr("kind", "equalto", "Pierwsze czytanie") | list | length }}</b>{{ _("pierwszych czytań projektów") }}</div>
+  <div class="card stat"><b>{{ items | selectattr("eu") | list | length }}</b>{{ _("projektów wykonujących prawo UE") }}</div>
+</div>
+<p class="muted">{{ _("Porządek obrad może się jeszcze zmienić; kolejność punktów ustala Marszałek Sejmu tuż przed posiedzeniem.") }}</p>
+
+{% for g in u.groups %}
+<h2{% if g.heading %} lang="pl"{% endif %}>{% if g.heading %}{{ g.heading }}{% else %}{{ _("Porządek obrad") }}{% endif %}</h2>
+<ol class="agenda" lang="pl"{% if g.start %} start="{{ g.start }}"{% endif %}>
+  {% for item in g["items"] %}
+  <li value="{{ item.n }}" id="punkt-{{ item.n }}">
+    <div><strong>{{ item.kind }}</strong> {{ item.rest }}{% if item.eu %} <span class="eu" title="{{ _('Projekt mający na celu wykonanie prawa Unii Europejskiej') }}">UE</span>{% endif %}</div>
+    {% for note in item.notes %}
+    <p class="notes">{% for text, mp in note %}{% if mp %}<a href="{{ root }}posel/{{ mp }}.html">{{ text }}</a>{% else %}{{ text }}{% endif %}{% endfor %}</p>
+    {% endfor %}
+    {% if item.prints or item.bill %}
+    <p class="links" lang="{{ lang }}">
+      {% if item.prints %}<span>{{ _("Druki") }}: {% for p in item.prints %}{{ print_link(p, root, printed) }}{{ ", " if not loop.last }}{% endfor %}</span>{% endif %}
+      {% if item.bill %}<a href="{{ root }}ustawa/{{ item.bill }}.html">{{ _("Przebieg prac nad projektem") }} →</a>{% endif %}
+    </p>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% endfor %}
+{% if u.note %}<p class="note" lang="pl">{{ u.note }}</p>{% endif %}
+{% else %}
+<h1>{{ _("Nadchodzące posiedzenie") }}</h1>
+{{ section_nav("sittings", "nadchodzace-posiedzenie.html") }}
+<p>{{ _("Porządek obrad następnego posiedzenia nie został jeszcze opublikowany. Sejm ogłasza go zwykle około tygodnia przed posiedzeniem.") }}</p>
+{% endif %}
+
+{% if planned %}
+<h2>{{ _("Kolejne planowane posiedzenia") }}</h2>
+<ul class="planned">
+  {% for p in planned[:8] %}<li>{{ when(p.dates) }}</li>{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

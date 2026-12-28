@@ -17,6 +17,7 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
+from .analysis import mp_stats
 from .clubs import COALITION, NO_CLUB as NO_CLUB_IDS   # the agreement between coalition and opposition; clubless MPs
 from .votes import surplus
 
@@ -26,10 +27,10 @@ CLOSE = 15           # closest votes listed
 CODES = ("Y", "N", "A")
 
 
-def _period(day):
-    """Half-year of a vote; the term's first weeks (2023) go with the first half of 2024."""
+def _period(day, whole_term=True):
+    """Half-year of a vote; on the term's page its first weeks (2023) go with the first half of 2024."""
     year, month = int(day[:4]), int(day[5:7])
-    if year == 2023:
+    if whole_term and year == 2023:
         return "2024-1"
     return f"{year}-{1 if month <= 6 else 2}"
 
@@ -142,7 +143,35 @@ def _label(key):
     return [f"{'I' if half == '1' else 'II'} poł. {year}", f"{'H1' if half == '1' else 'H2'} {year}"]
 
 
+def club_agreement(votes):
+    """{club: {other: share of the votes in which both had a line and it was the same}}, pairs with 20 such votes or
+    more: build.build_clubs' figure, for some of the votes only."""
+    both, same = Counter(), Counter()
+    for v in votes:
+        lines = {club: c["line"] for club, c in v["clubs"].items() if c["line"] and club not in NO_CLUB_IDS}
+        for a in lines:
+            for b in lines:
+                if a != b:
+                    both[a, b] += 1
+                    same[a, b] += lines[a] == lines[b]
+    out = defaultdict(dict)
+    for (a, b), n in both.items():
+        if n >= 20:
+            out[a][b] = same[a, b] / n
+    return dict(out)
+
+
+def _closest(votes):
+    """The closest votes and the margins over what was needed, of the votes most MPs took part in (not quorum checks
+    or votes nobody cast)."""
+    real = [v for v in votes if v["yes"] + v["no"] >= 100]
+    return {"close": sorted(real, key=lambda v: (abs(surplus(v) + 0.5), v["date"]))[:CLOSE],
+            "margins": sorted(Counter(surplus(v) for v in real).items())}
+
+
 def compute(sittings, mps, club_rows):
+    """The term's figures, and under "years" the same for each calendar year (statystyki/2025.html): the same keys,
+    counted from that year's votes alone, with the clubs of that year instead of today's."""
     names = {mp_id: m.get("firstLastName") or f"#{mp_id}" for mp_id, m in mps.items()}
     votes = sorted((v for vs in sittings.values() for v in vs), key=lambda v: (v["date"], v["votingNumber"]))
     by_period = defaultdict(list)
@@ -153,20 +182,38 @@ def compute(sittings, mps, club_rows):
     # on the term's map an MP sitting now wears their present club
     term["club"] = [mps[mp]["club"] if mps.get(mp, {}).get("active") and mps[mp].get("club") else c
                     for mp, c in zip(term["ids"], term["club"])]
-    panels = []
-    for key in sorted(by_period, key=lambda k: tuple(map(int, k.split("-")))):
-        p = _map(by_period[key], names)
+
+    def fitted(some):
+        """The map of some of the votes, turned to fit the term's."""
+        p = _map(some, names)
         common = [i for i, mp in enumerate(p["ids"]) if mp in term["ids"]]
         ref = np.array([term["xy"][term["ids"].index(p["ids"][i])] for i in common])
         if len(common) >= 3:
             p["xy"] = (p["xy"] - p["xy"][common].mean(axis=0)) @ _rotation(p["xy"][common], ref)
-        p["key"], p["label"] = key, _label(key)
-        p["from"], p["to"] = by_period[key][0]["date"][:10], by_period[key][-1]["date"][:10]
-        p["cohesion"] = _cohesion(by_period[key])
-        panels.append(p)
+        p["from"], p["to"] = some[0]["date"][:10], some[-1]["date"][:10]
+        p["cohesion"] = _cohesion(some)
+        return p
+
+    def half_years(periods):
+        return [{**fitted(periods[key]), "key": key, "label": _label(key)}
+                for key in sorted(periods, key=lambda k: tuple(map(int, k.split("-"))))]
+
+    panels = half_years(by_period)
+    years = {}
+    for year in sorted({v["date"][:4] for v in votes}):
+        mine = [v for v in votes if v["date"][:4] == year]
+        halves = defaultdict(list)
+        for v in mine:
+            halves[_period(v["date"], whole_term=False)].append(v)
+        # a half-year the term's page has whole is the same map
+        same = {p["key"]: p for p in panels if len(by_period[p["key"]]) == len(halves.get(p["key"], []))}
+        rest = {p["key"]: p for p in half_years({k: vs for k, vs in halves.items() if k not in same})}
+        years[year] = {"votes": mine, "map": fitted(mine),
+                       "panels": [same.get(k) or rest[k] for k in sorted(halves)]}
     term["xy"] = term["xy"] - term["xy"].mean(axis=0)
     # one scale for all maps
-    scale = max(float(np.abs(m["xy"]).max()) for m in [term, *panels]) or 1
+    scale = max(float(np.abs(m["xy"]).max()) for m in [term, *panels, *(y["map"] for y in years.values()),
+                                                       *(p for y in years.values() for p in y["panels"])]) or 1
 
     def out(m):
         return {"votes": m["votes"], "between": m["between"],
@@ -174,27 +221,51 @@ def compute(sittings, mps, club_rows):
                         for mp, (x, y), c, n in zip(m["ids"], m["xy"], m["club"], m["names"])],
                 "edges": m["edges"]}
 
-    # the closest votes: margin over what was needed
-    margin = surplus
-    # votes most MPs took part in (not quorum checks or votes nobody cast)
-    real = [v for v in votes if v["yes"] + v["no"] >= 100]
-    close = sorted(real, key=lambda v: (abs(margin(v) + 0.5), v["date"]))[:CLOSE]
-    margins = Counter(margin(v) for v in real)
+    def figures(whole, panels, some):
+        """What the page and its data file take from a map of the whole period and those of its half-years."""
+        return {
+            "json": {"term": {**out(whole), "from": some[0]["date"][:10], "to": some[-1]["date"][:10]},
+                     "panels": [{**out(p), "key": p["key"], "label": p["label"], "from": p["from"], "to": p["to"]} for p in panels]},
+            "panels": [{"key": p["key"], "label": p["label"], "votes": p["votes"], "between": p["between"],
+                        "cohesion": p["cohesion"], "mps": len(p["ids"])} for p in panels],
+            "term_between": whole["between"], **_closest(some)}
+
+    by_year = {}
+    for year, y in years.items():
+        size = Counter()   # a club's most MPs at one vote of the year
+        for v in y["votes"]:
+            for club, b in v["ballots"].items():
+                size[club] = max(size[club], sum(len(ids) for ids in b.values()))
+        whole = y["map"]["cohesion"]
+        by_year[year] = {**figures(y["map"], y["panels"], y["votes"]), "cohesion": whole,
+                         "clubs": sorted(whole, key=lambda c: (-size[c], c)), "agreement": club_agreement(y["votes"]),
+                         # the term's page counts the votes of 2023 in the first half of 2024
+                         "folded": year in ("2023", "2024") and "2023" in years}
 
     clubs_now = [c for c in club_rows if c["current"] and len(c["members"]) >= 3]
     agreement = {c["id"]: {o["club"]: o["rate"] for o in c["agreement"]} for c in clubs_now}
-    return {
-        "json": {"term": {**out(term), "from": votes[0]["date"][:10], "to": votes[-1]["date"][:10]},
-                 "panels": [{**out(p), "key": p["key"], "label": p["label"], "from": p["from"], "to": p["to"]} for p in panels]},
-        "panels": [{"key": p["key"], "label": p["label"], "votes": p["votes"], "between": p["between"],
-                    "cohesion": p["cohesion"], "mps": len(p["ids"])} for p in panels],
-        "term_between": term["between"],
-        "clubs": [c["id"] for c in clubs_now],
-        "agreement": agreement,
-        "close": close,
-        "margins": sorted(margins.items()),
-    }
+    return {**figures(term, panels, votes), "clubs": [c["id"] for c in clubs_now], "agreement": agreement, "years": by_year}
 
+
+def year_rows(sittings, mps, year):
+    """MPs' figures from one year's votes, as page() reads them (build._mp_rows' keys): everyone who could vote that
+    year, in the club they mostly voted in; "seated" marks those in office now, who have a seat on the plan."""
+    mine = {s: [v for v in vs if v["date"][:4] == year] for s, vs in sittings.items()}
+    clubs = defaultdict(Counter)
+    for vs in mine.values():
+        for v in vs:
+            for club, b in v["ballots"].items():
+                for ids in b.values():
+                    for mp in ids:
+                        clubs[mp][club] += 1
+    rows = []
+    for mp, st in mp_stats(mine).items():
+        m, n = mps.get(mp) or {}, len(st["rebellions"])
+        rows.append({"mp": {"id": mp, "firstLastName": m.get("firstLastName") or f"#{mp}", "active": True,
+                            "club": clubs[mp].most_common(1)[0][0], "seated": bool(m.get("active"))},
+                     "eligible": st["eligible"], "cast": st["cast"], "turnout": st["cast"] / st["eligible"],
+                     "rebel_count": n, "rebel_rate": n / st["with_line"] if st["with_line"] else 0})
+    return sorted(rows, key=lambda r: r["mp"]["id"])
 
 
 # ---- the page's answers and charts (templates/stats.html, the new look of December 2026)
@@ -224,10 +295,11 @@ def _step(value, bins):
     return len(bins) - 1
 
 
-def page(vs, mp_rows, club_rows, all_votes):
+def page(vs, mp_rows, club_rows, all_votes, year=None):
     """What the stats page shows besides the maps: its six answers' figures, the clubs' cohesion lines, the
     agreement triangle, the MPs' share of votes by club, the margins' histogram and the voting days. Every
-    figure is counted from the Sejm's votes; nothing is estimated."""
+    figure is counted from the Sejm's votes; nothing is estimated. With `year`: vs is compute()'s for that year and
+    mp_rows are year_rows()."""
     sizes = {c["id"]: len(c["members"]) for c in club_rows}
     order = list(vs["clubs"])   # present clubs of 3+ MPs, largest first (build_clubs' order)
     panels = vs["panels"]
@@ -244,6 +316,12 @@ def page(vs, mp_rows, club_rows, all_votes):
                           "current": c in order})
     last = panels[-1] if panels else None
     last_min = min((last["cohesion"][c] for c in order if c in last["cohesion"]), default=None) if last else None
+    last_label = last["label"] if last else None
+    if year:   # a year's page gives the whole year's figure, its line the half-years
+        whole = vs["cohesion"]
+        for ln in lines:
+            ln["last"] = whole[ln["club"]]
+        last_min, last_label = min(whole.values(), default=None), [f"{year} r.", year]
 
     # agreement: each pair once, clubs largest first
     pairs = {}
@@ -279,7 +357,8 @@ def page(vs, mp_rows, club_rows, all_votes):
                          "rebelled": sum(1 for r in rs if r["rebel_count"]) if lined else None})
     turnouts = [r["turnout"] for r in sitting]
     t_bins = list(zip(TURNOUT_BINS, TURNOUT_BINS[1:]))
-    hall = [[r["mp"]["id"], round(r["turnout"], 4), _step(r["turnout"], t_bins)] for r in sitting]
+    hall = [[r["mp"]["id"], round(r["turnout"], 4), _step(r["turnout"], t_bins)] for r in sitting
+            if r["mp"].get("seated", True)]
     hall_counts = Counter(h[2] for h in hall)
 
     # the margins: votes most MPs took part in, as the histogram counts them
@@ -300,7 +379,7 @@ def page(vs, mp_rows, club_rows, all_votes):
     return {
         "from": all_votes[0]["date"][:10] if all_votes else None, "to": all_votes[-1]["date"][:10] if all_votes else None,
         "votes": len(all_votes), "order": order, "sizes": sizes,
-        "cohesion": {"lo": lo, "lines": lines, "last_min": last_min, "last_label": last["label"] if last else None},
+        "cohesion": {"lo": lo, "lines": lines, "last_min": last_min, "last_label": last_label},
         "agreement": {"bins": a_bins, "triangle": triangle, "pairs": len(known),
                       "min": min(known) if known else None, "max": max(known) if known else None},
         "presence": presence_d,

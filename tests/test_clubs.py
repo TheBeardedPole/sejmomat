@@ -8,11 +8,13 @@ import pytest
 from sejmomat import clubs
 
 
-def test_browser_copies_up_to_date():
-    assert (clubs.STATIC / "clubs.js").read_text(encoding="utf-8") == clubs.js(), \
-        "static/clubs.js is out of date: run python -m sejmomat.clubs"
-    assert clubs.css() in (clubs.STATIC / "style.css").read_text(encoding="utf-8"), \
-        "the club colours in static/style.css are out of date: run python -m sejmomat.clubs"
+@pytest.mark.parametrize("folder", ["", "stary"])   # the site's own, and the previous look's (sejmomat/stary.py)
+def test_browser_copies_up_to_date(folder):
+    static = clubs.STATIC / folder
+    assert (static / "clubs.js").read_text(encoding="utf-8") == clubs.js(), \
+        f"{static}/clubs.js is out of date: run python -m sejmomat.clubs"
+    assert clubs.css() in (static / "style.css").read_text(encoding="utf-8"), \
+        f"the club colours in {static}/style.css are out of date: run python -m sejmomat.clubs"
 
 
 def test_every_colour_in_both_themes():

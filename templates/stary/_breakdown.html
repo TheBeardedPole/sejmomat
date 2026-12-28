@@ -1,0 +1,37 @@
+{# Votes by sitting on MP and club pages: one row of figures per sitting; a
+   click on it loads that sitting's votes (static/breakdown.js). Import
+   "with context". #}
+
+{# The script; once per page, before the table (the styles are in static/style.css). #}
+{% macro assets() %}
+<script src="{{ site_root }}static/stary/breakdown.js?v={{ static_version('stary/breakdown.js') }}" defer></script>
+{% endmacro %}
+
+{# Attributes of the table: whose votes (kind "mp" or "club", id), where the data is, and the script's words. #}
+{% macro attrs(kind, id) -%}
+class="by-sitting" data-kind="{{ kind }}" data-id="{{ id }}" data-root="{{ root }}"
+  data-votes="{{ site_root }}dane/posiedzenia/{s}.json" data-ballots="{{ site_root }}dane/glosy/{s}.json" data-mps="{{ site_root }}dane/poslowie.json"
+  data-labels='{{ {
+    "vote": {"Y": _(VOTE_LABEL["Y"]), "N": _(VOTE_LABEL["N"]), "A": _(VOTE_LABEL["A"]), "X": _(VOTE_LABEL["X"])},
+    "short": {"A": _("wstrz."), "X": _("nie gł.")},
+    "line": {"Y": _(LINE_LABEL["Y"]), "N": _(LINE_LABEL["N"]), "A": _(LINE_LABEL["A"])},
+    "split": _("podzielony"), "all": _("Wszystkie"), "missed": _("Opuszczone"), "rebel": _("Wbrew klubowi"),
+    "allMissed": _("wszystkie opuszczone"), "former": _("były członek"), "nr": _("Nr"), "voting": _("Głosowanie"), "outcome": _("Wynik"),
+    "ballot": _("Głos"), "clubLine": _("Linia klubu"), "mp": _("Poseł"), "votes": _("Głosowania"),
+    "members": _("Posłowie klubu na tym posiedzeniu"), "loading": _("Wczytywanie…"),
+    "failed": _("Nie udało się wczytać głosowań; spróbujemy znowu przy następnym otwarciu wiersza."),
+    "none": _("Brak głosowań.")
+  } | tojson }}'
+{%- endmacro %}
+
+{# The first cell of a sitting's row: its name (the toggle) and dates. The
+   script adds the row that receives the votes when the sitting is opened. #}
+{% macro sitting_cell(s) -%}
+{% set vs = sittings[s] %}
+<td><button type="button" class="club-toggle" aria-expanded="false">{{ sitting_name(s) }}</button> <span class="when">· {{ vs[0].date | date_pl }}{% if vs[-1].date[:10] != vs[0].date[:10] %} – {{ vs[-1].date | date_pl }}{% endif %}</span></td>
+{%- endmacro %}
+
+{# A row's ballots as a bar: for, against, abstained, the rest not cast. #}
+{% macro bar(y, n, a, total) -%}
+<div class="sbar" style="--p1:{{ (y / total * 100) | round(1) }}%;--p2:{{ ((y + n) / total * 100) | round(1) }}%;--p3:{{ ((y + n + a) / total * 100) | round(1) }}%"></div>
+{%- endmacro %}

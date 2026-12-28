@@ -2971,6 +2971,12 @@ body.dembed { margin: 0; padding: 12px 14px; background: var(--surface); }
 .st-pill:hover { border-color: var(--accent); }
 .st-pill[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-bg); color: var(--accent); font-weight: 700; }
 .st-lead { font-size: 1.05rem; }
+/* the filter by year (stats.html, statystyki/2025.html): links, the page's own one filled */
+.stats-years { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.stats-years a { display: inline-flex; align-items: center; min-height: 36px; padding: 2px 14px; border: 1px solid var(--line); border-radius: 99px;
+  background: var(--surface); color: var(--text); font-weight: 400; font-variant-numeric: tabular-nums; text-decoration: none; }
+.stats-years a:hover { border-color: var(--accent); }
+.stats-years a[aria-current="page"] { border-color: var(--accent); background: var(--accent-bg); color: var(--accent); font-weight: 700; }
 /* the six questions */
 .st-questions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 10px; margin: 14px 0 8px;
   padding: 0; list-style: none; }

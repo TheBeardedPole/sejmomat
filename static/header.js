@@ -170,6 +170,18 @@
   drawMine();
   window.addEventListener("sejmomat-my-mps", drawMine);
   window.addEventListener("storage", (e) => { if (e.key === "sejmomat-moi-poslowie") drawMine(); });
+  // The version: the new look, or the previous one kept under stary/ (sejmomat/stary.py). The choice is kept like
+  // the theme; the inline script in <head> then opens every page in it. Here: this page in the other version.
+  const VERSION_KEY = "sejmomat-wyglad";
+  const setVersion = (version, group) => {
+    try {
+      if (version === "stary") localStorage.setItem(VERSION_KEY, version);
+      else localStorage.removeItem(VERSION_KEY);
+    } catch {
+      // as for the theme: the page still opens in the other version
+    }
+    if (version !== group.dataset.look) location.href = group.dataset.other + location.search + location.hash;
+  };
   // pages built before the "Wygląd" menu: the button switches light and dark, as it did
   document.querySelectorAll(".theme-switch").forEach((btn) => {
     if (btn.closest(".look")) return;
@@ -184,7 +196,7 @@
       sync();
     });
   });
-  // the "Wygląd" button opens a small menu: light or dark, and the layout
+  // the "Wygląd" button opens a small menu: light or dark, the version and the layout
   document.querySelectorAll(".look").forEach((look) => {
     const btn = look.querySelector(".theme-switch"), menu = look.querySelector(".look-menu");
     if (!btn || !menu) return;
@@ -205,9 +217,10 @@
     systemDark.addEventListener("change", sync);
     btn.addEventListener("click", () => open(menu.hidden));
     menu.addEventListener("click", (e) => {
-      const pick = e.target.closest("[data-theme-pick], [data-layout-pick]");
+      const pick = e.target.closest("[data-theme-pick], [data-layout-pick], [data-version-pick]");
       if (!pick) return;
       if (pick.dataset.themePick) setTheme(pick.dataset.themePick);
+      else if (pick.dataset.versionPick) setVersion(pick.dataset.versionPick, pick.closest(".look-version"));
       else setLayout(pick.dataset.layoutPick);
       sync();
     });

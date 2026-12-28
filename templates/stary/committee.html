@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% from "_macros.html" import how, club_link %}
+{% from "_macros.html" import club_link, club_names, club_logo %}
+{% from "_macros.html" import crumbs %}
+{% from "_tabs.html" import bar as tab_bar with context %}
+{% from "_committees.html" import assets, meeting with context %}
+{% from "_memberships.html" import motion with context %}
+{% set m_changes = c.changes | rejectattr("1.initial") | list %}
+{% block title %}{{ c.name }}{% endblock %}
+{% block description %}{{ c.name }}: {{ c.members | length }} {{ c.members | length | plural(_("członek"), _("członkowie"), _("członków")) }}, {{ c.held | length }} {{ c.held | length | plural(_("posiedzenie w tej kadencji"), _("posiedzenia w tej kadencji"), _("posiedzeń w tej kadencji")) }}.{% endblock %}
+{% block main_attrs %}{% endblock %}
+{% block content %}
+{{ assets() }}
+{{ crumbs(root, [(root ~ "komisje.html", _("Komisje"))], c.name | truncate(70), "pl") }}
+<h1 lang="pl">{{ c.name }}</h1>
+<p class="muted">{{ _({"stała": N_("Komisja stała"), "nadzwyczajna": N_("Komisja nadzwyczajna"), "śledcza": N_("Komisja śledcza")}[c.type]) }} · {{ c.code }}</p>
+<div class="grid">
+  <div class="card stat"><b><a href="#czlonkowie">{{ c.members | length }}</a></b>{{ _("członków") }}</div>
+  <div class="card stat"><b><a href="#posiedzenia">{{ c.held | length }}</a></b>{{ _("posiedzeń w tej kadencji") }}</div>
+  {% if c.planned %}<div class="card stat"><b><a href="#posiedzenia">{{ c.planned | length }}</a></b>{{ _("zaplanowanych posiedzeń") }}</div>{% endif %}
+  <div class="card stat"><b><a href="#projekty">{{ c.bills | length }}</a></b>{{ _("projektów ustaw i uchwał, nad którymi głosował Sejm") }}</div>
+</div>
+
+{{ tab_bar([("posiedzenia", _("Posiedzenia"), c.held | length + c.planned | length)]
+  + [("czlonkowie", _("Członkowie"), c.members | length)]
+  + ([("zmiany", _("Zmiany w składzie"), m_changes | length)] if m_changes or c.former else [])
+  + ([("projekty", _("Projekty"), c.bills | length)] if c.bills else [])) }}
+<div class="tab-panels">
+
+<section class="tab-panel" id="posiedzenia">
+<h2 class="tab-title">{{ _("Posiedzenia") }}</h2>
+{% if c.planned %}
+<h3>{{ _("Zaplanowane") }}</h3>
+{% for m in c.planned %}{{ meeting(m, c.code) }}{% endfor %}
+<h3>{{ _("Odbyte") }}</h3>
+{% endif %}
+{% if c.held | length > 10 %}<input type="search" class="meeting-search" data-filter=".meeting" placeholder="{{ _('Szukaj w porządku obrad…') }}" aria-label="{{ _('Szukaj w porządku obrad') }}"> <span class="muted" data-filter-count></span>{% endif %}
+<div class="meetings">
+{% for m in c.held %}{{ meeting(m, c.code) }}{% endfor %}
+</div>
+</section>
+
+<section class="tab-panel" id="czlonkowie">
+<h2 class="tab-title">{{ _("Członkowie") }}</h2>
+<div class="table-scroll"><table>
+  <thead><tr><th data-sort="text">{{ _("Poseł") }}</th><th data-sort="text">{{ _("Klub") }}</th><th data-sort="text">{{ _("Funkcja") }}</th><th data-sort="text">{{ _("W komisji od") }}</th></tr></thead>
+  <tbody>
+  {% for r, function in c.members %}
+  <tr>
+    <td data-v="{{ r.mp.firstLastName.split()[-1] }}"><a href="{{ root }}posel/{{ r.mp.id }}.html">{{ r.mp.firstLastName }}</a></td>
+    <td>{{ club_link(r.mp.club, root) }}</td>
+    <td data-v="{{ loop.index }}">{% if function %}<span lang="pl">{{ function }}</span>{% endif %}</td>
+    {% set since = c.joined.get(r.mp.id) %}<td data-v="{{ since or '' }}" style="white-space:nowrap">{% if since %}{{ since | date_pl }}{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+</section>
+
+{% if m_changes or c.former %}
+<section class="tab-panel" id="zmiany">
+<h2 class="tab-title">{{ _("Zmiany w składzie") }}</h2>
+<p>{{ m_changes | length }} {{ m_changes | length | plural(_("uchwała Sejmu zmieniła"), _("uchwały Sejmu zmieniły"), _("uchwał Sejmu zmieniło")) }} {{ _("skład komisji w tej kadencji") }}; {{ c.former | length }} {{ c.former | length | plural(_("były członek"), _("byłych członków"), _("byłych członków")) }}.</p>
+{% for ev, p in m_changes %}{{ motion(ev, c.code) }}{% endfor %}
+{% if c.former %}
+<h3>{{ _("Byli członkowie") }}</h3>
+<div class="table-scroll"><table>
+  <thead><tr><th data-sort="text">{{ _("Poseł") }}</th><th data-sort="text">{{ _("Klub") }}</th><th data-sort="text">{{ _("Od") }}</th><th data-sort="text">{{ _("Do") }}</th></tr></thead>
+  <tbody>
+  {% for r, start, end in c.former %}
+  <tr>
+    <td data-v="{{ r.mp.firstLastName.split()[-1] }}"><a href="{{ root }}posel/{{ r.mp.id }}.html">{{ r.mp.firstLastName }}</a></td>
+    <td>{{ club_link(r.mp.club, root) }}</td>
+    <td data-v="{{ start or '' }}" style="white-space:nowrap">{% if start %}{{ start | date_pl }}{% endif %}</td>
+    <td data-v="{{ end or '9999' }}" style="white-space:nowrap">{% if end %}{{ end | date_pl }}{% else %}<span class="muted">{{ _("bez uchwały") }}</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+<p class="muted">{{ _("„Bez uchwały”: członkostwo skończyło się bez uchwały Sejmu, na przykład gdy poseł został ministrem lub wiceministrem albo wygasł jego mandat.") }} <a href="{{ root }}metodologia.html#komisje">{{ _("Więcej w metodologii") }}</a></p>
+</section>
+{% endif %}
+
+{% if c.bills %}
+<section class="tab-panel" id="projekty">
+<h2 class="tab-title">{{ _("Projekty") }}</h2>
+<p class="muted">{{ _("Projekty ustaw i uchwał, nad którymi głosował Sejm, omawiane na posiedzeniach komisji (według numerów druków w porządku obrad).") }}</p>
+<div class="table-scroll"><table>
+  <thead><tr><th data-sort="text">{{ _("Projekt") }}</th><th class="num" data-sort="num">{{ _("Posiedzenia") }}</th></tr></thead>
+  <tbody>
+  {% for b, n in c.bills %}
+  <tr><td><a href="{{ root }}ustawa/{{ b.root }}.html#komisje" lang="pl">{{ b.title }}</a></td><td class="num" data-v="{{ n }}">{{ n }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+</section>
+{% endif %}
+
+</div>
+{% endblock %}

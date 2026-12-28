@@ -172,6 +172,25 @@ it and where things stand. Keep it free of personal data.
   It uses the site job's checkout, so `sejmomat-site.timer` and `sejmomat-baza.timer` are never on together.
   Tests: `tests/test_baza.py`.
 
+## Two looks (28 December 2026)
+
+- The new look (pull request 70) is the default, at the site's usual addresses. The previous one is kept whole under
+  `stary/` (English: `stary/en/`): `templates/stary/`, `static/stary/`, `sejmomat/stary.py`, rendered by the same
+  `build.run()` from the same context. It shares `static/foto/`, `logos/`, `vendor/`, the favicons, `komunikat.json` and
+  `wsparcie.json`; its scripts, styles and fonts are its own. Only pages it has a template for exist there; elsewhere the
+  switch leads to its home page. It is noindex, out of the sitemap and of Pagefind.
+- The switch: "Wygląd" menu, "Wersja" (Nowa / Poprzednia), localStorage `sejmomat-wyglad` = `stary`. A script at the top
+  of each look's `<head>` moves the reader to the same page in the look they chose (query and #… kept); a link to
+  `stary/` opened by a reader who did not choose it leads to the new look.
+- A change to the data or to a figure must fit both sets of templates (a renamed context key breaks the old ones: the
+  sample build shows it). New features need only the new look. `python -m sejmomat.clubs` writes both looks' files.
+  Tests: `tests/test_stary.py`; `tools/check_pages.js` opens the old pages and tries the switch both ways.
+- **Statistics by year** (`statystyki/2025.html`, in both looks; `stats.compute` "years", `stats.year_rows`, tests
+  `tests/test_stats_years.py`): a page per calendar year, counted from that year's votes alone, with the clubs that voted
+  then (today's clubs only on the term's page); data in `dane/statystyki-<year>.json`, `api/v1/statystyki/<year>/`. The
+  MPs' professions, education and age are only on the term's page. The term's page counts the votes of 2023 in the first
+  half of 2024; the years' pages do not.
+
 ## The new look (December 2026), in Polish
 
 Notes on the frontend made in a fork and merged as the official one. The screens were chosen in `/ux` series;
@@ -181,9 +200,8 @@ Notes on the frontend made in a fork and merged as the official one. The screens
 
 - Tokeny „Błękit” (jasny i ciemny) na górze `static/style.css`; fonty Lato (interfejs, liczby) i Brygada 1918
   (nagłówki, teksty prawne) z `static/fonts/` (licencje OFL obok), `@font-face` w `static/frame.css`.
-- Style Klasyczny i Neon usunięte (pliki, meta w `base.html`, menu „Wygląd”, wybór w oknie grafik).
-  `static/card.js` ma jeszcze martwą gałąź „neon” i jej fonty (ChakraPetch, JetBrainsMono): do sprzątnięcia.
-  Notatki upstreamu niżej o Klasycznym, Neonie i `sejmomat-style` są przez to nieaktualne.
+- Style Klasyczny i Neon są tylko w poprzednim wyglądzie (`stary/`, niżej „Two looks”); nowy ich nie ma. Notatki niżej
+  o Klasycznym, Neonie i `sejmomat-style` dotyczą więc plików w `templates/stary/` i `static/stary/`.
 - Układy: `data-uklad` na `<html>` = `sala` (domyślny) | `dziennik` | `pulpit`, wybór w menu „Wygląd”
   (`static/header.js`, localStorage `sejmomat-uklad`), ustawiany w `<head>` przed rysowaniem strony.
   Regiony w `templates/base.html`: bloki `axis` (oś dziennika, lista pulpitu), `content`, `side` (kolumna sali,

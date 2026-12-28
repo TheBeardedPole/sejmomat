@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "_macros.html" import crumbs %}
+{% block title %}{{ _("Podsumowania dni") }}{% endblock %}
+{% block description %}{{ _("Najważniejsze liczby z każdego dnia głosowań w Sejmie: uchwalone ustawy, przyjęte poprawki i głosy klubów w najbardziej spornym głosowaniu, wprost z danych.") }}{% endblock %}
+{% block content %}
+{{ crumbs(root, [], _("Podsumowania dni")) }}
+<h1>{{ _("Podsumowania dni") }}</h1>
+<p class="tagline">{{ _("Najważniejsze liczby z każdego dnia głosowań w Sejmie: ile ustaw uchwalono, czyje poprawki przeszły i które głosowanie było najbardziej sporne.") }}</p>
+{% for s in summaries %}
+<section class="card day" id="{{ s.day }}">
+  <h2>{{ s.day | date_pl }} · <a href="{{ root }}posiedzenie/{{ s.sitting }}.html">{{ sitting_name(s.sitting) }}</a></h2>
+  <div class="day-body">
+    {% if s.image %}{% set image = site_root ~ CARD_DIR ~ "/" ~ s.day ~ ".png" %}
+    <a href="{{ image }}"><img class="shot" src="{{ image }}" width="{{ s.imageSize[0] }}" height="{{ s.imageSize[1] }}" alt="{{ s.alt }}" lang="pl" loading="lazy"></a>
+    {% endif %}
+    <div>
+      <ul class="facts">
+        <li>{{ _("Głosowania") }} <b>{{ s.votes }}</b></li>
+        <li>{{ _("Uchwalone ustawy") }} <b>{{ s.lawsPassed }}</b></li>
+        {% if s.resolutionsPassed %}<li>{{ _("Podjęte uchwały") }} <b>{{ s.resolutionsPassed }}</b></li>{% endif %}
+        {% if s.billsRejected %}<li>{{ _("Odrzucone projekty") }} <b>{{ s.billsRejected }}</b></li>{% endif %}
+        {% if s.amendmentVotes %}<li>{{ _("Głosowania nad poprawkami") }} <b>{{ s.amendmentVotes }} <span class="muted">({{ _("w tym przyjęte") }}: {{ s.amendmentVotesAdopted }})</span></b></li>{% endif %}
+        {% if s.againstCommitteeRecommendation %}<li>{{ _("Rozstrzygnięcia wbrew rekomendacji komisji") }} <b>{{ s.againstCommitteeRecommendation }}</b></li>{% endif %}
+      </ul>
+      {% set m = s.mostContestedLaw %}
+      {% if m %}
+      <h3>{{ _("Najbardziej sporne głosowanie nad ustawą") }}</h3>
+      <div class="contested">
+        <p><a href="{{ vote_url(m, root) }}" lang="pl">{{ m.title }}</a></p>
+        <p><span class="v-Y">{{ m.yes }} {{ _("za") }}</span> · <span class="v-N">{{ m.no }} {{ _("przeciw") }}</span> · <span class="v-A">{{ m.abstain }} {{ _("wstrz.") }}</span></p>
+        {% if m.lines.Y %}<p class="muted">{{ _("Za") }}: {{ m.lines.Y | join(", ") }}</p>{% endif %}
+        {% if m.lines.N %}<p class="muted">{{ _("Przeciw") }}: {{ m.lines.N | join(", ") }}</p>{% endif %}
+      </div>
+      {% endif %}
+      {% set props = s.amendmentProposers | selectattr("adopted") | list %}
+      {% if props %}
+      <h3>{{ _("Czyje poprawki przeszły?") }} <span class="muted">({{ _("przyjęte / głosowane") }})</span></h3>
+      <table class="proposers"><tbody>
+        {% for x in props %}<tr><td>{% if x.proposer in by_proposer %}<a href="{{ root }}poprawki/{{ club_slug(x.proposer) }}.html">{{ x.proposer | who }}</a>{% else %}{{ x.proposer | who }}{% endif %}</td><td class="num">{{ x.adopted }} / {{ x.voted }}</td></tr>{% endfor %}
+      </tbody></table>
+      {% endif %}
+      <p class="day-actions">
+        <a href="{{ root }}posiedzenie/{{ s.sitting }}.html">{{ _("Wszystkie głosowania tego dnia") }} →</a>
+        <button type="button" data-share="{{ s.day }}"{% if s.image %} data-image="{{ image }}"{% endif %}>{{ _("Udostępnij") }}</button>
+        {% if s.image %}<a href="{{ image }}" download="sejmomat-{{ s.day }}.png">{{ _("Pobierz grafikę") }}</a>{% endif %}
+      </p>
+    </div>
+  </div>
+</section>
+{% endfor %}
+<script>
+  (() => {
+    const copied = {{ _("Skopiowano link") | tojson }};
+    const title = document.title;
+    // Share a day: the system's share sheet with the image where it takes
+    // files (phones, mostly), otherwise with the link only; where there is
+    // no share sheet, the link is copied.
+    document.addEventListener("click", async (e) => {
+      const button = e.target.closest("[data-share]");
+      if (!button) return;
+      const url = new URL(`#${button.dataset.share}`, location.href).href;
+      if (navigator.share) {
+        let files;
+        try {
+          if (button.dataset.image) {
+            const blob = await (await fetch(button.dataset.image)).blob();
+            const file = new File([blob], `sejmomat-${button.dataset.share}.png`, { type: "image/png" });
+            if (navigator.canShare?.({ files: [file] })) files = [file];
+          }
+        } catch { /* share without the image */ }
+        navigator.share({ title, url, ...(files && { files }) }).catch(() => {});
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        const label = button.textContent;
+        button.textContent = copied;
+        setTimeout(() => { button.textContent = label; }, 2000);
+      } catch { location.hash = button.dataset.share; }
+    });
+  })();
+</script>
+{% endblock %}

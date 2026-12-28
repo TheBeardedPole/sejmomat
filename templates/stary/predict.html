@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import how, crumbs %}
+{% from "_section_nav.html" import section_nav with context %}
+{# Predict a vote (static/predict.js, static/chamber.js): a bill from the upcoming sitting's agenda, each club, faction
+   or MP set on the seating plan; kept in the reader's browser and shared by link, nothing sent. Once the Sejm votes,
+   the prediction is set against the result (predict.results, from the build). #}
+{% block title %}{{ _("Przewiduj głosowanie") }}{% endblock %}
+{% block description %}{{ _("Przewidź, jak zagłosuje Sejm: ustaw kluby, frakcje i posłów na planie sali, sprawdź wynik i porównaj go z prawdziwym głosowaniem.") }}{% endblock %}
+{% block content %}
+{{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))], _("Przewiduj głosowanie")) }}
+<h1>{{ _("Przewiduj głosowanie") }}</h1>
+{{ section_nav("bills", "przewiduj.html") }}
+<p>{{ _("Wybierz ustawę z porządku najbliższego posiedzenia i ustaw, jak zagłosują kluby, frakcje i posłowie. Wynik liczy się na bieżąco. Po głosowaniu w Sejmie zobaczysz, ile miejsc udało Ci się trafić.") }}</p>
+{% call how(_("Jak to działa?")) %}
+<ol>
+  <li>{{ _("Wybierz ustawę. Większość potrzebną do przyjęcia ustawiamy według rodzaju głosowania (zwykła albo trzy piąte przy wecie); możesz ją zmienić.") }}</li>
+  <li>{{ _("Nad planem sali zaznacz klub albo frakcję i ustaw jej głos jednym przyciskiem. Pojedynczego posła zmienisz, klikając jego miejsce.") }}</li>
+  <li>{{ _("Miejsca bez typu są obramowane. Wynik liczy tylko ustawione głosy.") }}</li>
+  <li>{{ _("Gdy Sejm zagłosuje, pod wynikiem pojawi się porównanie: wynik prawdziwy i liczba trafionych miejsc.") }}</li>
+</ol>
+{% endcall %}
+<p class="muted">{{ _("Typ zapisuje się w Twojej przeglądarce (nic nie wysyłamy). Link „Udostępnij” zawiera cały typ, więc możesz go wysłać znajomym.") }}</p>
+{% if predict["items"] %}
+<div id="pred" data-site="{{ site_root }}" data-root="{{ root }}" data-clubs='{{ absences.clubNames | tojson }}'
+  data-factions='{{ absences.simFactions | tojson }}'
+  data-labels='{{ {"Y": _("za"), "N": _("przeciw"), "A": _("wstrz."), "X": _("nie gł."), "?": _("bez typu"),
+     "passed": _("przyjęta"), "failed": _("odrzucona"), "unset": _("bez typu"), "pickGroup": _("Zaznacz klub albo frakcję"),
+     "faction": _("frakcja"), "indep": _("niezrzeszeni"), "clear": _("wyczyść"), "close": _("Zamknij"), "sizes": {"label": _("Plan sali:"), "S": _("mały"), "M": _("średni"), "L": _("duży")}, "reset": _("bez typu"),
+     "share": _("Udostępnij"), "copied": _("Link skopiowany"), "resetAll": _("Zacznij od nowa"), "coalition": _("Koalicja za, opozycja przeciw"),
+     "allYes": _("Wszyscy za"), "chamberHint": _("Każde miejsce na planie ustawia głos swojego posła."), "rule": _("Większość:"),
+     "need": _("do przyjęcia potrzeba"), "votesShort": _("głosów"), "voteForms": [_("głos"), _("głosy"), _("głosów")], "summary": _("O czym jest projekt (streszczenie AI)"),
+     "actual": _("Prawdziwy wynik"), "hit": _("Trafione miejsca"), "of": _("z"), "showActual": _("Pokaż prawdziwe głosy"), "showMine": _("Pokaż mój typ"),
+     "rightResult": _("Wynik trafiony"), "wrongResult": _("Wynik nietrafiony"), "fromLink": _("Typ z linku. Zmień coś, żeby zapisać go jako swój."),
+     "rules": {"SIMPLE_MAJORITY": _("zwykła"), "ABSOLUTE_MAJORITY": _("bezwzględna"), "THREE_FIFTHS": _("trzy piąte (weto)")},
+     "point": _("pkt"), "print": _("druk"), "sitting": _("posiedzenie"), "doneTag": _("po głosowaniach"), "nextTag": _("najbliższe")} | tojson }}'>
+  <div class="pred-pick">
+    <label>{{ _("Ustawa") }} <select id="pred-item"></select></label>
+    <label>{{ _("Większość:") }} <select id="pred-rule"></select></label>
+  </div>
+  <div id="pred-out"><p class="muted">{{ _("Wczytuję plan sali…") }}</p></div>
+</div>
+<script type="application/json" id="pred-data">{{ predict | tojson }}</script>
+<script src="{{ site_root }}static/stary/hall.js?v={{ static_version('stary/hall.js') }}" data-term="{{ TERM }}" defer></script>
+<script src="{{ site_root }}static/stary/chamber.js?v={{ static_version('stary/chamber.js') }}" defer></script>
+<script src="{{ site_root }}static/stary/predict.js?v={{ static_version('stary/predict.js') }}" defer></script>
+{% else %}
+<p class="muted">{{ _("Porządek najbliższego posiedzenia nie jest jeszcze znany. Zajrzyj, gdy Sejm go opublikuje.") }}</p>
+{% endif %}
+{% endblock %}

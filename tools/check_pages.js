@@ -11,6 +11,7 @@
 // page and an MP's page again in each layout (Dziennik, Pulpit: static/frame.css) and in the dark theme. The site is served here; requests
 // to other hosts are cut off (as with the Sejm's API or YouTube down), and /srv/ (PHP on the host) answers 404:
 // a page must cope with both. So does pagefind/, the search index update.yml makes after the build. Run by .github/workflows/tests.yml after its build.
+// Then the previous look and the switch to and from it (stary/, sejmomat/stary.py).
 // Then a share link of each kind (static/links.js), made from the built site's own data, opened as a reader would: the
 // page must show what the link holds and keep nothing of it in the reader's storage.
 "use strict";
@@ -69,7 +70,7 @@ function pages() {
   for (const f of html(".")) list.push({ url: f });
   for (const d of fs.readdirSync(SITE).sort()) {
     const dir = path.join(SITE, d);
-    if (!fs.statSync(dir).isDirectory() || ["en", "static", "dane", "api", "srv", "pagefind"].includes(d)) continue;
+    if (!fs.statSync(dir).isDirectory() || ["en", "static", "dane", "api", "srv", "pagefind", "stary"].includes(d)) continue;
     const files = html(d);
     if (d === "sejmdle") files.forEach((f) => list.push({ url: `${d}/${f}` }));   // each game is its own page
     else if (files.length) list.push({ url: `${d}/${files[0]}` });
@@ -80,7 +81,34 @@ function pages() {
     for (const layout of ["dziennik", "pulpit"]) list.push({ url, storage: { "sejmomat-uklad": layout }, label: layout });
     list.push({ url, storage: { "sejmomat-theme": "dark" }, label: "dark" });
   }
-  return list.concat(linkPages());
+  return list.concat(linkPages(), oldLook());
+}
+
+// The previous look (stary/, sejmomat/stary.py): a page of every kind as a reader who chose it sees it, and the
+// switch: the choice opens an address in the look chosen, query and #… kept, and the "Wygląd" menu changes it.
+function oldLook() {
+  const list = [], storage = { "sejmomat-wyglad": "stary" };
+  const html = (dir) => fs.readdirSync(path.join(SITE, dir)).filter((f) => f.endsWith(".html"))
+    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+  const at = (/** @type {string} */ want) => {
+    const got = location.pathname + location.search + location.hash;
+    return got === want ? "" : `opened ${got}, should be ${want}`;
+  };
+  const urls = html("stary").map((f) => `stary/${f}`);
+  for (const d of fs.readdirSync(path.join(SITE, "stary"))) {
+    if (d === "en" || !fs.statSync(path.join(SITE, "stary", d)).isDirectory()) continue;
+    const first = html(`stary/${d}`)[0];
+    if (first) urls.push(`stary/${d}/${first}`);
+  }
+  urls.push("stary/en/index.html", "stary/en/statystyki/2025.html");
+  for (const url of urls) list.push({ url, storage, label: "previous look", want: `/${url}`, check: at });
+  for (const style of ["klasyczny", "neon"]) list.push({ url: "stary/index.html", storage: { ...storage, "sejmomat-style": style }, label: style });
+  list.push({ url: "poslowie.html?klub=KO#x", storage, label: "chose the previous look", want: "/stary/poslowie.html?klub=KO#x", check: at });
+  list.push({ url: "en/statystyki/2025.html", storage, label: "chose the previous look", want: "/stary/en/statystyki/2025.html", check: at });
+  list.push({ url: "stary/poslowie.html?klub=KO#x", label: "a link to the previous look", want: "/poslowie.html?klub=KO#x", check: at });
+  list.push({ url: "statystyki/2025.html", label: "switch to the previous look", click: '[data-version-pick="stary"]', want: "/stary/statystyki/2025.html", check: at });
+  list.push({ url: "stary/statystyki/2025.html", once: storage, label: "switch to the new look", click: '[data-version-pick="nowy"]', want: "/statystyki/2025.html", check: at });
+  return list;
 }
 
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(SITE, f), "utf8"));
@@ -149,7 +177,9 @@ function linkPages() {
 }
 
 async function visit(browser, origin, page) {
-  const tab = await browser.newPage();
+  // a context of its own: what one page keeps in the reader's storage does not reach those open beside it
+  const context = await browser.createBrowserContext();
+  const tab = await context.newPage();
   const errors = [];
   await tab.setRequestInterception(true);
   tab.on("request", (r) => (r.url().startsWith(origin) || r.url().startsWith("data:") || r.url().startsWith("blob:")
@@ -166,8 +196,17 @@ async function visit(browser, origin, page) {
     await tab.evaluateOnNewDocument((s) => { for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); }, page.storage);
   }
   try {
+    if (page.once) {   // storage a reader left with, which the page may then change
+      await tab.goto(`${origin}/robots.txt`);
+      await tab.evaluate((s) => { for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); }, page.once);
+    }
     await tab.goto(`${origin}/${page.url}`, { waitUntil: "load", timeout: 30000 });
     await new Promise((ok) => setTimeout(ok, WAIT));
+    if (page.click) {
+      await tab.click(".theme-switch");
+      await tab.click(page.click);
+      await new Promise((ok) => setTimeout(ok, WAIT));
+    }
     // a page that loads a large file (Kompas) may draw later: asked again for up to LINK_WAIT
     for (let waited = 0, wrong; page.check; waited += 250) {
       wrong = await tab.evaluate(page.check, page.want);
@@ -178,7 +217,7 @@ async function visit(browser, origin, page) {
   } catch (e) {
     errors.push(`did not load: ${e.message}`);
   }
-  await tab.close();
+  await context.close();
   // a 404 is also logged as "Failed to load resource": keep the line with the address
   return errors.filter((e) => !/^console: Failed to load resource: the server responded with a status of 404/.test(e));
 }

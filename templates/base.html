@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{#- a reader who chose the previous look ("Wygląd" menu) gets this page in it, if it has the page (sejmomat/stary.py) #}
+{% if in_old_look %}<script>try{if(localStorage.getItem("sejmomat-wyglad")==="stary")location.replace({{ old_look | tojson }}+location.search+location.hash)}catch(e){}</script>{% endif %}
+
 {% set page_title %}{% block title %}{{ _("Głosowania w Sejmie: pokazane jak należy.") }}{% endblock %}{% endset %}
 {% set page_desc %}{% filter striptags | trim | truncate(300) %}{% block description %}{{ _("Każde głosowanie w Sejmie powiązane z poprawką, której dotyczy: pełna treść, zgłaszający, rekomendacja komisji i wynik w podziale na kluby.") }}{% endblock %}{% endfilter %}{% endset %}
 <title>{{ page_title | trim }} · Sejmomat</title>

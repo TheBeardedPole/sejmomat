@@ -1,0 +1,170 @@
+/* The site's header (templates/_header.html): logo, sections with their submenus,
+   search, language and theme, and the Menu fold on narrow screens (static/header.js).
+   Loaded by every page of the site and by Sejmdle (games/sejmdle), which has its own
+   stylesheet otherwise: so the rules here stay inside .top and carry what they need. */
+.top, .top * { box-sizing: border-box; }
+.top { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+/* the header runs the full width of the window (the page under it keeps its own measure) */
+.top .wrap { max-width: none; margin: 0; padding-left: clamp(16px, 2.5vw, 40px); padding-right: clamp(16px, 2.5vw, 40px); }
+.top a { color: var(--accent); text-decoration: none; }
+.top a:hover { text-decoration: underline; }
+.top nav { display: flex; flex-wrap: wrap; }
+.top nav a { color: var(--muted); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+/* The header stays at the top while the page scrolls, at every width (long bill and vote
+   pages keep search, the sections and the menu at hand); links to a place on the page stop
+   below it. On phones it is two rows (search under the logo). */
+.top { position: sticky; top: 0; z-index: 20; }
+html { scroll-padding-top: 92px; }
+@media (max-width: 640px) { html { scroll-padding-top: 124px; } }
+@media print { .top { position: static; } }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; min-height: 72px; padding-top: 12px; padding-bottom: 12px; }
+.brand { display: block; line-height: 0; }
+.brand { flex: none; margin-right: 8px; }
+.brand .logo { display: block; height: 34px; aspect-ratio: 1267 / 190; background: var(--accent);
+  -webkit-mask: url(logo.svg) center / contain no-repeat; mask: url(logo.svg) center / contain no-repeat; }
+.top .tools { display: flex; align-items: center; gap: 12px; flex: none; white-space: nowrap; }
+.theme-switch { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line);
+  border-radius: 99px; background: var(--bg); color: var(--muted); cursor: pointer; }
+.theme-switch:hover { color: var(--text); }
+.theme-switch svg { width: 18px; height: 18px; }
+/* show the moon in light mode (switch to dark) and the sun in dark mode */
+.theme-switch .sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-switch .sun { display: block; }
+  :root:not([data-theme="light"]) .theme-switch .moon { display: none; }
+}
+:root[data-theme="dark"] .theme-switch .sun { display: block; }
+:root[data-theme="dark"] .theme-switch .moon { display: none; }
+/* the "Wygląd" menu under the theme button (static/header.js): light or dark, and the style */
+.look { position: relative; }
+.look-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; min-width: 220px; padding: 12px 14px 14px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text);
+  box-shadow: 0 12px 32px rgb(0 0 0 / .18); white-space: normal; }
+.look-menu[hidden] { display: none; }
+.look-h { margin: 0 0 6px; font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.look-style, .look-version { margin-top: 12px; }
+.look-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.look-opts button { min-height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
+  color: var(--text); font: inherit; font-size: .9rem; cursor: pointer; }
+.look-opts button:hover { border-color: var(--accent); }
+.look-opts button[aria-checked="true"] { border-color: var(--accent); background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+/* the header: one compact row (logo, sections, search, language and theme); below
+   1600px the sections fold behind the "Menu" button (static/header.js), and without
+   scripts they simply wrap */
+.top nav { font-size: 1rem; gap: 2px 18px; }
+.top nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
+/* sections with their pages folded under them (templates/_header.html, static/header.js): a
+   dropdown on hover or with the ▾ button from 1600px; below, listed open in the menu */
+.nav-list { display: flex; flex-wrap: wrap; align-items: stretch; gap: 2px 18px; margin: 0; padding: 0; list-style: none; }
+/* every section the same box, its label centred in it, ▾ or not, so the labels line up in every browser */
+.nav-item { position: relative; display: flex; align-items: center; gap: 0; height: 32px; }
+.nav-item > a { display: flex; align-items: center; height: 100%; line-height: 1; }
+.nav-item.current > a { color: var(--text); font-weight: 600; }
+/* "Beta" after a section still being tried out (Fantasy) */
+.nav-beta { margin-left: 6px; padding: 1px 6px; border-radius: 99px; background: var(--accent-bg, color-mix(in srgb, var(--accent) 12%, transparent));
+  color: var(--accent); font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.5; }
+/* the ▾ hugs its label, so the gap after it looks like the gap after any other section */
+.sub-toggle { display: inline-grid; place-items: center; width: 16px; height: 24px; padding: 0; margin: 0 -2px 0 2px; border: 0; border-radius: 4px;
+  background: none; color: var(--muted); cursor: pointer; }
+.sub-toggle svg { width: 13px; height: 13px; transition: transform .15s; }
+.sub-toggle:hover { color: var(--text); }
+.nav-item.open > .sub-toggle svg { transform: rotate(180deg); }
+.sub { display: none; position: absolute; top: calc(100% + 12px); left: -12px; z-index: 30; min-width: 15rem; margin: 0; padding: 6px;
+  list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--float-shadow, 0 6px 24px rgb(0 0 0 / .2)); }
+.sub::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }   /* the gap the pointer crosses */
+.sub a { display: block; padding: 8px 12px; border-radius: 6px; color: var(--text); white-space: nowrap; }
+.sub a:hover { background: var(--bg); text-decoration: none; }
+.sub a[aria-current="page"] { font-weight: 600; color: var(--accent); }
+.nav-item.open > .sub { display: block; }
+@media (hover: hover) and (min-width: 1600px) { .nav-item:hover > .sub { display: block; } }
+@media (prefers-reduced-motion: reduce) { .sub-toggle svg { transition: none; } }
+/* Sejmdle: the daily games, set apart from the sections */
+.nav-game { display: inline-flex; align-items: center; gap: 7px; flex: none; height: 38px; padding: 0 16px 0 14px; border-radius: 99px;
+  background: var(--accent); color: var(--on-accent, var(--on-fill, #fff)) !important; font-size: .95rem; font-weight: 700; white-space: nowrap; }
+.nav-game:hover { text-decoration: none; filter: brightness(1.08); }
+.nav-game svg { width: 14px; height: 14px; fill: currentColor; }
+.nav-lang, .nav-phone { display: none !important; }
+/* "Grafiki": images to share, a pill like Sejmdle's, in the accent's light tint so the two
+   read as a pair without competing */
+.nav-share { display: inline-flex; align-items: center; gap: 7px; flex: none; height: 38px; padding: 0 16px 0 14px; border-radius: 99px;
+  border: 1px solid var(--accent); background: var(--accent-bg, color-mix(in srgb, var(--accent) 12%, transparent)); color: var(--accent) !important;
+  font: inherit; font-size: .95rem; font-weight: 700; white-space: nowrap; cursor: pointer; text-decoration: none; }
+.nav-share:hover { text-decoration: none; background: color-mix(in srgb, var(--accent) 20%, transparent); }
+.nav-share svg { width: 16px; height: 16px; }
+.nav-menu-btn { font: inherit; padding: 10px 2px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--muted); text-align: left; cursor: pointer; width: 100%; }
+.top nav { align-items: center; }
+.site-search { flex: 0 1 300px; min-width: 150px; margin-left: auto; }
+/* below 1600px the sections are behind Menu, and search takes their room */
+@media (max-width: 1599px) and (min-width: 641px) { .site-search { flex: 1 1 360px; max-width: 520px; } }
+@media (min-width: 1600px) { .top .wrap { flex-wrap: nowrap; } .top nav, .top .nav-list { flex-wrap: nowrap; white-space: nowrap; } }
+.site-search input { width: 100%; height: 38px; font: inherit; font-size: .95rem; padding: 0 14px 0 36px; border: 1px solid var(--line); border-radius: 99px;
+  color: var(--text); background: var(--bg) no-repeat 13px 50% / 15px; appearance: none; transition: border-color .15s, box-shadow .15s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8a8f' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E"); }
+.site-search input::placeholder { color: var(--muted); }
+.site-search input:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.site-search input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+.site-search input::-webkit-search-cancel-button { cursor: pointer; }
+.nav-toggle { display: none; align-items: center; gap: 6px; font: inherit; font-size: .9rem; font-weight: 600; min-height: 38px; padding: 4px 12px;
+  border: 1px solid var(--line); border-radius: 99px; background: var(--bg); color: var(--text); cursor: pointer; }
+.nav-toggle svg { width: 18px; height: 18px; }
+/* Below 1600px the sections are in a drawer that slides in from the right over the page
+   (static/header.js), the page dimmed and held still behind it; each section's pages fold
+   under its ▾, all folded when the drawer opens. */
+.nav-close, .nav-backdrop { display: none; }
+@media (max-width: 1599px) {
+  .js .nav-toggle { display: inline-flex; }
+  .js .top nav { position: fixed; top: 0; right: 0; bottom: 0; z-index: 41; display: flex; flex-direction: column; align-items: stretch; gap: 0;
+    width: min(340px, 86vw); padding: 12px 20px 24px; overflow-y: auto; overscroll-behavior: contain; font-size: 1rem;
+    background: var(--surface); border-left: 1px solid var(--line); box-shadow: -12px 0 32px rgb(0 0 0 / .18);
+    transform: translateX(100%); visibility: hidden; transition: transform .22s ease, visibility 0s linear .22s; }
+  .js .top.nav-open nav { transform: none; visibility: visible; transition: transform .22s ease; }
+  .js .nav-backdrop { display: block; position: fixed; inset: 0; z-index: 40; background: rgb(10 14 24 / .45);
+    opacity: 0; visibility: hidden; transition: opacity .22s ease, visibility 0s linear .22s; }
+  .js .top.nav-open .nav-backdrop { opacity: 1; visibility: visible; transition: opacity .22s ease; }
+  .js .nav-close { display: inline-grid; place-items: center; align-self: flex-end; flex: none; width: 40px; height: 40px; margin: 0 -8px 4px 0; padding: 0;
+    border: 0; border-radius: 99px; background: none; color: var(--text); cursor: pointer; }
+  .js .nav-close:hover { background: var(--bg); }
+  .js .nav-close svg { width: 20px; height: 20px; }
+  .js .top nav a { padding: 12px 2px; color: var(--text); }
+  /* the menu: every section on a line of its own, its pages folded under it */
+  .js .top .nav-list { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; }
+  .js .top .nav-item { flex-wrap: wrap; align-items: center; height: auto; border-bottom: 1px solid var(--line); }
+  .js .top .nav-item > a { flex: 1; height: auto; line-height: inherit; }
+  .js .top .sub-toggle { width: 44px; height: 44px; margin: 0 -10px 0 0; }
+  .js .top .sub-toggle svg { width: 16px; height: 16px; }
+  .js .top .sub { display: none; position: static; flex-basis: 100%; min-width: 0; padding: 0 0 6px 14px; border: 0; border-radius: 0; box-shadow: none; background: none; }
+  .js .top .nav-item.open > .sub { display: block; }
+  .js .top .sub::before { display: none; }
+  .js .top .sub a { padding: 10px 2px; border-radius: 0; color: var(--muted); }
+  .js .top .sub a[aria-current="page"] { color: var(--accent); }
+  .js .nav-menu-btn { padding: 12px 2px; border: 0; color: var(--text); }
+}
+html.nav-locked { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .js .top nav, .js .nav-backdrop { transition: none !important; } }
+@media (max-width: 640px) {
+  .site-search { order: 9; flex: 1 1 100%; margin-left: 0; }
+  /* icon only, so logo, language, theme and menu share one line; the word stays for screen readers */
+  .nav-toggle { padding: 4px 9px; }
+  .nav-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* Search is a field that is always there, between the sections and Sejmdle; on phones
+   it takes a row of its own under the logo. */
+/* Phones: logo, Grafiki, theme and Menu in one row, search under them; Sejmdle and the
+   language switch are in the menu, and on the narrowest screens Grafiki is its icon (its
+   name stays for screen readers) */
+@media (max-width: 640px) {
+  .top .wrap { gap: 10px 8px; min-height: 0; }
+  .brand { margin-right: 0; }
+  .brand .logo { height: 21px; }
+  .js .top .lang { display: none; }
+  .js .top .nav-lang, .js .top .nav-phone { display: flex !important; }
+  .js .nav-game { display: none; }
+  .js .nav-share { margin-left: auto; padding: 0 12px 0 10px; font-size: .85rem; }
+}
+@media (max-width: 380px) {
+  .js .nav-share { width: 38px; padding: 0; justify-content: center; }
+  .js .nav-share-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

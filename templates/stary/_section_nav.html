@@ -1,0 +1,21 @@
+{# The pages of a section that the header folds into a submenu (templates/base.html),
+   as a row of links on each of them, so that none is reachable only through the menu.
+   group: "sittings", "mps", "committees" or "bills"; here: the page's own link. #}
+{% macro section_nav(group, here) -%}
+{%- set groups = {
+  "sittings": [("posiedzenia.html", _("Wszystkie posiedzenia")), ("ostatnie-posiedzenie.html", _("Ostatnie posiedzenie")),
+               ("nadchodzace-posiedzenie.html", _("Nadchodzące posiedzenie")), ("harmonogram-obrad.html", _("Harmonogram obrad")),
+               ("transmisje.html", _("Harmonogram transmisji"))],
+  "mps": [("poslowie.html", _("Wszyscy posłowie")), ("kluby.html", _("Kluby")), ("okregi.html", _("Okręgi wyborcze")), ("interpelacje.html", _("Interpelacje")),
+          ("poslowie-dla-ciebie.html", _("Posłowie, którzy mogą Cię zainteresować")), ("tierlista.html", _("Tier lista posłów")), ("kompas.html", _("Kompas sejmowy"))],
+  "committees": [("komisje.html", _("Wszystkie komisje")), ("komisje-zmiany.html", _("Zmiany w składach"))],
+  "bills": [("ustawy.html", _("Wszystkie ustawy")), ("tematy.html", _("Tematy")), ("zamrazarka.html", _("Zamrażarka")), ("weta.html", _("Weta Prezydenta")), ("ai/index.html", _("Streszczenia AI")),
+            ("poprawki-oczekujace.html", _("Poprawki czekające na głosowanie")), ("statystyki.html", _("Statystyki głosowań")),
+            ("gdyby-wszyscy-byli.html", _("Co gdyby?")), ("przewiduj.html", _("Przewiduj głosowanie"))],
+} %}
+<nav class="subnav" aria-label="{{ _("W tej sekcji") }}">
+  {%- for href, label in groups[group] %}
+  <a href="{{ root }}{{ href }}"{% if href == here %} class="current" aria-current="page"{% endif %}>{{ label }}</a>
+  {%- endfor %}
+</nav>
+{%- endmacro %}

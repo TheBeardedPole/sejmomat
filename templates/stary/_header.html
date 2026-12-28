@@ -1,0 +1,116 @@
+{# The site's header: logo, sections with their submenus, search, language and theme
+   (static/header.css, static/header.js). Part of every page (templates/base.html), and
+   put into Sejmdle's page by the build (sejmomat/build.py). Needs: root, site_root,
+   path, lang, alternates. #}
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{ root }}index.html"><span class="logo" role="img" aria-label="Sejmomat"></span></a>
+    {#- the sections, each with the pages folded under it: (link, label, path prefixes, [(link, label, prefixes)]);
+        a page's section is marked in the nav #}
+    {%- set sections = [
+      ("posiedzenia.html", _("Posiedzenia"), ("posiedzeni", "glosowanie", "porownaj"), [
+        ("ostatnie-posiedzenie.html", _("Ostatnie posiedzenie"), ("ostatnie-posiedzenie",)),
+        ("nadchodzace-posiedzenie.html", _("Nadchodzące posiedzenie"), ("nadchodzace",)),
+        ("harmonogram-obrad.html", _("Harmonogram obrad"), ("harmonogram-obrad",)),
+        ("transmisje.html", _("Harmonogram transmisji"), ("transmisje",))]),
+      ("ustawy.html", _("Ustawy"), ("ustaw", "druk", "zamrazarka", "temat", "weta", "weto", "ai/", "gdyby"), []),
+      ("poprawki.html", _("Poprawki"), ("poprawki", "skuteczne-poprawki"), []),
+      ("poslowie.html", _("Posłowie"), ("posel", "poslowie", "tierlista", "okreg"), [
+        ("poslowie.html", _("Lista posłów"), ("poslowie",)),
+        ("kluby.html", _("Kluby"), ("klub",)),
+        ("okregi.html", _("Okręgi wyborcze"), ("okreg",)),
+        ("interpelacje.html", _("Interpelacje"), ("interpelacje",)),
+        ("tierlista.html", _("Tier lista posłów"), ("tierlista",))]),
+      ("kompas.html", _("Kompas"), ("kompas",), []),
+      ("komisje.html", _("Komisje"), ("komisj",), [
+        ("komisje.html", _("Wszystkie komisje"), ("komisje.html", "komisja/")),
+        ("komisje-zmiany.html", _("Zmiany w składach"), ("komisje-zmiany",))]),
+      ("statystyki.html", _("Statystyki"), ("statystyki",), []),
+      ("liga.html", "Fantasy", ("liga",), []),
+    ] %}
+    {#- sections still being tried out: a "Beta" tag after their name #}
+    {%- set beta = ("liga.html",) %}
+    <nav id="site-nav" aria-label="{{ _("Główna nawigacja") }}">
+      {#- below 1600px the nav is a drawer over the page (static/header.css, static/header.js) #}
+      <button type="button" class="nav-close" aria-label="{{ _("Zamknij menu") }}" title="{{ _("Zamknij menu") }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      <ul class="nav-list">
+      {%- for href, label, prefixes, sub in sections %}
+        {%- set sub_here = [] %}{% for s in sub %}{% if path.startswith(s[2]) %}{% set _x = sub_here.append(s) %}{% endif %}{% endfor %}
+        <li class="nav-item{% if sub %} has-sub{% endif %}{% if sub_here %} current{% endif %}">
+          <a href="{{ root }}{{ href }}"{% if path.startswith(prefixes) %} aria-current="page"{% endif %}>{{ label }}{% if href in beta %}<span class="nav-beta">Beta</span>{% endif %}</a>
+          {%- if sub %}
+          <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-{{ loop.index }}"><span class="visually-hidden">{{ label }}: {{ _("więcej") }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="sub" id="sub-{{ loop.index }}">
+            {%- for s_href, s_label, s_prefixes in sub %}
+            <li><a href="{{ root }}{{ s_href }}"{% if path.startswith(s_prefixes) %} aria-current="page"{% endif %}>{{ s_label }}</a></li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </li>
+      {%- endfor %}
+        {#- on phones Sejmdle and the language switch move here, into the menu, so the header keeps to one row #}
+        <li class="nav-item nav-phone"><a href="{{ site_root }}sejmdle/"{% if path.startswith("sejmdle") %} aria-current="page"{% endif %}>Sejmdle</a></li>
+        <li class="nav-item nav-lang">{% if lang == "pl" %}<a href="{{ alternates.en }}" hreflang="en" lang="en">English</a>{% else %}<a href="{{ alternates.pl }}" hreflang="pl" lang="pl">Polski</a>{% endif %}</li>
+      </ul>
+    </nav>
+    <div class="nav-backdrop"></div>
+    {%- if path != "szukaj.html" %}
+    <form class="site-search" role="search" action="{{ root }}szukaj.html">
+      <label class="visually-hidden" for="site-q">{{ _("Szukaj") }}</label>
+      <input id="site-q" type="search" name="q" placeholder="{{ _("Szukaj…") }}" autocomplete="off" enterkeyhint="search">
+    </form>
+    {%- endif %}
+    {#- images to share (the window in templates/base.html; Sejmdle's page has none, so there it
+        leads to the home page's) and the daily games, apart from the sections, next to search #}
+    {%- set share_icon %}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="m21 16-5-5-9 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>{% endset %}
+    {%- if path.startswith("sejmdle") %}
+    <a class="nav-share" href="{{ root }}index.html#grafiki" title="{{ _("Grafiki do udostępnienia") }}">{{ share_icon }}<span class="nav-share-text">{{ _("Grafiki") }}</span></a>
+    {%- else %}
+    <button type="button" class="nav-share" data-share-open aria-haspopup="dialog" aria-controls="grafiki" title="{{ _("Grafiki do udostępnienia") }}">{{ share_icon }}<span class="nav-share-text">{{ _("Grafiki") }}</span></button>
+    {%- endif %}
+    <a class="nav-game" href="{{ site_root }}sejmdle/"{% if path.startswith("sejmdle") %} aria-current="page"{% endif %}><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5" opacity=".55"/><rect x="1" y="9" width="6" height="6" rx="1.5" opacity=".55"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg><span class="nav-game-text">Sejmdle</span></a>
+    <div class="tools">
+      <div class="lang">
+        {% if lang == "pl" %}<strong>PL</strong> · <a href="{{ alternates.en }}" hreflang="en" lang="en">EN</a>
+        {% else %}<a href="{{ alternates.pl }}" hreflang="pl" lang="pl">PL</a> · <strong>EN</strong>{% endif %}
+      </div>
+      {#- the look: light or dark, and the style (static/header.js); without scripts the button does nothing #}
+      <div class="look">
+      <button type="button" class="theme-switch" aria-label="{{ _("Wygląd") }}" title="{{ _("Wygląd") }}" aria-expanded="false" aria-controls="look-menu">
+        <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+      <div class="look-menu" id="look-menu" hidden>
+        <p class="look-h" id="look-mode">{{ _("Tryb") }}</p>
+        <div class="look-opts" role="radiogroup" aria-labelledby="look-mode">
+          <button type="button" role="radio" data-theme-pick="light">{{ _("Jasny") }}</button>
+          <button type="button" role="radio" data-theme-pick="dark">{{ _("Ciemny") }}</button>
+        </div>
+        {#- the new look or the previous one (sejmomat/stary.py); Sejmdle's pages have one look, so they leave it out #}
+        {% if new_look is defined %}
+        <div class="look-version" data-look="stary" data-other="{{ new_look }}">
+          <p class="look-h" id="look-version">{{ _("Wersja") }}</p>
+          <div class="look-opts" role="radiogroup" aria-labelledby="look-version">
+            <button type="button" role="radio" data-version-pick="nowy" aria-checked="false">{{ _("Nowa") }}</button>
+            <button type="button" role="radio" data-version-pick="stary" aria-checked="true">{{ _("Poprzednia") }}</button>
+          </div>
+        </div>
+        {% endif %}
+        <div class="look-style">
+          <p class="look-h" id="look-style">{{ _("Styl") }}</p>
+          <div class="look-opts" role="radiogroup" aria-labelledby="look-style">
+            <button type="button" role="radio" data-style-pick="">Sejmomat</button>
+            <button type="button" role="radio" data-style-pick="klasyczny">{{ _("Klasyczny") }}</button>
+            <button type="button" role="radio" data-style-pick="neon">Neon</button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+    {#- shown only on narrow screens (with scripts): the nav folds away behind it #}
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>{{ _("Menu") }}</span>
+    </button>
+  </div>
+</header>

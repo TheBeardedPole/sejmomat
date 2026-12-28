@@ -19,10 +19,11 @@ from . import absences, kompas, profiles, districts, election, factions, geo, ma
 from .clubs import NO_CLUB, colour_key as club_colour_key, order as club_order, label as club_label, logo as club_logo_src, logo_class as club_logo_class, short as club_short, slug as club_slug
 from .votes import KIND_LABEL, LINE_LABEL, MAJORITY_LABEL, LABEL as VOTE_LABEL, against_recommendation, margin, motion, outcome, url as vote_url
 from .facts import facts
-from .stats import compute as compute_voting_stats, page as stats_page
+from .stats import compute as compute_voting_stats, page as stats_page, year_rows
 from .config import DATA, ROOT, SITE, SITE_URL, STATIC, TEMPLATES, TERM, GA_ID
 from .i18n import N_, LANGS, polish_key, polish_sort, script_catalog, date_fmt, date_range_fmt, pct_fmt, plural_fmt, translator, ORDINALS
 from .acts import bill_changes
+from . import stary
 from .short_names import short_name
 from . import tools as tool_list
 from .headline import headline
@@ -115,6 +116,9 @@ def build_context():
     profiles.club_extras(club_rows, mp_rows, all_votes)
     # the stats page's answers and charts beyond the maps (sejmomat/stats.py page)
     voting_stats["page"] = stats_page(voting_stats, mp_rows, club_rows, all_votes)
+    for year, ys in voting_stats["years"].items():   # a page per year (statystyki/2025.html)
+        ys["mp_rows"] = year_rows(sittings, mps, year)
+        ys["page"] = stats_page(ys, ys["mp_rows"], club_rows, [v for v in all_votes if v["date"][:4] == year], year)
     tag_rows = tag_index(bill_rows, by_id, tags)
     spec = interests.load()
     return {
@@ -1536,9 +1540,10 @@ def static_version(name):
     return hashlib.sha256((STATIC / name).read_bytes()).hexdigest()[:10]
 
 
-def _env(lang):
+def _env(lang, old=False):
+    """The templates' environment for a language; `old`: of the previous look (sejmomat/stary.py)."""
     env = Environment(
-        loader=FileSystemLoader(TEMPLATES),
+        loader=FileSystemLoader(stary.OLD_TEMPLATES if old else TEMPLATES),
         autoescape=select_autoescape(["html", "xml"]),
         trim_blocks=True, lstrip_blocks=True,
     )
@@ -1580,7 +1585,7 @@ def _env(lang):
     env.globals.update(
         _=t, N_=N_, script_t=script_catalog(lang) if lang != "pl" else {}, lang=lang, SITE_URL=SITE_URL, asset_version=asset_version(),
         sitting_name=sitting_name(lang), term_name=f"{TERM}. kadencja" if lang == "pl" else f"{TERM}th term",
-        anchor=anchor, club_slug=club_slug, club_logo_url=lambda c, root: _static_url(club_logo_src(c), root, lang), club_logo_class=club_logo_class, source_items=source_items, print_paragraphs=print_paragraphs, print_too_big=print_too_big, consultation_url=consultation_url,
+        anchor=anchor, club_slug=club_slug, club_logo_url=lambda c, root: _static_url(club_logo_src(c), root, lang, old), club_logo_class=club_logo_class, source_items=source_items, print_paragraphs=print_paragraphs, print_too_big=print_too_big, consultation_url=consultation_url,
         field_names=lambda tr: {n: tr(n) for n in professions.ORDER},
         education_names=lambda tr: {n: tr(n) for n in professions.EDUCATION},
         degree_names=lambda tr: {n: tr(n) for n in schools.DEGREES + [schools.NONE]},
@@ -1594,19 +1599,20 @@ def _env(lang):
         geo=geo.load(), district_powiats=geo.powiats_of,   # the constituency maps (templates/_map.html)
         TOOLS=tool_list.TOOLS, TOOL_GROUPS=tool_list.GROUPS, TOOL_ICONS=tool_list.ICONS,   # templates/_tools.html, tools.html
         diff_view=diffscope.view, DIFF=diffscope, road_dots=road.DOTS,
+        stary_version=stary.version(),
         day_number=lambda d: date.fromisoformat(str(d)[:10]).toordinal(),   # positions on time axes (_committees.html)
     )
     return env, t
 
 
-def _static_url(path, root, lang):
+def _static_url(path, root, lang, old=False):
     """A file under static/ as a page links it, from the page's root (on an English page "../en/": static/ is not
-    under en/), or None for no file."""
+    under en/; the previous look's pages have their root a folder lower, in stary/), or None for no file."""
     if not path:
         return None
     if lang != "pl" and root.endswith(f"{lang}/"):
         root = root[: -len(lang) - 1]
-    return f"{root}static/{path}"
+    return f"{root}{'../' if old else ''}static/{path}"
 
 
 def pattern_samples(ctx):
@@ -1686,7 +1692,9 @@ def _pages(ctx):
         yield "veto.html", f"weto/{x['slug']}.html", {"x": x}
     yield "live_vote.html", "glosowanie-na-zywo.html", {}
     yield "compare.html", "porownaj-glosowania.html", {}
-    yield "stats.html", "statystyki.html", {}
+    yield "stats.html", "statystyki.html", {"stats_year": None}
+    for year, ys in ctx["voting_stats"]["years"].items():   # the same from one year's votes
+        yield "stats.html", f"statystyki/{year}.html", {"stats_year": year, "voting_stats": ys}
     yield "tags.html", "tematy.html", {}
     for t in ctx["tag_index"]:
         yield "tag.html", f"temat/{t['slug']}.html", {"t": t}
@@ -1869,11 +1877,12 @@ def _write_csv(path, header, rows):
         w.writerows(rows)
 
 
-def stats_tables(ctx):
-    """The stats page's charts as tables, {name: (header, rows)}: what each chart's "Dane" link offers."""
-    vs, sp = ctx["voting_stats"], ctx["voting_stats"]["page"]
+def stats_tables(vs, mp_rows):
+    """The stats page's charts as tables, {name: (header, rows)}: what each chart's "Dane" link offers. vs, mp_rows:
+    the term's, or a year's (stats.compute "years", stats.year_rows)."""
+    sp = vs["page"]
     r4 = lambda x: None if x is None else round(x, 4)
-    names = {r["mp"]["id"]: r["mp"]["firstLastName"] for r in ctx["mp_rows"]}
+    names = {r["mp"]["id"]: r["mp"]["firstLastName"] for r in mp_rows}
     term = vs["json"]["term"]
     return {
         "mapa": (["period", "from", "to", "votes", "mps_on_map", "coalition_opposition_same"],
@@ -1887,7 +1896,7 @@ def stats_tables(ctx):
         "obecnosc": (["mp_id", "name", "club", "votes_possible", "votes_cast", "share_cast", "against_club_share", "against_club"],
                      [[r["mp"]["id"], names[r["mp"]["id"]], r["mp"].get("club"), r["eligible"], r["cast"], r4(r["turnout"]),
                        r4(r["rebel_rate"]), r["rebel_count"]]
-                      for r in ctx["mp_rows"] if r["mp"].get("active") and r["eligible"]]),
+                      for r in mp_rows if r["mp"].get("active") and r["eligible"]]),
         "na-wlosku": (["margin", "votes"], [list(m) for m in vs["margins"]]),
         "dni": (["day", "sitting", "votes"], [[d["day"], d["sitting"], d["votes"]] for d in sp["days"]]),
     }
@@ -1966,11 +1975,15 @@ def _write_data_files(ctx):
     # Bills a reader may ask an AI summary for (server/ai-request.php accepts only these).
     _write_json(SITE / "api" / "v1" / "ai-eligible.json", sorted(ctx["ai_eligible"], key=int), separators=None)
     # The maps on the stats page (static/stats.js).
-    _write_json(SITE / "dane" / "statystyki.json", ctx["voting_stats"]["json"])
-    # Each chart's figures, as JSON and CSV (the "Dane" links on the stats page).
-    for name, (header, rows) in stats_tables(ctx).items():
-        _write_json(SITE / "api" / "v1" / "statystyki" / f"{name}.json", [dict(zip(header, r)) for r in rows])
-        _write_csv(SITE / "api" / "v1" / "statystyki" / f"{name}.csv", header, rows)
+    vs = ctx["voting_stats"]
+    _write_json(SITE / "dane" / "statystyki.json", vs["json"])
+    for year, ys in vs["years"].items():
+        _write_json(SITE / "dane" / f"statystyki-{year}.json", ys["json"])
+    # Each chart's figures, as JSON and CSV (the "Dane" links on the stats page), a year's in a folder of its own.
+    for folder, stats, mp_rows in [("", vs, ctx["mp_rows"])] + [(year, ys, ys["mp_rows"]) for year, ys in vs["years"].items()]:
+        for name, (header, rows) in stats_tables(stats, mp_rows).items():
+            _write_json(SITE / "api" / "v1" / "statystyki" / folder / f"{name}.json", [dict(zip(header, r)) for r in rows])
+            _write_csv(SITE / "api" / "v1" / "statystyki" / folder / f"{name}.csv", header, rows)
     # The acts amendments are compared with, for the viewer's "Ustawa wokół" panel and "Cały artykuł" (static/amend.js):
     # one file per act, loaded on demand.
     for base in sorted(bill_model.ACT_BASES):
@@ -2249,10 +2262,15 @@ def run():
     ctx["interest_pages"] = interests.overview(interests.load(), ctx["interest_data"],
                                                [c["id"] for c in ctx["club_rows"] if c["current"]])
     pages = list(_pages(ctx))
+    old_pages = stary.pages(pages)
+    in_old = {path for _, path, _ in old_pages}
     for lang in LANGS:
         env, t = _env(lang)
-        env.globals["club_pages"] = {c["id"] for c in ctx["club_rows"]}   # clubs with a page (club_link in _macros.html)
-        env.globals["tag_pages"] = {t["slug"] for t in ctx["tag_index"]}   # topics with a page (tag_chips: only voted ones)
+        old_env, _ = _env(lang, old=True)
+        for e in (env, old_env):
+            e.globals["club_pages"] = {c["id"] for c in ctx["club_rows"]}   # clubs with a page (club_link in _macros.html)
+            e.globals["all_years"] = list(ctx["voting_stats"]["years"])   # the stats page's filter by year (stats.html)
+            e.globals["tag_pages"] = {t["slug"] for t in ctx["tag_index"]}   # topics with a page (tag_chips: only voted ones)
         for template, path, extra in pages:
             full = _lang_path(lang, path)
             site_root = "../" * full.count("/")
@@ -2262,7 +2280,22 @@ def run():
                 root=site_root + ("" if lang == "pl" else f"{lang}/"),
                 site_root=site_root, path=path, full_path=full,
                 alternates={l: site_root + _lang_path(l, path) for l in LANGS},
-                **ctx, **extra,
+                # the same page in the previous look, or its home page where it has none
+                old_look=f"{site_root}{stary.DIR}/{_lang_path(lang, path if path in in_old else 'index.html')}",
+                in_old_look=path in in_old,
+                **{**ctx, **extra},   # a year's stats page has its own voting_stats
+            ), encoding="utf-8")
+        for template, path, extra in old_pages:   # the previous look, under stary/ (sejmomat/stary.py)
+            full = _lang_path(lang, path)
+            out = SITE / stary.DIR / full
+            out.parent.mkdir(parents=True, exist_ok=True)
+            old_root = "../" * full.count("/")   # stary/, where its pages link each other; the site's own is above it
+            out.write_text(old_env.get_template(template).render(
+                root=old_root + ("" if lang == "pl" else f"{lang}/"),
+                site_root=f"../{old_root}", path=path, full_path=full,
+                alternates={l: old_root + _lang_path(l, path) for l in LANGS},
+                new_look=f"../{old_root}{full}",
+                **{**ctx, **extra},   # a year's stats page has its own voting_stats
             ), encoding="utf-8")
         # the page for an address that does not exist (.htaccess below): served at any address,
         # so its links start from the site's root path (the domain's root, or the path of SITE_URL
@@ -2270,7 +2303,8 @@ def run():
         base = (urlsplit(SITE_URL).path or "/") if SITE_URL else "/"
         (SITE / _lang_path(lang, "404.html")).write_text(env.get_template("not_found.html").render(
             root=base + ("" if lang == "pl" else f"{lang}/"), site_root=base, path="404.html", full_path=_lang_path(lang, "404.html"),
-            alternates={l: base + ("" if l == "pl" else f"{l}/") for l in LANGS}, **ctx), encoding="utf-8")
+            alternates={l: base + ("" if l == "pl" else f"{l}/") for l in LANGS},
+            old_look=f"{base}{stary.DIR}/{_lang_path(lang, 'index.html')}", in_old_look=False, **ctx), encoding="utf-8")
         if getattr(t, "missing", None):
             print(f"[{lang}] untranslated strings: {sorted(t.missing)}")
 

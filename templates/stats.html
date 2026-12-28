@@ -8,12 +8,16 @@
 {% from "_frame.html" import result_bar with context %}
 {% set S = voting_stats %}
 {% set G = S.page %}
-{% set P = professions %}
+{% set P = professions if not stats_year else {} %}{# who the MPs are does not depend on the year #}
+{% set Y = stats_year %}
+{% set DATA = "api/v1/statystyki/" ~ (Y ~ "/" if Y else "") %}
+{% set MAPS = "dane/statystyki" ~ ("-" ~ Y if Y else "") ~ ".json" %}
+{% set period = _("Rok {y}") | replace("{y}", Y) if Y else _("Cała kadencja") %}
 {%- macro plabel(p) -%}{{ p.label[0] if lang == "pl" else p.label[1] }}{%- endmacro %}
 {%- macro club_text(c) -%}{{ _("niezrzeszeni") if c == "niez." else c | club_label }}{%- endmacro %}
 
 {#- the six answers, each a sentence with its figure from the data -#}
-{% set last_day = summaries[0] if summaries else none %}
+{% set last_day = summaries[0] if summaries and not Y else none %}
 {% set q_map %}{{ _("Poseł koalicji i poseł opozycji głosowali tak samo w {p} głosowań.") | replace("{p}", "<b>" ~ (S.term_between | pct) ~ "</b>") | safe }}{% endset %}
 {% set q_cohesion %}{% if G.cohesion.last_min is not none %}{{ _("W {okres} w każdym klubie średnio co najmniej {p} posłów głosowało jak większość klubu.") | replace("{okres}", G.cohesion.last_label[0] if lang == "pl" else G.cohesion.last_label[1]) | replace("{p}", "<b>" ~ (G.cohesion.last_min | pct) ~ "</b>") | safe }}{% endif %}{% endset %}
 {% set q_agree %}{% if G.agreement.pairs %}{{ G.order | length }} {{ (G.order | length) | plural(_("klub lub koło"), _("kluby i koła"), _("klubów i kół")) }}, {{ G.agreement.pairs }} {{ G.agreement.pairs | plural(_("para"), _("pary"), _("par")) }}: {{ _("od {lo} do {hi} wspólnych głosowań.") | replace("{lo}", "<b>" ~ (G.agreement.min | pct) ~ "</b>") | replace("{hi}", "<b>" ~ (G.agreement.max | pct) ~ "</b>") | safe }}{% endif %}{% endset %}
@@ -29,12 +33,25 @@
   ("dni", _("Co było w ostatnim dniu głosowań?"), q_day),
 ] %}
 
+{#- the page's filter by year: a page per year, counted from that year's votes alone (stats.compute "years") -#}
+{%- macro years_nav() %}
+<nav class="stats-years" aria-label="{{ _('Statystyki z roku') }}">
+  <a href="{{ root }}statystyki.html"{% if not Y %} aria-current="page"{% endif %}>{{ _("Cała kadencja") }}</a>
+  {%- for y in all_years %}
+  <a href="{{ root }}statystyki/{{ y }}.html"{% if y == Y %} aria-current="page"{% endif %}>{{ y }}</a>
+  {%- endfor %}
+</nav>
+{%- if S.folded %}
+<p class="note">{{ _("Na stronie całej kadencji głosowania z 2023 r. są wliczone do pierwszego półrocza 2024.") }}</p>
+{%- endif %}
+{%- endmacro %}
+
 {#- under each chart's heading: its image, the citation and the figures (static/stats.js) -#}
 {% macro tools(id, title, answer, data=none) -%}
-<div class="st-tools" data-st-tools="{{ id }}" data-title="{{ title }}" data-answer="{{ answer | striptags | trim }}">
+<div class="st-tools" data-st-tools="{{ id }}" data-title="{{ title }}{% if Y %}, {{ Y }}{% endif %}" data-answer="{{ answer | striptags | trim }}">
   <button type="button" class="st-pill" data-st-image hidden>{{ _("Pobierz grafikę") }}</button>
   <button type="button" class="st-pill" data-st-cite aria-expanded="false" aria-controls="cyt-{{ id }}" hidden>{{ _("Cytuj") }}</button>
-  <span class="st-data">{{ _("Dane") }}: <a href="{{ site_root }}api/v1/statystyki/{{ data or id }}.json">JSON</a> · <a href="{{ site_root }}api/v1/statystyki/{{ data or id }}.csv" download>CSV</a></span>
+  <span class="st-data">{{ _("Dane") }}: <a href="{{ site_root }}{{ DATA }}{{ data or id }}.json">JSON</a> · <a href="{{ site_root }}{{ DATA }}{{ data or id }}.csv" download>CSV</a></span>
   <div class="st-cite" id="cyt-{{ id }}" hidden>
     <p class="st-cite-text"></p>
     <button type="button" class="st-pill" data-st-copy>{{ _("Kopiuj") }}</button>
@@ -42,13 +59,13 @@
 </div>
 {%- endmacro %}
 
-{% block title %}{{ _("Statystyki głosowań") }}{% endblock %}
-{% block description %}{{ _("Sześć pytań o głosowania tej kadencji: kto z kim głosuje, jak zwarte są kluby, kto bywa na głosowaniach i które głosowania rozstrzygnęło kilka głosów.") }}{% endblock %}
+{% block title %}{{ _("Statystyki głosowań") }}{% if Y %} {{ Y }}{% endif %}{% endblock %}
+{% block description %}{% if Y %}{{ _("Głosowania Sejmu w {y} r.: kto z kim głosował, jak zwarte były kluby, kto bywał na głosowaniach i które rozstrzygnęło kilka głosów.") | replace("{y}", Y) }}{% else %}{{ _("Sześć pytań o głosowania tej kadencji: kto z kim głosuje, jak zwarte są kluby, kto bywa na głosowaniach i które głosowania rozstrzygnęło kilka głosów.") }}{% endif %}{% endblock %}
 
 {% block axis %}
 <nav class="st-axis" aria-label="{{ _('Na tej stronie') }}">
   <p class="st-axis-h">{{ _("Statystyki") }}</p>
-  <p class="muted st-axis-sub">{{ _("Kadencja od") }} {{ G.from | date_pl }}, {{ G.votes | num }} {{ G.votes | plural(_("głosowanie"), _("głosowania"), _("głosowań")) }}.</p>
+  <p class="muted st-axis-sub">{% if Y %}{{ _("Rok {y}") | replace("{y}", Y) }}: {% else %}{{ _("Kadencja od") }} {{ G.from | date_pl }}, {% endif %}{{ G.votes | num }} {{ G.votes | plural(_("głosowanie"), _("głosowania"), _("głosowań")) }}.</p>
   <ol>
     {%- for id, q, a in questions if a | trim %}
     <li><a href="{{ root ~ 'podsumowania.html' if id == 'dni' else '#' ~ id }}"><b>{{ q }}</b><span>{{ a | striptags | trim }}</span></a></li>
@@ -62,7 +79,7 @@
 {#- the MPs' share of votes cast on the seating plan, five shades (static/stats.js, static/hall.js) #}
 <section class="st-hall" id="sala-obecnosc" aria-labelledby="sala-obecnosc-h">
   <h2 id="sala-obecnosc-h">{{ _("Udział w głosowaniach na sali") }}</h2>
-  <p class="muted">{{ _("Każde miejsce to poseł; im ciemniej, tym w większej części głosowań kadencji wziął udział.") }}</p>
+  <p class="muted">{% if Y %}{{ _("Dzisiejsza sala. Każde miejsce to poseł; im ciemniej, tym w większej części głosowań w {y} r. wziął udział.") | replace("{y}", Y) }}{% else %}{{ _("Każde miejsce to poseł; im ciemniej, tym w większej części głosowań kadencji wziął udział.") }}{% endif %}</p>
   <div data-st-figure>
   <div class="st-hall-plan" data-st-hall data-plan="{{ site_root }}dane/sala.json" data-mps="{{ site_root }}dane/poslowie.json"
     data-hall="{{ G.presence.hall | tojson | forceescape }}" data-label="{{ _('Sala obrad: udział posłów w głosowaniach') }}"></div>
@@ -77,13 +94,14 @@
 {% endblock %}
 
 {% block content %}
-{{ crumbs(root, [], _("Statystyki")) }}
-<div class="stats-page" id="stats" data-src="{{ site_root }}dane/statystyki.json" data-root="{{ root }}" data-date="{{ G.to }}"
+{{ crumbs(root, [(root ~ "statystyki.html", _("Statystyki"))], Y) if Y else crumbs(root, [], _("Statystyki")) }}
+<div class="stats-page" id="stats" data-src="{{ site_root }}{{ MAPS }}" data-root="{{ root }}" data-date="{{ G.to }}"
   data-labels="{{ {"other": _("inne / niezrzeszeni"), "all": _("Wszystkie kluby"), "copied": _("Skopiowano"),
                    "source": _("Źródło: API Sejmu RP, obliczenia Sejmomatu"), "upto": _("dane do")} | tojson | forceescape }}">
-<h1>{{ _("Statystyki głosowań") }}</h1>
+<h1>{{ _("Statystyki głosowań") }}{% if Y %}: {{ Y }}{% endif %}</h1>
 {{ section_nav("bills", "statystyki.html") }}
-<p class="st-lead">{{ _("Sześć pytań o tę kadencję. Każda odpowiedź prowadzi do wykresu i do danych, z których powstała.") }}</p>
+{{ years_nav() }}
+<p class="st-lead">{% if Y %}{{ _("Pięć pytań o głosowania z {y} r. Każda odpowiedź prowadzi do wykresu i do danych, z których powstała.") | replace("{y}", Y) }}{% else %}{{ _("Sześć pytań o tę kadencję. Każda odpowiedź prowadzi do wykresu i do danych, z których powstała.") }}{% endif %}</p>
 <ul class="st-questions">
   {%- for id, q, a in questions if a | trim %}
   <li><a class="st-q" href="{{ root ~ 'podsumowania.html' if id == 'dni' else '#' ~ id }}"><b>{{ q }}</b><span>{{ a }}</span></a></li>
@@ -97,18 +115,20 @@
 {% call how(_("Jak powstaje mapa?")) %}<p>{{ _("Linie łączą każdego posła z pięcioma, z którymi najczęściej głosuje tak samo, i przyciągają ich do siebie, więc grupy, które głosują podobnie, zbijają się w skupiska. Kliknięcie klubu w legendzie wyróżnia go na wszystkich mapach.") }}</p>
 <p>{{ _("Mapy są obrócone tak, by bloki zostawały na swoich miejscach. Są na nich posłowie, którzy oddali głos w co najmniej czwartej części głosowań danego półrocza. Liczba przy mapie mówi, jak często poseł koalicji i poseł opozycji głosowali wtedy tak samo.") }}</p>{% endcall %}
 {{ tools("mapa", _("Kto z kim głosuje"), q_map) }}
-{%- set term_note %}{{ _("Cała kadencja") }}: {{ S.json.term.votes | num }} {{ _("głosowań") }}, {{ _("na mapie") }} {{ S.json.term.mps | length }} {{ _("posłów") }}; {{ _("koalicja z opozycją") }}: {{ S.term_between | pct }}.{% endset %}
+{%- set term_note %}{{ period }}: {{ S.json.term.votes | num }} {{ _("głosowań") }}, {{ _("na mapie") }} {{ S.json.term.mps | length }} {{ _("posłów") }}; {{ _("koalicja z opozycją") }}: {{ S.term_between | pct }}.{% endset %}
+{% if S.panels | length > 1 %}{# the first year had votes in one half only #}
 <div class="st-periods" role="group" aria-label="{{ _('Okres') }}" hidden>
-  <button type="button" class="st-pill" data-period="term" aria-pressed="true" data-note="{{ term_note | trim }}">{{ _("Cała kadencja") }}</button>
+  <button type="button" class="st-pill" data-period="term" aria-pressed="true" data-note="{{ term_note | trim }}">{{ period }}</button>
   {%- for p in S.panels %}
   <button type="button" class="st-pill" data-period="{{ loop.index0 }}" data-key="{{ p.key }}" aria-pressed="false"
     data-note="{{ plabel(p) }}: {{ p.votes | num }} {{ _('głosowań') }}, {{ _('na mapie') }} {{ p.mps }} {{ _('posłów') }}{% if p.between is not none %}; {{ _('koalicja z opozycją') }}: {{ p.between | pct }}{% endif %}.">{{ plabel(p) }}</button>
   {%- endfor %}
 </div>
+{% endif %}
 <div class="st-map-row" data-st-figure>
   <div class="stats-map"><canvas id="stats-map" role="img" aria-label="{{ _('Mapa posłów według podobieństwa głosowań') }}"></canvas></div>
   {%- set B = G.between %}
-  {%- if B %}
+  {%- if B and B.points | length > 1 %}
   <figure class="st-between">
     <figcaption class="x-text">{{ _("Koalicja z opozycją, półrocze po półroczu") }}</figcaption>
     <svg viewBox="0 0 {{ B.w }} {{ B.h }}" role="img" aria-label="{{ _('Jak często poseł koalicji i poseł opozycji głosowali tak samo') }}: {% for p in B.points %}{{ plabel(p) }} {{ p.v | pct }}{{ ', ' if not loop.last }}{% endfor %}">
@@ -128,7 +148,7 @@
 </div>
 <p class="st-period-note muted" aria-live="polite">{{ term_note | trim }}</p>
 <div class="stats-legend" id="stats-legend" role="group" aria-label="{{ _('Wyróżnij klub') }}"></div>
-<p class="note">{{ S.term_between | pct }}: {{ _("tak często poseł koalicji i poseł opozycji głosowali tak samo (średnio, w głosowaniach, w których obaj oddali głos)") }}. <a href="{{ site_root }}dane/statystyki.json">{{ _("Położenie posłów na mapach (JSON)") }}</a></p>
+<p class="note">{{ S.term_between | pct }}: {{ _("tak często poseł koalicji i poseł opozycji głosowali tak samo (średnio, w głosowaniach, w których obaj oddali głos)") }}. <a href="{{ site_root }}{{ MAPS }}">{{ _("Położenie posłów na mapach (JSON)") }}</a></p>
 </section>
 
 {#- ---------- cohesion: a small line per club, one scale ---------- #}
@@ -161,13 +181,13 @@
 {% call how(_("Liczby w tabeli")) %}
 {% set clubs_seen = [] %}{% for p in S.panels %}{% for c in p.cohesion %}{% if c not in clubs_seen %}{% set _x = clubs_seen.append(c) %}{% endif %}{% endfor %}{% endfor %}
 <div class="table-scroll"><table class="heat">
-  <thead><tr><th>{{ _("Klub") }}</th>{% for p in S.panels %}<th class="num">{{ plabel(p) }}</th>{% endfor %}</tr></thead>
+  <thead><tr><th>{{ _("Klub") }}</th>{% for p in S.panels %}<th class="num">{{ plabel(p) }}</th>{% endfor %}{% if Y %}<th class="num">{{ period }}</th>{% endif %}</tr></thead>
   <tbody>
   {% for c in clubs_seen | sort %}
   <tr><th scope="row">{{ club_link(c, root) }}</th>
     {% for p in S.panels %}{% set v = p.cohesion.get(c) %}
     <td class="v"{% if v is not none %} style="background: rgba(var(--heat), {{ '%.2f' | format([0, (v - 0.85) / 0.15] | max * 0.5) }})"{% endif %}>{% if v is not none %}{{ v | pct }}{% else %}{{ nil() }}{% endif %}</td>
-    {% endfor %}</tr>
+    {% endfor %}{% if Y %}<td class="num"><strong>{{ S.cohesion[c] | pct }}</strong></td>{% endif %}</tr>
   {% endfor %}
   </tbody>
 </table></div>
@@ -177,7 +197,7 @@
 {#- ---------- agreement: each pair of clubs once ---------- #}
 <section class="st-sec" id="zgodnosc">
 <h2>{{ _("Jak często kluby głosują tak samo") }}</h2>
-<p>{% if q_agree | trim %}{{ q_agree }} {% endif %}<span class="muted">{{ _("Każda para klubów raz; liczba to odsetek głosowań kadencji, w których większości obu klubów głosowały tak samo. Kluby w stałej kolejności, od największego.") }}</span></p>
+<p>{% if q_agree | trim %}{{ q_agree }} {% endif %}<span class="muted">{% if Y %}{{ _("Każda para klubów raz; liczba to odsetek głosowań w {y} r., w których większości obu klubów głosowały tak samo. Kluby, które wtedy głosowały, od największego.") | replace("{y}", Y) }}{% else %}{{ _("Każda para klubów raz; liczba to odsetek głosowań kadencji, w których większości obu klubów głosowały tak samo. Kluby w stałej kolejności, od największego.") }}{% endif %}</span></p>
 {{ tools("zgodnosc", _("Jak często kluby głosują tak samo"), q_agree) }}
 {%- set A = G.agreement %}
 <div class="table-scroll">
@@ -225,11 +245,11 @@
 {%- endmacro %}
 <section class="st-sec" id="obecnosc">
 <h2>{{ _("Udział w głosowaniach i głosy wbrew klubowi") }}</h2>
-<p>{% if q_presence | trim %}{{ q_presence }} {% endif %}<span class="muted">{{ _("Każda kropka to poseł zasiadający dziś w Sejmie ({n}), kreska to mediana klubu. Bez nazwisk: liczby każdego posła są na {lista}, a na {sala} każde miejsce ma odcień udziału.") | replace("{n}", G.presence.mps | string) | replace("{lista}", '<a href="' ~ root ~ 'poslowie.html">' ~ _("liście posłów") ~ '</a>') | replace("{sala}", '<a href="#sala-obecnosc">' ~ _("sali") ~ '</a>') | safe }}</span></p>
+<p>{% if q_presence | trim %}{{ q_presence }} {% endif %}<span class="muted">{{ (_("Każda kropka to poseł, który mógł głosować w {y} r. ({n}), w klubie, w którym głosował najczęściej; kreska to mediana klubu.") | replace("{y}", Y) if Y else _("Każda kropka to poseł zasiadający dziś w Sejmie ({n}), kreska to mediana klubu. Bez nazwisk: liczby każdego posła są na {lista}, a na {sala} każde miejsce ma odcień udziału.")) | replace("{n}", G.presence.mps | string) | replace("{lista}", '<a href="' ~ root ~ 'poslowie.html">' ~ _("liście posłów") ~ '</a>') | replace("{sala}", '<a href="#sala-obecnosc">' ~ _("sali") ~ '</a>') | safe }}</span></p>
 {{ tools("obecnosc", _("Udział w głosowaniach i głosy wbrew klubowi"), q_presence) }}
 {%- set C = G.presence.charts %}
 <div data-st-figure>
-{{ strip_chart(C.turnout, _("Udział w głosowaniach kadencji")) }}
+{{ strip_chart(C.turnout, _("Udział w głosowaniach w {y} r.") | replace("{y}", Y) if Y else _("Udział w głosowaniach kadencji")) }}
 {% if C.turnout.below %}<p class="note x-text">{{ C.turnout.below | plural(_("{n} poseł z udziałem poniżej 50% stoi przy lewej krawędzi."), _("{n} posłów z udziałem poniżej 50% stoi przy lewej krawędzi."), _("{n} posłów z udziałem poniżej 50% stoi przy lewej krawędzi.")) | replace("{n}", C.turnout.below | string) }}</p>{% endif %}
 {{ strip_chart(C.rebel, _("Głosy wbrew linii klubu (odsetek głosów posła)")) }}
 {% if C.rebel.above %}<p class="note x-text">{{ _("{n} przy prawej krawędzi: więcej niż {p}.") | replace("{n}", C.rebel.above | string) | replace("{p}", C.rebel.hi | pct) }}</p>{% endif %}

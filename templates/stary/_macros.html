@@ -1,0 +1,202 @@
+{# "Jak liczymy?", "Skąd są dane?": the explanation under a section's one visible sentence,
+   folded (static/style.css .how). Definitions, thresholds, exceptions and sources go in;
+   what changes how a result reads stays outside. One per section.
+   {% call how(_("Jak liczymy?")) %}<p>…</p>{% endcall %} #}
+{% macro how(label) -%}
+<details class="how"><summary>{{ label }}</summary><div class="how-body">{{ caller() }}</div></details>
+{%- endmacro %}
+
+{# Tags (data/tags.json) as small labels linking to their topic pages; a topic with no page (none of its bills voted on
+   yet, as on Zamrażarka) is a label alone. #}
+{#- an empty table cell: a grey dash on screen, "brak" for screen readers #}
+{% macro nil() -%}<span class="muted" aria-hidden="true">—</span><span class="visually-hidden">{{ _("brak") }}</span>{%- endmacro %}
+{% macro tag_chips(tags, root) -%}
+{% if tags %}<span class="tags">{% for t in tags %}{% if tag_pages is not defined or (t | tag_slug) in tag_pages %}<a class="tag" href="{{ root }}temat/{{ t | tag_slug }}.html" lang="pl">{{ t }}</a>{% else %}<span class="tag" lang="pl">{{ t }}</span>{% endif %}{% endfor %}</span>{% endif %}
+{%- endmacro %}
+
+{% macro result_badge(v) -%}
+<span class="badge {{ v.outcome_class }}">{{ _(v.outcome) }}</span>
+{%- if v.against_rec %} <span class="badge warn" title="{{ _('Wynik niezgodny z rekomendacją komisji') }}">{{ _("wbrew komisji") }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro counts(v) -%}
+<span class="counts"><span class="y">{{ v.yes }}</span> / <span class="n">{{ v.no }}</span> / <span class="a">{{ v.abstain }}</span></span>
+{%- endmacro %}
+
+{% macro amendment_summary(v) -%}
+{% set a = v.amendments[0] %}
+{% if a and a.item %}
+<span class="muted"> · {{ club_names(a.item.authors, root) }}{% if a.item.recommendation %} · {{ _("komisja") }}: {{ _(a.item.recommendation) }}{% endif %}</span>
+<div class="snippet">{{ a.item.text | truncate(180) }}</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro mp_link(mps, id, root) -%}
+{% set m = mps.get(id) %}<a href="{{ root }}posel/{{ id }}.html">{{ m.firstLastName if m else "#" ~ id }}</a>
+{%- endmacro %}
+
+{% macro print_link(num, root, printed, frag=none, label=none) -%}
+{% if num in printed %}<a href="{{ root }}druk/{{ num }}.html{% if frag %}#{{ frag }}{% endif %}">{{ label or num }}</a>{% else %}<a href="{{ print_url(num) }}">{{ label or num }}</a>{% endif %}
+{%- endmacro %}
+
+{% macro vote_row(v, root, id=none) -%}
+<tr{% if id %} id="{{ id }}"{% endif %}>
+  <td class="num" style="width:3.5em"><a href="{{ vote_url(v, root) }}">{{ v.votingNumber }}</a></td>
+  <td>{{ v.topic }}{{ amendment_summary(v) }}</td>
+  <td style="width:9em">{{ result_badge(v) }}</td>
+  <td class="num" style="width:8em">{{ counts(v) }}</td>
+</tr>
+{%- endmacro %}
+
+{# nav: id prefix; when given, an index of acts and articles is shown and
+   every change gets an anchor (use once per page: ids must be unique). #}
+{% macro law_changes(blocks, open_first=false, nav=none) -%}
+{% if nav %}
+<nav class="law-index" aria-label="{{ _('Spis zmian') }}">
+  {% for b in blocks %}{% set bi = loop.index %}
+  <p><a class="law-jump" href="#{{ nav }}-{{ bi }}" lang="pl"><strong>{% if b.cite.name %}{{ b.cite.name | truncate(70) }}{% else %}Dz. U. {{ b.cite.year or b.cite.ayear }} poz. {{ b.cite.pos }}{% endif %}</strong></a>
+    {% set seen = [] %}
+    {% for c in b.changes %}{% if c.art and c.art not in seen %}{% set _x = seen.append(c.art) %}
+    <a class="law-jump chip" href="#{{ nav }}-{{ bi }}-{{ loop.index }}">art. {{ c.art }}</a>
+    {% endif %}{% endfor %}
+  </p>
+  {% endfor %}
+</nav>
+{% endif %}
+{% for b in blocks %}{% set bi = loop.index %}
+<details class="law"{% if nav %} id="{{ nav }}-{{ bi }}"{% endif %}{% if open_first and loop.first %} open{% endif %}>
+  <summary><strong lang="pl">{% if b.cite.name %}{{ "ustawa " if b.cite.name.startswith("o ") else "" }}{{ b.cite.name }}{% else %}Dz. U. {{ b.cite.year or b.cite.ayear }} poz. {{ b.cite.pos }}{% endif %}</strong>
+    <span class="muted">· {{ b.changes | length }} {{ b.changes | length | plural(_("zmiana"), _("zmiany"), _("zmian")) }}</span></summary>
+  <p class="note">
+    <a href="{{ act_url(b.eli) }}">Dz. U. {{ b.cite.year or b.cite.ayear }} poz. {{ b.cite.pos }}</a>
+    {% if b.meta and b.meta.title and b.meta.type == "Obwieszczenie" %} · {{ _("tekst jednolity") }}{% if b.meta.announcementDate %} {{ b.meta.announcementDate | date_pl }}{% endif %}{% endif %}
+    {% set later = ((b.meta or {}).get("references") or {}).get("Nowelizacje po tekście jednolitym") or [] %}
+    {% if later %}<br><span class="warn-text">{{ _("Uwaga: późniejsze nowelizacje mogą nie być uwzględnione") }}: {% for r in later %}{{ r.id | replace("DU/", "") | replace("/", " poz. ") }}{{ ", " if not loop.last }}{% endfor %}.</span>{% endif %}
+    {% if not b.loaded %}<br><span class="muted">{{ _("Tekst ustawy nie został jeszcze pobrany; pokazujemy tylko nowe brzmienie.") }}</span>{% endif %}
+  </p>
+  {% for c in b.changes %}
+  <div class="diff law-change" lang="pl"{% if nav %} id="{{ nav }}-{{ bi }}-{{ loop.index }}"{% endif %}>
+    <span class="where">{{ _("zmiana") }} {{ c.label }} · {{ c.where }}{% if c.op == "repeal" %} · {{ _("uchylenie") }}{% elif c.op == "add" %} · {{ _("dodanie") }}{% endif %}{% if b.loaded and not c.found %} · <span class="warn-text">{{ _("nie odnaleziono przepisu w tekście jednolitym") }}</span>{% endif %}</span>
+    <div class="rows">{{ c.html | safe }}</div>
+  </div>
+  {% endfor %}
+</details>
+{% endfor %}
+{%- endmacro %}
+
+{% macro bill_diff(bd, root, printed) -%}
+<div class="bill-diff">
+  {% if bd.approx %}<p class="note muted">{{ _("Senat zmienia ustawę w brzmieniu uchwalonym przez Sejm. Porównujemy z projektem z ostatniego sprawozdania komisji: numeracja przepisów zwykle się zgadza, ale tekst mógł się jeszcze zmienić w drugim i trzecim czytaniu.") }}</p>{% endif %}
+  <p class="note">{% if bd.passed %}{{ _("Porównanie z") }} <a href="{{ bd.passed }}">{{ _("tekstem ustawy uchwalonej przez Sejm") }}</a>{% else %}{{ _("Porównanie z projektem według") }} {{ print_link(bd.base, root, printed, none, _("druku nr") ~ " " ~ bd.base) }}{% endif %}:
+    <span class="r-legend"><del>{{ _("usunięte") }}</del> <ins>{{ _("dodane") }}</ins> <span class="muted">{{ _("szare: sąsiednie przepisy") }}</span></span></p>
+  {% for c in bd.changes %}
+  <div class="diff law-change" lang="pl">
+    <span class="where">{{ c.where }}{% if not c.found %} · <span class="warn-text">{% if c.pending %}{{ _("przepis dodawany inną zmianą, brak go w projekcie") }}{% else %}{{ _("nie odnaleziono przepisu w projekcie") }}{% endif %}</span>{% endif %}</span>
+    <div class="rows">{{ c.html | safe }}</div>
+  </div>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{#- A bill's author: "Rada Ministrów", "Posłowie: KO, PSL-TD" (each club linked to its page; independents and an
+    unknown club, which have none, as text). root: the page's path to the site's root. #}
+{% macro author_label(a, root="") -%}
+{% if a %}{% set parts = a.label.split(": ", 1) %}{{ _(parts[0]) }}{% if parts | length > 1 %}: {% for c in parts[1].split(", ") -%}
+{{ club_link(c, root) }}{{ ", " if not loop.last }}
+{%- endfor %}{% endif %}{% endif %}
+{%- endmacro %}
+
+{# The clubs a 2023 election list's MPs sit in today, [(club, n)] from election.clubs_now:
+   "KO 154, Centrum 1, niez. 2, mandat wygasł 18"; each club linked to its page. #}
+{% macro clubs_now(clubs, root="") -%}
+{% for c, n in clubs -%}
+{% if c is none %}<span class="muted">{{ _("mandat wygasł") }} {{ n }}</span>{% else %}{{ club_link(c, root) }} {{ n }}{% endif %}{{ ", " if not loop.last }}
+{%- endfor %}
+{%- endmacro %}
+
+{# A club's name linked to its page (klub/X.html); a club with no page (independents "niez.", unknown "?", an id
+   no longer in use) stays text. club_pages: the clubs with a page (build.run). label: the text if not the club's
+   label (a full name); frag: "#wystapienia" and the like. #}
+{# A club's logo as a small square before its name (size "l": the large one by the club page's heading), or
+   nothing for a club without one (sejmomat/clubs.py LOGOS). Decorative: the name beside it says the same. #}
+{% macro club_logo(c, root="", size="s") -%}
+{%- set src = club_logo_url(c, root) if c else none %}
+{%- if src %}<img class="{{ club_logo_class(c) }}{% if size == 'l' %} club-logo-l{% endif %}" src="{{ src }}" alt="" width="{{ 64 if size == 'l' else 22 }}" height="{{ 64 if size == 'l' else 22 }}"{% if size != 'l' %} loading="lazy"{% endif %} decoding="async">{% endif %}
+{%- endmacro %}
+
+{# A club's name, linked to its page where it has one, with its logo before it (logo=false: the name alone).
+   Every club name shown on a page goes through here (or club_names), so each carries its logo the same way;
+   only text that cannot hold a picture (titles, <option>, attributes) uses the club_label filter. #}
+{% macro club_link(c, root="", label=none, frag="", logo=true) -%}
+{%- set text = label if label is not none else (c | club_label) %}
+{%- set mark = club_logo(c, root) if logo else "" %}
+{%- if not c or c in ("niez.", "?") or (club_pages is defined and c not in club_pages) %}{{ mark }}{{ text }}{% else %}<a class="club-name" href="{{ root }}klub/{{ club_slug(c) }}.html{{ frag }}">{{ mark }}{{ text }}</a>{% endif %}
+{%- endmacro %}
+
+{# Several names, each through club_link: a bill's or an amendment's authors ("KO, PiS"), a club's path
+   ("PiS → Rozwój Plus"). Names that are not clubs ("Senat", a committee) are shown as they are, translated. #}
+{% macro club_names(names, root="", sep=", ", link=true) -%}
+{%- for c in names %}{% if link %}{{ club_link(c, root, c | who) }}{% else %}{{ club_logo(c, root) }}{{ c | who }}{% endif %}{{ sep if not loop.last }}{% endfor %}
+{%- endmacro %}
+
+{# Where a page sits: Sejmomat › section › … › this page. trail: [(href, label)] or
+   [(href, label, lang)] for text in Polish whatever the edition (a bill's title). #}
+{% macro crumbs(root, trail=[], current=none, current_lang=none) -%}
+<nav class="crumbs" aria-label="{{ _("Ścieżka nawigacji") }}"><ol>
+  <li><a href="{{ root }}index.html">Sejmomat</a></li>
+  {%- for step in trail %}
+  <li><a href="{{ step[0] }}"{% if step | length > 2 %} lang="{{ step[2] }}"{% endif %}>{{ step[1] }}</a></li>
+  {%- endfor %}
+  {%- if current %}
+  <li aria-current="page"{% if current_lang %} lang="{{ current_lang }}"{% endif %}>{{ current }}</li>
+  {%- endif %}
+</ol></nav>
+{%- endmacro %}
+
+{# A government bill's own account of itself (sejmomat/osr.py, from its OSR): the problem it solves,
+   and the consultations before it reached the Sejm; `opinions`: the opinions the Sejm received. #}
+{% macro osr_sections(o, num, root, printed, opinions=[], sejm=none) -%}
+{% if o and o.summary %}
+<h2 id="cel">{{ _("Cel projektu") }}</h2>
+<p class="muted">{{ _("Jak rząd opisuje problem i swoje rozwiązanie (Ocena Skutków Regulacji w") }} {{ print_link(num, root, printed, "tekst", _("druku nr") ~ " " ~ num) }}):</p>
+<p lang="pl"><strong>{{ _("Problem") }}:</strong> {{ o.summary }}</p>
+{% if o.solution_lead %}<p lang="pl"><strong>{{ _("Rozwiązanie") }}:</strong> {{ o.solution_lead }}</p>{% endif %}
+{% call how(_("Cały opis problemu i rozwiązania")) %}
+<p><strong>{{ _("Jaki problem jest rozwiązywany?") }}</strong></p>
+{% for p in o.problem %}<p lang="pl">{{ p }}</p>{% endfor %}
+{% if o.solution %}<p><strong>{{ _("Rekomendowane rozwiązanie i oczekiwany efekt") }}</strong></p>
+{% for p in o.solution %}<p lang="pl">{{ p }}</p>{% endfor %}{% endif %}
+{% endcall %}
+{% endif %}
+{% if (o and o.consult) or opinions or sejm %}
+<h2 id="konsultacje">{{ _("Konsultacje i opinie") }}</h2>
+{% if sejm %}
+<p>{{ _("Konsultacje społeczne w Sejmie (ankieta dla każdego)") }}: {{ sejm.start | date_pl }} – {{ sejm.end | date_pl }}{% if sejm.results %} · <a href="{{ consultation_url(sejm.number) }}" target="_blank" rel="noopener">{{ _("wyniki ankiety (PDF)") }}</a>{% endif %}</p>
+{% if sejm.survey %}{% set sv = sejm.survey %}
+<p>{{ _("W ankiecie Sejmu odpowiedziało") }} {{ sv.respondents }} {{ sv.respondents | plural(_("osoba"), _("osoby"), _("osób")) }}:</p>
+{% for q in [sv.needed, sv.accepted] if q %}
+<div class="survey-q">
+  <p class="survey-text" lang="pl">{{ q.text }}</p>
+  <div class="survey-bar" role="img" aria-label="{{ _('za') }} {{ q.for }}, {{ _('bez zdania') }} {{ q.neutral }}, {{ _('przeciw') }} {{ q.against }}">
+    {% for k, cls in [("for", "v-Y"), ("neutral", "v-A"), ("against", "v-N"), ("none", "v-X")] if q[k] %}<span class="{{ cls }}" style="width:{{ (100 * q[k] / q.total) | round(1) }}%"></span>{% endfor %}
+  </div>
+  <p class="note">{{ _("za (4–5)") }} {{ q.for }} · {{ _("bez zdania (3)") }} {{ q.neutral }} · {{ _("przeciw (1–2)") }} {{ q.against }}{% if q.none %} · {{ _("brak odpowiedzi") }} {{ q.none }}{% endif %}</p>
+</div>
+{% endfor %}
+{% call how(_("Kto odpowiada w ankiecie?")) %}<p>{{ _("Ankietę Sejmu może wypełnić każdy, kto zechce; to nie jest sondaż reprezentatywny. Odpowiedzi w skali od 1 (zdecydowany brak zgody) do 5 (zdecydowana zgoda).") }}</p>{% endcall %}
+{% endif %}
+{% endif %}
+{% if o and o.consult %}
+{% if o.status == "skipped" %}<p><span class="badge warn">{{ _("Bez konsultacji publicznych") }}</span> {{ _("Rząd nie przeprowadził konsultacji publicznych tego projektu.") }}</p>
+{% elif o.days %}<p>{{ _("Konsultacje publiczne w rządzie trwały") }} {{ o.days }} {{ o.days | plural(_("dzień"), _("dni"), _("dni")) }}.</p>
+{% else %}<p>{{ _("Co rząd pisze o konsultacjach projektu, zanim trafił do Sejmu") }}:</p>{% endif %}
+<p lang="pl">{{ o.consult_lead }}</p>
+{% call how(_("Podsumowanie wyników konsultacji")) %}
+{% for p in o.consult %}<p lang="pl">{{ p }}</p>{% endfor %}
+{% endcall %}
+{% endif %}
+{% if opinions %}
+<p>{{ _("Opinie, które wpłynęły do Sejmu") }}: {% for d, name in opinions %}{{ name | replace("Wpłynęło stanowisko rządu", _("stanowisko rządu")) | replace("Opinia ", "") }} ({{ d | date_pl }}){{ ", " if not loop.last }}{% endfor %}.</p>
+{% endif %}
+{% endif %}
+{%- endmacro %}

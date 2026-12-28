@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% from "_macros.html" import crumbs %}
+{% block title %}{{ _("Prywatność") }}{% endblock %}
+{% block description %}{{ _("Sejmomat nie śledzi i nie wyświetla reklam; plik cookie ma tylko zalogowany gracz Sejmowej ligi. Co zapisuje dostawca hostingu, co trafia do pamięci przeglądarki i skąd pochodzą dane o posłach.") }}{% endblock %}
+{% block content %}
+<div class="prose">
+{{ crumbs(root, [], _("Prywatność")) }}
+<h1>{{ _("Prywatność") }}</h1>
+{% if lang == "pl" %}
+<nav class="toc" aria-label="Na tej stronie"><ol><li><a href="#kto-prowadzi-strone">Kto prowadzi stronę</a></li><li><a href="#co-dzieje-sie-gdy-odwiedzasz-strone">Co dzieje się, gdy odwiedzasz stronę</a></li><li><a href="#dane-poslow">Dane posłów</a></li><li><a href="#twoje-prawa">Twoje prawa</a></li></ol></nav>
+<h2 id="kto-prowadzi-strone">Kto prowadzi stronę</h2>
+<p>Sejmomat jest niekomercyjnym projektem prowadzonym przez osobę prywatną: Adam Koscielak,
+kontakt: <a href="mailto:adam.s.koscielak@gmail.com">adam.s.koscielak@gmail.com</a>. W rozumieniu RODO jest on administratorem danych
+przetwarzanych w związku z działaniem strony.</p>
+
+<h2 id="co-dzieje-sie-gdy-odwiedzasz-strone">Co dzieje się, gdy odwiedzasz stronę</h2>
+<ul>
+  {% if GA_ID %}
+  <li><strong>Google Analytics: tylko za zgodą.</strong> Jeśli klikniesz „Zgadzam się”, strona wczyta Google Analytics (Google Ireland
+      Limited), by liczyć odwiedziny i sprawdzać, które strony są czytane, z których funkcji się korzysta i co nie działa.
+      Google zapisuje wtedy swoje pliki cookie (_ga) i otrzymuje Twój adres IP, informacje o przeglądarce i odwiedzanych podstronach,
+      a także: kliknięte przyciski, zakładki i rozwijane objaśnienia, udostępnienia i pobrania grafik, jak daleko przewijasz stronę,
+      to, że skopiowano tekst (bez jego treści), błędy skryptów, nieudane lub wolne zapytania o dane, czas wczytywania strony,
+      rozpoczęcie i wyniki gier, użycie narzędzi, postęp w Kompasie, odtwarzanie nagrań, liczbę wyników wyszukiwania
+      oraz informację, czy logowanie, zapis lub zgłoszenie powiodły się. Do tych zdarzeń nie dołączamy odpowiedzi w Kompasie,
+      typów głosowań, składu drużyny, zainteresowań ani adresu e-mail. Gry Sejmdle wysyłają te dane tylko,
+      jeśli zgodziłeś się na nie na stronie Sejmomatu.
+      Te dane służą wyłącznie do ulepszania strony: by wiedzieć, z czego czytelnicy korzystają, co jest niejasne, co się psuje
+      i co działa za wolno. Oglądamy je tylko w zbiorczych raportach. Nie sprzedajemy ich, nie udostępniamy nikomu poza Google
+      jako dostawcą narzędzia i nie używamy do reklam ani profilowania: funkcje reklamowe Google Analytics (Google Signals,
+      personalizacja reklam) są wyłączone. Google Analytics przechowuje je przez 14 miesięcy. Dane mogą być przekazywane do USA (na podstawie
+      EU-U.S. Data Privacy Framework). Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO), którą możesz w każdej chwili wycofać
+      linkiem „Ustawienia zgody” w stopce; strona usuwa wtedy pliki cookie Google. Bez zgody Google Analytics się nie wczytuje.
+      Poza tym strona nie ma reklam, a kont i newslettera poza Sejmową ligą (o czym niżej); wyszukiwarka działa w Twojej przeglądarce
+      (bez zgody wpisane słowa nie są nigdzie wysyłane).</li>
+  {% else %}
+  <li><strong>Brak plików cookie, śledzenia i reklam.</strong> Strona nie używa cookies (poza sesją zalogowanego gracza Sejmowej ligi, o czym niżej), narzędzi analitycznych ani skryptów
+      zewnętrznych firm (poza zdjęciami posłów i nagraniami wystąpień i posiedzeń komisji, o czym niżej). Poza Sejmową ligą nie ma kont ani newslettera. Wyszukiwarka działa w Twojej przeglądarce: zapytania nie są nigdzie wysyłane.</li>
+  {% endif %}
+  <li><strong>Logi serwera.</strong> Dostawca hostingu (Hostinger) zapisuje standardowe logi: adres IP, datę i godzinę, adres
+      żądanej strony oraz informację o przeglądarce. Służą one bezpieczeństwu i utrzymaniu serwisu (art. 6 ust. 1 lit. f RODO)
+      i są przechowywane przez okres stosowany przez dostawcę hostingu. Nie łączymy ich z innymi danymi.</li>
+  <li><strong>Pamięć przeglądarki.</strong> W pamięci lokalnej przeglądarki (localStorage) zapisujemy Twój wybór z paska zgody.
+      Jeśli użyjesz przełącznika trybu jasnego i ciemnego, zapisujemy tam też ten wybór. To ustawienie, o które prosisz, więc nie wymaga zgody.
+      Tak samo z zainteresowaniami wybranymi na stronie głównej (lub informacją, że pominięto ten krok) i datą ich ostatniego
+      potwierdzenia: służą tylko do pokazania wydarzeń w tych tematach, nie są nigdzie wysyłane i nie trafiają do żadnych statystyk;
+      podobnie to, czy zwinąłeś plan sali posiedzeń na stronie głównej, i Twoja tier lista posłów (kategorie, kto w której jest, filtry).
+      Link do udostępnienia tier listy zawiera ją w samym adresie, więc nie trafia ona na nasz serwer.
+      Tylko jeśli się zgodzisz, zapisujemy tam także, ile czasu spędziłeś dziś na stronie i czy widziałeś już dziś okienko
+      o wsparciu projektu, po to, by pokazywało się najwyżej raz dziennie. Bez zgody nic z tego nie zapisujemy: okienko
+      może się wtedy pojawić po kilku minutach na jednej podstronie. Dane te nie opuszczają Twojego urządzenia.
+      Wybór możesz zmienić w każdej chwili linkiem „Ustawienia zgody” w stopce.</li>
+  <li><strong>Zdjęcia posłów.</strong> Zdjęcia na stronach posłów i w grach są wczytywane bezpośrednio z serwerów Sejmu
+      (api.sejm.gov.pl), więc serwer Sejmu otrzymuje wtedy Twój adres IP, tak jak przy wizycie na stronie Sejmu.</li>
+  <li><strong>Nagrania wystąpień i posiedzeń komisji.</strong> Wideo z wystąpień posłów i z posiedzeń komisji jest odtwarzane
+      bezpośrednio z serwera transmisji Sejmu (sejm.c.blueonline.tv) i dopiero po kliknięciu „Wideo” lub „Nagranie”; ten serwer
+      otrzymuje wtedy Twój adres IP.</li>
+  <li><strong>Transmisje.</strong> Strona główna i harmonogram transmisji pytają API Sejmu (api.sejm.gov.pl) o bieżące
+      i najbliższe transmisje, a gdy według planu któraś powinna trwać, sprawdzają na serwerze transmisji Sejmu, czy rzeczywiście się rozpoczęła. W dni posiedzeń
+      strona główna i strona trwającego posiedzenia odtwarzają obrady (bez dźwięku) z serwera transmisji Sejmu. Serwery Sejmu
+      otrzymują wtedy Twój adres IP; nie wysyłamy im niczego więcej.
+      Gdy trwa nasza własna transmisja na YouTube, pytamy o to serwer Sejmomatu (on sam sprawdza kanał, Twoja przeglądarka nie
+      kontaktuje się wtedy z YouTube). Odtwarzacz YouTube (youtube-nocookie.com) wczytujemy sam tylko wtedy, gdy zgodziłeś się
+      na usługi dodatkowe na pasku zgody; w przeciwnym razie dopiero po kliknięciu „Odtwórz”. Od tej chwili Google otrzymuje Twój
+      adres IP i dane o przeglądarce.</li>
+  <li><strong>Gry (Sejmdle).</strong> Postęp w codziennych grach jest zapisywany wyłącznie w pamięci Twojej przeglądarki,
+      bo bez tego gra nie mogłaby pamiętać dzisiejszego wyniku.</li>
+  <li><strong>Ranking „Twarze w minutę”.</strong> Jeśli po rundzie zapiszesz wynik, na serwerze Sejmomatu zapisujemy wpisany przez
+      Ciebie nick, wynik (punkty, trafienia, pomyłki) i datę; nick i wynik są publicznie widoczne w rankingu. Żeby ograniczyć nadużycia, liczymy
+      zapisy z jednego adresu IP w danym dniu; zapisujemy przy tym tylko skrót (hash) adresu połączony z datą, nie sam adres, i
+      usuwamy go po kilku dniach. Podstawą jest Twoje działanie (zapisanie wyniku) i nasz uzasadniony interes w prowadzeniu rankingu
+      (art. 6 ust. 1 lit. f RODO). Nie podawaj w nicku imienia i nazwiska, jeśli nie chcesz; aby usunąć wpis, napisz na adres podany wyżej.</li>
+  <li><strong>Prośby o streszczenie AI.</strong> Gdy poprosisz o streszczenie projektu, zapisujemy numer druku, liczbę próśb i czas.
+      Żeby jedna osoba nie liczyła się wiele razy, zapisujemy skrót (hash) adresu IP połączony z datą, nie sam adres, i usuwamy go po
+      trzech dniach. Przeglądarka zapamiętuje w localStorage (sejmomat-ai-prosby), o które druki już z niej poproszono. Podstawą jest
+      Twoje działanie i nasz uzasadniony interes w ochronie przed nadużyciami (art. 6 ust. 1 lit. f RODO).</li>
+  <li><strong>Sejmowa liga (gra).</strong> Logujesz się kontem Google. Prosimy Google wyłącznie o identyfikator konta (zakres „openid”):
+      bez imienia, adresu e-mail i zdjęcia. Na serwerze Sejmomatu zapisujemy skrót (hash) tego identyfikatora, wybrany przez Ciebie nick
+      (widoczny w rankingu), Twoje składy i punkty, a w przeglądarce plik cookie z losowym tokenem sesji (niezbędny do gry, ważny 90 dni)
+      oraz, na czas samego logowania, drugi plik cookie zabezpieczający je przed podszyciem (ważny 10 minut).
+      Adres e-mail zapisujemy tylko wtedy, gdy go podasz, by dostawać przypomnienie przed zamknięciem składu albo newsletter gry: potwierdzasz
+      go linkiem, a w każdej wiadomości jest link do wypisania. Wiadomości wysyłamy ze skrzynki na serwerze Hostinger. Podstawą jest umowa
+      o udział w grze (art. 6 ust. 1 lit. b RODO), a dla wiadomości e-mail Twoja zgoda (lit. a), którą możesz wycofać w każdej chwili.
+      Dane trzymamy, dopóki masz konto; usuniesz je ze składami, punktami i adresem przyciskiem „Usuń konto” na stronie gry.
+      Tym samym kontem możesz zapisać odpowiedzi z Kompasu sejmowego (przycisk „Zapisz przez Google” na stronie kompasu), by wrócić do nich
+      na innym urządzeniu: wtedy trzymamy na serwerze same odpowiedzi i oznaczenia „Ważne dla mnie”, a także datę i wersję Twojej zgody.
+      Odpowiedzi mogą ujawniać poglądy polityczne, więc zapisujemy je wyłącznie na podstawie Twojej wyraźnej zgody (art. 9 ust. 2 lit. a
+      RODO), którą zaznaczasz przed zapisaniem. Bez niej odpowiedzi zostają tylko w Twojej przeglądarce. Zgodę wycofasz w każdej chwili
+      przyciskiem „Usuń z konta” na stronie kompasu (usuwa odpowiedzi z serwera) albo usuwając konto.</li>
+  <li><strong>Linki zewnętrzne.</strong> Strona zawiera linki do serwisów Sejmu, GitHuba, Discorda i buycoffee.to. Po kliknięciu obowiązują
+      zasady prywatności tych serwisów.</li>
+</ul>
+
+<h2 id="dane-poslow">Dane posłów</h2>
+<p>Strona publikuje imiona i nazwiska posłów, ich przynależność klubową oraz sposób głosowania. Są to jawne informacje o działalności
+publicznej osób pełniących funkcje publiczne, pochodzące z oficjalnego <a href="https://api.sejm.gov.pl">API Sejmu RP</a>.
+Statystyki (np. „wyłamania z linii klubu”) są wyliczane automatycznie według zasad opisanych w
+<a href="{{ root }}metodologia.html">metodologii</a>. Jeśli zauważysz błąd, napisz na adres podany wyżej.</p>
+
+<h2 id="twoje-prawa">Twoje prawa</h2>
+<p>Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania oraz wniesienia sprzeciwu:
+wystarczy napisać na adres podany wyżej. Możesz też wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych
+(<a href="https://uodo.gov.pl">uodo.gov.pl</a>).</p>
+{% else %}
+
+<nav class="toc" aria-label="On this page"><ol><li><a href="#who-runs-this-site">Who runs this site</a></li><li><a href="#what-happens-when-you-visit">What happens when you visit</a></li><li><a href="#data-about-mps">Data about MPs</a></li><li><a href="#your-rights">Your rights</a></li></ol></nav>
+<h2 id="who-runs-this-site">Who runs this site</h2>
+<p>Sejmomat is a non-commercial project run by a private individual: Adam Koscielak,
+contact: <a href="mailto:adam.s.koscielak@gmail.com">adam.s.koscielak@gmail.com</a>. Under the GDPR he is the controller of
+the data processed in connection with the site.</p>
+
+<h2 id="what-happens-when-you-visit">What happens when you visit</h2>
+<ul>
+  {% if GA_ID %}
+  <li><strong>Google Analytics: only with your consent.</strong> If you click “I agree”, the site loads Google Analytics (Google
+      Ireland Limited) to count visits and see which pages are read, which features are used and what breaks. Google then sets its
+      cookies (_ga) and receives your IP address, browser information and the pages you visit, and also: the buttons, tabs and
+      explanations you open, images shared or downloaded, how far you scroll, the fact that text was copied (not the text), script
+      errors, failed or slow data requests, page load times, game starts and results, tool usage, Compass progress,
+      video playback, the number of search results and whether a sign-in, save or request succeeded.
+      These events exclude your Compass answers, voting predictions, team roster, interests and email address.
+      The Sejmdle games send this only if you agreed on Sejmomat's pages.
+      This data is used only to improve the site: to learn what readers use, what is unclear, what breaks and what is too slow.
+      We look at it only in aggregate reports. We do not sell it, share it with anyone other than Google as the tool's provider,
+      or use it for advertising or profiling: Google Analytics' advertising features (Google Signals, ad personalisation) are
+      turned off. Google Analytics keeps it for 14 months. The data may be
+      transferred to the USA (under the EU-U.S. Data Privacy Framework).
+      The legal basis is your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time with “Consent settings” in the footer;
+      the site then removes Google's cookies. Without consent Google Analytics is not loaded. Otherwise the site has no ads,
+      accounts or newsletters outside Sejmowa liga (see below), and search runs in your browser (without consent the words you
+      type are not sent anywhere).</li>
+  {% else %}
+  <li><strong>No cookies, tracking or ads.</strong> The site uses no cookies (apart from a signed-in Sejmowa liga player's session, see below), analytics or third-party scripts (apart from MPs' photos and speech and committee videos, see below). Apart from Sejmowa liga there are no
+      accounts or newsletters. Search runs in your browser: queries are not sent anywhere.</li>
+  {% endif %}
+  <li><strong>Server logs.</strong> The hosting provider (Hostinger) keeps standard logs: IP address, date and time, the page
+      requested and browser information. They serve security and maintenance (Art. 6(1)(f) GDPR) and are kept for the period
+      applied by the hosting provider. We do not combine them with other data.</li>
+  <li><strong>Browser storage.</strong> The browser's local storage (localStorage) holds your choice from the consent bar.
+      If you use the light/dark switch, it also holds that choice, a setting you asked for, so it needs no consent.
+      The same goes for the interests you pick on the home page (or the note that you skipped that step) and the date you last
+      confirmed them: they are used only to show events in those topics, are never sent anywhere and never go into any statistics;
+      likewise whether you folded the seating plan on the home page, and your MP tier list (categories, who is in which, filters).
+      The tier list's share link holds the list in the address itself, so it does not reach our server.
+      Only if you agree, it also holds how long you have spent on the site today and whether you have seen the window about
+      supporting the project today, so that it appears at most once a day. Without consent none of this is stored: the window
+      may then appear after a few minutes on one page. This never leaves your device.
+      You can change your choice at any time with the “Consent settings” link in the footer.</li>
+  <li><strong>Photos of MPs.</strong> Photos on MP pages and in the games are loaded directly from the Sejm's servers
+      (api.sejm.gov.pl), so the Sejm's server receives your IP address, as it would if you visited the Sejm's website.</li>
+  <li><strong>Speech and committee videos.</strong> Videos of MPs' speeches and of committee meetings play directly from the
+      Sejm's streaming server (sejm.c.blueonline.tv), and only after you click “Video” or “Recording”; that server then receives
+      your IP address.</li>
+  <li><strong>Broadcasts.</strong> The home page and the broadcast schedule ask the Sejm's API (api.sejm.gov.pl) for current and
+      upcoming broadcasts, and when one should be on air according to the schedule, they check with the Sejm's streaming server whether it has actually
+      started. On sitting days the home page and the current sitting's page play the sitting (muted) from the Sejm's streaming
+      server. The Sejm's servers then receive your IP address; nothing else is sent to them.
+      Whether our own YouTube broadcast is on, your browser asks Sejmomat's server (which checks the channel itself; your browser
+      does not contact YouTube for that). The YouTube player (youtube-nocookie.com) loads by itself only if you accepted the
+      additional services in the consent bar; otherwise only when you click “Play”. From then on Google receives your IP address
+      and details of your browser.</li>
+  <li><strong>Games (Sejmdle).</strong> Progress in the daily games is kept only in your browser's storage, because
+      otherwise the game could not remember today's result.</li>
+  <li><strong>"Twarze w minutę" leaderboard.</strong> If you save a result after a round, Sejmomat's server stores the nickname
+      you typed, your result (points, hits, misses) and the date; nickname and result are shown publicly on the leaderboard. To
+      limit abuse we count saves from one IP address per day, storing only a hash of the address combined with the date, not the
+      address itself, and deleting it after a few days. The basis is your action (saving the result) and our legitimate interest in
+      running the leaderboard (Art. 6(1)(f) GDPR). Don't use your real name as a nickname unless you want to; to remove an entry,
+      write to the address above.</li>
+  <li><strong>AI summary requests.</strong> When you ask for a summary of a bill, we store the print number, the number of requests
+      and the time. So that one person does not count many times, we store a hash of the IP address combined with the date, not the
+      address itself, and delete it after three days. Your browser remembers in localStorage (sejmomat-ai-prosby) which prints you
+      asked for. The basis is your action and our legitimate interest in preventing abuse (Art. 6(1)(f) GDPR).</li>
+  <li><strong>Sejmowa liga (the game).</strong> You sign in with a Google account. We ask Google only for the account's ID (the "openid"
+      scope): no name, email address or photo. Sejmomat's server stores a hash of that ID, the nickname you choose (shown on the
+      leaderboard), your squads and points, and your browser keeps a cookie with a random session token (needed to play, valid for 90 days)
+      and, during sign-in only, a second cookie that protects it against forgery (valid for 10 minutes).
+      An email address is stored only if you give one to get a reminder before the squad locks or the game's newsletter: you confirm it with
+      a link, and every message carries a link to unsubscribe. Messages are sent from a mailbox on Hostinger's server. The legal basis is
+      the agreement to take part in the game (Art. 6(1)(b) GDPR) and, for email, your consent (Art. 6(1)(a)), which you can withdraw at any
+      time. The data is kept as long as you have an account; the "Delete account" button on the game's page removes it with its squads,
+      points and address. The same account can keep your Kompas sejmowy answers (the "Save with Google" button on the compass page), so
+      you can come back to them on another device: the server then holds only the answers and your "Important to me" marks, with the date
+      and version of your consent. Answers can reveal political views, so we keep them only with your explicit consent (Art. 9(2)(a)
+      GDPR), which you tick before saving. Without it the answers stay in your browser only. You can withdraw consent at any time with the
+      "Remove from account" button on the compass page (it deletes the answers from the server) or by deleting the account.</li>
+  <li><strong>External links.</strong> The site links to the Sejm's websites, GitHub, Discord and buycoffee.to. Once you click, those
+      services' privacy rules apply.</li>
+</ul>
+
+<h2 id="data-about-mps">Data about MPs</h2>
+<p>The site publishes MPs' names, club membership and votes. This is public information about the public activity of people
+holding public office, taken from the official <a href="https://api.sejm.gov.pl">Sejm API</a>. Statistics (such as “votes against
+the club line”) are computed automatically as described in the <a href="{{ root }}metodologia.html">methodology</a>.
+If you spot an error, write to the address above.</p>
+
+<h2 id="your-rights">Your rights</h2>
+<p>You have the right to access your data, have it corrected or erased, restrict its processing and object to it: just write
+to the address above. You can also lodge a complaint with the Polish data protection authority, UODO
+(<a href="https://uodo.gov.pl">uodo.gov.pl</a>).</p>
+{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_section_nav.html" import section_nav with context %}
+{% from "_macros.html" import how %}
+{% from "_macros.html" import club_link, club_names, club_logo %}
+{% from "_macros.html" import crumbs %}
+{% set groups = pending_amendments %}
+{% set n_items = groups | sum(attribute="items", start=[]) | length %}
+{% block title %}{{ _("Poprawki czekające na głosowanie") }}{% endblock %}
+{% block description %}{{ n_items }} {{ _("poprawek, wniosków mniejszości i poprawek Senatu, nad którymi Sejm jeszcze nie głosował.") }}{% endblock %}
+{% block content %}
+{{ crumbs(root, [(root ~ "poprawki.html", _("Poprawki"))], _("Czekające na głosowanie")) }}
+<h1>{{ _("Poprawki czekające na głosowanie") }}</h1>
+{{ section_nav("bills", "poprawki-oczekujace.html") }}
+<p>{{ _("Poprawki i wnioski, nad którymi Sejm jeszcze nie głosował.") }}</p>
+{% call how(_("Jakie poprawki i kiedy Sejm je rozstrzyga?")) %}<p>{{ _("Poprawki zgłoszone w drugim czytaniu, wnioski mniejszości z komisji i poprawki Senatu. Wnioski mniejszości i poprawki z drugiego czytania Sejm rozstrzyga w trzecim czytaniu, a poprawki Senatu, głosując nad stanowiskiem Senatu.") }} <a href="{{ root }}metodologia.html#poprawki-oczekujace">{{ _("Więcej w metodologii") }}</a></p>{% endcall %}
+{% set here = "pending" %}{% include "_amend_nav.html" %}
+<div class="grid">
+  <div class="card stat"><b>{{ n_items }}</b>{{ _("poprawek i wniosków czeka") }}</div>
+  <div class="card stat"><b>{{ groups | map(attribute="root") | unique | list | length }}</b>{{ _("projektów") }}</div>
+  <div class="card stat"><b>{{ groups | selectattr("on_agenda") | list | length }}</b>{{ _("w porządku obrad najbliższego posiedzenia") }}</div>
+  <div class="card stat"><b>{{ groups | selectattr("stalled") | list | length }}</b>{{ _("czeka ponad pół roku") }}</div>
+</div>
+
+{% for g in groups %}
+{% set heading = {"amendment": _("Poprawki z drugiego czytania"), "minority": _("Wnioski mniejszości"), "senate": _("Poprawki Senatu")}[g.kind] %}
+<section class="card pending-group" id="druk-{{ g.print }}">
+  <h2 lang="pl">{% if g.root in bill_by_root %}<a href="{{ root }}ustawa/{{ g.root }}.html">{{ g.title }}</a>{% else %}<a href="https://www.sejm.gov.pl/Sejm{{ TERM }}.nsf/PrzebiegProc.xsp?nr={{ g.root }}">{{ g.title }}</a>{% endif %}</h2>
+  <p class="meta">
+    <strong>{{ heading }} ({{ g["items"] | length }})</strong>
+    <a href="{{ root }}druk/{{ g.print }}.html">{{ _("druk nr") }} {{ g.print }}</a>
+    {% if g.report %}<a href="{{ root }}druk/{{ g.report }}.html">{{ _("sprawozdanie komisji") }}: {{ _("druk nr") }} {{ g.report }}</a>{% endif %}
+    <span class="muted">{{ g.date | date_pl }} · {{ _("czeka") }} {{ g.days }} {{ _("dni") }}</span>
+    {% if g.on_agenda %}<a class="badge adopted" href="{{ root }}nadchodzace-posiedzenie.html">{{ _("w porządku obrad") }}</a>{% endif %}
+    {% if g.stalled %}<span class="badge warn">{{ _("ponad pół roku") }}</span>{% endif %}
+  </p>
+  <details>
+    <summary>{{ _("Pokaż") }} {{ g["items"] | length }}</summary>
+    <ol>
+      {% for it in g["items"] %}{% set id = anchor(g.kind, it.number) %}
+      <li>
+        <div class="head"><a href="{{ root }}druk/{{ g.print }}.html#{{ id }}">{{ _(KIND_LABEL[g.kind]) }} {{ _("nr") }} {{ it.number }}</a>{% if it.authors %} · {{ club_names(it.authors, root) }}{% endif %}{% if it.recommendation %} · {{ _("rekomendacja komisji") }}: <strong>{{ _(it.recommendation) }}</strong>{% endif %}</div>
+        <p class="text" lang="pl">{{ it.text | truncate(400) }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </details>
+</section>
+{% else %}
+<p>{{ _("Nie ma poprawek czekających na głosowanie.") }}</p>
+{% endfor %}
+{% endblock %}

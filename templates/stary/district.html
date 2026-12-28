@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% from "_macros.html" import how, crumbs, clubs_now, club_link %}
+{% from "_tabs.html" import bar as tab_bar with context %}
+{% from "_map.html" import locator, district_zoom with context %}
+{% block title %}{{ _("Okręg nr") }} {{ d.num }} ({{ d.name }}){% endblock %}
+{% block description %}{{ _("Okręg wyborczy nr") }} {{ d.num }} ({{ d.name }}): {{ d.seats }} {{ d.seats | plural(_("mandat"), _("mandaty"), _("mandatów")) }}, {{ _("posłowie, wyniki list i kandydaci w wyborach 2023.") }}{% endblock %}
+{#- why an MP's seat ended and who took it, or whose seat they took (sejmomat/mandates.py) #}
+{% macro seat_note(id) -%}
+{%- set md = seat_changes.get(id, {}) %}
+{%- if md.after %} <span class="muted">({{ _("mandat po:") }} <a href="{{ root }}posel/{{ md.after.id }}.html">{{ md.after.name }}</a>, {{ md.after.since | date_pl }})</span>
+{%- endif %}
+{%- if md.ended %} <span class="muted">({{ _("mandat wygasł") }} {{ md.ended.date | date_pl }}: <span lang="pl">{{ md.ended.reason | lower_first }}</span>
+  {%- if md.ended.by %}; {{ _("następca:") }} <a href="{{ root }}posel/{{ md.ended.by.id }}.html">{{ md.ended.by.name }}</a>{% endif %})</span>
+{%- endif %}
+{%- endmacro %}
+{% block content %}
+{{ crumbs(root, [(root ~ "poslowie.html", _("Posłowie")), (root ~ "okregi.html", _("Okręgi wyborcze"))], d.name) }}
+<div class="dmap-head">
+<div>
+<h1>{{ _("Okręg nr") }} {{ d.num }}: {{ d.name }}</h1>
+<p class="muted">{% if d.voivodeship %}{{ _("województwo") }} {{ d.voivodeship }} · {% endif %}{{ d.seats }} {{ d.seats | plural(_("mandat"), _("mandaty"), _("mandatów")) }}
+  {%- if d.towns %} · {{ d.towns | length }} {{ (d.towns | length) | plural(_("miasto i siedziba powiatu"), _("miasta i siedziby powiatów"), _("miast i siedzib powiatów")) }}{% endif %}</p>
+</div>
+{% if geo %}<a href="{{ root }}okregi.html" title="{{ _('Wszystkie okręgi na mapie') }}">{{ locator(d.num) }}</a>{% endif %}
+</div>
+
+{%- set active = d.mps | selectattr("active") | list %}
+<div class="grid">
+  <div class="card stat"><b>{{ d.turnout | pct }}</b>{{ _("frekwencja w wyborach 2023") }}</div>
+  <div class="card stat"><b>{{ d.electorate | num }}</b>{{ _("uprawnionych do głosowania") }}</div>
+  <div class="card stat"><b><a href="#kandydaci">{{ d.candidates }}</a></b>{{ d.candidates | plural(_("kandydat na"), _("kandydatów na"), _("kandydatów na")) }} {{ d.lists | length }} {{ (d.lists | length) | plural(_("liście"), _("listach"), _("listach")) }}</div>
+  <div class="card stat"><b><a href="#poslowie">{{ active | length }}</a></b>{{ (active | length) | plural(_("poseł zasiada dziś w Sejmie"), _("posłów zasiada dziś w Sejmie"), _("posłów zasiada dziś w Sejmie")) }}</div>
+</div>
+
+{{ tab_bar([("poslowie", _("Posłowie"), d.mps | length), ("listy", _("Wyniki list"), d.lists | length), ("kandydaci", _("Kandydaci"), d.candidates)]
+   + ([("miejscowosci", _("Miejscowości"), d.towns | length)] if d.towns else [])) }}
+<div class="tab-panels">
+
+<section class="tab-panel" id="poslowie">
+<h2 class="tab-title">{{ _("Posłowie z okręgu") }}</h2>
+<p>{{ _("Posłowie tej kadencji wybrani w okręgu, także ci, którzy objęli mandat później lub już go nie mają.") }}</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>{{ _("Poseł") }}</th><th>{{ _("Klub") }}</th><th>{{ _("Lista w 2023") }}</th><th class="num">{{ _("Głosy") }}</th></tr></thead>
+  <tbody>
+  {%- set by_mp = {} %}{% for l in d.lists %}{% for c in l.candidates if c.mp %}{% set _x = by_mp.update({c.mp.id: (l, c)}) %}{% endfor %}{% endfor %}
+  {% for m in d.mps %}
+  {%- set lc = by_mp.get(m.id) %}
+  <tr>
+    <td><a href="{{ root }}posel/{{ m.id }}.html">{{ m.firstLastName }}</a>
+      {%- if seat_changes.get(m.id) %}{{ seat_note(m.id) }}
+      {%- else %}{% if not m.active %} <span class="muted">{{ _("(wygasły)") }}</span>{% endif %}{% if lc and not lc[1].elected %} <span class="muted">({{ _("mandat objęty później") }})</span>{% endif %}{% endif %}</td>
+    <td>{{ club_link(m.club, root) }}</td>
+    <td>{% if lc %}{{ lc[0].name }}, {{ _("miejsce") }} {{ lc[1].place }}{% endif %}</td>
+    <td class="num">{% if lc %}{{ lc[1].votes | num }}{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+</section>
+
+<section class="tab-panel" id="listy">
+<h2 class="tab-title">{{ _("Wyniki list") }}</h2>
+<p>{{ d.validVotes | num }} {{ d.validVotes | plural(_("głos ważny"), _("głosy ważne"), _("głosów ważnych")) }}; {{ d.seats }} {{ d.seats | plural(_("mandat"), _("mandaty"), _("mandatów")) }} {{ _("podzieliły listy, które przekroczyły próg w całym kraju.") }}</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>{{ _("Lista") }}</th><th class="num">{{ _("Głosy") }}</th><th class="num">{{ _("Udział") }}</th><th class="num">{{ _("Mandaty") }}</th><th>{{ _("Posłowie z listy dziś") }}</th></tr></thead>
+  <tbody>
+  {% for l in d.lists %}
+  <tr><td>{{ l.name }}</td><td class="num">{{ l.votes | num }}</td><td class="num">{{ l.share | pct }}</td><td class="num">{{ l.seats or "" }}</td><td>{{ clubs_now(l.clubs, root) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<p class="muted">{{ _("Lista to komitet wyborczy, nie klub: jej posłowie mogli trafić do różnych klubów albo je zmienić. Ostatnia kolumna pokazuje, gdzie zasiadają dziś.") }}</p>
+<p class="note">{{ _("Źródło") }}: <a href="https://sejmsenat2023.pkw.gov.pl/sejmsenat2023/pl/dane_w_arkuszach" lang="pl">{{ _("Wyniki na stronie PKW") }}</a></p>
+</section>
+
+<section class="tab-panel" id="kandydaci">
+<h2 class="tab-title">{{ _("Kandydaci") }}</h2>
+<p>{{ _("Każda lista w kolejności z karty do głosowania; pogrubieni zdobyli mandat w wyborach.") }}</p>
+{% for l in d.lists %}
+<details class="law"{% if l.seats %} open{% endif %} id="lista-{{ l.key | lower }}">
+  <summary><strong>{{ l.name }}</strong> <span class="muted">· {{ l.votes | num }} {{ l.votes | plural(_("głos"), _("głosy"), _("głosów")) }}
+    {%- if l.seats %} · {{ l.seats }} {{ l.seats | plural(_("mandat"), _("mandaty"), _("mandatów")) }}{% endif %}
+    · {{ l.candidates | length }} {{ (l.candidates | length) | plural(_("kandydat"), _("kandydatów"), _("kandydatów")) }}</span></summary>
+  <div class="table-scroll"><table>
+    <thead><tr><th class="num">{{ _("Nr") }}</th><th>{{ _("Kandydat") }}</th><th class="num">{{ _("Głosy") }}</th><th class="num" title="{{ _('miejsce na liście według liczby głosów') }}">{{ _("Miejsce wg głosów") }}</th></tr></thead>
+    <tbody>
+    {% for c in l.candidates %}
+    <tr><td class="num">{{ c.place }}</td>
+      <td>{% if c.elected %}<strong>{% endif %}{% if c.mp %}<a href="{{ root }}posel/{{ c.mp.id }}.html">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}{% if c.elected %}</strong>{% endif %}
+        {%- if c.mp and seat_changes.get(c.mp.id) %}{{ seat_note(c.mp.id) }}{% elif c.mp and not c.elected %} <span class="muted">({{ _("mandat objęty później") }})</span>{% endif %}</td>
+      <td class="num">{{ c.votes | num }}</td><td class="num">{{ c.rank }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</details>
+{% endfor %}
+</section>
+
+{% if d.towns %}
+<section class="tab-panel" id="miejscowosci">
+<h2 class="tab-title">{{ _("Miejscowości") }}</h2>
+<p>{{ _("Miasta na prawach powiatu i siedziby powiatów, które leżą w okręgu.") }}</p>
+{{ district_zoom(d.num) }}
+<p>{{ d.towns | join(", ") }}</p>
+{% if geo %}<p class="note">{{ _("Na mapie powiaty i, w ciemniejszym kolorze, miasta na prawach powiatu.") }}</p>{% endif %}
+</section>
+{% endif %}
+
+</div>
+{% endblock %}

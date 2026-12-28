@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_section_nav.html" import section_nav with context %}
+{% from "_macros.html" import how, crumbs, tag_chips %}
+{% set rows = bills | selectattr("ai") | rejectattr("ai.insufficient") | list %}
+{% block title %}{{ _("Streszczenia ustaw (AI)") }}{% endblock %}
+{% block description %}{{ _("Najważniejsze projekty ustaw tej kadencji streszczone prostym językiem przez model językowy, z odnośnikami do przebiegu prac i głosowań.") }}{% endblock %}
+{% block content %}
+{{ crumbs(root, [(root ~ "ustawy.html", _("Ustawy"))], _("Streszczenia AI")) }}
+<h1>{{ _("Streszczenia ustaw") }} <span class="ai-badge">AI</span></h1>
+{{ section_nav("bills", "ai/index.html") }}
+<p>{{ rows | length }} {{ rows | length | plural(_("projekt ustawy"), _("projekty ustaw"), _("projektów ustaw")) }} {{ _("tej kadencji, każdy streszczony w kilku zdaniach, od ostatnio głosowanych.") }}</p>
+<p class="callout">{{ _("Te streszczenia napisał model językowy (AI), bez ludzkiej weryfikacji. Mogą coś pominąć albo uprościć. Opisują projekt w wersji złożonej w Sejmie; to, co Sejm zmienił, uchwalił albo odrzucił, pokazuje strona ustawy, wprost z danych Sejmu.") }}</p>
+{% call how(_("Jak powstały?")) %}
+<p>{{ _("Model czytał tytuł, opis Sejmu i druk projektu (jego początek i uzasadnienie), bez innych źródeł i bez własnej oceny. Są tu najważniejsze projekty kadencji (wybrał je i uszeregował według wagi dla zwykłego czytelnika również model) oraz projekty z porządku obrad kolejnych posiedzeń.") }}</p>
+{% set models = rows | map(attribute="ai.model") | unique | list %}
+<p>{{ _("Model") }}: {{ models | join(", ") }}.</p>
+{% endcall %}
+
+<label for="ai-filter" class="muted">{{ _("Szukaj w streszczeniach") }}</label><br>
+<input id="ai-filter" type="search" autocomplete="off">
+{% for b in rows | sort(attribute="last", reverse=true) %}
+<article class="ai-item" id="ustawa-{{ b.root }}" data-text="{{ (b.title ~ ' ' ~ b.ai.summary ~ ' ' ~ (b.ai.points | join(' ')) ~ ' ' ~ (b.tags | join(' '))) | lower }}">
+  <h3 lang="pl"><a href="{{ root }}ustawa/{{ b.root }}.html">{{ b.title }}</a></h3>
+  {% if b.tags %}<p>{{ tag_chips(b.tags, root) }}</p>{% endif %}
+  <p lang="pl">{{ b.ai.summary }}</p>
+  {% if b.ai.points %}<ul lang="pl">{% for pt in b.ai.points %}<li>{{ pt }}</li>{% endfor %}</ul>{% endif %}
+  {% if b.ai.who %}<p class="muted" lang="pl">{{ b.ai.who }}</p>{% endif %}
+  <p><a href="{{ root }}ustawa/{{ b.root }}.html">{{ _("Przebieg prac i głosowania") }}</a>{% if b.veto %} · <a href="{{ root }}weto/{{ b.veto.slug }}.html">{{ _("Weto Prezydenta") }}</a>{% endif %}</p>
+</article>
+{% else %}
+<p class="muted">{{ _("Streszczeń jeszcze nie ma.") }}</p>
+{% endfor %}
+<script>
+(() => {
+  const box = document.getElementById("ai-filter");
+  const items = [...document.querySelectorAll(".ai-item")];
+  box?.addEventListener("input", () => {
+    const q = box.value.trim().toLowerCase();
+    for (const el of items) el.hidden = q && !el.dataset.text.includes(q);
+  });
+})();
+</script>
+{% endblock %}

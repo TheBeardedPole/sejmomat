@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% from "_section_nav.html" import section_nav with context %}
+{% from "_macros.html" import how, club_link %}
+{% from "_macros.html" import club_link, club_names, club_logo %}
+{% from "_macros.html" import result_badge, counts, crumbs, nil %}
+{% set S = voting_stats %}
+{% set Y = stats_year %}
+{#- the page's filter by year: a page per year, counted from that year's votes alone (stats.compute "years") -#}
+{%- macro years_nav() %}
+<nav class="stats-years" aria-label="{{ _('Statystyki z roku') }}">
+  <a href="{{ root }}statystyki.html"{% if not Y %} aria-current="page"{% endif %}>{{ _("Cała kadencja") }}</a>
+  {%- for y in all_years %}
+  <a href="{{ root }}statystyki/{{ y }}.html"{% if y == Y %} aria-current="page"{% endif %}>{{ y }}</a>
+  {%- endfor %}
+</nav>
+{%- if S.folded %}
+<p class="note">{{ _("Na stronie całej kadencji głosowania z 2023 r. są wliczone do pierwszego półrocza 2024.") }}</p>
+{%- endif %}
+{%- endmacro %}
+{% block title %}{{ _("Statystyki głosowań") }}{% if Y %} {{ Y }}{% endif %}{% endblock %}
+{% block description %}{{ _("Mapa Sejmu według tego, jak głosują posłowie: kto z kim głosuje, jak spójne są kluby i które głosowania rozstrzygnęło kilka głosów.") }}{% endblock %}
+{% block content %}
+{{ crumbs(root, [(root ~ "statystyki.html", _("Statystyki"))], Y) if Y else crumbs(root, [], _("Statystyki")) }}
+<div class="stats-page" id="stats" data-src="{{ site_root }}dane/statystyki{% if Y %}-{{ Y }}{% endif %}.json" data-root="{{ root }}"
+  data-labels="{{ {"other": _("inne / niezrzeszeni"), "votes": _("głosowań"), "all": _("Wszystkie kluby"),
+                   "between": _("koalicja i opozycja głosowały tak samo"), "margin": _("przewaga"), "count": _("głosowań"),
+                   "outside": _("Poza wykresem: {a} głosowań przyjętych z zapasem ponad 40 głosów i {b} upadłych, którym zabrakło ponad 40.")} | tojson | forceescape }}">
+<h1>{{ _("Statystyki głosowań") }}{% if Y %}: {{ Y }}{% endif %}</h1>
+{{ section_nav("bills", "statystyki.html") }}
+{{ years_nav() }}
+<p>{{ _("Każda kropka to poseł, kolor to jego klub; im bliżej siebie, tym podobniej głosują.") }}</p>
+{% call how(_("Jak powstaje mapa?")) %}<p>{{ _("Linie łączą każdego posła z pięcioma, z którymi najczęściej głosuje tak samo, i przyciągają ich do siebie, więc grupy, które głosują podobnie, zbijają się w skupiska. Kliknięcie klubu w legendzie wyróżnia go na wszystkich mapach.") }}</p>{% endcall %}
+
+<h2>{% if Y %}{{ _("Rok {y}") | replace("{y}", Y) }}{% else %}{{ _("Cała kadencja") }}{% endif %}</h2>
+<div class="stats-legend" id="stats-legend" role="group" aria-label="{{ _('Wyróżnij klub') }}"></div>
+<div class="stats-map"><canvas id="stats-term" role="img" aria-label="{{ _('Mapa posłów według podobieństwa głosowań') if Y else _('Mapa posłów według podobieństwa głosowań w całej kadencji') }}"></canvas></div>
+<p class="note">{{ S.term_between | pct }}: {{ _("tak często poseł koalicji i poseł opozycji głosowali tak samo (średnio, w głosowaniach, w których obaj oddali głos)") }}.</p>
+
+{% if S.panels | length > 1 %}{# the first year had votes in one half only #}
+<h2>{{ _("Pół roku po pół roku") }}</h2>
+<p class="muted">{{ _("Te same mapy dla kolejnych półroczy.") }}</p>
+{% call how(_("Jak czytać te mapy?")) %}<p>{{ _("Mapy są obrócone tak, by bloki zostawały na swoich miejscach. Są na nich posłowie, którzy oddali głos w co najmniej czwartej części głosowań danego półrocza. Liczba przy mapie mówi, jak często poseł koalicji i poseł opozycji głosowali wtedy tak samo.") }}</p>{% endcall %}
+<div class="stats-grid" id="stats-panels">
+  {% for p in S.panels %}
+  <figure>
+    <figcaption><strong>{{ p.label[0] if lang == "pl" else p.label[1] }}</strong><span class="muted">{{ p.votes }} {{ _("głosowań") }} · {{ _("koalicja z opozycją") }}: {{ p.between | pct }}</span></figcaption>
+    <canvas data-panel="{{ loop.index0 }}" role="img" aria-label="{{ _('Mapa posłów') }}: {{ p.label[0] if lang == 'pl' else p.label[1] }}"></canvas>
+  </figure>
+  {% endfor %}
+</div>
+{% endif %}
+
+<h2>{{ _("Spójność klubów") }}</h2>
+<p class="muted">{{ _("Średni odsetek posłów klubu, którzy głosowali tak jak większość ich klubu (wśród głosujących). Im ciemniej, tym spójniej.") }}</p>
+{% set clubs_seen = [] %}{% for p in S.panels %}{% for c in p.cohesion %}{% if c not in clubs_seen %}{% set _x = clubs_seen.append(c) %}{% endif %}{% endfor %}{% endfor %}
+<div class="table-scroll"><table class="heat">
+  <thead><tr><th>{{ _("Klub") }}</th>{% for p in S.panels %}<th class="num">{{ p.label[0] if lang == "pl" else p.label[1] }}</th>{% endfor %}{% if Y %}<th class="num">{{ _("Rok {y}") | replace("{y}", Y) }}</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for c in clubs_seen | sort %}
+  <tr><th scope="row">{{ club_link(c, root) }}</th>
+    {% for p in S.panels %}{% set v = p.cohesion.get(c) %}
+    <td class="v"{% if v is not none %} style="background: rgba(var(--heat), {{ '%.2f' | format([0, (v - 0.85) / 0.15] | max * 0.5) }})"{% endif %}>{% if v is not none %}{{ v | pct }}{% else %}{{ nil() }}{% endif %}</td>
+    {% endfor %}{% if Y %}<td class="num"><strong>{{ S.cohesion[c] | pct }}</strong></td>{% endif %}</tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+
+<h2>{{ _("Jak często kluby głosują tak samo") }}</h2>
+<p class="muted">{% if Y %}{{ _("Odsetek głosowań w {y} r., w których dwa kluby głosowały tak samo, czyli większość posłów każdego z nich wybrała to samo. Kluby i koła, które wtedy głosowały.") | replace("{y}", Y) }}{% else %}{{ _("Odsetek głosowań kadencji, w których dwa kluby głosowały tak samo, czyli większość posłów każdego z nich wybrała to samo. Obecne kluby i koła.") }}{% endif %}</p>
+<div class="table-scroll"><table class="heat">
+  <thead><tr><th></th>{% for c in S.clubs %}<th class="num">{{ club_link(c, root) }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for a in S.clubs %}
+  <tr><th scope="row">{{ club_link(a, root) }}</th>
+    {% for b in S.clubs %}{% set v = 1 if a == b else S.agreement.get(a, {}).get(b) %}
+    <td class="v"{% if v is not none and a != b %} style="background: rgba(var(--heat), {{ '%.2f' | format(v * 0.5) }})"{% endif %}>{% if a == b %}{{ nil() }}{% elif v is not none %}{{ v | pct }}{% else %}{{ nil() }}{% endif %}</td>
+    {% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+
+<h2>{{ _("Na włosku") }}</h2>
+<p class="muted">{{ _("Ile głosów dzieliło wynik od progu przyjęcia, od −40 do +40. Na prawo od przerywanej linii wniosek przeszedł, na lewo upadł.") }}</p>
+<div class="stats-hist" id="stats-hist" data-margins="{{ S.margins | tojson | forceescape }}"></div>
+<h3>{{ _("Najbliższe rozstrzygnięcia") }}</h3>
+<div class="table-scroll"><table>
+  <tbody>
+  {% for v in S.close %}
+  <tr><td style="white-space:nowrap">{{ v.date | date_pl }}</td>
+    <td><a href="{{ vote_url(v, root) }}">{{ v.topic }}</a><br><span class="muted" lang="pl">{{ v.agenda | truncate(110) }}</span></td>
+    <td style="white-space:nowrap">{{ result_badge(v) }} {{ counts(v) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+
+{% set P = professions if not Y else {} %}{# who the MPs are does not depend on the year #}
+{% if P.rows %}
+<h2 id="zawody">{{ _("Zawody posłów") }}</h2>
+<p>{{ _("Najliczniejsza grupa:") }} {{ _(P.rows[0].field) | lower }}, {{ P.rows[0].total }} {{ P.rows[0].total | plural(_("poseł"), _("posłów"), _("posłów")) }} {{ _("z") }} {{ P.count }}.</p>
+<div class="table-scroll"><table class="heat">
+  <thead><tr><th>{{ _("Zawód") }}</th><th class="num">{{ _("Łącznie") }}</th>
+    {% for c in P.clubs %}<th class="num">{% if c and c != "niez." %}{{ club_link(c, root) }}{% else %}{{ _("niezrzeszeni") }}{% endif %}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for r in P.rows %}
+  <tr><td>{{ _(r.field) }}</td><td class="num"><strong>{{ r.total }}</strong></td>
+    {% for c in P.clubs %}<td class="num">{{ r.by_club.get(c) or "" }}</td>{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<h3>{{ _("Najczęściej podawane zawody") }}</h3>
+<p lang="pl">{% for p, n in P.top %}{{ p }} {{ n }}{{ ", " if not loop.last }}{% endfor %}</p>
+{% endif %}
+
+{% if P.education %}
+<h2 id="wyksztalcenie">{{ _("Wykształcenie posłów") }}</h2>
+{% set higher = P.education | selectattr("level", "equalto", "wyższe") | list %}
+<p>{{ _("Wyższe wykształcenie ma") }} {{ higher[0].total if higher else 0 }} {{ _("z") }} {{ P.count }} {{ _("posłów") }}.</p>
+<div class="table-scroll"><table class="heat">
+  <thead><tr><th>{{ _("Wykształcenie") }}</th><th class="num">{{ _("Łącznie") }}</th>
+    {% for c in P.clubs %}<th class="num">{% if c and c != "niez." %}{{ club_link(c, root) }}{% else %}{{ _("niezrzeszeni") }}{% endif %}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for r in P.education %}
+  <tr><td>{{ _(r.level) }}</td><td class="num"><strong>{{ r.total }}</strong></td>
+    {% for c in P.clubs %}<td class="num">{{ r.by_club.get(c) or "" }}</td>{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+
+{% if P.degrees %}
+{% for title, rows, anchor in [(_("Stopień naukowy i tytuł zawodowy"), P.degrees, "stopien"), (_("Kierunek studiów"), P.studies, "kierunek")] %}
+<h3 id="{{ anchor }}">{{ title }}</h3>
+{% if loop.first %}
+<p class="muted">{{ _("Z „Ukończonej szkoły” na stronie posła w Sejmie: najwyższy stopień i kierunek tych studiów.") }} {{ P.schools_known }} {{ _("z") }} {{ P.count }} {{ _("posłów") }}.</p>
+{% endif %}
+<div class="table-scroll"><table class="heat">
+  <thead><tr><th>{{ title }}</th><th class="num">{{ _("Łącznie") }}</th>
+    {% for c in P.clubs %}<th class="num">{% if c and c != "niez." %}{{ club_link(c, root) }}{% else %}{{ _("niezrzeszeni") }}{% endif %}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr><td>{{ _(r.level) }}</td><td class="num"><strong>{{ r.total }}</strong></td>
+    {% for c in P.clubs %}<td class="num">{{ r.by_club.get(c) or "" }}</td>{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endfor %}
+{% endif %}
+
+{% if P.ages %}
+<h2 id="wiek">{{ _("Wiek posłów") }}</h2>
+{% set med = P.age_all.median | round | int %}
+<p>{{ _("Przeciętny poseł ma") }} {{ med }} {{ med | plural(_("rok"), _("lata"), _("lat")) }} {{ _("(mediana); najmłodszy") }} {{ P.age_all.min }}, {{ _("najstarszy") }} {{ P.age_all.max }}.</p>
+<div class="table-scroll"><table class="heat">
+  <thead><tr><th>{{ _("Wiek") }}</th><th class="num">{{ _("Łącznie") }}</th>
+    {% for c in P.clubs %}<th class="num">{% if c and c != "niez." %}{{ club_link(c, root) }}{% else %}{{ _("niezrzeszeni") }}{% endif %}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for r in P.ages %}
+  <tr><td>{{ _(r.group) }}</td><td class="num"><strong>{{ r.total }}</strong></td>
+    {% for c in P.clubs %}<td class="num">{{ r.by_club.get(c) or "" }}</td>{% endfor %}</tr>
+  {% endfor %}
+  {% for key, label in [("median", _("mediana")), ("mean", _("średnia")), ("min", _("najmłodszy")), ("max", _("najstarszy"))] %}
+  <tr class="muted"><td>{{ label }}</td><td class="num">{{ (P.age_all[key] | round(1) | string).replace(".0", "").replace(".", ",") }}</td>
+    {% for c in P.clubs %}{% set a = P.age_by_club.get(c) %}<td class="num">{{ (a[key] | round(1) | string).replace(".0", "").replace(".", ",") if a else "" }}</td>{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+</div>
+<script src="{{ site_root }}static/stary/stats.js?v={{ static_version('stary/stats.js') }}" defer></script>
+{% endblock %}
